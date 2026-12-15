@@ -1,0 +1,44 @@
+{% extends "base.html.jinja" %}
+{% from "_macros.html.jinja" import status_badge, like_button with context %}
+{% block title %}{{ e.name }} · {{ label }} · {{ site_name }}{% endblock %}
+{% block description %}{{ e.description or (e.name ~ ' on ' ~ label) }}{% endblock %}
+{% block content %}
+<article class="max-w-2xl mx-auto panel p-6 space-y-4">
+  <div class="flex items-start gap-4">
+    <div class="text-6xl leading-none" style="font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">{{ e.emoji or '·' }}</div>
+    <div class="min-w-0">
+      <h1 class="font-display text-3xl leading-tight">{{ e.name }}</h1>
+      <p class="text-base-content/70"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, every year{% endif %} · {{ countries[e.scope] }}</p>
+      <p class="mt-1 flex flex-wrap gap-1.5">{{ status_badge(e) }}{% for t in e.tags.split() %}<a class="tag-chip" href="/events?tag={{ t }}" title="{{ tags[t] }}">{{ t }}</a>{% endfor %}</p>
+    </div>
+  </div>
+  {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+  {% if e.url %}<p class="text-sm"><a class="link" href="{{ e.url }}" rel="noopener nofollow ugc">Source ↗</a></p>{% endif %}
+  <div class="flex flex-wrap items-center gap-3">
+    {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
+    <span class="text-xs text-base-content/60">in {{ in_calendars }} public calendar{{ '' if in_calendars == 1 else 's' }}</span>
+    {% if e.owner_acct %}<span class="text-xs text-base-content/60">by <a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a></span>{% else %}<span class="text-xs text-base-content/60">source: {{ e.source }}</span>{% endif %}
+    <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">Report</a>
+  </div>
+  {% if user and my_calendars %}
+  <form method="post" action="/calendars/add" class="join">
+    {{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" />
+    <select name="calendar_id" class="select select-sm join-item" aria-label="Calendar">{% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}</select>
+    <button class="btn btn-sm join-item btn-pop btn-primary">Add to calendar</button>
+  </form>
+  {% elif user %}<p class="text-sm"><a class="link" href="/my/calendars">Make a calendar</a> to add this to.</p>{% endif %}
+  {% if e.status == 'rejected' and e.review_note %}<p class="alert alert-info text-sm">Not accepted into the library: {{ e.review_note }}</p>{% endif %}
+  {% if can_edit %}
+  <div class="divider my-1"></div>
+  <div class="flex flex-wrap gap-2">
+    <a class="btn btn-sm btn-pop bg-base-100" href="{{ event_url(e) }}/edit">Edit</a>
+    {% if e.owner_id == user.id %}
+      {% if e.status in ('private', 'rejected') %}<form method="post" action="{{ event_url(e) }}/submit">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop btn-primary">Submit to the library</button></form>
+      {% else %}<form method="post" action="{{ event_url(e) }}/withdraw">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop bg-base-100">{{ 'Withdraw' if e.status == 'pending' else 'Make private' }}</button></form>{% endif %}
+    {% endif %}
+    <form method="post" action="{{ event_url(e) }}/delete" data-confirm="Delete this event? It leaves every calendar it is in.">{{ csrf_input | safe }}<button class="btn btn-sm btn-outline btn-error">Delete</button></form>
+    {% if is_admin %}<form method="post" action="/admin/events/{{ e.id }}/{{ 'unhide' if e.hidden else 'hide' }}">{{ csrf_input | safe }}<button class="btn btn-sm btn-outline">{{ 'Unhide' if e.hidden else 'Take down' }}</button></form>{% endif %}
+  </div>
+  {% endif %}
+</article>
+{% endblock %}

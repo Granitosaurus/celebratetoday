@@ -1,0 +1,43 @@
+{% extends "base.html.jinja" %}
+{% block title %}Terms of service · {{ site_name }}{% endblock %}
+{% block description %}The short, plain-language terms for using {{ site_name }}.{% endblock %}
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-8">
+  <section>
+    <h1 class="font-display text-4xl">Terms of service</h1>
+    <p class="mt-1 text-sm text-base-content/60">Last updated {{ terms_updated }}</p>
+    <p class="mt-3 text-base-content/80">{{ site_name }} is a free hobby project. These terms are short on purpose. By logging in or adding anything here you agree to them and to the <a class="link" href="/about#rules">content rules</a>. If you don't agree, please don't use the site.</p>
+  </section>
+  <section class="panel p-5">
+    <h2 class="font-display text-2xl">You're responsible for what you add</h2>
+    <ul class="list-disc pl-6 mt-2 space-y-1.5">
+      <li>Add only text you wrote or may share. Links to sources are better than copied descriptions.</li>
+      <li>Don't break the law or harm anyone, and don't use the site to harass or target a person.</li>
+      <li>You're responsible for everything done with your account. You log in with Bluesky or Mastodon, so keep that account safe.</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="font-display text-2xl">What you let us do</h2>
+    <p class="mt-2 text-base-content/80">You keep the rights you have in your text. You give {{ site_name }} permission to store, display and serve it, and to include public library events in calendars and in the JSON anyone can load, under the visibility you chose. Events you submit to the public library are offered to everyone to use in their own calendars. Day names and dates themselves are facts, not anyone's property.</p>
+  </section>
+  <section>
+    <h2 class="font-display text-2xl">Takedowns and moderation</h2>
+    <p class="mt-2 text-base-content/80">Admins review library submissions and calendar listing requests, and may hide or delete content, or ban an account, that breaks the rules. Reports go through the <a class="link" href="/claims">report form</a>; we hide content while we look into it.</p>
+  </section>
+  <section id="privacy" class="panel p-5">
+    <h2 class="font-display text-2xl">Privacy: what we keep</h2>
+    <ul class="list-disc pl-6 mt-2 space-y-1.5">
+      <li><strong>Your Fediverse or Bluesky identity.</strong> When you log in we read your public profile (handle, display name, avatar, account age), not your posts. The login token is thrown away right away.</li>
+      <li><strong>A login cookie.</strong> One signed session cookie. No tracking cookies, no analytics scripts, no third-party trackers.</li>
+      <li><strong>Server-side traffic statistics.</strong> The server counts requests (which page, status code, response time) to see how the site is used and to notice abuse. For this it keeps the <strong>IP address of each visitor with a request count for 14 days</strong>, then deletes it. Your User-Agent is only sorted into a rough class (browser, bot, tool) and is not stored.</li>
+      <li><strong>Reports.</strong> Only a keyed hash of your IP address is stored with a report, to rate limit the form.</li>
+      <li><strong>Hosting.</strong> The site sits behind Cloudflare, which processes requests to deliver and cache them under its own policy.</li>
+      <li>Nothing is sold or shared, and there is no advertising.</li>
+    </ul>
+  </section>
+  <section>
+    <h2 class="font-display text-2xl">No guarantees</h2>
+    <p class="mt-2 text-base-content/80">The site is provided as it is. Dates and facts come from public sources and users and can be wrong; double-check before you rely on one. We can change or stop the service, and these terms, at any time; the date above says when the wording last changed. The code is free software under the AGPL-3.0.</p>
+  </section>
+</div>
+{% endblock %}

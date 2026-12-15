@@ -1,0 +1,10 @@
+[Unit]
+Description=Deploy the newest celebratetoday.app release tag, if not already running
+After=celebratetoday-compose.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projects/celebratetoday.app
+EnvironmentFile=%h/projects/celebratetoday.app/.env
+ExecStart=/run/current-system/sw/bin/uv run invoke deploy
+TimeoutStartSec=900

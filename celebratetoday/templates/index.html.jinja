@@ -1,0 +1,41 @@
+{% extends "base.html.jinja" %}
+{% from "_macros.html.jinja" import event_card, calendar_card with context %}
+{% block content %}
+<section class="grid lg:grid-cols-[1fr_20rem] gap-6">
+  <div>
+    <p class="text-sm uppercase tracking-wide text-base-content/60">Today · <a class="link" href="/{{ today_key }}">{{ label }}</a></p>
+    <h1 class="font-display text-4xl sm:text-5xl mb-4">Every day is somebody's special day.</h1>
+    {% if events %}
+    <div class="space-y-3">
+      {% for e in events[:8] %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% endfor %}
+    </div>
+    <p class="mt-4"><a class="btn btn-pop btn-primary btn-sm" href="/{{ today_key }}">All {{ events | length }} on {{ label }}</a>
+      <a class="btn btn-ghost btn-sm" href="/events/new?date={{ today_key }}">Add one</a></p>
+    {% else %}
+    <div class="panel p-6">Nothing's on the calendar for {{ label }} yet. <a class="link" href="/events/new?date={{ today_key }}">Add the first one.</a></div>
+    {% endif %}
+  </div>
+  <aside class="space-y-4">
+    <div class="panel p-4">
+      <h2 class="font-display text-xl mb-2">Browse by month</h2>
+      <div class="grid grid-cols-3 gap-2">
+        {% for name in month_names %}<a class="btn btn-sm btn-ghost justify-between" href="/month/{{ loop.index }}">{{ name[:3] }} <span class="text-xs opacity-60">{{ months.get(loop.index, 0) }}</span></a>{% endfor %}
+      </div>
+      <p class="text-xs text-base-content/60 mt-2">{{ total }} events in the library. <a class="link" href="/events">Search them</a> by name or tag.</p>
+    </div>
+    <div class="panel p-4 text-sm space-y-2">
+      <h2 class="font-display text-xl">Build a calendar</h2>
+      <p>Pick the days you care about into a <strong>calendar</strong>, then load it on your Pebble watch (or fetch it as JSON).</p>
+      {% if official %}<a class="btn btn-sm btn-pop bg-base-100" href="{{ calendar_url(official) }}">See the official calendar</a>{% endif %}
+    </div>
+  </aside>
+</section>
+{% if calendars %}
+<section class="mt-10">
+  <div class="flex items-baseline justify-between mb-3"><h2 class="font-display text-2xl">Popular calendars</h2><a class="link" href="/calendars">All calendars</a></div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for c in calendars %}{{ calendar_card(c, covers) }}{% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

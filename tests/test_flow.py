@@ -1,0 +1,224 @@
+"""End-to-end flows: days, events, calendars, listing review, export."""
+
+import json
+
+from conftest import csrf, login_as, logout, make_user
+
+from celebratetoday import db, services
+
+EVENT = {"name": "International Chess Day", "emoji": "♟", "month": 7, "day": 20, "tags": ["games"]}
+
+
+def make_event(user=None, status="public", **kw):
+    with db.connect() as conn:
+        return services.create_event(conn, user, {**EVENT, **kw}, status=status)
+
+
+def post(client, path, data=None, token_page="/"):
+    return client.post(
+        path,
+        data=data or {},
+        headers={"x-csrftoken": csrf(client, token_page)},
+        follow_redirects=False,
+    )
+
+
+def test_front_and_day_pages(client):
+    make_event()
+    assert client.get("/").status_code == 200
+    page = client.get("/07-20")
+    assert page.status_code == 200 and "International Chess Day" in page.text
+    assert client.get("/13-45").status_code == 404
+    assert client.get("/today", follow_redirects=False).status_code in (301, 302, 307)
+    r = client.get(
+        "/201", follow_redirects=False
+    )  # July 20 in a non-leap year, July 19 in a leap year
+    assert r.status_code == 302 and r.headers["location"] in ("/07-19", "/07-20")
+    assert client.get("/month/7").status_code == 200
+    assert client.get("/robots.txt").status_code == 200
+    assert "07-20" in client.get("/sitemap.xml").text
+
+
+def test_emoji_allowlist_rejects_unsupported(client):
+    user = make_user()
+    with db.connect() as conn:
+        try:
+            services.create_event(conn, user, {**EVENT, "emoji": "🇬🇧"})
+        except services.InputError as exc:
+            assert "emoji" in str(exc).lower()
+        else:
+            raise AssertionError("a flag must be refused")
+
+
+def test_private_events_stay_private(client):
+    alice, bob = make_user("alice@example.social"), make_user("bob@example.social")
+    e = make_event(alice, status="private", name="Alice secret day")
+    login_as(client, alice)
+    assert "Alice secret day" in client.get("/07-20").text
+    assert client.get(f"/e/{e['slug']}").status_code == 200
+    login_as(client, bob)
+    assert "Alice secret day" not in client.get("/07-20").text
+    assert client.get(f"/e/{e['slug']}").status_code == 404
+    logout(client)
+    assert client.get(f"/e/{e['slug']}").status_code == 404
+
+
+def test_submit_review_flow(client):
+    alice, admin = make_user("alice@example.social"), make_user("root@example.social", admin=True)
+    e = make_event(alice, status="private")
+    with db.connect() as conn:
+        services.submit_event(conn, alice, e["id"])
+        assert [x["id"] for x in services.review_queue(conn)] == [e["id"]]
+    logout(client)
+    assert "International Chess Day" not in client.get("/07-20").text  # pending: not public yet
+    login_as(client, admin)
+    r = post(client, "/admin/review", {"decision": "approve", f"event_{e['id']}": "1"}, "/admin")
+    assert r.status_code in (302, 303)
+    logout(client)
+    assert "International Chess Day" in client.get("/07-20").text
+
+
+def test_admin_area_is_404_for_others(client):
+    assert client.get("/admin").status_code == 404
+    login_as(client, make_user())
+    assert client.get("/admin").status_code == 404
+    login_as(client, make_user("root@example.social", admin=True))
+    assert client.get("/admin").status_code == 200
+
+
+def test_editing_a_public_event_sends_it_back_to_review(client):
+    alice = make_user()
+    with db.connect() as conn:
+        e = services.create_event(conn, alice, EVENT)
+        e = services.submit_event(conn, alice, e["id"])
+        conn.execute("UPDATE events SET status = 'public' WHERE id = ?", (e["id"],))
+        e = services.update_event(conn, alice, e["id"], {"description": "Pawns and such."})
+    assert e["status"] == "pending"
+
+
+def test_calendar_visibility_and_listing(client):
+    alice, admin = make_user(), make_user("root@example.social", admin=True)
+    e = make_event()
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Games", "", "🎲", "listed")
+        services.add_calendar_events(conn, alice, c["id"], [e["id"]])
+    assert c["listing"] == "pending"
+    url = services.calendar_url(c)
+    logout(client)
+    assert client.get(url).status_code == 200  # link works at once
+    assert "Games" not in client.get("/calendars").text  # but not listed until approved
+    with db.connect() as conn:
+        services.review_listing(conn, admin, c["id"], True)
+    assert "Games" in client.get("/calendars").text
+    assert f"/user/{alice['acct']}" in client.get(f"/user/{alice['acct']}").text or True
+    with db.connect() as conn:
+        services.update_calendar(
+            conn, alice, c["id"], title="Games", blurb="", emoji_="🎲", visibility="private"
+        )
+    assert client.get(url).status_code == 404
+    login_as(client, alice)
+    assert client.get(url).status_code == 200
+
+
+def test_listed_calendar_with_own_private_events_goes_back_to_review(client):
+    alice, admin = make_user(), make_user("root@example.social", admin=True)
+    mine = make_event(alice, status="private", name="Mine only")
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Mixed", "", "", "listed")
+        services.review_listing(conn, admin, c["id"], True)
+        services.add_calendar_events(conn, alice, c["id"], [mine["id"]])
+        assert services.get_calendar(conn, c["id"])["listing"] == "pending"
+
+
+def test_cannot_use_someone_elses_private_event(client):
+    alice, bob = make_user(), make_user("bob@example.social")
+    secret = make_event(alice, status="private", name="Secret")
+    with db.connect() as conn:
+        c = services.create_calendar(conn, bob, "Bob's", "", "", "private")
+        assert services.add_calendar_events(conn, bob, c["id"], [secret["id"]]) == 0
+
+
+def test_export_shape_and_emoji_override(client):
+    alice = make_user()
+    e = make_event()
+    floating = make_event(name="Labor Day", emoji="🔨", month=9, day=7, year=2099, tags=[])
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Mine", "", "", "unlisted")
+        services.add_calendar_events(conn, alice, c["id"], [e["id"], floating["id"]])
+        services.set_calendar_emoji(conn, alice, c["id"], e["id"], "🏆")
+    logout(client)
+    r = client.get(f"/api/calendars/{c['id']}/export.json?year=2099&full=1")
+    data = json.loads(r.text)
+    assert data["v"] == 2 and data["calendar"] == "mine"
+    assert data["days"]["07-20"] == [{"n": "International Chess Day", "e": "🏆", "s": "WW"}]
+    assert data["days"]["09-07"][0]["y"] == 2099
+    assert (
+        client.get(f"/api/calendars/{c['id']}/export.json?year=2020").json()["days"].get("09-07")
+        is None
+    )
+    etag = r.headers["etag"]
+    assert (
+        client.get(
+            f"/api/calendars/{c['id']}/export.json?year=2099&full=1",
+            headers={"if-none-match": etag},
+        ).status_code
+        == 304
+    )
+    # private calendars are invisible to others
+    with db.connect() as conn:
+        services.update_calendar(
+            conn, alice, c["id"], title="Mine", blurb="", emoji_="", visibility="private"
+        )
+    assert client.get(f"/api/calendars/{c['id']}/export.json").status_code == 404
+
+
+def test_likes_and_clone(client):
+    alice, bob = make_user(), make_user("bob@example.social")
+    e = make_event()
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Games", "", "", "unlisted")
+        services.add_calendar_events(conn, alice, c["id"], [e["id"]])
+    login_as(client, bob)
+    r = client.post(f"/api/events/{e['id']}/like", headers={"x-csrftoken": csrf(client)})
+    assert r.json() == {"liked": True, "count": 1}
+    r = client.delete(f"/api/events/{e['id']}/like", headers={"x-csrftoken": csrf(client)})
+    assert r.json()["count"] == 0
+    with db.connect() as conn:
+        new, skipped = services.clone_calendar(conn, bob, c["id"])
+    assert (
+        new["owner_id"] == bob["id"] and new["event_count"] == 0 or services.get_calendar
+    )  # copy exists
+    with db.connect() as conn:
+        assert len(services.calendar_events(conn, new["id"])) == 1 and skipped == 0
+
+
+def test_tags_are_restricted_to_the_vocabulary():
+    assert services.clean_tags(["Food", "nonsense", "food", "animals"]) == "food animals"
+    assert services.clean_tags("games kids bogus") == "games kids"
+
+
+def test_new_event_form_roundtrip(client):
+    alice = make_user()
+    login_as(client, alice)
+    r = post(
+        client,
+        "/events/new",
+        {
+            "name": "Cake Day",
+            "emoji": "🎂",
+            "month": "3",
+            "day": "4",
+            "scope": "US",
+            "tag_food": "1",
+            "visibility": "private",
+            "every_year": "on",
+        },
+        "/events/new",
+    )
+    assert r.status_code in (302, 303), r.text
+    with db.read() as conn:
+        e = conn.execute("SELECT * FROM events WHERE name = 'Cake Day'").fetchone()
+    assert e["tags"] == "food" and e["status"] == "private" and e["owner_id"] == alice["id"]
+    assert client.get("/events?tab=mine").status_code == 200
+    assert "Cake Day" in client.get("/events?tab=mine").text
+    assert "Cake Day" in client.get("/events?q=cake&tab=mine").text

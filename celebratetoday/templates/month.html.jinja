@@ -1,0 +1,17 @@
+{% extends "base.html.jinja" %}
+{% block title %}{{ month_name }} · special days · {{ site_name }}{% endblock %}
+{% block content %}
+<header class="flex items-center gap-3 mb-5">
+  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ prev_month }}" aria-label="Previous month">←</a>
+  <h1 class="font-display text-3xl sm:text-4xl flex-1">{{ month_name }}</h1>
+  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ next_month }}" aria-label="Next month">→</a>
+</header>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
+  {% for d in days %}
+  <a class="day-cell" href="/{{ key(month, d) }}">
+    <span class="flex justify-between"><strong>{{ d }}</strong><span class="text-xs opacity-60">{{ counts.get(d, 0) or '' }}</span></span>
+    <span class="text-lg leading-tight break-all">{% for e in by_day.get(d, [])[:8] %}{{ e.emoji or '·' }}{% endfor %}</span>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

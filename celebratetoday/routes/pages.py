@@ -1,0 +1,618 @@
+"""Public and per-user pages: today, day pages, the library of events, calendars, profiles."""
+
+from __future__ import annotations
+
+from typing import Annotated
+
+from litestar import Request, Router, get, post
+from litestar.di import NamedDependency
+from litestar.enums import RequestEncodingType
+from litestar.exceptions import NotFoundException
+from litestar.params import Body, FromPath, FromQuery
+from litestar.response import Redirect, Response, Template
+
+from .. import dates, db, services
+from ..config import settings
+from ..web import flash, render, require_login, write_rate_limit
+
+Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
+PAGE = 60
+
+
+def _back(request: Request, fallback: str) -> str:
+    """Local referer, so a form posted from a list returns to that list."""
+    ref = request.headers.get("referer", "")
+    base = settings.base_url
+    if ref.startswith(base + "/"):
+        return ref[len(base) :]
+    return fallback
+
+
+def _year(value: int | None) -> int:
+    return value if value and 2000 <= value <= 2100 else dates.today().year
+
+
+def _decorate(conn, user, events: list[dict]) -> dict:
+    """Context every event list needs: which ones the viewer liked, and their calendars."""
+    ids = [e["id"] for e in events]
+    mine = services.user_calendars(conn, user["id"]) if user else []
+    return {
+        "liked": services.liked_event_ids(conn, user, ids),
+        "my_calendars": mine,
+        "in_calendar": services.calendar_event_ids(conn, [c["id"] for c in mine]),
+    }
+
+
+# ------------------------------------------------------------------------- days
+
+
+@get("/", sync_to_thread=True)
+def index(request: Request, user: NamedDependency[dict | None]) -> Template:
+    today = dates.today()
+    with db.read() as conn:
+        events = services.day_events(conn, user, today.month, today.day, today.year)
+        ctx = _decorate(conn, user, events)
+        calendars = services.listed_calendars(conn, limit=6)
+        covers = services.cover_events(conn, [c["id"] for c in calendars])
+        official = services.official_calendar(conn)
+        months = services.counts_by_month(conn, user)
+        total = sum(months.values())
+    return render(
+        request,
+        "index.html.jinja",
+        user=user,
+        today=today,
+        today_key=dates.key(today.month, today.day),
+        label=dates.label(today.month, today.day),
+        events=events,
+        calendars=calendars,
+        covers=covers,
+        official=official,
+        months=months,
+        total=total,
+        month_names=dates.MONTH_NAMES,
+        **ctx,
+    )
+
+
+@get("/today", sync_to_thread=False)
+def today_redirect() -> Redirect:
+    t = dates.today()
+    return Redirect(f"/{dates.key(t.month, t.day)}")
+
+
+@get("/{key:str}", sync_to_thread=True)
+def day_page(
+    request: Request,
+    user: NamedDependency[dict | None],
+    key: FromPath[str],
+    y: FromQuery[int | None] = None,
+) -> Template | Redirect:
+    """`/07-20` is a day; `/201` is day-of-year 201, redirected to its `/mm-dd`."""
+    year = _year(y)
+    if key.isdigit():
+        md = dates.from_day_of_year(int(key), year)
+        if not md:
+            raise NotFoundException()
+        return Redirect(f"/{dates.key(*md)}", status_code=302)
+    md = dates.parse_key(key)
+    if not md:
+        raise NotFoundException()
+    month, day = md
+    (pm, pd), (nm, nd) = dates.prev_next(month, day)
+    with db.read() as conn:
+        events = services.day_events(conn, user, month, day, year)
+        ctx = _decorate(conn, user, events)
+    return render(
+        request,
+        "day.html.jinja",
+        user=user,
+        key=key,
+        month=month,
+        day=day,
+        year=year,
+        label=dates.label(month, day),
+        doy=dates.day_of_year(month, day, year),
+        prev_key=dates.key(pm, pd),
+        next_key=dates.key(nm, nd),
+        events=events,
+        countries=services.COUNTRIES,
+        tags=services.TAGS,
+        **ctx,
+    )
+
+
+@get("/month/{month:int}", sync_to_thread=True)
+def month_page(
+    request: Request, user: NamedDependency[dict | None], month: FromPath[int]
+) -> Template:
+    if not 1 <= month <= 12:
+        raise NotFoundException()
+    with db.read() as conn:
+        counts = services.counts_by_day(conn, user, month)
+        events, _ = services.list_events(conn, user, month=month, sort="date", limit=2000)
+    by_day: dict[int, list[dict]] = {}
+    for e in events:
+        if len(by_day.setdefault(e["day"], [])) < 40:
+            by_day[e["day"]].append(e)
+    return render(
+        request,
+        "month.html.jinja",
+        user=user,
+        month=month,
+        month_name=dates.month_name(month),
+        prev_month=12 if month == 1 else month - 1,
+        next_month=1 if month == 12 else month + 1,
+        days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
+        counts=counts,
+        by_day=by_day,
+        key=dates.key,
+    )
+
+
+# ----------------------------------------------------------------------- events
+
+
+@get("/events", sync_to_thread=True)
+def library(
+    request: Request,
+    user: NamedDependency[dict | None],
+    q: FromQuery[str] = "",
+    tag: FromQuery[str] = "",
+    country: FromQuery[str] = "",
+    month: FromQuery[int] = 0,
+    tab: FromQuery[str] = "all",
+    sort: FromQuery[str] = "likes",
+    page: FromQuery[int] = 1,
+) -> Template:
+    page = max(1, page)
+    mine = tab == "mine" and user is not None
+    with db.read() as conn:
+        events, total = services.list_events(
+            conn,
+            user,
+            q=q,
+            tag=tag,
+            scope=country,
+            month=month,
+            mine=mine,
+            needs_emoji=tab == "no-emoji",
+            sort=sort,
+            limit=PAGE,
+            offset=(page - 1) * PAGE,
+        )
+        ctx = _decorate(conn, user, events)
+        tag_counts = services.tag_counts(conn)
+    return render(
+        request,
+        "library.html.jinja",
+        user=user,
+        events=events,
+        total=total,
+        page=page,
+        pages=max(1, -(-total // PAGE)),
+        q=q,
+        tag=tag,
+        country=country,
+        month=month,
+        tab="mine" if mine else tab,
+        sort=sort,
+        tags=services.TAGS,
+        tag_counts=tag_counts,
+        countries=services.COUNTRIES,
+        month_names=dates.MONTH_NAMES,
+        **ctx,
+    )
+
+
+def _event_data(data: dict) -> dict:
+    """Form fields -> service input: the tag checkboxes become one list, and 'same date every
+    year' clears the year."""
+    data = dict(data)
+    data["tags"] = [k[4:] for k in data if k.startswith("tag_")]
+    if data.get("every_year") == "on":
+        data["year"] = ""
+    return data
+
+
+def _form_context(data: dict | None = None) -> dict:
+    form = dict(data or {})
+    if isinstance(form.get("tags"), list):
+        form["tags"] = " ".join(form["tags"])
+    return {
+        "form": form,
+        "countries": services.COUNTRIES,
+        "tags": services.TAGS,
+        "month_names": dates.MONTH_NAMES,
+    }
+
+
+@get("/events/new", guards=[require_login], sync_to_thread=True)
+def event_new(
+    request: Request,
+    user: NamedDependency[dict | None],
+    date: FromQuery[str] = "",
+    name: FromQuery[str] = "",
+) -> Template:
+    md = dates.parse_key(date)
+    form = {"name": name, "month": md[0] if md else "", "day": md[1] if md else ""}
+    return render(request, "event_form.html.jinja", user=user, event=None, **_form_context(form))
+
+
+@post("/events/new", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)
+def event_create(
+    request: Request, user: NamedDependency[dict | None], data: Form
+) -> Template | Redirect:
+    data = _event_data(data)
+    try:
+        with db.connect() as conn:
+            e = services.create_event(conn, user, data)
+            if data.get("visibility") == "public":
+                e = services.submit_event(conn, user, e["id"])
+    except services.InputError as exc:
+        return render(
+            request, "event_form.html.jinja", status_code=400, user=user, event=None,
+            error=str(exc), **_form_context(data),
+        )  # fmt: skip
+    flash(
+        request,
+        "Event added. It's in review for the public library."
+        if e["status"] == "pending"
+        else "Event added. It's private until you submit it to the library.",
+        "success",
+    )
+    return Redirect(services.event_url(e))
+
+
+def _event_or_404(conn, slug: str, user: dict | None) -> dict:
+    e = services.get_event_by_slug(conn, slug)
+    if not services.can_view_event(conn, e, user):
+        raise NotFoundException()
+    return e
+
+
+@get("/e/{slug:str}", sync_to_thread=True)
+def event_page(
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
+) -> Template:
+    with db.read() as conn:
+        e = _event_or_404(conn, slug, user)
+        ctx = _decorate(conn, user, [e])
+        in_calendars = conn.execute(
+            """SELECT COUNT(*) AS n FROM calendar_events ce
+               JOIN calendars c ON c.id = ce.calendar_id
+               WHERE ce.event_id = ? AND c.is_public = 1 AND c.hidden = 0""",
+            (e["id"],),
+        ).fetchone()["n"]
+    return render(
+        request,
+        "event.html.jinja",
+        user=user,
+        e=e,
+        can_edit=services.can_edit_event(e, user),
+        in_calendars=in_calendars,
+        label=dates.label(e["month"], e["day"]),
+        countries=services.COUNTRIES,
+        tags=services.TAGS,
+        noindex=e["status"] != "public",
+        **ctx,
+    )
+
+
+@get("/e/{slug:str}/edit", guards=[require_login], sync_to_thread=True)
+def event_edit(
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
+) -> Template:
+    with db.read() as conn:
+        e = _event_or_404(conn, slug, user)
+    if not services.can_edit_event(e, user):
+        raise NotFoundException()
+    return render(request, "event_form.html.jinja", user=user, event=e, **_form_context(dict(e)))
+
+
+@post(
+    "/e/{slug:str}/edit", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True
+)
+def event_update(
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str], data: Form
+) -> Template | Redirect:
+    data = _event_data(data)
+    with db.connect() as conn:
+        e = _event_or_404(conn, slug, user)
+        if not services.can_edit_event(e, user):
+            raise NotFoundException()
+        try:
+            was = e["status"]
+            e = services.update_event(conn, user, e["id"], data)
+        except services.InputError as exc:
+            return render(
+                request, "event_form.html.jinja", status_code=400, user=user, event=e,
+                error=str(exc), **_form_context(data),
+            )  # fmt: skip
+    if was == "public" and e["status"] == "pending":
+        flash(
+            request, "Saved. The change is in review before it shows in the library again.", "info"
+        )
+    else:
+        flash(request, "Saved.", "success")
+    return Redirect(services.event_url(e))
+
+
+@post("/e/{slug:str}/{action:str}", guards=[require_login], sync_to_thread=True)
+def event_action(
+    request: Request,
+    user: NamedDependency[dict | None],
+    slug: FromPath[str],
+    action: FromPath[str],
+) -> Redirect:
+    try:
+        with db.connect() as conn:
+            e = _event_or_404(conn, slug, user)
+            if action == "submit":
+                services.submit_event(conn, user, e["id"])
+                flash(request, "Submitted. An admin will look at it.", "success")
+            elif action == "withdraw":
+                services.withdraw_event(conn, user, e["id"])
+                flash(request, "It's private again.", "success")
+            elif action == "delete":
+                services.delete_event(conn, user, e["id"])
+                flash(request, "Event deleted.", "success")
+                return Redirect("/events?tab=mine")
+            else:
+                raise NotFoundException()
+    except services.InputError as exc:
+        flash(request, str(exc), "error")
+    return Redirect(_back(request, f"/e/{slug}"))
+
+
+# --------------------------------------------------------------------- calendars
+
+
+@get("/calendars", sync_to_thread=True)
+def calendars(
+    request: Request, user: NamedDependency[dict | None], sort: FromQuery[str] = "likes"
+) -> Template:
+    with db.read() as conn:
+        rows = services.listed_calendars(conn, sort=sort, limit=96)
+        covers = services.cover_events(conn, [c["id"] for c in rows])
+        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
+        official = services.official_calendar(conn)
+    return render(
+        request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
+        liked=liked, official=official, sort=sort,
+    )  # fmt: skip
+
+
+@get("/my/calendars", guards=[require_login], sync_to_thread=True)
+def my_calendars(request: Request, user: NamedDependency[dict | None]) -> Template:
+    with db.read() as conn:
+        rows = services.user_calendars(conn, user["id"])
+        covers = services.cover_events(conn, [c["id"] for c in rows])
+    return render(
+        request, "my_calendars.html.jinja", user=user, calendars=rows, covers=covers,
+        visibility="private",
+    )  # fmt: skip
+
+
+@post("/my/calendars", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)
+def calendar_create(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
+    try:
+        with db.connect() as conn:
+            c = services.create_calendar(
+                conn, user, data.get("title"), data.get("blurb"), data.get("emoji"),
+                data.get("visibility", "private"),
+            )  # fmt: skip
+            if data.get("start") == "official" and (off := services.official_calendar(conn)):
+                ids = [e["id"] for e in services.calendar_events(conn, off["id"])]
+                services.add_calendar_events(conn, user, c["id"], ids)
+    except services.InputError as exc:
+        flash(request, str(exc), "error")
+        return Redirect("/my/calendars")
+    flash(request, "Calendar created. Add events from the library.", "success")
+    return Redirect(services.calendar_url(c) + "/edit")
+
+
+def _calendar_page(request, user, acct: str | None, slug: str, template: str, **extra) -> Template:
+    with db.read() as conn:
+        c = services.get_calendar_by_path(conn, acct, slug)
+        if not services.can_view_calendar(c, user):
+            raise NotFoundException()
+        events = services.calendar_events(conn, c["id"])
+        liked = services.liked_calendar_ids(conn, user, [c["id"]])
+        unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
+    by_month: dict[int, list[dict]] = {}
+    for e in events:
+        by_month.setdefault(e["month"], []).append(e)
+    return render(
+        request, template, user=user, c=c, events=events, by_month=by_month,
+        liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
+        month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c),
+        unreviewed=unrev, **extra,
+    )  # fmt: skip
+
+
+@get("/calendar/{slug:str}", sync_to_thread=True)
+def official_page(
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
+) -> Template:
+    return _calendar_page(request, user, None, slug, "calendar.html.jinja")
+
+
+@get("/user/{acct:str}/calendar/{slug:str}", sync_to_thread=True)
+def calendar_page(
+    request: Request, user: NamedDependency[dict | None], acct: FromPath[str], slug: FromPath[str]
+) -> Template:
+    return _calendar_page(request, user, acct, slug, "calendar.html.jinja")
+
+
+def _edit_page(request, user, acct, slug) -> Template:
+    with db.read() as conn:
+        c = services.get_calendar_by_path(conn, acct, slug)
+        if not services.can_edit_calendar(c, user):
+            raise NotFoundException()
+    return _calendar_page(
+        request, user, acct, slug, "calendar_edit.html.jinja", countries=services.COUNTRIES
+    )
+
+
+@get("/calendar/{slug:str}/edit", guards=[require_login], sync_to_thread=True)
+def official_edit(
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
+) -> Template:
+    return _edit_page(request, user, None, slug)
+
+
+@get("/user/{acct:str}/calendar/{slug:str}/edit", guards=[require_login], sync_to_thread=True)
+def calendar_edit(
+    request: Request, user: NamedDependency[dict | None], acct: FromPath[str], slug: FromPath[str]
+) -> Template:
+    return _edit_page(request, user, acct, slug)
+
+
+@post("/calendars/{calendar_id:int}/{action:str}", guards=[require_login], sync_to_thread=True)
+def calendar_action(
+    request: Request,
+    user: NamedDependency[dict | None],
+    calendar_id: FromPath[int],
+    action: FromPath[str],
+    data: Form,
+) -> Redirect:
+    """Form posts from the calendar pages and the event cards (add to calendar)."""
+    fallback = "/my/calendars"
+    try:
+        with db.connect() as conn:
+            if action == "settings":
+                c = services.update_calendar(
+                    conn, user, calendar_id, title=data.get("title"), blurb=data.get("blurb"),
+                    emoji_=data.get("emoji"), visibility=data.get("visibility", "private"),
+                )  # fmt: skip
+                flash(request, "Saved.", "success")
+                return Redirect(services.calendar_url(c) + "/edit")
+            c = services.owned_calendar(conn, user, calendar_id)
+            fallback = services.calendar_url(c) + "/edit"
+            if action == "add":
+                n = services.add_calendar_events(conn, user, calendar_id, _ids(data))
+                flash(request, f"Added to “{c['title']}”." if n else "Already in there.", "success")
+            elif action == "remove":
+                services.remove_calendar_events(conn, user, calendar_id, _ids(data))
+                flash(request, "Removed.", "success")
+            elif action == "emoji":
+                eid = _ids(data)[0] if _ids(data) else 0
+                services.set_calendar_emoji(conn, user, calendar_id, eid, data.get("emoji", ""))
+                flash(request, "Emoji updated for this calendar.", "success")
+            elif action == "delete":
+                services.delete_calendar(conn, user, calendar_id)
+                flash(request, "Calendar deleted.", "success")
+                return Redirect("/my/calendars")
+            elif action == "clone":
+                new, skipped = services.clone_calendar(conn, user, calendar_id)
+                note = f" {skipped} private events weren't copied." if skipped else ""
+                flash(request, f"Copied to your calendars.{note}", "success")
+                return Redirect(services.calendar_url(new) + "/edit")
+            else:
+                raise NotFoundException()
+    except services.InputError as exc:
+        flash(request, str(exc), "error")
+    return Redirect(_back(request, fallback))
+
+
+@post("/calendars/add", guards=[require_login], sync_to_thread=True)
+def calendar_add(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
+    """The "Add" form on event cards: one event into the calendar picked next to it."""
+    try:
+        cid = int(data.get("calendar_id", ""))
+        with db.connect() as conn:
+            c = services.owned_calendar(conn, user, cid)
+            n = services.add_calendar_events(conn, user, cid, _ids(data))
+        flash(request, f"Added to “{c['title']}”." if n else "Already in that calendar.", "success")
+    except (ValueError, services.InputError) as exc:
+        flash(
+            request,
+            str(exc) if isinstance(exc, services.InputError) else "Pick a calendar.",
+            "error",
+        )
+    return Redirect(_back(request, "/my/calendars"))
+
+
+def _ids(data: dict) -> list[int]:
+    out = []
+    for part in (data.get("event_id") or data.get("ids") or "").replace(",", " ").split():
+        if part.isdigit() and len(part) < 18:
+            out.append(int(part))
+    return out
+
+
+# ---------------------------------------------------------------------- profiles
+
+
+@get("/user/{acct:str}", sync_to_thread=True)
+def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath[str]) -> Template:
+    with db.read() as conn:
+        owner = services.get_user_by_acct(conn, acct)
+        if not owner or owner["banned"]:
+            raise NotFoundException()
+        mine = bool(user) and (user["id"] == owner["id"] or services.is_admin(user))
+        rows = services.user_calendars(conn, owner["id"], listed_only=not mine)
+        if mine:
+            rows = [c for c in rows if c["is_public"] or user["id"] == owner["id"]]
+        covers = services.cover_events(conn, [c["id"] for c in rows])
+    return render(
+        request, "profile.html.jinja", user=user, owner=owner, calendars=rows, covers=covers,
+        noindex=not rows,
+    )  # fmt: skip
+
+
+# -------------------------------------------------------------------- static-ish
+
+
+@get("/about", sync_to_thread=False)
+def about(request: Request) -> Template:
+    return render(request, "about.html.jinja", user=_peek(request), tags=services.TAGS)
+
+
+@get("/terms", sync_to_thread=False)
+def terms(request: Request) -> Template:
+    from ..config import TERMS_UPDATED
+
+    return render(request, "terms.html.jinja", user=_peek(request), terms_updated=TERMS_UPDATED)
+
+
+def _peek(request: Request) -> dict | None:
+    from ..web import current_user
+
+    return current_user(request)
+
+
+@get("/claims", sync_to_thread=False)
+def claims_form(request: Request, target: FromQuery[str] = "") -> Template:
+    return render(
+        request, "claims.html.jinja", user=_peek(request), form={"target_url": target}, error=None
+    )
+
+
+@post("/claims", middleware=write_rate_limit, sync_to_thread=True)
+def claims_submit(
+    request: Request, user: NamedDependency[dict | None], data: Form
+) -> Response | Template:
+    from ..web import client_ip
+
+    try:
+        with db.connect() as conn:
+            services.submit_claim(conn, data, client_ip(request), user)
+    except services.InputError as exc:
+        return render(
+            request, "claims.html.jinja", status_code=400, user=user, form=data, error=str(exc)
+        )
+    return render(request, "claims_thanks.html.jinja", user=user)
+
+
+router = Router(
+    path="/",
+    route_handlers=[
+        index, today_redirect, month_page, library, event_new, event_create, event_page,
+        event_edit, event_update, event_action, calendars, my_calendars, calendar_create,
+        official_page, calendar_page, official_edit, calendar_edit, calendar_add,
+        calendar_action, profile,
+        about, terms, claims_form, claims_submit, day_page,
+    ],
+)  # fmt: skip

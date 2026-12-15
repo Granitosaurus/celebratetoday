@@ -1,0 +1,104 @@
+{# One event as a card. `liked`, `my_calendars`, `in_calendar` come from the page context. #}
+{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false) -%}
+<article class="event-card flex gap-3" id="event-{{ e.id }}">
+  <div class="emoji-xl w-12 text-center shrink-0" title="Key emoji">{{ e.shown_emoji or e.emoji or '·' }}</div>
+  <div class="min-w-0 flex-1">
+    <h3 class="font-bold leading-tight"><a class="link link-hover" href="{{ event_url(e) }}">{{ e.name }}</a></h3>
+    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-base-content/70">
+      {% if show_date %}<a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_names[e.month - 1][:3] }} {{ e.day }}</a>{% endif %}
+      <span class="badge badge-ghost badge-sm" title="{{ countries[e.scope] if countries else e.scope }}">{{ e.scope }}</span>
+      {% if e.year %}<span class="badge badge-ghost badge-sm">{{ e.year }} only</span>{% endif %}
+      {% if not e.emoji %}<span class="badge badge-warning badge-sm">needs an emoji</span>{% endif %}
+      {{ status_badge(e) }}
+      {% for t in e.tags.split() %}<a class="tag-chip" href="/events?tag={{ t }}">{{ t }}</a>{% endfor %}
+    </div>
+    {% if e.description %}<p class="text-sm mt-1.5 text-base-content/80">{{ e.description }}</p>{% endif %}
+    <div class="mt-2 flex flex-wrap items-center gap-2">
+      {{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}
+      {% if user and my_calendars %}
+      <form method="post" action="/calendars/0/add" class="join" data-add-form>
+        {{ csrf_input | safe }}
+        <input type="hidden" name="event_id" value="{{ e.id }}" />
+        <select name="calendar_id" class="select select-xs join-item w-36" aria-label="Calendar" data-calendar-select>
+          {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}
+        </select>
+        <button class="btn btn-xs join-item btn-outline">Add</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro status_badge(e) -%}
+{% if e.hidden %}<span class="badge badge-error badge-sm">taken down</span>
+{% elif e.status == 'pending' %}<span class="badge badge-warning badge-sm">in review</span>
+{% elif e.status == 'rejected' %}<span class="badge badge-ghost badge-sm" title="{{ e.review_note }}">not accepted</span>
+{% elif e.status == 'private' %}<span class="badge badge-ghost badge-sm">private</span>{% endif %}
+{%- endmacro %}
+
+{# A like toggle. Anonymous visitors get a link to log in; owners just see the count. #}
+{% macro like_button(url, liked, count, user, owner_id) -%}
+{% if user and user.id != owner_id %}
+<button type="button" class="btn btn-xs btn-ghost px-1 gap-1 h-6 min-h-0" data-like="{{ url }}" aria-pressed="{{ 'true' if liked else 'false' }}" title="Like">
+  <span data-like-heart aria-hidden="true">{{ '♥' if liked else '♡' }}</span><span data-like-count>{{ count }}</span>
+</button>
+{% elif not user %}
+<a class="btn btn-xs btn-ghost px-1 gap-1 h-6 min-h-0" href="/auth/login?next={{ path }}" title="Log in to like"><span aria-hidden="true">♡</span>{{ count }}</a>
+{% else %}
+<span class="text-xs text-base-content/60" title="Likes">♥ {{ count }}</span>
+{% endif %}
+{%- endmacro %}
+
+{% macro calendar_card(c, covers, liked=none) -%}
+<a href="{{ calendar_url(c) }}" class="panel cal-card block peel">
+  <div class="cal-top flex justify-between"><span class="truncate">{{ c.emoji }} {{ c.title }}</span><span class="font-normal opacity-80">{{ c.event_count }}</span></div>
+  <div class="cal-emoji">{% for m in covers.get(c.id, []) %}<span>{{ m }}</span>{% else %}<span class="opacity-60 text-sm">empty for now</span>{% endfor %}</div>
+  <div class="px-3 pb-2 text-xs text-base-content/70 flex justify-between">
+    <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}official{% endif %}</span><span>♥ {{ c.likes }}</span>
+  </div>
+</a>
+{%- endmacro %}
+
+{# Where a calendar shows up, for its owner: private, link only, listing in review/declined, listed. #}
+{% macro calendar_badge(c) -%}
+{% if not c.is_public %}<span class="badge badge-ghost badge-sm">private</span>
+{% elif c.listing == 'listed' %}<span class="badge badge-success badge-sm">listed</span>
+{% elif c.listing == 'pending' %}<span class="badge badge-warning badge-sm">listing in review</span>
+{% elif c.listing == 'rejected' %}<span class="badge badge-info badge-sm" title="{{ c.listing_note }}">link only · declined</span>
+{% else %}<span class="badge badge-info badge-sm">link only</span>{% endif %}
+{%- if c.hidden %}<span class="badge badge-error badge-sm ml-1">hidden by admin</span>{% endif %}
+{%- endmacro %}
+
+{# The private / link only / listed choice, on the new-calendar form and in calendar settings. #}
+{% macro visibility_picker(current, c=none) -%}
+<fieldset class="space-y-2">
+  <legend class="text-sm font-semibold mb-1">Who can see it</legend>
+  {% for key, title, desc in [
+    ('private', 'Private', 'Only you.'),
+    ('unlisted', 'Public, link only', 'Anyone with the link can see it and load it on a watch, your own private events included. Not in the calendar directory, your profile or search engines.'),
+    ('listed', 'Public and listed', 'Also in the directory and on your profile, after an admin checks it. The link works right away.'),
+  ] %}
+  <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer">
+    <input type="radio" name="visibility" value="{{ key }}" class="radio radio-sm radio-primary mt-0.5" {{ 'checked' if key == current }} />
+    <span class="text-sm"><strong>{{ title }}</strong>: {{ desc }}
+      {% if key == 'listed' and c %}
+        {% if c.is_public and c.listing == 'pending' %}<span class="block mt-1 text-warning">Waiting for an admin.</span>
+        {% elif c.is_public and c.listing == 'listed' %}<span class="block mt-1 text-success">Approved. Adding your own events that aren't in the library sends it back for a look.</span>
+        {% elif c.listing == 'rejected' %}<span class="block mt-1 text-base-content/70">An admin declined the last request{% if c.listing_note %}: “{{ c.listing_note }}”{% endif %}. Pick this again to ask once more.</span>{% endif %}
+      {% endif %}</span>
+  </label>
+  {% endfor %}
+</fieldset>
+{%- endmacro %}
+
+{% macro emoji_field(value, name='emoji', required=true) -%}
+<div class="flex gap-3 items-end" data-emoji-editor>
+  <label class="floating-label flex-1">
+    <span>Key emoji</span>
+    <input name="{{ name }}" class="input w-full" {{ 'required' if required }} maxlength="16" placeholder="🧁 type a name to search" value="{{ value or '' }}" list="emoji-options-{{ name }}" data-emoji-input autocomplete="off" />
+  </label>
+  <span class="emoji-xl w-14 text-center" data-emoji-preview aria-hidden="true">{{ value or '·' }}</span>
+  <datalist id="emoji-options-{{ name }}"></datalist>
+</div>
+{%- endmacro %}

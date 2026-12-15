@@ -1,0 +1,144 @@
+# Implementation notes
+
+Why things are the way they are. First iteration: 2026-12-15. This is the rebase of the
+2026-09 prototype (`~/projects/pebble-celebrate-today/web`, itself a giveaway.quest copy)
+onto the sticker.homes skeleton: same deployment (public GitHub, stork pulls tags), same
+login (Mastodon + Bluesky), same moderation model.
+
+## Vocabulary
+
+| Term | Is | sticker.homes equivalent |
+|---|---|---|
+| **event** | one named observance with a key emoji, date, scope, tags | sticker |
+| **day** | an `mm-dd` page (Feb 29 included) listing its events | - |
+| **calendar** | a collection of events; what a watch loads as JSON | home |
+
+Use these words in UI, code and docs. ("entry", "dataset", "set" were the prototype's.)
+
+## Decisions taken with the owner
+
+- **New public repo, web only** (2026-12-15). The old monorepo had `web/` and `watchapp/`;
+  the watch app stays in `pebble-celebrate-today` and will fetch calendars from this site.
+  stork pulls anonymously, so the repo must be public (AGPL-3.0, like sticker.homes).
+- **No scrapers in the repo.** The dataset (`seed/events.json`, 2,579 events from
+  thereisadayforthat + the UN list) is the source of truth now; `ct import` loads it.
+  `ct export` writes it back out after cleanup.
+- **LLM cleanup is offline and reviewed**: `scripts/enrich.py` asks `claude -p` for tags +
+  emoji in batches of whole days and writes JSON files; `ct enrich` dry-runs them and
+  `--apply` writes. See "Tags and emoji".
+
+## Events and visibility
+
+- `events.status`: `private` (owner only) -> `pending` (submitted) -> `public` (admin
+  approved) or `rejected`. `hidden` is an admin takedown. Same lifecycle as stickers.
+- `owner_id` is NULL for the curated seed. Seed events are `public` from the start.
+- **Editing an approved event** as its owner sends it back to `pending` (the library stays
+  checked); admins' edits don't.
+- **Dedupe key**: (lower(name), month, day, year). Library events collide only with library
+  events; a private one only with the same owner's own (`find_duplicate`), so a private
+  "Christmas" can sit beside the public one. Approving a duplicate is refused.
+- **Floating days** (US Labor Day) are one event per year with `year` set; `NULL` = every
+  year. Day pages show `year IS NULL OR year = ?`; exports include this and next year.
+- **Public calendars show everything in them**, the owner's unreviewed private events
+  included (`can_view_event` encodes this), as with sticker.homes' homes. Cloning skips
+  events the cloner can't use, so private events don't spread.
+- **Visibility of a calendar** is private / unlisted (public link) / listed. Listing needs
+  admin approval (`calendars.listing`: unlisted|pending|listed|rejected). Adding the owner's
+  own non-library events to a *listed* calendar sends it back to `pending`. Directories
+  (`/calendars`, profiles, sitemap) filter on `services.LISTED_SQL`; new directory queries
+  must use it too. Unlisted/private pages send `noindex`.
+- **The Official calendar** (`owner_id NULL`, slug `official`) is built by
+  `ct official`: every library event with an emoji, minus the `faith|military|politics` tags
+  and a coarse name regex (`EXCLUDE_FROM_OFFICIAL_*`). Those events stay in the library and
+  on day pages, and anyone can add them to their own calendars. Admins edit it like any
+  calendar.
+- Likes replace the prototype's votes. They rank events on day pages.
+
+## Tags and emoji
+
+- Tags are a **fixed vocabulary** (`services.TAGS`, ~40 keys) so browsing stays tidy;
+  `clean_tags` drops anything else and caps at 6. Stored space-separated in `events.tags`,
+  matched with `' ' || tags || ' ' LIKE '% t %'` and indexed by the FTS table.
+- **One key emoji per event**, stored as the character. `emoji.normalize` reduces whatever
+  is pasted to one base codepoint and rejects it unless it's in the Pebble firmware's
+  allow-list (`emoji_allowlist.json`, 1,393 codepoints since PebbleOS v4.33.0, generated from
+  the firmware's `emoji_test.c` by `scripts/gen_emoji.py`). Flags are refused (all render as
+  one generic flag). Regenerate when the firmware grows.
+- A calendar may **override** an event's emoji (`calendar_events.emoji`), so two calendars
+  can disagree and a user can make days unique inside their own set. The export applies it.
+- Imported events may have no emoji ("needs an emoji" is a visible task); user-created
+  ones must. The Official calendar skips emoji-less events.
+- Uniqueness: the firmware has ~1,300 glyphs for ~2,500 events, so global uniqueness is
+  impossible. The enrichment prompt makes emoji unique **within a day**, which is what the
+  watch shows.
+
+## Export format (`/api/calendars/<id>/export.json`)
+
+```json
+{"v": 2, "calendar": "official", "name": "Official",
+ "days": {"07-20": [{"n": "International Chess Day", "e": "♟", "s": "WW"}]}}
+```
+
+Short keys because it lands in phone `localStorage`. `y` = year (floating days), `d` =
+description (only with `?full=1`). `?year=` picks the year (default: current). The body has
+no timestamp so the ETag is stable until the data changes; `If-None-Match` gets a 304.
+Anyone who can see the calendar can fetch it; a private one is 404 for others.
+
+## Web (inherited from sticker.homes)
+
+- Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus
+  `blob:` in img-src for local upload previews. Everything interactive is in
+  `static/app.js` (data-attributes) and `static/editor.js`.
+- Litestar gotchas hit here: a query param named `scope` collides with the
+  reserved ASGI `scope` kwarg (the library uses `?tab=mine`). Path params need
+  `FromPath[...]` and JSON bodies `Annotated[..., Body()]`, or Litestar emits a
+  deprecation warning (the tests run with `-W error::DeprecationWarning`).
+  `TestClient.set_session_data({})` *merges*, so it doesn't log out; tests use
+  `logout()` (sets `user_id` to None).
+- `request_max_body_size` is 1 MB, raised to (max_upload_mb × 20 files + 1) MB
+  on the two upload routes only.
+- Database: `db.connect()` holds the single write lock for its whole block, so
+  no network, image decoding or rendering inside it; read-only work uses
+  `db.read()`.
+- Requests to other servers go through `outbound.request` (total deadline, byte
+  cap, no compression), never bare `httpx`.
+- A built PDF keeps its images, so visitors only get it while every one is still
+  in the home and usable (`services.export_is_shareable`).
+- Admin routes 404 for non-admins (guard), so the area isn't advertised.
+
+
+## Bluesky login (atproto OAuth, `bluesky.py`)
+
+- Public client, scope `atproto` only. The profile is read without the token from
+  Bluesky's public API, so we never need more. A confidential client would only
+  buy long sessions, which we don't keep.
+- No library: the Python atproto OAuth packages were at 0.1.0. PAR, PKCE and DPoP
+  are a few functions on `cryptography`. `dnspython` is for handle TXT records.
+- The client id is `<base_url>/oauth/client-metadata.json`, fetched by the user's
+  server. Cloudflare must not challenge that path.
+- `users.instance` is `atproto` and `remote_id` the DID, so a handle change or a
+  server move keeps the account. The handle is refreshed at each login only.
+- Handle -> DID -> DID document is checked both ways before redirecting, and the
+  token's `sub` must be that DID. Every request is pinned to a checked public IP
+  (`outbound.public_request`).
+- No account linking: Mastodon and Bluesky logins are separate users.
+
+
+## Operator traffic stats
+
+- `webstats.py` (same module as giveaway.quest): an ASGI wrapper around `app.asgi_handler`
+  (app-level `middleware=` is per matched route and would miss 404s) counts requests per minute,
+  per route template, per client IP (hourly) and distinct IPs per day, then writes `stats.json`
+  every 15 s to `CT_STATS_DIR` (compose bind-mounts `/var/lib/roost-drop/celebratetoday.app`). The
+  host's roost-agent republishes it; roost keeps per-IP rows 14 days. User-Agent is only classed.
+- `/img/` hits served from Cloudflare's edge never reach the app, so they aren't counted.
+- On stork, once: `mkdir /var/lib/roost-drop/celebratetoday.app && podman unshare chown 10001:10001
+  /var/lib/roost-drop/celebratetoday.app` (check the container uid in the Dockerfile first).
+
+## Follow-ups
+
+- Pebble watch app: read `/api/calendars/<id>/export.json`, show emoji from the system font
+  (see PLAN.md in `~/projects/pebble-celebrate-today`). A `/pebble/config` page is not built.
+- Deploy: stork units, compose, `PROJECTS.md` in /etc/nixos (the old celebratetoday units there
+  are dormant; reuse the sticker.homes recipe).
+- Edit suggestions on public events (v1: owner/admin edit, everyone else submits their own).

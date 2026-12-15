@@ -1,0 +1,17 @@
+{% extends "base.html.jinja" %}
+{% from "_macros.html.jinja" import calendar_card with context %}
+{% block title %}Calendars · {{ site_name }}{% endblock %}
+{% block content %}
+<header class="flex flex-wrap items-center gap-3 mb-5">
+  <h1 class="font-display text-3xl flex-1">Calendars</h1>
+  <form method="get"><select name="sort" class="select select-sm" data-autosubmit aria-label="Sort">
+    {% for k, n in [('likes','Most liked'),('newest','Newest'),('events','Most events')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}</select></form>
+  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/my/calendars">Make your own</a>{% endif %}
+</header>
+<p class="text-sm text-base-content/70 mb-5">A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  {% if official %}{{ calendar_card(official, {official.id: []}) }}{% endif %}
+  {% for c in calendars %}{{ calendar_card(c, covers) }}{% else %}
+  <div class="panel p-6 sm:col-span-2">No listed calendars yet. Publish yours with “Public and listed”.</div>{% endfor %}
+</div>
+{% endblock %}

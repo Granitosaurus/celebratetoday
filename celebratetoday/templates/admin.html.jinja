@@ -1,0 +1,108 @@
+{% extends "base.html.jinja" %}
+{% block title %}Admin · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-4xl mb-4">Admin</h1>
+<div class="stats stats-vertical sm:stats-horizontal panel w-full mb-8 overflow-x-auto">
+  {% for k, label in [('users','Users'),('events','Events'),('public','In library'),('pending','Pending'),('untagged','Untagged'),('no_emoji','No emoji'),('calendars','Calendars'),('pending_listings','Listings to review'),('open_claims','Open claims')] %}
+  <div class="stat py-3"><div class="stat-title">{{ label }}</div><div class="stat-value text-2xl">{{ stats[k] }}</div></div>
+  {% endfor %}
+</div>
+
+<section class="mb-10">
+  <h2 class="font-display text-2xl mb-3">Library review queue</h2>
+  {% if queue %}
+  <form id="bulkreview" method="post" action="/admin/review" class="panel p-3 mb-4 flex flex-wrap gap-2 items-center">
+    {{ csrf_input | safe }}
+    <input name="note" maxlength="300" class="input input-sm flex-1 min-w-48" placeholder="Note for rejected events" />
+    <button name="decision" value="approve" class="btn btn-sm btn-success">Approve ticked</button>
+    <button name="decision" value="reject" class="btn btn-sm btn-error btn-outline">Reject ticked</button>
+  </form>
+  <div class="grid sm:grid-cols-2 gap-3">
+    {% for e in queue %}
+    <div class="event-card flex gap-3">
+      <input type="checkbox" form="bulkreview" name="event_{{ e.id }}" class="checkbox checkbox-sm mt-1" aria-label="Select {{ e.name }}" />
+      <div class="emoji-xl w-12 text-center">{{ e.emoji }}</div>
+      <div class="min-w-0 flex-1 text-sm">
+        <a class="font-bold link link-hover" href="{{ event_url(e) }}">{{ e.name }}</a>
+        <div class="text-xs text-base-content/70">{{ e.month }}/{{ e.day }}{% if e.year %}/{{ e.year }}{% endif %} · {{ e.scope }} · by @{{ e.owner_acct }} · {{ e.submitted_at | human }}</div>
+        {% if e.tags %}<div class="text-xs">{{ e.tags }}</div>{% endif %}
+        {% if e.description %}<div class="text-xs mt-1">{{ e.description }}</div>{% endif %}
+        {% if e.url %}<div class="text-xs truncate"><a class="link" href="{{ e.url }}" rel="noopener noreferrer nofollow">{{ e.url }}</a></div>{% endif %}
+        <div class="mt-1"><a class="link text-xs" href="{{ event_url(e) }}/edit">Fix tags / emoji</a></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="text-base-content/70">Nothing waiting. ✨</p>{% endif %}
+</section>
+
+<section id="listings" class="mb-10">
+  <h2 class="font-display text-2xl mb-1">Calendar listing requests</h2>
+  <p class="text-sm text-base-content/70 mb-3">Public calendars asking to be shown in the directory, on profiles and in the sitemap. Their link already works. Check the owner's own events below: they never went through library review.</p>
+  {% if listings %}
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for c in listings %}
+    {% set u = unreviewed.get(c.id, {'items': [], 'count': 0}) %}
+    <div class="panel p-4 space-y-2">
+      <a class="font-semibold link block truncate" href="{{ calendar_url(c) }}" target="_blank" rel="noopener">{{ c.emoji }} {{ c.title }}</a>
+      <div class="text-xs text-base-content/70">by @{{ c.owner_acct }} · {{ c.event_count }} events · asked {{ c.listing_requested_at | human }}</div>
+      {% if c.blurb %}<div class="text-xs">{{ c.blurb }}</div>{% endif %}
+      {% if u.count %}
+      <div class="text-xs font-semibold text-warning">{{ u.count }} not in the library{% if u.count > u['items'] | length %} (first {{ u['items'] | length }} shown){% endif %}</div>
+      <ul class="text-xs space-y-0.5">{% for it in u['items'] %}<li>{{ it.emoji }} <a class="link" href="/e/{{ it.slug }}" target="_blank" rel="noopener">{{ it.name }}</a> <span class="opacity-60">({{ it.status }})</span></li>{% endfor %}</ul>
+      {% else %}
+      <div class="text-xs text-success">Every event is from the library.</div>
+      <div class="text-lg">{% for m in covers.get(c.id, []) %}{{ m }}{% endfor %}</div>
+      {% endif %}
+      <form method="post" action="/admin/listings/{{ c.id }}" class="space-y-2">
+        {{ csrf_input | safe }}
+        <input name="note" maxlength="300" class="input input-sm w-full" placeholder="Note to the owner (shown if declined)" />
+        <div class="flex gap-2">
+          <button name="decision" value="approve" class="btn btn-sm btn-success flex-1">List it</button>
+          <button name="decision" value="reject" class="btn btn-sm btn-error btn-outline flex-1">Decline</button>
+        </div>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}<p class="text-base-content/70">No calendars waiting. ✨</p>{% endif %}
+</section>
+
+<section id="claims">
+  <div class="flex items-center gap-3 mb-3">
+    <h2 class="font-display text-2xl">Claims</h2>
+    <div class="join">
+      {% for f in ['open', 'resolved', 'dismissed', 'all'] %}
+      <a class="join-item btn btn-xs {{ 'btn-active' if claims_filter == f }}" href="/admin?claims={{ f }}#claims">{{ f }}</a>
+      {% endfor %}
+    </div>
+  </div>
+  {% for c in claims %}
+  <details class="panel p-4 mb-3" {{ 'open' if c.status == 'open' and loop.index <= 3 }}>
+    <summary class="cursor-pointer flex flex-wrap gap-2 items-center">
+      <span class="badge {{ 'badge-warning' if c.status == 'open' else 'badge-ghost' }}">{{ c.status }}</span>
+      <span class="badge badge-outline">{{ claim_kinds[c.kind] }}</span>
+      <span class="font-semibold">#{{ c.id }} {{ c.name }}</span>
+      <span class="text-xs text-base-content/60">{{ c.created_at | human }}</span>
+    </summary>
+    <dl class="grid sm:grid-cols-[10rem_1fr] gap-x-4 gap-y-1 text-sm mt-3">
+      <dt class="font-semibold">Email</dt><dd><a class="link" href="mailto:{{ c.email }}">{{ c.email }}</a></dd>
+      {% if c.organization %}<dt class="font-semibold">On behalf of</dt><dd>{{ c.organization }}</dd>{% endif %}
+      <dt class="font-semibold">Page</dt><dd class="break-all">{% if c.target_url.startswith(base_url) %}<a class="link" href="{{ c.target_url }}">{{ c.target_url }}</a>{% else %}{{ c.target_url }}{% endif %}</dd>
+      {% if c.original_url %}<dt class="font-semibold">Original</dt><dd class="break-all">{{ c.original_url }}</dd>{% endif %}
+      <dt class="font-semibold">Good-faith statement</dt><dd>{{ 'yes' if c.good_faith else 'no' }}</dd>
+      <dt class="font-semibold">Details</dt><dd class="whitespace-pre-line">{{ c.description }}</dd>
+      {% if c.admin_note %}<dt class="font-semibold">Admin note</dt><dd>{{ c.admin_note }}</dd>{% endif %}
+    </dl>
+    <form method="post" action="/admin/claims/{{ c.id }}" class="flex flex-wrap gap-2 mt-3">
+      {{ csrf_input | safe }}
+      <input name="note" value="{{ c.admin_note }}" maxlength="1000" class="input input-sm flex-1 min-w-48" placeholder="What was done" />
+      <button name="status" value="resolved" class="btn btn-sm btn-success">Resolved</button>
+      <button name="status" value="dismissed" class="btn btn-sm">Dismiss</button>
+      {% if c.status != 'open' %}<button name="status" value="open" class="btn btn-sm btn-ghost">Reopen</button>{% endif %}
+    </form>
+    <p class="text-xs text-base-content/60 mt-2">To take content down: use “Take down” on the event page, or <code>ct events hide &lt;id&gt;</code> / <code>ct calendar hide &lt;id&gt;</code>.</p>
+  </details>
+  {% else %}<p class="text-base-content/70">No {{ claims_filter if claims_filter != 'all' else '' }} claims.</p>{% endfor %}
+</section>
+{% endblock %}

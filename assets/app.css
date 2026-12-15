@@ -1,0 +1,150 @@
+/* celebratetoday.app stylesheet: Tailwind v4 + daisyUI, built by `build-css`.
+   source(none) + explicit @source, same reasoning as giveaway.quest: the
+   build runs from different working directories in dev and in Docker. */
+@import "tailwindcss" source(none);
+@plugin "./vendor/daisyui.mjs" {
+  themes: false;
+}
+
+/* Light: cream sticker-paper, tomato + teal + sunny accents, chunky radii. */
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "celebrate";
+  default: true;
+  prefersdark: false;
+  color-scheme: "light";
+  --color-base-100: oklch(98.5% 0.012 85);
+  --color-base-200: oklch(95.5% 0.022 85);
+  --color-base-300: oklch(90% 0.03 80);
+  --color-base-content: oklch(27% 0.04 265);
+  --color-primary: oklch(64% 0.19 32);
+  --color-primary-content: oklch(98% 0.01 60);
+  --color-secondary: oklch(62% 0.11 190);
+  --color-secondary-content: oklch(98% 0.01 190);
+  --color-accent: oklch(85% 0.16 90);
+  --color-accent-content: oklch(30% 0.06 70);
+  --color-neutral: oklch(30% 0.04 265);
+  --color-neutral-content: oklch(96% 0.01 85);
+  --color-info: oklch(62% 0.13 245);
+  --color-info-content: oklch(98% 0.01 245);
+  --color-success: oklch(62% 0.14 150);
+  --color-success-content: oklch(98% 0.01 150);
+  --color-warning: oklch(78% 0.15 70);
+  --color-warning-content: oklch(28% 0.05 70);
+  --color-error: oklch(58% 0.2 25);
+  --color-error-content: oklch(98% 0.01 25);
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Dark: night-sky ink with the confetti glowing on it. */
+@plugin "./vendor/daisyui-theme.mjs" {
+  name: "celebratedark";
+  default: false;
+  prefersdark: true;
+  color-scheme: "dark";
+  --color-base-100: oklch(25% 0.035 275);
+  --color-base-200: oklch(21% 0.032 275);
+  --color-base-300: oklch(17% 0.028 275);
+  --color-base-content: oklch(93% 0.015 85);
+  --color-primary: oklch(72% 0.17 32);
+  --color-primary-content: oklch(20% 0.04 30);
+  --color-secondary: oklch(74% 0.11 190);
+  --color-secondary-content: oklch(18% 0.03 190);
+  --color-accent: oklch(86% 0.15 90);
+  --color-accent-content: oklch(25% 0.05 70);
+  --color-neutral: oklch(32% 0.04 275);
+  --color-neutral-content: oklch(92% 0.015 85);
+  --color-info: oklch(72% 0.12 245);
+  --color-info-content: oklch(18% 0.03 245);
+  --color-success: oklch(74% 0.14 150);
+  --color-success-content: oklch(18% 0.03 150);
+  --color-warning: oklch(82% 0.14 75);
+  --color-warning-content: oklch(22% 0.04 75);
+  --color-error: oklch(68% 0.19 25);
+  --color-error-content: oklch(16% 0.03 25);
+  --radius-selector: 1rem;
+  --radius-field: 0.75rem;
+  --radius-box: 1.25rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 2px;
+  --depth: 1;
+  --noise: 0;
+}
+
+@source "../celebratetoday/templates";
+
+/* ------------------------------------------------------------- base */
+
+body {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Quicksand",
+    system-ui, sans-serif;
+  /* confetti dots */
+  background-image: radial-gradient(color-mix(in oklch, var(--color-base-content) 9%, transparent) 1px,
+      transparent 1.2px);
+  background-size: 18px 18px;
+}
+.font-display {
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.fieldset, .fieldset > *, .floating-label { min-width: 0; }
+.input, .textarea, .select { min-width: 0; }
+
+/* Chunky "sticker" panel: hard offset shadow like a sticker lifting off. */
+.panel {
+  background: var(--color-base-100);
+  border: 2px solid var(--color-base-content);
+  border-radius: var(--radius-box);
+  box-shadow: 4px 4px 0 var(--color-base-content);
+}
+.btn-pop {
+  border: 2px solid var(--color-base-content) !important;
+  box-shadow: 3px 3px 0 var(--color-base-content);
+  transition: transform 0.08s, box-shadow 0.08s;
+}
+.btn-pop:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-base-content); }
+.btn-pop:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-base-content); }
+
+/* ------------------------------------------------------------- days and events */
+
+/* The big key emoji of an event. Noto Emoji-like sizing; the watch draws it monochrome. */
+.emoji-xl { font-size: 2.25rem; line-height: 1; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.emoji-md { font-size: 1.6rem; line-height: 1; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+
+.event-card {
+  position: relative;
+  background: var(--color-base-100);
+  border: 2px solid color-mix(in oklch, var(--color-base-content) 18%, transparent);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  transition: border-color 0.1s;
+}
+.event-card:hover { border-color: var(--color-base-content); }
+
+.day-cell {
+  display: flex; flex-direction: column; gap: 0.25rem;
+  min-height: 4.5rem; padding: 0.4rem 0.5rem;
+  border: 2px solid color-mix(in oklch, var(--color-base-content) 15%, transparent);
+  border-radius: 0.75rem; background: var(--color-base-100);
+}
+.day-cell:hover { border-color: var(--color-base-content); }
+.day-cell.today { border-color: var(--color-primary); background: color-mix(in oklch, var(--color-primary) 10%, var(--color-base-100)); }
+
+/* A calendar card: a "tear-off" header with its key emoji underneath. */
+.cal-card { overflow: hidden; }
+.cal-card .cal-top {
+  background: var(--color-primary); color: var(--color-primary-content);
+  padding: 0.35rem 0.8rem; font-weight: 800; letter-spacing: 0.02em;
+}
+.cal-card .cal-emoji { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.75rem; min-height: 4rem; font-size: 1.5rem; }
+
+.tag-chip { border: 1.5px solid color-mix(in oklch, var(--color-base-content) 25%, transparent); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; }
+.tag-chip:hover, .tag-chip.on { background: var(--color-base-content); color: var(--color-base-100); }

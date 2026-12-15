@@ -1,0 +1,1234 @@
+"""Domain logic. Every function takes an open connection first; handlers stay thin.
+
+Vocabulary: an *event* is one observance on a day of the year, with a key emoji;
+a *day* is an mm-dd page listing its events; a *calendar* collects events and is what
+a watch loads (`export_payload`).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import re
+import sqlite3
+from dataclasses import replace
+from datetime import timedelta
+from pathlib import Path
+
+from . import bluesky, dates, db, emoji, mastodon
+from .config import settings
+from .slugs import private_slug, slugify, unique_slug
+
+# ----------------------------------------------------------------------- users
+
+
+def upsert_user(conn: sqlite3.Connection, instance: str, account: mastodon.RemoteAccount) -> dict:
+    """Create or refresh a user from their profile. The OAuth token is deliberately not kept."""
+    ts = db.iso(db.now())
+    # Mastodon: user@server. Bluesky: the handle, which is already a domain name.
+    acct = account.username if instance == bluesky.INSTANCE else f"{account.username}@{instance}"
+    acct = acct.lower()
+    # The acct is unique: a stale row that held this name (the account was renamed
+    # or deleted and re-registered) gives it up.
+    conn.execute(
+        "UPDATE users SET acct = acct || '~' || id"
+        " WHERE acct = ? AND NOT (instance = ? AND remote_id = ?)",
+        (acct, instance, account.remote_id),
+    )
+    if account.partial:
+        known = conn.execute(
+            "SELECT display_name, avatar_url, account_created_at FROM users"
+            " WHERE instance = ? AND remote_id = ?",
+            (instance, account.remote_id),
+        ).fetchone()
+        if known:
+            account = replace(
+                account,
+                display_name=known["display_name"],
+                avatar_url=known["avatar_url"],
+                created_at=known["account_created_at"],
+            )
+    conn.execute(
+        """INSERT INTO users (instance, remote_id, acct, username, display_name, avatar_url,
+                              profile_url, account_created_at, created_at, last_login_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(instance, remote_id) DO UPDATE SET
+             acct=excluded.acct, username=excluded.username, display_name=excluded.display_name,
+             avatar_url=excluded.avatar_url, profile_url=excluded.profile_url,
+             account_created_at=excluded.account_created_at,
+             last_login_at=excluded.last_login_at""",
+        (
+            instance,
+            account.remote_id,
+            acct,
+            account.username,
+            account.display_name,
+            account.avatar_url,
+            account.profile_url,
+            account.created_at,
+            ts,
+            ts,
+        ),
+    )
+    return conn.execute(
+        "SELECT * FROM users WHERE instance = ? AND remote_id = ?", (instance, account.remote_id)
+    ).fetchone()
+
+
+def get_user(conn: sqlite3.Connection, user_id: int) -> dict | None:
+    return conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
+
+
+def get_user_by_acct(conn: sqlite3.Connection, acct: str) -> dict | None:
+    acct = acct.strip().lstrip("@").lower()
+    return conn.execute("SELECT * FROM users WHERE acct = ?", (acct,)).fetchone()
+
+
+def is_admin(user: dict | None) -> bool:
+    return bool(user) and bool(user["is_admin"]) and not user["banned"]
+
+
+def set_admin(conn: sqlite3.Connection, acct: str, on: bool) -> dict | None:
+    user = get_user_by_acct(conn, acct)
+    if user:
+        conn.execute("UPDATE users SET is_admin = ? WHERE id = ?", (int(on), user["id"]))
+    return user
+
+
+def set_banned(conn: sqlite3.Connection, acct: str, on: bool) -> dict | None:
+    """Banning also takes the user's public events and calendars off the site."""
+    user = get_user_by_acct(conn, acct)
+    if user:
+        conn.execute("UPDATE users SET banned = ? WHERE id = ?", (int(on), user["id"]))
+    return user
+
+
+# ----------------------------------------------------------------------- shared
+
+
+class InputError(Exception):
+    """A user-facing validation error."""
+
+
+def clean_text(value: object, limit: int) -> str:
+    text = value if isinstance(value, str) else ""
+    text = "".join(c for c in text if c.isprintable() or c == " ")
+    return " ".join(text.split())[:limit]
+
+
+def clean_url(value: object) -> str:
+    url = clean_text(value, URL_MAX + 1)
+    if not url:
+        return ""
+    if not url.startswith("https://") or len(url) > URL_MAX or " " in url:
+        raise InputError("The link must be an https:// URL.")
+    return url
+
+
+# ----------------------------------------------------------------------- events
+
+EVENT_STATUSES = ("private", "pending", "public", "rejected")
+NAME_MAX = 80
+DESCRIPTION_MAX = 300
+URL_MAX = 500
+WORLDWIDE = "WW"
+COUNTRIES: dict[str, str] = json.loads((Path(__file__).parent / "countries.json").read_text())
+YEAR_MIN, YEAR_MAX = 2000, 2100
+MAX_TAGS = 6
+
+# The tag vocabulary. Events are tagged from this list only (users and the LLM cleanup
+# alike), so browsing by tag stays tidy. Add to it here; existing events keep working.
+TAGS = {
+    "food": "Food & cooking",
+    "drink": "Drinks",
+    "sweets": "Sweets & snacks",
+    "animals": "Animals & pets",
+    "plants": "Plants & gardening",
+    "nature": "Nature & outdoors",
+    "environment": "Environment & climate",
+    "weather": "Weather & seasons",
+    "space": "Space & astronomy",
+    "science": "Science & maths",
+    "tech": "Technology & internet",
+    "health": "Health & medicine",
+    "mind": "Mental health & wellbeing",
+    "fitness": "Fitness & sport",
+    "games": "Games & play",
+    "arts": "Arts & crafts",
+    "music": "Music & dance",
+    "film": "Film, TV & comics",
+    "books": "Books & writing",
+    "language": "Language & communication",
+    "history": "History & remembrance",
+    "culture": "Culture & heritage",
+    "people": "People & professions",
+    "family": "Family & friends",
+    "kids": "Children & youth",
+    "love": "Love & kindness",
+    "community": "Community & volunteering",
+    "rights": "Human rights & equality",
+    "peace": "Peace & diplomacy",
+    "education": "Education & libraries",
+    "work": "Work & business",
+    "money": "Money & economy",
+    "safety": "Safety & awareness",
+    "travel": "Travel & places",
+    "transport": "Transport & vehicles",
+    "home": "Home & household",
+    "fashion": "Fashion & beauty",
+    "humor": "Silly & fun",
+    "faith": "Faith & tradition",
+    "military": "Military & veterans",
+    "politics": "Politics & government",
+}
+
+SORTS = {
+    "likes": "likes DESC, e.name COLLATE NOCASE",
+    "newest": "e.created_at DESC, e.id DESC",
+    "name": "e.name COLLATE NOCASE",
+    "date": "e.month, e.day, likes DESC, e.name COLLATE NOCASE",
+}
+
+EVENT_SELECT = """
+SELECT e.*, u.acct AS owner_acct, u.display_name AS owner_name, u.banned AS owner_banned,
+       (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes
+FROM events e LEFT JOIN users u ON u.id = e.owner_id
+"""
+
+
+def clean_tags(value: object) -> str:
+    """Space-separated tags from the vocabulary, deduplicated, in the order given."""
+    raw = value.split() if isinstance(value, str) else value if isinstance(value, list) else []
+    seen: dict[str, None] = {}
+    for t in raw:
+        t = str(t).strip().lower()
+        if t in TAGS:
+            seen[t] = None
+    return " ".join(list(seen)[:MAX_TAGS])
+
+
+def get_event(conn: sqlite3.Connection, event_id: int) -> dict | None:
+    return conn.execute(EVENT_SELECT + " WHERE e.id = ?", (event_id,)).fetchone()
+
+
+def get_event_by_slug(conn: sqlite3.Connection, slug: str) -> dict | None:
+    return conn.execute(EVENT_SELECT + " WHERE e.slug = ?", (slug,)).fetchone()
+
+
+def event_url(event: dict) -> str:
+    return f"/e/{event['slug']}"
+
+
+def can_edit_event(event: dict | None, user: dict | None) -> bool:
+    if not event or not user:
+        return False
+    return is_admin(user) or event["owner_id"] == user["id"]
+
+
+def can_view_event(conn: sqlite3.Connection, event: dict | None, user: dict | None) -> bool:
+    """Public events to everyone; the owner's own to them and admins; and a private event
+    of a public calendar to whoever can see that calendar (like sticker.homes' homes)."""
+    if not event:
+        return False
+    if can_edit_event(event, user):
+        return True
+    if event["hidden"] or event["owner_banned"]:
+        return False
+    if event["status"] == "public":
+        return True
+    return bool(
+        conn.execute(
+            """SELECT 1 FROM calendar_events ce JOIN calendars c ON c.id = ce.calendar_id
+               LEFT JOIN users u ON u.id = c.owner_id
+               WHERE ce.event_id = ? AND c.is_public = 1 AND c.hidden = 0
+                 AND COALESCE(u.banned, 0) = 0 AND c.owner_id IS ?""",
+            (event["id"], event["owner_id"]),
+        ).fetchone()
+    )
+
+
+def can_use_event(event: dict | None, user: dict | None) -> bool:
+    """May `user` put this event into a calendar? Library events, or their own."""
+    if not event or not user or event["hidden"]:
+        return False
+    return event["status"] == "public" or event["owner_id"] == user["id"] or is_admin(user)
+
+
+def _viewer_sql(user: dict | None) -> tuple[str, dict]:
+    """WHERE fragment for the events a viewer sees in lists: the library plus their own."""
+    if user:
+        return (
+            "((e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0)"
+            " OR e.owner_id = :viewer)",
+            {"viewer": user["id"]},
+        )
+    return "(e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0)", {}
+
+
+def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool = False) -> dict:
+    """Validate the editable fields of an event from a form/JSON dict."""
+    out: dict = {}
+    cur = current or {}
+    name = clean_text(data.get("name", cur.get("name")), NAME_MAX)
+    if not name:
+        raise InputError("Give the event a name.")
+    out["name"] = name
+    picked = emoji.normalize(data.get("emoji", cur.get("emoji")))
+    if not picked and allow_blank_emoji:
+        picked = ""  # imported events may lack one: "needs an emoji" is a task on the site
+    elif not picked:
+        raise InputError(
+            "Pick an emoji the Pebble can draw: a single emoji, no flags (they all look the same)."
+        )
+    out["emoji"] = picked
+    try:
+        month, day = int(data.get("month", cur.get("month"))), int(data.get("day", cur.get("day")))
+    except (TypeError, ValueError):
+        raise InputError("Pick a date.") from None
+    if not dates.is_valid(month, day):
+        raise InputError("That isn't a real day of the year.")
+    out["month"], out["day"] = month, day
+    year = data.get("year", cur.get("year"))
+    if year in ("", None):
+        year = None
+    else:
+        try:
+            year = int(year)
+        except (TypeError, ValueError):
+            raise InputError("Year must be a number, or empty for every year.") from None
+        if not YEAR_MIN <= year <= YEAR_MAX:
+            raise InputError(f"Year must be between {YEAR_MIN} and {YEAR_MAX}.")
+    out["year"] = year
+    scope = clean_text(data.get("scope", cur.get("scope", WORLDWIDE)), 2).upper() or WORLDWIDE
+    if scope not in COUNTRIES:
+        raise InputError("Pick a country, or Worldwide.")
+    out["scope"] = scope
+    out["tags"] = clean_tags(data.get("tags", cur.get("tags", "")))
+    out["description"] = clean_text(
+        data.get("description", cur.get("description", "")), DESCRIPTION_MAX
+    )
+    out["url"] = clean_url(data.get("url", cur.get("url", "")))
+    return out
+
+
+def find_duplicate(
+    conn: sqlite3.Connection, f: dict, *, owner_id: int | None, status: str, skip: int = 0
+) -> dict | None:
+    """Library events collide with other library events; a private one only with the same
+    owner's own, so a private "Christmas" can sit beside the public one."""
+    if status == "public":
+        where, params = "status = 'public'", ()
+    else:
+        where, params = "status != 'public' AND owner_id IS ?", (owner_id,)
+    return conn.execute(
+        "SELECT id, slug, name FROM events WHERE lower(name) = lower(?) AND month = ? AND day = ?"
+        f" AND year IS ? AND id != ? AND {where}",
+        (f["name"], f["month"], f["day"], f["year"], skip, *params),
+    ).fetchone()
+
+
+def events_today(conn: sqlite3.Connection, user_id: int) -> int:
+    since = db.now().strftime("%Y-%m-%dT00:00:00Z")
+    return conn.execute(
+        "SELECT COUNT(*) AS n FROM events WHERE owner_id = ? AND created_at >= ?",
+        (user_id, since),
+    ).fetchone()["n"]
+
+
+def create_event(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    data: dict,
+    *,
+    source: str = "user",
+    status: str = "private",
+) -> dict:
+    """A new event. Users create private ones; the importer passes status='public'."""
+    f = _fields(data, allow_blank_emoji=user is None)
+    if user and not is_admin(user):
+        if events_today(conn, user["id"]) >= settings.events_per_day:
+            raise InputError("That's today's limit for new events. Come back tomorrow!")
+        n = conn.execute(
+            "SELECT COUNT(*) AS n FROM events WHERE owner_id = ?", (user["id"],)
+        ).fetchone()["n"]
+        if n >= settings.user_max_events:
+            raise InputError(f"You have {n} events, which is the limit.")
+    owner = user["id"] if user else None
+    if dup := find_duplicate(conn, f, owner_id=owner, status=status):
+        raise InputError(f"“{dup['name']}” already exists on that day.")
+    ts = db.iso(db.now())
+    base = slugify(f["name"], f["year"]) if status == "public" else private_slug()
+    slug = unique_slug(conn, "events", base)
+    cur = conn.execute(
+        """INSERT INTO events (owner_id, slug, name, emoji, month, day, year, scope, tags,
+                               description, url, source, status, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            owner, slug, f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"],
+            f["tags"], f["description"], f["url"], source, status, ts, ts,
+        ),
+    )  # fmt: skip
+    return get_event(conn, cur.lastrowid)
+
+
+def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, data: dict) -> dict:
+    e = get_event(conn, event_id)
+    if not can_edit_event(e, user):
+        raise InputError("You can't edit that event.")
+    f = _fields(data, current=e)
+    if dup := find_duplicate(conn, f, owner_id=e["owner_id"], status=e["status"], skip=e["id"]):
+        raise InputError(f"“{dup['name']}” already exists on that day.")
+    conn.execute(
+        """UPDATE events SET name = ?, emoji = ?, month = ?, day = ?, year = ?, scope = ?,
+                             tags = ?, description = ?, url = ?, updated_at = ? WHERE id = ?""",
+        (
+            f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"], f["tags"],
+            f["description"], f["url"], db.iso(db.now()), e["id"],
+        ),
+    )  # fmt: skip
+    # An approved event that the owner edits goes back to review: the library stays checked.
+    if e["status"] == "public" and not is_admin(user) and e["owner_id"] is not None:
+        conn.execute(
+            "UPDATE events SET status = 'pending', submitted_at = ? WHERE id = ?",
+            (db.iso(db.now()), e["id"]),
+        )
+    return get_event(conn, e["id"])
+
+
+def delete_event(conn: sqlite3.Connection, user: dict | None, event_id: int) -> None:
+    e = get_event(conn, event_id)
+    if not can_edit_event(e, user):
+        raise InputError("You can't delete that event.")
+    conn.execute("DELETE FROM events WHERE id = ?", (e["id"],))
+
+
+def submit_event(conn: sqlite3.Connection, user: dict, event_id: int) -> dict:
+    """Ask for an event to join the public library (an admin approves it)."""
+    e = get_event(conn, event_id)
+    if not e or e["owner_id"] != user["id"]:
+        raise InputError("No such event.")
+    if e["hidden"]:
+        raise InputError("This event was taken down and can't be submitted.")
+    if e["status"] in ("pending", "public"):
+        return e
+    conn.execute(
+        "UPDATE events SET status = 'pending', submitted_at = ?, review_note = '' WHERE id = ?",
+        (db.iso(db.now()), e["id"]),
+    )
+    return get_event(conn, e["id"])
+
+
+def withdraw_event(conn: sqlite3.Connection, user: dict, event_id: int) -> dict:
+    """Pending -> private, or take a public event back out of the library."""
+    e = get_event(conn, event_id)
+    if not e or e["owner_id"] != user["id"]:
+        raise InputError("No such event.")
+    if e["status"] in ("pending", "public"):
+        conn.execute("UPDATE events SET status = 'private' WHERE id = ?", (e["id"],))
+    return get_event(conn, e["id"])
+
+
+def review_queue(conn: sqlite3.Connection) -> list[dict]:
+    return conn.execute(
+        EVENT_SELECT + " WHERE e.status = 'pending' ORDER BY e.submitted_at, e.id"
+    ).fetchall()
+
+
+def review_event(
+    conn: sqlite3.Connection, admin: dict | None, event_id: int, approve: bool, note: str = ""
+) -> dict:
+    e = get_event(conn, event_id)
+    if not e:
+        raise InputError("No such event.")
+    if approve and (
+        dup := find_duplicate(conn, e, owner_id=e["owner_id"], status="public", skip=e["id"])
+    ):
+        raise InputError(f"The library already has “{dup['name']}” on that day: reject this one.")
+    conn.execute(
+        """UPDATE events SET status = ?, review_note = ?, reviewed_by = ?, reviewed_at = ?
+           WHERE id = ?""",
+        (
+            "public" if approve else "rejected",
+            "" if approve else clean_text(note, 300),
+            admin["id"] if admin else None,
+            db.iso(db.now()),
+            e["id"],
+        ),
+    )
+    return get_event(conn, e["id"])
+
+
+def set_event_hidden(conn: sqlite3.Connection, event_id: int, hidden: bool) -> dict | None:
+    conn.execute("UPDATE events SET hidden = ? WHERE id = ?", (int(hidden), event_id))
+    return get_event(conn, event_id)
+
+
+def admin_set_tags(conn: sqlite3.Connection, event_id: int, tags: object, emoji_: str = "") -> None:
+    """Curator edit of tags / emoji on a library event without sending it back to review."""
+    sets, params = ["tags = ?"], [clean_tags(tags)]
+    if emoji_ and (picked := emoji.normalize(emoji_)):
+        sets.append("emoji = ?")
+        params.append(picked)
+    conn.execute(f"UPDATE events SET {', '.join(sets)} WHERE id = ?", [*params, event_id])
+
+
+def list_events(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    *,
+    q: str = "",
+    tag: str = "",
+    scope: str = "",
+    month: int = 0,
+    mine: bool = False,
+    needs_emoji: bool = False,
+    sort: str = "likes",
+    limit: int = 60,
+    offset: int = 0,
+) -> tuple[list[dict], int]:
+    """The library: public events plus the viewer's own. Returns (page, total)."""
+    where_v, params = _viewer_sql(user)
+    where = [where_v]
+    if mine:
+        if not user:
+            return [], 0
+        where = ["e.owner_id = :viewer"]
+    if tag in TAGS:
+        where.append("(' ' || e.tags || ' ') LIKE :tag")
+        params["tag"] = f"% {tag} %"
+    if scope and scope in COUNTRIES:
+        where.append("e.scope = :scope")
+        params["scope"] = scope
+    if 1 <= month <= 12:
+        where.append("e.month = :month")
+        params["month"] = month
+    if needs_emoji:
+        where.append("e.emoji = ''")
+    q = clean_text(q, 80)
+    if len(q) >= 3:
+        where.append("e.id IN (SELECT rowid FROM events_fts WHERE events_fts MATCH :q)")
+        params["q"] = '"' + q.replace('"', '""') + '"'
+    elif q:
+        where.append("e.name LIKE :like")
+        params["like"] = f"%{q}%"
+    clause = " AND ".join(where)
+    total = conn.execute(
+        f"SELECT COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id WHERE {clause}",
+        params,
+    ).fetchone()["n"]
+    rows = conn.execute(
+        f"{EVENT_SELECT} WHERE {clause} ORDER BY {SORTS.get(sort, SORTS['likes'])}"
+        " LIMIT :limit OFFSET :offset",
+        {**params, "limit": limit, "offset": offset},
+    ).fetchall()
+    return rows, total
+
+
+def day_events(
+    conn: sqlite3.Connection, user: dict | None, month: int, day: int, year: int | None = None
+) -> list[dict]:
+    """Everything on one day: library events (this year's floating ones too) plus the
+    viewer's own, most liked first."""
+    where_v, params = _viewer_sql(user)
+    params |= {"month": month, "day": day, "year": year}
+    return conn.execute(
+        f"""{EVENT_SELECT} WHERE {where_v} AND e.month = :month AND e.day = :day
+            AND (e.year IS NULL OR e.year = :year) ORDER BY likes DESC, e.name COLLATE NOCASE""",
+        params,
+    ).fetchall()
+
+
+def counts_by_day(conn: sqlite3.Connection, user: dict | None, month: int) -> dict[int, int]:
+    where_v, params = _viewer_sql(user)
+    rows = conn.execute(
+        f"""SELECT e.day, COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id
+            WHERE {where_v} AND e.month = :month GROUP BY e.day""",
+        {**params, "month": month},
+    ).fetchall()
+    return {r["day"]: r["n"] for r in rows}
+
+
+def counts_by_month(conn: sqlite3.Connection, user: dict | None) -> dict[int, int]:
+    where_v, params = _viewer_sql(user)
+    rows = conn.execute(
+        f"""SELECT e.month, COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id
+            WHERE {where_v} GROUP BY e.month""",
+        params,
+    ).fetchall()
+    return {r["month"]: r["n"] for r in rows}
+
+
+def tag_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    out = dict.fromkeys(TAGS, 0)
+    for r in conn.execute(
+        "SELECT tags FROM events e LEFT JOIN users u ON u.id = e.owner_id"
+        " WHERE e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0"
+    ):
+        for t in r["tags"].split():
+            if t in out:
+                out[t] += 1
+    return out
+
+
+def set_event_like(conn: sqlite3.Connection, user: dict, event_id: int, liked: bool) -> dict:
+    e = get_event(conn, event_id)
+    if not e or not can_view_event(conn, e, user):
+        raise InputError("No such event.")
+    if liked:
+        conn.execute(
+            "INSERT OR IGNORE INTO event_likes (event_id, user_id, created_at) VALUES (?, ?, ?)",
+            (e["id"], user["id"], db.iso(db.now())),
+        )
+    else:
+        conn.execute(
+            "DELETE FROM event_likes WHERE event_id = ? AND user_id = ?", (e["id"], user["id"])
+        )
+    return get_event(conn, e["id"])
+
+
+def liked_event_ids(conn: sqlite3.Connection, user: dict | None, ids: list[int]) -> set[int]:
+    if not user or not ids:
+        return set()
+    marks = ",".join("?" * len(ids))
+    rows = conn.execute(
+        f"SELECT event_id FROM event_likes WHERE user_id = ? AND event_id IN ({marks})",
+        [user["id"], *ids],
+    ).fetchall()
+    return {r["event_id"] for r in rows}
+
+
+def event_json(e: dict) -> dict:
+    return {
+        "id": e["id"], "slug": e["slug"], "name": e["name"], "emoji": e["emoji"],
+        "month": e["month"], "day": e["day"], "year": e["year"], "scope": e["scope"],
+        "tags": e["tags"].split(), "description": e["description"], "url": e["url"],
+        "status": e["status"], "likes": e["likes"],
+    }  # fmt: skip
+
+
+# --------------------------------------------------------------------- calendars
+
+TITLE_MAX = 60
+BLURB_MAX = 500
+MAX_CALENDARS = 100
+MAX_CALENDAR_EVENTS = 2000
+VISIBILITIES = ("private", "unlisted", "listed")
+OFFICIAL_SLUG = "official"
+# Calendars that may appear in directories: the front page, /calendars, profiles, the sitemap.
+LISTED_SQL = (
+    "c.is_public = 1 AND c.hidden = 0 AND COALESCE(u.banned, 0) = 0 AND c.listing = 'listed'"
+)
+
+CALENDAR_SELECT = """
+SELECT c.*, u.acct AS owner_acct, u.display_name AS owner_name, u.banned AS owner_banned,
+       (SELECT COUNT(*) FROM calendar_events ce WHERE ce.calendar_id = c.id) AS event_count,
+       (SELECT COUNT(*) FROM calendar_likes l WHERE l.calendar_id = c.id) AS likes
+FROM calendars c LEFT JOIN users u ON u.id = c.owner_id
+"""
+
+
+def is_listed(c: dict | None) -> bool:
+    return bool(
+        c
+        and c["is_public"]
+        and not c["hidden"]
+        and not c["owner_banned"]
+        and c["listing"] == "listed"
+    )
+
+
+def calendar_visibility(c: dict) -> str:
+    """What the owner chose: private, unlisted (link only) or listed (asked for or approved)."""
+    if not c["is_public"]:
+        return "private"
+    return "listed" if c["listing"] in ("pending", "listed") else "unlisted"
+
+
+def calendar_url(c: dict) -> str:
+    if c["owner_acct"] is None:
+        return f"/calendar/{c['slug']}"
+    return f"/user/{c['owner_acct']}/calendar/{c['slug']}"
+
+
+def can_view_calendar(c: dict | None, user: dict | None) -> bool:
+    if not c:
+        return False
+    if user and (c["owner_id"] == user["id"] or is_admin(user)):
+        return True
+    return bool(c["is_public"]) and not c["hidden"] and not c["owner_banned"]
+
+
+def can_edit_calendar(c: dict | None, user: dict | None) -> bool:
+    if not c or not user:
+        return False
+    return (
+        is_admin(user) if c["owner_id"] is None else c["owner_id"] == user["id"] or is_admin(user)
+    )
+
+
+def get_calendar(conn: sqlite3.Connection, calendar_id: int) -> dict | None:
+    return conn.execute(CALENDAR_SELECT + " WHERE c.id = ?", (calendar_id,)).fetchone()
+
+
+def get_calendar_by_path(conn: sqlite3.Connection, acct: str | None, slug: str) -> dict | None:
+    if acct is None:
+        return conn.execute(
+            CALENDAR_SELECT + " WHERE c.owner_id IS NULL AND c.slug = ?", (slug,)
+        ).fetchone()
+    return conn.execute(
+        CALENDAR_SELECT + " WHERE u.acct = ? AND c.slug = ?", (acct.lower(), slug)
+    ).fetchone()
+
+
+def owned_calendar(conn: sqlite3.Connection, user: dict, calendar_id: int) -> dict:
+    c = get_calendar(conn, calendar_id)
+    if not can_edit_calendar(c, user):
+        raise InputError("No such calendar.")
+    return c
+
+
+def _unique_calendar_slug(conn, owner_id: int | None, base: str, skip_id: int = 0) -> str:
+    slug, n = base, 1
+    while conn.execute(
+        "SELECT 1 FROM calendars WHERE COALESCE(owner_id, 0) = ? AND slug = ? AND id != ?",
+        (owner_id or 0, slug, skip_id),
+    ).fetchone():
+        n += 1
+        slug = f"{base}-{n}"
+    return slug
+
+
+def _calendar_meta(title: object, blurb: object, emoji_: object) -> tuple[str, str, str]:
+    title = clean_text(title, TITLE_MAX)
+    if not title:
+        raise InputError("Give the calendar a title.")
+    mark = emoji.normalize(emoji_ if isinstance(emoji_, str) else "") or ""
+    return title, clean_text(blurb, BLURB_MAX), mark
+
+
+def _set_visibility(conn: sqlite3.Connection, c: dict, visibility: str) -> None:
+    """Apply private/unlisted/listed. Asking to be listed queues the calendar for an admin;
+    an approval is kept while the owner keeps asking, a rejection until they ask again."""
+    if visibility not in VISIBILITIES:
+        visibility = "private"
+    listing = c["listing"]
+    if visibility == "private":
+        listing = "unlisted"
+    elif visibility == "unlisted":
+        listing = "rejected" if listing == "rejected" else "unlisted"
+    elif listing not in ("pending", "listed"):
+        conn.execute(
+            """UPDATE calendars SET listing = 'pending', listing_note = '',
+                                    listing_requested_at = ? WHERE id = ?""",
+            (db.iso(db.now()), c["id"]),
+        )
+        listing = "pending"
+    conn.execute(
+        "UPDATE calendars SET is_public = ?, listing = ? WHERE id = ?",
+        (int(visibility != "private"), listing, c["id"]),
+    )
+
+
+def create_calendar(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    title: object,
+    blurb: object = "",
+    emoji_: object = "",
+    visibility: str = "private",
+) -> dict:
+    title, blurb, mark = _calendar_meta(title, blurb, emoji_)
+    owner = user["id"] if user else None
+    if user and not is_admin(user):
+        n = conn.execute(
+            "SELECT COUNT(*) AS n FROM calendars WHERE owner_id = ?", (user["id"],)
+        ).fetchone()["n"]
+        if n >= MAX_CALENDARS:
+            raise InputError(f"You have {n} calendars, which is the limit.")
+    slug = _unique_calendar_slug(conn, owner, slugify(title)[:60])
+    ts = db.iso(db.now())
+    cur = conn.execute(
+        """INSERT INTO calendars (owner_id, slug, title, blurb, emoji, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?)""",
+        (owner, slug, title, blurb, mark, ts, ts),
+    )
+    c = get_calendar(conn, cur.lastrowid)
+    _set_visibility(conn, c, visibility)
+    return get_calendar(conn, c["id"])
+
+
+def update_calendar(
+    conn: sqlite3.Connection,
+    user: dict,
+    calendar_id: int,
+    *,
+    title: object,
+    blurb: object,
+    emoji_: object,
+    visibility: str,
+) -> dict:
+    c = owned_calendar(conn, user, calendar_id)
+    title, blurb, mark = _calendar_meta(title, blurb, emoji_)
+    slug = c["slug"]
+    if title != c["title"] and c["owner_id"] is not None:
+        slug = _unique_calendar_slug(conn, c["owner_id"], slugify(title)[:60], c["id"])
+    conn.execute(
+        """UPDATE calendars SET title = ?, blurb = ?, emoji = ?, slug = ?, updated_at = ?
+           WHERE id = ?""",
+        (title, blurb, mark, slug, db.iso(db.now()), c["id"]),
+    )
+    _set_visibility(conn, get_calendar(conn, c["id"]), visibility)
+    return get_calendar(conn, c["id"])
+
+
+def delete_calendar(conn: sqlite3.Connection, user: dict, calendar_id: int) -> None:
+    c = owned_calendar(conn, user, calendar_id)
+    conn.execute("DELETE FROM calendars WHERE id = ?", (c["id"],))
+
+
+def listing_queue(conn: sqlite3.Connection) -> list[dict]:
+    """Public calendars waiting for a listing decision, oldest request first."""
+    return conn.execute(
+        CALENDAR_SELECT
+        + """ WHERE c.listing = 'pending' AND c.is_public = 1 AND c.hidden = 0
+              AND COALESCE(u.banned, 0) = 0 ORDER BY c.listing_requested_at, c.id"""
+    ).fetchall()
+
+
+def unreviewed_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 12) -> dict:
+    """Per calendar: the owner's own events that aren't in the library (what a listing review
+    is about, as nobody has looked at them), and how many there are."""
+    if not calendar_ids:
+        return {}
+    marks = ",".join("?" * len(calendar_ids))
+    rows = conn.execute(
+        f"""SELECT ce.calendar_id, e.id, e.slug, e.name, e.emoji, e.status
+            FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+            JOIN calendars c ON c.id = ce.calendar_id
+            WHERE ce.calendar_id IN ({marks}) AND e.status != 'public' AND e.hidden = 0
+              AND e.owner_id IS c.owner_id
+            ORDER BY ce.calendar_id, e.month, e.day""",
+        calendar_ids,
+    ).fetchall()
+    out: dict[int, dict] = {}
+    for r in rows:
+        d = out.setdefault(r["calendar_id"], {"items": [], "count": 0})
+        d["count"] += 1
+        if len(d["items"]) < per:
+            d["items"].append(r)
+    return out
+
+
+def review_listing(
+    conn: sqlite3.Connection, admin: dict | None, calendar_id: int, approve: bool, note: str = ""
+) -> dict:
+    c = get_calendar(conn, calendar_id)
+    if not c or c["listing"] != "pending" or not c["is_public"]:
+        raise InputError("That calendar isn't waiting for a listing review.")
+    conn.execute(
+        """UPDATE calendars SET listing = ?, listing_note = ?, listing_reviewed_by = ?,
+                                listing_reviewed_at = ? WHERE id = ?""",
+        (
+            "listed" if approve else "rejected",
+            "" if approve else clean_text(note, 300),
+            admin["id"] if admin else None,
+            db.iso(db.now()),
+            c["id"],
+        ),
+    )
+    return get_calendar(conn, c["id"])
+
+
+def set_calendar_hidden(conn: sqlite3.Connection, calendar_id: int, hidden: bool) -> dict | None:
+    conn.execute("UPDATE calendars SET hidden = ? WHERE id = ?", (int(hidden), calendar_id))
+    return get_calendar(conn, calendar_id)
+
+
+def user_calendars(conn: sqlite3.Connection, user_id: int, listed_only: bool = False) -> list[dict]:
+    extra = f" AND {LISTED_SQL}" if listed_only else ""
+    return conn.execute(
+        CALENDAR_SELECT + f" WHERE c.owner_id = ?{extra} ORDER BY c.updated_at DESC", (user_id,)
+    ).fetchall()
+
+
+OPEN_SORTS = {
+    "likes": "likes DESC, c.updated_at DESC",
+    "newest": "c.created_at DESC",
+    "events": "event_count DESC, likes DESC",
+}
+
+
+def listed_calendars(
+    conn: sqlite3.Connection, *, sort: str = "likes", limit: int = 48, offset: int = 0
+) -> list[dict]:
+    return conn.execute(
+        CALENDAR_SELECT
+        + f" WHERE {LISTED_SQL} AND event_count > 0"
+        + f" ORDER BY {OPEN_SORTS.get(sort, OPEN_SORTS['likes'])} LIMIT ? OFFSET ?",
+        (limit, offset),
+    ).fetchall()
+
+
+def official_calendar(conn: sqlite3.Connection) -> dict | None:
+    return get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+
+
+# The Official calendar is every library event except these: religious observances, royal
+# and military anniversaries and partisan political days. They stay in the library (and
+# on day pages) and can be added to anyone's own calendar. Deliberately coarse; it is
+# tuned with `ct official --rebuild`.
+EXCLUDE_FROM_OFFICIAL_TAGS = {"faith", "military", "politics"}
+EXCLUDE_FROM_OFFICIAL_RE = re.compile(
+    r"\b(saint|st\.|christ|easter|coronation|jubilee|pentecost|advent|lent|epiphany|"
+    r"ramadan|eid|diwali|hanukkah|passover|vesak|royal|queen|king|prince|princess|"
+    r"trump|biden|republican|democrat|abortion|nra|gun)\b",
+    re.I,
+)
+
+
+def fill_official(conn: sqlite3.Connection, c: dict) -> int:
+    """Add the library events that pass the Official rules and aren't in yet."""
+    n = 0
+    for e in conn.execute(
+        EVENT_SELECT + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != ''"
+    ).fetchall():
+        if EXCLUDE_FROM_OFFICIAL_TAGS & set(e["tags"].split()):
+            continue
+        if EXCLUDE_FROM_OFFICIAL_RE.search(e["name"]):
+            continue
+        n += conn.execute(
+            "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
+            " VALUES (?, ?, ?)",
+            (c["id"], e["id"], db.iso(db.now())),
+        ).rowcount
+    if n:
+        _touch_calendar(conn, c["id"])
+    return n
+
+
+def calendar_events(conn: sqlite3.Connection, calendar_id: int) -> list[dict]:
+    """Events in a calendar in date order, each with the calendar's emoji applied."""
+    rows = conn.execute(
+        """SELECT e.*, u.acct AS owner_acct, u.banned AS owner_banned,
+                  (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes,
+                  ce.emoji AS emoji_override
+           FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+           LEFT JOIN users u ON u.id = e.owner_id
+           WHERE ce.calendar_id = ?
+           ORDER BY e.month, e.day, likes DESC, e.name COLLATE NOCASE""",
+        (calendar_id,),
+    ).fetchall()
+    for r in rows:
+        r["shown_emoji"] = r["emoji_override"] or r["emoji"]
+    return rows
+
+
+def calendar_event_ids(conn: sqlite3.Connection, calendar_ids: list[int]) -> dict[int, set[int]]:
+    out: dict[int, set[int]] = {i: set() for i in calendar_ids}
+    if calendar_ids:
+        marks = ",".join("?" * len(calendar_ids))
+        for r in conn.execute(
+            f"SELECT calendar_id, event_id FROM calendar_events WHERE calendar_id IN ({marks})",
+            calendar_ids,
+        ):
+            out[r["calendar_id"]].add(r["event_id"])
+    return out
+
+
+def _touch_calendar(conn: sqlite3.Connection, calendar_id: int) -> None:
+    conn.execute(
+        "UPDATE calendars SET updated_at = ? WHERE id = ?", (db.iso(db.now()), calendar_id)
+    )
+
+
+def add_calendar_events(
+    conn: sqlite3.Connection, user: dict, calendar_id: int, event_ids: object
+) -> int:
+    """Add library events and the user's own to a calendar. Returns how many were new.
+    Putting the owner's own non-library events into a *listed* calendar sends it back to
+    review, because nobody has looked at those."""
+    c = owned_calendar(conn, user, calendar_id)
+    ids = (
+        [i for i in dict.fromkeys(event_ids) if isinstance(i, int)]
+        if isinstance(event_ids, list)
+        else []
+    )
+    have = conn.execute(
+        "SELECT COUNT(*) AS n FROM calendar_events WHERE calendar_id = ?", (c["id"],)
+    ).fetchone()["n"]
+    added = unreviewed = 0
+    for eid in ids:
+        e = get_event(conn, eid)
+        if not can_use_event(e, user):
+            continue
+        if have + added >= MAX_CALENDAR_EVENTS:
+            raise InputError(f"A calendar holds at most {MAX_CALENDAR_EVENTS} events.")
+        cur = conn.execute(
+            "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
+            " VALUES (?, ?, ?)",
+            (c["id"], eid, db.iso(db.now())),
+        )
+        if cur.rowcount:
+            added += 1
+            unreviewed += e["status"] != "public"
+    if added:
+        _touch_calendar(conn, c["id"])
+        if unreviewed and c["listing"] == "listed" and c["owner_id"] is not None:
+            conn.execute(
+                "UPDATE calendars SET listing = 'pending', listing_requested_at = ? WHERE id = ?",
+                (db.iso(db.now()), c["id"]),
+            )
+    return added
+
+
+def remove_calendar_events(
+    conn: sqlite3.Connection, user: dict, calendar_id: int, event_ids: object
+) -> int:
+    c = owned_calendar(conn, user, calendar_id)
+    ids = [i for i in event_ids if isinstance(i, int)] if isinstance(event_ids, list) else []
+    n = 0
+    for eid in ids:
+        n += conn.execute(
+            "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?", (c["id"], eid)
+        ).rowcount
+    if n:
+        _touch_calendar(conn, c["id"])
+    return n
+
+
+def set_calendar_emoji(
+    conn: sqlite3.Connection, user: dict, calendar_id: int, event_id: int, emoji_: object
+) -> str:
+    """Override an event's key emoji inside one calendar ('' clears the override)."""
+    c = owned_calendar(conn, user, calendar_id)
+    mark = ""
+    if emoji_:
+        mark = emoji.normalize(emoji_ if isinstance(emoji_, str) else "") or ""
+        if not mark:
+            raise InputError("Pick an emoji the Pebble can draw.")
+    cur = conn.execute(
+        "UPDATE calendar_events SET emoji = ? WHERE calendar_id = ? AND event_id = ?",
+        (mark, c["id"], event_id),
+    )
+    if not cur.rowcount:
+        raise InputError("That event isn't in this calendar.")
+    _touch_calendar(conn, c["id"])
+    return mark
+
+
+def clone_calendar(conn: sqlite3.Connection, user: dict, calendar_id: int) -> tuple[dict, int]:
+    """Copy a visible calendar into the user's own. Events the user can't use (someone else's
+    private ones) are skipped, so private events don't spread by cloning.
+    Returns (copy, skipped)."""
+    src = get_calendar(conn, calendar_id)
+    if not can_view_calendar(src, user):
+        raise InputError("No such calendar.")
+    new = create_calendar(
+        conn, user, f"{src['title']} (copy)"[:TITLE_MAX], src["blurb"], src["emoji"]
+    )
+    skipped = 0
+    for e in calendar_events(conn, src["id"]):
+        if can_use_event(e, user):
+            conn.execute(
+                "INSERT INTO calendar_events (calendar_id, event_id, emoji, created_at)"
+                " VALUES (?, ?, ?, ?)",
+                (new["id"], e["id"], e["emoji_override"], db.iso(db.now())),
+            )
+        else:
+            skipped += 1
+    return get_calendar(conn, new["id"]), skipped
+
+
+def set_calendar_like(conn: sqlite3.Connection, user: dict, calendar_id: int, liked: bool) -> dict:
+    c = get_calendar(conn, calendar_id)
+    if not can_view_calendar(c, user):
+        raise InputError("No such calendar.")
+    if liked:
+        conn.execute(
+            "INSERT OR IGNORE INTO calendar_likes (calendar_id, user_id, created_at)"
+            " VALUES (?, ?, ?)",
+            (c["id"], user["id"], db.iso(db.now())),
+        )
+    else:
+        conn.execute(
+            "DELETE FROM calendar_likes WHERE calendar_id = ? AND user_id = ?",
+            (c["id"], user["id"]),
+        )
+    return get_calendar(conn, c["id"])
+
+
+def liked_calendar_ids(conn: sqlite3.Connection, user: dict | None, ids: list[int]) -> set[int]:
+    if not user or not ids:
+        return set()
+    marks = ",".join("?" * len(ids))
+    rows = conn.execute(
+        f"SELECT calendar_id FROM calendar_likes WHERE user_id = ? AND calendar_id IN ({marks})",
+        [user["id"], *ids],
+    ).fetchall()
+    return {r["calendar_id"] for r in rows}
+
+
+def cover_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 8) -> dict:
+    """A few emoji per calendar for the cards."""
+    out: dict[int, list[str]] = {i: [] for i in calendar_ids}
+    for cid in calendar_ids:
+        for r in conn.execute(
+            """SELECT COALESCE(NULLIF(ce.emoji, ''), e.emoji) AS emoji FROM calendar_events ce
+               JOIN events e ON e.id = ce.event_id WHERE ce.calendar_id = ? AND e.hidden = 0
+               ORDER BY (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) DESC, e.id
+               LIMIT ?""",
+            (cid, per),
+        ):
+            if r["emoji"]:
+                out[cid].append(r["emoji"])
+    return out
+
+
+def export_payload(
+    conn: sqlite3.Connection, c: dict, *, year: int | None = None, full: bool = False
+) -> dict:
+    """The JSON a watch loads. Short keys because it lands in phone localStorage:
+    n name, e emoji, s scope, y year (floating days only), d description (full=1 only).
+    Events of other years are left out; this year's and next year's floating ones are in."""
+    year = year or dates.today().year
+    days: dict[str, list[dict]] = {}
+    for e in calendar_events(conn, c["id"]):
+        if e["hidden"] or e["owner_banned"] or not (e["shown_emoji"] or e["name"]):
+            continue
+        if e["year"] is not None and e["year"] not in (year, year + 1):
+            continue
+        item = {"n": e["name"], "e": e["shown_emoji"], "s": e["scope"]}
+        if e["year"] is not None:
+            item["y"] = e["year"]
+        if full and e["description"]:
+            item["d"] = e["description"]
+        days.setdefault(dates.key(e["month"], e["day"]), []).append(item)
+    return {
+        "v": 2,
+        "calendar": c["slug"],
+        "name": c["title"],
+        "generated": db.iso(db.now()),
+        "days": days,
+    }
+
+
+# ----------------------------------------------------------------------- claims
+
+CLAIM_KINDS = {
+    "copyright": "Copyright infringement",
+    "trademark": "Trademark infringement",
+    "abuse": "Abusive or illegal content",
+    "other": "Something else",
+}
+CLAIMS_PER_IP_PER_DAY = 5
+OPEN_CLAIMS_CAP = 500  # stop accepting (and say so) rather than fill the disk
+EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$")
+
+
+def ip_hash(ip: str) -> str:
+    return hmac.new(settings.session_secret, ip.encode(), hashlib.sha256).hexdigest()[:24]
+
+
+def submit_claim(conn: sqlite3.Connection, form: dict, ip: str, user: dict | None) -> dict:
+    kind = form.get("kind") if form.get("kind") in CLAIM_KINDS else ""
+    name = clean_text(form.get("name"), 120)
+    email = clean_text(form.get("email"), 254)
+    org = clean_text(form.get("organization"), 160)
+    target = clean_text(form.get("target_url"), 500)
+    original = clean_text(form.get("original_url"), 500)
+    desc = form.get("description") if isinstance(form.get("description"), str) else ""
+    desc = "\n".join(clean_text(line, 4000) for line in desc.splitlines()).strip()[:4000]
+    errors = []
+    if not kind:
+        errors.append("Pick what kind of claim this is.")
+    if not name:
+        errors.append("Your name is required.")
+    if not EMAIL_RE.match(email):
+        errors.append("A valid email address is required so we can reply.")
+    if not target:
+        errors.append("Tell us which page or sticker this is about.")
+    if len(desc) < 20:
+        errors.append("Please describe the problem (at least a sentence).")
+    if kind in ("copyright", "trademark") and form.get("good_faith") not in ("on", "1", True):
+        errors.append("Please confirm the good-faith statement.")
+    if errors:
+        raise InputError(" ".join(errors))
+    h = ip_hash(ip)
+    day_ago = db.iso(db.now() - timedelta(days=1))
+    if (
+        conn.execute(
+            "SELECT COUNT(*) AS n FROM claims WHERE ip_hash = ? AND created_at > ?", (h, day_ago)
+        ).fetchone()["n"]
+        >= CLAIMS_PER_IP_PER_DAY
+    ):
+        raise InputError("We've received several claims from you today; please try tomorrow.")
+    if (
+        conn.execute("SELECT COUNT(*) AS n FROM claims WHERE status = 'open'").fetchone()["n"]
+        >= OPEN_CLAIMS_CAP
+    ):
+        raise InputError("Our claims inbox is full right now; please email us instead.")
+    cur = conn.execute(
+        """INSERT INTO claims (kind, name, email, organization, target_url, original_url,
+                               description, good_faith, user_id, ip_hash, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        (
+            kind,
+            name,
+            email,
+            org,
+            target,
+            original,
+            desc,
+            int(form.get("good_faith") in ("on", "1", True)),
+            user["id"] if user else None,
+            h,
+            db.iso(db.now()),
+        ),
+    )
+    return conn.execute("SELECT * FROM claims WHERE id = ?", (cur.lastrowid,)).fetchone()
+
+
+def list_claims(conn: sqlite3.Connection, status: str | None = "open") -> list[dict]:
+    if status:
+        return conn.execute(
+            "SELECT * FROM claims WHERE status = ? ORDER BY id DESC", (status,)
+        ).fetchall()
+    return conn.execute("SELECT * FROM claims ORDER BY id DESC LIMIT 500").fetchall()
+
+
+def resolve_claim(conn: sqlite3.Connection, claim_id: int, status: str, note: str = "") -> bool:
+    if status not in ("open", "resolved", "dismissed"):
+        raise InputError("Bad status.")
+    return bool(
+        conn.execute(
+            "UPDATE claims SET status = ?, admin_note = ?, resolved_at = ? WHERE id = ?",
+            (
+                status,
+                clean_text(note, 1000),
+                None if status == "open" else db.iso(db.now()),
+                claim_id,
+            ),
+        ).rowcount
+    )
+
+
+def stats(conn: sqlite3.Connection) -> dict:
+    one = lambda sql: conn.execute(sql).fetchone()["n"]  # noqa: E731
+    return {
+        "users": one("SELECT COUNT(*) AS n FROM users"),
+        "events": one("SELECT COUNT(*) AS n FROM events"),
+        "public": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public'"),
+        "pending": one("SELECT COUNT(*) AS n FROM events WHERE status = 'pending'"),
+        "no_emoji": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND emoji = ''"),
+        "untagged": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND tags = ''"),
+        "calendars": one("SELECT COUNT(*) AS n FROM calendars"),
+        "public_calendars": one("SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1"),
+        "listed_calendars": one(
+            "SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1 AND listing = 'listed'"
+        ),
+        "pending_listings": one(
+            "SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1 AND listing = 'pending'"
+        ),
+        "open_claims": one("SELECT COUNT(*) AS n FROM claims WHERE status = 'open'"),
+    }

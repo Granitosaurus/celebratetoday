@@ -1,0 +1,44 @@
+{% extends "base.html.jinja" %}
+{% from "_macros.html.jinja" import emoji_field with context %}
+{% block title %}{{ 'Edit' if event else 'New' }} event · {{ site_name }}{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto panel p-6 space-y-4">
+  <h1 class="font-display text-3xl">{{ 'Edit event' if event else 'Add an event' }}</h1>
+  {% if error %}<div role="alert" class="alert alert-error">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ (event_url(event) ~ '/edit') if event else '/events/new' }}" class="space-y-4">
+    {{ csrf_input | safe }}
+    <label class="floating-label"><span>Name</span>
+      <input name="name" class="input w-full" required maxlength="80" value="{{ form.name or '' }}" placeholder="International Chess Day" /></label>
+    {{ emoji_field(form.emoji) }}
+    <p class="text-xs text-base-content/60 -mt-2">One emoji, no flags or skin tones (the watch draws those all the same). Search the 1,300 the Pebble can draw.</p>
+    <div class="grid grid-cols-2 gap-3">
+      <label class="floating-label"><span>Month</span>
+        <select name="month" class="select w-full" required>{% for n in month_names %}<option value="{{ loop.index }}" {{ 'selected' if form.month | string == loop.index | string }}>{{ n }}</option>{% endfor %}</select></label>
+      <label class="floating-label"><span>Day</span>
+        <input name="day" type="number" min="1" max="31" class="input w-full" required value="{{ form.day or '' }}" /></label>
+    </div>
+    <div class="flex items-center gap-4">
+      <label class="label cursor-pointer gap-2"><input type="checkbox" name="every_year" class="checkbox checkbox-sm" {{ 'checked' if not form.year }} /> Same date every year</label>
+      <label class="floating-label flex-1"><span>Year (floating days only)</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
+    </div>
+    <label class="floating-label"><span>Where is it observed?</span>
+      <select name="scope" class="select w-full"><option value="WW">Worldwide</option>{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if form.scope == code }}>{{ name }}</option>{% endfor %}</select></label>
+    <fieldset>
+      <legend class="text-sm font-semibold mb-1">Tags</legend>
+      <div class="flex flex-wrap gap-x-4 gap-y-1">{% for t, n in tags.items() %}
+        <label class="text-sm flex items-center gap-1.5" title="{{ n }}"><input type="checkbox" name="tag_{{ t }}" value="1" class="checkbox checkbox-xs" {{ 'checked' if t in (form.tags or '').split() }} />{{ t }}</label>{% endfor %}</div>
+    </fieldset>
+    <label class="floating-label"><span>Description (optional)</span>
+      <textarea name="description" class="textarea w-full" rows="2" maxlength="300">{{ form.description or '' }}</textarea></label>
+    <label class="floating-label"><span>Source link (optional, https://)</span>
+      <input name="url" class="input w-full" maxlength="500" value="{{ form.url or '' }}" /></label>
+    {% if not event %}
+    <fieldset class="space-y-2">
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="private" class="radio radio-sm radio-primary mt-0.5" checked /><span class="text-sm"><strong>Private</strong>: only you, for your own calendars.</span></label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="public" class="radio radio-sm radio-primary mt-0.5" /><span class="text-sm"><strong>Submit to the library</strong>: an admin checks it, then everyone can use it.</span></label>
+    </fieldset>
+    {% elif event.status == 'public' and not is_admin %}<p class="text-xs text-warning">Saving a change sends this event back to review.</p>{% endif %}
+    <div class="flex gap-2"><button class="btn btn-primary btn-pop">Save</button><a class="btn btn-ghost" href="{{ event_url(event) if event else '/events' }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

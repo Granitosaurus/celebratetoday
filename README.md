@@ -1,0 +1,92 @@
+# celebratetoday.app
+
+Every day is somebody's special day. A shared library of **events** (World Chess Day,
+National Ravioli Day...), each with **one key emoji** that a Pebble watch can draw, on a page
+per **day** of the year. Build your own **calendars** from it (private, public by link, or
+public and listed after an admin approves) and load one as JSON, for example on a watch.
+
+Events can be private (yours) or public (admin-approved library), exactly like stickers on
+sticker.homes; calendars work like its homes. Login is Mastodon or Bluesky.
+
+Stack: Python 3.13 · Litestar · SQLite (FTS5) · Jinja · Tailwind v4 + daisyUI · vanilla JS
+(no inline scripts) · cyclopts CLI. The skeleton is `~/projects/sticker.homes`.
+
+## Development
+
+```sh
+cp .env.example .env          # set CT_SECRET_KEY at least
+nix develop                   # python, uv, tailwind+daisyUI, ruff; runs `uv sync`
+uv run ct import seed/events.json && uv run ct official   # load the dataset
+dev                           # build CSS, serve http://127.0.0.1:8000 with reload
+uv run pytest -W error::DeprecationWarning
+ruff check . && ruff format .
+uv run ct --help
+```
+
+Mastodon redirects back to `CT_BASE_URL/auth/callback`, so log in through
+`http://127.0.0.1:8000` on the same machine. Bluesky works the same way: off https the app
+uses atproto's `http://localhost` development client, which redirects to `127.0.0.1`.
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `CT_BASE_URL` | `http://localhost:8000` | Public URL: OAuth redirect, share links, sitemap |
+| `CT_SECRET_KEY` | `change-me` | Signs session + CSRF cookies, keys the claims IP hash. The app refuses to start with the default or under 32 chars when `CT_BASE_URL` is https |
+| `CT_TRUSTED_PROXIES` | `127.0.0.1` | Peers whose `X-Forwarded-For` is believed (the tunnel/proxy address). Never `*` |
+| `CT_DATA_DIR` | `./data` | `celebratetoday.sqlite3`, `backups/` |
+| `CT_DEBUG` | off | Tracebacks in responses |
+| `CT_RATE_LIMIT` | `10` | Per-IP POSTs/minute on login, new events, claims; `0` disables |
+| `CT_EVENTS_PER_DAY` | `40` | New events per user per day (admins exempt) |
+| `CT_USER_MAX_EVENTS` | `1000` | Events per user |
+| `CT_CONTACT_EMAIL` | empty | Shown on `/claims` as an alternative channel |
+| `CT_STATS_DIR` | empty | Drop directory for operator traffic stats (see NOTES.md) |
+
+## Dataset
+
+`seed/events.json` is the library (name, emoji, date, scope, tags, source...). `ct import`
+is idempotent (existing name+day are skipped). Cleaning it up with an LLM:
+
+```sh
+uv run python scripts/enrich.py --out build/enrich      # tags + emoji, batches of whole days
+uv run ct enrich build/enrich/batch-000.json            # dry run: shows every change
+uv run ct enrich build/enrich/batch-000.json --apply
+uv run ct export seed/events.json                       # write the cleaned library back
+uv run ct official --rebuild                            # refresh the Official calendar
+```
+
+## Admin CLI
+
+Admins live in the database (`users.is_admin`). Someone has to log in once, then:
+
+```sh
+ct admin grant you@fosstodon.org     # or a Bluesky handle; or: revoke
+ct admin users / ban user@instance [--unban]
+ct events queue / approve <id> / reject <id> --note "why" / hide <id> [--unhide]
+ct events list [--status pending] [-q chess] [--tag food] [--untagged] [--no-emoji]
+ct calendar list [--public] / calendar hide <id> [--unhide]   # flags P/H, then L listed, R in review, X declined
+ct claims list [--all] / show <id> / resolve <id> [--note ..] [--dismiss|--reopen]
+ct stats / backup / serve / init-db / import / export / official / enrich
+```
+
+The review queue, listing requests, claims inbox and takedown buttons are at `/admin` (a 404
+for non-admins).
+
+## How it fits together
+
+- **Users** log in with Mastodon (`read:accounts`) or Bluesky / any atproto account
+  (authentication only). The token is revoked right after login and never stored.
+- **Events**: `private` -> `pending` -> `public` (admin approved) or `rejected`; `hidden` is a
+  takedown. Tags come from a fixed vocabulary; the emoji from the Pebble allow-list.
+- **Days**: `/07-20`, `/201` (day of year, redirects), `/month/7`, `/today`. Feb 29 is real.
+- **Calendars**: private / link only / listed. `/calendar/official`,
+  `/user/<acct>/calendar/<slug>`, JSON at `/api/calendars/<id>/export.json`.
+- **Claims** (`/claims`) land in a table for an admin to read; nothing is automated.
+
+See `NOTES.md` for decisions, the export format and follow-ups.
+
+## License
+
+The code is licensed under the [GNU AGPL-3.0](LICENSE.md). The event data comes from public
+lists (thereisadayforthat.com, the UN observances list) and user contributions; names and
+dates are facts, descriptions are short and link to their sources.

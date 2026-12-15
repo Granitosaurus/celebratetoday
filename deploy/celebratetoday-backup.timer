@@ -1,0 +1,10 @@
+[Unit]
+Description=Run celebratetoday.app backup hourly
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=5m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,22 @@
+{% extends "base.html.jinja" %}
+{% from "_macros.html.jinja" import calendar_card, calendar_badge, visibility_picker, emoji_field with context %}
+{% block title %}My calendars · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl mb-5">My calendars</h1>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+  {% for c in calendars %}<div class="space-y-1">{{ calendar_card(c, covers) }}<div class="px-1">{{ calendar_badge(c) }}</div></div>{% else %}
+  <p class="text-base-content/70 sm:col-span-2">None yet. Make one below, then add events from the <a class="link" href="/events">library</a>.</p>{% endfor %}
+</div>
+<form method="post" action="/my/calendars" class="panel p-5 max-w-xl space-y-4">
+  {{ csrf_input | safe }}
+  <h2 class="font-display text-2xl">New calendar</h2>
+  <label class="floating-label"><span>Title</span><input name="title" class="input w-full" required maxlength="60" placeholder="Food days" /></label>
+  {{ emoji_field('', required=false) }}
+  <label class="floating-label"><span>About it (optional)</span><textarea name="blurb" class="textarea w-full" rows="2" maxlength="500"></textarea></label>
+  <fieldset class="space-y-1"><legend class="text-sm font-semibold mb-1">Start from</legend>
+    <label class="text-sm flex items-center gap-2"><input type="radio" name="start" value="" class="radio radio-sm" checked /> Empty</label>
+    <label class="text-sm flex items-center gap-2"><input type="radio" name="start" value="official" class="radio radio-sm" /> A copy of the Official calendar</label></fieldset>
+  {{ visibility_picker('private') }}
+  <button class="btn btn-primary btn-pop">Create</button>
+</form>
+{% endblock %}

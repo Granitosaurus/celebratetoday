@@ -1,0 +1,274 @@
+"""Thin sqlite layer: one connection per unit of work, plain SQL, rows as dicts.
+
+Same shape as sticker.homes': WAL, explicit BEGIN/COMMIT, `PRAGMA user_version`
+migrations appended to `_migrate`.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+from collections.abc import Iterator
+from contextlib import contextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+
+from .config import settings
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS mastodon_apps (
+    instance      TEXT PRIMARY KEY,
+    client_id     TEXT NOT NULL,
+    client_secret TEXT NOT NULL,
+    redirect_uri  TEXT NOT NULL,
+    scopes        TEXT NOT NULL,
+    created_at    TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS users (
+    id                 INTEGER PRIMARY KEY,
+    instance           TEXT NOT NULL,   -- a Mastodon server, or 'atproto' for Bluesky
+    remote_id          TEXT NOT NULL,
+    acct               TEXT NOT NULL,   -- username@instance (Bluesky: the handle), lower-cased
+    username           TEXT NOT NULL,
+    display_name       TEXT NOT NULL DEFAULT '',
+    avatar_url         TEXT NOT NULL DEFAULT '',
+    profile_url        TEXT NOT NULL DEFAULT '',
+    account_created_at TEXT,
+    is_admin           INTEGER NOT NULL DEFAULT 0,  -- set with `ct admin grant`
+    banned             INTEGER NOT NULL DEFAULT 0,
+    created_at         TEXT NOT NULL,
+    last_login_at      TEXT NOT NULL,
+    UNIQUE (instance, remote_id)
+);
+CREATE UNIQUE INDEX IF NOT EXISTS users_acct ON users (acct);
+
+-- An event is one named observance on a day of the year ("International Chess Day")
+-- with its key emoji. status:
+--   private   only the owner (and admins) can see or use it
+--   pending   submitted to the public library, waiting for an admin
+--   public    approved: in the public library, anyone can use it
+--   rejected  the admin said no (review_note says why); still private
+-- `hidden` is an admin takedown: unusable and unserved for everyone but the owner and
+-- admins. `year` is NULL for "every year"; floating days (US Labor Day) are one event
+-- per year with the year set. `owner_id` is NULL for the curated seed library.
+CREATE TABLE IF NOT EXISTS events (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    owner_id     INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    slug         TEXT NOT NULL UNIQUE,
+    name         TEXT NOT NULL,
+    emoji        TEXT NOT NULL DEFAULT '',    -- one base codepoint as the character; '' = needs one
+    month        INTEGER NOT NULL,
+    day          INTEGER NOT NULL,
+    year         INTEGER,
+    scope        TEXT NOT NULL DEFAULT 'WW',  -- 'WW' or ISO 3166-1 alpha-2
+    tags         TEXT NOT NULL DEFAULT '',    -- space separated, from services.TAGS
+    description  TEXT NOT NULL DEFAULT '',
+    url          TEXT NOT NULL DEFAULT '',    -- https:// source / official page
+    source       TEXT NOT NULL DEFAULT 'user',  -- 'user' | 'un' | 'thereisadayforthat' | ...
+    status       TEXT NOT NULL DEFAULT 'private',
+    review_note  TEXT NOT NULL DEFAULT '',
+    reviewed_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    reviewed_at  TEXT,
+    submitted_at TEXT,
+    hidden       INTEGER NOT NULL DEFAULT 0,
+    created_at   TEXT NOT NULL,
+    updated_at   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS events_date ON events (month, day);
+CREATE INDEX IF NOT EXISTS events_owner ON events (owner_id);
+CREATE INDEX IF NOT EXISTS events_status ON events (status);
+
+-- Full-text index over name/tags/description (trigram: matches inside words).
+CREATE VIRTUAL TABLE IF NOT EXISTS events_fts USING fts5(
+    name, tags, description, content='events', content_rowid='id', tokenize='trigram'
+);
+CREATE TRIGGER IF NOT EXISTS events_fts_ai AFTER INSERT ON events BEGIN
+    INSERT INTO events_fts (rowid, name, tags, description)
+    VALUES (new.id, new.name, new.tags, new.description);
+END;
+CREATE TRIGGER IF NOT EXISTS events_fts_ad AFTER DELETE ON events BEGIN
+    INSERT INTO events_fts (events_fts, rowid, name, tags, description)
+    VALUES ('delete', old.id, old.name, old.tags, old.description);
+END;
+CREATE TRIGGER IF NOT EXISTS events_fts_au AFTER UPDATE OF name, tags, description ON events BEGIN
+    INSERT INTO events_fts (events_fts, rowid, name, tags, description)
+    VALUES ('delete', old.id, old.name, old.tags, old.description);
+    INSERT INTO events_fts (rowid, name, tags, description)
+    VALUES (new.id, new.name, new.tags, new.description);
+END;
+
+-- Likes on events (the ranking on day pages).
+CREATE TABLE IF NOT EXISTS event_likes (
+    event_id   INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at TEXT NOT NULL,
+    PRIMARY KEY (event_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS event_likes_user ON event_likes (user_id);
+
+-- A calendar collects events (an event can be in many calendars). It is the dataset a
+-- Pebble watch (or anything else) loads as JSON. `is_public` is "anyone with the link";
+-- `listing` is the directory part:
+--   unlisted  only reachable by its link (the default)
+--   pending   the owner asked to be listed; waiting for an admin
+--   listed    an admin approved it
+--   rejected  the admin said no (listing_note says why); still unlisted
+CREATE TABLE IF NOT EXISTS calendars (
+    id          INTEGER PRIMARY KEY,
+    owner_id    INTEGER REFERENCES users(id) ON DELETE CASCADE,  -- NULL = the official one
+    slug        TEXT NOT NULL,
+    title       TEXT NOT NULL,
+    blurb       TEXT NOT NULL DEFAULT '',
+    emoji       TEXT NOT NULL DEFAULT '',
+    is_public   INTEGER NOT NULL DEFAULT 0,
+    hidden      INTEGER NOT NULL DEFAULT 0,      -- admin takedown
+    listing              TEXT NOT NULL DEFAULT 'unlisted',
+    listing_note         TEXT NOT NULL DEFAULT '',
+    listing_requested_at TEXT,
+    listing_reviewed_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    listing_reviewed_at  TEXT,
+    created_at  TEXT NOT NULL,
+    updated_at  TEXT NOT NULL
+);
+CREATE UNIQUE INDEX IF NOT EXISTS calendars_path ON calendars (COALESCE(owner_id, 0), slug);
+CREATE INDEX IF NOT EXISTS calendars_listing ON calendars (listing);
+
+CREATE TABLE IF NOT EXISTS calendar_likes (
+    calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE,
+    user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (calendar_id, user_id)
+);
+CREATE INDEX IF NOT EXISTS calendar_likes_user ON calendar_likes (user_id);
+
+-- Which events a calendar holds. `emoji` overrides the event's key emoji in this
+-- calendar only ('' = use the event's).
+CREATE TABLE IF NOT EXISTS calendar_events (
+    calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE,
+    event_id    INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    emoji       TEXT NOT NULL DEFAULT '',
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (calendar_id, event_id)
+);
+CREATE INDEX IF NOT EXISTS calendar_events_event ON calendar_events (event_id);
+
+-- Copyright / trademark / abuse claims from the public form. Nothing acts on
+-- these automatically: an admin reads them (`ct claims`, /admin) and hides the
+-- event or calendar by hand. `ip_hash` is a keyed hash, only for rate limits.
+CREATE TABLE IF NOT EXISTS claims (
+    id           INTEGER PRIMARY KEY,
+    kind         TEXT NOT NULL,          -- copyright | trademark | abuse | other
+    name         TEXT NOT NULL,
+    email        TEXT NOT NULL,
+    organization TEXT NOT NULL DEFAULT '',
+    target_url   TEXT NOT NULL,          -- the celebratetoday.app page in question
+    original_url TEXT NOT NULL DEFAULT '',
+    description  TEXT NOT NULL,
+    good_faith   INTEGER NOT NULL DEFAULT 0,
+    user_id      INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    ip_hash      TEXT NOT NULL,
+    status       TEXT NOT NULL DEFAULT 'open',  -- open | resolved | dismissed
+    admin_note   TEXT NOT NULL DEFAULT '',
+    created_at   TEXT NOT NULL,
+    resolved_at  TEXT
+);
+CREATE INDEX IF NOT EXISTS claims_status ON claims (status);
+CREATE INDEX IF NOT EXISTS claims_ip ON claims (ip_hash, created_at);
+"""
+
+SCHEMA_VERSION = 1
+
+
+def _migrate(conn: sqlite3.Connection, version: int) -> None:
+    """Bring an existing database from `version` up to SCHEMA_VERSION, one step at a time."""
+    if version < 1:
+        pass  # v1: initial schema, created by SCHEMA above
+
+
+def now() -> datetime:
+    return datetime.now(UTC)
+
+
+def iso(dt: datetime) -> str:
+    """Stable, sortable UTC timestamp format used everywhere in the database."""
+    return dt.astimezone(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def parse_iso(value: str | None) -> datetime | None:
+    if not value:
+        return None
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=UTC)
+    return dt.astimezone(UTC)
+
+
+def _dict_factory(cursor: sqlite3.Cursor, row: tuple) -> dict:
+    return {col[0]: row[i] for i, col in enumerate(cursor.description)}
+
+
+def init_db(path: Path | None = None) -> None:
+    path = path or settings.db_path
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(path) as conn:
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.executescript(SCHEMA)
+        version = conn.execute("PRAGMA user_version").fetchone()[0]
+        if version < SCHEMA_VERSION:
+            _migrate(conn, version)
+            conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+
+
+@contextmanager
+def _transaction(path: Path | None, begin: str, read_only: bool) -> Iterator[sqlite3.Connection]:
+    conn = sqlite3.connect(path or settings.db_path, timeout=10, isolation_level=None)
+    conn.row_factory = _dict_factory
+    try:
+        conn.execute("PRAGMA foreign_keys=ON")
+        conn.execute("PRAGMA busy_timeout=10000")
+        if read_only:
+            conn.execute("PRAGMA query_only=ON")
+        conn.execute(begin)
+        yield conn
+        conn.execute("COMMIT")
+    except BaseException:
+        if conn.in_transaction:  # BEGIN itself may be what failed
+            conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.close()
+
+
+def connect(path: Path | None = None):
+    """One unit of work that may write. Commits on success, rolls back on error.
+
+    Holds the database's only write lock throughout, so never do network
+    requests, image work or anything else slow inside it. Use `read` when
+    nothing is written.
+    """
+    # Take the write lock up front: no busy upgrade, no check-then-write races.
+    return _transaction(path, "BEGIN IMMEDIATE", read_only=False)
+
+
+def read(path: Path | None = None):
+    """A read-only unit of work: a consistent snapshot that blocks nobody (WAL)."""
+    return _transaction(path, "BEGIN", read_only=True)
+
+
+def backup(dest_dir: Path | None = None, keep: int = 48) -> Path:
+    """Consistent online backup of the database via sqlite's backup API."""
+    dest_dir = dest_dir or settings.backup_dir
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    stamp = now().strftime("%Y%m%dT%H%M%SZ")
+    dest = dest_dir / f"ct-{stamp}.sqlite3"
+    src = sqlite3.connect(settings.db_path)
+    dst = sqlite3.connect(dest)
+    try:
+        src.backup(dst)
+    finally:
+        dst.close()
+        src.close()
+    backups = sorted(dest_dir.glob("ct-*.sqlite3"))
+    for old in backups[:-keep] if keep > 0 else []:
+        old.unlink()
+    return dest

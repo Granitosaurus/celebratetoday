@@ -1,0 +1,354 @@
+"""`ct` command line: run the server, seed and tidy the library, manage admins, read claims."""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from cyclopts import App
+
+from . import dates, db, emoji, services
+from .config import settings
+
+app = App(name="ct", help="celebratetoday.app administration.")
+admin = App(name="admin", help="Admin and ban flags on user accounts.")
+events_app = App(name="events", help="Event library: review queue, takedowns, listing.")
+claims = App(name="claims", help="Copyright / trademark / abuse claims inbox.")
+calendars_app = App(name="calendar", help="Calendar takedowns and listing.")
+for sub in (admin, events_app, claims, calendars_app):
+    app.command(sub)
+
+
+def _conn():
+    db.init_db()
+    return db.connect()
+
+
+@app.command
+def serve(
+    host: str = "127.0.0.1",
+    port: int = 8000,
+    reload: bool = False,
+    debug: bool = False,
+) -> None:
+    """Run the web server (uvicorn). Always one worker."""
+    import os
+
+    import uvicorn
+
+    if debug:
+        os.environ["CT_DEBUG"] = "1"
+        settings.debug = True
+    db.init_db()
+    uvicorn.run(
+        "celebratetoday.app:app",
+        host=host,
+        port=port,
+        reload=reload,
+        workers=1,
+        proxy_headers=True,
+        forwarded_allow_ips=os.environ.get("CT_TRUSTED_PROXIES", "127.0.0.1"),
+        reload_dirs=[str(Path(__file__).parent)] if reload else None,
+    )
+
+
+@app.command
+def init_db() -> None:
+    """Create the database and tables if missing."""
+    db.init_db()
+    print(f"database ready at {settings.db_path}")
+
+
+@app.command
+def backup(dest: Path | None = None, keep: int = 48) -> None:
+    """Snapshot the database."""
+    if not settings.db_path.exists():
+        sys.exit(f"no database at {settings.db_path}")
+    print(db.backup(dest, keep=keep))
+
+
+@app.command
+def stats() -> None:
+    """Counts of users, events, calendars and claims."""
+    with _conn() as conn:
+        for k, v in services.stats(conn).items():
+            print(f"{k:>15}: {v}")
+
+
+# ---------------------------------------------------------------- admin
+
+
+@admin.command
+def grant(acct: str) -> None:
+    """Make user@instance an admin (they must have logged in once)."""
+    with _conn() as conn:
+        u = services.set_admin(conn, acct, True)
+    print(f"{u['acct']} is now an admin" if u else f"no user {acct} (log in once first)")
+
+
+@admin.command
+def revoke(acct: str) -> None:
+    """Take admin rights away from user@instance."""
+    with _conn() as conn:
+        u = services.set_admin(conn, acct, False)
+    print(f"{u['acct']} is no longer an admin" if u else f"no user {acct}")
+
+
+@admin.command
+def ban(acct: str, unban: bool = False) -> None:
+    """Ban (or --unban) a user: blocks login and hides their events and calendars."""
+    with _conn() as conn:
+        u = services.set_banned(conn, acct, not unban)
+    print(f"{u['acct']} {'unbanned' if unban else 'banned'}" if u else f"no user {acct}")
+
+
+@admin.command
+def users(limit: int = 100) -> None:
+    """List users with usage. Flags: A=admin B=banned."""
+    with _conn() as conn:
+        rows = conn.execute(
+            """SELECT u.*, (SELECT COUNT(*) FROM events e WHERE e.owner_id = u.id) AS events,
+                      (SELECT COUNT(*) FROM calendars c WHERE c.owner_id = u.id) AS calendars
+               FROM users u ORDER BY last_login_at DESC LIMIT ?""",
+            (limit,),
+        ).fetchall()
+    for u in rows:
+        flags = ("A" if u["is_admin"] else "-") + ("B" if u["banned"] else "-")
+        print(
+            f"{u['acct']:<40} {flags} events={u['events']:<4} calendars={u['calendars']:<3} "
+            f"last={u['last_login_at']}"
+        )
+
+
+# ---------------------------------------------------------------- events
+
+
+def _fmt_event(e: dict) -> str:
+    flags = (
+        ("H" if e["hidden"] else "-")
+        + ("E" if not e["emoji"] else "-")
+        + ("T" if not e["tags"] else "-")
+    )
+    return (
+        f"#{e['id']:<6} {e['status']:<8} {flags} {dates.key(e['month'], e['day'])} {e['scope']:<3} "
+        f"{e['emoji'] or '·'} {e['name'][:50]!r} [{e['tags']}]"
+    )
+
+
+@events_app.command(name="list")
+def events_list(
+    status: str = "",
+    q: str = "",
+    tag: str = "",
+    untagged: bool = False,
+    no_emoji: bool = False,
+    limit: int = 50,
+) -> None:
+    """List events. Flags: H=hidden E=no emoji T=no tags."""
+    where, params = ["1=1"], []
+    if status:
+        where.append("e.status = ?")
+        params.append(status)
+    if q:
+        where.append("e.name LIKE ?")
+        params.append(f"%{q}%")
+    if tag:
+        where.append("(' ' || e.tags || ' ') LIKE ?")
+        params.append(f"% {tag} %")
+    if untagged:
+        where.append("e.tags = ''")
+    if no_emoji:
+        where.append("e.emoji = ''")
+    with _conn() as conn:
+        rows = conn.execute(
+            services.EVENT_SELECT + " WHERE " + " AND ".join(where) + " ORDER BY e.id DESC LIMIT ?",
+            [*params, limit],
+        ).fetchall()
+    for e in rows:
+        print(_fmt_event(e))
+
+
+@events_app.command
+def queue() -> None:
+    """Events waiting for public-library approval."""
+    with _conn() as conn:
+        rows = services.review_queue(conn)
+    for e in rows:
+        print(_fmt_event(e))
+    print(f"({len(rows)} pending)")
+
+
+@events_app.command
+def approve(event_id: int) -> None:
+    """Approve an event into the public library."""
+    with _conn() as conn:
+        print(_fmt_event(services.review_event(conn, None, event_id, True)))
+
+
+@events_app.command
+def reject(event_id: int, note: str = "") -> None:
+    """Reject a submission (it stays the owner's private event)."""
+    with _conn() as conn:
+        print(_fmt_event(services.review_event(conn, None, event_id, False, note)))
+
+
+@events_app.command
+def hide(event_id: int, unhide: bool = False) -> None:
+    """Take an event down everywhere (or --unhide). The owner still sees it, flagged."""
+    with _conn() as conn:
+        e = services.set_event_hidden(conn, event_id, not unhide)
+    print(_fmt_event(e) if e else "not found")
+
+
+# ---------------------------------------------------------------- seed / enrich
+
+
+@app.command(name="import")
+def import_(path: Path, status: str = "public") -> None:
+    """Load events from a seed JSON (a list of {name, emoji, month, day, ...}). Idempotent:
+    existing events (same name and day) are skipped, so it can be re-run safely."""
+    rows = json.loads(path.read_text())
+    added = skipped = 0
+    with _conn() as conn:
+        for r in rows:
+            try:
+                services.create_event(conn, None, r, source=r.get("source", "seed"), status=status)
+                added += 1
+            except services.InputError as exc:
+                skipped += 1
+                if "already exists" not in str(exc):
+                    print(f"skipped {r.get('name')!r}: {exc}")
+        if not services.official_calendar(conn):
+            services.create_calendar(conn, None, "Official", "Every library event.", "🎉", "listed")
+            conn.execute(
+                "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
+                (services.OFFICIAL_SLUG,),
+            )
+    print(f"imported {added}, skipped {skipped}")
+
+
+@app.command
+def export(path: Path) -> None:
+    """Write every public event as seed JSON (name, emoji, date, scope, tags, ...)."""
+    with _conn() as conn:
+        rows = conn.execute(
+            "SELECT name, emoji, month, day, year, scope, tags, description, url, source"
+            " FROM events WHERE status = 'public' ORDER BY month, day, name"
+        ).fetchall()
+    path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
+    print(f"wrote {len(rows)} events to {path}")
+
+
+@app.command
+def official(rebuild: bool = False) -> None:
+    """Fill the Official calendar with the public events not excluded by the default rules
+    (see `services.EXCLUDE_FROM_OFFICIAL`). Re-run after tagging."""
+    with _conn() as conn:
+        c = services.official_calendar(conn)
+        if not c:
+            sys.exit("run `ct import` first")
+        if rebuild:
+            conn.execute("DELETE FROM calendar_events WHERE calendar_id = ?", (c["id"],))
+        n = services.fill_official(conn, c)
+    print(f"added {n} events to the Official calendar")
+
+
+@app.command
+def enrich(batch: Path, apply: bool = False) -> None:
+    """Apply LLM-proposed tags/emoji from a JSON file of {id, tags, emoji?} rows.
+    Dry run by default: prints what would change. --apply writes it."""
+    rows = json.loads(batch.read_text())
+    changed = 0
+    with _conn() as conn:
+        for r in rows:
+            e = services.get_event(conn, int(r["id"]))
+            if not e:
+                continue
+            tags = services.clean_tags(r.get("tags", ""))
+            new_emoji = emoji.normalize(r.get("emoji", "")) or ""
+            if tags == e["tags"] and (not new_emoji or new_emoji == e["emoji"]):
+                continue
+            changed += 1
+            print(
+                f"#{e['id']} {e['name'][:45]!r}: [{e['tags']}] {e['emoji']} -> "
+                f"[{tags}] {new_emoji or e['emoji']}"
+            )
+            if apply:
+                services.admin_set_tags(conn, e["id"], tags, new_emoji)
+    print(
+        f"{changed} of {len(rows)} change{'' if changed == 1 else 's'}"
+        f"{'' if apply else ' (dry run)'}"
+    )
+
+
+# ---------------------------------------------------------------- calendars
+
+
+@calendars_app.command(name="hide")
+def calendar_hide(calendar_id: int, unhide: bool = False) -> None:
+    """Take a public calendar down (or --unhide)."""
+    with _conn() as conn:
+        c = services.set_calendar_hidden(conn, calendar_id, not unhide)
+    print(f"#{c['id']} {services.calendar_url(c)} hidden={c['hidden']}" if c else "not found")
+
+
+@calendars_app.command(name="list")
+def calendar_list(public: bool = False, limit: int = 50) -> None:
+    """List calendars. Flags: P=public H=hidden, then L=listed R=listing in review X=declined."""
+    with _conn() as conn:
+        rows = conn.execute(
+            services.CALENDAR_SELECT
+            + (" WHERE c.is_public = 1" if public else "")
+            + " ORDER BY c.updated_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+    for c in rows:
+        flags = ("P" if c["is_public"] else "-") + ("H" if c["hidden"] else "-")
+        flags += {"listed": "L", "pending": "R", "rejected": "X"}.get(c["listing"], "-")
+        print(f"#{c['id']:<5} {flags} {services.calendar_url(c):<60} events={c['event_count']}")
+
+
+# ---------------------------------------------------------------- claims
+
+
+@claims.command(name="list")
+def claims_list(all: bool = False) -> None:
+    """Open claims (--all for every status)."""
+    with _conn() as conn:
+        rows = services.list_claims(conn, None if all else "open")
+    for c in rows:
+        print(
+            f"#{c['id']:<5} {c['status']:<9} {c['kind']:<9} {c['created_at']} "
+            f"{c['email']:<30} {c['target_url'][:60]}"
+        )
+    print(f"({len(rows)} shown)")
+
+
+@claims.command
+def show(claim_id: int) -> None:
+    """Everything in one claim."""
+    with _conn() as conn:
+        c = conn.execute("SELECT * FROM claims WHERE id = ?", (claim_id,)).fetchone()
+    if not c:
+        sys.exit("not found")
+    for k, v in c.items():
+        if k != "ip_hash":
+            print(f"{k:>13}: {v}")
+
+
+@claims.command
+def resolve(claim_id: int, note: str = "", dismiss: bool = False, reopen: bool = False) -> None:
+    """Mark a claim resolved (or --dismiss, or --reopen) with an optional note."""
+    status = "open" if reopen else "dismissed" if dismiss else "resolved"
+    with _conn() as conn:
+        ok = services.resolve_claim(conn, claim_id, status, note)
+    print(f"#{claim_id} -> {status}" if ok else "not found")
+
+
+def main() -> None:
+    app()
+
+
+if __name__ == "__main__":
+    main()
