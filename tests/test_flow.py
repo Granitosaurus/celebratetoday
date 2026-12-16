@@ -424,3 +424,40 @@ def test_watch_link_expiry_and_revoked_token_on_public_calendar(client):
     assert client.get(url, headers={"authorization": "Bearer nope"}).status_code == 401
     assert client.get(url).status_code == 200
     assert client.get("/api/pebble/calendars?q=zzz").json() == []
+
+
+def test_import_curated_calendar(client):
+    """A curated set creates a listed calendar owned by the site, reuses library events and
+    stays out of the Official calendar."""
+    from celebratetoday import db, services
+
+    spec = {
+        "title": "Astronomy",
+        "blurb": "Sky stuff",
+        "emoji": "🔭",
+        "events": [
+            {
+                "name": "Perseid Meteor Shower",
+                "emoji": "🌠",
+                "month": 8,
+                "day": 12,
+                "tags": "space",
+            },
+            {"name": "Total Solar Eclipse 2027", "emoji": "🌑", "month": 8, "day": 2, "year": 2027},
+        ],
+    }
+    with db.connect() as conn:
+        # an existing library event is reused, not duplicated
+        services.create_event(
+            conn, None, {"name": "Perseid Meteor Shower", "emoji": "🌠", "month": 8, "day": 12},
+            source="seed", status="public",
+        )  # fmt: skip
+        c, created, added = services.import_calendar_spec(conn, spec)
+        assert (created, added) == (1, 2) and c["listing"] == "listed"
+        assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
+        official = services.official_calendar(conn) or services.create_calendar(
+            conn, None, "Official", "", "🎉", "listed"
+        )
+        services.fill_official(conn, official)
+        names = {e["name"] for e in services.calendar_events(conn, official["id"])}
+        assert "Total Solar Eclipse 2027" not in names

@@ -942,11 +942,51 @@ EXCLUDE_FROM_OFFICIAL_RE = re.compile(
 )
 
 
+# Events created by `ct calendars import` (a curated set such as Astronomy 2027) are public
+# library events, but they only belong to their own calendar, not to Official.
+SET_SOURCE = "set"
+
+
+def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, int, int]:
+    """Create (or top up) a curated calendar owned by the site from a spec:
+    {"title", "blurb", "emoji", "events": [{name, emoji, month, day, year?, scope?, tags?,
+    description?}]}. Events that already exist in the library are reused, new ones are public
+    library events with source "set". Idempotent. Returns (calendar, new events, added)."""
+    title = spec.get("title")
+    c = get_calendar_by_path(conn, None, slugify(str(title))[:60])
+    if not c:
+        c = create_calendar(
+            conn, None, title, spec.get("blurb", ""), spec.get("emoji", ""), "private"
+        )
+    created = added = 0
+    for row in spec.get("events", []):
+        f = _fields(row)
+        dup = find_duplicate(conn, f, owner_id=None, status="public")
+        if dup:
+            eid = dup["id"]
+        else:
+            eid = create_event(conn, None, row, source=SET_SOURCE, status="public")["id"]
+            created += 1
+        added += conn.execute(
+            "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
+            " VALUES (?, ?, ?)",
+            (c["id"], eid, db.iso(db.now())),
+        ).rowcount
+    conn.execute(
+        "UPDATE calendars SET blurb = ?, emoji = ?, is_public = 1, listing = 'listed' WHERE id = ?",
+        (*_calendar_meta(title, spec.get("blurb", ""), spec.get("emoji", ""))[1:], c["id"]),
+    )
+    _touch_calendar(conn, c["id"])
+    return get_calendar(conn, c["id"]), created, added
+
+
 def fill_official(conn: sqlite3.Connection, c: dict) -> int:
     """Add the library events that pass the Official rules and aren't in yet."""
     n = 0
     for e in conn.execute(
-        EVENT_SELECT + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != ''"
+        EVENT_SELECT
+        + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != '' AND e.source != ?",
+        (SET_SOURCE,),
     ).fetchall():
         if EXCLUDE_FROM_OFFICIAL_TAGS & set(e["tags"].split()):
             continue

@@ -315,6 +315,15 @@ def describe(batch: Path, apply: bool = False, overwrite: bool = False) -> None:
 # ---------------------------------------------------------------- calendars
 
 
+@calendars_app.command(name="import")
+def calendar_import(path: Path) -> None:
+    """Create or update a curated, listed calendar from a spec JSON (see seed/calendars/).
+    New events become public library events; re-running is safe."""
+    with _conn() as conn:
+        c, created, added = services.import_calendar_spec(conn, json.loads(path.read_text()))
+    print(f"{c['title']}: {created} new events, {added} added to the calendar (id {c['id']})")
+
+
 @calendars_app.command(name="hide")
 def calendar_hide(calendar_id: int, unhide: bool = False) -> None:
     """Take a public calendar down (or --unhide)."""
