@@ -3,6 +3,14 @@
 {% block content %}
 <h1 class="font-display text-3xl mb-2">Calendars on your watch</h1>
 <p class="text-sm text-base-content/70 mb-5">The Official calendar is always on the watch and works without your phone. Pick up to {{ max_calendars }} more: the phone keeps them up to date and leaves the next two weeks on the watch.</p>
+<form method="get" action="/pebble/config" data-pebble-add class="panel p-3 mb-4 flex flex-wrap items-center gap-2">
+  <input type="hidden" name="return_to" value="{{ return_to }}" />
+  <input type="hidden" name="selected" value="" />
+  <label class="flex-1 min-w-48"><span class="text-sm font-semibold">Add a calendar by number or link</span>
+    <input name="add" class="input input-sm w-full" placeholder="12 or {{ base_url }}/user/…/calendar/…" autocomplete="off" /></label>
+  <button class="btn btn-sm self-end">Add</button>
+  {% if error %}<p role="alert" class="text-error text-sm w-full">{{ error }}</p>{% endif %}
+</form>
 <form data-pebble-config="{{ return_to }}" data-max="{{ max_calendars }}" class="space-y-3">
   <ul class="space-y-2">
     {% for c in choices %}
@@ -10,15 +18,14 @@
       <input type="checkbox" class="checkbox checkbox-sm" data-id="{{ c.id }}" data-name="{{ c.title }}" {{ 'checked' if c.id in chosen }} />
       <span class="text-2xl" aria-hidden="true">{{ c.emoji or '📅' }}</span>
       <span class="flex-1"><span class="font-semibold">{{ c.title }}</span>
-        <span class="block text-xs text-base-content/60">{{ c.event_count }} events{% if c.owner_acct %} · {{ c.owner_name or c.owner_acct }}{% endif %}</span></span>
+        <span class="block text-xs text-base-content/60">#{{ c.id }} · {{ c.event_count }} events{% if c.owner_acct %} · {{ c.owner_name or c.owner_acct }}{% endif %}</span></span>
     </label></li>
     {% else %}<li class="text-base-content/70">No calendars to pick yet.</li>{% endfor %}
   </ul>
   {% if user and private %}
   <p class="text-sm text-base-content/70">Not shown, because a watch can’t sign in to read them: {{ private | map(attribute='title') | join(', ') }}. Set a calendar to “Anyone with the link” to use it here.</p>
-  {% elif not user %}
-  <p class="text-sm text-base-content/70"><a class="link" href="/login">Sign in</a> to also pick your own link-only calendars.</p>
   {% endif %}
+  <p class="text-sm text-base-content/70">Make your own calendars on <a class="link" href="/calendars">celebratetoday.app</a> in a browser, set them to “Anyone with the link”, and copy the number from the calendar’s page.</p>
   <button class="btn btn-primary btn-pop">Save to watch</button>
 </form>
 {% endblock %}

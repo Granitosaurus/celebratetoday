@@ -104,6 +104,13 @@
     };
     pebble.addEventListener("change", limit);
     limit();
+    // "Add by number or link" reloads the page: carry over what is ticked so far.
+    const adder = document.querySelector("form[data-pebble-add]");
+    if (adder) {
+      adder.addEventListener("submit", () => {
+        adder.elements.selected.value = boxes.filter(b => b.checked).map(b => b.dataset.id).join(",");
+      });
+    }
     pebble.addEventListener("submit", e => {
       e.preventDefault();
       const cals = boxes.filter(b => b.checked).map(b => ({ id: Number(b.dataset.id), name: b.dataset.name }));

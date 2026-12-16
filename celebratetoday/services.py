@@ -920,6 +920,22 @@ def listed_calendars(
     ).fetchall()
 
 
+CALENDAR_PATH_RE = re.compile(r"(?:/user/([^/\s?#]+))?/calendar/([^/\s?#]+)")
+
+
+def find_calendar(conn: sqlite3.Connection, text: str) -> dict | None:
+    """A calendar from what someone typed: its number, or a link to its page. Only ones
+    anyone with the link can see (this is for a watch, which has no login)."""
+    text = (text or "").strip()
+    c = None
+    if text.isdigit() and len(text) < 9:
+        c = get_calendar(conn, int(text))
+    elif m := CALENDAR_PATH_RE.search(text):
+        acct, slug = m.group(1), m.group(2)
+        c = get_calendar_by_path(conn, acct.lstrip("@") if acct else None, slug)
+    return c if c and can_view_calendar(c, None) else None
+
+
 def official_calendar(conn: sqlite3.Connection) -> dict | None:
     return get_calendar_by_path(conn, None, OFFICIAL_SLUG)
 

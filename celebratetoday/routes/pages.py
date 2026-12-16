@@ -443,23 +443,40 @@ def pebble_config(
     user: NamedDependency[dict | None],
     return_to: FromQuery[str] = "",
     selected: FromQuery[str] = "",
+    add: FromQuery[str] = "",
 ) -> Template:
     """Settings page the Pebble phone app opens: pick the calendars for the watch.
-    A watch has no login, so only calendars anyone with the link can see are offered. The
-    chosen ones go back to the phone as JSON in the return_to address (done in app.js)."""
+    The phone's settings window can't log in (it may only visit this site), and a watch has
+    no login either, so only calendars anyone with the link can see are offered: the listed
+    ones, ones added here by number or link (`add`), and the ones already chosen. The chosen
+    go back to the phone as JSON in the return_to address (done in app.js)."""
     if not RETURN_TO_RE.match(return_to):
         return_to = "pebblejs://close#"
     chosen = {int(x) for x in selected.split(",") if x.isdigit()}
+    error = ""
     with db.read() as conn:
         own = services.user_calendars(conn, user["id"]) if user else []
         mine = [c for c in own if c["is_public"]]
         private = [c for c in own if not c["is_public"]]
         listed = services.listed_calendars(conn, limit=48)
-    seen = {c["id"] for c in mine}
-    choices = mine + [c for c in listed if c["id"] not in seen]
+        choices = mine + listed
+        if add.strip():
+            found = services.find_calendar(conn, add)
+            if found:
+                choices.insert(0, found)
+                chosen.add(found["id"])
+            else:
+                error = "No calendar found. If it is private, set it to “Anyone with the link”."
+        known = {c["id"] for c in choices}
+        for cid in sorted(chosen - known):  # picked earlier by number or link
+            if (c := services.get_calendar(conn, cid)) and services.can_view_calendar(c, None):
+                choices.insert(0, c)
+    seen: set[int] = set()
+    choices = [c for c in choices if not (c["id"] in seen or seen.add(c["id"]))]
     return render(
         request, "pebble_config.html.jinja", user=user, choices=choices, private=private,
         chosen=chosen, return_to=return_to, max_calendars=PEBBLE_MAX_CALENDARS, noindex=True,
+        error=error,
     )  # fmt: skip
 
 

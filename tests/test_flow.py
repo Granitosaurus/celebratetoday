@@ -356,3 +356,24 @@ def test_curator_description_fills_only_empty(client):
         assert services.admin_set_description(conn, e["id"], "Something else.") is False
         assert services.get_event(conn, e["id"])["description"] == "A game day."
         assert services.admin_set_description(conn, e["id"], "Redone.", overwrite=True) is True
+
+
+def test_pebble_config_add_by_number_or_link(client):
+    alice = make_user("alice@example.social")
+    with db.connect() as conn:
+        link = services.create_calendar(conn, alice, "Link only", "", "", "unlisted")
+        secret = services.create_calendar(conn, alice, "Mine alone", "", "", "private")
+        url = services.calendar_url(link)
+    # anonymous, like the phone's settings window
+    page = client.get(f"/pebble/config?add={link['id']}")
+    assert "Link only" in page.text and f'data-id="{link["id"]}"' in page.text
+    assert "checked" in page.text.split(f'data-id="{link["id"]}"')[1].split(">")[0]
+    by_link = client.get("/pebble/config", params={"add": "https://celebratetoday.app" + url})
+    assert "Link only" in by_link.text
+    again = client.get(f"/pebble/config?selected={link['id']}")  # remembered from before
+    assert "Link only" in again.text
+    nope = client.get(f"/pebble/config?add={secret['id']}")
+    assert "Mine alone" not in nope.text and "No calendar found" in nope.text
+    assert "No calendar found" in client.get("/pebble/config?add=banana").text
+    detail = client.get(url)
+    assert "calendar number" in detail.text and f">{link['id']}</code>" in detail.text
