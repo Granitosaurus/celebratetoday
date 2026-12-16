@@ -20,10 +20,9 @@ ARG DAISYUI_THEME_SHA256=e3dc6a029c5e98dadb1eb108aa7559dfc6dbe35b0334677093ce044
 WORKDIR /build
 COPY assets ./assets
 # Tailwind scans these for class names (assets/app.css @source's the
-# templates, editor.js and build.js); without them every utility is purged.
+# templates and app.js); without them every utility is purged.
 COPY celebratetoday/templates ./celebratetoday/templates
-COPY celebratetoday/static/editor.js ./celebratetoday/static/editor.js
-COPY celebratetoday/static/build.js ./celebratetoday/static/build.js
+COPY celebratetoday/static/app.js ./celebratetoday/static/app.js
 RUN set -eux; \
     case "$TARGETARCH" in \
         amd64) tw_arch=linux-x64; tw_sha="$TAILWIND_SHA256_AMD64" ;; \
