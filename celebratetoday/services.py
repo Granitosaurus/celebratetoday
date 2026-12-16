@@ -473,26 +473,24 @@ def admin_set_tags(conn: sqlite3.Connection, event_id: int, tags: object, emoji_
     conn.execute(f"UPDATE events SET {', '.join(sets)} WHERE id = ?", [*params, event_id])
 
 
-def list_events(
-    conn: sqlite3.Connection,
+def _event_where(
     user: dict | None,
     *,
     q: str = "",
     tag: str = "",
     scope: str = "",
     month: int = 0,
+    day: int = 0,
+    year: int | None = None,
     mine: bool = False,
-    needs_emoji: bool = False,
-    sort: str = "likes",
-    limit: int = 60,
-    offset: int = 0,
-) -> tuple[list[dict], int]:
-    """The library: public events plus the viewer's own. Returns (page, total)."""
+) -> tuple[str, dict] | None:
+    """One WHERE clause shared by the list and the calendar-widget counts, so both always
+    agree. `year` keeps floating one-off days to that year (NULL year = every year)."""
     where_v, params = _viewer_sql(user)
     where = [where_v]
     if mine:
         if not user:
-            return [], 0
+            return None
         where = ["e.owner_id = :viewer"]
     if tag in TAGS:
         where.append("(' ' || e.tags || ' ') LIKE :tag")
@@ -503,8 +501,12 @@ def list_events(
     if 1 <= month <= 12:
         where.append("e.month = :month")
         params["month"] = month
-    if needs_emoji:
-        where.append("e.emoji = ''")
+    if day:
+        where.append("e.day = :day")
+        params["day"] = day
+    if year is not None:
+        where.append("(e.year IS NULL OR e.year = :year)")
+        params["year"] = year
     q = clean_text(q, 80)
     if len(q) >= 3:
         where.append("e.id IN (SELECT rowid FROM events_fts WHERE events_fts MATCH :q)")
@@ -512,7 +514,31 @@ def list_events(
     elif q:
         where.append("e.name LIKE :like")
         params["like"] = f"%{q}%"
-    clause = " AND ".join(where)
+    return " AND ".join(where), params
+
+
+def list_events(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    *,
+    q: str = "",
+    tag: str = "",
+    scope: str = "",
+    month: int = 0,
+    day: int = 0,
+    year: int | None = None,
+    mine: bool = False,
+    sort: str = "likes",
+    limit: int = 60,
+    offset: int = 0,
+) -> tuple[list[dict], int]:
+    """The library: public events plus the viewer's own. Returns (page, total)."""
+    built = _event_where(
+        user, q=q, tag=tag, scope=scope, month=month, day=day, year=year, mine=mine
+    )
+    if built is None:
+        return [], 0
+    clause, params = built
     total = conn.execute(
         f"SELECT COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id WHERE {clause}",
         params,
@@ -539,12 +565,19 @@ def day_events(
     ).fetchall()
 
 
-def counts_by_day(conn: sqlite3.Connection, user: dict | None, month: int) -> dict[int, int]:
-    where_v, params = _viewer_sql(user)
+def counts_by_day(
+    conn: sqlite3.Connection, user: dict | None, month: int, **filters
+) -> dict[int, int]:
+    """Events per day of one month under the same filters as `list_events` (the calendar
+    widget on /events)."""
+    built = _event_where(user, month=month, **filters)
+    if built is None:
+        return {}
+    clause, params = built
     rows = conn.execute(
         f"""SELECT e.day, COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id
-            WHERE {where_v} AND e.month = :month GROUP BY e.day""",
-        {**params, "month": month},
+            WHERE {clause} GROUP BY e.day""",
+        params,
     ).fetchall()
     return {r["day"]: r["n"] for r in rows}
 

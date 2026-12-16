@@ -14,7 +14,7 @@
   <script src="/static/theme.js?v={{ version }}"></script>
   {% block head %}{% endblock %}
 </head>
-<body class="min-h-screen flex flex-col bg-base-200"{% if today_key %} data-today-key="{{ today_key }}"{% endif %}>
+<body class="min-h-screen flex flex-col bg-base-200"{% if today_key %} data-today-key="{{ today_key }}"{% endif %}{% block body_attrs %}{% endblock %}>
   <header class="sticky top-0 z-20 bg-base-100/90 backdrop-blur border-b-2 border-base-content">
     <div class="mx-auto {% block nav_width %}max-w-6xl{% endblock %} flex items-center gap-2 px-3 py-2">
       <a href="/" class="flex items-center gap-2 mr-2 group">
@@ -22,7 +22,6 @@
         <span class="font-display text-xl hidden min-[420px]:inline">celebratetoday<span class="text-primary">.app</span></span>
       </a>
       <nav class="flex items-center gap-1">
-        <a href="/today" class="btn btn-ghost btn-sm">Today</a>
         <a href="/events" class="btn btn-ghost btn-sm {{ 'btn-active' if path.startswith('/events') }}">Events</a>
         <a href="/calendars" class="btn btn-ghost btn-sm {{ 'btn-active' if path.startswith('/calendars') }}">Calendars</a>
         {% if user %}<a href="/my/calendars" class="btn btn-ghost btn-sm {{ 'btn-active' if path.startswith('/my') }}">Mine</a>{% endif %}

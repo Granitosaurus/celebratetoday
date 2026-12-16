@@ -80,4 +80,53 @@
     const local = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     if (local !== key) location.replace("/" + local);
   }
+  // /events?view=day without a day: UTC's today -> the browser's.
+  const nudge = document.body.dataset.nudgeDay;
+  if (nudge) {
+    const d = new Date();
+    const local = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (local !== nudge) { const u = new URL(location.href); u.searchParams.set("day", local); location.replace(u); }
+  }
+
+  // Filter inputs with a datalist submit as soon as a suggestion is picked.
+  for (const i of document.querySelectorAll("input[data-autosubmit]")) {
+    i.addEventListener("change", () => { if (!i.list || [...i.list.options].some(o => o.value === i.value) || i.value === "") i.form.submit(); });
+  }
+
+  // New-event form: default to the browser's today (the server only knows UTC's).
+  const fresh = document.querySelector("form[data-prefill-today]");
+  if (fresh) {
+    const d = new Date();
+    fresh.elements.month.value = d.getMonth() + 1;
+    fresh.elements.day.value = d.getDate();
+  }
+
+  // Tag picker: type to find a tag from the fixed vocabulary, Enter/click adds it as a chip.
+  // The real value lives in a hidden `tags` field (space separated); without JS the box
+  // itself is submitted as `tag_entry` and the server splits it.
+  for (const picker of document.querySelectorAll("[data-tag-picker]")) {
+    const hidden = picker.querySelector("input[type=hidden]");
+    const entry = picker.querySelector("[data-tag-entry]");
+    const chips = picker.querySelector("[data-tag-chips]");
+    const allowed = new Set([...picker.querySelectorAll("datalist option")].map(o => o.value));
+    const max = Number(picker.dataset.max || 5);
+    const tags = () => hidden.value.split(/\s+/).filter(Boolean);
+    const render = () => {
+      chips.replaceChildren(...tags().map(t => {
+        const b = document.createElement("button");
+        b.type = "button"; b.className = "tag-chip on"; b.textContent = t + " ×"; b.title = "Remove";
+        b.addEventListener("click", () => { hidden.value = tags().filter(x => x !== t).join(" "); render(); });
+        return b;
+      }));
+    };
+    const add = () => {
+      const v = entry.value.trim().toLowerCase().replace(/,$/, "");
+      if (allowed.has(v) && !tags().includes(v) && tags().length < max) { hidden.value = [...tags(), v].join(" "); entry.value = ""; render(); }
+      else if (v && !allowed.has(v)) entry.setCustomValidity("Pick a tag from the list");
+    };
+    entry.addEventListener("input", () => entry.setCustomValidity(""));
+    entry.addEventListener("change", add);
+    entry.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === ",") { e.preventDefault(); add(); } });
+    render();
+  }
 })();

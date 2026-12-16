@@ -209,9 +209,9 @@ def test_new_event_form_roundtrip(client):
             "month": "3",
             "day": "4",
             "scope": "US",
-            "tag_food": "1",
+            "tags": "food",
+            "tag_entry": "nonsense",
             "visibility": "private",
-            "every_year": "on",
         },
         "/events/new",
     )
@@ -249,3 +249,27 @@ def test_add_to_calendar_from_event_card(client):
     assert resp.status_code in (302, 303)
     with db.read() as conn:
         assert [x["id"] for x in services.calendar_events(conn, c["id"])] == [e["id"]]
+
+
+def test_new_event_form_prefills_today_and_tag_picker(client):
+    login_as(client, make_user())
+    page = client.get("/events/new").text
+    assert "data-prefill-today" in page and "data-tag-picker" in page
+    assert "Same date every year" not in page and "<details" in page  # year is tucked away
+    explicit = client.get("/events/new?date=03-04").text
+    assert "data-prefill-today" not in explicit
+
+
+def test_events_page_filters_drive_the_calendar_widget(client):
+    make_event(name="Space Day", emoji="🚀", month=4, day=12, tags=["space"])
+    make_event(name="Chess Day", emoji="♟", month=4, day=13, tags=["games"])
+    page = client.get("/events?view=day&day=04-12&tag=space&m=4").text
+    assert "Space Day" in page and "Chess Day" not in page
+    assert "April 12" in page
+    assert "heat-1 sel" in page  # the 12th is shaded and selected
+    assert page.count("heat-1") == 1  # the 13th has no *space* events
+    assert "/events?view=day&amp;day=04-13" in page or "day=04-13" in page  # arrows
+    all_page = client.get("/events?tag=games").text
+    assert "Chess Day" in all_page and "Space Day" not in all_page
+    assert client.get("/today", follow_redirects=False).headers["location"] == "/events?view=day"
+    assert client.get("/events?tab=no-emoji").status_code == 200  # old links still render

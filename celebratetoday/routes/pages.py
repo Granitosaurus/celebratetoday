@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import calendar
 from typing import Annotated
 
 from litestar import Request, Router, get, post
@@ -77,8 +78,7 @@ def index(request: Request, user: NamedDependency[dict | None]) -> Template:
 
 @get("/today", sync_to_thread=False)
 def today_redirect() -> Redirect:
-    t = dates.today()
-    return Redirect(f"/{dates.key(t.month, t.day)}")
+    return Redirect("/events?view=day")
 
 
 @get("/{key:str}", sync_to_thread=True)
@@ -160,29 +160,43 @@ def library(
     q: FromQuery[str] = "",
     tag: FromQuery[str] = "",
     country: FromQuery[str] = "",
-    month: FromQuery[int] = 0,
-    tab: FromQuery[str] = "all",
+    tab: FromQuery[str] = "public",
+    view: FromQuery[str] = "all",
+    day: FromQuery[str] = "",
+    m: FromQuery[int] = 0,
     sort: FromQuery[str] = "likes",
     page: FromQuery[int] = 1,
 ) -> Template:
+    """The one place to browse events. Tabs pick the pool (public library / mine), the
+    filters narrow it, and the calendar widget shows how many of the matches fall on each
+    day. "All" lists the matches; "By day" steps through them one day at a time."""
     page = max(1, page)
+    today = dates.today()
     mine = tab == "mine" and user is not None
+    by_day = view == "day"
+    md = dates.parse_key(day)
+    nudge = by_day and md is None  # no explicit day: today, until the browser says otherwise
+    if by_day:
+        month, dom = md or (today.month, today.day)
+        widget_month = month
+    else:
+        month, dom = (0, 0)
+        widget_month = m if 1 <= m <= 12 else (md[0] if md else today.month)
+    filters = {"q": q, "tag": tag, "scope": country, "mine": mine, "year": today.year}
     with db.read() as conn:
-        events, total = services.list_events(
-            conn,
-            user,
-            q=q,
-            tag=tag,
-            scope=country,
-            month=month,
-            mine=mine,
-            needs_emoji=tab == "no-emoji",
-            sort=sort,
-            limit=PAGE,
-            offset=(page - 1) * PAGE,
-        )
+        if by_day:
+            events, total = services.list_events(
+                conn, user, month=month, day=dom, sort=sort, limit=500, **filters
+            )
+        else:
+            events, total = services.list_events(
+                conn, user, sort=sort, limit=PAGE, offset=(page - 1) * PAGE, **filters
+            )
+        counts = services.counts_by_day(conn, user, widget_month, **filters)
         ctx = _decorate(conn, user, events)
         tag_counts = services.tag_counts(conn)
+    lead = calendar.monthrange(today.year, widget_month)[0]  # Monday = 0
+    prev_day, next_day = dates.prev_next(month, dom) if by_day else (None, None)
     return render(
         request,
         "library.html.jinja",
@@ -194,24 +208,36 @@ def library(
         q=q,
         tag=tag,
         country=country,
-        month=month,
-        tab="mine" if mine else tab,
+        tab="mine" if mine else "public",
+        view="day" if by_day else "all",
         sort=sort,
+        day_key=dates.key(month, dom) if by_day else "",
+        day_label=dates.label(month, dom) if by_day else "",
+        nudge=nudge,
+        now_key=dates.key(today.month, today.day),
+        widget_month=widget_month,
+        widget_name=dates.month_name(widget_month),
+        prev_month=12 if widget_month == 1 else widget_month - 1,
+        next_month=1 if widget_month == 12 else widget_month + 1,
+        days=range(1, dates.DAYS_IN_MONTH[widget_month - 1] + 1),
+        lead=lead,
+        counts=counts,
+        prev_day=dates.key(*prev_day) if prev_day else "",
+        next_day=dates.key(*next_day) if next_day else "",
         tags=services.TAGS,
         tag_counts=tag_counts,
         countries=services.COUNTRIES,
         month_names=dates.MONTH_NAMES,
+        key=dates.key,
         **ctx,
     )
 
 
 def _event_data(data: dict) -> dict:
-    """Form fields -> service input: the tag checkboxes become one list, and 'same date every
-    year' clears the year."""
+    """Form fields -> service input: `tags` (a space-separated hidden field kept up to date
+    by the tag picker) plus whatever is still typed in its box. Unknown tags are dropped."""
     data = dict(data)
-    data["tags"] = [k[4:] for k in data if k.startswith("tag_")]
-    if data.get("every_year") == "on":
-        data["year"] = ""
+    data["tags"] = f"{data.get('tags', '')} {data.get('tag_entry', '')}".replace(",", " ")
     return data
 
 
@@ -224,6 +250,7 @@ def _form_context(data: dict | None = None) -> dict:
         "countries": services.COUNTRIES,
         "tags": services.TAGS,
         "month_names": dates.MONTH_NAMES,
+        "max_tags": services.MAX_TAGS,
     }
 
 
@@ -235,8 +262,15 @@ def event_new(
     name: FromQuery[str] = "",
 ) -> Template:
     md = dates.parse_key(date)
-    form = {"name": name, "month": md[0] if md else "", "day": md[1] if md else ""}
-    return render(request, "event_form.html.jinja", user=user, event=None, **_form_context(form))
+    prefill_today = md is None  # no date asked for: today (the browser corrects to its own day)
+    if prefill_today:
+        t = dates.today()
+        md = (t.month, t.day)
+    form = {"name": name, "month": md[0], "day": md[1]}
+    return render(
+        request, "event_form.html.jinja", user=user, event=None, prefill_today=prefill_today,
+        **_form_context(form),
+    )  # fmt: skip
 
 
 @post("/events/new", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)

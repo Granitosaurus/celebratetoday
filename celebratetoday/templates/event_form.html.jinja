@@ -5,7 +5,7 @@
 <div class="max-w-xl mx-auto panel p-6 space-y-4">
   <h1 class="font-display text-3xl">{{ 'Edit event' if event else 'Add an event' }}</h1>
   {% if error %}<div role="alert" class="alert alert-error">{{ error }}</div>{% endif %}
-  <form method="post" action="{{ (event_url(event) ~ '/edit') if event else '/events/new' }}" class="space-y-4">
+  <form method="post" action="{{ (event_url(event) ~ '/edit') if event else '/events/new' }}" class="space-y-4"{{ " data-prefill-today" if prefill_today }}>
     {{ csrf_input | safe }}
     <label class="floating-label"><span>Name</span>
       <input name="name" class="input w-full" required maxlength="80" value="{{ form.name or '' }}" placeholder="International Chess Day" /></label>
@@ -17,17 +17,20 @@
       <label class="floating-label"><span>Day</span>
         <input name="day" type="number" min="1" max="31" class="input w-full" required value="{{ form.day or '' }}" /></label>
     </div>
-    <div class="flex items-center gap-4">
-      <label class="label cursor-pointer gap-2"><input type="checkbox" name="every_year" class="checkbox checkbox-sm" {{ 'checked' if not form.year }} /> Same date every year</label>
-      <label class="floating-label flex-1"><span>Year (floating days only)</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
-    </div>
+    <details class="text-sm" {{ 'open' if form.year }}>
+      <summary class="cursor-pointer text-base-content/70">Only for one specific year? (floating days)</summary>
+      <label class="floating-label mt-2 w-40"><span>Year</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
+    </details>
     <label class="floating-label"><span>Where is it observed?</span>
       <select name="scope" class="select w-full"><option value="WW">Worldwide</option>{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if form.scope == code }}>{{ name }}</option>{% endfor %}</select></label>
-    <fieldset>
-      <legend class="text-sm font-semibold mb-1">Tags</legend>
-      <div class="flex flex-wrap gap-x-4 gap-y-1">{% for t, n in tags.items() %}
-        <label class="text-sm flex items-center gap-1.5" title="{{ n }}"><input type="checkbox" name="tag_{{ t }}" value="1" class="checkbox checkbox-xs" {{ 'checked' if t in (form.tags or '').split() }} />{{ t }}</label>{% endfor %}</div>
-    </fieldset>
+    <div data-tag-picker data-max="{{ max_tags }}">
+      <span class="text-sm font-semibold">Tags</span>
+      <input type="hidden" name="tags" value="{{ form.tags or '' }}" />
+      <div data-tag-chips class="flex flex-wrap gap-1.5 my-1">{% for t in (form.tags or '').split() %}<span class="tag-chip on">{{ t }}</span>{% endfor %}</div>
+      <input name="tag_entry" class="input input-sm w-full" list="tag-options" placeholder="Start typing: space, music, food…" autocomplete="off" data-tag-entry />
+      <datalist id="tag-options">{% for t, n in tags.items() %}<option value="{{ t }}" label="{{ n }}"></option>{% endfor %}</datalist>
+      <p class="text-xs text-base-content/60 mt-1">Pick from the existing tags (up to {{ max_tags }}); new ones can't be created.</p>
+    </div>
     <label class="floating-label"><span>Description (optional)</span>
       <textarea name="description" class="textarea w-full" rows="2" maxlength="300">{{ form.description or '' }}</textarea></label>
     <label class="floating-label"><span>Source link (optional, https://)</span>

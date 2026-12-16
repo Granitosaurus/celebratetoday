@@ -8,6 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlencode
 
 from litestar import Litestar, Request
 from litestar.config.csrf import CSRFConfig
@@ -109,8 +110,18 @@ def _configure_jinja(engine: JinjaTemplateEngine) -> None:
         parsed = db.parse_iso(value)
         return parsed.strftime("%Y-%m-%d %H:%M UTC") if parsed else ""
 
+    def events_url(base: dict, **changes) -> str:
+        """/events URL with the current filters (`base`) plus changes; empty values drop out."""
+        params = {k: v for k, v in {**base, **changes}.items() if v not in ("", None, 0, False)}
+        if params.get("tab") == "public":
+            del params["tab"]
+        if params.get("view") == "all":
+            del params["view"]
+        return "/events" + (f"?{urlencode(params)}" if params else "")
+
     env.filters.update(human=human)
     env.globals.update(
+        events_url=events_url,
         calendar_url=services.calendar_url,
         calendar_visibility=services.calendar_visibility,
         event_url=services.event_url,
