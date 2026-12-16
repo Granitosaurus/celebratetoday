@@ -432,7 +432,9 @@ def calendars(
 PEBBLE_MAX_CALENDARS = 5
 # Where the Pebble app wants the settings sent back: its own scheme on a phone, a local
 # http address in the emulator. Anything else would make this an open redirect.
-RETURN_TO_RE = re.compile(r"^(pebblejs://close#|https?://(localhost|127\.0\.0\.1)(:\d+)?/[\w./?=&%#-]*)$")
+RETURN_TO_RE = re.compile(
+    r"^(pebblejs://close#|https?://(localhost|127\.0\.0\.1)(:\d+)?/[\w./?=&%#-]*)$"
+)
 
 
 @get("/pebble/config", sync_to_thread=True)
@@ -449,8 +451,9 @@ def pebble_config(
         return_to = "pebblejs://close#"
     chosen = {int(x) for x in selected.split(",") if x.isdigit()}
     with db.read() as conn:
-        mine = [c for c in services.user_calendars(conn, user["id"]) if c["is_public"]] if user else []
-        private = [c for c in services.user_calendars(conn, user["id"]) if not c["is_public"]] if user else []
+        own = services.user_calendars(conn, user["id"]) if user else []
+        mine = [c for c in own if c["is_public"]]
+        private = [c for c in own if not c["is_public"]]
         listed = services.listed_calendars(conn, limit=48)
     seen = {c["id"] for c in mine}
     choices = mine + [c for c in listed if c["id"] not in seen]
@@ -724,7 +727,8 @@ router = Router(
     path="/",
     route_handlers=[
         index, today_redirect, month_page, library, event_new, event_create, event_page,
-        event_edit, event_update, event_action, calendars, pebble_config, my_calendars, calendar_create,
+        event_edit, event_update, event_action, calendars, pebble_config, my_calendars,
+        calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         about, terms, claims_form, claims_submit, day_page,
