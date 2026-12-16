@@ -347,3 +347,12 @@ def test_pebble_config_page(client):
     assert f'data-id="{secret["id"]}"' not in page.text
     evil = client.get("/pebble/config?return_to=https://evil.example/x")
     assert 'data-pebble-config="pebblejs://close#"' in evil.text
+
+
+def test_curator_description_fills_only_empty(client):
+    e = make_event()  # client fixture sets up the database
+    with db.connect() as conn:
+        assert services.admin_set_description(conn, e["id"], "A game day.") is True
+        assert services.admin_set_description(conn, e["id"], "Something else.") is False
+        assert services.get_event(conn, e["id"])["description"] == "A game day."
+        assert services.admin_set_description(conn, e["id"], "Redone.", overwrite=True) is True

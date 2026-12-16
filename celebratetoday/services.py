@@ -473,6 +473,21 @@ def admin_set_tags(conn: sqlite3.Connection, event_id: int, tags: object, emoji_
     conn.execute(f"UPDATE events SET {', '.join(sets)} WHERE id = ?", [*params, event_id])
 
 
+def admin_set_description(
+    conn: sqlite3.Connection, event_id: int, text: str, *, overwrite: bool = False
+) -> bool:
+    """Curator edit of a library event's description (LLM cleanup). By default only fills an
+    empty one. Returns whether anything was written."""
+    text = clean_text(text, DESCRIPTION_MAX)
+    if not text:
+        return False
+    where = "id = ?" if overwrite else "id = ? AND description = ''"
+    return (
+        conn.execute(f"UPDATE events SET description = ? WHERE {where}", (text, event_id)).rowcount
+        > 0
+    )
+
+
 def _event_where(
     user: dict | None,
     *,

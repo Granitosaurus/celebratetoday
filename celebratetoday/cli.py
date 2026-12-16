@@ -207,7 +207,8 @@ def hide(event_id: int, unhide: bool = False) -> None:
 @app.command(name="import")
 def import_(path: Path, status: str = "public") -> None:
     """Load events from a seed JSON (a list of {name, emoji, month, day, ...}). Idempotent:
-    existing events (same name and day) are skipped, so it can be re-run safely."""
+    existing events (same name and day) are skipped, so it can be re-run safely; a seed
+    description fills an empty one on the existing curated event."""
     rows = json.loads(path.read_text())
     added = skipped = 0
     with _conn() as conn:
@@ -219,6 +220,14 @@ def import_(path: Path, status: str = "public") -> None:
                 skipped += 1
                 if "already exists" not in str(exc):
                     print(f"skipped {r.get('name')!r}: {exc}")
+                elif r.get("description"):
+                    # an update of the seed: fill the description of the existing event
+                    conn.execute(
+                        "UPDATE events SET description = ? WHERE name = ? AND month = ? AND day = ?"
+                        " AND owner_id IS NULL AND description = ''",
+                        (services.clean_text(r["description"], services.DESCRIPTION_MAX),
+                         r["name"], r["month"], r["day"]),
+                    )  # fmt: skip
         if not services.official_calendar(conn):
             services.create_calendar(conn, None, "Official", "Every library event.", "🎉", "listed")
             conn.execute(
@@ -278,6 +287,27 @@ def enrich(batch: Path, apply: bool = False) -> None:
                 services.admin_set_tags(conn, e["id"], tags, new_emoji)
     print(
         f"{changed} of {len(rows)} change{'' if changed == 1 else 's'}"
+        f"{'' if apply else ' (dry run)'}"
+    )
+
+
+@app.command
+def describe(batch: Path, apply: bool = False, overwrite: bool = False) -> None:
+    """Apply LLM-written descriptions from a JSON file of {id, description} rows.
+    Only fills events without one unless --overwrite. Dry run by default; --apply writes."""
+    rows = json.loads(batch.read_text())
+    changed = 0
+    with _conn() as conn:
+        for r in rows:
+            e = services.get_event(conn, int(r["id"]))
+            if not e or (e["description"] and not overwrite):
+                continue
+            changed += 1
+            print(f"#{e['id']} {e['name'][:40]!r}: {r['description']}")
+            if apply:
+                services.admin_set_description(conn, e["id"], r["description"], overwrite=overwrite)
+    print(
+        f"{changed} of {len(rows)} description{'' if changed == 1 else 's'}"
         f"{'' if apply else ' (dry run)'}"
     )
 

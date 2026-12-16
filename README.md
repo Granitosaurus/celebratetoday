@@ -51,6 +51,8 @@ is idempotent (existing name+day are skipped). Cleaning it up with an LLM:
 uv run python scripts/enrich.py --out build/enrich      # tags + emoji, batches of whole days
 uv run ct enrich build/enrich/batch-000.json            # dry run: shows every change
 uv run ct enrich build/enrich/batch-000.json --apply
+uv run python scripts/describe.py --out build/describe   # one-line descriptions
+uv run ct describe build/describe/batch-000.json --apply
 uv run ct export seed/events.json                       # write the cleaned library back
 uv run ct official --rebuild                            # refresh the Official calendar
 ```
