@@ -85,6 +85,23 @@ def http_exception_handler(request: Request, exc: HTTPException) -> Response:
     )
 
 
+def unhandled_exception_handler(request: Request, exc: Exception) -> Response:
+    # Litestar's default 500 leaves no traceback in the container logs here.
+    log.error("unhandled %s on %s", type(exc).__name__, request.url.path, exc_info=exc)
+    try:
+        user = current_user(request)
+    except Exception:  # noqa: BLE001
+        user = None
+    return render(
+        request,
+        "error.html.jinja",
+        status_code=500,
+        user=user,
+        code=500,
+        detail="Something went wrong on our side.",
+    )
+
+
 def _configure_jinja(engine: JinjaTemplateEngine) -> None:
     env = engine.engine
 
@@ -196,7 +213,10 @@ def create_app() -> Litestar:
             secret=settings.secret_key, cookie_secure=settings.base_url.startswith("https://")
         ),
         dependencies={"user": Provide(current_user, sync_to_thread=True)},
-        exception_handlers={HTTPException: http_exception_handler},
+        exception_handlers={
+            HTTPException: http_exception_handler,
+            Exception: unhandled_exception_handler,
+        },
         lifespan=[lifespan],
         debug=settings.debug,
         openapi_config=None,  # public site, no API docs
