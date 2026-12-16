@@ -40,9 +40,9 @@ ORIGIN = {
 }  # fmt: skip
 
 tt, ph = almanac.find_discrete(t0, t1, almanac.moon_phases(eph))
-equinox = [
-    t for t, k in zip(*almanac.find_discrete(t0, t1, almanac.seasons(eph))) if int(k) == 2
-][0]
+equinox = [t for t, k in zip(*almanac.find_discrete(t0, t1, almanac.seasons(eph))) if int(k) == 2][
+    0
+]
 fulls = [t for t, k in zip(tt, ph) if int(k) == 2]
 harvest = min(fulls, key=lambda t: abs(t.tt - equinox.tt))
 events = []
@@ -66,7 +66,7 @@ for t, k in zip(tt, ph):
         name = "Harvest"
     elif fulls.index(harvest) + 1 == i:
         name = "Hunter's"
-    km = (earth.at(t).observe(moon).distance().km)
+    km = earth.at(t).observe(moon).distance().km
     close = " A supermoon: near its closest to Earth, so it looks a little larger and brighter." if km < 361900 else ""  # fmt: skip
     far = " A micromoon: near its farthest from Earth, so it looks a little smaller." if km > 405000 else ""  # fmt: skip
     events.append({

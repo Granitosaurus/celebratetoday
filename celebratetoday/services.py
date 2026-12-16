@@ -917,8 +917,8 @@ def listed_calendars(
     return conn.execute(
         CALENDAR_SELECT
         + f" WHERE {LISTED_SQL} AND event_count > 0"
-        # The Official calendar (no owner) has its own card above this list.
-        + " AND owner_id IS NOT NULL"
+        # The Official calendar has its own card above this list; other site-owned sets are listed.
+        + f" AND NOT (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}')"
         + " AND LOWER(c.title) LIKE ? ESCAPE '\\'"
         + f" ORDER BY {OPEN_SORTS.get(sort, OPEN_SORTS['likes'])} LIMIT ? OFFSET ?",
         (needle, limit, offset),

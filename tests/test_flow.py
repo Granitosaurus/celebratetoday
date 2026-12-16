@@ -454,6 +454,13 @@ def test_import_curated_calendar(client):
         )  # fmt: skip
         c, created, added = services.import_calendar_spec(conn, spec)
         assert (created, added) == (1, 2) and c["listing"] == "listed"
+        assert [x["title"] for x in services.listed_calendars(conn)] == ["Astronomy"]
+    page = client.get("/calendars")
+    assert page.status_code == 200 and "Astronomy" in page.text
+    assert client.get("/").status_code == 200
+    assert client.get("/calendar/astronomy").status_code == 200
+    assert "Astronomy" in client.get("/api/pebble/calendars").text
+    with db.connect() as conn:
         assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
         official = services.official_calendar(conn) or services.create_calendar(
             conn, None, "Official", "", "🎉", "listed"
