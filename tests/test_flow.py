@@ -274,3 +274,18 @@ def test_events_page_filters_drive_the_calendar_widget(client):
     assert "Chess Day" in all_page and "Space Day" not in all_page
     assert client.get("/today", follow_redirects=False).headers["location"] == "/events?view=day"
     assert client.get("/events?tab=no-emoji").status_code == 200  # old links still render
+
+
+def test_by_day_arrows_skip_empty_days(client):
+    make_event(name="A", emoji="🚀", month=3, day=5, tags=["space"])
+    make_event(name="B", emoji="🌙", month=3, day=20, tags=["space"])
+    make_event(name="C", emoji="♟", month=3, day=12, tags=["games"])
+    page = client.get("/events?view=day&day=03-05&tag=space").text
+    assert "day=03-20" in page  # next: skips the empty days (and the non-space 12th)
+    assert (
+        page.count('aria-label="Previous day with events"') == 1
+    )  # wraps round the year to the 20th
+    mid = client.get("/events?view=day&day=03-12&tag=space").text  # an empty day still works
+    assert "day=03-05" in mid and "day=03-20" in mid
+    only = client.get("/events?view=day&day=03-12&tag=games").text  # nothing else to hop to
+    assert "Previous day with events" not in only and "btn-disabled" in only

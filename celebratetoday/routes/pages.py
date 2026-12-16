@@ -191,7 +191,15 @@ def library(
         tag_counts = services.tag_counts(conn)
     # Weekday of the 1st of each month this year (Monday = 0), to lay the grids out.
     leads = [calendar.monthrange(today.year, n)[0] for n in range(1, 13)]
-    prev_day, next_day = dates.prev_next(month, dom) if by_day else (None, None)
+    prev_day = next_day = None
+    if by_day:
+        # Arrows hop to the nearest day (wrapping round the year) that has matching events.
+        busy = sorted(md_ for md_, n in counts.items() if n and md_ != (month, dom))
+        if busy:
+            after = [md_ for md_ in busy if md_ > (month, dom)]
+            before = [md_ for md_ in busy if md_ < (month, dom)]
+            next_day = (after or busy)[0]
+            prev_day = (before or busy)[-1]
     return render(
         request,
         "library.html.jinja",

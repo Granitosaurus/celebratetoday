@@ -54,9 +54,9 @@
         <a role="tab" class="tab {{ 'tab-active' if view == 'day' }}" href="{{ events_url(base, view='day', day=day_key or now_key, page=1) }}">By day</a>
       </div>
       {% if view == 'day' %}
-      <a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day">←</a>
+      {% if prev_day %}<a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day with events" title="Previous day with events">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
       <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">today</span>{% endif %}</h2>
-      <a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day">→</a>
+      {% if next_day %}<a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day with events" title="Next day with events">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
       {% else %}
       <span class="flex-1 text-sm text-base-content/60">{{ total }} event{{ '' if total == 1 else 's' }}</span>
       <form method="get" action="/events">
