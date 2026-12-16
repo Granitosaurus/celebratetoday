@@ -49,29 +49,38 @@ def _decorate(conn, user, events: list[dict]) -> dict:
 
 
 @get("/", sync_to_thread=True)
-def index(request: Request, user: NamedDependency[dict | None]) -> Template:
+def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str] = "") -> Template:
+    """Home: today's events, the month at a glance, what the site is for, top calendars.
+    `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's."""
     today = dates.today()
+    month, day = dates.parse_key(d) or (today.month, today.day)
     with db.read() as conn:
-        events = services.day_events(conn, user, today.month, today.day, today.year)
+        events = services.day_events(conn, user, month, day, today.year)
         ctx = _decorate(conn, user, events)
         calendars = services.listed_calendars(conn, limit=6)
-        covers = services.cover_events(conn, [c["id"] for c in calendars])
         official = services.official_calendar(conn)
-        months = services.counts_by_month(conn, user)
-        total = sum(months.values())
+        covers = services.cover_events(
+            conn, [c["id"] for c in [*calendars, *([official] if official else [])]]
+        )
+        counts = services.counts_by_date(conn, user, month=month, year=today.year)
+        total = services.list_events(conn, user, limit=1)[1]
     return render(
         request,
         "index.html.jinja",
         user=user,
-        today=today,
-        today_key=dates.key(today.month, today.day),
-        label=dates.label(today.month, today.day),
+        today_key=dates.key(month, day),
+        now_key=dates.key(month, day),
+        label=dates.label(month, day),
         events=events,
         calendars=calendars,
         covers=covers,
         official=official,
-        months=months,
+        counts=counts,
         total=total,
+        month=month,
+        month_name=dates.month_name(month),
+        days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
+        lead=calendar.monthrange(today.year, month)[0],
         month_names=dates.MONTH_NAMES,
         **ctx,
     )

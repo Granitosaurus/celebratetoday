@@ -316,3 +316,13 @@ def test_mass_add_selected_and_all_matching(client):
         {"calendar_id": str(c["id"]), "all_matching": "1", "tag": "space", "tab": "public"},
     )
     assert ids() == sorted([a["id"], b["id"]])  # the games event isn't in
+
+
+def test_home_page_is_celebrate_today(client):
+    make_event(name="Chess Day", emoji="♟", month=7, day=20, tags=["games"])
+    page = client.get("/?d=07-20").text
+    assert "Celebrate today" in page and "July 20" in page and "Chess Day" in page
+    assert "Browse by month" not in page and "cal-day" in page  # month widget instead
+    for cta in ("All events", "Add an event", "Create a calendar", "Create your events"):
+        assert cta in page
+    assert client.get("/?d=garbage").status_code == 200  # falls back to today

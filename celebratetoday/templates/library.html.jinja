@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import event_card with context %}
+{% from "_macros.html.jinja" import event_card, month_grid with context %}
 {% set base = {'tab': tab, 'q': q, 'tag': tag, 'country': country, 'sort': sort, 'view': view, 'day': day_key} %}
 {% block title %}Events · {{ site_name }}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
@@ -34,18 +34,7 @@
     <details class="panel p-3 mb-4" open>
       <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">shaded days have events matching your filters; the number is how many</span></summary>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-3 mt-3">
-        {% for n, name, days, lead in months %}
-        <div>
-          <div class="text-sm font-semibold mb-0.5">{{ name }}</div>
-          <div class="grid grid-cols-7 gap-px">
-            {% for _ in range(lead) %}<span></span>{% endfor %}
-            {% for d in days %}{% set c = counts.get((n, d), 0) %}{% set k = key(n, d) %}
-            <a class="cal-day heat-{{ 0 if not c else 1 if c < 3 else 2 if c < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
-               href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ name }} {{ d }}: {{ c }} event{{ '' if c == 1 else 's' }}">{{ d }}{% if c %}<sup>{{ c }}</sup>{% endif %}</a>
-            {% endfor %}
-          </div>
-        </div>
-        {% endfor %}
+        {% for n, name, days, lead in months %}{{ month_grid(n, name, days, lead, counts, base, day_key, now_key) }}{% endfor %}
       </div>
     </details>
     <div class="flex flex-wrap items-center gap-2 mb-3">

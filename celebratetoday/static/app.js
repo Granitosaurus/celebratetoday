@@ -73,12 +73,12 @@
     });
   }
 
-  // "/" is the UTC day; nudge to the browser's local day when they differ.
+  // "/" is the UTC day; nudge to the browser's local day (/?d=mm-dd) when they differ.
   const key = document.body.dataset.todayKey;
   if (key) {
     const d = new Date();
     const local = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    if (local !== key) location.replace("/" + local);
+    if (local !== key && !location.search) location.replace("/?d=" + local);
   }
   // /events?view=day without a day: UTC's today -> the browser's.
   const nudge = document.body.dataset.nudgeDay;

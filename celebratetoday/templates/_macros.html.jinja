@@ -103,3 +103,19 @@
   <datalist id="emoji-options-{{ name }}"></datalist>
 </div>
 {%- endmacro %}
+
+{# One month of the calendar widget: days shaded by `counts[(month, day)]`, each linking to
+   that day on /events. `base` carries the page's filters; `big` is for the home page. #}
+{% macro month_grid(n, name, days, lead, counts, base, day_key, now_key, big=false) -%}
+<div class="{{ 'month-big' if big }}">
+  <div class="{{ 'font-display text-xl mb-1' if big else 'text-sm font-semibold mb-0.5' }}">{{ name }}</div>
+  {% if big %}<div class="grid grid-cols-7 gap-1 text-center text-[0.65rem] uppercase opacity-60 mb-1">{% for d in ['Mo','Tu','We','Th','Fr','Sa','Su'] %}<span>{{ d }}</span>{% endfor %}</div>{% endif %}
+  <div class="grid grid-cols-7 {{ 'gap-1' if big else 'gap-px' }}">
+    {% for _ in range(lead) %}<span></span>{% endfor %}
+    {% for d in days %}{% set c = counts.get((n, d), 0) %}{% set k = '%02d-%02d' % (n, d) %}
+    <a class="cal-day {{ 'cal-day-big' if big }} heat-{{ 0 if not c else 1 if c < 3 else 2 if c < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
+       href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ name }} {{ d }}: {{ c }} event{{ '' if c == 1 else 's' }}">{{ d }}{% if c %}<sup>{{ c }}</sup>{% endif %}</a>
+    {% endfor %}
+  </div>
+</div>
+{%- endmacro %}
