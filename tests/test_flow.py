@@ -222,3 +222,30 @@ def test_new_event_form_roundtrip(client):
     assert client.get("/events?tab=mine").status_code == 200
     assert "Cake Day" in client.get("/events?tab=mine").text
     assert "Cake Day" in client.get("/events?q=cake&tab=mine").text
+
+
+def test_official_calendar_is_listed_once(client):
+    make_event()
+    with db.connect() as conn:
+        services.create_calendar(conn, None, "Official", "Every library event.", "🎉", "listed")
+        conn.execute(
+            "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
+            (services.OFFICIAL_SLUG,),
+        )
+        services.fill_official(conn, services.official_calendar(conn))
+    text = client.get("/calendars").text
+    assert text.count(">Official<") + text.count("Official</") == 1
+
+
+def test_add_to_calendar_from_event_card(client):
+    alice = make_user()
+    e = make_event()
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Mine", "", "🎲", "private")
+    login_as(client, alice)
+    page = client.get("/events").text
+    assert 'action="/calendars/add"' in page  # not a /calendars/0/... placeholder
+    resp = post(client, "/calendars/add", {"calendar_id": str(c["id"]), "event_id": str(e["id"])})
+    assert resp.status_code in (302, 303)
+    with db.read() as conn:
+        assert [x["id"] for x in services.calendar_events(conn, c["id"])] == [e["id"]]

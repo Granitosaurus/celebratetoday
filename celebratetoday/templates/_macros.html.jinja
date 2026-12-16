@@ -16,7 +16,7 @@
     <div class="mt-2 flex flex-wrap items-center gap-2">
       {{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}
       {% if user and my_calendars %}
-      <form method="post" action="/calendars/0/add" class="join" data-add-form>
+      <form method="post" action="/calendars/add" class="join">
         {{ csrf_input | safe }}
         <input type="hidden" name="event_id" value="{{ e.id }}" />
         <select name="calendar_id" class="select select-xs join-item w-36" aria-label="Calendar" data-calendar-select>
