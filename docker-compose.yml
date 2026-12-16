@@ -17,14 +17,10 @@ services:
       - /var/lib/roost-drop/celebratetoday.app:/stats
     expose:
       - "8000"
-    # PDF builds fork a pool of layout workers (CT_RENDER_WORKERS) and big
-    # uploads decode to a few hundred MB; keep one bad request from starving
-    # the host.
-    cpus: 6
-    # Each layout worker takes about 3 GB on a sheet with many designs.
-    mem_limit: 14g
-    # This process decodes strangers' images: give it nothing it doesn't need.
-    # /data is the only thing it can keep; /tmp holds uploads in flight.
+    # A small sqlite web app: keep one bad request from starving the host.
+    cpus: 2
+    mem_limit: 1g
+    # Give it nothing it doesn't need: /data is the only thing it can keep.
     read_only: true
     tmpfs:
       - /tmp

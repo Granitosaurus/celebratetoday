@@ -6,7 +6,7 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-WorkingDirectory=%h/projects/celebratetoday.app
+WorkingDirectory=%h/projects/celebratetoday
 ExecStart=/run/current-system/sw/bin/uv run invoke up
 ExecStop=/run/current-system/sw/bin/uv run invoke down
 TimeoutStartSec=300
