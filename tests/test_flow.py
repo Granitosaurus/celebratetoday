@@ -461,3 +461,9 @@ def test_import_curated_calendar(client):
         services.fill_official(conn, official)
         names = {e["name"] for e in services.calendar_events(conn, official["id"])}
         assert "Total Solar Eclipse 2027" not in names
+        gem = {"name": "Geminid Meteor Shower", "emoji": "🌠", "month": 12, "day": 14}
+        spec2 = {**spec, "title": "Astronomy Yearly", "official": True, "events": [gem]}
+        services.import_calendar_spec(conn, spec2)
+        names = {e["name"] for e in services.calendar_events(conn, official["id"])}
+        assert "Geminid Meteor Shower" in names
+        services.fill_official(conn, official)  # a rebuild keeps it
