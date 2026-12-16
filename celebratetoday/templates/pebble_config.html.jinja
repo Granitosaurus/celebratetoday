@@ -1,0 +1,24 @@
+{% extends "base.html.jinja" %}
+{% block title %}Watch calendars · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl mb-2">Calendars on your watch</h1>
+<p class="text-sm text-base-content/70 mb-5">The Official calendar is always on the watch and works without your phone. Pick up to {{ max_calendars }} more: the phone keeps them up to date and leaves the next two weeks on the watch.</p>
+<form data-pebble-config="{{ return_to }}" data-max="{{ max_calendars }}" class="space-y-3">
+  <ul class="space-y-2">
+    {% for c in choices %}
+    <li><label class="panel p-3 flex items-center gap-3 cursor-pointer">
+      <input type="checkbox" class="checkbox checkbox-sm" data-id="{{ c.id }}" data-name="{{ c.title }}" {{ 'checked' if c.id in chosen }} />
+      <span class="text-2xl" aria-hidden="true">{{ c.emoji or '📅' }}</span>
+      <span class="flex-1"><span class="font-semibold">{{ c.title }}</span>
+        <span class="block text-xs text-base-content/60">{{ c.event_count }} events{% if c.owner_acct %} · {{ c.owner_name or c.owner_acct }}{% endif %}</span></span>
+    </label></li>
+    {% else %}<li class="text-base-content/70">No calendars to pick yet.</li>{% endfor %}
+  </ul>
+  {% if user and private %}
+  <p class="text-sm text-base-content/70">Not shown, because a watch can’t sign in to read them: {{ private | map(attribute='title') | join(', ') }}. Set a calendar to “Anyone with the link” to use it here.</p>
+  {% elif not user %}
+  <p class="text-sm text-base-content/70"><a class="link" href="/login">Sign in</a> to also pick your own link-only calendars.</p>
+  {% endif %}
+  <button class="btn btn-primary btn-pop">Save to watch</button>
+</form>
+{% endblock %}

@@ -326,3 +326,23 @@ def test_home_page_is_celebrate_today(client):
     for cta in ("All events", "Add an event", "Create a calendar", "Create your events"):
         assert cta in page
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
+
+
+def test_pebble_config_page(client):
+    alice = make_user("alice@example.social")
+    with db.connect() as conn:
+        listed = services.create_calendar(conn, alice, "Space days", "", "🚀", "listed")
+        link = services.create_calendar(conn, alice, "Link only", "", "", "unlisted")
+        secret = services.create_calendar(conn, alice, "Mine alone", "", "", "private")
+    page = client.get("/pebble/config?selected=" + str(link["id"]))
+    assert page.status_code == 200 and "Official" in page.text
+    assert 'data-pebble-config="pebblejs://close#"' in page.text
+    assert "Mine alone" not in page.text
+    login_as(client, alice)
+    page = client.get("/pebble/config?return_to=http://localhost:8080/close%3F&selected=" + str(link["id"]))
+    assert 'data-pebble-config="http://localhost:8080/close?"' in page.text
+    assert "Link only" in page.text and "Space days" in page.text
+    assert "Mine alone" in page.text and "Set a calendar to" in page.text  # named as unavailable
+    assert 'data-id="%d"' % secret["id"] not in page.text
+    evil = client.get("/pebble/config?return_to=https://evil.example/x")
+    assert 'data-pebble-config="pebblejs://close#"' in evil.text

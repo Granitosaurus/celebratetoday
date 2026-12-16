@@ -93,6 +93,24 @@
     i.addEventListener("change", () => { if (!i.list || [...i.list.options].some(o => o.value === i.value) || i.value === "") i.form.submit(); });
   }
 
+  // Pebble settings page: hand the chosen calendars back to the phone app as JSON.
+  const pebble = document.querySelector("form[data-pebble-config]");
+  if (pebble) {
+    const boxes = [...pebble.querySelectorAll("input[type=checkbox]")];
+    const max = Number(pebble.dataset.max) || 5;
+    const limit = () => {
+      const full = boxes.filter(b => b.checked).length >= max;
+      for (const b of boxes) b.disabled = full && !b.checked;
+    };
+    pebble.addEventListener("change", limit);
+    limit();
+    pebble.addEventListener("submit", e => {
+      e.preventDefault();
+      const cals = boxes.filter(b => b.checked).map(b => ({ id: Number(b.dataset.id), name: b.dataset.name }));
+      location.href = pebble.dataset.pebbleConfig + encodeURIComponent(JSON.stringify({ cals }));
+    });
+  }
+
   // New-event form: default to the browser's today (the server only knows UTC's).
   const fresh = document.querySelector("form[data-prefill-today]");
   if (fresh) {

@@ -429,6 +429,37 @@ def calendars(
     )  # fmt: skip
 
 
+PEBBLE_MAX_CALENDARS = 5
+# Where the Pebble app wants the settings sent back: its own scheme on a phone, a local
+# http address in the emulator. Anything else would make this an open redirect.
+RETURN_TO_RE = re.compile(r"^(pebblejs://close#|https?://(localhost|127\.0\.0\.1)(:\d+)?/[\w./?=&%#-]*)$")
+
+
+@get("/pebble/config", sync_to_thread=True)
+def pebble_config(
+    request: Request,
+    user: NamedDependency[dict | None],
+    return_to: FromQuery[str] = "",
+    selected: FromQuery[str] = "",
+) -> Template:
+    """Settings page the Pebble phone app opens: pick the calendars for the watch.
+    A watch has no login, so only calendars anyone with the link can see are offered. The
+    chosen ones go back to the phone as JSON in the return_to address (done in app.js)."""
+    if not RETURN_TO_RE.match(return_to):
+        return_to = "pebblejs://close#"
+    chosen = {int(x) for x in selected.split(",") if x.isdigit()}
+    with db.read() as conn:
+        mine = [c for c in services.user_calendars(conn, user["id"]) if c["is_public"]] if user else []
+        private = [c for c in services.user_calendars(conn, user["id"]) if not c["is_public"]] if user else []
+        listed = services.listed_calendars(conn, limit=48)
+    seen = {c["id"] for c in mine}
+    choices = mine + [c for c in listed if c["id"] not in seen]
+    return render(
+        request, "pebble_config.html.jinja", user=user, choices=choices, private=private,
+        chosen=chosen, return_to=return_to, max_calendars=PEBBLE_MAX_CALENDARS, noindex=True,
+    )  # fmt: skip
+
+
 @get("/my/calendars", guards=[require_login], sync_to_thread=True)
 def my_calendars(request: Request, user: NamedDependency[dict | None]) -> Template:
     with db.read() as conn:
@@ -693,7 +724,7 @@ router = Router(
     path="/",
     route_handlers=[
         index, today_redirect, month_page, library, event_new, event_create, event_page,
-        event_edit, event_update, event_action, calendars, my_calendars, calendar_create,
+        event_edit, event_update, event_action, calendars, pebble_config, my_calendars, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         about, terms, claims_form, claims_submit, day_page,
