@@ -351,6 +351,8 @@ def test_watch_link_flow_gives_a_phone_access_to_private_calendars(client):
     # the settings page's directory: listed calendars only, open to anyone
     directory = client.get("/api/pebble/calendars").json()
     assert [c["name"] for c in directory] == ["Space days"] and directory[0]["id"] == listed["id"]
+    assert len(client.get("/api/pebble/calendars?q=SPACE").json()) == 1  # case-insensitive
+    assert client.get("/api/pebble/calendars?q=%25").json() == []  # a literal %, not a wildcard
     # start a link without a session or CSRF token, like the bundled settings page
     link = client.post("/api/pebble/link").json()
     code, token = link["code"], link["token"]
@@ -394,3 +396,31 @@ def test_watch_link_flow_gives_a_phone_access_to_private_calendars(client):
     )
     logout(client)
     assert client.get(export, headers=auth).status_code == 401
+
+
+def test_watch_link_expiry_and_revoked_token_on_public_calendar(client):
+    alice = make_user("alice@example.social")
+    e = make_event()
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Open one", "", "", "unlisted")
+        services.add_calendar_events(conn, alice, c["id"], [e["id"]])
+    link = client.post("/api/pebble/link").json()
+    # an unconfirmed code expires
+    with db.connect() as conn:
+        conn.execute(
+            "UPDATE watch_links SET created_at = ? WHERE code = ?",
+            (db.iso(db.now() - services.WATCH_LINK_TTL * 2), link["code"]),
+        )
+        assert services.watch_link_status(conn, link["code"]) == "expired"
+        try:
+            services.confirm_watch_link(conn, alice, link["code"])
+        except services.InputError:
+            pass
+        else:
+            raise AssertionError("an expired code must not link")
+    # an unknown or revoked token is refused even for a public calendar (the phone retries
+    # without it), and the plain request still works
+    url = f"/api/calendars/{c['id']}/export.json"
+    assert client.get(url, headers={"authorization": "Bearer nope"}).status_code == 401
+    assert client.get(url).status_code == 200
+    assert client.get("/api/pebble/calendars?q=zzz").json() == []

@@ -909,15 +909,19 @@ OPEN_SORTS = {
 
 
 def listed_calendars(
-    conn: sqlite3.Connection, *, sort: str = "likes", limit: int = 48, offset: int = 0
+    conn: sqlite3.Connection, *, sort: str = "likes", limit: int = 48, offset: int = 0, q: str = ""
 ) -> list[dict]:
+    needle = (
+        "%" + q.strip().lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
+    )
     return conn.execute(
         CALENDAR_SELECT
         + f" WHERE {LISTED_SQL} AND event_count > 0"
         # The Official calendar (no owner) has its own card above this list.
         + " AND owner_id IS NOT NULL"
+        + " AND LOWER(c.title) LIKE ? ESCAPE '\\'"
         + f" ORDER BY {OPEN_SORTS.get(sort, OPEN_SORTS['likes'])} LIMIT ? OFFSET ?",
-        (limit, offset),
+        (needle, limit, offset),
     ).fetchall()
 
 

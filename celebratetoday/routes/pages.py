@@ -462,6 +462,8 @@ def pebble_link_confirm(
 
 @get("/my/watches", guards=[require_login], sync_to_thread=True)
 def my_watches(request: Request, user: NamedDependency[dict | None]) -> Template:
+    if user is None:
+        raise NotFoundException()
     with db.read() as conn:
         links = services.user_watch_links(conn, user["id"])
     return render(request, "my_watches.html.jinja", user=user, links=links, noindex=True)

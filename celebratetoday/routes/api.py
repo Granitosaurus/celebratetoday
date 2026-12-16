@@ -135,11 +135,10 @@ def _calendar_row(c: dict, visibility: str | None = None) -> dict:
 
 @get("/api/pebble/calendars", sync_to_thread=True)
 def pebble_directory(q: FromQuery[str] = "") -> Response:
-    """The listed calendars, for the settings page's picker."""
+    """The listed calendars, for the settings page's picker (search matches the title)."""
     with db.read() as conn:
-        rows = services.listed_calendars(conn, limit=100)
-    needle = q.strip().lower()
-    return _cors([_calendar_row(c) for c in rows if needle in c["title"].lower()])
+        rows = services.listed_calendars(conn, limit=100, q=q[:60])
+    return _cors([_calendar_row(c) for c in rows])
 
 
 @post("/api/pebble/link", sync_to_thread=True, status_code=200, middleware=write_rate_limit)
@@ -156,7 +155,7 @@ def pebble_link_status(code: FromPath[str]) -> Response:
         return _cors({"status": services.watch_link_status(conn, code)})
 
 
-@post("/api/pebble/me", sync_to_thread=True, status_code=200)
+@post("/api/pebble/me", sync_to_thread=True, status_code=200, middleware=write_rate_limit)
 def pebble_me(data: Form) -> Response:
     """Who a token belongs to and that person's calendars (private ones included)."""
     with db.read() as conn:
