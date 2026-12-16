@@ -170,3 +170,19 @@ perihelion/aphelion, lunar eclipses, oppositions, elongations, Moon light on sho
 only the solar eclipses and the shower peak dates are typed in. Times are UTC, so an event
 near midnight can land on the neighbouring local day. Add a year by running the script and
 `ct calendar import` for the new file.
+
+### Set roadmap (agreed 2026-12-16)
+
+Next, in the order we plan to build them:
+1. **Moon 2027**: new and full moons with traditional names and supermoons (`scripts/moon.py`, done).
+2. **Public holidays by country**: one calendar per country using the event `scope` (needs a
+   source with a permissive licence, e.g. the Nager.Date API; check each country's coverage).
+3. **Positive History**: per day the top 3 uplifting events (not wars or atrocities). Rank by
+   Wikidata sitelink count (CC0), filter for the positive ones, Claude writes name and one-liner
+   (the year goes in the name: `year` only means "this year only" here). A person reviews it.
+4. **Dish of the Day**: one cosmopolitan, non-seasonal food per day, tradition first (July 4
+   hot dog), Claude-proposed, human-reviewed; the library already has 707 food-ish events.
+
+Parked until fleshed out: famous birthdays by field (scientists, authors, composers: Wikidata),
+space history (launches and landings), a nature calendar (migrations, blooms, harvest; needs
+hemisphere handling).
