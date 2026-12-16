@@ -289,3 +289,30 @@ def test_by_day_arrows_skip_empty_days(client):
     assert "day=03-05" in mid and "day=03-20" in mid
     only = client.get("/events?view=day&day=03-12&tag=games").text  # nothing else to hop to
     assert "Previous day with events" not in only and "btn-disabled" in only
+
+
+def test_mass_add_selected_and_all_matching(client):
+    alice = make_user()
+    a = make_event(name="A", emoji="🚀", month=3, day=5, tags=["space"])
+    b = make_event(name="B", emoji="🌙", month=3, day=6, tags=["space"])
+    make_event(name="C", emoji="♟", month=3, day=7, tags=["games"])
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Mine", "", "🎲", "private")
+    login_as(client, alice)
+    page = client.get("/events?tag=space").text
+    assert f'name="sel_{a["id"]}"' in page and 'id="bulk"' in page and "Add all 2 matching" in page
+
+    def ids():
+        with db.read() as conn:
+            return sorted(x["id"] for x in services.calendar_events(conn, c["id"]))
+
+    r = post(client, "/calendars/add", {"calendar_id": str(c["id"]), f"sel_{a['id']}": "1"})
+    assert r.status_code in (302, 303) and ids() == [a["id"]]
+    post(client, "/calendars/add", {"calendar_id": str(c["id"])})  # nothing ticked: no change
+    assert ids() == [a["id"]]
+    post(
+        client,
+        "/calendars/add",
+        {"calendar_id": str(c["id"]), "all_matching": "1", "tag": "space", "tab": "public"},
+    )
+    assert ids() == sorted([a["id"], b["id"]])  # the games event isn't in

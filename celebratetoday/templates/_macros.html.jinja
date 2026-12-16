@@ -1,6 +1,7 @@
 {# One event as a card. `liked`, `my_calendars`, `in_calendar` come from the page context. #}
-{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false) -%}
+{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false, selectable=false) -%}
 <article class="event-card flex gap-3" id="event-{{ e.id }}">
+  {% if selectable %}<input type="checkbox" class="checkbox checkbox-sm mt-1 shrink-0" name="sel_{{ e.id }}" value="1" form="bulk" data-sel aria-label="Select {{ e.name }}" />{% endif %}
   <div class="emoji-xl w-12 text-center shrink-0" title="Key emoji">{{ e.shown_emoji or e.emoji or '·' }}</div>
   <div class="min-w-0 flex-1">
     <h3 class="font-bold leading-tight"><a class="link link-hover" href="{{ event_url(e) }}">{{ e.name }}</a></h3>

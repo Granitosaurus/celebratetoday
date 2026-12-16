@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import calendar
+import re
 from typing import Annotated
 
 from litestar import Request, Router, get, post
@@ -554,13 +555,30 @@ def calendar_action(
 
 @post("/calendars/add", guards=[require_login], sync_to_thread=True)
 def calendar_add(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
-    """The "Add" form on event cards: one event into the calendar picked next to it."""
+    """Add events to the calendar picked in the form: the one on an event card, the boxes
+    ticked on /events (`sel_<id>`), or everything matching the page's filters
+    (`all_matching`, with the filter fields repeated in the form)."""
     try:
         cid = int(data.get("calendar_id", ""))
         with db.connect() as conn:
             c = services.owned_calendar(conn, user, cid)
-            n = services.add_calendar_events(conn, user, cid, _ids(data))
-        flash(request, f"Added to “{c['title']}”." if n else "Already in that calendar.", "success")
+            ids = _ids(data) + [
+                int(m[1]) for k in data if (m := re.fullmatch(r"sel_(\d{1,18})", k))
+            ]
+            if data.get("all_matching") == "1":
+                ids = _matching_ids(conn, user, data)
+            if not ids:
+                raise services.InputError("Select some events first.")
+            n = services.add_calendar_events(conn, user, cid, ids)
+        same = len(ids) - n
+        note = f" ({same} already in there)" if n and same else ""
+        flash(
+            request,
+            f"Added {n} event{'' if n == 1 else 's'} to “{c['title']}”.{note}"
+            if n
+            else "Already in that calendar.",
+            "success",
+        )
     except (ValueError, services.InputError) as exc:
         flash(
             request,
@@ -568,6 +586,26 @@ def calendar_add(request: Request, user: NamedDependency[dict | None], data: For
             "error",
         )
     return Redirect(_back(request, "/my/calendars"))
+
+
+def _matching_ids(conn, user: dict, data: dict) -> list[int]:
+    """Every event the /events page would list for these filters (all pages, not just the
+    one on screen)."""
+    today = dates.today()
+    md = dates.parse_key(data.get("day", "")) if data.get("view") == "day" else None
+    events, _ = services.list_events(
+        conn,
+        user,
+        q=data.get("q", ""),
+        tag=data.get("tag", ""),
+        scope=data.get("country", ""),
+        mine=data.get("tab") == "mine",
+        month=md[0] if md else 0,
+        day=md[1] if md else 0,
+        year=today.year,
+        limit=services.MAX_CALENDAR_EVENTS + 1,
+    )
+    return [e["id"] for e in events]
 
 
 def _ids(data: dict) -> list[int]:

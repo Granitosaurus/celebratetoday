@@ -101,6 +101,25 @@
     fresh.elements.day.value = d.getDate();
   }
 
+  // Mass actions on /events: tick events (or "select all"), then add them to a calendar.
+  const bulk = document.getElementById("bulk");
+  if (bulk) {
+    const boxes = () => [...document.querySelectorAll("input[data-sel]")];
+    const all = bulk.querySelector("[data-select-all]");
+    const count = bulk.querySelector("[data-selected-count]");
+    const need = bulk.querySelector("[data-needs-selection]");
+    const sync = () => {
+      const n = boxes().filter(b => b.checked).length;
+      count.textContent = n + " selected";
+      need.disabled = n === 0;
+      all.checked = n > 0 && n === boxes().length;
+      all.indeterminate = n > 0 && n < boxes().length;
+    };
+    all.addEventListener("change", () => { for (const b of boxes()) b.checked = all.checked; sync(); });
+    for (const b of boxes()) b.addEventListener("change", sync);
+    sync();
+  }
+
   // Tag picker: type to find a tag from the fixed vocabulary, Enter/click adds it as a chip.
   // The real value lives in a hidden `tags` field (space separated); without JS the box
   // itself is submitted as `tag_entry` and the server splits it.
