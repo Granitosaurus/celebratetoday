@@ -14,47 +14,40 @@
   {% if user %}<a role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" href="{{ events_url(base, tab='mine', page=1) }}">Mine</a>{% endif %}
 </div>
 
-<div class="grid lg:grid-cols-[19rem_1fr] gap-6 items-start">
-  <aside class="space-y-4 lg:sticky lg:top-16">
-    <form method="get" action="/events" class="panel p-4 space-y-2">
-      <input type="hidden" name="tab" value="{{ tab }}" />
-      <input type="hidden" name="view" value="{{ view }}" />
-      <input type="hidden" name="day" value="{{ day_key }}" />
-      <input type="hidden" name="sort" value="{{ sort }}" />
-      <input type="search" name="q" value="{{ q }}" class="input input-sm w-full" placeholder="Search names" aria-label="Search" />
-      <input name="tag" value="{{ tag }}" class="input input-sm w-full" list="filter-tags" placeholder="Filter by tag" aria-label="Tag" autocomplete="off" data-autosubmit />
-      <datalist id="filter-tags">{% for t, n in tags.items() if tag_counts[t] %}<option value="{{ t }}" label="{{ tag_counts[t] }} · {{ n }}"></option>{% endfor %}</datalist>
-      <select name="country" class="select select-sm w-full" data-autosubmit aria-label="Country">
-        <option value="">Everywhere</option>
-        {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ name }}</option>{% endfor %}
-      </select>
-      <div class="flex gap-2 items-center">
-        <button class="btn btn-sm btn-pop flex-1">Apply</button>
-        {% if q or tag or country %}<a class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">Clear</a>{% endif %}
-      </div>
-    </form>
+<form method="get" action="/events" class="flex flex-wrap items-center gap-2 mb-4">
+  <input type="hidden" name="tab" value="{{ tab }}" />
+  <input type="hidden" name="view" value="{{ view }}" />
+  <input type="hidden" name="day" value="{{ day_key }}" />
+  <input type="hidden" name="sort" value="{{ sort }}" />
+  <input type="search" name="q" value="{{ q }}" class="input input-sm w-44" placeholder="Search names" aria-label="Search" />
+  <input name="tag" value="{{ tag }}" class="input input-sm w-40" list="filter-tags" placeholder="Filter by tag" aria-label="Tag" autocomplete="off" data-autosubmit />
+  <datalist id="filter-tags">{% for t, n in tags.items() if tag_counts[t] %}<option value="{{ t }}" label="{{ tag_counts[t] }} · {{ n }}"></option>{% endfor %}</datalist>
+  <select name="country" class="select select-sm w-40" data-autosubmit aria-label="Country">
+    <option value="">Everywhere</option>
+    {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ name }}</option>{% endfor %}
+  </select>
+  <button class="btn btn-sm btn-pop">Apply</button>
+  {% if q or tag or country %}<a class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">Clear</a>{% endif %}
+</form>
 
-    <section class="panel p-4" aria-label="Calendar">
-      <div class="flex items-center gap-1 mb-2">
-        <a class="btn btn-xs btn-ghost" href="{{ events_url(base, view='all', day='', m=prev_month) }}" aria-label="Previous month">←</a>
-        <strong class="flex-1 text-center font-display">{{ widget_name }}</strong>
-        <a class="btn btn-xs btn-ghost" href="{{ events_url(base, view='all', day='', m=next_month) }}" aria-label="Next month">→</a>
-      </div>
-      <div class="grid grid-cols-7 gap-1 text-center text-[0.65rem] uppercase opacity-60 mb-1">
-        {% for d in ['Mo','Tu','We','Th','Fr','Sa','Su'] %}<span>{{ d }}</span>{% endfor %}
-      </div>
-      <div class="grid grid-cols-7 gap-1">
-        {% for _ in range(lead) %}<span></span>{% endfor %}
-        {% for d in days %}{% set n = counts.get(d, 0) %}{% set k = key(widget_month, d) %}
-        <a class="cal-day heat-{{ 0 if not n else 1 if n < 3 else 2 if n < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
-           href="{{ events_url(base, view='day', day=k, m=0, page=1) }}" title="{{ n }} event{{ '' if n == 1 else 's' }}">{{ d }}</a>
+<div>
+    <details class="panel p-3 mb-4" open>
+      <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">shaded days have events matching your filters; the number is how many</span></summary>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-3 mt-3">
+        {% for n, name, days, lead in months %}
+        <div>
+          <div class="text-sm font-semibold mb-0.5">{{ name }}</div>
+          <div class="grid grid-cols-7 gap-px">
+            {% for _ in range(lead) %}<span></span>{% endfor %}
+            {% for d in days %}{% set c = counts.get((n, d), 0) %}{% set k = key(n, d) %}
+            <a class="cal-day heat-{{ 0 if not c else 1 if c < 3 else 2 if c < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
+               href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ name }} {{ d }}: {{ c }} event{{ '' if c == 1 else 's' }}">{{ d }}{% if c %}<sup>{{ c }}</sup>{% endif %}</a>
+            {% endfor %}
+          </div>
+        </div>
         {% endfor %}
       </div>
-      <p class="text-xs text-base-content/60 mt-2">Shaded days have events matching your filters.</p>
-    </section>
-  </aside>
-
-  <div>
+    </details>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <div role="tablist" class="tabs tabs-box tabs-sm">
         <a role="tab" class="tab {{ 'tab-active' if view == 'all' }}" href="{{ events_url(base, view='all', day='', page=1) }}">All</a>

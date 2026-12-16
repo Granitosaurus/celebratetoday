@@ -129,7 +129,7 @@ def month_page(
     if not 1 <= month <= 12:
         raise NotFoundException()
     with db.read() as conn:
-        counts = services.counts_by_day(conn, user, month)
+        counts = {d: n for (m, d), n in services.counts_by_date(conn, user, month=month).items()}
         events, _ = services.list_events(conn, user, month=month, sort="date", limit=2000)
     by_day: dict[int, list[dict]] = {}
     for e in events:
@@ -163,7 +163,6 @@ def library(
     tab: FromQuery[str] = "public",
     view: FromQuery[str] = "all",
     day: FromQuery[str] = "",
-    m: FromQuery[int] = 0,
     sort: FromQuery[str] = "likes",
     page: FromQuery[int] = 1,
 ) -> Template:
@@ -176,12 +175,7 @@ def library(
     by_day = view == "day"
     md = dates.parse_key(day)
     nudge = by_day and md is None  # no explicit day: today, until the browser says otherwise
-    if by_day:
-        month, dom = md or (today.month, today.day)
-        widget_month = month
-    else:
-        month, dom = (0, 0)
-        widget_month = m if 1 <= m <= 12 else (md[0] if md else today.month)
+    month, dom = (md or (today.month, today.day)) if by_day else (0, 0)
     filters = {"q": q, "tag": tag, "scope": country, "mine": mine, "year": today.year}
     with db.read() as conn:
         if by_day:
@@ -192,10 +186,11 @@ def library(
             events, total = services.list_events(
                 conn, user, sort=sort, limit=PAGE, offset=(page - 1) * PAGE, **filters
             )
-        counts = services.counts_by_day(conn, user, widget_month, **filters)
+        counts = services.counts_by_date(conn, user, **filters)
         ctx = _decorate(conn, user, events)
         tag_counts = services.tag_counts(conn)
-    lead = calendar.monthrange(today.year, widget_month)[0]  # Monday = 0
+    # Weekday of the 1st of each month this year (Monday = 0), to lay the grids out.
+    leads = [calendar.monthrange(today.year, n)[0] for n in range(1, 13)]
     prev_day, next_day = dates.prev_next(month, dom) if by_day else (None, None)
     return render(
         request,
@@ -215,12 +210,11 @@ def library(
         day_label=dates.label(month, dom) if by_day else "",
         nudge=nudge,
         now_key=dates.key(today.month, today.day),
-        widget_month=widget_month,
-        widget_name=dates.month_name(widget_month),
-        prev_month=12 if widget_month == 1 else widget_month - 1,
-        next_month=1 if widget_month == 12 else widget_month + 1,
-        days=range(1, dates.DAYS_IN_MONTH[widget_month - 1] + 1),
-        lead=lead,
+        year=today.year,
+        months=[
+            (n, dates.month_name(n), range(1, dates.DAYS_IN_MONTH[n - 1] + 1), leads[n - 1])
+            for n in range(1, 13)
+        ],
         counts=counts,
         prev_day=dates.key(*prev_day) if prev_day else "",
         next_day=dates.key(*next_day) if next_day else "",

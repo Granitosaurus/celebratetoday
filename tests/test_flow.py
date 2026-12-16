@@ -263,11 +263,12 @@ def test_new_event_form_prefills_today_and_tag_picker(client):
 def test_events_page_filters_drive_the_calendar_widget(client):
     make_event(name="Space Day", emoji="🚀", month=4, day=12, tags=["space"])
     make_event(name="Chess Day", emoji="♟", month=4, day=13, tags=["games"])
-    page = client.get("/events?view=day&day=04-12&tag=space&m=4").text
+    page = client.get("/events?view=day&day=04-12&tag=space").text
     assert "Space Day" in page and "Chess Day" not in page
     assert "April 12" in page
     assert "heat-1 sel" in page  # the 12th is shaded and selected
-    assert page.count("heat-1") == 1  # the 13th has no *space* events
+    assert page.count("heat-1") == 1  # only the 12th has *space* events, in all twelve months
+    assert "<sup>1</sup>" in page  # with its count on the day
     assert "/events?view=day&amp;day=04-13" in page or "day=04-13" in page  # arrows
     all_page = client.get("/events?tag=games").text
     assert "Chess Day" in all_page and "Space Day" not in all_page

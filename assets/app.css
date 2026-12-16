@@ -138,18 +138,20 @@ body {
 .day-cell:hover { border-color: var(--color-base-content); }
 .day-cell.today { border-color: var(--color-primary); background: color-mix(in oklch, var(--color-primary) 10%, var(--color-base-100)); }
 
-/* The month widget on /events: one small square per day, shaded by how many events match. */
+/* The year calendar on /events: one small square per day, shaded by how many events match,
+   with the count as a tiny superscript. */
 .cal-day {
-  display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
-  border-radius: 0.5rem; font-size: 0.8rem; border: 2px solid transparent;
+  position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+  border-radius: 0.3rem; font-size: 0.68rem; line-height: 1; border: 1.5px solid transparent;
 }
+.cal-day sup { position: absolute; top: 0; right: 1px; font-size: 0.5rem; font-weight: 700; opacity: 0.75; }
 .cal-day:hover { border-color: var(--color-base-content); }
-.cal-day.heat-0 { opacity: 0.45; }
+.cal-day.heat-0 { opacity: 0.4; }
 .cal-day.heat-1 { background: color-mix(in oklch, var(--color-primary) 18%, var(--color-base-100)); }
 .cal-day.heat-2 { background: color-mix(in oklch, var(--color-primary) 40%, var(--color-base-100)); }
 .cal-day.heat-3 { background: color-mix(in oklch, var(--color-primary) 70%, var(--color-base-100)); color: var(--color-primary-content); }
 .cal-day.now { font-weight: 800; text-decoration: underline; }
-.cal-day.sel { border-color: var(--color-base-content); box-shadow: 2px 2px 0 var(--color-base-content); }
+.cal-day.sel { border-color: var(--color-base-content); box-shadow: 1px 1px 0 var(--color-base-content); }
 
 /* A calendar card: a "tear-off" header with its key emoji underneath. */
 .cal-card { overflow: hidden; }

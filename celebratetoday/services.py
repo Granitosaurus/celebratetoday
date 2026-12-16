@@ -565,21 +565,21 @@ def day_events(
     ).fetchall()
 
 
-def counts_by_day(
-    conn: sqlite3.Connection, user: dict | None, month: int, **filters
-) -> dict[int, int]:
-    """Events per day of one month under the same filters as `list_events` (the calendar
-    widget on /events)."""
-    built = _event_where(user, month=month, **filters)
+def counts_by_date(
+    conn: sqlite3.Connection, user: dict | None, **filters
+) -> dict[tuple[int, int], int]:
+    """Events per (month, day) under the same filters as `list_events`: the year calendar
+    on /events."""
+    built = _event_where(user, **filters)
     if built is None:
         return {}
     clause, params = built
     rows = conn.execute(
-        f"""SELECT e.day, COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id
-            WHERE {clause} GROUP BY e.day""",
+        f"""SELECT e.month, e.day, COUNT(*) AS n FROM events e
+            LEFT JOIN users u ON u.id = e.owner_id WHERE {clause} GROUP BY e.month, e.day""",
         params,
     ).fetchall()
-    return {r["day"]: r["n"] for r in rows}
+    return {(r["month"], r["day"]): r["n"] for r in rows}
 
 
 def counts_by_month(conn: sqlite3.Connection, user: dict | None) -> dict[int, int]:
