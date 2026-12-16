@@ -2,7 +2,7 @@
 {% from "_macros.html.jinja" import calendar_card, calendar_badge, visibility_picker, emoji_field with context %}
 {% block title %}My calendars · {{ site_name }}{% endblock %}
 {% block content %}
-<h1 class="font-display text-3xl mb-5">My calendars</h1>
+<header class="flex items-center gap-3 mb-5"><h1 class="font-display text-3xl flex-1">My calendars</h1><a class="link text-sm" href="/my/watches">Linked watches</a></header>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
   {% for c in calendars %}<div class="space-y-1">{{ calendar_card(c, covers) }}<div class="px-1">{{ calendar_badge(c) }}</div></div>{% else %}
   <p class="text-base-content/70 sm:col-span-2">None yet. Make one below, then add events from the <a class="link" href="/events">library</a>.</p>{% endfor %}

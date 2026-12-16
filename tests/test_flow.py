@@ -328,27 +328,6 @@ def test_home_page_is_celebrate_today(client):
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
 
 
-def test_pebble_config_page(client):
-    alice = make_user("alice@example.social")
-    with db.connect() as conn:
-        services.create_calendar(conn, alice, "Space days", "", "🚀", "listed")
-        link = services.create_calendar(conn, alice, "Link only", "", "", "unlisted")
-        secret = services.create_calendar(conn, alice, "Mine alone", "", "", "private")
-    page = client.get("/pebble/config?selected=" + str(link["id"]))
-    assert page.status_code == 200 and "Official" in page.text
-    assert 'data-pebble-config="pebblejs://close#"' in page.text
-    assert "Mine alone" not in page.text
-    login_as(client, alice)
-    url = "/pebble/config?return_to=http://localhost:8080/close%3F&selected=" + str(link["id"])
-    page = client.get(url)
-    assert 'data-pebble-config="http://localhost:8080/close?"' in page.text
-    assert "Link only" in page.text and "Space days" in page.text
-    assert "Mine alone" in page.text and "Set a calendar to" in page.text  # named as unavailable
-    assert f'data-id="{secret["id"]}"' not in page.text
-    evil = client.get("/pebble/config?return_to=https://evil.example/x")
-    assert 'data-pebble-config="pebblejs://close#"' in evil.text
-
-
 def test_curator_description_fills_only_empty(client):
     e = make_event()  # client fixture sets up the database
     with db.connect() as conn:
@@ -358,22 +337,60 @@ def test_curator_description_fills_only_empty(client):
         assert services.admin_set_description(conn, e["id"], "Redone.", overwrite=True) is True
 
 
-def test_pebble_config_add_by_number_or_link(client):
-    alice = make_user("alice@example.social")
+def test_watch_link_flow_gives_a_phone_access_to_private_calendars(client):
+    alice, bob = make_user("alice@example.social"), make_user("bob@example.social")
+    admin = make_user("root@example.social", admin=True)
+    mine = make_event(alice, status="private")
+    shared = make_event(name="Moon Day")
     with db.connect() as conn:
-        link = services.create_calendar(conn, alice, "Link only", "", "", "unlisted")
-        secret = services.create_calendar(conn, alice, "Mine alone", "", "", "private")
-        url = services.calendar_url(link)
-    # anonymous, like the phone's settings window
-    page = client.get(f"/pebble/config?add={link['id']}")
-    assert "Link only" in page.text and f'data-id="{link["id"]}"' in page.text
-    assert "checked" in page.text.split(f'data-id="{link["id"]}"')[1].split(">")[0]
-    by_link = client.get("/pebble/config", params={"add": "https://celebratetoday.app" + url})
-    assert "Link only" in by_link.text
-    again = client.get(f"/pebble/config?selected={link['id']}")  # remembered from before
-    assert "Link only" in again.text
-    nope = client.get(f"/pebble/config?add={secret['id']}")
-    assert "Mine alone" not in nope.text and "No calendar found" in nope.text
-    assert "No calendar found" in client.get("/pebble/config?add=banana").text
-    detail = client.get(url)
-    assert "calendar number" in detail.text and f">{link['id']}</code>" in detail.text
+        secret = services.create_calendar(conn, alice, "Mine alone", "", "🔒", "private")
+        listed = services.create_calendar(conn, bob, "Space days", "", "🚀", "listed")
+        services.add_calendar_events(conn, alice, secret["id"], [mine["id"]])
+        services.add_calendar_events(conn, bob, listed["id"], [shared["id"]])
+        services.review_listing(conn, admin, listed["id"], True)
+    # the settings page's directory: listed calendars only, open to anyone
+    directory = client.get("/api/pebble/calendars").json()
+    assert [c["name"] for c in directory] == ["Space days"] and directory[0]["id"] == listed["id"]
+    # start a link without a session or CSRF token, like the bundled settings page
+    link = client.post("/api/pebble/link").json()
+    code, token = link["code"], link["token"]
+    auth = {"authorization": f"Bearer {token}"}
+    export = f"/api/calendars/{secret['id']}/export.json"
+    assert client.get(f"/api/pebble/link/{code}").json() == {"status": "pending"}
+    assert client.get(export, headers=auth).status_code == 401  # not confirmed yet
+    assert client.post("/api/pebble/me", data={"token": token}).status_code == 401
+    # in a browser: log in and confirm
+    login_as(client, alice)
+    assert code in client.get(f"/pebble/link?code={code}").text
+    assert post(client, "/pebble/link", {"code": code}).status_code in (302, 303)
+    logout(client)
+    assert client.get(f"/api/pebble/link/{code}").json() == {"status": "linked"}
+    # the phone: private calendar readable with the token, not without
+    assert client.get(export).status_code == 404
+    ok = client.get(export, headers=auth)
+    assert ok.status_code == 200 and ok.headers["cache-control"] == "private, no-store"
+    me = client.post("/api/pebble/me", data={"token": token}).json()
+    assert me["acct"] == "alice@example.social"
+    assert [(c["name"], c["visibility"]) for c in me["calendars"]] == [("Mine alone", "private")]
+    # a token never opens someone else's private calendar
+    with db.connect() as conn:
+        theirs = services.create_calendar(conn, bob, "Bob secret", "", "", "private")
+    assert client.get(f"/api/calendars/{theirs['id']}/export.json", headers=auth).status_code == 404
+    # a code works once: bob confirming it later changes nothing
+    login_as(client, bob)
+    post(client, "/pebble/link", {"code": code})
+    with db.read() as conn:
+        assert services.user_for_watch_token(conn, token)["acct"] == "alice@example.social"
+        assert services.user_watch_links(conn, bob["id"]) == []
+    # alice removes the watch: the token stops working
+    login_as(client, alice)
+    page = client.get("/my/watches")
+    assert page.status_code == 200 and "Linked" in page.text
+    with db.read() as conn:
+        link_id = services.user_watch_links(conn, alice["id"])[0]["id"]
+    assert post(client, f"/my/watches/{link_id}/remove", token_page="/my/watches").status_code in (
+        302,
+        303,
+    )
+    logout(client)
+    assert client.get(export, headers=auth).status_code == 401

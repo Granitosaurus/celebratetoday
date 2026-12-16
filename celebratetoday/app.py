@@ -221,7 +221,11 @@ def create_app() -> Litestar:
             session_config.middleware,
         ],
         csrf_config=CSRFConfig(
-            secret=settings.secret_key, cookie_secure=settings.base_url.startswith("https://")
+            secret=settings.secret_key,
+            cookie_secure=settings.base_url.startswith("https://"),
+            # The Pebble settings page is bundled in the watchapp and has no session; what
+            # these accept is protected by the link code and token instead.
+            exclude=["^/api/pebble/"],
         ),
         dependencies={"user": Provide(current_user, sync_to_thread=True)},
         exception_handlers={

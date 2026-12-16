@@ -11,6 +11,7 @@ import hashlib
 import hmac
 import json
 import re
+import secrets
 import sqlite3
 from dataclasses import replace
 from datetime import timedelta
@@ -920,22 +921,6 @@ def listed_calendars(
     ).fetchall()
 
 
-CALENDAR_PATH_RE = re.compile(r"(?:/user/([^/\s?#]+))?/calendar/([^/\s?#]+)")
-
-
-def find_calendar(conn: sqlite3.Connection, text: str) -> dict | None:
-    """A calendar from what someone typed: its number, or a link to its page. Only ones
-    anyone with the link can see (this is for a watch, which has no login)."""
-    text = (text or "").strip()
-    c = None
-    if text.isdigit() and len(text) < 9:
-        c = get_calendar(conn, int(text))
-    elif m := CALENDAR_PATH_RE.search(text):
-        acct, slug = m.group(1), m.group(2)
-        c = get_calendar_by_path(conn, acct.lstrip("@") if acct else None, slug)
-    return c if c and can_view_calendar(c, None) else None
-
-
 def official_calendar(conn: sqlite3.Connection) -> dict | None:
     return get_calendar_by_path(conn, None, OFFICIAL_SLUG)
 
@@ -1177,6 +1162,95 @@ def export_payload(
         "generated": db.iso(db.now()),
         "days": days,
     }
+
+
+# ------------------------------------------------------------------ watch links
+
+WATCH_LINK_TTL = timedelta(minutes=15)
+MAX_WATCH_LINKS = 10
+CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O/1/I/L to misread
+
+
+def _token_hash(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def start_watch_link(conn: sqlite3.Connection) -> dict:
+    """A code for the browser step and the secret token the watch keeps. The token is
+    useless until someone logged in confirms the code (`confirm_watch_link`)."""
+    now = db.now()
+    conn.execute(
+        "DELETE FROM watch_links WHERE user_id IS NULL AND created_at < ?",
+        (db.iso(now - WATCH_LINK_TTL),),
+    )
+    code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
+    token = secrets.token_urlsafe(32)
+    conn.execute(
+        "INSERT INTO watch_links (code, token_hash, created_at) VALUES (?, ?, ?)",
+        (code, _token_hash(token), db.iso(now)),
+    )
+    return {"code": code, "token": token, "expires_in": int(WATCH_LINK_TTL.total_seconds())}
+
+
+def _clean_code(code: str) -> str:
+    return "".join(c for c in (code or "").upper() if c in CODE_ALPHABET)[:8]
+
+
+def watch_link_status(conn: sqlite3.Connection, code: str) -> str:
+    row = conn.execute("SELECT * FROM watch_links WHERE code = ?", (_clean_code(code),)).fetchone()
+    if not row:
+        return "unknown"
+    if row["user_id"]:
+        return "linked"
+    expires = db.parse_iso(row["created_at"]) + WATCH_LINK_TTL
+    return "expired" if db.now() > expires else "pending"
+
+
+def confirm_watch_link(conn: sqlite3.Connection, user: dict, code: str) -> None:
+    if watch_link_status(conn, code) != "pending":
+        raise InputError("That code is wrong or has expired. Open the settings on the phone again.")
+    n = conn.execute(
+        "SELECT COUNT(*) AS n FROM watch_links WHERE user_id = ?", (user["id"],)
+    ).fetchone()["n"]
+    if n >= MAX_WATCH_LINKS:
+        raise InputError("You have too many linked watches. Remove one first.")
+    conn.execute(
+        "UPDATE watch_links SET user_id = ?, linked_at = ? WHERE code = ?",
+        (user["id"], db.iso(db.now()), _clean_code(code)),
+    )
+
+
+def user_for_watch_token(conn: sqlite3.Connection, token: str) -> dict | None:
+    """The account a watch token belongs to, as a minimal viewer (never an admin: a token can
+    only read its owner's calendars)."""
+    if not token or len(token) > 100:
+        return None
+    row = conn.execute(
+        "SELECT w.id, u.id AS uid, u.acct FROM watch_links w JOIN users u ON u.id = w.user_id"
+        " WHERE w.token_hash = ? AND u.banned = 0",
+        (_token_hash(token),),
+    ).fetchone()
+    if not row:
+        return None
+    return {"id": row["uid"], "acct": row["acct"], "is_admin": 0, "banned": 0, "link_id": row["id"]}
+
+
+def touch_watch_link(conn: sqlite3.Connection, link_id: int) -> None:
+    conn.execute(
+        "UPDATE watch_links SET last_used_at = ? WHERE id = ?", (db.iso(db.now()), link_id)
+    )
+
+
+def user_watch_links(conn: sqlite3.Connection, user_id: int) -> list[dict]:
+    return conn.execute(
+        "SELECT id, linked_at, last_used_at FROM watch_links WHERE user_id = ?"
+        " ORDER BY linked_at DESC",
+        (user_id,),
+    ).fetchall()
+
+
+def revoke_watch_link(conn: sqlite3.Connection, user: dict, link_id: int) -> None:
+    conn.execute("DELETE FROM watch_links WHERE id = ? AND user_id = ?", (link_id, user["id"]))
 
 
 # ----------------------------------------------------------------------- claims

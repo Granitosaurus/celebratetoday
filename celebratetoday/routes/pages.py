@@ -429,55 +429,52 @@ def calendars(
     )  # fmt: skip
 
 
-PEBBLE_MAX_CALENDARS = 5
-# Where the Pebble app wants the settings sent back: its own scheme on a phone, a local
-# http address in the emulator. Anything else would make this an open redirect.
-RETURN_TO_RE = re.compile(
-    r"^(pebblejs://close#|https?://(localhost|127\.0\.0\.1)(:\d+)?/[\w./?=&%#-]*)$"
-)
+# ----------------------------------------------------------------- the Pebble watch
 
 
-@get("/pebble/config", sync_to_thread=True)
-def pebble_config(
-    request: Request,
-    user: NamedDependency[dict | None],
-    return_to: FromQuery[str] = "",
-    selected: FromQuery[str] = "",
-    add: FromQuery[str] = "",
+@get("/pebble/link", sync_to_thread=True)
+def pebble_link(
+    request: Request, user: NamedDependency[dict | None], code: FromQuery[str] = ""
 ) -> Template:
-    """Settings page the Pebble phone app opens: pick the calendars for the watch.
-    The phone's settings window can't log in (it may only visit this site), and a watch has
-    no login either, so only calendars anyone with the link can see are offered: the listed
-    ones, ones added here by number or link (`add`), and the ones already chosen. The chosen
-    go back to the phone as JSON in the return_to address (done in app.js)."""
-    if not RETURN_TO_RE.match(return_to):
-        return_to = "pebblejs://close#"
-    chosen = {int(x) for x in selected.split(",") if x.isdigit()}
-    error = ""
+    """Opened in a real browser from the watchapp's settings: log in, then confirm the code."""
     with db.read() as conn:
-        own = services.user_calendars(conn, user["id"]) if user else []
-        mine = [c for c in own if c["is_public"]]
-        private = [c for c in own if not c["is_public"]]
-        listed = services.listed_calendars(conn, limit=48)
-        choices = mine + listed
-        if add.strip():
-            found = services.find_calendar(conn, add)
-            if found:
-                choices.insert(0, found)
-                chosen.add(found["id"])
-            else:
-                error = "No calendar found. If it is private, set it to “Anyone with the link”."
-        known = {c["id"] for c in choices}
-        for cid in sorted(chosen - known):  # picked earlier by number or link
-            if (c := services.get_calendar(conn, cid)) and services.can_view_calendar(c, None):
-                choices.insert(0, c)
-    seen: set[int] = set()
-    choices = [c for c in choices if not (c["id"] in seen or seen.add(c["id"]))]
+        status = services.watch_link_status(conn, code) if code else ""
     return render(
-        request, "pebble_config.html.jinja", user=user, choices=choices, private=private,
-        chosen=chosen, return_to=return_to, max_calendars=PEBBLE_MAX_CALENDARS, noindex=True,
-        error=error,
-    )  # fmt: skip
+        request, "pebble_link.html.jinja", user=user, code=code, status=status, noindex=True
+    )
+
+
+@post("/pebble/link", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)
+def pebble_link_confirm(
+    request: Request, user: NamedDependency[dict | None], data: Form
+) -> Redirect:
+    try:
+        with db.connect() as conn:
+            services.confirm_watch_link(conn, user, data.get("code", ""))
+    except services.InputError as exc:
+        flash(request, str(exc), "error")
+        return Redirect("/pebble/link")
+    flash(
+        request, "Watch linked. Go back to the Pebble app: your calendars show up there.", "success"
+    )
+    return Redirect("/my/watches")
+
+
+@get("/my/watches", guards=[require_login], sync_to_thread=True)
+def my_watches(request: Request, user: NamedDependency[dict | None]) -> Template:
+    with db.read() as conn:
+        links = services.user_watch_links(conn, user["id"])
+    return render(request, "my_watches.html.jinja", user=user, links=links, noindex=True)
+
+
+@post("/my/watches/{link_id:int}/remove", guards=[require_login], sync_to_thread=True)
+def watch_remove(
+    request: Request, user: NamedDependency[dict | None], link_id: FromPath[int]
+) -> Redirect:
+    with db.connect() as conn:
+        services.revoke_watch_link(conn, user, link_id)
+    flash(request, "Watch removed. Its phone can no longer read your calendars.", "success")
+    return Redirect("/my/watches")
 
 
 @get("/my/calendars", guards=[require_login], sync_to_thread=True)
@@ -744,8 +741,9 @@ router = Router(
     path="/",
     route_handlers=[
         index, today_redirect, month_page, library, event_new, event_create, event_page,
-        event_edit, event_update, event_action, calendars, pebble_config, my_calendars,
-        calendar_create,
+        event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
+        my_watches, watch_remove,
+        my_calendars, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         about, terms, claims_form, claims_submit, day_page,

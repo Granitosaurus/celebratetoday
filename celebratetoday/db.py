@@ -174,15 +174,32 @@ CREATE TABLE IF NOT EXISTS claims (
 );
 CREATE INDEX IF NOT EXISTS claims_status ON claims (status);
 CREATE INDEX IF NOT EXISTS claims_ip ON claims (ip_hash, created_at);
+
+-- A Pebble watch linked to an account, so its phone can read the owner's private calendars.
+-- The settings page asks for a link (code + secret token), opens /pebble/link?code=... in a
+-- real browser where the owner logs in and confirms. Until then user_id is NULL and the token
+-- opens nothing. Only a hash of the token is stored. Revoking deletes the row.
+CREATE TABLE IF NOT EXISTS watch_links (
+    id           INTEGER PRIMARY KEY,
+    code         TEXT NOT NULL UNIQUE,
+    token_hash   TEXT NOT NULL UNIQUE,
+    user_id      INTEGER REFERENCES users(id) ON DELETE CASCADE,
+    created_at   TEXT NOT NULL,
+    linked_at    TEXT,
+    last_used_at TEXT
+);
+CREATE INDEX IF NOT EXISTS watch_links_user ON watch_links (user_id);
 """
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
     """Bring an existing database from `version` up to SCHEMA_VERSION, one step at a time."""
     if version < 1:
         pass  # v1: initial schema, created by SCHEMA above
+    if version < 2:
+        pass  # v2: watch_links, created by SCHEMA above (CREATE TABLE IF NOT EXISTS)
 
 
 def now() -> datetime:

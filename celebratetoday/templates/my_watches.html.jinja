@@ -1,0 +1,13 @@
+{% extends "base.html.jinja" %}
+{% block title %}Linked watches · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-3xl mb-2">Linked watches</h1>
+<p class="text-sm text-base-content/70 mb-5">The Pebble app on a linked phone can read all your calendars, private ones too. Remove a watch to cut that off. Link one from the watchapp's settings.</p>
+<ul class="space-y-2 max-w-xl">
+  {% for l in links %}<li class="panel p-3 flex items-center gap-3">
+    <span class="text-2xl" aria-hidden="true">⌚</span>
+    <span class="flex-1 text-sm">Linked {{ l.linked_at[:10] }}<span class="block text-xs text-base-content/60">{{ ('Last synced ' ~ l.last_used_at[:10]) if l.last_used_at else 'Not used yet' }}</span></span>
+    <form method="post" action="/my/watches/{{ l.id }}/remove">{{ csrf_input | safe }}<button class="btn btn-sm">Remove</button></form>
+  </li>{% else %}<li class="panel p-4 text-base-content/70">No watches linked.</li>{% endfor %}
+</ul>
+{% endblock %}

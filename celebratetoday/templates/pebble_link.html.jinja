@@ -1,0 +1,22 @@
+{% extends "base.html.jinja" %}
+{% block title %}Link your Pebble watch · {{ site_name }}{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto panel p-6 space-y-4 mt-6">
+  <h1 class="font-display text-3xl">Link your Pebble watch</h1>
+  {% if not user %}
+  <p class="text-sm text-base-content/75">Log in first. Then you confirm the code from the watchapp's settings, and the app on your phone can read your calendars, private ones too.</p>
+  <a class="btn btn-primary btn-pop" href="/auth/login?next={{ ('/pebble/link?code=' ~ code) | urlencode }}">Log in</a>
+  {% elif status == 'linked' %}
+  <p>This watch is already linked.</p><a class="btn btn-sm" href="/my/watches">Your watches</a>
+  {% else %}
+  {% if code and status == 'pending' %}<p class="text-sm text-base-content/75">Link the watch with code <strong class="font-mono">{{ code }}</strong> to <strong>@{{ user.acct }}</strong>? Its phone will be able to read your calendars, private ones included, until you remove it.</p>
+  {% elif code %}<p role="alert" class="text-error text-sm">That code is wrong or has expired. Open the watchapp's settings again.</p>{% endif %}
+  <form method="post" action="/pebble/link" class="space-y-3">
+    {{ csrf_input | safe }}
+    <label class="floating-label"><span>Code from the settings page</span>
+      <input name="code" class="input w-full font-mono uppercase" value="{{ code }}" maxlength="9" required autocomplete="off" autocapitalize="characters" /></label>
+    <button class="btn btn-primary btn-pop">Link this watch</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

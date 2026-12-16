@@ -20,7 +20,6 @@
     <button type="button" class="btn btn-xs" data-copy="{{ base_url }}/api/calendars/{{ c.id }}/export.json">Copy</button>
     <a class="link" href="/api/calendars/{{ c.id }}/export.json">view</a>
   </div>
-  {% if c.is_public and not c.hidden %}<p class="text-sm">On your Pebble watch: in the app’s settings, add calendar number <code class="bg-base-200 rounded px-2 py-1">{{ c.id }}</code>.</p>{% endif %}
   {% if c.hidden %}<div role="alert" class="alert alert-error">This calendar was taken down.</div>{% endif %}
   <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">Report</a>
 </header>

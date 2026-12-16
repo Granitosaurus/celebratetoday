@@ -142,3 +142,16 @@ Anyone who can see the calendar can fetch it; a private one is 404 for others.
 - Deploy: stork units, compose, `PROJECTS.md` in /etc/nixos (the old celebratetoday units there
   are dormant; reuse the sticker.homes recipe).
 - Edit suggestions on public events (v1: owner/admin edit, everyone else submits their own).
+
+## Pebble watch linking
+
+The watchapp's settings page is bundled in the watchapp (`celebratetoday-pebble`), not served
+from here: the phone's settings window may only visit declared domains, so it cannot log in
+with Mastodon/Bluesky. Public calendars are picked from `GET /api/pebble/calendars`.
+For private ones the page calls `POST /api/pebble/link` (a code + secret token, inert), opens
+`/pebble/link?code=...` in the real browser, where the owner logs in and confirms; the page
+polls `GET /api/pebble/link/<code>`. The phone then sends `Authorization: Bearer <token>` to
+the export endpoint (`watch_links` table, hash only). A token reads only its owner's
+calendars (never admin powers) and is revoked on `/my/watches`. The `/api/pebble/*` routes
+answer `access-control-allow-origin: *` (the page's origin is `null`) and are excluded from
+CSRF; abuse is limited by the rate limit and the 15 minute code expiry.

@@ -4,14 +4,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+from typing import Annotated
 
 from litestar import Request, Response, Router, delete, get, post
 from litestar.di import NamedDependency
+from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
-from litestar.params import FromPath, FromQuery
+from litestar.params import Body, FromPath, FromQuery
 
 from .. import db, services
-from ..web import require_login
+from ..config import settings
+from ..web import require_login, write_rate_limit
+
+Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 
 
 def err(message: str, status: int = 400) -> Response:
@@ -80,15 +85,24 @@ def calendar_export(
 ) -> Response:
     """The calendar as JSON for a watch. Anyone who can see the calendar can fetch it;
     private calendars answer 404 unless the owner is logged in."""
+    bearer = request.headers.get("authorization", "")
     with db.read() as conn:
+        if bearer.lower().startswith("bearer "):
+            # a linked watch's phone: it may read its owner's calendars, private ones included
+            user = services.user_for_watch_token(conn, bearer[7:].strip())
+            if user is None:
+                return err("Unknown or revoked token.", 401)
         c = services.get_calendar(conn, calendar_id)
         if not services.can_view_calendar(c, user):
             raise NotFoundException()
         payload = services.export_payload(conn, c, year=year, full=bool(full))
+    if user and user.get("link_id"):
+        with db.connect() as conn:
+            services.touch_watch_link(conn, user["link_id"])
     payload.pop("generated")  # keeps the body (and so the ETag) stable until the data changes
     body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:20] + '"'
-    shared = bool(c["is_public"]) and not c["hidden"]
+    shared = bool(c["is_public"]) and not c["hidden"] and not (user and user.get("link_id"))
     headers = {
         "etag": etag,
         "cache-control": "public, max-age=300" if shared else "private, no-store",
@@ -99,6 +113,67 @@ def calendar_export(
     return Response(body, media_type="application/json", headers=headers)
 
 
+# ------------------------------------------------------- the Pebble settings page
+# The page is bundled in the watchapp, so its origin is "null" and it calls these with
+# plain GET/POST (no custom headers, so no preflight). They are in the CSRF exclude list.
+
+CORS = {"access-control-allow-origin": "*", "cache-control": "no-store"}
+
+
+def _cors(body: dict | list, status: int = 200) -> Response:
+    return Response(body, status_code=status, headers=CORS)
+
+
+def _calendar_row(c: dict, visibility: str | None = None) -> dict:
+    row = {"id": c["id"], "name": c["title"], "emoji": c["emoji"], "events": c["event_count"]}
+    if c["owner_acct"]:
+        row["by"] = c["owner_name"] or c["owner_acct"]
+    if visibility:
+        row["visibility"] = visibility
+    return row
+
+
+@get("/api/pebble/calendars", sync_to_thread=True)
+def pebble_directory(q: FromQuery[str] = "") -> Response:
+    """The listed calendars, for the settings page's picker."""
+    with db.read() as conn:
+        rows = services.listed_calendars(conn, limit=100)
+    needle = q.strip().lower()
+    return _cors([_calendar_row(c) for c in rows if needle in c["title"].lower()])
+
+
+@post("/api/pebble/link", sync_to_thread=True, status_code=200, middleware=write_rate_limit)
+def pebble_link_start() -> Response:
+    with db.connect() as conn:
+        link = services.start_watch_link(conn)
+    link["url"] = settings.url("/pebble/link?code=" + link["code"])
+    return _cors(link)
+
+
+@get("/api/pebble/link/{code:str}", sync_to_thread=True)
+def pebble_link_status(code: FromPath[str]) -> Response:
+    with db.read() as conn:
+        return _cors({"status": services.watch_link_status(conn, code)})
+
+
+@post("/api/pebble/me", sync_to_thread=True, status_code=200)
+def pebble_me(data: Form) -> Response:
+    """Who a token belongs to and that person's calendars (private ones included)."""
+    with db.read() as conn:
+        user = services.user_for_watch_token(conn, data.get("token", ""))
+        if user is None:
+            return _cors({"error": "Unknown or revoked token."}, 401)
+        rows = services.user_calendars(conn, user["id"])
+    return _cors(
+        {
+            "acct": user["acct"],
+            "calendars": [
+                _calendar_row(c, "public" if c["is_public"] else "private") for c in rows
+            ],
+        }
+    )
+
+
 router = Router(
     path="/",
     route_handlers=[
@@ -107,5 +182,9 @@ router = Router(
         calendar_like,
         calendar_unlike,
         calendar_export,
+        pebble_directory,
+        pebble_link_start,
+        pebble_link_status,
+        pebble_me,
     ],
 )
