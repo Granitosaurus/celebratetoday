@@ -3,3 +3,6 @@ Add a bullet point per notable change as you work. `uv run invoke release`
 turns everything below this comment into the GitHub release notes for the
 next tag, then empties this file back to just this comment.
 -->
+- New curated calendar **Cities** (`seed/calendars/cities.json`): three cities a day, every
+  day but Feb 29, 1,095 cities from 243 countries and territories, each with one short fact.
+  Each day mixes three world regions. Load it with `ct calendars import seed/calendars/cities.json`.
