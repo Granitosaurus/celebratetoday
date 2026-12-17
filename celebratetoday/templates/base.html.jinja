@@ -7,7 +7,7 @@
   <meta name="description" content="{% block description %}A shared library of world days with one emoji each, and calendars you can build from it for your Pebble watch.{% endblock %}" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
   <link rel="canonical" href="{{ base_url }}{{ path }}" />
-  {% if noindex %}<meta name="robots" content="noindex" />{% endif %}
+  {% if noindex %}<meta name="robots" content="{{ 'noindex, nofollow' if nofollow else 'noindex' }}" />{% endif %}
   <link rel="stylesheet" href="/static/app.css?v={{ version }}" />
   <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
   <!-- Blocking on purpose: applies a saved light/dark choice before first paint. -->
@@ -42,7 +42,7 @@
           <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-30 w-60 p-2 panel mt-2">
             <li class="menu-title truncate">@{{ user.acct }}</li>
             <li><a href="/my/calendars">My calendars</a></li>
-            <li><a href="/events?tab=mine">My events</a></li>
+            <li><a rel="nofollow" href="/events?tab=mine">My events</a></li>
             <li><a href="/user/{{ user.acct }}">My public page</a></li>
             <li><form method="post" action="/auth/logout">{{ csrf_input | safe }}<button type="submit">Log out</button></form></li>
           </ul>

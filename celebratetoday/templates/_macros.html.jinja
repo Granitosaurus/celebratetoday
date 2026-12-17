@@ -11,7 +11,7 @@
       {% if e.year %}<span class="badge badge-ghost badge-sm">{{ e.year }} only</span>{% endif %}
       {% if not e.emoji %}<span class="badge badge-warning badge-sm">needs an emoji</span>{% endif %}
       {{ status_badge(e) }}
-      {% for t in e.tags.split() %}<a class="tag-chip" href="/events?tag={{ t }}">{{ t }}</a>{% endfor %}
+      {% for t in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ t }}">{{ t }}</a>{% endfor %}
     </div>
     {% if e.description %}<p class="text-sm mt-1.5 text-base-content/80">{{ e.description }}</p>{% endif %}
     <div class="mt-2 flex flex-wrap items-center gap-2">

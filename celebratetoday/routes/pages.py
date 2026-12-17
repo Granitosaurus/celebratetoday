@@ -214,6 +214,10 @@ def library(
         request,
         "library.html.jinja",
         user=user,
+        # Every filter/sort/page/view combination is its own URL; only the bare /events is
+        # worth indexing (crawlers followed 12k of these in a day, 2026-12-17).
+        noindex=bool(request.url.query),
+        nofollow=True,
         events=events,
         total=total,
         page=page,

@@ -35,7 +35,7 @@
   </section>
   <section>
     <h2 class="font-display text-2xl">Tags</h2>
-    <p class="mt-2 flex flex-wrap gap-1.5">{% for t, n in tags.items() %}<a class="tag-chip" href="/events?tag={{ t }}">{{ n }}</a>{% endfor %}</p>
+    <p class="mt-2 flex flex-wrap gap-1.5">{% for t, n in tags.items() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ t }}">{{ n }}</a>{% endfor %}</p>
   </section>
   <section>
     <h2 class="font-display text-2xl">Your data</h2>

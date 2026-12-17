@@ -10,8 +10,8 @@
 </header>
 
 <div role="tablist" class="tabs tabs-box mb-4 w-fit">
-  <a role="tab" class="tab {{ 'tab-active' if tab == 'public' }}" href="{{ events_url(base, tab='public', page=1) }}">Public</a>
-  {% if user %}<a role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" href="{{ events_url(base, tab='mine', page=1) }}">Mine</a>{% endif %}
+  <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'public' }}" href="{{ events_url(base, tab='public', page=1) }}">Public</a>
+  {% if user %}<a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" href="{{ events_url(base, tab='mine', page=1) }}">Mine</a>{% endif %}
 </div>
 
 <form method="get" action="/events" class="flex flex-wrap items-center gap-2 mb-4">
@@ -27,7 +27,7 @@
     {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ name }}</option>{% endfor %}
   </select>
   <button class="btn btn-sm btn-pop">Apply</button>
-  {% if q or tag or country %}<a class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">Clear</a>{% endif %}
+  {% if q or tag or country %}<a rel="nofollow" class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">Clear</a>{% endif %}
 </form>
 
 <div>
@@ -39,13 +39,13 @@
     </details>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <div role="tablist" class="tabs tabs-box tabs-sm">
-        <a role="tab" class="tab {{ 'tab-active' if view == 'all' }}" href="{{ events_url(base, view='all', day='', page=1) }}">All</a>
-        <a role="tab" class="tab {{ 'tab-active' if view == 'day' }}" href="{{ events_url(base, view='day', day=day_key or now_key, page=1) }}">By day</a>
+        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'all' }}" href="{{ events_url(base, view='all', day='', page=1) }}">All</a>
+        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'day' }}" href="{{ events_url(base, view='day', day=day_key or now_key, page=1) }}">By day</a>
       </div>
       {% if view == 'day' %}
-      {% if prev_day %}<a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day with events" title="Previous day with events">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
+      {% if prev_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day with events" title="Previous day with events">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
       <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">today</span>{% endif %}</h2>
-      {% if next_day %}<a class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day with events" title="Next day with events">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
+      {% if next_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day with events" title="Next day with events">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
       {% else %}
       <span class="flex-1 text-sm text-base-content/60">{{ total }} event{{ '' if total == 1 else 's' }}</span>
       <form method="get" action="/events">
@@ -81,7 +81,7 @@
     {% if view == 'all' and pages > 1 %}
     <div class="join mt-6 flex justify-center">
       {% for p in range(1, pages + 1) %}{% if p == page or p == 1 or p == pages or (p - page) | abs <= 2 %}
-      <a class="join-item btn btn-sm {{ 'btn-active' if p == page }}" href="{{ events_url(base, page=p) }}">{{ p }}</a>{% endif %}{% endfor %}
+      <a rel="nofollow" class="join-item btn btn-sm {{ 'btn-active' if p == page }}" href="{{ events_url(base, page=p) }}">{{ p }}</a>{% endif %}{% endfor %}
     </div>
     {% endif %}
   </div>

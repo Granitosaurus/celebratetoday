@@ -9,7 +9,7 @@
     <div class="min-w-0">
       <h1 class="font-display text-3xl leading-tight">{{ e.name }}</h1>
       <p class="text-base-content/70"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, every year{% endif %} · {{ countries[e.scope] }}</p>
-      <p class="mt-1 flex flex-wrap gap-1.5">{{ status_badge(e) }}{% for t in e.tags.split() %}<a class="tag-chip" href="/events?tag={{ t }}" title="{{ tags[t] }}">{{ t }}</a>{% endfor %}</p>
+      <p class="mt-1 flex flex-wrap gap-1.5">{{ status_badge(e) }}{% for t in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ t }}" title="{{ tags[t] }}">{{ t }}</a>{% endfor %}</p>
     </div>
   </div>
   {% if e.description %}<p>{{ e.description }}</p>{% endif %}
