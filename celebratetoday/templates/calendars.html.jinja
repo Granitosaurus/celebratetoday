@@ -10,7 +10,7 @@
 </header>
 <p class="text-sm text-base-content/70 mb-5">A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-  {% if official %}{{ calendar_card(official, {official.id: []}) }}{% endif %}
+  {% if official %}{{ calendar_card(official, covers) }}{% endif %}
   {% for c in calendars %}{{ calendar_card(c, covers) }}{% else %}
   <div class="panel p-6 sm:col-span-2">No listed calendars yet. Publish yours with “Public and listed”.</div>{% endfor %}
 </div>
