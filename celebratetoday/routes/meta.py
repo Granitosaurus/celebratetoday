@@ -20,7 +20,7 @@ def oauth_client_metadata() -> dict:
 def robots() -> Response:
     body = (
         "User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nDisallow: /admin\n"
-        "Disallow: /my/\nDisallow: /pebble/\n\n"
+        "Disallow: /my/\nDisallow: /pebble/\nDisallow: /events?\nDisallow: /events/new\n\n"
         f"Sitemap: {settings.url('/sitemap.xml')}\n"
     )
     return Response(body, media_type="text/plain")
