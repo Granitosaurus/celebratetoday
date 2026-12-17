@@ -424,9 +424,11 @@ def calendars(
 ) -> Template:
     with db.read() as conn:
         rows = services.listed_calendars(conn, sort=sort, limit=96)
-        covers = services.cover_events(conn, [c["id"] for c in rows])
-        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
         official = services.official_calendar(conn)
+        covers = services.cover_events(
+            conn, [c["id"] for c in [*rows, *([official] if official else [])]]
+        )
+        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
         liked=liked, official=official, sort=sort,

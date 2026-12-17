@@ -484,3 +484,17 @@ def test_event_filter_urls_are_kept_away_from_crawlers(client):
     assert 'rel="nofollow"' in bare  # ...but its facet links aren't followed
     filtered = client.get("/events?tag=food&sort=likes&view=day&day=07-20").text
     assert 'content="noindex, nofollow"' in filtered
+
+
+def test_official_card_shows_covers_and_blurb(client):
+    make_event(emoji="🎂")
+    with db.connect() as conn:  # the same setup `ct import` does
+        services.create_calendar(conn, None, "Official", "Every day worth marking.", "🎉", "listed")
+        conn.execute(
+            "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
+            (services.OFFICIAL_SLUG,),
+        )
+        services.fill_official(conn, services.official_calendar(conn))
+    page = client.get("/calendars").text
+    assert "empty for now" not in page
+    assert "Every day worth marking." in page
