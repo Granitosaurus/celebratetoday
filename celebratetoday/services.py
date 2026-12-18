@@ -14,7 +14,7 @@ import re
 import secrets
 import sqlite3
 from dataclasses import replace
-from datetime import timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 from . import bluesky, dates, db, emoji, mastodon
@@ -1254,6 +1254,65 @@ def export_payload(
         "name": c["title"],
         "generated": db.iso(db.now()),
         "days": days,
+    }
+
+
+TODAY_MAX_CALENDARS = 20
+
+
+def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) -> dict:
+    """One day's events across some calendars, for a phone widget (`/today.json`).
+
+    Readable keys (unlike the watch export) and absolute links, since a widget opens them.
+    An event in several of the calendars is listed once, with every calendar's id, and
+    takes the emoji of the first calendar that holds it. Order: the calendars' order, then
+    likes, then name. Same event rules as the export: hidden events and banned owners' are
+    out, a floating event only on its own year."""
+    ids = [c["id"] for c in calendars]
+    rank = {cid: i for i, cid in enumerate(ids)}
+    events: dict[int, dict] = {}
+    if ids:
+        marks = ",".join("?" * len(ids))
+        rows = conn.execute(
+            f"""SELECT e.*, ce.calendar_id, ce.emoji AS emoji_override,
+                      (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes
+               FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+               LEFT JOIN users u ON u.id = e.owner_id
+               WHERE ce.calendar_id IN ({marks}) AND e.month = ? AND e.day = ?
+                 AND (e.year IS NULL OR e.year = ?)
+                 AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0""",
+            [*ids, day.month, day.day, day.year],
+        ).fetchall()
+        rows.sort(key=lambda r: (rank[r["calendar_id"]], -r["likes"], r["name"].lower()))
+        for r in rows:
+            if r["id"] in events:
+                events[r["id"]]["calendars"].append(r["calendar_id"])
+                continue
+            events[r["id"]] = {
+                "id": r["id"],
+                "name": r["name"],
+                "emoji": r["emoji_override"] or r["emoji"],
+                "scope": r["scope"],
+                "description": r["description"],
+                "url": settings.url(event_url(r)),
+                "calendars": [r["calendar_id"]],
+            }
+    key = dates.key(day.month, day.day)
+    return {
+        "v": 1,
+        "date": day.isoformat(),
+        "label": dates.label(day.month, day.day),
+        "url": settings.url("/" + key),
+        "calendars": [
+            {
+                "id": c["id"],
+                "name": c["title"],
+                "emoji": c["emoji"],
+                "url": settings.url(calendar_url(c)),
+            }
+            for c in calendars
+        ],
+        "events": list(events.values()),
     }
 
 

@@ -84,6 +84,52 @@ description (only with `?full=1`). `?year=` picks the year (default: current). T
 no timestamp so the ETag is stable until the data changes; `If-None-Match` gets a 304.
 Anyone who can see the calendar can fetch it; a private one is 404 for others.
 
+## Today for a widget (`/today.json`)
+
+Feeds a phone home screen widget (Android: Jetpack Glance in a separate app repo; a widget
+can't host a WebView, so it draws native rows from this JSON).
+
+```json
+{"v": 1, "date": "2026-12-18", "label": "December 18",
+ "url": "https://celebratetoday.app/12-18",
+ "calendars": [{"id": 1, "name": "Official", "emoji": "🎉",
+                "url": "https://celebratetoday.app/calendar/official"}],
+ "events": [{"id": 42, "name": "International Migrants Day", "emoji": "🧳", "scope": "WW",
+             "description": "...", "url": "https://celebratetoday.app/e/...",
+             "calendars": [1]}],
+ "missing": [7]}
+```
+
+- `?calendars=1,5` (comma list, at most 20, order kept); default is the Official calendar,
+  not the whole library: the library day now carries every curated set (cities, animals,
+  name days...), far too much for a widget.
+- `?tz=Asia/Bangkok` picks "today" in that zone; `?date=YYYY-MM-DD` or `MM-DD` (the zone's
+  year) overrides it. Without either it is UTC's today. Bad values are a 400 `{"error"}`.
+- Readable keys, unlike the watch export (this is not stored in localStorage), and absolute
+  links because the widget opens them in the browser or the app.
+- An event in several of the calendars is listed once with all their ids and the first
+  calendar's emoji override. Order: calendar order, then likes, then name.
+- **Anonymous only**: just public (unlisted or listed) calendars, no session, so the answer
+  is `public, max-age=300`, `*` CORS and ETag/304 like the export, and Cloudflare can cache
+  it per URL. A private or deleted calendar goes in `missing` instead of failing the widget.
+
+### Planned: `/my-today.json` (not built)
+
+The same payload for one person's calendars, private ones included:
+
+- Auth: `Authorization: Bearer <token>`, reusing **watch links** (`watch_links`,
+  `user_for_watch_token`). The widget's settings screen starts a link exactly like the
+  Pebble (`POST /api/pebble/link`, user confirms the code at `/pebble/link` while signed
+  in), then stores the token. `/my/watches` already lists and revokes them; a `kind`
+  column (watch/widget) would only be cosmetic.
+- Calendars: default = `user_calendars(token owner)`; `?calendars=` may narrow it to any the
+  owner can view (their private ones, or any public one). There is no "subscribe" yet: if
+  wanted, liked calendars (`calendar_likes`) are the natural candidate, or a new
+  `calendar_subscriptions` table.
+- Same builder (`services.today_payload`), but `private, no-store`, CORS `null`, ETag kept
+  for 304s, and `touch_watch_link` on use. An unknown/revoked token is 401 (the widget then
+  falls back to `/today.json`), as for the export.
+
 ## Web (inherited from sticker.homes)
 
 - Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus

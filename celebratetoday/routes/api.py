@@ -1,18 +1,21 @@
-"""JSON API: likes, and the calendar export a watch (or anything else) loads."""
+"""JSON API: likes, the calendar export a watch (or anything else) loads, and today for a
+phone widget."""
 
 from __future__ import annotations
 
 import hashlib
 import json
+from datetime import date, datetime
 from typing import Annotated
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from litestar import Request, Response, Router, delete, get, post
 from litestar.di import NamedDependency
 from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
-from litestar.params import Body, FromPath, FromQuery
+from litestar.params import Body, FromPath, FromQuery, QueryParameter
 
-from .. import db, services
+from .. import dates, db, services
 from ..config import settings
 from ..web import require_login, write_rate_limit
 
@@ -113,6 +116,81 @@ def calendar_export(
     return Response(body, media_type="application/json", headers=headers)
 
 
+# ------------------------------------------------------------ today, for a widget
+
+
+DATE_ERROR = "date must be YYYY-MM-DD or MM-DD."
+
+
+def _today_date(date_: str, tz: str) -> date | str:
+    """The day to show: `date` (YYYY-MM-DD, or MM-DD in `tz`'s current year) wins, then
+    today in `tz`, then today in UTC. Returns an error message when either is malformed."""
+    if tz:
+        try:
+            now = datetime.now(ZoneInfo(tz)).date()
+        except (ZoneInfoNotFoundError, ValueError):
+            return "Unknown time zone."
+    else:
+        now = dates.today()
+    if not date_:
+        return now
+    md = dates.parse_key(date_)
+    if md:
+        if md == (2, 29) and not dates.is_leap(now.year):
+            return DATE_ERROR
+        return date(now.year, *md)
+    if len(date_) != 10:
+        return DATE_ERROR
+    try:
+        return date.fromisoformat(date_)
+    except ValueError:
+        return DATE_ERROR
+
+
+@get("/today.json", sync_to_thread=True)
+def today_json(
+    request: Request,
+    calendars: FromQuery[str] = "",
+    date_: Annotated[str, QueryParameter(name="date")] = "",
+    tz: FromQuery[str] = "",
+) -> Response:
+    """Today's events in some public calendars, for a phone widget. `calendars` is a comma
+    list of ids (default: Official); ones that are gone or private are listed in `missing`
+    instead of failing the whole widget. Anonymous on purpose, so the answer is cacheable;
+    a signed-in variant for a user's own calendars is sketched in NOTES.md (/my-today.json)."""
+    day = _today_date(date_.strip()[:10], tz.strip()[:64])
+    if isinstance(day, str):
+        return err(day)
+    try:
+        ids = [int(x) for x in calendars.split(",") if x.strip()] if calendars else []
+    except ValueError:
+        return err("calendars must be a comma-separated list of ids.")
+    ids = list(dict.fromkeys(ids))
+    if len(ids) > services.TODAY_MAX_CALENDARS:
+        return err(f"At most {services.TODAY_MAX_CALENDARS} calendars.")
+    with db.read() as conn:
+        if ids:
+            found = [(i, services.get_calendar(conn, i)) for i in ids]
+        else:
+            official = services.official_calendar(conn)
+            found = [(official["id"], official)] if official else []
+        shown = [c for _, c in found if services.can_view_calendar(c, None)]
+        missing = [i for i, c in found if not services.can_view_calendar(c, None)]
+        payload = services.today_payload(conn, shown, day)
+    if missing:
+        payload["missing"] = missing
+    body = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    etag = '"' + hashlib.sha256(body.encode()).hexdigest()[:20] + '"'
+    headers = {
+        "etag": etag,
+        "cache-control": "public, max-age=300",
+        "access-control-allow-origin": "*",
+    }
+    if request.headers.get("if-none-match") == etag:
+        return Response(None, status_code=304, headers=headers)
+    return Response(body, media_type="application/json", headers=headers)
+
+
 # ------------------------------------------------------- the Pebble settings page
 # The page is bundled in the watchapp, so its origin is "null" and it calls these with
 # plain GET/POST (no custom headers, so no preflight). They are in the CSRF exclude list.
@@ -181,6 +259,7 @@ router = Router(
         calendar_like,
         calendar_unlike,
         calendar_export,
+        today_json,
         pebble_directory,
         pebble_link_start,
         pebble_link_status,

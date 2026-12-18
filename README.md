@@ -81,6 +81,7 @@ for non-admins).
 - **Events**: `private` -> `pending` -> `public` (admin approved) or `rejected`; `hidden` is a
   takedown. Tags come from a fixed vocabulary; the emoji from the Pebble allow-list.
 - **Days**: `/07-20`, `/201` (day of year, redirects), `/month/7`, `/today`. Feb 29 is real.
+  `/today.json` is today's events in some public calendars, for a phone widget.
 - **Calendars**: private / link only / listed. `/calendar/official`,
   `/user/<acct>/calendar/<slug>`, JSON at `/api/calendars/<id>/export.json`.
 - **Claims** (`/claims`) land in a table for an admin to read; nothing is automated.
