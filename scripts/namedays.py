@@ -12,6 +12,10 @@ their data files as text, it never runs their code:
     done
     python -I scripts/namedays.py /tmp/namedays
 
+Each name is its own event. A name that two countries celebrate on the same date is one
+event (the library dedupes on name and date), written identically into both files, scoped
+to the first of them and naming both in its description.
+
 Every name day returns on the same date each year (`year` null), except Bulgaria's feasts
 that move with Orthodox Easter: those are written per year for BG_YEARS.
 """
@@ -28,12 +32,11 @@ from pathlib import Path
 
 NAME_MAX = 80  # services.NAME_MAX
 DESCRIPTION_MAX = 300  # services.DESCRIPTION_MAX
-TITLE_NAMES = 4  # names shown in the event name; the description lists them all
 EMOJI = "📛"
 TAGS = "culture family"
 BG_YEARS = range(2027, 2032)
 
-# code: (country, the native word that heads each event, adjective, blurb)
+# code: (country, the native word for a name day, adjective, blurb)
 COUNTRIES = {
     "LT": ("Lithuania", "Vardadienis", "Lithuanian",
            "Lithuanian name days (vardadieniai): the first names celebrated on each day of the "
@@ -65,8 +68,19 @@ COUNTRIES = {
            "with Easter dated for 2027 to 2031."),
 }  # fmt: skip
 
-LEAP_NOTE = {  # Hungary shifts these names one day later in leap years (24 Feb is the leap day)
-    ("HU", 2, d): "In leap years this name day is a day later." for d in range(24, 29)
+LEAP_DAYS = {(2, d) for d in range(24, 29)}  # Hungary moves these a day later in leap years
+
+# Source entries that hold more (or less) than one name
+FIXES = {
+    ("PL", "Piotr. Jagoda"): ["Piotr", "Jagoda"],
+    ("PL", "Dominika Rak"): ["Dominika"],
+    ("PL", "ulku"): [],  # stray entries, not Polish names
+    ("PL", "cenk"): [],
+}
+SPECIAL = {  # entries that are a day rather than a name: their own description
+    "Visu neparasto un kalendāros neierakstīto vārdu diena": (
+        "Latvia's name day for everyone whose name isn't in the calendar."
+    ),
 }
 
 
@@ -76,10 +90,10 @@ def nfc(s: str) -> str:
 
 def add(out: dict, cc: str, month: int, day: int, names) -> None:
     got = out.setdefault(cc, {}).setdefault((int(month), int(day)), [])
-    for n in [names] if isinstance(names, str) else names:
-        n = nfc(n)
-        if n and n not in ("–", "-") and n not in got:
-            got.append(n)
+    for raw in [names] if isinstance(names, str) else names:
+        for n in FIXES.get((cc, nfc(raw)), [nfc(raw)]):
+            if n and n not in ("–", "-") and n not in got:
+                got.append(n)
 
 
 def js_literal(text: str):
@@ -191,63 +205,78 @@ def load(root: Path) -> tuple[dict, dict, dict]:
     return out, fixed, moving
 
 
-def listing(names: list[str], room: int) -> str:
-    """'A, B and 3 more' in at most `room` characters."""
-    for k in range(len(names), 0, -1):
-        rest = len(names) - k
-        text = ", ".join(names[:k]) + (f" and {rest} more" if rest else "")
-        if len(text) <= room:
-            return text
-    return names[0][:room]
+def and_list(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def event(cc: str, m: int, d: int, names: list[str], feasts=(), year=None) -> dict:
-    country, term, adj, _ = COUNTRIES[cc]
-    title = f"{term}: "
-    shown = []
-    for n in names[:TITLE_NAMES]:
-        if len(title + ", ".join([*shown, n])) > NAME_MAX:
-            break
-        shown.append(n)
-    desc = f"{adj} name day"
-    if feasts:
-        desc += " on " + " and ".join(dict.fromkeys(feasts))
-    note = LEAP_NOTE.get((cc, m, d), "")
-    head = f"{desc} for "
-    desc = head + listing(names, DESCRIPTION_MAX - len(head) - len(note) - 2) + "."
+def event(name: str, ccs: list[str], m: int, d: int, feasts=(), year=None) -> dict:
+    if name in SPECIAL:
+        desc = SPECIAL[name]
+    elif len(ccs) == 1:
+        desc = f"{COUNTRIES[ccs[0]][2]} name day ({COUNTRIES[ccs[0]][1].lower()})"
+        if feasts:
+            desc += " on " + " and ".join(feasts)
+        desc += "."
+        if ccs == ["HU"] and (m, d) in LEAP_DAYS:
+            desc += " In leap years it is a day later."
+    else:
+        desc = "Name day in " + and_list([COUNTRIES[c][0] for c in ccs]) + "."
+        if "HU" in ccs and (m, d) in LEAP_DAYS:
+            desc += " In leap years Hungary marks it a day later."
     e = {
-        "name": title + ", ".join(shown or names[:1]),
+        "name": name,
         "emoji": EMOJI,
         "month": m,
         "day": d,
         **({"year": year} if year else {}),
-        "scope": cc,
+        "scope": ccs[0],
         "tags": TAGS,
-        "description": f"{desc} {note}".strip(),
+        "description": desc,
     }
     assert len(e["name"]) <= NAME_MAX and len(e["description"]) <= DESCRIPTION_MAX, e
     return e
 
 
-def main(root: Path, dest: Path) -> None:
+def collect(root: Path) -> dict:
+    """{(lower name, month, day, year): {"name", "ccs", "feasts"}} in country and date order:
+    the library's dedupe key, so a name two countries share on a date is one entry."""
     out, bg_fixed, bg_moving = load(root)
-    for cc, (country, _, _, blurb) in COUNTRIES.items():
-        events = []
+    rows = []  # (cc, year, month, day, name, feasts)
+    for cc in COUNTRIES:
         if cc == "BG":
-            for (m, d), feasts in sorted(bg_fixed.items()):
-                names = list(dict.fromkeys(nfc(n) for _, ns in feasts for n in ns))
-                events.append(event(cc, m, d, names, [f for f, _ in feasts]))
-            for (y, m, d), feasts in sorted(bg_moving.items()):
-                names = list(dict.fromkeys(nfc(n) for _, ns in feasts for n in ns))
-                events.append(event(cc, m, d, names, [f for f, _ in feasts], year=y))
+            for (m, d), feasts in bg_fixed.items():
+                rows += [("BG", None, m, d, nfc(n), f) for f, ns in feasts for n in ns]
+            for (y, m, d), feasts in bg_moving.items():
+                rows += [("BG", y, m, d, nfc(n), f) for f, ns in feasts for n in ns]
         else:
-            for (m, d), names in sorted(out[cc].items()):
-                if names:
-                    events.append(event(cc, m, d, names))
+            rows += [(cc, None, m, d, n, None) for (m, d), ns in out[cc].items() for n in ns]
+    entries: dict = {}
+    for cc, y, m, d, name, feast in rows:
+        new = {"name": name, "ccs": [], "feasts": []}
+        e = entries.setdefault((name.lower(), int(m), int(d), y), new)
+        if cc not in e["ccs"]:
+            e["ccs"].append(cc)
+        if feast and feast not in e["feasts"]:
+            e["feasts"].append(feast)
+    return entries
+
+
+def main(root: Path, dest: Path) -> None:
+    entries = collect(root)
+    for cc, (country, _, _, blurb) in COUNTRIES.items():
+        events = [
+            event(e["name"], e["ccs"], m, d, e["feasts"], y)
+            for (_, m, d, y), e in sorted(
+                entries.items(), key=lambda kv: (kv[0][3] or 0, kv[0][1], kv[0][2])
+            )
+            if cc in e["ccs"]
+        ]
         spec = {"title": f"Name Days: {country}", "blurb": blurb, "emoji": EMOJI, "events": events}
         path = dest / f"namedays-{cc.lower()}.json"
         path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n", encoding="utf8")
         print(f"{path}: {len(events)} events")
+    shared = sum(len(e["ccs"]) > 1 for e in entries.values())
+    print(f"{len(entries)} events in all, {shared} shared by two or more countries")
 
 
 if __name__ == "__main__":
