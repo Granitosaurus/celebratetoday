@@ -159,7 +159,7 @@ def events_list(
     if untagged:
         where.append("e.tags = ''")
     if no_emoji:
-        where.append("e.emoji = ''")
+        where.append("e.emoji = '' AND e.source NOT IN ('set', 'set-official')")
     with _conn() as conn:
         rows = conn.execute(
             services.EVENT_SELECT + " WHERE " + " AND ".join(where) + " ORDER BY e.id DESC LIMIT ?",

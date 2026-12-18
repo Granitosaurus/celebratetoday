@@ -32,7 +32,7 @@ from pathlib import Path
 
 NAME_MAX = 80  # services.NAME_MAX
 DESCRIPTION_MAX = 300  # services.DESCRIPTION_MAX
-EMOJI = "📛"
+EMOJI = ""
 TAGS = "culture family"
 BG_YEARS = range(2027, 2032)
 

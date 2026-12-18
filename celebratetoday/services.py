@@ -949,11 +949,15 @@ OFFICIAL_SET_SOURCE = "set-official"  # the same, for sets whose events also go 
 
 
 def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, int, int]:
-    """Create (or top up) a curated calendar owned by the site from a spec:
+    """Sync a curated calendar owned by the site to a spec:
     {"title", "blurb", "emoji", "events": [{name, emoji, month, day, year?, scope?, tags?,
     description?}]}. Events that already exist in the library are reused, new ones are public
     library events with source "set" (kept out of Official unless the spec says
-    "official": true). Idempotent. Returns (calendar, new events, added)."""
+    "official": true). Idempotent, and the spec wins: set events (source set/set-official)
+    take the spec's emoji, and when no other calendar holds them its other fields too; events
+    that left the spec are dropped from the calendar, and deleted when a set event ends up
+    in no calendar. Library events from other sources are never changed or deleted.
+    Returns (calendar, new events, added)."""
     title = spec.get("title")
     c = get_calendar_by_path(conn, None, slugify(str(title))[:60])
     if not c:
@@ -961,20 +965,60 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
             conn, None, title, spec.get("blurb", ""), spec.get("emoji", ""), "private"
         )
     created = added = 0
+    keep: set[int] = set()
+    set_sources = (SET_SOURCE, OFFICIAL_SET_SOURCE)
     for row in spec.get("events", []):
-        f = _fields(row)
+        f = _fields(row, allow_blank_emoji=True)
         dup = find_duplicate(conn, f, owner_id=None, status="public")
         if dup:
             eid = dup["id"]
+            src_of = conn.execute(
+                "SELECT source, emoji FROM events WHERE id = ?", (eid,)
+            ).fetchone()
+            if src_of["source"] in set_sources:
+                shared = conn.execute(
+                    "SELECT 1 FROM calendar_events WHERE event_id = ? AND calendar_id != ?",
+                    (eid, c["id"]),
+                ).fetchone()
+                if not shared:
+                    conn.execute(
+                        "UPDATE events SET emoji = ?, scope = ?, tags = ?, description = ?,"
+                        " url = ?, updated_at = ? WHERE id = ? AND (emoji, scope, tags,"
+                        " description, url) IS NOT (?, ?, ?, ?, ?)",
+                        (f["emoji"], f["scope"], f["tags"], f["description"], f["url"],
+                         db.iso(db.now()), eid,
+                         f["emoji"], f["scope"], f["tags"], f["description"], f["url"]),
+                    )  # fmt: skip
+                elif f["emoji"] != src_of["emoji"]:
+                    conn.execute("UPDATE events SET emoji = ? WHERE id = ?", (f["emoji"], eid))
         else:
             src = OFFICIAL_SET_SOURCE if spec.get("official") else SET_SOURCE
             eid = create_event(conn, None, row, source=src, status="public")["id"]
             created += 1
+        keep.add(eid)
         added += conn.execute(
             "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
             " VALUES (?, ?, ?)",
             (c["id"], eid, db.iso(db.now())),
         ).rowcount
+    for r in conn.execute(
+        "SELECT ce.event_id, e.source FROM calendar_events ce JOIN events e ON e.id = ce.event_id"
+        " WHERE ce.calendar_id = ?",
+        (c["id"],),
+    ).fetchall():
+        if r["event_id"] in keep:
+            continue
+        conn.execute(
+            "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?",
+            (c["id"], r["event_id"]),
+        )
+        if (
+            r["source"] in set_sources
+            and not conn.execute(
+                "SELECT 1 FROM calendar_events WHERE event_id = ?", (r["event_id"],)
+            ).fetchone()
+        ):
+            conn.execute("DELETE FROM events WHERE id = ?", (r["event_id"],))
     if spec.get("official") and (off := official_calendar(conn)):
         fill_official(conn, off)
     conn.execute(
@@ -1409,7 +1453,10 @@ def stats(conn: sqlite3.Connection) -> dict:
         "events": one("SELECT COUNT(*) AS n FROM events"),
         "public": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public'"),
         "pending": one("SELECT COUNT(*) AS n FROM events WHERE status = 'pending'"),
-        "no_emoji": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND emoji = ''"),
+        "no_emoji": one(
+            "SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND emoji = ''"
+            " AND source NOT IN ('set', 'set-official')"
+        ),
         "untagged": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND tags = ''"),
         "calendars": one("SELECT COUNT(*) AS n FROM calendars"),
         "public_calendars": one("SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1"),

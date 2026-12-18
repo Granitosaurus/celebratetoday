@@ -42,3 +42,28 @@ def cc_name(cc: str) -> str:
             encoding="utf8"
         )
     )["title"].removeprefix("Name Days: ")
+
+
+def test_import_syncs_changes_and_removals(client):
+    """Re-importing a changed spec updates set events and drops the ones that left it."""
+    spec = {
+        "title": "Sync Test",
+        "emoji": "📛",
+        "events": [
+            {"name": "Alpha", "emoji": "📛", "month": 3, "day": 4, "description": "old"},
+            {"name": "Beta", "emoji": "📛", "month": 3, "day": 4},
+        ],
+    }
+    with db.connect() as conn:
+        c, created, _ = services.import_calendar_spec(conn, spec)
+        assert created == 2
+        spec["events"] = [
+            {"name": "Alpha", "emoji": "", "month": 3, "day": 4, "description": "new"}
+        ]
+        spec["emoji"] = ""
+        c, created, _ = services.import_calendar_spec(conn, spec)
+        assert created == 0
+        rows = services.calendar_events(conn, c["id"])
+        assert [(r["name"], r["emoji"], r["description"]) for r in rows] == [("Alpha", "", "new")]
+        assert c["emoji"] == ""
+        assert not conn.execute("SELECT 1 FROM events WHERE name = 'Beta'").fetchone()
