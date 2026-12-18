@@ -65,7 +65,7 @@ Admins live in the database (`users.is_admin`). Someone has to log in once, then
 ct admin grant you@fosstodon.org     # or a Bluesky handle; or: revoke
 ct admin users / ban user@instance [--unban]
 ct events queue / approve <id> / reject <id> --note "why" / hide <id> [--unhide]
-ct events list [--status pending] [-q chess] [--tag food] [--untagged] [--no-emoji]
+ct events list [--status pending] [-q chess] [--tag food] [--untagged]
 ct calendar list [--public] / calendar hide <id> [--unhide]   # flags P/H, then L listed, R in review, X declined
 ct claims list [--all] / show <id> / resolve <id> [--note ..] [--dismiss|--reopen]
 ct stats / backup / serve / init-db / import / export / official / enrich

@@ -277,7 +277,7 @@ def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool 
     out["name"] = name
     picked = emoji.normalize(data.get("emoji", cur.get("emoji")))
     if not picked and allow_blank_emoji:
-        picked = ""  # imported events may lack one: "needs an emoji" is a task on the site
+        picked = ""  # site-owned events (curated sets, imports) may have none
     elif not picked:
         raise InputError(
             "Pick an emoji the Pebble can draw: a single emoji, no flags (they all look the same)."
@@ -1453,10 +1453,6 @@ def stats(conn: sqlite3.Connection) -> dict:
         "events": one("SELECT COUNT(*) AS n FROM events"),
         "public": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public'"),
         "pending": one("SELECT COUNT(*) AS n FROM events WHERE status = 'pending'"),
-        "no_emoji": one(
-            "SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND emoji = ''"
-            " AND source NOT IN ('set', 'set-official')"
-        ),
         "untagged": one("SELECT COUNT(*) AS n FROM events WHERE status = 'public' AND tags = ''"),
         "calendars": one("SELECT COUNT(*) AS n FROM calendars"),
         "public_calendars": one("SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1"),

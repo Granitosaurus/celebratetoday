@@ -66,8 +66,8 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   one generic flag). Regenerate when the firmware grows.
 - A calendar may **override** an event's emoji (`calendar_events.emoji`), so two calendars
   can disagree and a user can make days unique inside their own set. The export applies it.
-- Imported events may have no emoji ("needs an emoji" is a visible task); user-created
-  ones must. The Official calendar skips emoji-less events.
+- Imported and curated-set events may have no emoji (name days have none on purpose);
+  user-created ones must. The Official calendar skips emoji-less events.
 - Uniqueness: the firmware has ~1,300 glyphs for ~2,500 events, so global uniqueness is
   impossible. The enrichment prompt makes emoji unique **within a day**, which is what the
   watch shows.

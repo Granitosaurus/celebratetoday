@@ -142,7 +142,6 @@ def events_list(
     q: str = "",
     tag: str = "",
     untagged: bool = False,
-    no_emoji: bool = False,
     limit: int = 50,
 ) -> None:
     """List events. Flags: H=hidden E=no emoji T=no tags."""
@@ -158,8 +157,6 @@ def events_list(
         params.append(f"% {tag} %")
     if untagged:
         where.append("e.tags = ''")
-    if no_emoji:
-        where.append("e.emoji = '' AND e.source NOT IN ('set', 'set-official')")
     with _conn() as conn:
         rows = conn.execute(
             services.EVENT_SELECT + " WHERE " + " AND ".join(where) + " ORDER BY e.id DESC LIMIT ?",

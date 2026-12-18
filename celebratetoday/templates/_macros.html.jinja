@@ -9,7 +9,6 @@
       {% if show_date %}<a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_names[e.month - 1][:3] }} {{ e.day }}</a>{% endif %}
       <span class="badge badge-ghost badge-sm" title="{{ countries[e.scope] if countries else e.scope }}">{{ e.scope }}</span>
       {% if e.year %}<span class="badge badge-ghost badge-sm">{{ e.year }} only</span>{% endif %}
-      {% if not e.emoji %}<span class="badge badge-warning badge-sm">needs an emoji</span>{% endif %}
       {{ status_badge(e) }}
       {% for t in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ t }}">{{ t }}</a>{% endfor %}
     </div>

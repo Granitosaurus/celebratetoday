@@ -3,7 +3,7 @@
 {% block content %}
 <h1 class="font-display text-4xl mb-4">Admin</h1>
 <div class="stats stats-vertical sm:stats-horizontal panel w-full mb-8 overflow-x-auto">
-  {% for k, label in [('users','Users'),('events','Events'),('public','In library'),('pending','Pending'),('untagged','Untagged'),('no_emoji','No emoji'),('calendars','Calendars'),('pending_listings','Listings to review'),('open_claims','Open claims')] %}
+  {% for k, label in [('users','Users'),('events','Events'),('public','In library'),('pending','Pending'),('untagged','Untagged'),('calendars','Calendars'),('pending_listings','Listings to review'),('open_claims','Open claims')] %}
   <div class="stat py-3"><div class="stat-title">{{ label }}</div><div class="stat-value text-2xl">{{ stats[k] }}</div></div>
   {% endfor %}
 </div>
