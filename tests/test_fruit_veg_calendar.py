@@ -28,3 +28,17 @@ def test_imports_as_a_listed_set(client):
         assert created == added == len(spec["events"]) and c["listing"] == "listed"
         assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
     assert client.get("/calendar/fruit-and-vegetable-of-the-day").status_code == 200
+
+
+def test_no_shared_events_with_other_sets():
+    """A name on the same date as another set's event would be merged into one event."""
+    ours = {
+        (e["name"].lower(), e["month"], e["day"]) for e in json.loads(SPEC.read_text())["events"]
+    }
+    for other in SPEC.parent.glob("*.json"):
+        if other != SPEC:
+            for e in json.loads(other.read_text())["events"]:
+                assert (e["name"].lower(), e["month"], e["day"]) not in ours, (
+                    other.name,
+                    e["name"],
+                )
