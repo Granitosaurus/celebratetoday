@@ -138,7 +138,7 @@ def test_bad_input_is_400(client):
         "date=yesterday",
         "date=2027-02-29",
         "calendars=1,abc",
-        "calendars=" + ",".join(str(i) for i in range(1, 30)),
+        "calendars=" + ",".join(str(i) for i in range(1, 60)),
     ):
         r = client.get("/today.json?" + query)
         assert r.status_code == 400, query

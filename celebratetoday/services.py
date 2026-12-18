@@ -1257,7 +1257,53 @@ def export_payload(
     }
 
 
-TODAY_MAX_CALENDARS = 20
+TODAY_MAX_CALENDARS = 50
+MAX_SUBSCRIPTIONS = TODAY_MAX_CALENDARS
+
+
+def can_subscribe_calendar(c: dict | None, user: dict | None) -> bool:
+    """May `user` subscribe to this calendar (and see it on /mytoday)? Their own, or one
+    anyone with the link can see. Stricter than `can_view_calendar`: an admin doesn't get
+    others' private ones."""
+    if not c or not user:
+        return False
+    if c["owner_id"] == user["id"]:
+        return True
+    return bool(c["is_public"]) and not c["hidden"] and not c["owner_banned"]
+
+
+def set_subscription(conn: sqlite3.Connection, user: dict, calendar_id: int, on: bool) -> dict:
+    c = get_calendar(conn, calendar_id)
+    if not can_subscribe_calendar(c, user):
+        raise InputError("No such calendar.")
+    if on:
+        n = conn.execute(
+            "SELECT COUNT(*) AS n FROM calendar_subscriptions WHERE user_id = ?", (user["id"],)
+        ).fetchone()["n"]
+        if n >= MAX_SUBSCRIPTIONS:
+            raise InputError(f"You can subscribe to up to {MAX_SUBSCRIPTIONS} calendars.")
+        conn.execute(
+            "INSERT OR IGNORE INTO calendar_subscriptions (user_id, calendar_id, created_at)"
+            " VALUES (?, ?, ?)",
+            (user["id"], c["id"], db.iso(db.now())),
+        )
+    else:
+        conn.execute(
+            "DELETE FROM calendar_subscriptions WHERE user_id = ? AND calendar_id = ?",
+            (user["id"], c["id"]),
+        )
+    return c
+
+
+def subscribed_calendars(conn: sqlite3.Connection, user: dict) -> list[dict]:
+    """The calendars `user` subscribed to, oldest first, minus any that went private
+    or were taken down since (the row stays, so they come back if it is undone)."""
+    rows = conn.execute(
+        CALENDAR_SELECT + " JOIN calendar_subscriptions s ON s.calendar_id = c.id"
+        " WHERE s.user_id = ? ORDER BY s.created_at, c.id",
+        (user["id"],),
+    ).fetchall()
+    return [c for c in rows if can_subscribe_calendar(c, user)]
 
 
 def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) -> dict:

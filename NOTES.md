@@ -100,7 +100,7 @@ can't host a WebView, so it draws native rows from this JSON).
  "missing": [7]}
 ```
 
-- `?calendars=1,5` (comma list, at most 20, order kept); default is the Official calendar,
+- `?calendars=1,5` (comma list, at most 50, order kept); default is the Official calendar,
   not the whole library: the library day now carries every curated set (cities, animals,
   name days...), far too much for a widget.
 - `?tz=Asia/Bangkok` picks "today" in that zone; `?date=YYYY-MM-DD` or `MM-DD` (the zone's
@@ -113,22 +113,24 @@ can't host a WebView, so it draws native rows from this JSON).
   is `public, max-age=300`, `*` CORS and ETag/304 like the export, and Cloudflare can cache
   it per URL. A private or deleted calendar goes in `missing` instead of failing the widget.
 
-### Planned: `/my-today.json` (not built)
+### `/mytoday` and `/mytoday.json`: the calendars a user subscribed to
 
-The same payload for one person's calendars, private ones included:
-
-- Auth: `Authorization: Bearer <token>`, reusing **watch links** (`watch_links`,
-  `user_for_watch_token`). The widget's settings screen starts a link exactly like the
-  Pebble (`POST /api/pebble/link`, user confirms the code at `/pebble/link` while signed
-  in), then stores the token. `/my/watches` already lists and revokes them; a `kind`
-  column (watch/widget) would only be cosmetic.
-- Calendars: default = `user_calendars(token owner)`; `?calendars=` may narrow it to any the
-  owner can view (their private ones, or any public one). There is no "subscribe" yet: if
-  wanted, liked calendars (`calendar_likes`) are the natural candidate, or a new
-  `calendar_subscriptions` table.
-- Same builder (`services.today_payload`), but `private, no-store`, CORS `null`, ETag kept
-  for 304s, and `touch_watch_link` on use. An unknown/revoked token is 401 (the widget then
-  falls back to `/today.json`), as for the export.
+- **Subscriptions** (`calendar_subscriptions`, schema v3): a signed-in user subscribes to
+  their own calendars or any public (unlisted or listed) one, up to 50, from `/mytoday` or
+  the Subscribe button on a calendar page (`POST /mytoday/subscribe|unsubscribe`).
+  `can_subscribe_calendar` is stricter than `can_view_calendar`: admins don't get other
+  people's private calendars. A calendar that goes private or is taken down drops out of
+  the list without deleting the row, so it comes back if that is undone.
+- **`/mytoday`** renders today (UTC, nudged to the browser's day by app.js like `/today`)
+  from `services.today_payload`, so page and JSON always agree.
+- **`/mytoday.json`**: the same payload as `/today.json`, defaulting to the subscriptions
+  (`?calendars=` picks any subscribable ones instead; `?tz=`, `?date=` as above). Auth is
+  `Authorization: Bearer <token>` from a **watch link** (the device starts it with
+  `POST /api/pebble/link`, the owner confirms the code at `/pebble/link`), or the browser's
+  login. Unknown token or no login: 401, and the widget falls back to `/today.json`.
+  `private, no-store`, CORS `null`, ETag kept for 304s, `touch_watch_link` on use.
+- The link pages still say "watch"; reword them to "device" once the Android app links
+  through the same flow.
 
 ## Web (inherited from sticker.homes)
 

@@ -189,9 +189,18 @@ CREATE TABLE IF NOT EXISTS watch_links (
     last_used_at TEXT
 );
 CREATE INDEX IF NOT EXISTS watch_links_user ON watch_links (user_id);
+
+-- Calendars a user subscribed to, shown on /mytoday and /mytoday.json: their own or public ones.
+CREATE TABLE IF NOT EXISTS calendar_subscriptions (
+    user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE,
+    created_at  TEXT NOT NULL,
+    PRIMARY KEY (user_id, calendar_id)
+);
+CREATE INDEX IF NOT EXISTS calendar_subscriptions_calendar ON calendar_subscriptions (calendar_id);
 """
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -200,6 +209,8 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
         pass  # v1: initial schema, created by SCHEMA above
     if version < 2:
         pass  # v2: watch_links, created by SCHEMA above (CREATE TABLE IF NOT EXISTS)
+    if version < 3:
+        pass  # v3: calendar_subscriptions, created by SCHEMA above
 
 
 def now() -> datetime:

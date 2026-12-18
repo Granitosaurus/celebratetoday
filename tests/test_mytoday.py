@@ -1,0 +1,135 @@
+"""/mytoday and /mytoday.json: today in the calendars a user subscribed to."""
+
+from conftest import csrf, login_as, logout, make_user
+
+from celebratetoday import db, services
+
+CHESS = {"name": "International Chess Day", "emoji": "♟", "month": 7, "day": 20}
+
+
+def make_event(user=None, status="public", **kw):
+    with db.connect() as conn:
+        return services.create_event(conn, user, {**CHESS, **kw}, status=status)
+
+
+def make_calendar(user, title, visibility, events):
+    with db.connect() as conn:
+        c = services.create_calendar(conn, user, title, "", "📅", visibility)
+        services.add_calendar_events(conn, user, c["id"], [e["id"] for e in events])
+        return services.get_calendar(conn, c["id"])
+
+
+def post(client, path, data):
+    return client.post(
+        path, data=data, headers={"x-csrftoken": csrf(client, "/mytoday")}, follow_redirects=False
+    )
+
+
+def linked_token(client, user) -> str:
+    link = client.post("/api/pebble/link").json()
+    with db.connect() as conn:
+        services.confirm_watch_link(conn, user, link["code"])
+    return link["token"]
+
+
+def test_mytoday_needs_login(client):
+    r = client.get("/mytoday", follow_redirects=False)
+    assert r.status_code in (302, 303, 401)
+    assert client.get("/mytoday.json").status_code == 401
+
+
+def test_subscribe_from_page_and_see_today(client):
+    alice, bob = make_user(), make_user("bob@example.social")
+    chess = make_event()
+    go = make_event(name="Go Day", emoji="⚫")
+    games = make_calendar(bob, "Games", "unlisted", [chess, go])
+    mine = make_calendar(alice, "Secret", "private", [chess])
+    login_as(client, alice)
+    page = client.get("/mytoday?day=07-20")
+    assert page.status_code == 200 and "Subscribe to a calendar below" in page.text
+    assert post(client, "/mytoday/subscribe", {"calendar_id": games["id"]}).status_code in (
+        302,
+        303,
+    )
+    post(client, "/mytoday/subscribe", {"calendar_id": mine["id"]})
+    page = client.get("/mytoday?day=07-20").text
+    assert "International Chess Day" in page and "Go Day" in page and "Secret" in page
+    data = client.get("/mytoday.json?date=2027-07-20").json()
+    assert [c["id"] for c in data["calendars"]] == [games["id"], mine["id"]]
+    # calendar order, then likes, then name; an event in both calendars is listed once
+    assert [(e["name"], e["calendars"]) for e in data["events"]] == [
+        ("Go Day", [games["id"]]),
+        ("International Chess Day", [games["id"], mine["id"]]),
+    ]
+    r = client.get("/mytoday.json?date=2027-07-20")
+    assert r.headers["cache-control"] == "private, no-store"
+    # the calendar page offers unsubscribe now, and it works
+    assert "Unsubscribe" in client.get(services.calendar_url(games)).text
+    post(client, "/mytoday/unsubscribe", {"calendar_id": games["id"]})
+    data = client.get("/mytoday.json?date=2027-07-20").json()
+    assert [c["id"] for c in data["calendars"]] == [mine["id"]]
+
+
+def test_cannot_subscribe_to_someone_elses_private_calendar(client):
+    alice, bob = make_user(), make_user("bob@example.social", admin=True)
+    secret = make_calendar(alice, "Secret", "private", [make_event()])
+    with db.connect() as conn:
+        try:
+            services.set_subscription(conn, bob, secret["id"], True)
+        except services.InputError:
+            pass
+        else:
+            raise AssertionError("an admin must not subscribe to someone's private calendar")
+    login_as(client, bob)
+    assert client.get(f"/mytoday.json?calendars={secret['id']}").json()["missing"] == [secret["id"]]
+
+
+def test_calendar_going_private_drops_out(client):
+    alice, bob = make_user(), make_user("bob@example.social")
+    c = make_calendar(bob, "Games", "unlisted", [make_event()])
+    with db.connect() as conn:
+        services.set_subscription(conn, alice, c["id"], True)
+        services.update_calendar(
+            conn, bob, c["id"], title="Games", blurb="", emoji_="", visibility="private"
+        )
+        assert services.subscribed_calendars(conn, alice) == []
+    login_as(client, alice)
+    assert client.get("/mytoday").status_code == 200
+
+
+def test_linked_device_token(client):
+    alice = make_user()
+    secret = make_calendar(alice, "Secret", "private", [make_event()])
+    with db.connect() as conn:
+        services.set_subscription(conn, alice, secret["id"], True)
+    token = linked_token(client, alice)
+    logout(client)
+    auth = {"authorization": f"Bearer {token}"}
+    data = client.get("/mytoday.json?date=07-20", headers=auth).json()
+    assert [e["name"] for e in data["events"]] == ["International Chess Day"]
+    assert client.get("/mytoday.json", headers={"authorization": "Bearer nope"}).status_code == 401
+    with db.connect() as conn:
+        links = services.user_watch_links(conn, alice["id"])
+    assert links[0]["last_used_at"]
+
+
+def test_subscription_cap(client):
+    alice = make_user()
+    with db.connect() as conn:
+        ids = [
+            services.create_calendar(conn, alice, f"C{i}", "", "", "private")["id"]
+            for i in range(services.MAX_SUBSCRIPTIONS + 1)
+        ]
+        for i in ids[:-1]:
+            services.set_subscription(conn, alice, i, True)
+        try:
+            services.set_subscription(conn, alice, ids[-1], True)
+        except services.InputError:
+            pass
+        else:
+            raise AssertionError("over the cap")
+
+
+def test_unknown_action_is_404(client):
+    login_as(client, make_user())
+    assert post(client, "/mytoday/explode", {"calendar_id": 1}).status_code == 404
