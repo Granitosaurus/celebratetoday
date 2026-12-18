@@ -32,7 +32,7 @@
 
 <div>
     <details class="panel p-3 mb-4" open>
-      <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">shaded days have events matching your filters; the number is how many</span></summary>
+      <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">shaded days have events matching your filters</span></summary>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-3 mt-3">
         {% for n, name, days, lead in months %}{{ month_grid(n, name, days, lead, counts, base, day_key, now_key) }}{% endfor %}
       </div>
@@ -44,17 +44,17 @@
       </div>
       {% if view == 'day' %}
       {% if prev_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day with events" title="Previous day with events">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
-      <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">today</span>{% endif %}</h2>
+      <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">today</span>{% endif %} <span class="text-sm font-sans text-base-content/60 align-middle whitespace-nowrap">{{ total }} event{{ '' if total == 1 else 's' }}</span></h2>
       {% if next_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day with events" title="Next day with events">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
       {% else %}
       <span class="flex-1 text-sm text-base-content/60">{{ total }} event{{ '' if total == 1 else 's' }}</span>
-      <form method="get" action="/events">
+      {% endif %}
+      <form method="get" action="/events" class="{{ 'basis-full flex justify-end' if view == 'day' }}">
         {% for k, v in base.items() if k != 'sort' and v %}<input type="hidden" name="{{ k }}" value="{{ v }}" />{% endfor %}
         <select name="sort" class="select select-sm" data-autosubmit aria-label="Sort">
-          {% for k, n in [('likes','Most liked'),('date','By date'),('name','A–Z'),('newest','Newest')] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}
+          {% for k, n in ([('likes','Most liked'),('newest','Newest'),('name','A–Z')] if view == 'day' else [('likes','Most liked'),('date','By date'),('name','A–Z'),('newest','Newest')]) %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}
         </select>
       </form>
-      {% endif %}
     </div>
 
     <div class="grid xl:grid-cols-2 gap-3">
