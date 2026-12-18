@@ -29,7 +29,7 @@ def test_front_and_day_pages(client):
     page = client.get("/07-20")
     assert page.status_code == 200 and "International Chess Day" in page.text
     assert client.get("/13-45").status_code == 404
-    assert client.get("/today", follow_redirects=False).status_code in (301, 302, 307)
+    assert client.get("/today").status_code == 200
     r = client.get(
         "/201", follow_redirects=False
     )  # July 20 in a non-leap year, July 19 in a leap year
@@ -268,12 +268,26 @@ def test_events_page_filters_drive_the_calendar_widget(client):
     assert "April 12" in page
     assert "heat-1 sel" in page  # the 12th is shaded and selected
     assert page.count("heat-1") == 1  # only the 12th has *space* events, in all twelve months
-    assert "<sup>1</sup>" in page  # with its count on the day
+    assert "<sup>" not in page  # the calendar shades days but no longer prints counts
+    assert "1 event</span>" in page  # the day heading carries the total instead
+    assert 'name="sort"' in page and "Newest" in page and "By date" not in page
     assert "/events?view=day&amp;day=04-13" in page or "day=04-13" in page  # arrows
     all_page = client.get("/events?tag=games").text
     assert "Chess Day" in all_page and "Space Day" not in all_page
-    assert client.get("/today", follow_redirects=False).headers["location"] == "/events?view=day"
+    mini = client.get("/today?day=04-12").text  # minimal: no calendar widget or filters
+    assert "Space Day" in mini and "Chess Day" not in mini and "cal-day" not in mini
+    assert 'name="q"' not in mini and "April 12" in mini
+    assert "data-nudge-day" in client.get("/today").text  # browser day swaps in via app.js
     assert client.get("/events?tab=no-emoji").status_code == 200  # old links still render
+
+
+def test_by_day_sort_orders_events(client):
+    make_event(name="Zed Day", emoji="🚀", month=5, day=1)
+    make_event(name="Alpha Day", emoji="🌙", month=5, day=1)
+    page = client.get("/events?view=day&day=05-01&sort=name").text
+    assert page.index("Alpha Day") < page.index("Zed Day")
+    assert "2 events" in page
+    assert "Alpha Day" in client.get("/events?view=day&day=05-01&sort=date").text  # falls back
 
 
 def test_by_day_arrows_skip_empty_days(client):

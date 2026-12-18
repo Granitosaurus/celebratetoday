@@ -53,7 +53,7 @@
 {% macro calendar_card(c, covers, liked=none) -%}
 <a href="{{ calendar_url(c) }}" class="panel cal-card block peel">
   <div class="cal-top flex justify-between"><span class="truncate">{{ c.emoji }} {{ c.title }}</span><span class="font-normal opacity-80">{{ c.event_count }}</span></div>
-  <div class="cal-emoji">{% for m in covers.get(c.id, []) %}<span>{{ m }}</span>{% else %}<span class="opacity-60 text-sm">empty for now</span>{% endfor %}</div>
+  <div class="cal-emoji">{% for m in covers.get(c.id, []) %}<span>{{ m }}</span>{% endfor %}</div>
   {% if c.blurb %}<p class="px-3 pb-2 text-sm text-base-content/80 line-clamp-2">{{ c.blurb }}</p>{% endif %}
   <div class="px-3 pb-2 text-xs text-base-content/70 flex justify-between">
     <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}official{% endif %}</span><span>♥ {{ c.likes }}</span>
@@ -114,7 +114,7 @@
     {% for _ in range(lead) %}<span></span>{% endfor %}
     {% for d in days %}{% set c = counts.get((n, d), 0) %}{% set k = '%02d-%02d' % (n, d) %}
     <a class="cal-day {{ 'cal-day-big' if big }} heat-{{ 0 if not c else 1 if c < 3 else 2 if c < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
-       href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ name }} {{ d }}: {{ c }} event{{ '' if c == 1 else 's' }}">{{ d }}{% if c %}<sup>{{ c }}</sup>{% endif %}</a>
+       href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ name }} {{ d }}: {{ c }} event{{ '' if c == 1 else 's' }}">{{ d }}{% if big and c %}<sup>{{ c }}</sup>{% endif %}</a>
     {% endfor %}
   </div>
 </div>

@@ -86,9 +86,30 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
     )
 
 
-@get("/today", sync_to_thread=False)
-def today_redirect() -> Redirect:
-    return Redirect("/events?view=day")
+@get("/today", sync_to_thread=True)
+def today(
+    request: Request, user: NamedDependency[dict | None], day: FromQuery[str] = ""
+) -> Template:
+    """Bare list of today's events. The server only knows UTC, so without `?day=mm-dd` the
+    page renders UTC's today and app.js swaps in the browser's local day when they differ."""
+    now = dates.today()
+    md = dates.parse_key(day)
+    month, dom = md or (now.month, now.day)
+    with db.read() as conn:
+        events = services.day_events(conn, user, month, dom, now.year)
+        ctx = _decorate(conn, user, events)
+    return render(
+        request,
+        "today.html.jinja",
+        user=user,
+        noindex=bool(request.url.query),
+        events=events,
+        label=dates.label(month, dom),
+        key=dates.key(month, dom),
+        nudge=md is None,
+        now_key=dates.key(now.month, now.day),
+        **ctx,
+    )
 
 
 @get("/{key:str}", sync_to_thread=True)
@@ -183,6 +204,8 @@ def library(
     today = dates.today()
     mine = tab == "mine" and user is not None
     by_day = view == "day"
+    if by_day and sort == "date":
+        sort = "likes"  # every event is on the same day; "by date" means nothing here
     md = dates.parse_key(day)
     nudge = by_day and md is None  # no explicit day: today, until the browser says otherwise
     month, dom = (md or (today.month, today.day)) if by_day else (0, 0)
@@ -748,7 +771,7 @@ def claims_submit(
 router = Router(
     path="/",
     route_handlers=[
-        index, today_redirect, month_page, library, event_new, event_create, event_page,
+        index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
         my_watches, watch_remove,
         my_calendars, calendar_create,
