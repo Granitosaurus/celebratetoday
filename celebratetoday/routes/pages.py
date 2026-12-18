@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import calendar
 import re
+from datetime import date
 from typing import Annotated
 
 from litestar import Request, Router, get, post
@@ -508,6 +509,72 @@ def watch_remove(
     return Redirect("/my/watches")
 
 
+@get("/mytoday", guards=[require_login], sync_to_thread=True)
+def mytoday(
+    request: Request, user: NamedDependency[dict | None], day: FromQuery[str] = ""
+) -> Template:
+    """Today in the calendars the user subscribed to. Like /today, the server renders UTC's day
+    and app.js swaps in the browser's local one (`?day=mm-dd`) when they differ."""
+    now = dates.today()
+    md = dates.parse_key(day)
+    if md == (2, 29) and not dates.is_leap(now.year):
+        md = None
+    month, dom = md or (now.month, now.day)
+    with db.read() as conn:
+        subscribed = services.subscribed_calendars(conn, user)
+        payload = services.today_payload(conn, subscribed, date(now.year, month, dom))
+        taken = {c["id"] for c in subscribed}
+        official = services.official_calendar(conn)
+        choices = [
+            c
+            for c in [
+                *([official] if official else []),
+                *services.user_calendars(conn, user["id"]),
+                *services.listed_calendars(conn, limit=200),
+            ]
+            if c["id"] not in taken
+        ]
+    return render(
+        request,
+        "mytoday.html.jinja",
+        user=user,
+        noindex=True,
+        today=payload,
+        subscribed=subscribed,
+        by_id={c["id"]: c for c in subscribed},
+        choices=list({c["id"]: c for c in choices}.values()),
+        key=dates.key(month, dom),
+        nudge=md is None,
+        now_key=dates.key(now.month, now.day),
+    )
+
+
+@post("/mytoday/{action:str}", guards=[require_login], sync_to_thread=True)
+def mytoday_subscribe(
+    request: Request, user: NamedDependency[dict | None], action: FromPath[str], data: Form
+) -> Redirect:
+    """Subscribe to a calendar (`calendar_id`) or unsubscribe, from /mytoday or a calendar
+    page."""
+    if action not in ("subscribe", "unsubscribe"):
+        raise NotFoundException()
+    try:
+        cid = int(data.get("calendar_id", ""))
+        with db.connect() as conn:
+            c = services.set_subscription(conn, user, cid, action == "subscribe")
+        flash(
+            request,
+            f"Subscribed to “{c['title']}”: it shows on My today."
+            if action == "subscribe"
+            else f"Unsubscribed from “{c['title']}”.",
+            "success",
+        )
+    except ValueError:
+        flash(request, "Pick a calendar.", "error")
+    except services.InputError as exc:
+        flash(request, str(exc), "error")
+    return Redirect(_back(request, "/mytoday"))
+
+
 @get("/my/calendars", guards=[require_login], sync_to_thread=True)
 def my_calendars(request: Request, user: NamedDependency[dict | None]) -> Template:
     with db.read() as conn:
@@ -545,6 +612,9 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
         events = services.calendar_events(conn, c["id"])
         liked = services.liked_calendar_ids(conn, user, [c["id"]])
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
+        subscribed = bool(user) and c["id"] in {
+            f["id"] for f in services.subscribed_calendars(conn, user)
+        }
     by_month: dict[int, list[dict]] = {}
     for e in events:
         by_month.setdefault(e["month"], []).append(e)
@@ -552,7 +622,8 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
         request, template, user=user, c=c, events=events, by_month=by_month,
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
         month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c),
-        unreviewed=unrev, **extra,
+        unreviewed=unrev, subscribed=subscribed,
+        can_subscribe=services.can_subscribe_calendar(c, user), **extra,
     )  # fmt: skip
 
 
@@ -773,7 +844,7 @@ router = Router(
     route_handlers=[
         index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
-        my_watches, watch_remove,
+        my_watches, watch_remove, mytoday, mytoday_subscribe,
         my_calendars, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,

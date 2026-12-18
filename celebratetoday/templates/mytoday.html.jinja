@@ -1,0 +1,47 @@
+{% extends "base.html.jinja" %}
+{% block title %}My today · {{ today.label }} · {{ site_name }}{% endblock %}
+{% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
+{% block content %}
+<header class="mb-4">
+  <h1 class="font-display text-3xl">{{ today.label }} <span class="badge badge-primary align-middle">my today</span></h1>
+  <p class="text-sm text-base-content/60">{{ today.events | length }} event{{ '' if today.events | length == 1 else 's' }} from {{ subscribed | length }} calendar{{ '' if subscribed | length == 1 else 's' }} you subscribed to · <a class="link" href="/{{ key }}">everything on {{ today.label }}</a></p>
+</header>
+<div class="grid xl:grid-cols-2 gap-3 mb-8">
+  {% for e in today.events %}
+  <article class="event-card flex gap-3">
+    <div class="emoji-xl w-12 text-center shrink-0">{{ e.emoji or '·' }}</div>
+    <div class="min-w-0 flex-1">
+      <h3 class="font-bold leading-tight"><a class="link link-hover" href="{{ e.url }}">{{ e.name }}</a></h3>
+      <div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-base-content/70">
+        <span class="badge badge-ghost badge-sm">{{ e.scope }}</span>
+        {% for cid in e.calendars %}<a class="link" href="{{ calendar_url(by_id[cid]) }}">{{ by_id[cid].emoji }} {{ by_id[cid].title }}</a>{% endfor %}
+      </div>
+      {% if e.description %}<p class="text-sm mt-1.5 text-base-content/80">{{ e.description }}</p>{% endif %}
+    </div>
+  </article>
+  {% else %}
+  <div class="panel p-6 xl:col-span-2">{% if subscribed %}Nothing in your calendars today. <a class="link" href="/{{ key }}">See everything on {{ today.label }}.</a>{% else %}Subscribe to a calendar below and its events show up here every day.{% endif %}</div>
+  {% endfor %}
+</div>
+
+<section class="panel p-5 space-y-4 max-w-3xl">
+  <h2 class="font-display text-xl">Your calendars</h2>
+  <ul class="space-y-2">
+    {% for c in subscribed %}<li class="flex items-center gap-3">
+      <span class="text-2xl" aria-hidden="true">{{ c.emoji or '📅' }}</span>
+      <a class="link link-hover flex-1 truncate" href="{{ calendar_url(c) }}">{{ c.title }}</a>
+      <form method="post" action="/mytoday/unsubscribe">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-xs">Unsubscribe</button></form>
+    </li>{% else %}<li class="text-sm text-base-content/70">None yet.</li>{% endfor %}
+  </ul>
+  {% if choices %}
+  <form method="post" action="/mytoday/subscribe" class="join">
+    {{ csrf_input | safe }}
+    <select name="calendar_id" class="select select-sm join-item w-64" aria-label="Calendar">
+      {% for c in choices %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' (mine)' if c.owner_id == user.id }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-sm join-item btn-primary">Subscribe</button>
+  </form>
+  {% endif %}
+  <p class="text-xs text-base-content/60">Any calendar page has a Subscribe button too. A linked phone or watch reads this list as JSON from <code>{{ base_url }}/mytoday.json</code> (<a class="link" href="/my/watches">linked devices</a>).</p>
+</section>
+{% endblock %}
