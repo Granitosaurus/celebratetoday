@@ -9,3 +9,4 @@ next tag, then empties this file back to just this comment.
 - New curated set **Animals**: five animals on every day of the year (1,825), each with one
   short fact, from `seed/animals.jsonl` via `scripts/animals.py`. A few sit on their own
   awareness day (World Lion Day, World Penguin Day).
+- New curated set **Fruit and Vegetable of the Day** (`seed/calendars/fruit-and-vegetables.json`): 366 plant foods, one per day including 29 February, each with a short fact checked against its Wikipedia article (linked as the event URL). Load it with `ct calendar import seed/calendars/fruit-and-vegetables.json`.

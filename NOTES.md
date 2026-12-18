@@ -170,6 +170,9 @@ perihelion/aphelion, lunar eclipses, oppositions, elongations, Moon light on sho
 only the solar eclipses and the shower peak dates are typed in. Times are UTC, so an event
 near midnight can land on the neighbouring local day. Add a year by running the script and
 `ct calendar import` for the new file.
+`fruit-and-vegetables.json` (Fruit and Vegetable of the Day) is hand-curated: one fruit or
+vegetable per day, plants only, dates picked at random (not seasonal), each fact taken from
+and linked to its English Wikipedia article. Keep it one entry per day when editing.
 
 ### Set roadmap (agreed 2026-12-16)
 
