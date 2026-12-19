@@ -8,6 +8,7 @@ from datetime import date
 from typing import Annotated
 
 from litestar import Request, Router, get, post
+from litestar.datastructures import Cookie
 from litestar.di import NamedDependency
 from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
@@ -17,6 +18,7 @@ from litestar.response import Redirect, Response, Template
 from .. import dates, db, i18n, services
 from ..config import settings
 from ..web import flash, render, require_login, write_rate_limit
+from .auth import _safe_next
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 PAGE = 60
@@ -55,7 +57,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's."""
     today = dates.today()
     month, day = dates.parse_key(d) or (today.month, today.day)
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         events = services.translate_events(
             conn, services.day_events(conn, user, month, day, today.year), lang
@@ -104,7 +106,7 @@ def today(
     now = dates.today()
     md = dates.parse_key(day)
     month, dom = md or (now.month, now.day)
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         events = services.translate_events(
             conn, services.day_events(conn, user, month, dom, now.year), lang
@@ -144,7 +146,7 @@ def day_page(
         raise NotFoundException()
     month, day = md
     (pm, pd), (nm, nd) = dates.prev_next(month, day)
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         events = services.translate_events(
             conn, services.day_events(conn, user, month, day, year), lang
@@ -227,7 +229,7 @@ def library(
     nudge = by_day and md is None  # no explicit day: today, until the browser says otherwise
     month, dom = (md or (today.month, today.day)) if by_day else (0, 0)
     filters = {"q": q, "tag": tag, "scope": country, "mine": mine, "year": today.year}
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         if by_day:
             events, total = services.list_events(
@@ -368,7 +370,7 @@ def _event_or_404(conn, slug: str, user: dict | None) -> dict:
 def event_page(
     request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
 ) -> Template:
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         e = _event_or_404(conn, slug, user)
         services.translate_events(conn, [e], lang)
@@ -468,7 +470,7 @@ def event_action(
 def calendars(
     request: Request, user: NamedDependency[dict | None], sort: FromQuery[str] = "likes"
 ) -> Template:
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         rows = services.listed_calendars(conn, sort=sort, limit=96)
         official = services.official_calendar(conn)
@@ -562,7 +564,7 @@ def mytoday(
     if md == (2, 29) and not dates.is_leap(now.year):
         md = None
     month, dom = md or (now.month, now.day)
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         subscribed = services.subscribed_calendars(conn, user)
         payload = services.today_payload(conn, subscribed, date(now.year, month, dom), lang)
@@ -650,7 +652,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
 
 
 def _calendar_page(request, user, acct: str | None, slug: str, template: str, **extra) -> Template:
-    lang = i18n.request_lang(request)
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
         if not services.can_view_calendar(c, user):
@@ -835,7 +837,7 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
         rows = services.user_calendars(conn, owner["id"], listed_only=not mine)
         if mine:
             rows = [c for c in rows if c["is_public"] or user["id"] == owner["id"]]
-        lang = i18n.request_lang(request)
+        lang = i18n.request_lang(request, user)
         services.translate_calendars(conn, rows, lang)
         covers = services.cover_events(conn, [c["id"] for c in rows])
     return render(
@@ -845,6 +847,41 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
 
 
 # -------------------------------------------------------------------- static-ish
+
+
+# ------------------------------------------------------------------- language
+
+LANG_COOKIE_AGE = 60 * 60 * 24 * 365
+
+
+@post("/lang", sync_to_thread=True)
+def set_language(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
+    """The footer picker. Saves the content language to the account when logged in and to a
+    cookie either way (so it outlasts a logout), then returns to the page in that language
+    (`/lt/...`; English and Automatic go back to the plain URL). An empty or unsupported
+    value means Automatic: account setting and cookie are cleared."""
+    lang = i18n.normalize_lang(data.get("lang"))
+    path = _safe_next(data.get("next"))
+    if user:
+        with db.connect() as conn:
+            services.set_user_lang(conn, user["id"], lang)
+    target = i18n.lang_path(lang, path) if lang else path
+    response = Redirect(target)
+    if lang:
+        response.set_cookie(
+            Cookie(
+                key=i18n.LANG_COOKIE,
+                value=lang,
+                max_age=LANG_COOKIE_AGE,
+                path="/",
+                samesite="lax",
+                httponly=True,
+                secure=settings.base_url.startswith("https://"),
+            )
+        )
+    else:
+        response.delete_cookie(i18n.LANG_COOKIE, path="/")
+    return response
 
 
 @get("/about", sync_to_thread=False)
@@ -897,6 +934,6 @@ router = Router(
         my_calendars, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
-        about, terms, claims_form, claims_submit, day_page,
+        set_language, about, terms, claims_form, claims_submit, day_page,
     ],
 )  # fmt: skip

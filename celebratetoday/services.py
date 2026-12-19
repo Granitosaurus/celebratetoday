@@ -1578,6 +1578,24 @@ def import_translations(conn: sqlite3.Connection, rows: list[dict]) -> dict[str,
     return out
 
 
+def translated_langs(conn: sqlite3.Connection) -> set[str]:
+    """Languages with at least one translation that readers see (approved or machine).
+    Only these get language URLs in hreflang and are open to search engines."""
+    rows = conn.execute(
+        "SELECT DISTINCT lang FROM translations WHERE status IN ('approved', 'machine')"
+    ).fetchall()
+    return {
+        r["lang"] for r in rows if r["lang"] in i18n.LANGUAGES and r["lang"] != i18n.SOURCE_LANG
+    }
+
+
+def set_user_lang(conn: sqlite3.Connection, user_id: int, lang: str | None) -> None:
+    """Save the content language a person picked; None (or anything unsupported) means
+    automatic again (cookie, then Accept-Language)."""
+    lang = lang if lang in i18n.LANGUAGES else None
+    conn.execute("UPDATE users SET lang = ? WHERE id = ?", (lang, user_id))
+
+
 # --------------------------------------------------------- translation proposals
 # Phase 4 of the i18n roadmap. A signed-in person (or, later, their access token) proposes a
 # translation of an event's name and fact, or a calendar's title and blurb. A proposal is a
@@ -2021,13 +2039,21 @@ def user_for_watch_token(conn: sqlite3.Connection, token: str) -> dict | None:
     if not token or len(token) > 100:
         return None
     row = conn.execute(
-        "SELECT w.id, u.id AS uid, u.acct FROM watch_links w JOIN users u ON u.id = w.user_id"
+        "SELECT w.id, u.id AS uid, u.acct, u.lang FROM watch_links w"
+        " JOIN users u ON u.id = w.user_id"
         " WHERE w.token_hash = ? AND u.banned = 0",
         (_token_hash(token),),
     ).fetchone()
     if not row:
         return None
-    return {"id": row["uid"], "acct": row["acct"], "is_admin": 0, "banned": 0, "link_id": row["id"]}
+    return {
+        "id": row["uid"],
+        "acct": row["acct"],
+        "lang": row["lang"],  # a linked device reads in its owner's language unless it asks
+        "is_admin": 0,
+        "banned": 0,
+        "link_id": row["id"],
+    }
 
 
 def touch_watch_link(conn: sqlite3.Connection, link_id: int) -> None:

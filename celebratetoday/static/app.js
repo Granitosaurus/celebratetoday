@@ -78,7 +78,7 @@
   if (key) {
     const d = new Date();
     const local = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
-    if (local !== key && !location.search) location.replace("/?d=" + local);
+    if (local !== key && !location.search) location.replace(location.pathname + "?d=" + local);  // keeps a /lt/ prefix
   }
   // /events?view=day without a day: UTC's today -> the browser's.
   const nudge = document.body.dataset.nudgeDay;
@@ -86,6 +86,14 @@
     const d = new Date();
     const local = String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
     if (local !== nudge) { const u = new URL(location.href); u.searchParams.set("day", local); location.replace(u); }
+  }
+
+  // Selects marked data-autosubmit (the footer language picker) submit on change; their
+  // Save button is only for browsers without JS.
+  for (const s of document.querySelectorAll("select[data-autosubmit]")) {
+    s.addEventListener("change", () => s.form.submit());
+    const button = s.form.querySelector("[data-autosubmit-button]");
+    if (button) button.hidden = true;
   }
 
   // Filter inputs with a datalist submit as soon as a suggestion is picked.

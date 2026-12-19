@@ -104,7 +104,8 @@ can't host a WebView, so it draws native rows from this JSON).
   not the whole library: the library day now carries every curated set (cities, animals,
   name days...), far too much for a widget.
 - `?lang=lt` gives translated names, descriptions and calendar names (see Translations);
-  `lang` echoes the language asked for, `en` when it isn't supported.
+  without it the language comes from the account, the cookie or Accept-Language. `lang`
+  echoes the language shown.
 - `?tz=Asia/Bangkok` picks "today" in that zone; `?date=YYYY-MM-DD` or `MM-DD` (the zone's
   year) overrides it. Without either it is UTC's today. Bad values are a 400 `{"error"}`.
 - Readable keys, unlike the watch export (this is not stored in localStorage), and absolute
@@ -162,13 +163,15 @@ UI stays English (browser translation covers it), so there is no gettext.
   per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
   list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
   identical to the index's WHERE or sqlite won't use the partial index.
-- **`?lang=`** is read by `i18n.request_lang(request)`, the single helper to extend with
-  account / cookie / Accept-Language / `/lt/` URLs. Used by `/`, `/today`, day pages, `/events`,
-  event pages, calendar pages, `/calendars`, profiles, `/mytoday`, `/today.json`,
-  `/mytoday.json` (which now always carry `"lang"`) and the watch export (`"lang"` only
-  when not English). Edit forms always show the source text. Unknown languages are not an
-  error: the answer is English. Pages rendered in another language are `noindex` (in
-  `web.render`) until language URLs with hreflang exist. Order stays the source order.
+- **Which language** a request gets is `i18n.request_lang(request, user)`, the one resolver
+  every route uses: explicit (`?lang=lt`, then a `/lt/` URL prefix) > the account's saved
+  language (`users.lang`, schema v6; a linked watch or phone token carries its owner's) >
+  the footer picker's `lang` cookie > Accept-Language (q values; English counts like any
+  language) > English. Unsupported values are skipped at every step, never an error.
+  Used by `/`, `/today`, day pages, `/events`, event pages, calendar pages, `/calendars`,
+  profiles, `/mytoday`, `/today.json`, `/mytoday.json` (which always carry `"lang"`) and the
+  watch export (`"lang"` only when not English). Edit forms always show the source text.
+  Order stays the source order. See "Language selection" below.
 - **Trusted imports** (phase 2): `seed/translations/*.json` rows are
   `{name, month, day, year, field, lang, text, origin}`, matched to the public library event
   the same way `ct calendar import` finds it (name + date + year), and saved as `approved`
@@ -181,6 +184,34 @@ UI stays English (browser translation covers it), so there is no gettext.
   Left out on purpose: days where a country reuses one name for two days (BG 26 Dec and
   Orthodox Easter Monday, HU 15 Mar and 23 Oct), GR 26 Dec (named for the Synaxis), and
   Greek Orthodox Easter / Holy Saturday / Pentecost, which python-holidays doesn't list.
+
+### Language selection (phase 1b, 2026-12-19)
+
+- **`/lt/...` URLs**: `i18n.install_url_prefix` wraps the app's top-level ASGI handler (not
+  `middleware=[...]`, which Litestar runs after routing) and strips a supported code off the
+  path before routing, remembering it as `i18n.url_lang(request)`. So every route works under
+  every prefix with no duplicated handlers; `/en/...` is explicit English. Codes are matched
+  case-insensitively (`/zh-hans/` works, canonical says `/zh-Hans/`).
+- **Canonical and hreflang** (`web._language_context`, only for pages whose handler passes
+  `content_lang`): canonical is the page's URL under its language's prefix (English: none).
+  hreflang lists `en` and `x-default` (the plain URL) plus every language with at least one
+  shown translation (`services.translated_langs`, cached 5 minutes). A language with none
+  yet would be the English page again, so its prefixed URLs are `noindex` and left out of
+  hreflang until the batch fills it. The check is per site, not per page.
+- **Plain URLs** follow account / cookie / Accept-Language, so they send
+  `Vary: Accept-Language, Cookie` (pages, `/today.json`, the watch export) unless the URL
+  itself names the language. Crawlers send no cookie and usually no Accept-Language, so they
+  see English on plain URLs and find the rest through hreflang.
+- **Footer picker** (`POST /lang`, CSRF-protected): Automatic or one language. Saves to
+  `users.lang` when logged in and to the `lang` cookie (1 year) either way, then redirects to
+  the same page under the new prefix (English and Automatic: the plain URL). Automatic clears
+  both. JS submits on change; the Save button is the no-JS path.
+- Internal links stay unprefixed: after a `/lt/` landing, the next page goes by account /
+  cookie / Accept-Language. Prefixing every template link is a possible follow-up.
+- Clients: the Android widget sends `?lang=` (phone or per-app locale) to `/today.json` and
+  `Accept-Language` to `/mytoday.json`, so a linked phone still prefers the account's
+  language; the Pebble app sends the watch language as `Accept-Language` and its settings
+  override as `?lang=`.
 
 
 
