@@ -3,10 +3,12 @@
 {% block content %}
 <h1 class="font-display text-4xl mb-4">Admin</h1>
 <div class="stats stats-vertical sm:stats-horizontal panel w-full mb-8 overflow-x-auto">
-  {% for k, label in [('users','Users'),('events','Events'),('public','In library'),('pending','Pending'),('untagged','Untagged'),('calendars','Calendars'),('pending_listings','Listings to review'),('open_claims','Open claims')] %}
+  {% for k, label in [('users','Users'),('events','Events'),('public','In library'),('pending','Pending'),('untagged','Untagged'),('calendars','Calendars'),('pending_listings','Listings to review'),('open_claims','Open claims'),('pending_translations','Translations waiting')] %}
   <div class="stat py-3"><div class="stat-title">{{ label }}</div><div class="stat-value text-2xl">{{ stats[k] }}</div></div>
   {% endfor %}
 </div>
+
+<p class="mb-6"><a class="btn btn-sm btn-pop bg-base-100" href="/admin/translations">Translation proposals ({{ stats.pending_translations }})</a></p>
 
 <section class="mb-10">
   <h2 class="font-display text-2xl mb-3">Library review queue</h2>

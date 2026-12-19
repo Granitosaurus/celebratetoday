@@ -1578,6 +1578,366 @@ def import_translations(conn: sqlite3.Connection, rows: list[dict]) -> dict[str,
     return out
 
 
+# --------------------------------------------------------- translation proposals
+# Phase 4 of the i18n roadmap. A signed-in person (or, later, their access token) proposes a
+# translation of an event's name and fact, or a calendar's title and blurb. A proposal is a
+# `proposed` row on the original event or calendar, never on a copy, and nobody sees it until
+# it is reviewed. Who reviews:
+#   - admins, from /admin/translations: site-owned events and calendars (owner NULL) and
+#     every library event (status public), whoever submitted it, because the library is
+#     checked: the same reason an owner's edit of a library event goes back to review;
+#   - otherwise the owner, from /my/translations (admins may as well).
+# A proposer who could review it (an owner translating their own event, an admin) or who
+# uses a trusted token (an admin's own) is approved on the spot; the hook for that is
+# `auto_approves_translation`.
+# Approving promotes the proposal row itself to `approved`, replacing any older approved row,
+# so the author and token stay attached to the text that is shown.
+
+MAX_OPEN_PROPOSALS = 500  # per author, still waiting for review
+PROPOSABLE_STATUSES = ("approved", "proposed", "rejected")  # a repeat of these is refused
+
+
+def translation_target(conn: sqlite3.Connection, kind: str, target_id: int) -> dict | None:
+    if kind == "event":
+        return get_event(conn, target_id)
+    if kind == "calendar":
+        return get_calendar(conn, target_id)
+    return None
+
+
+def _target_of(conn: sqlite3.Connection, t: dict) -> tuple[str, dict | None]:
+    if t["event_id"] is not None:
+        return "event", get_event(conn, t["event_id"])
+    return "calendar", get_calendar(conn, t["calendar_id"])
+
+
+def translation_reviewer(target: dict, kind: str) -> str:
+    """'admin' or 'owner': whose queue a proposal on this event or calendar lands in."""
+    if target["owner_id"] is None or (kind == "event" and target["status"] == "public"):
+        return "admin"
+    return "owner"
+
+
+def can_review_translation(target: dict | None, kind: str, user: dict | None) -> bool:
+    if not target or not user:
+        return False
+    if is_admin(user):
+        return True
+    return translation_reviewer(target, kind) == "owner" and target["owner_id"] == user["id"]
+
+
+def auto_approves_translation(target: dict, kind: str, user: dict) -> bool:
+    """Whether what `user` proposes is approved at once. Access tokens act as their owner but
+    never as an admin (`is_admin` 0); a token whose trust is 'trusted' (only an admin can
+    make one) approves anything it proposes."""
+    return can_review_translation(target, kind, user) or user.get("trust") == "trusted"
+
+
+def can_propose_translation(conn: sqlite3.Connection, kind: str, target: dict | None, user) -> bool:
+    if not target or not user:
+        return False
+    if kind == "event":
+        return can_view_event(conn, target, user)
+    return can_view_calendar(target, user)
+
+
+def proposals_today(conn: sqlite3.Connection, user_id: int) -> int:
+    since = db.now().strftime("%Y-%m-%dT00:00:00Z")
+    return conn.execute(
+        "SELECT COUNT(*) AS n FROM translations WHERE author_id = ? AND created_at >= ?"
+        " AND status IN ('proposed', 'approved', 'rejected')",
+        (user_id, since),
+    ).fetchone()["n"]
+
+
+def _open_proposals(conn: sqlite3.Connection, user_id: int) -> int:
+    return conn.execute(
+        "SELECT COUNT(*) AS n FROM translations WHERE author_id = ? AND status = 'proposed'",
+        (user_id,),
+    ).fetchone()["n"]
+
+
+def propose_translation(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    *,
+    kind: str,
+    target_id: int,
+    lang: object,
+    texts: dict,
+    origin: str = "web",
+) -> list[dict]:
+    """Propose translations of one event's or calendar's fields in one language.
+
+    `texts` maps field -> text (event: name, description; calendar: title, blurb). Empty
+    texts, fields the source leaves empty, and repeats of an approved, waiting or rejected
+    text are skipped. `user` may be a token viewer (PR #16): its `token_id` is stored and a
+    trusted token approves at once. Returns the rows written, each `proposed`, or `approved`
+    when the proposer may approve. Raises InputError when nothing could be proposed.
+    """
+    if kind not in TRANSLATABLE:
+        raise InputError("Only events and calendars can be translated.")
+    target = translation_target(conn, kind, target_id)
+    if not can_propose_translation(conn, kind, target, user):
+        raise InputError(f"No such {kind}.")
+    code = i18n.normalize_lang(lang)
+    if not code:
+        raise InputError("That language isn't supported.")
+    if code == target["source_lang"]:
+        raise InputError("That is the language the text is written in.")
+    fields = TRANSLATABLE[kind]
+    if not isinstance(texts, dict) or set(texts) - set(fields):
+        raise InputError(f"A {kind} has only {' and '.join(fields)} to translate.")
+    column = "event_id" if kind == "event" else "calendar_id"
+    todo: list[tuple[str, str]] = []
+    for f in fields:
+        clean = clean_text(texts.get(f), TRANSLATION_MAX[f])
+        if not clean or not target[f]:
+            continue
+        seen = conn.execute(
+            f"SELECT 1 FROM translations WHERE {column} = ? AND lang = ? AND field = ?"
+            f" AND text = ? AND status IN {PROPOSABLE_STATUSES}",
+            (target["id"], code, f, clean),
+        ).fetchone()
+        if not seen:
+            todo.append((f, clean))
+    if not todo:
+        raise InputError("Nothing new to propose: that text is already there or was declined.")
+    auto = auto_approves_translation(target, kind, user)
+    if not (auto or is_admin(user)):
+        if proposals_today(conn, user["id"]) + len(todo) > settings.translations_per_day:
+            raise InputError("That's today's limit for translations. Come back tomorrow!")
+        if _open_proposals(conn, user["id"]) + len(todo) > MAX_OPEN_PROPOSALS:
+            raise InputError(
+                f"You have {MAX_OPEN_PROPOSALS} translations waiting for review, which is the"
+                " limit. More can go in once some are reviewed."
+            )
+    rows = []
+    for f, clean in todo:
+        row = save_translation(
+            conn,
+            field=f,
+            lang=code,
+            text=clean,
+            status="proposed",
+            origin=origin,
+            author_id=user["id"],
+            token_id=user.get("token_id"),
+            **{column: target["id"]},
+        )
+        if auto:
+            row = _approve(conn, row, user["id"])
+        rows.append(row)
+    return rows
+
+
+def _approve(conn: sqlite3.Connection, t: dict, reviewer_id: int, text: object = None) -> dict:
+    new_text = t["text"]
+    if text is not None:
+        new_text = clean_text(text, TRANSLATION_MAX[t["field"]])
+        if not new_text:
+            raise InputError("The translation is empty.")
+    column = "event_id" if t["event_id"] is not None else "calendar_id"
+    conn.execute(
+        f"DELETE FROM translations WHERE {column} = ? AND lang = ? AND field = ?"
+        " AND status = 'approved' AND id != ?",
+        (t[column], t["lang"], t["field"], t["id"]),
+    )
+    ts = db.iso(db.now())
+    conn.execute(
+        """UPDATE translations SET status = 'approved', text = ?, reviewed_by = ?,
+                  reviewed_at = ?, updated_at = ? WHERE id = ?""",
+        (new_text, reviewer_id, ts, ts, t["id"]),
+    )
+    return conn.execute("SELECT * FROM translations WHERE id = ?", (t["id"],)).fetchone()
+
+
+def review_translation(
+    conn: sqlite3.Connection,
+    user: dict | None,
+    translation_id: int,
+    approve: bool,
+    text: object = None,
+) -> dict:
+    """Approve (optionally with the reviewer's corrected `text`) or reject one proposal.
+    Approved replaces the previous approved text and beats the machine one; rejected is kept,
+    so the same text can't be proposed again."""
+    t = conn.execute("SELECT * FROM translations WHERE id = ?", (translation_id,)).fetchone()
+    if not t or t["status"] != "proposed":
+        raise InputError("That translation is no longer waiting for review.")
+    kind, target = _target_of(conn, t)
+    if not can_review_translation(target, kind, user):
+        raise InputError("You can't review that translation.")
+    if approve:
+        return _approve(conn, t, user["id"], text)
+    ts = db.iso(db.now())
+    conn.execute(
+        """UPDATE translations SET status = 'rejected', reviewed_by = ?, reviewed_at = ?,
+                  updated_at = ? WHERE id = ?""",
+        (user["id"], ts, ts, t["id"]),
+    )
+    return conn.execute("SELECT * FROM translations WHERE id = ?", (t["id"],)).fetchone()
+
+
+def withdraw_translation(conn: sqlite3.Connection, user: dict, translation_id: int) -> None:
+    """The author takes back a proposal that nobody has reviewed yet."""
+    n = conn.execute(
+        "DELETE FROM translations WHERE id = ? AND author_id = ? AND status = 'proposed'",
+        (translation_id, user["id"]),
+    ).rowcount
+    if not n:
+        raise InputError("That translation is no longer waiting for review.")
+
+
+_PROPOSAL_SELECT = """
+    SELECT t.*, a.acct AS author_acct,
+           e.slug AS e_slug, e.emoji AS e_emoji, e.name AS e_name,
+           e.description AS e_description, e.month AS e_month, e.day AS e_day,
+           c.slug AS c_slug, c.emoji AS c_emoji, c.title AS c_title, c.blurb AS c_blurb,
+           co.acct AS c_owner_acct
+    FROM translations t
+    LEFT JOIN users a ON a.id = t.author_id
+    LEFT JOIN events e ON e.id = t.event_id
+    LEFT JOIN calendars c ON c.id = t.calendar_id
+    LEFT JOIN users co ON co.id = c.owner_id
+"""
+
+
+def _queue_where(user: dict, as_admin: bool) -> tuple[str, dict]:
+    if as_admin:
+        return (
+            "((t.event_id IS NOT NULL AND (e.owner_id IS NULL OR e.status = 'public'))"
+            " OR (t.calendar_id IS NOT NULL AND c.owner_id IS NULL))",
+            {},
+        )
+    return (
+        "((t.event_id IS NOT NULL AND e.owner_id = :uid AND e.status != 'public')"
+        " OR (t.calendar_id IS NOT NULL AND c.owner_id = :uid))",
+        {"uid": user["id"]},
+    )
+
+
+def _decorate_proposals(conn: sqlite3.Connection, rows: list[dict]) -> list[dict]:
+    """Add what a reviewer needs: the target's label and URL, the source text, the text shown
+    now in that language, and whether the source changed since the proposal was written."""
+    events = sorted({r["event_id"] for r in rows if r["event_id"] is not None})
+    cals = sorted({r["calendar_id"] for r in rows if r["calendar_id"] is not None})
+    shown: dict[tuple[str, int, str, str], tuple[str, str]] = {}
+    if events or cals:
+        for s in conn.execute(
+            """SELECT event_id, calendar_id, lang, field, text, status FROM translations
+               WHERE status IN ('approved', 'machine')
+                 AND (event_id IN (SELECT value FROM json_each(?))
+                      OR calendar_id IN (SELECT value FROM json_each(?)))""",
+            (json.dumps(events), json.dumps(cals)),
+        ):
+            kind = "event" if s["event_id"] is not None else "calendar"
+            key = (kind, s["event_id"] or s["calendar_id"], s["lang"], s["field"])
+            if key not in shown or s["status"] == "approved":
+                shown[key] = (s["text"], s["status"])
+    for r in rows:
+        if r["event_id"] is not None:
+            r["kind"], tid = "event", r["event_id"]
+            r["target_label"] = r["e_name"]
+            r["target_emoji"] = r["e_emoji"]
+            r["target_url"] = f"/e/{r['e_slug']}"
+            r["source_text"] = r[f"e_{r['field']}"]
+        else:
+            r["kind"], tid = "calendar", r["calendar_id"]
+            r["target_label"] = r["c_title"]
+            r["target_emoji"] = r["c_emoji"]
+            r["target_url"] = calendar_url({"owner_acct": r["c_owner_acct"], "slug": r["c_slug"]})
+            r["source_text"] = r[f"c_{r['field']}"]
+        current = shown.get((r["kind"], tid, r["lang"], r["field"]))
+        r["current_text"], r["current_status"] = current or ("", "")
+        r["stale"] = r["source_hash"] != source_hash(r["source_text"] or "")
+    return rows
+
+
+def translation_queue(
+    conn: sqlite3.Connection,
+    user: dict,
+    *,
+    as_admin: bool = False,
+    lang: str | None = None,
+    limit: int = 200,
+) -> list[dict]:
+    """Proposals waiting for `user`: on their own events and calendars, or with
+    `as_admin`, on site-owned ones and library events. Oldest first; authors who were
+    banned are left out."""
+    where, params = _queue_where(user, as_admin)
+    sql = _PROPOSAL_SELECT + f" WHERE t.status = 'proposed' AND {where}"
+    sql += " AND COALESCE(a.banned, 0) = 0"
+    if lang:
+        sql += " AND t.lang = :lang"
+        params["lang"] = lang
+    sql += " ORDER BY t.created_at, t.id LIMIT :limit"
+    params["limit"] = limit
+    return _decorate_proposals(conn, conn.execute(sql, params).fetchall())
+
+
+def translation_queue_count(conn: sqlite3.Connection, user: dict, *, as_admin: bool) -> dict:
+    """Waiting proposals per language, for the queue's filter."""
+    where, params = _queue_where(user, as_admin)
+    rows = conn.execute(
+        "SELECT t.lang, COUNT(*) AS n FROM translations t"
+        " LEFT JOIN users a ON a.id = t.author_id"
+        " LEFT JOIN events e ON e.id = t.event_id"
+        " LEFT JOIN calendars c ON c.id = t.calendar_id"
+        f" WHERE t.status = 'proposed' AND {where} AND COALESCE(a.banned, 0) = 0"
+        " GROUP BY t.lang ORDER BY t.lang",
+        params,
+    ).fetchall()
+    return {r["lang"]: r["n"] for r in rows}
+
+
+def my_proposals(conn: sqlite3.Connection, user: dict, limit: int = 100) -> list[dict]:
+    """What `user` proposed, newest first, with how each was decided."""
+    rows = conn.execute(
+        _PROPOSAL_SELECT + " WHERE t.author_id = ? AND t.status != 'machine'"
+        " ORDER BY t.created_at DESC, t.id DESC LIMIT ?",
+        (user["id"], limit),
+    ).fetchall()
+    return _decorate_proposals(conn, rows)
+
+
+def translation_langs(conn: sqlite3.Connection, kind: str, target_id: int) -> list[str]:
+    """Languages an event or calendar can be shown in (an approved or machine text)."""
+    column = "event_id" if kind == "event" else "calendar_id"
+    return [
+        r["lang"]
+        for r in conn.execute(
+            f"SELECT DISTINCT lang FROM translations WHERE {column} = ? AND {_SHOWN_SQL}"
+            " ORDER BY lang",
+            (target_id,),
+        )
+    ]
+
+
+def target_translations(
+    conn: sqlite3.Connection, kind: str, target_id: int, lang: str, author_id: int | None
+) -> dict:
+    """For the propose form: per field the approved and machine text in `lang`, and the
+    viewer's own proposals still waiting."""
+    column = "event_id" if kind == "event" else "calendar_id"
+    out: dict[str, dict] = {
+        f: {"approved": "", "machine": "", "mine": []} for f in TRANSLATABLE[kind]
+    }
+    for t in conn.execute(
+        f"SELECT field, text, status, author_id FROM translations WHERE {column} = ? AND lang = ?"
+        " ORDER BY created_at",
+        (target_id, lang),
+    ):
+        slot = out.get(t["field"])
+        if slot is None:
+            continue
+        if t["status"] in ("approved", "machine"):
+            slot[t["status"]] = t["text"]
+        elif t["status"] == "proposed" and author_id is not None and t["author_id"] == author_id:
+            slot["mine"].append(t["text"])
+    return out
+
+
 # ------------------------------------------------------------------ watch links
 
 WATCH_LINK_TTL = timedelta(minutes=15)
@@ -1805,4 +2165,7 @@ def stats(conn: sqlite3.Connection) -> dict:
             "SELECT COUNT(*) AS n FROM calendars WHERE is_public = 1 AND listing = 'pending'"
         ),
         "open_claims": one("SELECT COUNT(*) AS n FROM claims WHERE status = 'open'"),
+        "pending_translations": one(
+            "SELECT COUNT(*) AS n FROM translations WHERE status = 'proposed'"
+        ),
     }

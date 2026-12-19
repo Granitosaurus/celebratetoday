@@ -39,6 +39,7 @@ uses atproto's `http://localhost` development client, which redirects to `127.0.
 | `CT_RATE_LIMIT` | `10` | Per-IP POSTs/minute on login, new events, claims; `0` disables |
 | `CT_EVENTS_PER_DAY` | `40` | New events per user per day (admins exempt) |
 | `CT_USER_MAX_EVENTS` | `1000` | Events per user |
+| `CT_TRANSLATIONS_PER_DAY` | `200` | Translation proposals per user per day (admins and trusted tokens exempt) |
 | `CT_CONTACT_EMAIL` | empty | Shown on `/claims` as an alternative channel |
 | `CT_STATS_DIR` | empty | Drop directory for operator traffic stats (see NOTES.md) |
 

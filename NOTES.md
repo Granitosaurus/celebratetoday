@@ -205,6 +205,37 @@ UI stays English (browser translation covers it), so there is no gettext.
 - Admin routes 404 for non-admins (guard), so the area isn't advertised.
 
 
+### Proposals and review (phase 4, 2026-12-19)
+
+- **Anyone signed in proposes** a translation of what they can see (`can_view_event` /
+  `can_view_calendar`): `/translate/<event|calendar>/<id>?lang=`. The form starts from the
+  shown text (approved, else machine) and only the fields the person changed are sent.
+  A proposal is a `proposed` row on the **original** event or calendar.
+- **Who reviews** (`services.translation_reviewer`): admins for site-owned events and
+  calendars and for every library event (status public, whoever submitted it, for the same
+  reason an owner's edit of a library event goes back to review); the owner for the rest.
+  Owners review on `/my/translations`, admins on `/admin/translations`; both post to
+  `/translations/review` (approve/decline, bulk or one, with an optional corrected text).
+- **Approved at once** (`services.auto_approves_translation`, the one hook): when the
+  proposer could review it (an owner translating their own non-library event or calendar,
+  an admin) or the viewer is a token with `trust == "trusted"` (PR #16: only an admin's
+  own token). Tokens never act as admins (`is_admin` 0); `token_id` is stored on the row.
+- **Approving promotes the proposal row** to `approved` and deletes the previous approved
+  row for that (target, lang, field), so author/token/origin stay on the shown text.
+  Declined rows stay as `rejected`, and the same text can't be proposed again (nor an
+  approved or waiting one).
+- **Limits**: `CT_TRANSLATIONS_PER_DAY` (200) per author per UTC day and
+  `MAX_OPEN_PROPOSALS` (500) waiting per author; admins, trusted tokens and auto-approved
+  owners are exempt. The POST is also behind the per-IP `write_rate_limit`. Proposals by
+  banned authors drop out of the queues.
+- The queue flags a proposal whose source text changed after it was written
+  (`source_hash`), and shows the text shown now.
+- **Curated calendars already reference events**: `calendar_events` is a join table,
+  `clone_calendar` copies references, and `import_calendar_spec` reuses any matching
+  library event (a user's approved one included), so a translation shows everywhere the
+  event is used. The one gap: renaming an event in a set spec creates a new event (the
+  dedupe key is the name), and the old one's translations go with it.
+
 ## Bluesky login (atproto OAuth, `bluesky.py`)
 
 - Public client, scope `atproto` only. The profile is read without the token from

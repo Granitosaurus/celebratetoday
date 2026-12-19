@@ -12,6 +12,7 @@
     {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
     {% if can_subscribe %}<form method="post" action="/mytoday/{{ 'unsubscribe' if subscribed else 'subscribe' }}">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-sm btn-pop {{ 'bg-base-100' if subscribed else 'btn-secondary' }}">{{ 'Unsubscribe' if subscribed else 'Subscribe' }}</button></form>{% endif %}
     {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop bg-base-100">Copy to mine</button></form>{% endif %}
+    {% if user %}<a class="btn btn-sm btn-pop bg-base-100" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">Translate</a>{% endif %}
     {% if can_edit %}<a class="btn btn-sm btn-pop btn-primary" href="{{ calendar_url(c) }}/edit">Edit</a>{% endif %}
   </div>
   {% if c.blurb %}<p>{{ c.blurb }}</p>{% endif %}

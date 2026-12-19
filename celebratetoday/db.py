@@ -244,6 +244,9 @@ CREATE UNIQUE INDEX IF NOT EXISTS translations_event_shown
 CREATE UNIQUE INDEX IF NOT EXISTS translations_calendar_shown
     ON translations (calendar_id, lang, field, status)
     WHERE calendar_id IS NOT NULL AND status IN ('approved', 'machine');
+-- The review queues (oldest proposals first, per language) and the per-author daily limit.
+CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, created_at);
+CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
 SCHEMA_VERSION = 5
