@@ -13,7 +13,7 @@ from litestar.middleware.rate_limit import RateLimitConfig
 from litestar.response import Template
 
 from . import db, services
-from .config import REPO_URL, SITE_NAME, SOCIAL_HANDLE, SOCIAL_URL, settings
+from .config import REPO_URL, SITE_NAME, SOCIAL_HANDLE, SOCIAL_URL, SOURCE_LANG, settings
 
 
 def client_ip(request: Request) -> str:
@@ -91,6 +91,10 @@ def _asset_version() -> str:
 def render(request: Request, template: str, status_code: int = 200, **context: Any) -> Template:
     flashes = request.session.pop("flash", []) if "session" in request.scope else []
     context.setdefault("user", None)
+    # Translated content (`?lang=`) duplicates the English page, so keep it out of search
+    # engines until language URLs with hreflang exist.
+    if context.setdefault("content_lang", SOURCE_LANG) != SOURCE_LANG:
+        context["noindex"] = True
     return Template(
         template,
         status_code=status_code,

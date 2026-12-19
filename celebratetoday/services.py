@@ -17,7 +17,7 @@ from dataclasses import replace
 from datetime import date, timedelta
 from pathlib import Path
 
-from . import bluesky, dates, db, emoji, mastodon
+from . import bluesky, dates, db, emoji, i18n, mastodon
 from .config import settings
 from .slugs import private_slug, slugify, unique_slug
 
@@ -310,7 +310,18 @@ def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool 
         data.get("description", cur.get("description", "")), DESCRIPTION_MAX
     )
     out["url"] = clean_url(data.get("url", cur.get("url", "")))
+    out["source_lang"] = _source_lang(data.get("source_lang", cur.get("source_lang")))
     return out
+
+
+def _source_lang(value: object) -> str:
+    """The language a text is written in: a supported code, or the default (English)."""
+    if value in ("", None):
+        return i18n.SOURCE_LANG
+    lang = i18n.normalize_lang(value)
+    if not lang:
+        raise InputError("Pick one of the supported languages.")
+    return lang
 
 
 def find_duplicate(
@@ -363,11 +374,12 @@ def create_event(
     slug = unique_slug(conn, "events", base)
     cur = conn.execute(
         """INSERT INTO events (owner_id, slug, name, emoji, month, day, year, scope, tags,
-                               description, url, source, status, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                               description, url, source, source_lang, status, created_at,
+                               updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             owner, slug, f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"],
-            f["tags"], f["description"], f["url"], source, status, ts, ts,
+            f["tags"], f["description"], f["url"], source, f["source_lang"], status, ts, ts,
         ),
     )  # fmt: skip
     return get_event(conn, cur.lastrowid)
@@ -382,10 +394,11 @@ def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, dat
         raise InputError(f"“{dup['name']}” already exists on that day.")
     conn.execute(
         """UPDATE events SET name = ?, emoji = ?, month = ?, day = ?, year = ?, scope = ?,
-                             tags = ?, description = ?, url = ?, updated_at = ? WHERE id = ?""",
+                             tags = ?, description = ?, url = ?, source_lang = ?, updated_at = ?
+           WHERE id = ?""",
         (
             f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"], f["tags"],
-            f["description"], f["url"], db.iso(db.now()), e["id"],
+            f["description"], f["url"], f["source_lang"], db.iso(db.now()), e["id"],
         ),
     )  # fmt: skip
     # An approved event that the owner edits goes back to review: the library stays checked.
@@ -786,8 +799,10 @@ def create_calendar(
     blurb: object = "",
     emoji_: object = "",
     visibility: str = "private",
+    source_lang: object = "",
 ) -> dict:
     title, blurb, mark = _calendar_meta(title, blurb, emoji_)
+    lang = _source_lang(source_lang)
     owner = user["id"] if user else None
     if user and not is_admin(user):
         n = conn.execute(
@@ -798,9 +813,10 @@ def create_calendar(
     slug = _unique_calendar_slug(conn, owner, slugify(title)[:60])
     ts = db.iso(db.now())
     cur = conn.execute(
-        """INSERT INTO calendars (owner_id, slug, title, blurb, emoji, created_at, updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?)""",
-        (owner, slug, title, blurb, mark, ts, ts),
+        """INSERT INTO calendars (owner_id, slug, title, blurb, emoji, source_lang, created_at,
+                                  updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+        (owner, slug, title, blurb, mark, lang, ts, ts),
     )
     c = get_calendar(conn, cur.lastrowid)
     _set_visibility(conn, c, visibility)
@@ -816,16 +832,20 @@ def update_calendar(
     blurb: object,
     emoji_: object,
     visibility: str,
+    source_lang: object = None,
 ) -> dict:
+    """`source_lang` None keeps the calendar's language."""
     c = owned_calendar(conn, user, calendar_id)
     title, blurb, mark = _calendar_meta(title, blurb, emoji_)
+    lang = c["source_lang"] if source_lang is None else _source_lang(source_lang)
     slug = c["slug"]
     if title != c["title"] and c["owner_id"] is not None:
         slug = _unique_calendar_slug(conn, c["owner_id"], slugify(title)[:60], c["id"])
     conn.execute(
-        """UPDATE calendars SET title = ?, blurb = ?, emoji = ?, slug = ?, updated_at = ?
+        """UPDATE calendars SET title = ?, blurb = ?, emoji = ?, slug = ?, source_lang = ?,
+                                updated_at = ?
            WHERE id = ?""",
-        (title, blurb, mark, slug, db.iso(db.now()), c["id"]),
+        (title, blurb, mark, slug, lang, db.iso(db.now()), c["id"]),
     )
     _set_visibility(conn, get_calendar(conn, c["id"]), visibility)
     return get_calendar(conn, c["id"])
@@ -1230,14 +1250,23 @@ def cover_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 8
 
 
 def export_payload(
-    conn: sqlite3.Connection, c: dict, *, year: int | None = None, full: bool = False
+    conn: sqlite3.Connection,
+    c: dict,
+    *,
+    year: int | None = None,
+    full: bool = False,
+    lang: str = i18n.SOURCE_LANG,
 ) -> dict:
     """The JSON a watch loads. Short keys because it lands in phone localStorage:
     n name, e emoji, s scope, y year (floating days only), d description (full=1 only).
-    Events of other years are left out; this year's and next year's floating ones are in."""
+    Events of other years are left out; this year's and next year's floating ones are in.
+    Names and descriptions are in `lang` where a translation exists (`translate_events`)."""
     year = year or dates.today().year
     days: dict[str, list[dict]] = {}
-    for e in calendar_events(conn, c["id"]):
+    events = calendar_events(conn, c["id"])
+    translate_events(conn, events, lang)
+    (c,) = translate_calendars(conn, [dict(c)], lang)
+    for e in events:
         if e["hidden"] or e["owner_banned"] or not (e["shown_emoji"] or e["name"]):
             continue
         if e["year"] is not None and e["year"] not in (year, year + 1):
@@ -1248,13 +1277,16 @@ def export_payload(
         if full and e["description"]:
             item["d"] = e["description"]
         days.setdefault(dates.key(e["month"], e["day"]), []).append(item)
-    return {
+    out = {
         "v": 2,
         "calendar": c["slug"],
         "name": c["title"],
         "generated": db.iso(db.now()),
         "days": days,
     }
+    if lang != i18n.SOURCE_LANG:
+        out["lang"] = lang
+    return out
 
 
 TODAY_MAX_CALENDARS = 50
@@ -1306,14 +1338,19 @@ def subscribed_calendars(conn: sqlite3.Connection, user: dict) -> list[dict]:
     return [c for c in rows if can_subscribe_calendar(c, user)]
 
 
-def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) -> dict:
+def today_payload(
+    conn: sqlite3.Connection, calendars: list[dict], day: date, lang: str = i18n.SOURCE_LANG
+) -> dict:
     """One day's events across some calendars, for a phone widget (`/today.json`).
 
     Readable keys (unlike the watch export) and absolute links, since a widget opens them.
     An event in several of the calendars is listed once, with every calendar's id, and
     takes the emoji of the first calendar that holds it. Order: the calendars' order, then
     likes, then name. Same event rules as the export: hidden events and banned owners' are
-    out, a floating event only on its own year."""
+    out, a floating event only on its own year. Names, descriptions and calendar names are
+    in `lang` where translated (approved, then machine, then the source text); the order
+    stays the source one, so it doesn't change between languages."""
+    calendars = translate_calendars(conn, [dict(c) for c in calendars], lang)
     ids = [c["id"] for c in calendars]
     rank = {cid: i for i, cid in enumerate(ids)}
     events: dict[int, dict] = {}
@@ -1330,6 +1367,7 @@ def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) ->
             [*ids, day.month, day.day, day.year],
         ).fetchall()
         rows.sort(key=lambda r: (rank[r["calendar_id"]], -r["likes"], r["name"].lower()))
+        translate_events(conn, rows, lang)
         for r in rows:
             if r["id"] in events:
                 events[r["id"]]["calendars"].append(r["calendar_id"])
@@ -1346,6 +1384,7 @@ def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) ->
     key = dates.key(day.month, day.day)
     return {
         "v": 1,
+        "lang": lang,
         "date": day.isoformat(),
         "label": dates.label(day.month, day.day),
         "url": settings.url("/" + key),
@@ -1360,6 +1399,148 @@ def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) ->
         ],
         "events": list(events.values()),
     }
+
+
+# ----------------------------------------------------------------- translations
+# Event and calendar text in other languages (`translations` table, schema v5). The source
+# text stays on the row in its `source_lang`; a reader asks for one language and gets, per
+# field, the approved translation, else the machine one, else the source text. Proposals
+# (status 'proposed') are stored here too but never shown until a reviewer approves them.
+
+TRANSLATABLE = {"event": ("name", "description"), "calendar": ("title", "blurb")}
+TRANSLATION_STATUSES = ("machine", "proposed", "approved", "rejected")
+# Translations may run longer than the source (German, Finnish): half again the source limit.
+TRANSLATION_MAX = {
+    "name": NAME_MAX * 3 // 2,
+    "description": DESCRIPTION_MAX * 3 // 2,
+    "title": TITLE_MAX * 3 // 2,
+    "blurb": BLURB_MAX * 3 // 2,
+}
+# The table's partial indexes cover exactly these rows; keep the SQL text identical to
+# theirs so sqlite can use them.
+_SHOWN_SQL = "status IN ('approved', 'machine')"
+
+
+def source_hash(text: str) -> str:
+    """Fingerprint of a source text, stored with each translation to spot stale ones."""
+    return hashlib.sha256(text.encode()).hexdigest()[:16]
+
+
+def save_translation(
+    conn: sqlite3.Connection,
+    *,
+    field: str,
+    lang: str,
+    text: object,
+    status: str,
+    event_id: int | None = None,
+    calendar_id: int | None = None,
+    origin: str = "",
+    author_id: int | None = None,
+    token_id: int | None = None,
+    reviewed_by: int | None = None,
+) -> dict:
+    """Store one translated field of one event or calendar.
+
+    `machine` and `approved` rows are one per (target, lang, field): saving again replaces
+    the text. `proposed` rows are added beside any others. Permission checks are the
+    caller's (importers and scripts run as the site; the proposal routes come later).
+    """
+    if (event_id is None) == (calendar_id is None):
+        raise ValueError("give exactly one of event_id, calendar_id")
+    kind = "event" if event_id is not None else "calendar"
+    if field not in TRANSLATABLE[kind]:
+        raise InputError(f"A {kind} has no field {field!r} to translate.")
+    if status not in ("machine", "proposed", "approved"):
+        raise InputError("A translation is saved as machine, proposed or approved.")
+    code = i18n.normalize_lang(lang)
+    target = get_event(conn, event_id) if kind == "event" else get_calendar(conn, calendar_id)
+    if target is None:
+        raise InputError(f"No such {kind}.")
+    if not code:
+        raise InputError("That language isn't supported.")
+    if code == target["source_lang"]:
+        raise InputError("That is the language the text is written in.")
+    clean = clean_text(text, TRANSLATION_MAX[field])
+    if not clean:
+        raise InputError("The translation is empty.")
+    column = "event_id" if kind == "event" else "calendar_id"
+    target_id = target["id"]
+    ts = db.iso(db.now())
+    reviewed_at = ts if reviewed_by is not None else None
+    row = (
+        conn.execute(
+            f"SELECT id FROM translations WHERE {column} = ? AND lang = ? AND field = ?"
+            " AND status = ?",
+            (target_id, code, field, status),
+        ).fetchone()
+        if status in ("machine", "approved")
+        else None
+    )
+    fingerprint = source_hash(target[field])
+    if row:
+        conn.execute(
+            """UPDATE translations SET text = ?, origin = ?, author_id = ?, token_id = ?,
+                      source_hash = ?, reviewed_by = ?, reviewed_at = ?, updated_at = ?
+               WHERE id = ?""",
+            (clean, origin, author_id, token_id, fingerprint, reviewed_by, reviewed_at, ts,
+             row["id"]),
+        )  # fmt: skip
+        tid = row["id"]
+    else:
+        tid = conn.execute(
+            f"""INSERT INTO translations ({column}, field, lang, text, status, origin,
+                       author_id, token_id, source_hash, reviewed_by, reviewed_at,
+                       created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (target_id, field, code, clean, status, origin, author_id, token_id, fingerprint,
+             reviewed_by, reviewed_at, ts, ts),
+        ).lastrowid  # fmt: skip
+    return conn.execute("SELECT * FROM translations WHERE id = ?", (tid,)).fetchone()
+
+
+def _apply_translations(
+    conn: sqlite3.Connection, rows: list[dict], lang: str, kind: str
+) -> list[dict]:
+    fields = TRANSLATABLE[kind]
+    column = "event_id" if kind == "event" else "calendar_id"
+    for r in rows:
+        r["lang"] = r.get("source_lang", i18n.SOURCE_LANG)
+    ids = sorted({r["id"] for r in rows if r["lang"] != lang})
+    if not ids:  # the source language, or every row is already written in `lang`
+        return rows
+    best: dict[tuple[int, str], tuple[str, str]] = {}
+    for t in conn.execute(
+        f"""SELECT {column} AS target, field, text, status FROM translations
+            WHERE {column} IN (SELECT value FROM json_each(?)) AND lang = ?
+              AND {column} IS NOT NULL AND {_SHOWN_SQL}""",
+        (json.dumps(ids), lang),
+    ):
+        key = (t["target"], t["field"])
+        if key not in best or t["status"] == "approved":
+            best[key] = (t["text"], t["status"])
+    for r in rows:
+        hit = False
+        for f in fields:
+            if (r["id"], f) in best:
+                r[f] = best[(r["id"], f)][0]
+                hit = True
+        if hit:
+            r["lang"] = lang
+    return rows
+
+
+def translate_events(conn: sqlite3.Connection, events: list[dict], lang: str) -> list[dict]:
+    """Show events in `lang`: per field (name, description), the approved translation, else
+    the machine one, else the source text. Changes the dicts in place and returns the list;
+    `e["lang"]` becomes `lang` when any field was translated. One query for the whole list,
+    whatever its length; none when every event is already written in `lang`."""
+    return _apply_translations(conn, events, lang, "event")
+
+
+def translate_calendars(conn: sqlite3.Connection, calendars: list[dict], lang: str) -> list[dict]:
+    """`translate_events` for calendar titles and blurbs."""
+    return _apply_translations(conn, calendars, lang, "calendar")
 
 
 # ------------------------------------------------------------------ watch links
