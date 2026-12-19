@@ -186,7 +186,8 @@ CREATE TABLE IF NOT EXISTS watch_links (
     user_id      INTEGER REFERENCES users(id) ON DELETE CASCADE,
     created_at   TEXT NOT NULL,
     linked_at    TEXT,
-    last_used_at TEXT
+    last_used_at TEXT,
+    device       TEXT NOT NULL DEFAULT 'watch'
 );
 CREATE INDEX IF NOT EXISTS watch_links_user ON watch_links (user_id);
 
@@ -200,7 +201,7 @@ CREATE TABLE IF NOT EXISTS calendar_subscriptions (
 CREATE INDEX IF NOT EXISTS calendar_subscriptions_calendar ON calendar_subscriptions (calendar_id);
 """
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -211,6 +212,12 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
         pass  # v2: watch_links, created by SCHEMA above (CREATE TABLE IF NOT EXISTS)
     if version < 3:
         pass  # v3: calendar_subscriptions, created by SCHEMA above
+    if version < 4:
+        # v4: which kind of device a link is for (watch, android). Fresh databases already
+        # have the column from SCHEMA above.
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(watch_links)")}
+        if "device" not in cols:
+            conn.execute("ALTER TABLE watch_links ADD COLUMN device TEXT NOT NULL DEFAULT 'watch'")
 
 
 def now() -> datetime:

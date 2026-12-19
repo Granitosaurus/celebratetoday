@@ -466,11 +466,19 @@ def calendars(
 def pebble_link(
     request: Request, user: NamedDependency[dict | None], code: FromQuery[str] = ""
 ) -> Template:
-    """Opened in a real browser from the watchapp's settings: log in, then confirm the code."""
+    """Opened in a real browser from a device's app (the watchapp's settings, or the Android
+    app's widget settings): log in, then confirm the code."""
     with db.read() as conn:
         status = services.watch_link_status(conn, code) if code else ""
+        device = services.watch_link_device(conn, code)
     return render(
-        request, "pebble_link.html.jinja", user=user, code=code, status=status, noindex=True
+        request,
+        "pebble_link.html.jinja",
+        user=user,
+        code=code,
+        status=status,
+        device=device,
+        noindex=True,
     )
 
 
@@ -480,12 +488,15 @@ def pebble_link_confirm(
 ) -> Redirect:
     try:
         with db.connect() as conn:
+            device = services.watch_link_device(conn, data.get("code", ""))
             services.confirm_watch_link(conn, user, data.get("code", ""))
     except services.InputError as exc:
         flash(request, str(exc), "error")
         return Redirect("/pebble/link")
     flash(
-        request, "Watch linked. Go back to the Pebble app: your calendars show up there.", "success"
+        request,
+        f"{device['name']} linked. Go back to the {device['app']}: your calendars show up there.",
+        "success",
     )
     return Redirect("/my/watches")
 
@@ -496,7 +507,14 @@ def my_watches(request: Request, user: NamedDependency[dict | None]) -> Template
         raise NotFoundException()
     with db.read() as conn:
         links = services.user_watch_links(conn, user["id"])
-    return render(request, "my_watches.html.jinja", user=user, links=links, noindex=True)
+    return render(
+        request,
+        "my_watches.html.jinja",
+        user=user,
+        links=links,
+        devices=services.LINK_DEVICES,
+        noindex=True,
+    )
 
 
 @post("/my/watches/{link_id:int}/remove", guards=[require_login], sync_to_thread=True)

@@ -1366,6 +1366,17 @@ def today_payload(conn: sqlite3.Connection, calendars: list[dict], day: date) ->
 
 WATCH_LINK_TTL = timedelta(minutes=15)
 MAX_WATCH_LINKS = 10
+# The kinds of device that link to an account. `app` is what the person taps in, `noun` what
+# the page calls the thing being linked.
+LINK_DEVICES = {
+    "watch": {"name": "Pebble watch", "noun": "watch", "app": "Pebble app", "icon": "⌚"},
+    "android": {
+        "name": "Android phone",
+        "noun": "phone",
+        "app": "Celebrate Today app",
+        "icon": "📱",
+    },
+}
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"  # no 0/O/1/I/L to misread
 
 
@@ -1373,9 +1384,11 @@ def _token_hash(token: str) -> str:
     return hashlib.sha256(token.encode()).hexdigest()
 
 
-def start_watch_link(conn: sqlite3.Connection) -> dict:
-    """A code for the browser step and the secret token the watch keeps. The token is
-    useless until someone logged in confirms the code (`confirm_watch_link`)."""
+def start_watch_link(conn: sqlite3.Connection, device: str = "watch") -> dict:
+    """A code for the browser step and the secret token the device keeps. The token is
+    useless until someone logged in confirms the code (`confirm_watch_link`). An unknown
+    `device` counts as a watch."""
+    device = device if device in LINK_DEVICES else "watch"
     now = db.now()
     conn.execute(
         "DELETE FROM watch_links WHERE user_id IS NULL AND created_at < ?",
@@ -1384,8 +1397,8 @@ def start_watch_link(conn: sqlite3.Connection) -> dict:
     code = "".join(secrets.choice(CODE_ALPHABET) for _ in range(8))
     token = secrets.token_urlsafe(32)
     conn.execute(
-        "INSERT INTO watch_links (code, token_hash, created_at) VALUES (?, ?, ?)",
-        (code, _token_hash(token), db.iso(now)),
+        "INSERT INTO watch_links (code, token_hash, created_at, device) VALUES (?, ?, ?, ?)",
+        (code, _token_hash(token), db.iso(now), device),
     )
     return {"code": code, "token": token, "expires_in": int(WATCH_LINK_TTL.total_seconds())}
 
@@ -1404,6 +1417,14 @@ def watch_link_status(conn: sqlite3.Connection, code: str) -> str:
     return "expired" if db.now() > expires else "pending"
 
 
+def watch_link_device(conn: sqlite3.Connection, code: str) -> dict:
+    """The `LINK_DEVICES` entry for the device that started `code` (a watch when unknown)."""
+    row = conn.execute(
+        "SELECT device FROM watch_links WHERE code = ?", (_clean_code(code),)
+    ).fetchone()
+    return LINK_DEVICES.get(row["device"] if row else "watch", LINK_DEVICES["watch"])
+
+
 def confirm_watch_link(conn: sqlite3.Connection, user: dict, code: str) -> None:
     if watch_link_status(conn, code) != "pending":
         raise InputError("That code is wrong or has expired. Open the settings on the phone again.")
@@ -1411,7 +1432,7 @@ def confirm_watch_link(conn: sqlite3.Connection, user: dict, code: str) -> None:
         "SELECT COUNT(*) AS n FROM watch_links WHERE user_id = ?", (user["id"],)
     ).fetchone()["n"]
     if n >= MAX_WATCH_LINKS:
-        raise InputError("You have too many linked watches. Remove one first.")
+        raise InputError("You have too many linked devices. Remove one first.")
     conn.execute(
         "UPDATE watch_links SET user_id = ?, linked_at = ? WHERE code = ?",
         (user["id"], db.iso(db.now()), _clean_code(code)),
@@ -1441,7 +1462,7 @@ def touch_watch_link(conn: sqlite3.Connection, link_id: int) -> None:
 
 def user_watch_links(conn: sqlite3.Connection, user_id: int) -> list[dict]:
     return conn.execute(
-        "SELECT id, linked_at, last_used_at FROM watch_links WHERE user_id = ?"
+        "SELECT id, linked_at, last_used_at, device FROM watch_links WHERE user_id = ?"
         " ORDER BY linked_at DESC",
         (user_id,),
     ).fetchall()
