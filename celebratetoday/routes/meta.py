@@ -1,4 +1,5 @@
-"""Machine-facing endpoints: robots.txt, the sitemap and the Bluesky OAuth client metadata."""
+"""Machine-facing endpoints: robots.txt, the sitemap, the Bluesky OAuth client metadata and the
+Android app's Digital Asset Links."""
 
 from __future__ import annotations
 
@@ -14,6 +15,31 @@ from ..config import settings
 def oauth_client_metadata() -> dict:
     """Fetched by a user's authorization server: the URL of this is our client id."""
     return bluesky.client_metadata()
+
+
+# SHA-256 fingerprints of the certificate(s) the Android app (github.com/Granitosaurus/
+# celebratetoday-android) is signed with: GitHub releases and F-Droid share one key. With
+# this listed, the app opens the site full screen, with no browser URL bar.
+ANDROID_APP_ID = "app.celebratetoday"
+ANDROID_CERT_SHA256 = (
+    "63:E5:A6:CC:70:20:6F:D1:3B:F3:AE:CD:DB:BD:6C:50:8D:65:BA:8D:C8:90:08:04:52:3C:46:AD:38:2D:DD:F2",
+)
+
+
+@get("/.well-known/assetlinks.json", sync_to_thread=False)
+def assetlinks() -> list[dict]:
+    """Digital Asset Links: this site vouches for the Android app, so it can show it full
+    screen as a Trusted Web Activity."""
+    return [
+        {
+            "relation": ["delegate_permission/common.handle_all_urls"],
+            "target": {
+                "namespace": "android_app",
+                "package_name": ANDROID_APP_ID,
+                "sha256_cert_fingerprints": list(ANDROID_CERT_SHA256),
+            },
+        }
+    ]
 
 
 @get("/robots.txt", sync_to_thread=False)
