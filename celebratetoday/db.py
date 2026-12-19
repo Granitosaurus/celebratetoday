@@ -290,9 +290,28 @@ CREATE UNIQUE INDEX IF NOT EXISTS translations_calendar_shown
 -- The review queues (oldest proposals first, per language) and the per-author daily limit.
 CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, created_at);
 CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
+
+-- Personal access tokens for scripts and AI agents: the /api/v1 routes and the MCP endpoint
+-- at /mcp. Only a hash of the token is stored; `prefix` is its start, shown so the owner can
+-- tell tokens apart. trust:
+--   standard  what the token proposes waits for review (the default)
+--   trusted   only an admin's own token: its proposals can be approved on the spot
+-- `rate_limit` is requests per minute. Revoking deletes the row.
+CREATE TABLE IF NOT EXISTS access_tokens (
+    id           INTEGER PRIMARY KEY,
+    user_id      INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    name         TEXT NOT NULL,
+    prefix       TEXT NOT NULL,
+    token_hash   TEXT NOT NULL UNIQUE,
+    trust        TEXT NOT NULL DEFAULT 'standard',
+    rate_limit   INTEGER NOT NULL DEFAULT 60,
+    created_at   TEXT NOT NULL,
+    last_used_at TEXT
+);
+CREATE INDEX IF NOT EXISTS access_tokens_user ON access_tokens (user_id);
 """
 
-SCHEMA_VERSION = 13
+SCHEMA_VERSION = 14
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -360,6 +379,8 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
             if col not in cols:
                 conn.execute(f"ALTER TABLE events ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         _widen_event_dates(conn)
+    if version < 14:
+        pass  # v14: access_tokens, created by SCHEMA above
     conn.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS calendars_clippings ON calendars (owner_id)"
         " WHERE clippings = 1"

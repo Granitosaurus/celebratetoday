@@ -646,6 +646,30 @@ lighting effect.
   are dormant; reuse the sticker.homes recipe).
 - Edit suggestions on public events (v1: owner/admin edit, everyone else submits their own).
 
+## Access tokens and MCP (`routes/agent.py`, `mcp.py`)
+
+Personal access tokens (`access_tokens`, hash only, `ctp_` prefix so they can't be mixed up
+with watch tokens) authenticate `/api/v1/*` and `/mcp`. A token's viewer is never an admin;
+`trust` is `trusted` only for an admin's token and only while they stay admin, and is read
+by nothing yet: the propose tools will use it (trusted: approve on the spot; standard: into
+the review queue). The rate limit is per token per minute, in memory (`TokenRateLimiter`;
+fine because `ct serve` is always one worker). `last_used_at` is written at most every 5
+minutes so reads don't take the write lock each time.
+
+litestar-mcp (pinned, pre-1.0) turns the routes marked `mcp_tool=` into tools and runs each
+call through Litestar's pipeline: route guards run, route middleware does not. So
+`require_token` is both the `/api/v1` router guard and the `/mcp` endpoint guard; it stores the
+viewer in `scope["state"]`, which the tool dispatch inherits, so a tool call counts once.
+Quirks of 0.23: tools register twice per Router (log quieted in `mcp.py`); its CLI import
+fires a Click DeprecationWarning (silenced at import); `sync_to_thread` hides the docstring,
+so the `tool()` helper passes it as the route `description`. `/api/v1` and `/mcp` answer JSON
+errors (`json_error`), not the login redirect, and are excluded from CSRF (bearer only, and
+litestar-mcp rejects cross-origin `Origin` headers on `/mcp`).
+
+Propose tools (translation, new event, fact fix) wait for the translations table and the
+review queue: they will be `POST` routes here with `mcp_tool=`, writing `proposed` rows tagged
+with `token_id`, auto-approved when `trust == "trusted"`.
+
 ## Pebble watch linking
 
 The watchapp's settings page is bundled in the watchapp (`celebratetoday-pebble`), not served

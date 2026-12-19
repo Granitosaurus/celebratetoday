@@ -23,7 +23,8 @@ from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import art, assets, db, emoji, i18n, services, ui, webstats
 from .config import settings
-from .routes import admin, api, auth, cards, feeds, meta, pages, translations
+from .mcp import plugin as mcp_plugin
+from .routes import admin, agent, api, auth, cards, feeds, meta, pages, translations
 from .web import current_user, render
 
 log = logging.getLogger("celebratetoday")
@@ -70,6 +71,8 @@ async def lifespan(app: Litestar) -> AsyncIterator[None]:
 
 
 def http_exception_handler(request: Request, exc: HTTPException) -> Response:
+    if request.url.path.startswith(("/api/v1/", "/mcp")):
+        return agent.json_error(request, exc)  # bearer-token clients get JSON, not a login page
     if isinstance(exc, NotAuthorizedException):
         return Redirect(f"/auth/login?next={request.url.path}")
     try:
@@ -243,6 +246,7 @@ def create_app() -> Litestar:
             translations.router,
             pages.router,
             api.router,
+            agent.router,
             admin.router,
             cards.router,
             feeds.router,
@@ -269,7 +273,9 @@ def create_app() -> Litestar:
             # The Pebble settings page is bundled in the watchapp and has no session; what
             # these accept is protected by the link code and token instead. Share cards are
             # read-only, and Cloudflare won't cache a response that sets the CSRF cookie.
-            exclude=["^/api/pebble/", "^/card/"],
+            # /api/v1 and /mcp take a bearer token (no cookies), and litestar-mcp checks the
+            # Origin of what reaches /mcp.
+            exclude=["^/api/pebble/", "^/card/", "^/api/v1/", "^/mcp"],
         ),
         dependencies={"user": Provide(current_user, sync_to_thread=True)},
         exception_handlers={
@@ -277,6 +283,7 @@ def create_app() -> Litestar:
             Exception: unhandled_exception_handler,
         },
         lifespan=[lifespan],
+        plugins=[mcp_plugin],
         debug=settings.debug,
         openapi_config=None,  # public site, no API docs
         request_max_body_size=1024 * 1024,

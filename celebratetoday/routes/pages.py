@@ -772,6 +772,63 @@ def my_calendars_moved() -> Redirect:
     return Redirect(MY_CALENDARS, status_code=301)
 
 
+def _tokens_page(request: Request, user: dict, new_token: str = "", status_code: int = 200):
+    with db.read() as conn:
+        tokens = services.user_access_tokens(conn, user["id"])
+    return render(
+        request,
+        "my_tokens.html.jinja",
+        status_code=status_code,
+        user=user,
+        tokens=tokens,
+        new_token=new_token,
+        mcp_url=settings.url("/mcp"),
+        api_url=settings.url("/api/v1"),
+        default_rate=services.TOKEN_RATE_DEFAULT,
+        max_rate=services.TOKEN_RATE_MAX,
+        noindex=True,
+    )
+
+
+@get("/my/tokens", guards=[require_login], sync_to_thread=True)
+def my_tokens(request: Request, user: NamedDependency[dict | None]) -> Template:
+    if user is None:
+        raise NotFoundException()
+    return _tokens_page(request, user)
+
+
+@post("/my/tokens", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)
+def token_create(request: Request, user: NamedDependency[dict | None], data: Form) -> Template:
+    """Shows the new token on this response only (never stored, never in a flash cookie)."""
+    if user is None:
+        raise NotFoundException()
+    try:
+        with db.connect() as conn:
+            _, token = services.create_access_token(
+                conn,
+                user,
+                data.get("name", ""),
+                trust="trusted" if data.get("trusted") else "standard",
+                rate_limit=data.get("rate_limit"),
+            )
+    except services.InputError as exc:
+        flash(request, exc, "error")
+        return _tokens_page(request, user, status_code=400)
+    response = _tokens_page(request, user, new_token=token)
+    response.headers["cache-control"] = "no-store"
+    return response
+
+
+@post("/my/tokens/{token_id:int}/revoke", guards=[require_login], sync_to_thread=True)
+def token_revoke(
+    request: Request, user: NamedDependency[dict | None], token_id: FromPath[int]
+) -> Redirect:
+    with db.connect() as conn:
+        services.revoke_access_token(conn, user, token_id)
+    flash(request, "Token revoked. Whatever used it can no longer read anything.", "success")
+    return Redirect("/my/tokens")
+
+
 @get("/my", guards=[require_login], sync_to_thread=True)
 def mine(
     request: Request, user: NamedDependency[dict | None], day: FromQuery[str] = ""
@@ -1324,8 +1381,8 @@ router = Router(
     route_handlers=[
         index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
-        clip, my_watches, watch_remove, mytoday, mytoday_subscribe, mine,
-        calendar_find, my_calendars_moved, calendar_create,
+        clip, my_watches, watch_remove, my_tokens, token_create, token_revoke, mytoday,
+        mytoday_subscribe, mine, calendar_find, my_calendars_moved, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         set_language, android, about, terms, claims_form, claims_submit, day_page,
