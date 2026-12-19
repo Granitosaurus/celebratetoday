@@ -16,8 +16,13 @@ admin = App(name="admin", help="Admin and ban flags on user accounts.")
 events_app = App(name="events", help="Event library: review queue, takedowns, listing.")
 claims = App(name="claims", help="Copyright / trademark / abuse claims inbox.")
 calendars_app = App(name="calendar", help="Calendar takedowns and listing.")
-translations_app = App(name="translations", help="Event text in other languages.")
-for sub in (admin, events_app, claims, calendars_app, translations_app):
+translations_app = App(
+    name="translations", help="Event text in other languages: trusted imports (approved)."
+)
+translate_app = App(
+    name="translate", help="Machine translations of the site library (seed/translations/machine/)."
+)
+for sub in (admin, events_app, claims, calendars_app, translations_app, translate_app):
     app.command(sub)
 
 
@@ -400,6 +405,151 @@ def resolve(claim_id: int, note: str = "", dismiss: bool = False, reopen: bool =
     with _conn() as conn:
         ok = services.resolve_claim(conn, claim_id, status, note)
     print(f"#{claim_id} -> {status}" if ok else "not found")
+
+
+# ---------------------------------------------------------------- translations
+
+
+def _jobs(langs: str, deck: list[str] | None, fill_names: bool):
+    from . import translate
+
+    with db.read() as conn:
+        return translate.find_jobs(
+            conn, translate.tier_langs(langs), decks=deck or None, fill_names=fill_names
+        )
+
+
+def _save_jobs(jobs, memory) -> int:
+    """Write the jobs the memory now answers, in one short write transaction."""
+    from . import translate
+
+    if not jobs:
+        return 0
+    with _conn() as conn:
+        left = translate.apply_memory(conn, jobs, memory)
+    return len(jobs) - len(left)
+
+
+@translate_app.command(name="stats")
+def translate_stats(
+    langs: str = "tier1", deck: list[str] | None = None, fill_names: bool = False
+) -> None:
+    """How much is left to translate: rows, and unique texts x languages (what a backend
+    sees), before and after what seed/translations/machine/ already answers."""
+    from . import translate
+
+    jobs = _jobs(langs, deck, fill_names)
+    memory = translate.Memory.load()
+    left = [j for j in jobs if memory.get(j.lang, j.text) is None]
+    for label, js in (("missing in the database", jobs), ("not in the seed memory", left)):
+        print(label + ": " + ", ".join(f"{k} {v:,}" for k, v in translate.size(js).items()))
+    per_deck: dict[str, int] = {}
+    for items in translate.pending_items(left).values():
+        for it in items:
+            per_deck[it.deck] = per_deck.get(it.deck, 0) + len(it.text)
+    for d, n in sorted(per_deck.items(), key=lambda kv: -kv[1]):
+        print(f"  {d:40} {n:>10,} chars x languages")
+
+
+@translate_app.command(name="load")
+def translate_load(
+    langs: str = "all", deck: list[str] | None = None, fill_names: bool = False
+) -> None:
+    """Save the seed/translations/machine/ memory into the database as machine rows, wherever a
+    field has no approved row and no up-to-date machine row. Safe to re-run."""
+    from . import translate
+
+    jobs = _jobs(langs, deck, fill_names)
+    n = _save_jobs(jobs, translate.Memory.load())
+    print(f"saved {n:,} machine translations; {len(jobs) - n:,} still untranslated")
+
+
+@translate_app.command(name="run")
+def translate_run(
+    langs: str = "tier1",
+    deck: list[str] | None = None,
+    fill_names: bool = False,
+    backend: str = "anthropic",
+    model: str = "",
+    limit: int = 0,
+) -> None:
+    """Translate what neither the database nor seed/translations/machine/ has yet, with a backend
+    (`anthropic`: ANTHROPIC_API_KEY or `ant auth login`, model from --model or
+    CT_TRANSLATE_MODEL). Adds the results to seed/translations/machine/ and the database as it
+    goes, so it can be stopped and re-run. --limit caps the batches (for a trial)."""
+    from . import translate
+
+    memory = translate.Memory.load()
+    jobs = _jobs(langs, deck, fill_names)
+    n = _save_jobs(jobs, memory)
+    jobs = [j for j in jobs if memory.get(j.lang, j.text) is None]
+    print(f"{n:,} rows from the seed memory; {translate.size(jobs)}")
+    fn = translate.BACKENDS[backend](**({"model": model} if model else {}))
+    done = 0
+    for lang, items in translate.pending_items(jobs).items():
+        for batch in translate.batches(items):
+            if limit and done >= limit:
+                break
+            try:
+                results = fn(batch, lang)
+            except Exception as exc:  # one bad batch shouldn't stop the run
+                print(f"{lang}: batch of {len(batch)} failed: {exc}")
+                continue
+            added, bad = translate.add_results(memory, batch, lang, results, fn.origin)
+            memory.save()
+            done += 1
+            print(f"{lang} {batch[0].deck}: {added} added, {len(bad)} rejected")
+    print(f"saved {_save_jobs(jobs, memory):,} machine translations")
+
+
+@translate_app.command(name="export")
+def translate_export(
+    path: Path, langs: str = "tier1", deck: list[str] | None = None, fill_names: bool = False
+) -> None:
+    """Write the texts still to translate as JSONL ({lang, id, field, deck, text}) for a
+    translator without an API backend. Fill in `text` and read it back with `import`."""
+    from . import translate
+
+    memory = translate.Memory.load()
+    jobs = [j for j in _jobs(langs, deck, fill_names) if memory.get(j.lang, j.text) is None]
+    n = 0
+    with path.open("w") as fh:
+        for lang, items in translate.pending_items(jobs).items():
+            for it in items:
+                row = {"lang": lang, "id": it.hash, "field": it.field, "deck": it.deck,
+                       "country": it.scope}  # fmt: skip
+                fh.write(json.dumps({**row, "text": it.text}, ensure_ascii=False) + "\n")
+                n += 1
+    print(f"wrote {n:,} texts to {path}")
+
+
+@translate_app.command(name="import")
+def translate_import(
+    path: Path, origin: str = "machine", langs: str = "all", fill_names: bool = False
+) -> None:
+    """Read translated JSONL rows ({lang, id, text}; ids from `export`) into
+    seed/translations/machine/ and the database. Rows that fail the checks (empty, too long, a
+    number or code lost) are listed and skipped."""
+    from . import translate
+
+    memory = translate.Memory.load()
+    jobs = _jobs(langs, None, fill_names)
+    pending = translate.pending_items(jobs)
+    index = {(lang, it.hash): it for lang, items in pending.items() for it in items}
+    results: dict[str, dict[str, object]] = {}
+    for line in path.read_text().splitlines():
+        if line.strip():
+            r = json.loads(line)
+            results.setdefault(r["lang"], {})[r["id"]] = r["text"]
+    added = 0
+    for lang, got in results.items():
+        items = [index[(lang, h)] for h in got if (lang, h) in index]
+        n, bad = translate.add_results(memory, items, lang, got, origin)
+        added += n
+        for it in bad:
+            print(f"rejected {lang} {it.hash}: {got.get(it.hash)!r} for {it.text!r}")
+    memory.save()
+    print(f"added {added:,} to the seed memory; saved {_save_jobs(jobs, memory):,} rows")
 
 
 def main() -> None:

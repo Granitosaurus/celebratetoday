@@ -182,6 +182,35 @@ UI stays English (browser translation covers it), so there is no gettext.
   Orthodox Easter Monday, HU 15 Mar and 23 Oct), GR 26 Dec (named for the Synaxis), and
   Greek Orthodox Easter / Holy Saturday / Pentecost, which python-holidays doesn't list.
 
+### Machine translation (`translate.py`, `ct translate`, phase 3)
+- **Scope**: the site's own text, i.e. public events with `owner_id IS NULL` and the title/blurb
+  of site calendars. User events and calendars are left to their owners (a later
+  "Translate this calendar"). A field is queued per language when it has no approved row and
+  its machine row is missing or has an old `source_hash`. Only `machine` rows are written, so
+  approved and proposed rows are never touched.
+- **Names**: name-day names are never translated. City, animal, plant and public-holiday names
+  come from Wikidata / python-holidays as approved rows, so their names are skipped
+  (`NAMES_FROM_ELSEWHERE`, matched on the calendar slug) unless the event is also in another
+  site calendar (e.g. "Dog" is an emoji too). `--fill-names` machine-translates whatever names
+  those imports left missing.
+- **Translation memory**, `seed/translations/machine/<lang>.json` (apart from the trusted
+  imports one folder up): `source_hash -> text`, plus `origin`
+  (file default) and `origins` (exceptions); `en.json` holds the sources for reviewers. Keyed by
+  source text, so a text on many events (name-day blurbs) is translated once and an edited source
+  simply stops matching. Deploy: `ct translate load` (safe to re-run; run it after `ct calendar
+  import` of a changed deck, since new hashes only match new rows).
+- **Filling the memory**: `ct translate run --langs tier1` with the `anthropic` backend
+  (`uv sync --extra translate`; `ANTHROPIC_API_KEY` or `ant auth login`; model from `--model` or
+  `CT_TRANSLATE_MODEL`). Batches are one deck at a time (shared context) of at most 60 texts /
+  6,000 characters, the memory is saved after every batch, and a failed batch is skipped, so a
+  run can be stopped and restarted. Without an API key: `ct translate export todo.jsonl`, fill in
+  `text`, `ct translate import done.jsonl --origin machine:<who>`.
+- **Checks** on every answer (`translate.check`): not empty, within `TRANSLATION_MAX` and at most
+  twice the source (+40), and every U+ code and 3-4 digit number (years) of the source still
+  there. Other numbers may use local formatting (2,5 mln). Rejected ones stay queued.
+- `ct translate stats` gives the size: tier 1 over the seed data is ~11.6k unique texts,
+  ~886k characters, so ~139k texts x languages and ~10.6M characters; tier 2 ~8.9M more.
+
 
 
 - Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus

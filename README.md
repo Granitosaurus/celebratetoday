@@ -69,6 +69,10 @@ ct events list [--status pending] [-q chess] [--tag food] [--untagged]
 ct calendar list [--public] / calendar hide <id> [--unhide]   # flags P/H, then L listed, R in review, X declined
 ct claims list [--all] / show <id> / resolve <id> [--note ..] [--dismiss|--reopen]
 ct stats / backup / serve / init-db / import / export / official / enrich
+ct translate load                       # save seed/translations/machine/ as machine rows (re-runnable)
+ct translate stats [--langs tier1]      # what is left to translate, per deck
+ct translate run [--langs tier1] [--deck cities]   # fill gaps with the Claude API (--extra translate)
+ct translate export todo.jsonl / import done.jsonl   # the same without an API key
 ```
 
 The review queue, listing requests, claims inbox and takedown buttons are at `/admin` (a 404
