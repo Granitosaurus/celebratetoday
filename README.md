@@ -85,6 +85,8 @@ for non-admins).
   users subscribe to calendars and see `/mytoday` (and `/mytoday.json` for a linked phone).
 - **Calendars**: private / link only / listed. `/calendar/official`,
   `/user/<acct>/calendar/<slug>`, JSON at `/api/calendars/<id>/export.json`.
+- **Translations**: event and calendar text in 22 languages (`config.LANGUAGES`), read with
+  `?lang=lt` on pages and the JSON endpoints; the UI stays English.
 - **Claims** (`/claims`) land in a table for an admin to read; nothing is automated.
 
 See `NOTES.md` for decisions, the export format and follow-ups.

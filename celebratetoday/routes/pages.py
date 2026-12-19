@@ -176,15 +176,13 @@ def month_page(
 ) -> Template:
     if not 1 <= month <= 12:
         raise NotFoundException()
-    lang = i18n.request_lang(request)
     with db.read() as conn:
         counts = {d: n for (m, d), n in services.counts_by_date(conn, user, month=month).items()}
         events, _ = services.list_events(conn, user, month=month, sort="date", limit=2000)
-        by_day: dict[int, list[dict]] = {}
-        for e in events:
-            if len(by_day.setdefault(e["day"], [])) < 40:
-                by_day[e["day"]].append(e)
-        services.translate_events(conn, [e for day in by_day.values() for e in day], lang)
+    by_day: dict[int, list[dict]] = {}
+    for e in events:
+        if len(by_day.setdefault(e["day"], [])) < 40:
+            by_day[e["day"]].append(e)
     return render(
         request,
         "month.html.jinja",
@@ -197,7 +195,6 @@ def month_page(
         counts=counts,
         by_day=by_day,
         key=dates.key,
-        content_lang=lang,
     )
 
 
