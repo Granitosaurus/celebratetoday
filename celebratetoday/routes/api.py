@@ -260,9 +260,10 @@ def pebble_directory(q: FromQuery[str] = "") -> Response:
 
 
 @post("/api/pebble/link", sync_to_thread=True, status_code=200, middleware=write_rate_limit)
-def pebble_link_start() -> Response:
+def pebble_link_start(device: FromQuery[str] = "watch") -> Response:
+    """Start linking a device (`?device=watch`, the default, or `android`)."""
     with db.connect() as conn:
-        link = services.start_watch_link(conn)
+        link = services.start_watch_link(conn, device)
     link["url"] = settings.url("/pebble/link?code=" + link["code"])
     return _cors(link)
 

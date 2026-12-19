@@ -412,6 +412,28 @@ def test_watch_link_flow_gives_a_phone_access_to_private_calendars(client):
     assert client.get(export, headers=auth).status_code == 401
 
 
+def test_link_page_words_itself_for_the_device_and_keeps_its_alert_in_one_block(client):
+    alice = make_user("alice@example.social")
+    watch = client.post("/api/pebble/link").json()  # no device: a watch, as the Pebble app sends
+    phone = client.post("/api/pebble/link?device=android").json()
+    assert client.post("/api/pebble/link?device=toaster").json()["code"]  # unknown: a watch
+    login_as(client, alice)
+    page = client.get(f"/pebble/link?code={watch['code']}").text
+    assert "Link your Pebble watch" in page and "Pebble app" in page
+    page = client.get(f"/pebble/link?code={phone['code']}").text
+    assert "Link your Android phone" in page and "Celebrate Today app" in page
+    assert "Pebble" not in page.split("<main")[-1]
+    # the alert's text sits in a single block: the alert is a flex row
+    assert 'class="alert alert-warning text-sm"><div>' in page
+    assert post(client, "/pebble/link", {"code": phone["code"]}).status_code in (302, 303)
+    listing = client.get("/my/watches").text
+    assert "Android phone, linked" in listing and "Linked devices" in listing
+    # an old database gets the column with every existing link counted as a watch
+    with db.connect() as conn:
+        conn.execute("UPDATE watch_links SET device = 'watch' WHERE code = ?", (phone["code"],))
+    assert "Pebble watch, linked" in client.get("/my/watches").text
+
+
 def test_watch_link_expiry_and_revoked_token_on_public_calendar(client):
     alice = make_user("alice@example.social")
     e = make_event()

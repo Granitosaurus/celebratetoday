@@ -1,23 +1,24 @@
 {% extends "base.html.jinja" %}
-{% block title %}Link your Pebble watch · {{ site_name }}{% endblock %}
+{% block title %}Link your {{ device.name }} · {{ site_name }}{% endblock %}
 {% block content %}
 <div class="max-w-md mx-auto panel p-6 space-y-4 mt-6">
-  <h1 class="font-display text-3xl">Link your Pebble watch</h1>
+  <h1 class="font-display text-3xl">Link your {{ device.name }}</h1>
   {% if not user %}
-  <p class="text-sm text-base-content/75">Log in first. Then you confirm the code from the watchapp's settings, and the app on your phone can read your calendars, private ones too.</p>
+  <p class="text-sm text-base-content/75">Log in first. Then you confirm the code shown in the {{ device.app }}, and it can read your calendars, private ones too.</p>
   <a class="btn btn-primary btn-pop" href="/auth/login?next={{ ('/pebble/link?code=' ~ code) | urlencode }}">Log in</a>
   {% elif status == 'linked' %}
-  <p>This watch is already linked.</p><a class="btn btn-sm" href="/my/watches">Your watches</a>
+  <p>This {{ device.noun }} is already linked.</p><a class="btn btn-sm" href="/my/watches">Your linked devices</a>
   {% else %}
   {% if code and status == 'pending' %}
-  <div role="alert" class="alert alert-warning text-sm">Only continue if you just tapped <strong>Link my account</strong> in the Pebble app on your own phone, and the code there is <strong class="font-mono">{{ code }}</strong>. If someone sent you this link, do not confirm: it would give them your calendars, private ones too.</div>
-  <p class="text-sm text-base-content/75">Linking lets that phone read all calendars of <strong>@{{ user.acct }}</strong> until you remove it under <a class="link" href="/my/watches">Linked watches</a>. It can not change anything.</p>
-  {% elif code %}<p role="alert" class="text-error text-sm">That code is wrong or has expired. Open the watchapp's settings again.</p>{% endif %}
+  {# One block inside the alert: it is a flex row, so loose text and <strong>s would become columns. #}
+  <div role="alert" class="alert alert-warning text-sm"><div>Only continue if you just asked to link your account in the {{ device.app }} on your own {{ device.noun }}, and the code shown there is <strong class="font-mono">{{ code }}</strong>. If someone sent you this link, do not confirm: it would give them your calendars, private ones too.</div></div>
+  <p class="text-sm text-base-content/75">Linking lets that {{ device.noun }} read all calendars of <strong>@{{ user.acct }}</strong> until you remove it under <a class="link" href="/my/watches">Linked devices</a>. It can not change anything.</p>
+  {% elif code %}<p role="alert" class="text-error text-sm">That code is wrong or has expired. Start linking again in the {{ device.app }}.</p>{% endif %}
   <form method="post" action="/pebble/link" class="space-y-3">
     {{ csrf_input | safe }}
-    <label class="floating-label"><span>Code from the settings page</span>
+    <label class="floating-label"><span>Link code shown in the {{ device.app }}</span>
       <input name="code" class="input w-full font-mono uppercase" value="{{ code }}" maxlength="9" required autocomplete="off" autocapitalize="characters" /></label>
-    <button class="btn btn-primary btn-pop">Link this watch</button>
+    <button class="btn btn-primary btn-pop">Link this {{ device.noun }}</button>
   </form>
   {% endif %}
 </div>
