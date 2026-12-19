@@ -335,16 +335,12 @@ def anthropic_backend(model: str | None = None) -> Backend:
     }
 
     def translate(items: list[Item], lang: str) -> dict[str, str]:
+        # short ids keep the answer small; they map back to source hashes below
         payload = [
-            {
-                "id": it.hash,
-                "field": it.field,
-                "deck": it.deck,
-                "country": it.scope,
-                "text": it.text,
-            }
-            for it in items
-        ]
+            {"id": str(n), "field": it.field, "deck": it.deck, "country": it.scope,
+             "text": it.text}
+            for n, it in enumerate(items, 1)
+        ]  # fmt: skip
         with client.messages.stream(
             model=model,
             max_tokens=64000,
@@ -362,7 +358,10 @@ def anthropic_backend(model: str | None = None) -> Backend:
         if msg.stop_reason != "end_turn":
             raise RuntimeError(f"{lang}: the model stopped with {msg.stop_reason}")
         text = next(b.text for b in msg.content if b.type == "text")
-        return {t["id"]: t["text"] for t in json.loads(text)["translations"]}
+        by_id = {str(n): it.hash for n, it in enumerate(items, 1)}
+        return {
+            by_id[t["id"]]: t["text"] for t in json.loads(text)["translations"] if t["id"] in by_id
+        }
 
     translate.origin = f"machine:{model}"  # type: ignore[attr-defined]
     return translate
