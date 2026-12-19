@@ -36,6 +36,10 @@ def test_front_and_day_pages(client):
     assert r.status_code == 302 and r.headers["location"] in ("/07-19", "/07-20")
     assert client.get("/month/7").status_code == 200
     assert client.get("/robots.txt").status_code == 200
+    links = client.get("/.well-known/assetlinks.json").json()
+    target = links[0]["target"]
+    assert target["namespace"] == "android_app" and target["package_name"] == "app.celebratetoday"
+    assert all(len(fp.split(":")) == 32 for fp in target["sha256_cert_fingerprints"])
     assert "07-20" in client.get("/sitemap.xml").text
 
 

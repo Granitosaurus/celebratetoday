@@ -207,6 +207,7 @@ def create_app() -> Litestar:
             admin.router,
             auth.router,
             meta.oauth_client_metadata,
+            meta.assetlinks,
             meta.robots,
             meta.sitemap,
             create_static_files_router(path="/static", directories=[HERE / "static"]),
