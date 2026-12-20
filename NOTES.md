@@ -169,6 +169,18 @@ UI stays English (browser translation covers it), so there is no gettext.
   when not English). Edit forms always show the source text. Unknown languages are not an
   error: the answer is English. Pages rendered in another language are `noindex` (in
   `web.render`) until language URLs with hreflang exist. Order stays the source order.
+- **Trusted imports** (phase 2): `seed/translations/*.json` rows are
+  `{name, month, day, year, field, lang, text, origin}`, matched to the public library event
+  the same way `ct calendar import` finds it (name + date + year), and saved as `approved`
+  by `ct translations import <files>` (`services.import_translations`). Import the calendars
+  first. Re-running is safe; an approved translation from another origin family (the part
+  of `origin` before `:`, e.g. `web` vs `python-holidays`) is never overwritten.
+- `holidays.json` comes from `scripts/holiday_names.py` (python-holidays' localized names,
+  matched by date and English name; the aliases and skips in it were checked by hand).
+  Tier-2 languages only get names for shared holidays, from each language's home country.
+  Left out on purpose: days where a country reuses one name for two days (BG 26 Dec and
+  Orthodox Easter Monday, HU 15 Mar and 23 Oct), GR 26 Dec (named for the Synaxis), and
+  Greek Orthodox Easter / Holy Saturday / Pentecost, which python-holidays doesn't list.
 
 
 

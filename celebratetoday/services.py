@@ -1543,6 +1543,41 @@ def translate_calendars(conn: sqlite3.Connection, calendars: list[dict], lang: s
     return _apply_translations(conn, calendars, lang, "calendar")
 
 
+def import_translations(conn: sqlite3.Connection, rows: list[dict]) -> dict[str, list]:
+    """Load translations from a trusted source (seed/translations/*.json) as approved.
+
+    Each row: {name, month, day, year, field, lang, text, origin}; the event is the public
+    library event with that name and date, as `ct calendar import` finds it. An approved
+    translation from somewhere else (a person, or another source) is kept: only rows whose
+    origin has the same source family (the part before ':') are replaced. Returns lists of
+    rows by outcome: saved, same (already there), kept, missing (no such event).
+    """
+    out: dict[str, list] = {"saved": [], "same": [], "kept": [], "missing": []}
+    for r in rows:
+        dup = find_duplicate(conn, {**r, "year": r.get("year")}, owner_id=None, status="public")
+        if not dup:
+            out["missing"].append(r)
+            continue
+        have = conn.execute(
+            "SELECT text, origin FROM translations WHERE event_id = ? AND lang = ? AND field = ?"
+            " AND status = 'approved'",
+            (dup["id"], i18n.normalize_lang(r["lang"]), r["field"]),
+        ).fetchone()
+        family = r["origin"].split(":")[0]
+        if have and have["origin"].split(":")[0] != family:
+            out["kept"].append(r)
+            continue
+        if have and have["text"] == clean_text(r["text"], TRANSLATION_MAX[r["field"]]):
+            out["same"].append(r)
+            continue
+        save_translation(
+            conn, event_id=dup["id"], field=r["field"], lang=r["lang"], text=r["text"],
+            status="approved", origin=r["origin"],
+        )  # fmt: skip
+        out["saved"].append(r)
+    return out
+
+
 # ------------------------------------------------------------------ watch links
 
 WATCH_LINK_TTL = timedelta(minutes=15)

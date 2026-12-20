@@ -16,7 +16,8 @@ admin = App(name="admin", help="Admin and ban flags on user accounts.")
 events_app = App(name="events", help="Event library: review queue, takedowns, listing.")
 claims = App(name="claims", help="Copyright / trademark / abuse claims inbox.")
 calendars_app = App(name="calendar", help="Calendar takedowns and listing.")
-for sub in (admin, events_app, claims, calendars_app):
+translations_app = App(name="translations", help="Event text in other languages.")
+for sub in (admin, events_app, claims, calendars_app, translations_app):
     app.command(sub)
 
 
@@ -343,6 +344,25 @@ def calendar_list(public: bool = False, limit: int = 50) -> None:
         flags = ("P" if c["is_public"] else "-") + ("H" if c["hidden"] else "-")
         flags += {"listed": "L", "pending": "R", "rejected": "X"}.get(c["listing"], "-")
         print(f"#{c['id']:<5} {flags} {services.calendar_url(c):<60} events={c['event_count']}")
+
+
+# ---------------------------------------------------------------- translations
+
+
+@translations_app.command(name="import")
+def translations_import(*paths: Path) -> None:
+    """Load names from a trusted source (seed/translations/*.json) as approved translations.
+    Import the calendars first; re-running is safe and keeps translations people approved."""
+    for path in paths:
+        with _conn() as conn:
+            res = services.import_translations(conn, json.loads(path.read_text()))
+        print(
+            f"{path.name}: {len(res['saved'])} saved, {len(res['same'])} unchanged,"
+            f" {len(res['kept'])} kept (approved from another source),"
+            f" {len(res['missing'])} for events not in the library"
+        )
+        for name in sorted({(r["name"], r["month"], r["day"]) for r in res["missing"]})[:20]:
+            print(f"  missing: {name[0]} ({name[2]}.{name[1]})")
 
 
 # ---------------------------------------------------------------- claims
