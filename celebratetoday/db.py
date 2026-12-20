@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS events (
     description  TEXT NOT NULL DEFAULT '',
     url          TEXT NOT NULL DEFAULT '',    -- https:// source / official page
     source       TEXT NOT NULL DEFAULT 'user',  -- 'user' | 'un' | 'thereisadayforthat' | ...
+    source_lang  TEXT NOT NULL DEFAULT 'en',    -- language name/description are written in
     status       TEXT NOT NULL DEFAULT 'private',
     review_note  TEXT NOT NULL DEFAULT '',
     reviewed_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -120,6 +121,7 @@ CREATE TABLE IF NOT EXISTS calendars (
     title       TEXT NOT NULL,
     blurb       TEXT NOT NULL DEFAULT '',
     emoji       TEXT NOT NULL DEFAULT '',
+    source_lang TEXT NOT NULL DEFAULT 'en',      -- language title/blurb are written in
     is_public   INTEGER NOT NULL DEFAULT 0,
     hidden      INTEGER NOT NULL DEFAULT 0,      -- admin takedown
     listing              TEXT NOT NULL DEFAULT 'unlisted',
@@ -199,9 +201,52 @@ CREATE TABLE IF NOT EXISTS calendar_subscriptions (
     PRIMARY KEY (user_id, calendar_id)
 );
 CREATE INDEX IF NOT EXISTS calendar_subscriptions_calendar ON calendar_subscriptions (calendar_id);
+
+-- Translated text of one field of an event or a calendar, in one language. The source text
+-- stays on the event/calendar row (in its source_lang); readers fall back from approved to
+-- machine to that source text. Exactly one of event_id / calendar_id is set.
+--   field   event: name | description; calendar: title | blurb (services.TRANSLATABLE)
+--   lang    a code from config.LANGUAGES (e.g. 'lt', 'zh-Hans'), never the row's source_lang
+--   status  machine   filled by a script (Wikidata, python-holidays, a model): shown when
+--                     nothing is approved
+--           proposed  suggested by a person or a token; shown to nobody until reviewed
+--           approved  checked by the owner or an admin, or imported from a trusted source;
+--                     shown first
+--           rejected  a proposal the reviewer turned down (kept so it isn't re-proposed)
+--   origin  who/what wrote it: 'web', 'wikidata', 'python-holidays', 'machine:<model>', ...
+--   author_id / token_id  the user, and the personal access token if one was used (the
+--           token table comes later, so token_id has no foreign key yet)
+--   source_hash  services.source_hash() of the source text when this was written, so
+--           later code can spot translations of text that has since changed
+-- At most one machine and one approved row per (target, lang, field); proposals may pile up.
+CREATE TABLE IF NOT EXISTS translations (
+    id          INTEGER PRIMARY KEY,
+    event_id    INTEGER REFERENCES events(id) ON DELETE CASCADE,
+    calendar_id INTEGER REFERENCES calendars(id) ON DELETE CASCADE,
+    field       TEXT NOT NULL,
+    lang        TEXT NOT NULL,
+    text        TEXT NOT NULL,
+    status      TEXT NOT NULL DEFAULT 'proposed',
+    origin      TEXT NOT NULL DEFAULT '',
+    author_id   INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    token_id    INTEGER,
+    source_hash TEXT NOT NULL DEFAULT '',
+    reviewed_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    reviewed_at TEXT,
+    created_at  TEXT NOT NULL,
+    updated_at  TEXT NOT NULL,
+    CHECK ((event_id IS NULL) != (calendar_id IS NULL))
+);
+-- The read path: one lookup per page by (target, lang) over the rows that can be shown.
+CREATE UNIQUE INDEX IF NOT EXISTS translations_event_shown
+    ON translations (event_id, lang, field, status)
+    WHERE event_id IS NOT NULL AND status IN ('approved', 'machine');
+CREATE UNIQUE INDEX IF NOT EXISTS translations_calendar_shown
+    ON translations (calendar_id, lang, field, status)
+    WHERE calendar_id IS NOT NULL AND status IN ('approved', 'machine');
 """
 
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -218,6 +263,15 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
         cols = {r[1] for r in conn.execute("PRAGMA table_info(watch_links)")}
         if "device" not in cols:
             conn.execute("ALTER TABLE watch_links ADD COLUMN device TEXT NOT NULL DEFAULT 'watch'")
+    if version < 5:
+        # v5: content translations. The table comes from SCHEMA above; existing events and
+        # calendars were all written in English.
+        for table in ("events", "calendars"):
+            cols = {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+            if "source_lang" not in cols:
+                conn.execute(
+                    f"ALTER TABLE {table} ADD COLUMN source_lang TEXT NOT NULL DEFAULT 'en'"
+                )
 
 
 def now() -> datetime:

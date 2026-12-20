@@ -24,6 +24,39 @@ MASTODON_SCOPES = "read:accounts"
 # Shown at the top of /terms. Change it whenever the wording of the terms changes.
 TERMS_UPDATED = "15 December 2026"
 
+# Languages event and calendar text can be translated into (the UI itself stays English).
+# code (BCP 47, as stored in `translations.lang` and passed as `?lang=`) -> (native name, tier).
+# Tier 0 is the source language of the curated data; tier 1 are the name-day countries
+# (local content already on the site), tier 2 the big-reach languages. Batch fills go by tier.
+SOURCE_LANG = "en"
+LANGUAGES: dict[str, tuple[str, int]] = {
+    "en": ("English", 0),
+    # tier 1: the countries we serve name days and public holidays for
+    "lt": ("Lietuvių", 1),
+    "lv": ("Latviešu", 1),
+    "et": ("Eesti", 1),
+    "pl": ("Polski", 1),
+    "cs": ("Čeština", 1),
+    "sk": ("Slovenčina", 1),
+    "hu": ("Magyar", 1),
+    "hr": ("Hrvatski", 1),
+    "bg": ("Български", 1),
+    "el": ("Ελληνικά", 1),
+    "sv": ("Svenska", 1),
+    "fi": ("Suomi", 1),
+    # tier 2: reach
+    "es": ("Español", 2),
+    "pt": ("Português", 2),
+    "de": ("Deutsch", 2),
+    "fr": ("Français", 2),
+    "it": ("Italiano", 2),
+    "ja": ("日本語", 2),
+    "zh-Hans": ("简体中文", 2),
+    "ko": ("한국어", 2),
+    "id": ("Bahasa Indonesia", 2),
+    "th": ("ไทย", 2),
+}
+
 
 @dataclass(slots=True)
 class Settings:

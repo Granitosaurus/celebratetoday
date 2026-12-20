@@ -14,7 +14,7 @@ from litestar.exceptions import NotFoundException
 from litestar.params import Body, FromPath, FromQuery
 from litestar.response import Redirect, Response, Template
 
-from .. import dates, db, services
+from .. import dates, db, i18n, services
 from ..config import settings
 from ..web import flash, render, require_login, write_rate_limit
 
@@ -55,11 +55,18 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's."""
     today = dates.today()
     month, day = dates.parse_key(d) or (today.month, today.day)
+    lang = i18n.request_lang(request)
     with db.read() as conn:
-        events = services.day_events(conn, user, month, day, today.year)
+        events = services.translate_events(
+            conn, services.day_events(conn, user, month, day, today.year), lang
+        )
         ctx = _decorate(conn, user, events)
-        calendars = services.listed_calendars(conn, limit=6)
+        calendars = services.translate_calendars(
+            conn, services.listed_calendars(conn, limit=6), lang
+        )
         official = services.official_calendar(conn)
+        if official:
+            services.translate_calendars(conn, [official], lang)
         covers = services.cover_events(
             conn, [c["id"] for c in [*calendars, *([official] if official else [])]]
         )
@@ -83,6 +90,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
         lead=calendar.monthrange(today.year, month)[0],
         month_names=dates.MONTH_NAMES,
+        content_lang=lang,
         **ctx,
     )
 
@@ -96,8 +104,11 @@ def today(
     now = dates.today()
     md = dates.parse_key(day)
     month, dom = md or (now.month, now.day)
+    lang = i18n.request_lang(request)
     with db.read() as conn:
-        events = services.day_events(conn, user, month, dom, now.year)
+        events = services.translate_events(
+            conn, services.day_events(conn, user, month, dom, now.year), lang
+        )
         ctx = _decorate(conn, user, events)
     return render(
         request,
@@ -109,6 +120,7 @@ def today(
         key=dates.key(month, dom),
         nudge=md is None,
         now_key=dates.key(now.month, now.day),
+        content_lang=lang,
         **ctx,
     )
 
@@ -132,8 +144,11 @@ def day_page(
         raise NotFoundException()
     month, day = md
     (pm, pd), (nm, nd) = dates.prev_next(month, day)
+    lang = i18n.request_lang(request)
     with db.read() as conn:
-        events = services.day_events(conn, user, month, day, year)
+        events = services.translate_events(
+            conn, services.day_events(conn, user, month, day, year), lang
+        )
         ctx = _decorate(conn, user, events)
     return render(
         request,
@@ -150,6 +165,7 @@ def day_page(
         events=events,
         countries=services.COUNTRIES,
         tags=services.TAGS,
+        content_lang=lang,
         **ctx,
     )
 
@@ -211,6 +227,7 @@ def library(
     nudge = by_day and md is None  # no explicit day: today, until the browser says otherwise
     month, dom = (md or (today.month, today.day)) if by_day else (0, 0)
     filters = {"q": q, "tag": tag, "scope": country, "mine": mine, "year": today.year}
+    lang = i18n.request_lang(request)
     with db.read() as conn:
         if by_day:
             events, total = services.list_events(
@@ -220,6 +237,7 @@ def library(
             events, total = services.list_events(
                 conn, user, sort=sort, limit=PAGE, offset=(page - 1) * PAGE, **filters
             )
+        services.translate_events(conn, events, lang)
         counts = services.counts_by_date(conn, user, **filters)
         ctx = _decorate(conn, user, events)
         tag_counts = services.tag_counts(conn)
@@ -269,6 +287,7 @@ def library(
         countries=services.COUNTRIES,
         month_names=dates.MONTH_NAMES,
         key=dates.key,
+        content_lang=lang,
         **ctx,
     )
 
@@ -349,8 +368,10 @@ def _event_or_404(conn, slug: str, user: dict | None) -> dict:
 def event_page(
     request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
 ) -> Template:
+    lang = i18n.request_lang(request)
     with db.read() as conn:
         e = _event_or_404(conn, slug, user)
+        services.translate_events(conn, [e], lang)
         ctx = _decorate(conn, user, [e])
         in_calendars = conn.execute(
             """SELECT COUNT(*) AS n FROM calendar_events ce
@@ -369,6 +390,7 @@ def event_page(
         countries=services.COUNTRIES,
         tags=services.TAGS,
         noindex=e["status"] != "public",
+        content_lang=lang,
         **ctx,
     )
 
@@ -446,16 +468,18 @@ def event_action(
 def calendars(
     request: Request, user: NamedDependency[dict | None], sort: FromQuery[str] = "likes"
 ) -> Template:
+    lang = i18n.request_lang(request)
     with db.read() as conn:
         rows = services.listed_calendars(conn, sort=sort, limit=96)
         official = services.official_calendar(conn)
+        services.translate_calendars(conn, [*rows, *([official] if official else [])], lang)
         covers = services.cover_events(
             conn, [c["id"] for c in [*rows, *([official] if official else [])]]
         )
         liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        liked=liked, official=official, sort=sort,
+        liked=liked, official=official, sort=sort, content_lang=lang,
     )  # fmt: skip
 
 
@@ -538,9 +562,11 @@ def mytoday(
     if md == (2, 29) and not dates.is_leap(now.year):
         md = None
     month, dom = md or (now.month, now.day)
+    lang = i18n.request_lang(request)
     with db.read() as conn:
         subscribed = services.subscribed_calendars(conn, user)
-        payload = services.today_payload(conn, subscribed, date(now.year, month, dom))
+        payload = services.today_payload(conn, subscribed, date(now.year, month, dom), lang)
+        services.translate_calendars(conn, subscribed, lang)
         taken = {c["id"] for c in subscribed}
         official = services.official_calendar(conn)
         choices = [
@@ -564,6 +590,7 @@ def mytoday(
         key=dates.key(month, dom),
         nudge=md is None,
         now_key=dates.key(now.month, now.day),
+        content_lang=lang,
     )
 
 
@@ -623,11 +650,13 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
 
 
 def _calendar_page(request, user, acct: str | None, slug: str, template: str, **extra) -> Template:
+    lang = i18n.request_lang(request)
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
         if not services.can_view_calendar(c, user):
             raise NotFoundException()
-        events = services.calendar_events(conn, c["id"])
+        services.translate_calendars(conn, [c], lang)
+        events = services.translate_events(conn, services.calendar_events(conn, c["id"]), lang)
         liked = services.liked_calendar_ids(conn, user, [c["id"]])
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
         subscribed = bool(user) and c["id"] in {
@@ -641,7 +670,7 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
         month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c),
         unreviewed=unrev, subscribed=subscribed,
-        can_subscribe=services.can_subscribe_calendar(c, user), **extra,
+        can_subscribe=services.can_subscribe_calendar(c, user), content_lang=lang, **extra,
     )  # fmt: skip
 
 
@@ -806,10 +835,12 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
         rows = services.user_calendars(conn, owner["id"], listed_only=not mine)
         if mine:
             rows = [c for c in rows if c["is_public"] or user["id"] == owner["id"]]
+        lang = i18n.request_lang(request)
+        services.translate_calendars(conn, rows, lang)
         covers = services.cover_events(conn, [c["id"] for c in rows])
     return render(
         request, "profile.html.jinja", user=user, owner=owner, calendars=rows, covers=covers,
-        noindex=not rows,
+        noindex=not rows, content_lang=lang,
     )  # fmt: skip
 
 

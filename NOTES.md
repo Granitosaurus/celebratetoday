@@ -90,7 +90,7 @@ Feeds a phone home screen widget (Android: Jetpack Glance in a separate app repo
 can't host a WebView, so it draws native rows from this JSON).
 
 ```json
-{"v": 1, "date": "2026-12-18", "label": "December 18",
+{"v": 1, "lang": "en", "date": "2026-12-18", "label": "December 18",
  "url": "https://celebratetoday.app/12-18",
  "calendars": [{"id": 1, "name": "Official", "emoji": "🎉",
                 "url": "https://celebratetoday.app/calendar/official"}],
@@ -103,6 +103,8 @@ can't host a WebView, so it draws native rows from this JSON).
 - `?calendars=1,5` (comma list, at most 50, order kept); default is the Official calendar,
   not the whole library: the library day now carries every curated set (cities, animals,
   name days...), far too much for a widget.
+- `?lang=lt` gives translated names, descriptions and calendar names (see Translations);
+  `lang` echoes the language asked for, `en` when it isn't supported.
 - `?tz=Asia/Bangkok` picks "today" in that zone; `?date=YYYY-MM-DD` or `MM-DD` (the zone's
   year) overrides it. Without either it is UTC's today. Bad values are a 400 `{"error"}`.
 - Readable keys, unlike the watch export (this is not stored in localStorage), and absolute
@@ -132,7 +134,43 @@ can't host a WebView, so it draws native rows from this JSON).
 - The link pages still say "watch"; reword them to "device" once the Android app links
   through the same flow.
 
-## Web (inherited from sticker.homes)
+## Translations (schema v5, phase 1 of the i18n roadmap, 2026-12-19)
+
+Only **content** is translated: event names and descriptions, calendar titles and blurbs. The
+UI stays English (browser translation covers it), so there is no gettext.
+
+- **Languages** live in one place, `config.LANGUAGES` (code -> native name, tier). Tier 1 are
+  the name-day countries (lt lv et pl cs sk hu hr bg el sv fi), tier 2 reach (es pt de fr it ja
+  zh-Hans ko id th). `i18n.normalize_lang` maps whatever a client sends (`LT`, `pt_BR`,
+  `zh-CN`) to a supported code or None; Traditional Chinese is deliberately None.
+- **`source_lang`** on `events` and `calendars` (default `en`; everything before v5 is English)
+  says what language the row's own text is in. The text on the row is never replaced.
+- **`translations`** holds one field of one event *or* calendar (CHECK: exactly one of
+  `event_id`/`calendar_id`, both cascade) in one language, with a status:
+  `machine` (scripts: Wikidata, python-holidays, a model), `proposed` (a person or token,
+  never shown), `approved` (owner/admin, or a trusted import), `rejected`. At most one
+  machine and one approved row per (target, lang, field), enforced by the partial unique
+  indexes that also serve the read path; proposals pile up. `origin`, `author_id`,
+  `token_id` (no FK until the token table exists) say who wrote it; `source_hash` is
+  `services.source_hash()` of the source text at the time, so a later script can find
+  translations of text that has since been edited (they are still shown meanwhile).
+- **Write**: `services.save_translation` validates field/lang/status, refuses the row's own
+  source language, upserts machine/approved and adds proposals. Permission checks are the
+  caller's.
+- **Read**: `services.translate_events` / `translate_calendars` swap the fields in place, per
+  field approved > machine > source, and set `row["lang"]` to the language shown. One query
+  per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
+  list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
+  identical to the index's WHERE or sqlite won't use the partial index.
+- **`?lang=`** is read by `i18n.request_lang(request)`, the single helper to extend with
+  account / cookie / Accept-Language / `/lt/` URLs. Used by `/`, `/today`, day pages, `/events`,
+  event pages, calendar pages, `/calendars`, profiles, `/mytoday`, `/today.json`,
+  `/mytoday.json` (which now always carry `"lang"`) and the watch export (`"lang"` only
+  when not English). Edit forms always show the source text. Unknown languages are not an
+  error: the answer is English. Pages rendered in another language are `noindex` (in
+  `web.render`) until language URLs with hreflang exist. Order stays the source order.
+
+
 
 - Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus
   `blob:` in img-src for local upload previews. Everything interactive is in

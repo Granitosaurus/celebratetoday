@@ -15,7 +15,7 @@ from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
 from litestar.params import Body, FromPath, FromQuery, QueryParameter
 
-from .. import dates, db, services
+from .. import dates, db, i18n, services
 from ..config import settings
 from ..web import require_login, write_rate_limit
 
@@ -87,7 +87,9 @@ def calendar_export(
     full: FromQuery[int] = 0,
 ) -> Response:
     """The calendar as JSON for a watch. Anyone who can see the calendar can fetch it;
-    private calendars answer 404 unless the owner is logged in."""
+    private calendars answer 404 unless the owner is logged in. `lang` (e.g. `lt`) gives
+    names and descriptions in that language where translated; unsupported values are
+    ignored (English)."""
     bearer = request.headers.get("authorization", "")
     with db.read() as conn:
         if bearer.lower().startswith("bearer "):
@@ -98,7 +100,9 @@ def calendar_export(
         c = services.get_calendar(conn, calendar_id)
         if not services.can_view_calendar(c, user):
             raise NotFoundException()
-        payload = services.export_payload(conn, c, year=year, full=bool(full))
+        payload = services.export_payload(
+            conn, c, year=year, full=bool(full), lang=i18n.request_lang(request)
+        )
     if user and user.get("link_id"):
         with db.connect() as conn:
             services.touch_watch_link(conn, user["link_id"])
@@ -151,7 +155,9 @@ def _today_response(
     request: Request, user: dict | None, calendars: str, date_: str, tz: str
 ) -> Response:
     """/today.json (user None: public calendars, Official by default, cacheable) and
-    /mytoday.json (the user's subscriptions by default, private, no-store)."""
+    /mytoday.json (the user's subscriptions by default, private, no-store). Both take
+    `?lang=` (translated names and descriptions, falling back to the source text); an
+    unsupported language is not an error, the answer is in English with `"lang": "en"`."""
     day = _today_date(date_.strip()[:10], tz.strip()[:64])
     if isinstance(day, str):
         return err(day)
@@ -178,7 +184,7 @@ def _today_response(
             found = [(official["id"], official)] if official else []
         shown = [c for _, c in found if visible(c)]
         missing = [i for i, c in found if not visible(c)]
-        payload = services.today_payload(conn, shown, day)
+        payload = services.today_payload(conn, shown, day, i18n.request_lang(request))
     if user and user.get("link_id"):
         with db.connect() as conn:
             services.touch_watch_link(conn, user["link_id"])
