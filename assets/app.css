@@ -266,10 +266,12 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 @media (hover: none) { .ad .go { opacity: 1; } }
 
 /* The month as a crossword: day numbers like clue numbers, black squares off the month. */
-.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--rule-strong); max-width: 26rem; background: var(--color-paper); }
+/* No frame and no black squares: each day draws its own hairline, the blanks before the 1st
+   and after the last are plain paper. */
+.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 26rem; border-top: 2px solid var(--rule-strong); }
 .xword .h { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.1em; text-align: center; padding: 0.2rem 0; border-bottom: 1px solid var(--rule-strong); background: color-mix(in srgb, var(--color-ink) 6%, transparent); text-transform: uppercase; }
-.xword a, .xword .blk { position: relative; aspect-ratio: 1; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; place-items: center; text-decoration: none; color: inherit; }
-.xword .blk { background: var(--color-ink); }
+.xword a, .xword .blk { position: relative; aspect-ratio: 1; display: grid; place-items: center; text-decoration: none; color: inherit; }
+.xword a { outline: 1px solid var(--rule); outline-offset: -0.5px; background: var(--color-paper); }
 .xword small { position: absolute; top: 2px; left: 4px; font-family: var(--font-label); font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .xword :is(.emoji-flat, .emoji-glyph) { width: 46%; height: auto; filter: grayscale(1) sepia(0.3); opacity: 0.6; }
 .xword a:hover { background: color-mix(in srgb, var(--color-marker) 60%, transparent); }
@@ -376,10 +378,10 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .listings .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The month page: a wall calendar, crossword style. */
-.month-wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--rule-strong); background: var(--color-paper); }
+.month-wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--rule-strong); }
 .month-wall .h { font-family: var(--font-label); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 0.3rem 0; border-bottom: 1px solid var(--rule-strong); background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
-.month-wall > a, .month-wall > .blk { min-height: 8.5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.month-wall > .blk { background: var(--color-ink); }
+.month-wall > a, .month-wall > .blk { min-height: 8.5rem; }
+.month-wall > a { outline: 1px solid var(--rule); outline-offset: -0.5px; background: var(--color-paper); }
 .month-wall > a { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.35rem 0.45rem 0.5rem; text-decoration: none; color: inherit; min-width: 0; }
 .month-wall > a:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
 .month-wall > a.today { background: var(--color-marker); }
