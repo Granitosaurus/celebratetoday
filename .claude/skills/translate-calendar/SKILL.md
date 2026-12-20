@@ -28,7 +28,8 @@ catalog plus content; see the comments there.
    failure patterns). Fix by editing the JSONL and re-importing, never by hand in the JSON.
 7. `uv run pytest`, `uv run ruff check .`, commit `seed/translations/machine/*.json`, PR, merge.
 8. Production: merging does not load anything. After the release deploys, on stork:
-   `ssh stork 'podman exec celebratetoday_app_1 ct translate load'` (idempotent; never overwrites approved rows),
+   `ssh stork 'podman exec celebratetoday_app_1 ct translate load'` (idempotent; never overwrites approved rows;
+   it also rewrites machine rows whose translation was corrected in the memory),
    and `ct translations import /app/seed/translations/holidays.json` for holiday names.
    The image must contain `seed/translations/` (the Dockerfile copies it).
 
@@ -51,4 +52,16 @@ watch language pack to draw Thai at all.
 ## Known failure patterns (grep for them)
 
 Lithuanian: imperative names ("...diena" after a verb command), "Boxing Day" calque, every
-description starting "Šventė skirta ...", English left in place, dropped years/codes.
+description starting "Šventė skirta ..." or a subjectless "Švenčia X", English left in place,
+dropped years/codes, "Nacionalinė" kept on US fun days, "vertinimo diena" for "Appreciation Day"
+(use "pagerbimo"), "sąmoningumo" for "Awareness" (use "supratimo"), food words ("cream cheese" =
+kreminis sūris, not "trynių"), wrong animals (groundhog = švilpikas). Decades ("1860s") aren't
+caught by the number check: read them ("XIX a. 7-ajame dešimtmetyje", "septintajame dešimtmetyje").
+
+## Correcting translations already in the memory
+
+`import` only takes pending rows. For a review pass over existing text, have reviewers write
+`{hash: corrected text}` and apply it with `translate.Memory.put(lang, source, text, origin)`
+after `translate.check()` (that is what the 2026-12-21 review did, origin
+`machine:claude-code-review`); check each fix's hash really belongs to its source text, since
+reviewers do mis-key rows. Then `ct translate load` pushes the corrections to the database.
