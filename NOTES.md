@@ -246,6 +246,9 @@ Step 2 of the plan, in Lithuanian first.
 - **Converted**: every page except admin, about, terms, privacy and the claims form (they stay
   English; machine-translated legal text isn't authoritative). `app.js` gets its two phrases
   from `data-*` attributes (the tag picker). Admin flash messages and the JSON API are English.
+- **Typography**: `assets/app.css` gives the big headings (text-4xl and up, line-height 1) more
+  room under `:lang(lt)` and `:lang(th)`; Lithuanian ogoneks and Thai tone marks collide with the
+  neighbouring lines otherwise. A new language with tall marks needs a line there.
 - The interface language of a page is the visitor's language even if the page has no content
   (login, forms): `render()` uses `request_lang` when the handler passes no `content_lang`.
 
