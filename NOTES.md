@@ -163,6 +163,11 @@ UI stays English (browser translation covers it), so there is no gettext.
   per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
   list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
   identical to the index's WHERE or sqlite won't use the partial index.
+- **Stale sources**: a `machine` row whose `source_hash` no longer matches the current source
+  text (the event or calendar was edited) is skipped on read, so the field shows the source
+  until `ct translate run` rewrites it. An `approved` row stays shown (a person checked it, and
+  most edits are typo fixes); the review queue flags it. Check is per field, so an edited name
+  doesn't hide a still-valid translated description.
 - **Which language** a request gets is `i18n.request_lang(request, user)`, the one resolver
   every route uses: explicit (`?lang=lt`, then a `/lt/` URL prefix) > the account's saved
   language (`users.lang`, schema v6; a linked watch or phone token carries its owner's) >
