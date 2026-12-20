@@ -132,3 +132,30 @@ def today() -> date:
 
 def all_keys() -> list[str]:
     return [key(m, d) for m in range(1, 13) for d in range(1, DAYS_IN_MONTH[m - 1] + 1)]
+
+
+# The moon, for the front page's sky box. Mean synodic month from a known new moon; good to
+# within a day, which is all a "waxing gibbous" label needs.
+SYNODIC = 29.530588853
+_NEW_MOON = datetime(2000, 1, 6, 18, 14, tzinfo=UTC)
+MOON_PHASES = [
+    ("New moon", "🌑"),
+    ("Waxing crescent", "🌒"),
+    ("First quarter", "🌓"),
+    ("Waxing gibbous", "🌔"),
+    ("Full moon", "🌕"),
+    ("Waning gibbous", "🌖"),
+    ("Last quarter", "🌗"),
+    ("Waning crescent", "🌘"),
+]
+
+
+def moon(day: date) -> dict:
+    """{'name', 'emoji', 'lit' (percent), 'age' (whole days since new)} at noon UTC on `day`."""
+    import math
+
+    noon = datetime(day.year, day.month, day.day, 12, tzinfo=UTC)
+    age = ((noon - _NEW_MOON).total_seconds() / 86400) % SYNODIC
+    name, emoji = MOON_PHASES[round(age / SYNODIC * 8) % 8]
+    lit = round((1 - math.cos(2 * math.pi * age / SYNODIC)) / 2 * 100)
+    return {"name": name, "emoji": emoji, "lit": lit, "age": int(age)}

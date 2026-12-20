@@ -238,7 +238,7 @@ def test_official_calendar_is_listed_once(client):
         )
         services.fill_official(conn, services.official_calendar(conn))
     text = client.get("/calendars").text
-    assert text.count(">Official<") + text.count("Official</") == 1
+    assert text.count(f'href="/calendar/{services.OFFICIAL_SLUG}"') == 1
 
 
 def test_add_to_calendar_from_event_card(client):
@@ -270,10 +270,9 @@ def test_events_page_filters_drive_the_calendar_widget(client):
     page = client.get("/events?view=day&day=04-12&tag=space").text
     assert "Space Day" in page and "Chess Day" not in page
     assert "April 12" in page
-    assert "heat-1 sel" in page  # the 12th is shaded and selected
-    assert page.count("heat-1") == 1  # only the 12th has *space* events, in all twelve months
-    assert "<sup>" not in page  # the calendar shades days but no longer prints counts
-    assert "1 event</span>" in page  # the day heading carries the total instead
+    assert "has sel" in page  # the 12th has events and is selected
+    assert page.count("cal-day has") == 1  # only the 12th has *space* events, in all twelve months
+    assert "<sup>" not in page and "1 event" not in page  # no counts anywhere
     assert 'name="sort"' in page and "Newest" in page and "By date" not in page
     assert "/events?view=day&amp;day=04-13" in page or "day=04-13" in page  # arrows
     all_page = client.get("/events?tag=games").text
@@ -290,7 +289,6 @@ def test_by_day_sort_orders_events(client):
     make_event(name="Alpha Day", emoji="🌙", month=5, day=1)
     page = client.get("/events?view=day&day=05-01&sort=name").text
     assert page.index("Alpha Day") < page.index("Zed Day")
-    assert "2 events" in page
     assert "Alpha Day" in client.get("/events?view=day&day=05-01&sort=date").text  # falls back
 
 
@@ -339,9 +337,9 @@ def test_mass_add_selected_and_all_matching(client):
 def test_home_page_is_celebrate_today(client):
     make_event(name="Chess Day", emoji="♟", month=7, day=20, tags=["games"])
     page = client.get("/?d=07-20").text
-    assert "Celebrate today" in page and "July 20" in page and "Chess Day" in page
-    assert "Browse by month" not in page and "cal-day" in page  # month widget instead
-    for cta in ("All events", "Add an event", "Create a calendar", "Create your events"):
+    assert "Celebrate" in page and "July 20" in page and "Chess Day" in page
+    assert 'class="xword"' in page  # the month as a crossword
+    for cta in ("Add an event", "Create a calendar", "Create Events"):
         assert cta in page
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
 

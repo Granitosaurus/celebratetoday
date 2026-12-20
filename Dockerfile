@@ -1,10 +1,10 @@
 # syntax=docker/dockerfile:1
 
-# ---- CSS build: Tailwind v4 standalone CLI + daisyUI (same versions as flake.nix) ----
+# ---- CSS build: Tailwind v4 standalone CLI ----
 # Base images are pinned by digest and every download is checked against a
 # sha256, so a re-pushed tag or a tampered release asset fails the build
 # instead of running. Renovate bumps the versions/digests; after a
-# Tailwind/daisyUI bump run `uv run invoke update-asset-hashes` (see NOTES.md).
+# Tailwind or Noto emoji bump run `uv run invoke update-asset-hashes` (see NOTES.md).
 FROM debian:bookworm-slim@sha256:7ff6ba31527b9e336162fa061746c366c4b2032f4d2cff2078bea43f78efe3f8 AS css
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl \
     && rm -rf /var/lib/apt/lists/*
@@ -13,10 +13,6 @@ ARG TARGETARCH
 ARG TAILWIND_VERSION=v4.3.5
 ARG TAILWIND_SHA256_AMD64=e47695cee3f0d90623a91f3939b08bdee610eb5ad99340adff9d4145b284d6cc
 ARG TAILWIND_SHA256_ARM64=ffcd0d21dbd7c605dc12743ff0c0b47debc963c86b399674084c1c8f2c96ecad
-# renovate: datasource=github-releases depName=saadeghi/daisyui
-ARG DAISYUI_VERSION=5.8.3
-ARG DAISYUI_SHA256=b1e758e7a719ca213ec51b2ebcc58678dd5b79a845b2853cb8a7426b53680762
-ARG DAISYUI_THEME_SHA256=e3dc6a029c5e98dadb1eb108aa7559dfc6dbe35b0334677093ce044f93e3197c
 WORKDIR /build
 COPY assets ./assets
 # Tailwind scans these for class names (assets/app.css @source's the
@@ -33,16 +29,29 @@ RUN set -eux; \
         "https://github.com/tailwindlabs/tailwindcss/releases/download/${TAILWIND_VERSION}/tailwindcss-${tw_arch}"; \
     echo "${tw_sha}  /usr/local/bin/tailwindcss" | sha256sum -c -; \
     chmod +x /usr/local/bin/tailwindcss; \
-    mkdir -p assets/vendor; \
-    daisy_url="https://github.com/saadeghi/daisyui/releases/download/v${DAISYUI_VERSION}"; \
-    curl -fsSL -o assets/vendor/daisyui.mjs "${daisy_url}/daisyui.mjs"; \
-    curl -fsSL -o assets/vendor/daisyui-theme.mjs "${daisy_url}/daisyui-theme.mjs"; \
-    printf '%s  %s\n' \
-        "$DAISYUI_SHA256" assets/vendor/daisyui.mjs \
-        "$DAISYUI_THEME_SHA256" assets/vendor/daisyui-theme.mjs \
-        | sha256sum -c -; \
     mkdir -p out; \
     tailwindcss -i assets/app.css -o out/app.css --minify
+
+# ---- Emoji press photos: every Pebble emoji printed as a newsprint halftone ----
+# scripts/press_emoji.py with the `press` dependency group. Only reruns when the script, the
+# allow-list or the lock change. The font is the same file flake.nix pins, checked by sha256.
+FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS emoji
+COPY --from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b /uv /usr/local/bin/uv
+# renovate: datasource=github-tags depName=googlefonts/noto-emoji
+ARG NOTO_EMOJI_VERSION=v2.051
+ARG NOTO_EMOJI_SHA256=72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b
+ENV UV_PYTHON_DOWNLOADS=never
+RUN python -c "import hashlib, sys, urllib.request as u; d = u.urlopen(sys.argv[1]).read(); \
+assert hashlib.sha256(d).hexdigest() == sys.argv[2], 'NotoColorEmoji.ttf checksum mismatch'; \
+open('/NotoColorEmoji.ttf', 'wb').write(d)" \
+    "https://github.com/googlefonts/noto-emoji/raw/${NOTO_EMOJI_VERSION}/fonts/NotoColorEmoji.ttf" \
+    "$NOTO_EMOJI_SHA256"
+WORKDIR /build
+COPY pyproject.toml uv.lock ./
+RUN uv sync --locked --only-group press --no-install-project
+COPY celebratetoday/emoji_allowlist.json ./celebratetoday/
+COPY scripts/press_emoji.py ./scripts/
+RUN .venv/bin/python scripts/press_emoji.py --font /NotoColorEmoji.ttf --out out
 
 # ---- Python runtime ----
 FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime
@@ -71,6 +80,7 @@ COPY README.md ./
 # `ct translate load` and `ct translations import` read.
 COPY seed/translations ./seed/translations
 COPY --from=css /build/out/app.css ./celebratetoday/static/app.css
+COPY --from=emoji /build/out ./celebratetoday/static/emoji
 RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:${PATH}" \

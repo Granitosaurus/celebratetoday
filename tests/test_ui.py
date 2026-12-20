@@ -13,7 +13,7 @@ LT = {
     "Events": "Renginiai",
     "Calendars": "Kalendoriai",
     "Log in": "Prisijungti",
-    "Celebrate today": "Švęskime šiandien",
+    "Add Yours": "Pridėkite savo",
     "{n} event || {n} events": {
         "one": "{n} renginys",
         "few": "{n} renginiai",
@@ -22,6 +22,11 @@ LT = {
     },
     "Be the first: {link}.": "Būkite pirmi: {link}.",
 }
+
+
+# A string the templates still pass through tn(): the one plural left once the pages stopped
+# printing event counts.
+UNREVIEWED = "{n} of your own events aren't in the library; an admin looks at those before listing."
 
 
 @pytest.fixture
@@ -108,7 +113,7 @@ def test_a_translated_page_says_so_and_the_rest_stays_english(client, ui_dir):
     home = client.get("/lt/")
     assert '<html lang="lt">' in home.text
     assert "Prisijungti" in home.text and "Renginiai" in home.text
-    assert "Švęskime šiandien" in home.text
+    assert "Pridėkite savo" in home.text
     # the pages that stay English (about, terms) say so
     about = client.get("/lt/about")
     assert '<html lang="en">' in about.text and "Prisijungti" not in about.text
@@ -156,7 +161,7 @@ def test_templates_extract_cleanly():
     entries, problems = ui.extract()
     assert problems == []
     keys = {e.key for e in entries}
-    assert "Log in" in keys and "{n} event || {n} events" in keys
+    assert "Log in" in keys and f"{UNREVIEWED} || {UNREVIEWED}" in keys
     assert "culture" in keys  # tag names come from services.TAGS
     assert all(e.id for e in entries) and len({e.id for e in entries}) == len(entries)
 
@@ -199,7 +204,7 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
     out = tmp_path / "todo"
     cli.ui_export(out, langs="lt")
     rows = [json.loads(line) for line in (out / "lt.jsonl").read_text().splitlines()]
-    plural = next(r for r in rows if r["source"] == "{n} event")
+    plural = next(r for r in rows if r["source"] == UNREVIEWED)
     assert plural["forms"] == ["one", "few", "many", "other"] and plural["text"] == {}
     assert next(r for r in rows if r["source"] == "Log in")["text"] == ""
 
@@ -208,8 +213,8 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
             return "Prisijungti"
         if "forms" in r:
             return {c: r["source"].replace("{n}", "{n} x") for c in r["forms"]}
-        if r["source"] == "Add":
-            return "Pridėti {oops}"  # bad: placeholder invented
+        if r["source"] == "Clip":
+            return "Iškirpti {oops}"  # bad: placeholder invented
         return ""
 
     (out / "lt.jsonl").write_text(
@@ -218,10 +223,10 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
     capsys.readouterr()
     cli.ui_import(out)
     printed = capsys.readouterr().out
-    assert "rejected lt 'Add'" in printed
+    assert "rejected lt 'Clip'" in printed
     assert ui.catalog("lt")["Log in"] == "Prisijungti"
-    assert isinstance(ui.catalog("lt")["{n} event || {n} events"], dict)
-    assert "Add" not in ui.catalog("lt")
+    assert isinstance(ui.catalog("lt")[f"{UNREVIEWED} || {UNREVIEWED}"], dict)
+    assert "Clip" not in ui.catalog("lt")
     assert len(ui.missing("lt")) < len(rows)
     # a second export only asks for what is still missing
     cli.ui_export(out, langs="lt")
@@ -256,7 +261,7 @@ def test_the_site_is_unchanged_without_a_catalog(client):
     for url in ("/", "/today", "/07-20", f"/e/{e['slug']}", "/lt/", "/lt/07-20"):
         page = client.get(url)
         assert page.status_code == 200 and '<html lang="en">' in page.text, url
-    assert "Celebrate today" in client.get("/lt/").text
+    assert "Add Yours" in client.get("/lt/").text
     assert i18n.SOURCE_LANG == "en"
 
 

@@ -1,33 +1,101 @@
-{# One event as a card. `liked`, `my_calendars`, `in_calendar` come from the page context. #}
-{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false, selectable=false) -%}
-<article class="event-card flex gap-3" id="event-{{ e.id }}">
-  {% if selectable %}<input type="checkbox" class="checkbox checkbox-sm mt-1 shrink-0" name="sel_{{ e.id }}" value="1" form="bulk" data-sel aria-label="{{ t('Select {name}', name=e.name) }}" />{% endif %}
-  <div class="emoji-xl w-12 text-center shrink-0" title="{{ t('Key emoji') }}">{{ e.shown_emoji or e.emoji or '·' }}</div>
+{# Is the event in any of the viewer's calendars? Then it is "clipped". #}
+{% macro _clipped(e, my_calendars, in_calendar) -%}
+{%- set ns = namespace(on=false) -%}
+{%- for c in my_calendars or [] -%}{%- if e.id in in_calendar[c.id] -%}{%- set ns.on = true -%}{%- endif -%}{%- endfor -%}
+{{- 'clipped' if ns.on -}}
+{%- endmacro %}
+
+{# The clip action: adding an event to one of your calendars. Visitors are sent to log in,
+   people without a calendar to make one. #}
+{% macro clip(e, my_calendars, in_calendar, user) -%}
+{% if user and my_calendars %}
+<form method="post" action="/calendars/add" class="clip-form">
+  {{ csrf_input | safe }}
+  <input type="hidden" name="event_id" value="{{ e.id }}" />
+  <select name="calendar_id" aria-label="{{ t('Calendar') }}" data-calendar-select>
+    {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}
+  </select>
+  <button class="clip" type="submit">✂ {{ t('Clip') }}</button>
+</form>
+{% elif user %}
+<a class="clip" href="/my/calendars">✂ {{ t('Clip') }}</a>
+{% else %}
+<a class="clip" href="/auth/login?next={{ path }}" title="{{ t('Log in to keep events in your own calendars') }}">✂ {{ t('Clip') }}</a>
+{% endif %}
+{%- endmacro %}
+
+{# One event in a list: a story in miniature. `liked`, `my_calendars`, `in_calendar` come from
+   the page context. #}
+{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false, selectable=false, show_cal=true) -%}
+<article class="event-card {{ _clipped(e, my_calendars, in_calendar) }}" id="event-{{ e.id }}">
+  {% if selectable %}<input type="checkbox" class="checkbox checkbox-sm mt-1" name="sel_{{ e.id }}" value="1" form="bulk" data-sel aria-label="{{ t('Select {name}', name=e.name) }}" />{% endif %}
+  {{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-mark') }}
   <div class="min-w-0 flex-1">
-    <h3 class="font-bold leading-tight"><a class="link link-hover" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></h3>
-    <div class="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-base-content/70">
-      {% if show_date %}<a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% endif %}
+    <div class="flex items-start justify-between gap-3">
+      <h3><a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></h3>
+      {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}{% if cal %}<a class="event-cal" href="{{ calendar_url(cal) }}" title="{{ cal.title }}"{{ lang_attrs(cal, 'title') }}>{{ cal.title }}</a>{% endif %}
+    </div>
+    <div class="meta mt-1 text-xs">
+      {% if show_date %}<a class="link lbl" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% endif %}
       <span class="badge badge-ghost badge-sm" title="{{ country_name(e.scope, countries[e.scope] if countries else '') }}">{{ e.scope }}</span>
       {% if e.year %}<span class="badge badge-ghost badge-sm">{{ t('{year} only', year=e.year) }}</span>{% endif %}
       {{ status_badge(e) }}
       {% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}">{{ tag_name(tag) }}</a>{% endfor %}
     </div>
-    {% if e.description %}<p class="text-sm mt-1.5 text-base-content/80"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
-    <div class="mt-2 flex flex-wrap items-center gap-2">
+    {% if e.description %}<p class="mt-1.5"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
+    <div class="byline">
+      {{ clip(e, my_calendars, in_calendar, user) }}
       {{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}
-      {% if user and my_calendars %}
-      <form method="post" action="/calendars/add" class="join">
-        {{ csrf_input | safe }}
-        <input type="hidden" name="event_id" value="{{ e.id }}" />
-        <select name="calendar_id" class="select select-xs join-item w-36" aria-label="{{ t('Calendar') }}" data-calendar-select>
-          {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}
-        </select>
-        <button class="btn btn-xs join-item btn-outline">{{ t('Add') }}</button>
-      </form>
-      {% endif %}
     </div>
   </div>
 </article>
+{%- endmacro %}
+
+{# A front-page story: kicker, headline, text, and the clip action. `size` is xl (the lead),
+   lg (the row under the fold) or md (the side column). #}
+{% macro story(e, liked, my_calendars, in_calendar, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true) -%}
+<article class="story {{ _clipped(e, my_calendars, in_calendar) }}{{ ' lead' if size == 'xl' }}" id="event-{{ e.id }}">
+  {# Over a photo the kicker reads first: section, picture, headline. The lead keeps it with its text. #}
+  {% set kicker_on_top = photo and size != 'xl' %}
+  {% if kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
+  {% if photo %}
+  <figure class="photo {{ photo }}">
+    <div class="plate">{{ emoji_img(e.shown_emoji or e.emoji, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div>
+  </figure>
+  {% endif %}
+  <div>
+    {% if not kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
+    {% set tag = 'h2' if size == 'xl' else 'h3' %}
+    <{{ tag }} class="headline headline-{{ size }}"><a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></{{ tag }}>
+    {% if deck %}<p class="deck">{{ deck }}</p>{% endif %}
+    {% if e.description %}<p class="{{ 'dropcap' if dropcap }}"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
+    <div class="byline">
+      {{ clip(e, my_calendars, in_calendar, user) }}
+      {% if likes %}{{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}{% endif %}
+    </div>
+    {% if caller is defined %}{{ caller() }}{% endif %}
+  </div>
+</article>
+{%- endmacro %}
+
+{% macro _kicker(kicker, kicker_url) -%}
+{% if kicker and kicker_url %}<a class="lbl kicker story-kicker" href="{{ kicker_url }}">{{ kicker }}</a>
+{% elif kicker %}<span class="lbl kicker story-kicker">{{ kicker }}</span>{% endif %}
+{%- endmacro %}
+
+{# A moon phase's name in the page language (dates.MOON_PHASES). #}
+{% macro moon_name(name) -%}
+{{- {'New moon': t('New moon'), 'Waxing crescent': t('Waxing crescent'), 'First quarter': t('First quarter'),
+     'Waxing gibbous': t('Waxing gibbous'), 'Full moon': t('Full moon'), 'Waning gibbous': t('Waning gibbous'),
+     'Last quarter': t('Last quarter'), 'Waning crescent': t('Waning crescent')}.get(name, name) -}}
+{%- endmacro %}
+
+{# The section label over a story: where the event is from and what it's about. #}
+{% macro kicker_for(e) -%}
+{%- set bits = [] -%}
+{%- if e.scope and e.scope != 'WW' -%}{%- set _ = bits.append(country_name(e.scope, countries[e.scope] if countries else '')) -%}{%- else -%}{%- set _ = bits.append(t('Worldwide')) -%}{%- endif -%}
+{%- for tag in e.tags.split()[:2] -%}{%- set _ = bits.append(tag_name(tag)) -%}{%- endfor -%}
+{{- bits | join(' · ') -}}
 {%- endmacro %}
 
 {% macro status_badge(e) -%}
@@ -40,24 +108,23 @@
 {# A like toggle. Anonymous visitors get a link to log in; owners just see the count. #}
 {% macro like_button(url, liked, count, user, owner_id) -%}
 {% if user and user.id != owner_id %}
-<button type="button" class="btn btn-xs btn-ghost px-1 gap-1 h-6 min-h-0" data-like="{{ url }}" aria-pressed="{{ 'true' if liked else 'false' }}" title="{{ t('Like') }}">
+<button type="button" class="like" data-like="{{ url }}" aria-pressed="{{ 'true' if liked else 'false' }}" title="{{ t('Like') }}">
   <span data-like-heart aria-hidden="true">{{ '♥' if liked else '♡' }}</span><span data-like-count>{{ count }}</span>
 </button>
 {% elif not user %}
-<a class="btn btn-xs btn-ghost px-1 gap-1 h-6 min-h-0" href="/auth/login?next={{ path }}" title="{{ t('Log in to like') }}"><span aria-hidden="true">♡</span>{{ count }}</a>
+<a class="like" href="/auth/login?next={{ path }}" title="{{ t('Log in to like') }}"><span aria-hidden="true">♡</span>{{ count }}</a>
 {% else %}
-<span class="text-xs text-base-content/60" title="{{ t('Likes') }}">♥ {{ count }}</span>
+<span class="like" title="{{ t('Likes') }}">♥ {{ count }}</span>
 {% endif %}
 {%- endmacro %}
 
+{# A calendar as a classified ad. #}
 {% macro calendar_card(c, covers, liked=none) -%}
-<a href="{{ calendar_url(c) }}" class="panel cal-card block peel">
-  <div class="cal-top flex justify-between"><span class="truncate"{{ lang_attrs(c, 'title') }}>{{ c.emoji }} {{ c.title }}</span><span class="font-normal opacity-80">{{ c.event_count }}</span></div>
-  <div class="cal-emoji">{% for m in covers.get(c.id, []) %}<span>{{ m }}</span>{% endfor %}</div>
-  {% if c.blurb %}<p class="px-3 pb-2 text-sm text-base-content/80 line-clamp-2"{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</p>{% endif %}
-  <div class="px-3 pb-2 text-xs text-base-content/70 flex justify-between">
-    <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('official') }}{% endif %}</span><span>♥ {{ c.likes }}</span>
-  </div>
+<a href="{{ calendar_url(c) }}" class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'official' }}">
+  <strong><span class="truncate"{{ lang_attrs(c, 'title') }}>{{ c.title }}</span></strong>
+  {% if c.blurb %}<span class="block line-clamp-3"{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</span>{% endif %}
+  {% set marks = covers.get(c.id, []) %}{% if marks %}<span class="cal-emoji" aria-hidden="true">{% for m in marks %}{{ emoji_img(m, 'flat') }}{% endfor %}</span>{% endif %}
+  <span class="owner"><span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('official') }}{% endif %} · ♥ {{ c.likes }}</span><span class="go">{{ t('Open calendar →') }}</span></span>
 </a>
 {%- endmacro %}
 
@@ -104,17 +171,18 @@
 </div>
 {%- endmacro %}
 
-{# One month of the calendar widget: days shaded by `counts[(month, day)]`, each linking to
-   that day on /events. `base` carries the page's filters; `big` is for the home page. #}
+{# One month of the calendar widget. Days with events are solid, empty ones fade; each links to
+   that day on /events. `counts[(month, day)]` only says whether a day has events (the number is
+   never shown). `base` carries the page's filters; `big` is the roomier size for the home page. #}
 {% macro month_grid(n, name, days, lead, counts, base, day_key, now_key, big=false) -%}
-<div class="{{ 'month-big' if big }}">
-  <div class="{{ 'font-display text-xl mb-1' if big else 'text-sm font-semibold mb-0.5' }}">{{ name }}</div>
-  {% if big %}<div class="grid grid-cols-7 gap-1 text-center text-[0.65rem] uppercase opacity-60 mb-1">{% for d in weekday_heads() %}<span>{{ d }}</span>{% endfor %}</div>{% endif %}
-  <div class="grid grid-cols-7 {{ 'gap-1' if big else 'gap-px' }}">
+<div class="month {{ 'month-big' if big }}">
+  <div class="month-name {{ 'font-display text-xl' if big else 'font-semibold text-sm' }}">{{ name }}</div>
+  <div class="month-heads">{% for d in weekday_heads() %}<span>{{ d }}</span>{% endfor %}</div>
+  <div class="month-days">
     {% for _ in range(lead) %}<span></span>{% endfor %}
-    {% for d in days %}{% set c = counts.get((n, d), 0) %}{% set k = '%02d-%02d' % (n, d) %}
-    <a class="cal-day {{ 'cal-day-big' if big }} heat-{{ 0 if not c else 1 if c < 3 else 2 if c < 6 else 3 }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
-       href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ tn('{date}: {n} event', '{date}: {n} events', c, date=date_label(n, d)) }}">{{ d }}{% if big and c %}<sup>{{ c }}</sup>{% endif %}</a>
+    {% for d in days %}{% set k = '%02d-%02d' % (n, d) %}
+    <a class="cal-day {{ 'has' if counts.get((n, d), 0) }} {{ 'sel' if k == day_key }} {{ 'now' if k == now_key }}"
+       href="{{ events_url(base, view='day', day=k, page=1) }}" title="{{ date_label(n, d) }}">{{ d }}</a>
     {% endfor %}
   </div>
 </div>

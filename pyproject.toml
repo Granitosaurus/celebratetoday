@@ -22,6 +22,11 @@ dev = [
     "pytest>=8",
     "invoke>=2.2",
 ]
+# scripts/press_emoji.py: prints the emoji press photos at build time; not a runtime dependency.
+press = [
+    "pillow>=11",
+    "numpy>=2",
+]
 
 [tool.uv]
 # Only resolve releases at least a week old (same policy as giveaway.quest).

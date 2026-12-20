@@ -1263,6 +1263,36 @@ def cover_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 8
     return out
 
 
+def event_calendars(conn: sqlite3.Connection, event_ids: list[int], lang: str) -> dict[int, dict]:
+    """The one public calendar to name on each event's card: the most specific listed one (the
+    fewest events, then the most liked), and the Official calendar only when it is the sole
+    home. An event can be in many calendars; a card has room for one name."""
+    if not event_ids:
+        return {}
+    rows = conn.execute(
+        CALENDAR_SELECT.replace(
+            "FROM calendars c", ", ce.event_id AS for_event FROM calendars c", 1
+        )
+        + " JOIN calendar_events ce ON ce.calendar_id = c.id"
+        + " WHERE ce.event_id IN (SELECT value FROM json_each(?))"
+        + f" AND (({LISTED_SQL}) OR (c.owner_id IS NULL AND c.is_public = 1 AND c.hidden = 0))",
+        (json.dumps(sorted(set(event_ids))),),
+    ).fetchall()
+    best: dict[int, dict] = {}
+    for r in rows:
+        rank = (
+            r["owner_id"] is None and r["slug"] == OFFICIAL_SLUG,
+            r["event_count"],
+            -r["likes"],
+            r["id"],
+        )
+        if r["for_event"] not in best or rank < best[r["for_event"]][0]:
+            best[r["for_event"]] = (rank, r)
+    unique = {r["id"]: r for _, r in best.values()}
+    translate_calendars(conn, list(unique.values()), lang)
+    return {eid: unique[r["id"]] for eid, (_, r) in best.items()}
+
+
 def export_payload(
     conn: sqlite3.Connection,
     c: dict,
@@ -2226,3 +2256,208 @@ def stats(conn: sqlite3.Connection) -> dict:
             "SELECT COUNT(*) AS n FROM translations WHERE status = 'proposed'"
         ),
     }
+
+
+# ------------------------------------------------------------------ front page
+# The front page is laid out from named site calendars, each themed into its own section,
+# rather than from whatever happens to be popular. A calendar that doesn't exist (yet) leaves
+# its section out. Stories come from the Official calendar.
+FRONT_FEATURES = ("animals", "fruit-and-vegetable-of-the-day", "cities", "emoji-of-the-day")
+FRONT_SKY = "astronomy"
+# Name days: every site calendar whose slug starts with this, one country each, stepped through
+# with arrows. The interface language picks the country shown first.
+FRONT_NAME_DAYS_PREFIX = "name-days-"
+FRONT_NAME_DAYS_BY_LANG = {
+    "lt": "LT",
+    "lv": "LV",
+    "et": "EE",
+    "pl": "PL",
+    "cs": "CZ",
+    "sk": "SK",
+    "hu": "HU",
+    "hr": "HR",
+    "bg": "BG",
+    "el": "GR",
+}
+FRONT_NAME_DAYS_DEFAULT = "LT"
+
+
+def name_days(conn: sqlite3.Connection, month: int, day: int, year: int) -> list[dict]:
+    """Each name-day calendar with names on this day: {calendar, country, names}, in
+    country-code order."""
+    out = []
+    for r in conn.execute(
+        "SELECT slug FROM calendars WHERE owner_id IS NULL AND slug LIKE ? ORDER BY slug",
+        (FRONT_NAME_DAYS_PREFIX + "%",),
+    ).fetchall():
+        cal, rows = site_calendar_day(conn, r["slug"], month, day, year)
+        if cal and rows:
+            out.append(
+                {"calendar": cal, "country": rows[0]["scope"], "names": [e["name"] for e in rows]}
+            )
+    return sorted(out, key=lambda nd: nd["country"])
+
+
+def site_calendar_day(
+    conn: sqlite3.Connection, slug: str, month: int, day: int, year: int
+) -> tuple[dict | None, list[dict]]:
+    """A site-owned public calendar and its events on one day, most liked first."""
+    c = get_calendar_by_path(conn, None, slug)
+    if not c or c["hidden"] or not c["is_public"]:
+        return None, []
+    rows = conn.execute(
+        EVENT_SELECT.replace(
+            "FROM events e",
+            ", ce.emoji AS emoji_override FROM calendar_events ce"
+            " JOIN events e ON e.id = ce.event_id",
+            1,
+        )
+        + """ WHERE ce.calendar_id = ? AND e.month = ? AND e.day = ?
+              AND (e.year IS NULL OR e.year = ?) AND e.status = 'public' AND e.hidden = 0
+              AND COALESCE(u.banned, 0) = 0
+            ORDER BY likes DESC, e.name COLLATE NOCASE""",
+        (c["id"], month, day, year),
+    ).fetchall()
+    for r in rows:
+        r["shown_emoji"] = r["emoji_override"] or r["emoji"]
+    return c, rows
+
+
+def month_emoji(conn: sqlite3.Connection, month: int, year: int) -> dict[int, str]:
+    """Day -> the emoji of that day's most liked Official event, for the month grid."""
+    c = get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+    if not c:
+        return {}
+    out: dict[int, str] = {}
+    for r in conn.execute(
+        """SELECT e.day, COALESCE(NULLIF(ce.emoji, ''), e.emoji) AS emoji
+           FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+           WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)
+             AND e.status = 'public' AND e.hidden = 0
+           ORDER BY e.day, (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) DESC,
+                    e.id""",
+        (c["id"], month, year),
+    ):
+        if r["emoji"] and r["day"] not in out:
+            out[r["day"]] = r["emoji"]
+    return out
+
+
+def front_page(
+    conn: sqlite3.Connection, user: dict | None, month: int, day: int, year: int, lang: str
+) -> dict:
+    """Everything the front page shows for one day, translated into `lang`."""
+    official, stories = site_calendar_day(conn, OFFICIAL_SLUG, month, day, year)
+    if official is None:  # a fresh site without the Official calendar: the whole library
+        stories = day_events(conn, None, month, day, year)
+        for e in stories:
+            e["shown_emoji"] = e["emoji"]
+    if user:  # the viewer's own events that day, after the paper's
+        seen = {e["id"] for e in stories}
+        stories += [
+            e
+            for e in day_events(conn, user, month, day, year)
+            if e["owner_id"] == user["id"] and e["id"] not in seen
+        ]
+    # The lead is the first story with a write-up; a bare name makes a poor headline.
+    lead_at = next((i for i, e in enumerate(stories) if e.get("description")), 0)
+    lead = stories.pop(lead_at) if stories else None
+
+    features = []
+    for slug in FRONT_FEATURES:
+        cal, rows = site_calendar_day(conn, slug, month, day, year)
+        if cal and rows:
+            features.append({"calendar": cal, "event": rows[0]})
+
+    sky_cal, sky = site_calendar_day(conn, FRONT_SKY, month, day, year)
+    names = name_days(conn, month, day, year)
+    from . import dates as _dates
+
+    (tm, td) = _dates.prev_next(month, day)[1]
+    _, tomorrow = site_calendar_day(conn, OFFICIAL_SLUG, tm, td, year + (tm < month))
+    if official is None:
+        tomorrow = day_events(conn, None, tm, td, year + (tm < month))
+
+    translate_events(
+        conn,
+        [*([lead] if lead else []), *stories, *(f["event"] for f in features), *sky, *tomorrow],
+        lang,
+    )
+    translate_calendars(
+        conn,
+        [f["calendar"] for f in features]
+        + [nd["calendar"] for nd in names]
+        + ([sky_cal] if sky_cal else []),
+        lang,
+    )
+    return {
+        "lead": lead,
+        "stories": stories,
+        "features": features,
+        "sky_calendar": sky_cal,
+        "sky": sky,
+        "name_days": names,
+        "name_days_first": FRONT_NAME_DAYS_BY_LANG.get(lang, FRONT_NAME_DAYS_DEFAULT),
+        "tomorrow": tomorrow[:3],
+        "tomorrow_key": _dates.key(tm, td),
+    }
+
+
+def group_day(events: list[dict], event_cal: dict[int, dict]) -> dict:
+    """A day page laid out like the front page: the stories (the Official calendar's events,
+    the viewer's own, anything without a listed calendar), then one section per other site or
+    listed calendar, and the name-day calendars as name lists. `event_cal` is
+    `event_calendars`' pick of one calendar per event."""
+    stories: list[dict] = []
+    sections: dict[int, dict] = {}
+    names: dict[int, dict] = {}
+    for e in events:
+        c = event_cal.get(e["id"])
+        if c is None or (c["owner_id"] is None and c["slug"] == OFFICIAL_SLUG):
+            stories.append(e)
+        elif c["owner_id"] is None and c["slug"].startswith(FRONT_NAME_DAYS_PREFIX):
+            names.setdefault(c["id"], {"calendar": c, "country": e["scope"], "names": []})
+            names[c["id"]]["names"].append(e["name"])
+        else:
+            sections.setdefault(c["id"], {"calendar": c, "events": []})["events"].append(e)
+    return {
+        "stories": stories,
+        "sections": sorted(sections.values(), key=lambda s: s["calendar"]["title"].lower()),
+        "name_days": sorted(names.values(), key=lambda n: n["country"]),
+    }
+
+
+def event_home_calendars(conn: sqlite3.Connection, event_id: int, limit: int = 8) -> list[dict]:
+    """The public calendars an event is in that anyone may browse: site calendars and listed
+    ones, the Official calendar first."""
+    return conn.execute(
+        CALENDAR_SELECT
+        + " JOIN calendar_events ce ON ce.calendar_id = c.id WHERE ce.event_id = ?"
+        + f" AND (({LISTED_SQL}) OR (c.owner_id IS NULL AND c.is_public = 1 AND c.hidden = 0))"
+        + f" ORDER BY (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}') DESC, likes DESC, c.title"
+        + " LIMIT ?",
+        (event_id, limit),
+    ).fetchall()
+
+
+def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, list[dict]]:
+    """Day -> the Official calendar's events that day, most liked first; {} without it."""
+    c = get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+    if not c:
+        return {}
+    out: dict[int, list[dict]] = {}
+    for r in conn.execute(
+        EVENT_SELECT.replace(
+            "FROM events e",
+            ", ce.emoji AS emoji_override FROM calendar_events ce"
+            " JOIN events e ON e.id = ce.event_id",
+            1,
+        )
+        + """ WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)
+              AND e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0
+            ORDER BY e.day, likes DESC, e.name COLLATE NOCASE""",
+        (c["id"], month, year),
+    ):
+        r["shown_emoji"] = r["emoji_override"] or r["emoji"]
+        out.setdefault(r["day"], []).append(r)
+    return out

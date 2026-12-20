@@ -403,4 +403,4 @@ def test_lang_attrs_for_an_event_written_in_another_language(client):
     # translated to English: shown as English, nothing to mark
     save(event_id=e["id"], field="name", lang="en", text="Midsummer", status="approved")
     page = client.get(f"/e/{e['slug']}?lang=en").text
-    assert '<h1 class="font-display text-3xl leading-tight">Midsummer</h1>' in page
+    assert '<h1 class="headline headline-page">Midsummer</h1>' in page

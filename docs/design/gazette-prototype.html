@@ -1,0 +1,717 @@
+<title>Celebrate Today Gazette</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..900,0..100;1,9..144,300..900,0..100&family=Libre+Franklin:wght@500;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap">
+<style>
+/* Layout: one broadsheet front page on lit newsprint. Lead story above a real fold, features and
+   a crossword calendar below it, classifieds for calendars, tomorrow's teaser at the foot.
+   Single muted-light look on purpose: no dark theme. */
+:root {
+  color-scheme: light;
+  --paper: #f0ede6;        /* newsprint, muted but bright enough to read on */
+  --paper-fresh: #f7f5f0;  /* a clipping cut from today's sheet sits a touch brighter */
+  --ink: #1f1b18;          /* warm press black */
+  --ink-soft: #4a443e;
+  --rule: #1f1b1838;
+  --press-blue: #3f6f8f;   /* the one spot colour */
+  --marker: #f2d77a;       /* highlighter */
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Newsreader", "Charter", Georgia, serif;
+  --font-label: "Libre Franklin", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
+  --step--1: 0.8rem; --step-0: 1.02rem; --step-1: 1.25rem; --step-2: 1.6rem; --step-3: 2.3rem; --step-4: clamp(2.8rem, 8vw, 6.4rem);
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: var(--step-0); line-height: 1.45; }
+#paper-gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.sheet { position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding-block: 1.25rem 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible + span { outline: 2px solid var(--press-blue); outline-offset: 2px; }
+.label { font-family: var(--font-label); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* ---------- masthead */
+.ears { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 1px solid var(--rule); padding-bottom: 0.4rem; color: var(--ink-soft); }
+.masthead { text-align: center; padding-block: 0.6rem 0.2rem; }
+.masthead h1 { margin: 0; font-family: var(--font-display); font-size: var(--step-4); font-weight: 850; line-height: 0.95;
+  font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -0.025em; text-wrap: balance; }
+.masthead h1 .mark { display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.16em; vertical-align: 0.12em; }
+.masthead h1 .mark svg { display: none; width: 100%; height: 100%; fill: var(--press-blue); stroke: var(--press-blue); overflow: visible; }
+.masthead h1 .mark .m-sparkle, .masthead h1 .mark .m-tilt { stroke: none; }
+[data-mark="sparkle"] .m-sparkle, [data-mark="tilt"] .m-tilt, [data-mark="burst"] .m-burst { display: block !important; }
+.motto { font-style: italic; color: var(--ink-soft); margin: 0.35rem 0 0; }
+.dateline { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; margin-top: 0.8rem;
+  border-top: 3px double var(--ink); border-bottom: 1px solid var(--ink); padding-block: 0.4rem; }
+.dateline nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+.dateline nav a { text-decoration: none; }
+.dateline nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); font-variation-settings: "SOFT" 50; }
+.dateline .right { display: flex; justify-content: flex-end; gap: 0.8rem; align-items: center; }
+.scrapbook { display: inline-flex; gap: 0.4rem; align-items: center; }
+.scrapbook b { font-family: var(--font-label); background: var(--ink); color: var(--paper-fresh); border-radius: 999px; min-width: 1.5rem; text-align: center; padding: 0.05rem 0.4rem; font-variant-numeric: tabular-nums; transition: transform .2s; }
+.scrapbook b.bump { transform: scale(1.35); }
+.btn-login { font-family: var(--font-label); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink); padding: 0.3rem 0.7rem; border-radius: 2px; cursor: pointer; text-decoration: none; }
+.btn-login:hover { background: var(--ink); color: var(--paper-fresh); }
+
+/* ---------- front page grid */
+.front { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.5rem 2rem; margin-top: 1.4rem; }
+.front > * { min-width: 0; }
+.col-rule { border-left: 1px solid var(--rule); padding-left: 2rem; display: grid; gap: 1.4rem; align-content: start; }
+
+/* An entry: a printed story you can clip out. The shadow is cast by the lamp (--sx/--sy from JS). */
+.entry { position: relative; padding: 0.9rem; margin: -0.9rem; border-radius: 1px;
+  transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, background-color .35s; --sx: 0px; --sy: 0px; }
+.entry::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color .2s; }
+.entry:hover::after, .entry:focus-within::after { border-color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.entry.clipped { background: var(--paper-fresh); transform: translate(-2px, -6px) rotate(var(--tilt, -0.8deg));
+  box-shadow: calc(var(--sx) * 1) calc(var(--sy) * 1) 18px -6px #0000004d, calc(var(--sx) * .3) calc(var(--sy) * .3) 3px #00000026; }
+.entry.clipped::after { border-color: transparent; }
+.entry.clipped::before { content: ""; position: absolute; top: -10px; left: 50%; width: 88px; height: 22px; transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(#ffffff80, #ffffff40); border-left: 1px dashed #0000001a; border-right: 1px dashed #0000001a; backdrop-filter: blur(0.5px); }
+.kicker { color: var(--press-blue); }
+.entry h2, .entry h3 { font-family: var(--font-display); margin: 0.15rem 0 0.35rem; line-height: 1.05; text-wrap: balance; font-variation-settings: "SOFT" 100; }
+.entry h2 { font-size: var(--step-3); font-weight: 800; }
+.entry h3 { font-size: var(--step-2); font-weight: 750; }
+.entry h4 { font-family: var(--font-display); font-size: var(--step-1); font-weight: 700; margin: 0.1rem 0 0.25rem; line-height: 1.1; }
+.deck { font-style: italic; font-size: var(--step-1); color: var(--ink-soft); margin: 0 0 0.7rem; text-wrap: pretty; }
+.body { margin: 0; text-wrap: pretty; hyphens: auto; }
+.body.drop::first-letter { font-family: var(--font-display); font-weight: 800; float: left; font-size: 3.4em; line-height: 0.82; padding: 0.06em 0.08em 0 0; color: var(--press-blue); }
+.byline { color: var(--ink-soft); margin-top: 0.6rem; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.clip { font-family: var(--font-label); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: none; border: 0; color: var(--ink); cursor: pointer; padding: 0.15rem 0; display: inline-flex; gap: 0.35rem; align-items: center;
+  border-bottom: 1.5px solid var(--marker); }
+.clip:hover { background: var(--marker); }
+.entry.clipped .clip { border-bottom-color: transparent; color: var(--press-blue); }
+.readers { font-variant-numeric: tabular-nums; }
+
+/* Press photos: the processed emoji, printed with multiply so the paper shows through the dots. */
+.photo { margin: 0 0 0.6rem; }
+.photo .plate { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%;
+  background: color-mix(in srgb, var(--paper) 92%, var(--ink)); border: 1px solid var(--rule); overflow: hidden; }
+.photo canvas { width: 72%; height: auto; aspect-ratio: 1; mix-blend-mode: multiply; }
+.photo.square .plate { aspect-ratio: 1; }
+.photo.square canvas { width: 82%; }
+.photo figcaption { font-family: var(--font-label); font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.3rem; line-height: 1.35; }
+.photo figcaption b { color: var(--ink); }
+
+.lead { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.lead .photo .plate { aspect-ratio: 1; }
+
+/* the fold: measured by JS and creased into the paper by the shader */
+.fold { grid-column: 1 / -1; height: 1.2rem; display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+.fold span { background: var(--paper); padding-inline: 0.6rem; opacity: 0.0; }
+
+.trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.trio > .entry + .entry { border-left: 0; }
+.trio .photo .plate { aspect-ratio: 16 / 10; }
+.trio .photo canvas { width: 46%; }
+
+/* side boxes */
+.box { border-top: 3px solid var(--ink); padding-top: 0.5rem; }
+.box h3 { font-family: var(--font-display); font-size: var(--step-1); margin: 0.2rem 0 0.5rem; font-weight: 750; }
+.sky { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.sky canvas { width: 100%; aspect-ratio: 1; mix-blend-mode: multiply; }
+.sky dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; font-size: 0.9rem; }
+.sky dt { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); padding-top: 0.2rem; }
+.sky dd { margin: 0; font-variant-numeric: tabular-nums; }
+.names { columns: 2; column-gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.names li { break-inside: avoid; }
+.names li::before { content: "· "; color: var(--press-blue); }
+
+/* features row: the curated "of the day" calendars */
+.features { grid-column: 1 / -1; border-top: 3px double var(--ink); padding-top: 0.6rem; }
+.features > header { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.8rem; }
+.features > header h2 { font-family: var(--font-display); font-size: var(--step-2); margin: 0; font-weight: 800; font-variation-settings: "SOFT" 100; }
+.features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
+.features-grid .body { font-size: 0.92rem; }
+
+/* crossword calendar */
+.lower { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; border-top: 3px double var(--ink); padding-top: 0.8rem; }
+.lower > * { min-width: 0; }
+.lower h2 { font-family: var(--font-display); font-size: var(--step-2); margin: 0 0 0.2rem; font-weight: 800; font-variation-settings: "SOFT" 100; }
+.lower .hint { color: var(--ink-soft); font-style: italic; margin: 0 0 0.7rem; font-size: 0.92rem; }
+.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--ink); max-width: 26rem; }
+.xword .h { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.1em; text-align: center; padding: 0.2rem 0; border-bottom: 1px solid var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.xword a, .xword span.blk { position: relative; aspect-ratio: 1; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; place-items: center; text-decoration: none; }
+.xword span.blk { background: var(--ink); }
+.xword a small { position: absolute; top: 2px; left: 4px; font-family: var(--font-label); font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xword a i { font-style: normal; font-size: 1.05rem; filter: grayscale(1) contrast(1.2) sepia(0.25); opacity: 0.75; }
+.xword a:hover { background: color-mix(in srgb, var(--marker) 60%, transparent); }
+.xword a:hover i { filter: none; opacity: 1; }
+.xword a.today { background: var(--marker); }
+.xword a.today i { filter: none; opacity: 1; }
+.xword a.past i { opacity: 0.35; }
+
+.classifieds { columns: 2; column-gap: 1.2rem; column-rule: 1px solid var(--rule); }
+.ad { break-inside: avoid; border: 1px solid var(--ink); padding: 0.55rem 0.65rem; margin-bottom: 0.8rem; font-size: 0.9rem; line-height: 1.35; }
+.ad strong { display: block; font-family: var(--font-label); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+.ad .owner { display: block; color: var(--ink-soft); font-family: var(--font-label); font-size: 0.68rem; margin-top: 0.3rem; }
+.ad.boxed { border-width: 2px; box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--ink); padding: 0.8rem; }
+
+.tomorrow { grid-column: 1 / -1; border-top: 1px solid var(--ink); border-bottom: 3px double var(--ink); padding-block: 0.5rem; display: flex; gap: 1.2rem; align-items: baseline; flex-wrap: wrap; }
+.tomorrow p { margin: 0; flex: 1 1 20rem; }
+.tomorrow em { font-family: var(--font-display); font-style: italic; font-size: var(--step-1); }
+
+.colophon { margin-top: 1.4rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--ink-soft); font-size: 0.85rem; }
+
+/* prototype controls */
+.pressroom { position: fixed; z-index: 5; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--paper-fresh); border: 1.5px solid var(--ink); padding: 0.6rem 0.75rem; width: 14.5rem; box-shadow: 4px 5px 14px -6px #0006; font-size: 0.85rem; }
+.pressroom legend { padding: 0; margin-bottom: 0.3rem; }
+.pressroom fieldset { border: 0; margin: 0; padding: 0; }
+.pressroom label { display: flex; gap: 0.45rem; align-items: center; cursor: pointer; padding: 0.1rem 0; }
+.pressroom .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem; }
+.pressroom button { background: none; border: 0; font: inherit; cursor: pointer; color: var(--ink-soft); padding: 0; }
+.pressroom.min fieldset, .pressroom.min .lamp { display: none; }
+.pressroom.min { width: auto; }
+.pressroom hr { border: 0; border-top: 1px solid var(--rule); margin: 0.4rem 0; }
+
+.toast { position: fixed; z-index: 6; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 140%);
+  background: var(--ink); color: var(--paper-fresh); font-family: var(--font-label); font-size: 0.85rem; padding: 0.5rem 0.9rem; transition: transform .3s; }
+.toast.on { transform: translate(-50%, 0); }
+
+
+/* ---------- what can be clicked */
+/* Headlines are links to the event's page: a highlighter sweeps under them on hover. */
+.hl { text-decoration: none; background-image: linear-gradient(var(--marker), var(--marker)); background-repeat: no-repeat;
+  background-size: 0% 0.38em; background-position: 0 92%; transition: background-size .25s ease; }
+.entry:hover .hl, .hl:focus-visible { background-size: 100% 0.38em; }
+.hl::after { content: " ›"; color: var(--press-blue); font-weight: 400; opacity: 0; transition: opacity .2s; }
+.entry:hover .hl::after, .hl:focus-visible::after { opacity: 1; }
+/* A kicker naming a calendar is a link to that calendar. */
+a.kicker { text-decoration: underline dotted; text-underline-offset: 3px; }
+a.kicker:hover { text-decoration-style: solid; }
+/* "Go somewhere" links: one style everywhere. */
+.more { display: inline-block; margin-top: 0.6rem; color: var(--press-blue); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.more:hover { color: var(--ink); background: var(--marker); }
+/* Classified ads are whole-card links. */
+a.ad { display: block; text-decoration: none; transition: background-color .15s; }
+a.ad .owner { display: flex; justify-content: space-between; gap: 0.5rem; }
+a.ad .go { color: var(--press-blue); opacity: 0.0; transition: opacity .15s; font-weight: 700; }
+a.ad:hover { background: color-mix(in srgb, var(--marker) 45%, transparent); }
+a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
+@media (hover: none) { .hl::after, a.ad .go { opacity: 1; } }
+
+@media (max-width: 900px) {
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .col-rule { border-left: 0; padding-left: 0; border-top: 3px double var(--ink); padding-top: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+  .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lower { grid-template-columns: minmax(0, 1fr); }
+  .dateline { grid-template-columns: 1fr; text-align: center; }
+  .dateline nav, .dateline .right { justify-content: center; }
+}
+@media (max-width: 620px) {
+  .lead, .trio { grid-template-columns: minmax(0, 1fr); }
+  .trio { gap: 1.6rem; }
+  .features-grid { grid-template-columns: minmax(0, 1fr); }
+  .classifieds { columns: 1; }
+  .ears span:nth-child(2) { display: none; }
+  .pressroom { width: 12.5rem; }
+}
+/* printer's loupe (linen tester): magnifies the halftone under the pointer */
+.loupe { position: fixed; z-index: 7; left: 0; top: 0; width: 170px; height: 170px; border-radius: 50%; pointer-events: none; overflow: hidden;
+  border: 7px solid #26221f; box-shadow: 0 10px 26px -8px #0008, inset 0 0 0 1px #fff6, inset 0 0 18px #0003; background: var(--paper); }
+.loupe canvas { width: 100%; height: 100%; display: block; }
+.loupe::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ffffff55, transparent 38%),
+    repeating-linear-gradient(90deg, transparent 0 13px, #26221f55 13px 14px) bottom / 100% 9px no-repeat; }
+[data-effect="loupe"] .photo canvas { cursor: zoom-in; }
+[data-effect="loupe"] .photo canvas:hover { cursor: none; }
+@media (prefers-reduced-motion: reduce) { .entry, .toast, .scrapbook b { transition: none; } }
+</style>
+
+<canvas id="paper-gl" aria-hidden="true"></canvas>
+
+<div class="sheet">
+  <div class="ears label">
+    <span>Day <span id="doy">354</span> of 365 · <span id="left">11</span> to go</span>
+    <span>4 celebrations today · 3 from the calendars</span>
+  </div>
+
+  <header class="masthead">
+    <h1>Celebrate<span class="mark" aria-hidden="true">
+      <svg class="m-sparkle" viewBox="-50 -50 100 100"><path d="M0-46C4-14 14-4 46 0 14 4 4 14 0 46-4 14-14 4-46 0-14-4-4-14 0-46Z"/></svg>
+      <svg class="m-tilt" viewBox="-50 -50 100 100"><g transform="rotate(-45)"><rect x="-34" y="-19" width="68" height="13" rx="6.5"/><rect x="-34" y="6" width="68" height="13" rx="6.5"/></g></svg>
+      <svg class="m-burst" viewBox="-50 -50 100 100"><g stroke-width="9" stroke-linecap="round"><path d="M0-44V-20M0 20V44M-44 0H-20M20 0H44M-31-31-17-17M17 17 31 31M-31 31-17 17M17-17 31-31"/></g><circle r="8"/></svg>
+    </span>Today</h1>
+    <p class="motto">Something worth celebrating, every day of the year</p>
+    <div class="dateline">
+      <nav class="label" aria-label="Sections">
+        <a href="#events">Events</a><a href="#classifieds">Calendars</a><a href="#xword">The year</a>
+      </nav>
+      <div class="date">Sunday, 20 December 2026</div>
+      <div class="right">
+        <span class="scrapbook label" title="Events you clipped into your calendar">My calendar <b id="clipcount">0</b></span>
+        <a class="btn-login" href="#">Log in</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="front" id="events">
+    <div>
+      <article class="entry lead" data-name="International Human Solidarity Day">
+        <figure class="photo">
+          <div class="plate"><canvas data-emoji="🤝" data-size="420" role="img" aria-label="Handshake, printed as a halftone"></canvas></div>
+          <figcaption><b>🤝 Handshake.</b> The day’s key emoji, as it appears on the watch.</figcaption>
+        </figure>
+        <div>
+          <span class="label kicker">Worldwide · Community</span>
+          <h2>The world marks a day for standing together</h2>
+          <p class="deck">International Human Solidarity Day asks everyone to share the work of ending poverty.</p>
+          <p class="body drop">A United Nations observance on unity and shared responsibility in fighting poverty and inequality, it is often marked with charity drives and community efforts. Neighbours cook for neighbours, food banks fill their shelves, and cities light their halls for the people who keep them running.</p>
+          <div class="byline label"><button class="clip" type="button">✂ Clip to calendar</button><span class="readers">♡ 41 readers</span></div>
+        </div>
+      </article>
+    </div>
+
+    <aside class="col-rule">
+      <section class="box">
+        <span class="label">Sky report</span>
+        <h3 id="moon-name">Waxing gibbous</h3>
+        <div class="sky">
+          <canvas id="moon" data-emoji="🌔" data-size="180" role="img" aria-label="Moon phase"></canvas>
+          <dl>
+            <dt>Moon</dt><dd id="moon-lit">—</dd>
+            <dt>Solstice</dt><dd>tomorrow, 21 Dec</dd>
+            <dt>Daylight</dt><dd>grows from Monday</dd>
+          </dl>
+        </div>
+        <a class="more label" href="#calendar">Astronomy calendar →</a>
+      </section>
+      <section class="box">
+        <span class="label">Name days · Lithuania</span>
+        <h3>Happy name day to</h3>
+        <ul class="names">
+          <li>Dominykas</li><li>Teofilis</li><li>Teofilė</li><li>Abraomas</li><li>Gražvilė</li><li>Daugardas</li><li>Namvaldas</li><li>Namvaldė</li>
+        </ul>
+        <a class="more label" href="#calendar">Name days: Lithuania calendar →</a>
+      </section>
+      <article class="entry" data-name="Go Caroling Day" style="--tilt: 0.7deg">
+        <span class="label kicker">Music · Culture</span>
+        <h4>Door to door, the carolers are out</h4>
+        <p class="body">Go Caroling Day invites friends and neighbours to gather and sing Christmas songs, door to door or in a community group.</p>
+        <div class="byline label"><button class="clip" type="button">✂ Clip</button><span class="readers">♡ 28</span></div>
+      </article>
+    </aside>
+
+    <div class="fold label" id="fold"><span>The fold</span></div>
+
+    <div class="trio">
+      <article class="entry" data-name="Go Caroling Day" style="--tilt: -1.1deg">
+        <figure class="photo"><div class="plate"><canvas data-emoji="🔔" data-size="240" role="img" aria-label="Bell, printed as a halftone"></canvas></div>
+          <figcaption><b>🔔 Bell.</b> Go Caroling Day.</figcaption></figure>
+        <span class="label kicker">Music</span>
+        <h3>Bring a scarf and a song</h3>
+        <p class="body">Gather your street, print the lyrics, and pick a starting house. Nobody minds if you forget the second verse.</p>
+        <div class="byline label"><button class="clip" type="button">✂ Clip to calendar</button><span class="readers">♡ 28</span></div>
+      </article>
+      <article class="entry" data-name="National Sangria Day" style="--tilt: 0.9deg">
+        <figure class="photo"><div class="plate"><canvas data-emoji="🍷" data-size="240" role="img" aria-label="Wine glass, printed as a halftone"></canvas></div>
+          <figcaption><b>🍷 Wine glass.</b> National Sangria Day, US.</figcaption></figure>
+        <span class="label kicker">Drink · United States</span>
+        <h3>Fruit, wine and a big jug</h3>
+        <p class="body">The Spanish punch gets its own day: red wine, chopped fruit and a splash of juice, made to share.</p>
+        <div class="byline label"><button class="clip" type="button">✂ Clip to calendar</button><span class="readers">♡ 17</span></div>
+      </article>
+      <article class="entry" data-name="Emoji of the Day: Sparkle" style="--tilt: -0.6deg">
+        <figure class="photo"><div class="plate"><canvas data-emoji="❇️" data-size="240" role="img" aria-label="Sparkle, printed as a halftone"></canvas></div>
+          <figcaption><b>❇️ Sparkle.</b> From the Emoji of the Day calendar.</figcaption></figure>
+        <a class="label kicker cal" href="#calendar">Emoji of the Day</a>
+        <h3>Sparkle, older than emoji</h3>
+        <p class="body">U+2747 has been in Unicode since version 1.1 in 1993. It became an emoji in Unicode 6.0, in 2010.</p>
+        <div class="byline label"><button class="clip" type="button">✂ Clip to calendar</button><span class="readers">♡ 9</span></div>
+      </article>
+    </div>
+
+    <section class="features" aria-labelledby="feat-h">
+      <header><h2 id="feat-h">Of the day</h2><a class="more label" href="#classifieds">All ready-made calendars →</a></header>
+      <div class="features-grid">
+        <article class="entry" data-name="Eastern gray squirrel">
+          <figure class="photo square"><div class="plate"><canvas data-emoji="🐿️" data-size="200" role="img" aria-label="Chipmunk, printed as a halftone"></canvas></div></figure>
+          <a class="label kicker cal" href="#calendar">Animal</a><h4>Eastern gray squirrel</h4>
+          <p class="body">Hides its food in thousands of small caches every season, and remembers a surprising share of them.</p>
+          <div class="byline label"><button class="clip" type="button">✂ Clip</button></div>
+        </article>
+        <article class="entry" data-name="Salsify">
+          <figure class="photo square"><div class="plate"><canvas data-emoji="🥕" data-size="200" role="img" aria-label="Carrot, printed as a halftone"></canvas></div></figure>
+          <a class="label kicker cal" href="#calendar">Fruit & vegetable</a><h4>Salsify</h4>
+          <p class="body">The raw root tastes a little like asparagus, or oysters. Pliny the Elder wrote about it.</p>
+          <div class="byline label"><button class="clip" type="button">✂ Clip</button></div>
+        </article>
+        <article class="entry" data-name="Valletta">
+          <figure class="photo square"><div class="plate"><canvas data-emoji="🏰" data-size="200" role="img" aria-label="Castle, printed as a halftone"></canvas></div></figure>
+          <a class="label kicker cal" href="#calendar">City</a><h4>Valletta</h4>
+          <p class="body">Built by the Knights of St John from 1566, it is the EU’s second-smallest capital by area.</p>
+          <div class="byline label"><button class="clip" type="button">✂ Clip</button></div>
+        </article>
+        <article class="entry" data-name="Pizza emoji">
+          <figure class="photo square"><div class="plate"><canvas data-emoji="🍕" data-size="200" role="img" aria-label="Pizza, printed as a halftone"></canvas></div></figure>
+          <a class="label kicker cal" href="#calendar">Emoji</a><h4>Pizza</h4>
+          <p class="body">U+1F355, one of the first emoji, added in Unicode 6.0 in 2010.</p>
+          <div class="byline label"><button class="clip" type="button">✂ Clip</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="lower">
+      <div id="xword">
+        <span class="label">December puzzle</span>
+        <h2>The month, across</h2>
+        <p class="hint">Every square is a day with something to celebrate. Pick one to read its page.</p>
+        <div class="xword" id="grid"></div>
+      </div>
+      <div id="classifieds">
+        <span class="label">Classifieds</span>
+        <h2>Calendars, ready to take home</h2>
+        <p class="hint">Subscribe whole, or clip the parts you like into your own.</p>
+        <div class="classifieds">
+          <a class="ad boxed" href="#calendar"><strong>Official calendar</strong>The days the whole world can celebrate, checked by the editors. Loads on a Pebble watch.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad" href="#calendar"><strong>Astronomy</strong>Solstices, equinoxes, meteor showers that return on the same nights. Tomorrow: the longest night.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad" href="#calendar"><strong>Emoji of the Day</strong>Every emoji a Pebble can draw, three or four a day, with its Unicode story.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad" href="#calendar"><strong>Animals</strong>One creature a day, from squirrels to Galápagos tortoises.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad boxed" href="#calendar"><strong>Name days</strong>Lithuania, Latvia, Estonia, Poland, Czechia, Slovakia, Hungary, Croatia, Bulgaria, Greece. Never forget a vardadienis again.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad" href="#calendar"><strong>Fruit & vegetable</strong>A different thing to taste every day of the year.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+          <a class="ad" href="#calendar"><strong>Cities</strong>A capital or a harbour town each morning, with one fact worth repeating.<span class="owner"><span>official</span><span class="go">Open calendar →</span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tomorrow" aria-label="Tomorrow">
+      <a class="more label" href="#12-21">Tomorrow’s page →</a>
+      <p><em>Winter Solstice</em>, after which daylight grows again · <em>Crossword Puzzle Day</em>, 113 years since the first one · <em>Yule</em>, with evergreens and a burning log</p>
+    </section>
+  </main>
+
+  <footer class="colophon">
+    <span>Printed with love by volunteers. Open source under the AGPL-3.0.</span>
+    <span class="label">Prototype · design study, not live</span>
+  </footer>
+</div>
+
+<form class="pressroom" id="pressroom" aria-label="Prototype controls">
+  <div class="row"><span class="label">Press room</span><button type="button" id="pr-min" aria-expanded="true">hide</button></div>
+  <fieldset>
+    <legend class="label" style="font-size:.62rem;color:var(--ink-soft)">Emoji plate</legend>
+    <label><input type="radio" name="mode" id="m-cmyk" value="cmyk" checked> Newsprint colour</label>
+    <label><input type="radio" name="mode" id="m-duo" value="duo"> Two inks</label>
+    <label><input type="radio" name="mode" id="m-engrave" value="engrave"> Engraving</label>
+    <label><input type="radio" name="mode" id="m-raw" value="raw"> Original emoji</label>
+  </fieldset>
+  <div class="lamp"><hr>
+  <fieldset>
+    <legend class="label" style="font-size:.62rem;color:var(--ink-soft)">Pointer effect</legend>
+    <label><input type="radio" name="effect" id="e-off" value="off" checked> Off</label>
+    <label><input type="radio" name="effect" id="e-lamp" value="lamp"> Desk lamp</label>
+    <label><input type="radio" name="effect" id="e-raking" value="raking"> Raking light</label>
+    <label><input type="radio" name="effect" id="e-loupe" value="loupe"> Printer’s loupe on photos</label>
+  </fieldset></div>
+</form>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="loupe" id="loupe" hidden aria-hidden="true"><canvas width="340" height="340"></canvas></div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---------------------------------------------------------- almanac numbers */
+  const today = new Date(Date.UTC(2026, 11, 20, 12));
+  const doy = Math.round((today - Date.UTC(2026, 0, 1, 12)) / 864e5) + 1;
+  $("#doy").textContent = doy;
+  $("#left").textContent = 365 - doy;
+  const SYN = 29.530588853;
+  const age = (((today - Date.UTC(2000, 0, 6, 18, 14)) / 864e5) % SYN + SYN) % SYN;
+  const lit = Math.round((1 - Math.cos(2 * Math.PI * age / SYN)) / 2 * 100);
+  const phases = [["New moon","🌑"],["Waxing crescent","🌒"],["First quarter","🌓"],["Waxing gibbous","🌔"],["Full moon","🌕"],["Waning gibbous","🌖"],["Last quarter","🌗"],["Waning crescent","🌘"]];
+  const [pname, pemoji] = phases[Math.round(age / SYN * 8) % 8];
+  $("#moon-name").textContent = pname;
+  $("#moon-lit").textContent = `${lit}% lit, day ${Math.floor(age)} of 29`;
+  $("#moon").dataset.emoji = pemoji;
+
+  /* ---------------------------------------------------------- crossword calendar */
+  const decEmoji = {"1":"👓","2":"⛽","3":"♿","4":"🧥","5":"👷","6":"🎖","7":"🕯","8":"🪷","9":"👩","10":"📚","11":"🎄","12":"🕊","13":"🏠","14":"📦","15":"📜","16":"🧸","17":"✊","18":"🧝","19":"🍬","20":"🔔","21":"❄️","22":"⛵","23":"🤼","24":"🎄","25":"🔤","26":"🥊","27":"🦠","28":"👼","29":"⚖","30":"🕎","31":"🥃"};
+  const grid = $("#grid");
+  ["Mo","Tu","We","Th","Fr","Sa","Su"].forEach(d => { const s = document.createElement("span"); s.className = "h"; s.textContent = d; grid.append(s); });
+  const lead = (new Date(Date.UTC(2026, 11, 1)).getUTCDay() + 6) % 7;
+  for (let i = 0; i < lead; i++) { const b = document.createElement("span"); b.className = "blk"; grid.append(b); }
+  for (let d = 1; d <= 31; d++) {
+    const a = document.createElement("a");
+    a.href = `#12-${String(d).padStart(2, "0")}`;
+    a.className = d === 20 ? "today" : d < 20 ? "past" : "";
+    a.setAttribute("aria-label", `December ${d}`);
+    a.innerHTML = `<small>${d}</small><i aria-hidden="true">${decEmoji[d]}</i>`;
+    grid.append(a);
+  }
+  const trail = (7 - (lead + 31) % 7) % 7;
+  for (let i = 0; i < trail; i++) { const b = document.createElement("span"); b.className = "blk"; grid.append(b); }
+
+  /* ---------------------------------------------------------- the press: emoji -> printed plate */
+  // Muted process inks. Printed with multiply, so overlapping dots mix like real ink on newsprint.
+  const INK = { c: [64, 140, 170], m: [200, 104, 120], y: [232, 196, 92], k: [42, 38, 34], spot: [63, 111, 143] };
+  const EMOJI_FONT = '"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji","Twemoji Mozilla",sans-serif';
+  const cache = new Map();
+
+  function sourcePixels(emoji, n) {
+    const c = document.createElement("canvas"); c.width = c.height = n;
+    const g = c.getContext("2d", { willReadFrequently: true });
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `${Math.round(n * 0.78)}px ${EMOJI_FONT}`;
+    g.fillText(emoji, n / 2, n / 2 + n * 0.04);
+    return g.getImageData(0, 0, n, n);
+  }
+  function sampler(img) {
+    const { width: n, data } = img;
+    return (x, y) => {
+      const xi = Math.min(n - 1, Math.max(0, x | 0)), yi = Math.min(n - 1, Math.max(0, y | 0));
+      const i = (yi * n + xi) * 4;
+      return [data[i] / 255, data[i + 1] / 255, data[i + 2] / 255, data[i + 3] / 255];
+    };
+  }
+  const rgb = a => `rgb(${a[0]},${a[1]},${a[2]})`;
+
+  // One halftone screen: dots on a grid rotated by `deg`, radius from coverage(r,g,b,a) in 0..1.
+  function screen(g, n, cell, deg, coverage, color, ox = 0, oy = 0) {
+    const s = sampleFn; const t = deg * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t);
+    const half = n / 2, reach = Math.ceil(n * 0.75 / cell);
+    g.fillStyle = rgb(color);
+    g.beginPath();
+    for (let j = -reach; j <= reach; j++) for (let i = -reach; i <= reach; i++) {
+      const u = i * cell, v = j * cell;
+      const x = half + u * cs - v * sn, y = half + u * sn + v * cs;
+      if (x < -cell || y < -cell || x > n + cell || y > n + cell) continue;
+      const cov = coverage(...s(x, y));
+      if (cov < 0.03) continue;
+      const r = cell * 0.74 * Math.sqrt(cov);
+      g.moveTo(x + ox + r, y + oy); g.arc(x + ox, y + oy, r, 0, Math.PI * 2);
+    }
+    g.fill();
+  }
+  let sampleFn = null;
+
+  function press(emoji, size, mode) {
+    const key = `${emoji}|${size}|${mode}`;
+    if (cache.has(key)) return cache.get(key);
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const n = Math.round(size * dpr);
+    const out = document.createElement("canvas"); out.width = out.height = n;
+    const g = out.getContext("2d");
+    const src = sourcePixels(emoji, n);
+    sampleFn = sampler(src);
+    if (mode === "raw") { g.putImageData(src, 0, 0); cache.set(key, out); return out; }
+    g.fillStyle = "#fff"; g.fillRect(0, 0, n, n);
+    g.globalCompositeOperation = "multiply";
+    const cell = Math.max(3.2 * dpr, n / 46);
+    const mis = 0.9 * dpr; // a hair of misregistration, like a real press run
+    if (mode === "cmyk") {
+      const cmyk = (r, gg, b, a) => { const k = 1 - Math.max(r, gg, b); const d = 1 - k || 1; return [(1 - r - k) / d * a, (1 - gg - k) / d * a, (1 - b - k) / d * a, k * a]; };
+      screen(g, n, cell, 0,  (r, gg, b, a) => cmyk(r, gg, b, a)[2] * 0.9, INK.y, -mis, 0);
+      screen(g, n, cell, 75, (r, gg, b, a) => cmyk(r, gg, b, a)[1] * 0.85, INK.m, mis, 0);
+      screen(g, n, cell, 15, (r, gg, b, a) => cmyk(r, gg, b, a)[0] * 0.85, INK.c, 0, mis);
+      screen(g, n, cell, 45, (r, gg, b, a) => Math.min(1, cmyk(r, gg, b, a)[3] * 1.1 + 0.04 * a), INK.k);
+    } else if (mode === "duo") {
+      const lum = (r, gg, b) => 0.3 * r + 0.59 * gg + 0.11 * b;
+      const sat = (r, gg, b) => Math.max(r, gg, b) - Math.min(r, gg, b);
+      screen(g, n, cell * 0.9, 15, (r, gg, b, a) => Math.min(1, (sat(r, gg, b) * 0.9 + (1 - lum(r, gg, b)) * 0.25) * a), INK.spot, mis, mis);
+      screen(g, n, cell, 45, (r, gg, b, a) => Math.max(0, (1 - lum(r, gg, b)) * 1.15 - 0.18) * a, INK.k);
+    } else if (mode === "engrave") {
+      // Line screen at 30deg: every line swells where the image is dark, like a banknote portrait.
+      const lum = (r, gg, b) => 0.3 * r + 0.59 * gg + 0.11 * b;
+      const t = -30 * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t), half = n / 2;
+      const gap = Math.max(3 * dpr, n / 58), step = gap * 0.35, reach = n * 0.75;
+      g.fillStyle = rgb(INK.k);
+      for (let v = -reach; v <= reach; v += gap) {
+        const top = [], bot = [];
+        for (let u = -reach; u <= reach; u += step) {
+          const x = half + u * cs - v * sn, y = half + u * sn + v * cs;
+          const [r, gg, b, a] = sampleFn(x, y);
+          const dark = x < 0 || y < 0 || x > n || y > n ? 0 : Math.max(0, (1 - lum(r, gg, b)) * a * 1.2 + 0.05 * a);
+          const w = gap * 0.48 * Math.min(1, dark);
+          top.push([x + sn * w, y - cs * w]); bot.push([x - sn * w, y + cs * w]);
+        }
+        g.beginPath(); top.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+        for (let i = bot.length - 1; i >= 0; i--) g.lineTo(...bot[i]);
+        g.closePath(); g.fill();
+      }
+    }
+    // ink spreads into newsprint a little
+    const soft = document.createElement("canvas"); soft.width = soft.height = n;
+    const sg = soft.getContext("2d"); sg.filter = `blur(${0.35 * dpr}px)`; sg.drawImage(out, 0, 0);
+    cache.set(key, soft);
+    return soft;
+  }
+
+  function printAll(mode) {
+    $$("canvas[data-emoji]").forEach(c => {
+      const size = +c.dataset.size || 240;
+      const plate = press(c.dataset.emoji, size, mode);
+      c.width = plate.width; c.height = plate.height;
+      const g = c.getContext("2d"); g.clearRect(0, 0, c.width, c.height); g.drawImage(plate, 0, 0);
+      c.style.mixBlendMode = mode === "raw" ? "normal" : "multiply";
+    });
+  }
+  document.documentElement.dataset.mark = "sparkle";
+  let mode = "cmyk";
+  try { mode = localStorage.getItem("ct-plate") || "cmyk"; } catch (e) {}
+  const radio = document.querySelector(`input[name=mode][value=${mode}]`); if (radio) radio.checked = true;
+  (document.fonts?.ready || Promise.resolve()).then(() => printAll(mode));
+  $("#pressroom").addEventListener("change", e => {
+    if (e.target.name === "mode") { mode = e.target.value; try { localStorage.setItem("ct-plate", mode); } catch (_) {} printAll(mode); }
+    if (e.target.name === "effect") setEffect(e.target.value);
+    if (e.target.name === "mark") { document.documentElement.dataset.mark = e.target.value; try { localStorage.setItem("ct-mark", e.target.value); } catch (_) {} }
+  });
+  $("#pressroom").addEventListener("submit", e => e.preventDefault());
+  $("#pr-min").addEventListener("click", e => {
+    const p = $("#pressroom"); const m = p.classList.toggle("min");
+    e.currentTarget.textContent = m ? "show" : "hide"; e.currentTarget.setAttribute("aria-expanded", String(!m));
+  });
+
+  /* Prototype shortcut: every story headline links to its event page. In the app these are real <a>s. */
+  $$(".entry :is(h2,h3,h4)").forEach(h => { const a = document.createElement("a"); a.className = "hl"; a.href = "#event"; a.append(...h.childNodes); h.append(a); });
+
+  /* ---------------------------------------------------------- clipping */
+  let clips = 0; const toast = $("#toast"); let tt;
+  $$(".entry .clip").forEach(btn => btn.addEventListener("click", () => {
+    const art = btn.closest(".entry"); const on = art.classList.toggle("clipped");
+    clips += on ? 1 : -1;
+    btn.textContent = on ? "✓ Clipped" : (btn.textContent.includes("calendar") || btn.dataset.long ? "✂ Clip to calendar" : "✂ Clip");
+    const b = $("#clipcount"); b.textContent = clips; b.classList.add("bump"); setTimeout(() => b.classList.remove("bump"), 200);
+    toast.textContent = on ? `Clipped “${art.dataset.name}” into My calendar` : `Took “${art.dataset.name}” out of My calendar`;
+    toast.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove("on"), 2200);
+    shade();
+  }));
+  $$(".entry .clip").forEach(b => { if (b.textContent.includes("calendar")) b.dataset.long = "1"; });
+
+  /* ---------------------------------------------------------- the lamp + paper shader */
+  let follow = false, effect = "off";
+  const light = { x: innerWidth * 0.25, y: innerHeight * 0.15 };
+  const target = { ...light };
+  function setEffect(v) {
+    effect = v; follow = v === "lamp" || v === "raking";
+    document.documentElement.dataset.effect = v;
+    if (!follow) { target.x = innerWidth * 0.25; target.y = innerHeight * 0.15; }
+    if (v !== "loupe") loupe.hidden = true;
+    try { localStorage.setItem("ct-effect", v); } catch (_) {}
+    kick();
+  }
+
+  /* printer's loupe: copy the plate under the pointer at 4x into the round glass */
+  const loupe = $("#loupe"), lg = loupe.querySelector("canvas").getContext("2d");
+  addEventListener("pointermove", e => {
+    if (effect !== "loupe") return;
+    const c = e.target.closest && e.target.closest(".photo canvas");
+    if (!c) { loupe.hidden = true; return; }
+    const r = c.getBoundingClientRect(), k = c.width / r.width, M = 4, L = 170;
+    const sw = L / M * k, sx = (e.clientX - r.left) * k - sw / 2, sy = (e.clientY - r.top) * k - sw / 2;
+    lg.globalCompositeOperation = "source-over"; lg.fillStyle = "#f0ede6"; lg.fillRect(0, 0, 340, 340);
+    lg.globalCompositeOperation = mode === "raw" ? "source-over" : "multiply";
+    lg.imageSmoothingEnabled = true; lg.drawImage(c, sx, sy, sw, sw, 0, 0, 340, 340);
+    loupe.style.transform = `translate(${e.clientX - L / 2}px, ${e.clientY - L / 2}px)`;
+    loupe.hidden = false;
+  }, { passive: true });
+  addEventListener("scroll", () => { if (effect === "loupe") loupe.hidden = true; }, { passive: true });
+  addEventListener("pointermove", e => { if (follow) { target.x = e.clientX; target.y = e.clientY; kick(); } }, { passive: true });
+  addEventListener("pointerdown", e => { if (follow) { target.x = e.clientX; target.y = e.clientY; kick(); } }, { passive: true });
+  addEventListener("scroll", () => kick(), { passive: true });
+  addEventListener("resize", () => { resize(); kick(); });
+
+  // Clipped entries cast a shadow away from the lamp.
+  function shade() {
+    $$(".entry.clipped").forEach(el => {
+      const r = el.getBoundingClientRect();
+      const dx = r.left + r.width / 2 - light.x, dy = r.top + r.height / 2 - light.y;
+      const d = Math.hypot(dx, dy) || 1, k = Math.min(18, 6 + d / 90);
+      el.style.setProperty("--sx", `${(dx / d * k).toFixed(1)}px`);
+      el.style.setProperty("--sy", `${(dy / d * k).toFixed(1)}px`);
+    });
+  }
+
+  const cv = $("#paper-gl");
+  const gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: false });
+  let prog, U = {};
+  const VS = `attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
+  const FS = `precision highp float;
+  uniform vec2 res; uniform vec2 light; uniform float scroll; uniform float dpr; uniform float foldY; uniform vec3 paper; uniform float mode;
+  float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+    return mix(mix(hash(i), hash(i + vec2(1., 0.)), u.x), mix(hash(i + vec2(0., 1.)), hash(i + vec2(1., 1.)), u.x), u.y); }
+  float height(vec2 p){
+    float h = noise(p * vec2(0.006, 0.012)) * 0.6;         /* very gentle cockling */
+    h += noise(p * vec2(0.09, 0.35)) * 0.22;              /* fibres, laid roughly across the sheet */
+    h += noise(p * 0.8) * 0.14 + noise(p * 2.1) * 0.07;   /* grain */
+    float dy = p.y - foldY;
+    h += 1.6 * exp(-dy * dy / 2600.) - 1.8 * exp(-dy * dy / 14.); /* the fold: a soft hump with a sharp crease */
+    return h;
+  }
+  void main(){
+    vec2 frag = vec2(gl_FragCoord.x, res.y - gl_FragCoord.y) / dpr;
+    vec2 p = frag + vec2(0., scroll);
+    float hx = height(p + vec2(1., 0.)) - height(p - vec2(1., 0.));
+    float hy = height(p + vec2(0., 1.)) - height(p - vec2(0., 1.));
+    vec3 n = normalize(vec3(-hx * 1.1, -hy * 1.1, 1.));
+    float d = length(light - frag);
+    /* raking light: a low lamp close to the pointer pulls the grain out, only in a small circle */
+    float local = (mode > 1.5 && mode < 2.5) ? exp(-d * d / (2. * 170. * 170.)) : 0.;
+    vec3 toL = vec3(light - frag, mix(420., 60., local));
+    vec3 L = normalize(toL);
+    float diff = dot(n, L) - L.z;                           /* only the relief, flat paper stays paper-coloured */
+    float spec = pow(max(0., dot(reflect(-L, n), vec3(0., 0., 1.))), 24.) * 0.02;
+    float fall = 1. - 0.04 * smoothstep(300., 1600., d);
+    /* keep the relief subtle where text sits: a few percent, more only inside the raking circle */
+    float relief = clamp(diff * (0.6 + 2.6 * local), -0.035 - 0.11 * local, 0.025 + 0.07 * local);
+    vec3 col = paper * (1. + relief) * fall + spec;
+    if (mode > 0.5 && mode < 1.5) {                         /* desk lamp: a warm pool, the rest of the desk a touch dimmer */
+      float pool = exp(-d * d / (2. * 320. * 320.));
+      col *= mix(vec3(0.925, 0.925, 0.93), vec3(1.035, 1.02, 0.975), pool);
+    }
+    col *= 1. - 0.012 * noise(p * 0.004);                   /* faint uneven ageing */
+    gl_FragColor = vec4(col, 1.);
+  }`;
+  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+  let dprGL = 1;
+  function resize() {
+    if (!gl) return;
+    dprGL = Math.min(1.5, window.devicePixelRatio || 1);
+    cv.width = Math.round(innerWidth * dprGL); cv.height = Math.round(innerHeight * dprGL);
+    gl.viewport(0, 0, cv.width, cv.height);
+  }
+  let foldY = 900;
+  function measureFold() { const f = $("#fold"); if (f) { const r = f.getBoundingClientRect(); foldY = r.top + scrollY + r.height / 2; } }
+  if (gl) {
+    try {
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(prog); gl.useProgram(prog);
+      const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(prog, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      ["res", "light", "scroll", "dpr", "foldY", "paper", "mode"].forEach(k => U[k] = gl.getUniformLocation(prog, k));
+      gl.uniform3f(U.paper, 0xf0 / 255, 0xed / 255, 0xe6 / 255);
+      resize();
+    } catch (err) { console.warn("paper shader off:", err); prog = null; cv.hidden = true; }
+  } else cv.hidden = true;
+
+  let raf = 0;
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function frame() {
+    raf = 0;
+    light.x += (target.x - light.x) * 0.25; light.y += (target.y - light.y) * 0.25;
+    if (prog) {
+      gl.uniform2f(U.res, cv.width, cv.height); gl.uniform2f(U.light, light.x, light.y);
+      gl.uniform1f(U.scroll, scrollY); gl.uniform1f(U.dpr, dprGL); gl.uniform1f(U.foldY, foldY);
+      gl.uniform1f(U.mode, { off: 0, lamp: 1, raking: 2, loupe: 0 }[effect] ?? 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+    shade();
+    if (Math.abs(target.x - light.x) + Math.abs(target.y - light.y) > 0.5) kick();
+  }
+  let eff = "off"; try { eff = localStorage.getItem("ct-effect") || "off"; } catch (_) {}
+  const er = document.querySelector(`input[name=effect][value=${eff}]`); if (er) er.checked = true;
+  setEffect(eff);
+  const settle = () => { measureFold(); kick(); };
+  (document.fonts?.ready || Promise.resolve()).then(settle);
+  addEventListener("load", settle);
+  settle();
+})();
+</script>

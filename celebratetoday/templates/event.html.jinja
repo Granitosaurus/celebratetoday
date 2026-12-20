@@ -1,45 +1,67 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import status_badge, like_button with context %}
+{% from "_macros.html.jinja" import status_badge, like_button, clip, kicker_for with context %}
 {% block title %}{{ e.name }} · {{ label }} · {{ site_name }}{% endblock %}
 {% block description %}{{ e.description or t('{name} on {date}', name=e.name, date=label) }}{% endblock %}
 {% block content %}
-<article class="max-w-2xl mx-auto panel p-6 space-y-4">
-  <div class="flex items-start gap-4">
-    <div class="text-6xl leading-none" style="font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">{{ e.emoji or '·' }}</div>
-    <div class="min-w-0">
-      <h1 class="font-display text-3xl leading-tight"{{ lang_attrs(e, 'name') }}>{{ e.name }}</h1>
-      <p class="text-base-content/70"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, {{ t('every year') }}{% endif %} · {{ country_name(e.scope, countries[e.scope]) }}</p>
-      <p class="mt-1 flex flex-wrap gap-1.5">{{ status_badge(e) }}{% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}" title="{{ tag_name(tags[tag]) }}">{{ tag_name(tag) }}</a>{% endfor %}</p>
+{# An event is an article: headline, dateline, photo and text; the side column says where else
+   it appears and what else is on the day. #}
+<div class="article">
+  <article class="article-main">
+    <span class="lbl kicker">{{ kicker_for(e) }}</span>
+    <h1 class="headline headline-page"{{ lang_attrs(e, 'name') }}>{{ e.name }}</h1>
+    <p class="deck"><a class="link" href="/{{ day_key }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, {{ t('every year') }}{% endif %} · {{ country_name(e.scope, countries[e.scope]) }}</p>
+    <div class="meta">{{ status_badge(e) }}{% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}" title="{{ tag_name(tags[tag]) }}">{{ tag_name(tag) }}</a>{% endfor %}</div>
+
+    <div class="article-body">
+      <figure class="photo square"><div class="plate">{{ emoji_img(e.emoji, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div></figure>
+      <div>
+        {% if e.description %}<p class="dropcap"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
+        {% if e.url %}<p class="mt-2"><a class="more lbl" href="{{ e.url }}" rel="noopener nofollow ugc">{{ t('Source ↗') }}</a></p>{% endif %}
+        <div class="byline">
+          {{ clip(e, my_calendars, in_calendar, user) }}
+          {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
+        </div>
+        <p class="meta lbl mt-3">
+          {% if e.owner_acct %}<span>{% set owner %}<a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a>{% endset %}{{ th('by {owner}', owner=owner) }}</span>{% elif e.source %}<span>{{ t('source: {source}', source=e.source) }}</span>{% endif %}
+          <a class="link" rel="nofollow" href="/translate/event/{{ e.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>
+          <a class="link" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a>
+        </p>
+      </div>
     </div>
-  </div>
-  {% if e.description %}<p{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
-  {% if e.url %}<p class="text-sm"><a class="link" href="{{ e.url }}" rel="noopener nofollow ugc">{{ t('Source ↗') }}</a></p>{% endif %}
-  <div class="flex flex-wrap items-center gap-3">
-    {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
-    <span class="text-xs text-base-content/60">{{ tn('in {n} public calendar', 'in {n} public calendars', in_calendars) }}</span>
-    {% if e.owner_acct %}<span class="text-xs text-base-content/60">{% set owner %}<a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a>{% endset %}{{ th('by {owner}', owner=owner) }}</span>{% else %}<span class="text-xs text-base-content/60">{{ t('source: {source}', source=e.source) }}</span>{% endif %}
-    <a class="link text-xs" rel="nofollow" href="/translate/event/{{ e.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>
-    <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a>
-  </div>
-  {% if user and my_calendars %}
-  <form method="post" action="/calendars/add" class="join">
-    {{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" />
-    <select name="calendar_id" class="select select-sm join-item" aria-label="{{ t('Calendar') }}">{% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}</select>
-    <button class="btn btn-sm join-item btn-pop btn-primary">{{ t('Add to calendar') }}</button>
-  </form>
-  {% elif user %}<p class="text-sm">{% set mk %}<a class="link" href="/my/calendars">{{ t('Make a calendar') }}</a>{% endset %}{{ th('{link} to add this to.', link=mk) }}</p>{% endif %}
-  {% if e.status == 'rejected' and e.review_note %}<p class="alert alert-info text-sm">{{ t('Not accepted into the library: {note}', note=e.review_note) }}</p>{% endif %}
-  {% if can_edit %}
-  <div class="divider my-1"></div>
-  <div class="flex flex-wrap gap-2">
-    <a class="btn btn-sm btn-pop bg-base-100" href="{{ event_url(e) }}/edit">{{ t('Edit') }}</a>
-    {% if e.owner_id == user.id %}
-      {% if e.status in ('private', 'rejected') %}<form method="post" action="{{ event_url(e) }}/submit">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop btn-primary">{{ t('Submit to the library') }}</button></form>
-      {% else %}<form method="post" action="{{ event_url(e) }}/withdraw">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop bg-base-100">{{ t('Withdraw') if e.status == 'pending' else t('Make private') }}</button></form>{% endif %}
+
+    {% if e.status == 'rejected' and e.review_note %}<p class="alert alert-info mt-4">{{ t('Not accepted into the library: {note}', note=e.review_note) }}</p>{% endif %}
+    {% if can_edit %}
+    <div class="divider">{{ t('Yours') if e.owner_id == user.id else t('Admin') }}</div>
+    <div class="flex flex-wrap gap-2">
+      <a class="btn btn-sm" href="{{ event_url(e) }}/edit">{{ t('Edit') }}</a>
+      {% if e.owner_id == user.id %}
+        {% if e.status in ('private', 'rejected') %}<form method="post" action="{{ event_url(e) }}/submit">{{ csrf_input | safe }}<button class="btn btn-sm btn-primary">{{ t('Submit to the library') }}</button></form>
+        {% else %}<form method="post" action="{{ event_url(e) }}/withdraw">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Withdraw') if e.status == 'pending' else t('Make private') }}</button></form>{% endif %}
+      {% endif %}
+      <form method="post" action="{{ event_url(e) }}/delete" data-confirm="{{ t('Delete this event? It leaves every calendar it is in.') }}">{{ csrf_input | safe }}<button class="btn btn-sm btn-error">{{ t('Delete') }}</button></form>
+      {% if is_admin %}<form method="post" action="/admin/events/{{ e.id }}/{{ 'unhide' if e.hidden else 'hide' }}">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Unhide') if e.hidden else t('Take down') }}</button></form>{% endif %}
+    </div>
     {% endif %}
-    <form method="post" action="{{ event_url(e) }}/delete" data-confirm="{{ t('Delete this event? It leaves every calendar it is in.') }}">{{ csrf_input | safe }}<button class="btn btn-sm btn-outline btn-error">{{ t('Delete') }}</button></form>
-    {% if is_admin %}<form method="post" action="/admin/events/{{ e.id }}/{{ 'unhide' if e.hidden else 'hide' }}">{{ csrf_input | safe }}<button class="btn btn-sm btn-outline">{{ t('Unhide') if e.hidden else t('Take down') }}</button></form>{% endif %}
-  </div>
-  {% endif %}
-</article>
+  </article>
+
+  <aside class="front-side">
+    {% if homes %}
+    <section class="box">
+      <span class="lbl">{{ t('In these calendars') }}</span>
+      <ul class="briefs mt-2">
+        {% for c in homes %}<li class="flex gap-2 items-center">{{ emoji_img(c.emoji, 'flat', 'emoji-flat') if c.emoji }}<a class="link" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if also %}
+    <section class="box">
+      <span class="lbl">{{ t('Also on {date}', date=label) }}</span>
+      <ul class="briefs mt-2">
+        {% for a in also %}<li class="flex gap-2 items-start">{{ emoji_img(a.shown_emoji or a.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(a) }}"{{ lang_attrs(a, 'name') }}>{{ a.name }}</a></li>{% endfor %}
+      </ul>
+      <a class="more lbl" href="/{{ day_key }}">{{ t('The whole day →') }}</a>
+    </section>
+    {% endif %}
+  </aside>
+</div>
 {% endblock %}

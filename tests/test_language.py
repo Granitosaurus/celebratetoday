@@ -246,7 +246,7 @@ def test_header_picker_offers_automatic_and_the_three_languages(client):
     assert forms == ["", "en", "lt", "th"]  # Automatic first, then every language on offer
     assert 'lang="th">ไทย</button>' in header and 'lang="lt">Lietuvių</button>' in header
     assert 'aria-current="true"' in header  # Automatic is the current choice
-    assert re.search(r'<span class="hidden sm:inline text-xs uppercase">en</span>', header)
+    assert re.search(r"<span>en</span>", header)
     # a saved choice is marked, and the button shows the language this page is in
     client.cookies.set("lang", "th")
     header = client.get("/about").text.split("</header>")[0]

@@ -12,8 +12,11 @@ same reduction here and store the single base character.
 
 from __future__ import annotations
 
+import functools
 import json
 from pathlib import Path
+
+from markupsafe import Markup
 
 HERE = Path(__file__).parent
 _RANGES: list[tuple[int, int]] = [
@@ -57,3 +60,46 @@ def hexcode(char: str) -> str:
 
 def count() -> int:
     return sum(hi - lo + 1 for lo, hi in _RANGES)
+
+
+# ---------------------------------------------------------------- printed images
+# `scripts/press_emoji.py` prints every allowed emoji into static/emoji/<kind>/<HEX>.webp at
+# build time: `press` is the newsprint halftone for photos, `flat` the plain glyph for small
+# places. Pages use these instead of the visitor's emoji font, so they look the same everywhere.
+
+PRINTED_DIR = HERE / "static" / "emoji"
+PRINTED_SIZE = {"press": 480, "flat": 72}
+
+
+@functools.cache
+def _printed(kind: str) -> frozenset[str]:
+    folder = PRINTED_DIR / kind
+    return frozenset(p.stem for p in folder.glob("*.webp")) if folder.is_dir() else frozenset()
+
+
+def image_url(char: str | None, kind: str = "press") -> str | None:
+    """URL of the printed image for an emoji, or None if there isn't one (the page then falls
+    back to the character itself)."""
+    base = normalize(char)
+    if not base or kind not in PRINTED_SIZE or hexcode(base) not in _printed(kind):
+        return None
+    return f"/static/emoji/{kind}/{hexcode(base)}.webp"
+
+
+def img(char: str | None, kind: str = "press", cls: str = "", alt: str = "") -> Markup:
+    """An emoji as its printed image, or as text when nothing was printed for it. Decorative
+    unless `alt` is given."""
+    url = image_url(char, kind)
+    if url is None:
+        if alt:
+            return Markup(
+                '<span class="emoji-glyph {}" role="img" aria-label="{}">{}</span>'
+            ).format(cls, alt, char or "·")
+        return Markup('<span class="emoji-glyph {}" aria-hidden="true">{}</span>').format(
+            cls, char or "·"
+        )
+    size = PRINTED_SIZE[kind]
+    return Markup(
+        '<img class="emoji-{} {}" src="{}" alt="{}" width="{}" height="{}" loading="lazy"'
+        ' decoding="async" />'
+    ).format(kind, cls, url, alt, size, size)

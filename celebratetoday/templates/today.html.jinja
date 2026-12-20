@@ -5,7 +5,7 @@
 {% block content %}
 <header class="mb-4">
   <h1 class="font-display text-3xl">{{ label }} <span class="badge badge-primary align-middle">{{ t('today') }}</span></h1>
-  <p class="text-sm text-base-content/60">{{ tn('{n} event', '{n} events', events | length) }} · <a class="link" href="/events?view=day&amp;day={{ key }}">{{ t('browse, filter and sort') }}</a></p>
+  <p class="text-sm text-base-content/60"><a class="link" href="/events?view=day&amp;day={{ key }}">{{ t('browse, filter and sort') }}</a></p>
 </header>
 <div class="grid xl:grid-cols-2 gap-3">
   {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% else %}

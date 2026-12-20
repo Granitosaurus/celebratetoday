@@ -7,7 +7,7 @@ Vocabulary: an **event** is one named observance with a key emoji, a **day** is 
 `mm-dd` page listing its events, a **calendar** collects events (private, link-only or
 listed) and is what a Pebble watch loads as JSON.
 
-- Work inside the flake shell: `nix develop` (Python 3.13 from nix, uv, tailwind+daisyUI, ruff).
+- Work inside the flake shell: `nix develop` (Python 3.13 from nix, uv, tailwind, ruff).
 - Tests: `uv run pytest -W error::DeprecationWarning`. Lint: `ruff check . && ruff format .`.
 - Domain logic goes in `celebratetoday/services.py` (takes a connection first);
   handlers stay thin and are registered via Routers.
