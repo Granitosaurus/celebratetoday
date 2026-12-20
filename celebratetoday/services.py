@@ -2970,9 +2970,7 @@ def create_access_token(
         "SELECT COUNT(*) AS n FROM access_tokens WHERE user_id = ?", (user["id"],)
     ).fetchone()["n"]
     if n >= MAX_ACCESS_TOKENS:
-        raise InputError(
-            "You can have at most {n} tokens. Revoke one first.", n=MAX_ACCESS_TOKENS
-        )
+        raise InputError("You can have at most {n} tokens. Revoke one first.", n=MAX_ACCESS_TOKENS)
     token = TOKEN_PREFIX + secrets.token_urlsafe(32)
     cur = conn.execute(
         "INSERT INTO access_tokens (user_id, name, prefix, token_hash, trust, rate_limit,"

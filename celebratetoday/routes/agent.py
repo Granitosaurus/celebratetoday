@@ -299,8 +299,8 @@ def _translation(t: dict) -> dict:
 @tool("/translations", "propose_translation", write=True)
 def propose_translation(request: Request, data: JSONBody[TranslationProposal]) -> dict:
     """Propose a translation of one event (kind "event": name and/or description) or one
-    calendar (kind "calendar": title and/or blurb) into one language (`lang`, a code such as
-    lt, de or zh-Hans). Leave the fields you don't translate empty. Each text lands as
+    calendar (kind "calendar": title and/or blurb) into one language (`lang`, a supported code
+    such as lt or th). Leave the fields you don't translate empty. Each text lands as
     "proposed" and waits for review by the owner or an admin; it is "approved" at once on
     your own events and calendars, or from a trusted token. Repeats of an approved, waiting
     or declined text are skipped. Keep the meaning, the tone and the length of the source."""
