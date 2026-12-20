@@ -95,7 +95,7 @@ def event_action(
                 flash(request, "Unknown action.", "error")
                 return Redirect("/admin")
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/admin")
     flash(request, f"Event #{event_id}: {action} done.", "success")
     return Redirect(request.headers.get("referer") or "/admin")
@@ -128,7 +128,7 @@ def listing_review(
             services.review_listing(conn, user, calendar_id, approve, data.get("note", ""))
         flash(request, f"Calendar #{calendar_id} {'listed' if approve else 'declined'}.", "success")
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect("/admin#listings")
 
 
@@ -162,7 +162,7 @@ def claim_update(
             services.resolve_claim(conn, claim_id, data.get("status", ""), data.get("note", ""))
         flash(request, f"Claim #{claim_id} updated.", "success")
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect("/admin#claims")
 
 

@@ -22,6 +22,7 @@ language has a catalog (`page_lang`): until every string on a page is wrapped, c
 
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import re
@@ -43,8 +44,15 @@ CATEGORY_ORDER = ("zero", "one", "two", "few", "many", "other")
 # Templates whose text is wrapped in t()/tn() (and its macros' text): only these are shown in a
 # translated interface. Grow this as pages are converted.
 TRANSLATED_TEMPLATES = frozenset(
-    {"index.html.jinja", "day.html.jinja", "today.html.jinja", "event.html.jinja"}
-)
+    {
+        "index.html.jinja", "day.html.jinja", "today.html.jinja", "event.html.jinja",
+        "library.html.jinja", "calendars.html.jinja", "calendar.html.jinja",
+        "month.html.jinja", "profile.html.jinja", "error.html.jinja", "login.html.jinja",
+        "event_form.html.jinja", "calendar_edit.html.jinja", "my_calendars.html.jinja",
+        "mytoday.html.jinja", "my_translations.html.jinja", "my_watches.html.jinja",
+        "pebble_link.html.jinja", "translate.html.jinja",
+    }
+)  # fmt: skip
 
 
 def locale(lang: str) -> Locale:
@@ -100,19 +108,25 @@ def page_lang(lang: str, template: str = "") -> str:
 
 
 def _format(text: str, source: str, values: dict) -> str:
-    try:
-        return text.format(**values)
-    except (KeyError, IndexError, ValueError):
-        return source.format(**values)  # a bad catalog entry never breaks a page
+    """Fill `{placeholders}`. Never raises: a bad catalog entry falls back to the English, and
+    text with no values is returned as it is (it may hold a literal brace)."""
+    if not values:
+        return text
+    for candidate in (text, source):  # a bad catalog entry never breaks a page
+        try:
+            return candidate.format(**values)
+        except (KeyError, IndexError, ValueError):
+            continue
+    return source
 
 
-def tr(lang: str, text: str, **values) -> str:
+def tr(lang: str, text: str, /, **values) -> str:
     """`text` in `lang`, or the English `text` itself. `{name}` placeholders take `values`."""
     found = catalog(lang).get(text)
     return _format(found if isinstance(found, str) else text, text, values)
 
 
-def trn(lang: str, one: str, other: str, n: int, **values) -> str:
+def trn(lang: str, one: str, other: str, n: int, /, **values) -> str:
     """The plural form of a phrase for the count `n` (also available as `{n}`)."""
     values = {"n": n, **values}
     found = catalog(lang).get(plural_key(one, other))
@@ -147,6 +161,9 @@ def check(source: str, text: object, *, other: str | None = None) -> str | None:
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 CALLS = {"t": 1, "th": 1, "tn": 2}  # template function -> how many literal strings it takes
+# Python modules whose messages reach the user: InputError("..."), flash(request, "...") and
+# error="..." (admin stays English, the JSON API answers in English).
+PYTHON_SOURCES = ("services.py", "routes/pages.py", "routes/auth.py", "routes/translations.py")
 
 
 @dataclass(frozen=True, slots=True)
@@ -192,7 +209,53 @@ def extract() -> tuple[list[Entry], list[str]]:
     for slug, description in services.TAGS.items():
         for text in (slug, description):
             found.setdefault(text, Entry(text, where="services.TAGS"))
+    for entry in _extract_python(problems):
+        found.setdefault(entry.key, entry)
     return sorted(found.values(), key=lambda e: e.key.lower()), problems
+
+
+def _literals(node: ast.expr | None) -> list[str] | None:
+    """The English message(s) a call argument can be: a literal, or either branch of a
+    conditional. None when it isn't a literal (a variable, not checked). A (one, other) plural
+    pair is a tuple, which the caller takes apart."""
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [node.value]
+    if isinstance(node, ast.IfExp):
+        a, b = _literals(node.body), _literals(node.orelse)
+        return (a or []) + (b or []) if a is not None or b is not None else None
+    return None
+
+
+def _extract_python(problems: list[str]) -> list[Entry]:
+    """Messages from `InputError(...)`, `flash(request, ...)` and `error=` in PYTHON_SOURCES."""
+    out: list[Entry] = []
+    root = Path(__file__).resolve().parent
+    for rel in PYTHON_SOURCES:
+        for call in (
+            n for n in ast.walk(ast.parse((root / rel).read_text())) if isinstance(n, ast.Call)
+        ):
+            func = call.func
+            name = func.id if isinstance(func, ast.Name) else getattr(func, "attr", "")
+            args: list[ast.expr | None] = []
+            if name == "InputError":
+                args.append(call.args[0] if call.args else None)
+            elif name == "flash":
+                args.append(call.args[1] if len(call.args) > 1 else None)
+            args += [kw.value for kw in call.keywords if kw.arg == "error"]
+            for arg in args:
+                where = f"{rel}:{getattr(arg, 'lineno', call.lineno)}"
+                if isinstance(arg, ast.JoinedStr):
+                    problems.append(
+                        f"{where}: message is an f-string; use {{placeholders}} and params"
+                    )
+                elif isinstance(arg, ast.Tuple) and len(arg.elts) == 2:
+                    one, other = _literals(arg.elts[0]), _literals(arg.elts[1])
+                    if one and other:
+                        out.append(Entry(one[0], other[0], where))
+                else:
+                    for text in _literals(arg) or []:
+                        out.append(Entry(text, where=where))
+    return out
 
 
 def save_catalog(lang: str, strings: dict[str, str | dict[str, str]], origin: str) -> None:
@@ -229,16 +292,16 @@ def check_entry(entry: Entry, text: object) -> str | dict[str, str] | None:
 
 
 @pass_context
-def t(ctx, text: str, **values) -> str:
+def t(ctx, text: str, /, **values) -> str:
     return tr(ctx.get("ui_lang", SOURCE_LANG), text, **values)
 
 
 @pass_context
-def tn(ctx, one: str, other: str, n: int, **values) -> str:
+def tn(ctx, one: str, other: str, n: int, /, **values) -> str:
     return trn(ctx.get("ui_lang", SOURCE_LANG), one, other, n, **values)
 
 
-def th_for(lang: str, text: str, **values) -> Markup:
+def th_for(lang: str, text: str, /, **values) -> Markup:
     """`t` for a sentence that holds markup, usually a link built in the template and passed as a
     `{placeholder}`: the sentence is trusted text from the catalog, the values are escaped
     unless they are already markup."""
@@ -251,7 +314,7 @@ def th_for(lang: str, text: str, **values) -> Markup:
 
 
 @pass_context
-def th(ctx, text: str, **values) -> Markup:
+def th(ctx, text: str, /, **values) -> Markup:
     return th_for(ctx.get("ui_lang", SOURCE_LANG), text, **values)
 
 

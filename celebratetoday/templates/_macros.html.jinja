@@ -63,30 +63,30 @@
 
 {# Where a calendar shows up, for its owner: private, link only, listing in review/declined, listed. #}
 {% macro calendar_badge(c) -%}
-{% if not c.is_public %}<span class="badge badge-ghost badge-sm">private</span>
-{% elif c.listing == 'listed' %}<span class="badge badge-success badge-sm">listed</span>
-{% elif c.listing == 'pending' %}<span class="badge badge-warning badge-sm">listing in review</span>
-{% elif c.listing == 'rejected' %}<span class="badge badge-info badge-sm" title="{{ c.listing_note }}">link only · declined</span>
-{% else %}<span class="badge badge-info badge-sm">link only</span>{% endif %}
-{%- if c.hidden %}<span class="badge badge-error badge-sm ml-1">hidden by admin</span>{% endif %}
+{% if not c.is_public %}<span class="badge badge-ghost badge-sm">{{ t('private') }}</span>
+{% elif c.listing == 'listed' %}<span class="badge badge-success badge-sm">{{ t('listed') }}</span>
+{% elif c.listing == 'pending' %}<span class="badge badge-warning badge-sm">{{ t('listing in review') }}</span>
+{% elif c.listing == 'rejected' %}<span class="badge badge-info badge-sm" title="{{ c.listing_note }}">{{ t('link only · declined') }}</span>
+{% else %}<span class="badge badge-info badge-sm">{{ t('link only') }}</span>{% endif %}
+{%- if c.hidden %}<span class="badge badge-error badge-sm ml-1">{{ t('hidden by admin') }}</span>{% endif %}
 {%- endmacro %}
 
 {# The private / link only / listed choice, on the new-calendar form and in calendar settings. #}
 {% macro visibility_picker(current, c=none) -%}
 <fieldset class="space-y-2">
-  <legend class="text-sm font-semibold mb-1">Who can see it</legend>
+  <legend class="text-sm font-semibold mb-1">{{ t('Who can see it') }}</legend>
   {% for key, title, desc in [
-    ('private', 'Private', 'Only you.'),
-    ('unlisted', 'Public, link only', 'Anyone with the link can see it and load it on a watch, your own private events included. Not in the calendar directory, your profile or search engines.'),
-    ('listed', 'Public and listed', 'Also in the directory and on your profile, after an admin checks it. The link works right away.'),
+    ('private', t('Private'), t('Only you.')),
+    ('unlisted', t('Public, link only'), t('Anyone with the link can see it and load it on a watch, your own private events included. Not in the calendar directory, your profile or search engines.')),
+    ('listed', t('Public and listed'), t('Also in the directory and on your profile, after an admin checks it. The link works right away.')),
   ] %}
   <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer">
     <input type="radio" name="visibility" value="{{ key }}" class="radio radio-sm radio-primary mt-0.5" {{ 'checked' if key == current }} />
     <span class="text-sm"><strong>{{ title }}</strong>: {{ desc }}
       {% if key == 'listed' and c %}
-        {% if c.is_public and c.listing == 'pending' %}<span class="block mt-1 text-warning">Waiting for an admin.</span>
-        {% elif c.is_public and c.listing == 'listed' %}<span class="block mt-1 text-success">Approved. Adding your own events that aren't in the library sends it back for a look.</span>
-        {% elif c.listing == 'rejected' %}<span class="block mt-1 text-base-content/70">An admin declined the last request{% if c.listing_note %}: “{{ c.listing_note }}”{% endif %}. Pick this again to ask once more.</span>{% endif %}
+        {% if c.is_public and c.listing == 'pending' %}<span class="block mt-1 text-warning">{{ t('Waiting for an admin.') }}</span>
+        {% elif c.is_public and c.listing == 'listed' %}<span class="block mt-1 text-success">{{ t("Approved. Adding your own events that aren't in the library sends it back for a look.") }}</span>
+        {% elif c.listing == 'rejected' %}<span class="block mt-1 text-base-content/70">{% set note %}{% if c.listing_note %}: “{{ c.listing_note }}”{% endif %}{% endset %}{{ th('An admin declined the last request{note}. Pick this again to ask once more.', note=note) }}</span>{% endif %}
       {% endif %}</span>
   </label>
   {% endfor %}
@@ -96,8 +96,8 @@
 {% macro emoji_field(value, name='emoji', required=true) -%}
 <div class="flex gap-3 items-end" data-emoji-editor>
   <label class="floating-label flex-1">
-    <span>Key emoji</span>
-    <input name="{{ name }}" class="input w-full" {{ 'required' if required }} maxlength="16" placeholder="🧁 type a name to search" value="{{ value or '' }}" list="emoji-options-{{ name }}" data-emoji-input autocomplete="off" />
+    <span>{{ t('Key emoji') }}</span>
+    <input name="{{ name }}" class="input w-full" {{ 'required' if required }} maxlength="16" placeholder="{{ t('🧁 type a name to search') }}" value="{{ value or '' }}" list="emoji-options-{{ name }}" data-emoji-input autocomplete="off" />
   </label>
   <span class="emoji-xl w-14 text-center" data-emoji-preview aria-hidden="true">{{ value or '·' }}</span>
   <datalist id="emoji-options-{{ name }}"></datalist>

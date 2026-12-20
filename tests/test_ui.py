@@ -4,6 +4,7 @@ which pages are shown translated, extraction from the templates, and the `ct ui`
 import json
 
 import pytest
+from conftest import login_as, make_user
 from markupsafe import Markup
 
 from celebratetoday import cli, dates, db, i18n, services, ui
@@ -96,7 +97,7 @@ def test_page_lang_needs_a_catalog_and_a_converted_template(ui_dir):
     assert ui.page_lang("lt", "index.html.jinja") == "en"  # no catalog yet
     write_catalog(ui_dir)
     assert ui.page_lang("lt", "index.html.jinja") == "lt"
-    assert ui.page_lang("lt", "library.html.jinja") == "en"  # not converted
+    assert ui.page_lang("lt", "about.html.jinja") == "en"  # legal pages stay English
     assert ui.page_lang("en", "index.html.jinja") == "en"
     assert ui.page_lang("th", "index.html.jinja") == "en"
 
@@ -108,9 +109,11 @@ def test_a_translated_page_says_so_and_the_rest_stays_english(client, ui_dir):
     assert '<html lang="lt">' in home.text
     assert "Prisijungti" in home.text and "Renginiai" in home.text
     assert "Švęskime šiandien" in home.text
-    # a page that isn't converted yet stays English, and says so
-    library = client.get("/lt/events")
-    assert '<html lang="en">' in library.text and "Prisijungti" not in library.text
+    # the pages that stay English (about, terms) say so
+    about = client.get("/lt/about")
+    assert '<html lang="en">' in about.text and "Prisijungti" not in about.text
+    # a page without content still follows the visitor's language
+    assert '<html lang="lt">' in client.get("/lt/auth/login").text
     # plain English is untouched
     english = client.get("/")
     assert '<html lang="en">' in english.text and "Log in" in english.text
@@ -276,3 +279,101 @@ def test_the_shipped_catalogs_match_the_templates():
         for key, value in body["strings"].items():
             if isinstance(value, dict):
                 assert set(value) == set(ui.plural_forms(path.stem)), f"{path.name}: {key!r}"
+
+
+def test_a_placeholder_may_be_called_anything(ui_dir):
+    """`{lang}`, `{text}` and `{n}` are ordinary names, whatever the helpers' own arguments are."""
+    write_catalog(ui_dir, strings={"Pick {lang} for {text}": "Rinkitės {lang}: {text}"})
+    assert ui.tr("lt", "Pick {lang} for {text}", lang="lt", text="x") == "Rinkitės lt: x"
+    assert str(ui.th_for("lt", "Pick {lang}", lang="<b>")) == "Pick &lt;b&gt;"
+
+
+# ------------------------------------------------------------------ messages from Python
+
+
+class FakeRequest:
+    def __init__(self):
+        self.session = {}
+
+
+def test_input_error_keeps_its_english_and_its_parameters():
+    err = services.InputError("“{name}” already exists on that day.", name="Chess {Day}")
+    assert str(err) == "“Chess {Day}” already exists on that day."  # braces in values are fine
+    assert err.template == "“{name}” already exists on that day." and err.params == {
+        "name": "Chess {Day}"
+    }
+    plain = services.InputError("Pick a date.")
+    assert str(plain) == "Pick a date." and plain.params == {}
+
+
+def test_flash_is_translated_where_it_is_shown(ui_dir):
+    from celebratetoday import web
+
+    write_catalog(
+        ui_dir,
+        strings={
+            "Welcome, {name}!": "Sveiki, {name}!",
+            "Pick a date.": "Pasirinkite datą.",
+            "{n} done || {n} done": {
+                "one": "{n} atlikta",
+                "few": "{n} atlikti",
+                "many": "{n}",
+                "other": "{n} atlikta",
+            },
+        },
+    )
+    req = FakeRequest()
+    web.flash(req, "Welcome, {name}!", "success", name="Jonas")
+    web.flash(req, services.InputError("Pick a date."), "error")
+    web.flash(req, ("{n} done", "{n} done"), "info", n=3)
+    web.flash(req, "Not in the catalog.", "info")
+    queued = req.session["flash"]
+    assert [f["message"] for f in queued] == [
+        "Welcome, Jonas!",
+        "Pick a date.",
+        "3 done",
+        "Not in the catalog.",
+    ]
+    assert [web._shown_message(f, "lt")["message"] for f in queued] == [
+        "Sveiki, Jonas!", "Pasirinkite datą.", "3 atlikti", "Not in the catalog.",
+    ]  # fmt: skip
+    assert [web._shown_message(f, "en")["message"] for f in queued][0] == "Welcome, Jonas!"
+    # a message queued before this change (no template) is shown as it is
+    assert web._shown_message({"message": "Old.", "kind": "info"}, "lt")["message"] == "Old."
+
+
+def test_a_message_with_a_brace_in_it_never_breaks_a_page(ui_dir):
+    write_catalog(ui_dir)
+    assert ui.tr("lt", "Name {x} here") == "Name {x} here"  # no values: returned as it is
+
+
+def test_python_messages_are_extracted():
+    entries, problems = ui.extract()
+    assert problems == []
+    keys = {e.key for e in entries}
+    for key in (
+        "Pick a date.",
+        "No such event.",
+        "No such calendar.",
+        "“{name}” already exists on that day.",
+        "Welcome, {name}!",
+        "Added {n} event to “{title}”. || Added {n} events to “{title}”.",
+    ):
+        assert key in keys, key
+    assert next(e for e in entries if e.key == "Pick a date.").where.startswith("services.py")
+
+
+def test_a_translated_flash_appears_on_the_next_page(client, ui_dir):
+    write_catalog(ui_dir, strings={"Welcome, {name}!": "Sveiki, {name}!", "Log in": "Prisijungti"})
+    user = make_user()
+    # a flash queued in the session shows on the next converted page, in that page's language
+    flash = {
+        "message": "Welcome, Jonas!",
+        "kind": "success",
+        "key": "Welcome, {name}!",
+        "params": {"name": "Jonas"},
+    }
+    login_as(client, user)
+    client.set_session_data({"user_id": user["id"], "flash": [flash]})
+    page = client.get("/lt/")
+    assert "Sveiki, Jonas!" in page.text

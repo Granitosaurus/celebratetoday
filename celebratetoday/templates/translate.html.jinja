@@ -1,21 +1,22 @@
 {% extends "base.html.jinja" %}
-{% set labels = {'name': 'Name', 'description': 'Fact', 'title': 'Title', 'blurb': 'Description'} %}
+{% set labels = {'name': t('Name'), 'description': t('Fact'), 'title': t('Title'), 'blurb': t('Description')} %}
 {% set label = target.name if kind == 'event' else target.title %}
-{% block title %}Translate {{ label }} · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Translate {label}', label=label) }} · {{ site_name }}{% endblock %}
 {% block content %}
 <div class="max-w-2xl mx-auto panel p-6 space-y-4">
-  <h1 class="font-display text-3xl">Translate <a class="link" href="{{ target_url }}">{{ target.emoji }} {{ label }}</a></h1>
-  <p class="text-sm text-base-content/70">The {{ kind }} is written in {{ languages_all[target.source_lang][0] if target.source_lang in languages_all else target.source_lang }}.
-    {% if auto %}You can approve this one, so what you save shows right away.
-    {% elif reviewer == 'owner' %}Its owner reviews what you send before it shows.
-    {% else %}An admin reviews what you send before it shows.{% endif %}
-    {% if have %}Already shown in: {% for c in have %}<a class="link" href="{{ target_url }}?lang={{ c | urlencode }}">{{ c }}</a>{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</p>
+  {% set target_link %}<a class="link" href="{{ target_url }}">{{ target.emoji }} {{ label }}</a>{% endset %}
+  <h1 class="font-display text-3xl">{{ th('Translate {link}', link=target_link) }}</h1>
+  <p class="text-sm text-base-content/70">{% set src_lang = languages_all[target.source_lang][0] if target.source_lang in languages_all else target.source_lang %}{{ t('The event is written in {language}.', language=src_lang) if kind == 'event' else t('The calendar is written in {language}.', language=src_lang) }}
+    {% if auto %}{{ t('You can approve this one, so what you save shows right away.') }}
+    {% elif reviewer == 'owner' %}{{ t('Its owner reviews what you send before it shows.') }}
+    {% else %}{{ t('An admin reviews what you send before it shows.') }}{% endif %}
+    {% if have %}{% set have_links %}{% for c in have %}<a class="link" href="{{ target_url }}?lang={{ c | urlencode }}">{{ c }}</a>{{ ', ' if not loop.last }}{% endfor %}{% endset %}{{ th('Already shown in: {langs}.', langs=have_links) }}{% endif %}</p>
   <form method="get" action="/translate/{{ kind }}/{{ target.id }}" class="join">
-    <select name="lang" class="select select-sm join-item" aria-label="Language">
-      {% if not lang %}<option value="">Pick a language</option>{% endif %}
+    <select name="lang" class="select select-sm join-item" aria-label="{{ t('Language') }}">
+      {% if not lang %}<option value="">{{ t('Pick a language') }}</option>{% endif %}
       {% for code, (native, tier) in languages.items() %}<option value="{{ code }}" {{ 'selected' if code == lang }}>{{ native }} ({{ code }})</option>{% endfor %}
     </select>
-    <button class="btn btn-sm join-item">Choose</button>
+    <button class="btn btn-sm join-item">{{ t('Choose') }}</button>
   </form>
   {% if lang %}
   <form method="post" action="/translate/{{ kind }}/{{ target.id }}" class="space-y-5">
@@ -25,16 +26,16 @@
     <div class="space-y-1">
       <div class="text-sm font-semibold">{{ labels[f.name] }}</div>
       <p class="text-sm bg-base-200 rounded-xl p-2">{{ f.source }}</p>
-      {% if f.machine and not f.approved %}<p class="text-xs text-base-content/60">The text below is a machine translation. Fix it, or leave it as it is.</p>{% endif %}
+      {% if f.machine and not f.approved %}<p class="text-xs text-base-content/60">{{ t('The text below is a machine translation. Fix it, or leave it as it is.') }}</p>{% endif %}
       <input type="hidden" name="was_{{ f.name }}" value="{{ start }}" />
-      {% if f.long %}<textarea name="{{ f.name }}" class="textarea w-full" rows="3" maxlength="{{ f.max }}" aria-label="{{ labels[f.name] }} in {{ lang }}">{{ start }}</textarea>
-      {% else %}<input name="{{ f.name }}" class="input w-full" maxlength="{{ f.max }}" value="{{ start }}" aria-label="{{ labels[f.name] }} in {{ lang }}" />{% endif %}
-      {% for t in f.mine %}<p class="text-xs text-base-content/60">You proposed “{{ t }}”, waiting for review.</p>{% endfor %}
+      {% if f.long %}<textarea name="{{ f.name }}" class="textarea w-full" rows="3" maxlength="{{ f.max }}" aria-label="{{ t('{field} in {language}', field=labels[f.name], language=lang) }}">{{ start }}</textarea>
+      {% else %}<input name="{{ f.name }}" class="input w-full" maxlength="{{ f.max }}" value="{{ start }}" aria-label="{{ t('{field} in {language}', field=labels[f.name], language=lang) }}" />{% endif %}
+      {% for row in f.mine %}<p class="text-xs text-base-content/60">{{ t('You proposed “{text}”, waiting for review.', text=row) }}</p>{% endfor %}
     </div>
     {% endfor %}
-    <div class="flex gap-2"><button class="btn btn-primary btn-pop">{{ 'Save' if auto else 'Send for review' }}</button><a class="btn btn-ghost" href="{{ target_url }}">Cancel</a></div>
+    <div class="flex gap-2"><button class="btn btn-primary btn-pop">{{ t('Save') if auto else t('Send for review') }}</button><a class="btn btn-ghost" href="{{ target_url }}">{{ t('Cancel') }}</a></div>
   </form>
   {% endif %}
-  <p class="text-xs text-base-content/60"><a class="link" href="/my/translations">Your translations</a></p>
+  <p class="text-xs text-base-content/60"><a class="link" href="/my/translations">{{ t('Your translations') }}</a></p>
 </div>
 {% endblock %}

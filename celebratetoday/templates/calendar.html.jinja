@@ -1,33 +1,33 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import calendar_badge, like_button with context %}
-{% block title %}{{ c.title }} · calendar · {{ site_name }}{% endblock %}
-{% block description %}{{ c.blurb or (c.title ~ ': a calendar of ' ~ c.event_count ~ ' special days.') }}{% endblock %}
+{% block title %}{{ c.title }} · {{ t('calendar') }} · {{ site_name }}{% endblock %}
+{% block description %}{{ c.blurb or t('{title}: a calendar of {n} special days.', title=c.title, n=c.event_count) }}{% endblock %}
 {% block content %}
 <header class="panel p-5 mb-6 space-y-3">
   <div class="flex flex-wrap items-start gap-3">
     <div class="flex-1 min-w-0">
       <h1 class="font-display text-3xl"{{ lang_attrs(c, 'title') }}>{{ c.emoji }} {{ c.title }}</h1>
-      <p class="text-sm text-base-content/70">{% if c.owner_acct %}by <a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% else %}the official calendar{% endif %} · {{ events | length }} events {{ calendar_badge(c) if can_edit }}</p>
+      <p class="text-sm text-base-content/70">{% if c.owner_acct %}{% set owner_link %}<a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% endset %}{{ th('by {link}', link=owner_link) }}{% else %}{{ t('the official calendar') }}{% endif %} · {{ tn('{n} event', '{n} events', events | length) }} {{ calendar_badge(c) if can_edit }}</p>
     </div>
     {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
-    {% if can_subscribe %}<form method="post" action="/mytoday/{{ 'unsubscribe' if subscribed else 'subscribe' }}">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-sm btn-pop {{ 'bg-base-100' if subscribed else 'btn-secondary' }}">{{ 'Unsubscribe' if subscribed else 'Subscribe' }}</button></form>{% endif %}
-    {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop bg-base-100">Copy to mine</button></form>{% endif %}
-    {% if user %}<a class="btn btn-sm btn-pop bg-base-100" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">Translate</a>{% endif %}
-    {% if can_edit %}<a class="btn btn-sm btn-pop btn-primary" href="{{ calendar_url(c) }}/edit">Edit</a>{% endif %}
+    {% if can_subscribe %}<form method="post" action="/mytoday/{{ 'unsubscribe' if subscribed else 'subscribe' }}">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-sm btn-pop {{ 'bg-base-100' if subscribed else 'btn-secondary' }}">{{ t('Unsubscribe') if subscribed else t('Subscribe') }}</button></form>{% endif %}
+    {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm btn-pop bg-base-100">{{ t('Copy to mine') }}</button></form>{% endif %}
+    {% if user %}<a class="btn btn-sm btn-pop bg-base-100" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>{% endif %}
+    {% if can_edit %}<a class="btn btn-sm btn-pop btn-primary" href="{{ calendar_url(c) }}/edit">{{ t('Edit') }}</a>{% endif %}
   </div>
   {% if c.blurb %}<p{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</p>{% endif %}
   <div class="text-sm flex flex-wrap items-center gap-2">
-    <span class="font-semibold">Dataset:</span>
+    <span class="font-semibold">{{ t('Dataset:') }}</span>
     <code class="bg-base-200 rounded px-2 py-1 break-all">{{ base_url }}/api/calendars/{{ c.id }}/export.json</code>
-    <button type="button" class="btn btn-xs" data-copy="{{ base_url }}/api/calendars/{{ c.id }}/export.json">Copy</button>
-    <a class="link" href="/api/calendars/{{ c.id }}/export.json">view</a>
+    <button type="button" class="btn btn-xs" data-copy="{{ base_url }}/api/calendars/{{ c.id }}/export.json">{{ t('Copy') }}</button>
+    <a class="link" href="/api/calendars/{{ c.id }}/export.json">{{ t('view') }}</a>
   </div>
-  {% if c.hidden %}<div role="alert" class="alert alert-error">This calendar was taken down.</div>{% endif %}
-  <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">Report</a>
+  {% if c.hidden %}<div role="alert" class="alert alert-error">{{ t('This calendar was taken down.') }}</div>{% endif %}
+  <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a>
 </header>
 {% for m, items in by_month.items() %}
 <section class="mb-6">
-  <h2 class="font-display text-xl mb-2"><a class="link link-hover" href="/month/{{ m }}">{{ month_names[m - 1] }}</a></h2>
+  <h2 class="font-display text-xl mb-2"><a class="link link-hover" href="/month/{{ m }}">{{ month_title(m) }}</a></h2>
   <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6">
     {% for e in items %}<li class="flex items-baseline gap-2 py-1 border-b border-base-content/10">
       <span class="w-10 text-sm text-base-content/60 shrink-0"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ m }}/{{ e.day }}</a></span>
@@ -35,5 +35,5 @@
       <a class="link link-hover truncate" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>{% endfor %}
   </ul>
 </section>
-{% else %}<div class="panel p-6">No events yet.</div>{% endfor %}
+{% else %}<div class="panel p-6">{{ t('No events yet.') }}</div>{% endfor %}
 {% endblock %}

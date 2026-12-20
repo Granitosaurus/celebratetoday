@@ -1,17 +1,17 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import event_card, month_grid with context %}
 {% set base = {'tab': tab, 'q': q, 'tag': tag, 'country': country, 'sort': sort, 'view': view, 'day': day_key} %}
-{% block title %}Events · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Events') }} · {{ site_name }}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-4">
-  <h1 class="font-display text-3xl flex-1">Events</h1>
-  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">Add an event</a>{% endif %}
+  <h1 class="font-display text-3xl flex-1">{{ t('Events') }}</h1>
+  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">{{ t('Add an event') }}</a>{% endif %}
 </header>
 
 <div role="tablist" class="tabs tabs-box mb-4 w-fit">
-  <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'public' }}" href="{{ events_url(base, tab='public', page=1) }}">Public</a>
-  {% if user %}<a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" href="{{ events_url(base, tab='mine', page=1) }}">Mine</a>{% endif %}
+  <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'public' }}" href="{{ events_url(base, tab='public', page=1) }}">{{ t('Public') }}</a>
+  {% if user %}<a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" href="{{ events_url(base, tab='mine', page=1) }}">{{ t('Mine') }}</a>{% endif %}
 </div>
 
 <form method="get" action="/events" class="flex flex-wrap items-center gap-2 mb-4">
@@ -19,48 +19,48 @@
   <input type="hidden" name="view" value="{{ view }}" />
   <input type="hidden" name="day" value="{{ day_key }}" />
   <input type="hidden" name="sort" value="{{ sort }}" />
-  <input type="search" name="q" value="{{ q }}" class="input input-sm w-44" placeholder="Search names" aria-label="Search" />
-  <input name="tag" value="{{ tag }}" class="input input-sm w-40" list="filter-tags" placeholder="Filter by tag" aria-label="Tag" autocomplete="off" data-autosubmit />
-  <datalist id="filter-tags">{% for t, n in tags.items() if tag_counts[t] %}<option value="{{ t }}" label="{{ tag_counts[t] }} · {{ n }}"></option>{% endfor %}</datalist>
-  <select name="country" class="select select-sm w-40" data-autosubmit aria-label="Country">
-    <option value="">Everywhere</option>
-    {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ name }}</option>{% endfor %}
+  <input type="search" name="q" value="{{ q }}" class="input input-sm w-44" placeholder="{{ t('Search names') }}" aria-label="{{ t('Search') }}" />
+  <input name="tag" value="{{ tag }}" class="input input-sm w-40" list="filter-tags" placeholder="{{ t('Filter by tag') }}" aria-label="{{ t('Tag') }}" autocomplete="off" data-autosubmit />
+  <datalist id="filter-tags">{% for tag_slug, desc in tags.items() if tag_counts[tag_slug] %}<option value="{{ tag_slug }}" label="{{ tag_counts[tag_slug] }} · {{ tag_name(desc) }}"></option>{% endfor %}</datalist>
+  <select name="country" class="select select-sm w-40" data-autosubmit aria-label="{{ t('Country') }}">
+    <option value="">{{ t('Everywhere') }}</option>
+    {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ country_name(code, name) }}</option>{% endfor %}
   </select>
-  <button class="btn btn-sm btn-pop">Apply</button>
-  {% if q or tag or country %}<a rel="nofollow" class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">Clear</a>{% endif %}
+  <button class="btn btn-sm btn-pop">{{ t('Apply') }}</button>
+  {% if q or tag or country %}<a rel="nofollow" class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">{{ t('Clear') }}</a>{% endif %}
 </form>
 
 <div>
     <details class="panel p-3 mb-4" open>
-      <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">shaded days have events matching your filters</span></summary>
+      <summary class="cursor-pointer font-display text-lg">{{ year }} <span class="text-xs font-sans text-base-content/60">{{ t('shaded days have events matching your filters') }}</span></summary>
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-x-4 gap-y-3 mt-3">
-        {% for n, name, days, lead in months %}{{ month_grid(n, name, days, lead, counts, base, day_key, now_key) }}{% endfor %}
+        {% for n, name, days, lead in months %}{{ month_grid(n, month_title(n), days, lead, counts, base, day_key, now_key) }}{% endfor %}
       </div>
     </details>
     <div class="flex flex-wrap items-center gap-2 mb-3">
       <div role="tablist" class="tabs tabs-box tabs-sm">
-        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'all' }}" href="{{ events_url(base, view='all', day='', page=1) }}">All</a>
-        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'day' }}" href="{{ events_url(base, view='day', day=day_key or now_key, page=1) }}">By day</a>
+        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'all' }}" href="{{ events_url(base, view='all', day='', page=1) }}">{{ t('All') }}</a>
+        <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if view == 'day' }}" href="{{ events_url(base, view='day', day=day_key or now_key, page=1) }}">{{ t('By day') }}</a>
       </div>
       {% if view == 'day' %}
-      {% if prev_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="Previous day with events" title="Previous day with events">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
-      <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">today</span>{% endif %} <span class="text-sm font-sans text-base-content/60 align-middle whitespace-nowrap">{{ total }} event{{ '' if total == 1 else 's' }}</span></h2>
-      {% if next_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="Next day with events" title="Next day with events">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
+      {% if prev_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=prev_day) }}" aria-label="{{ t('Previous day with events') }}" title="{{ t('Previous day with events') }}">←</a>{% else %}<span class="btn btn-sm btn-disabled">←</span>{% endif %}
+      <h2 class="font-display text-2xl flex-1 text-center sm:text-left">{{ day_label }}{% if day_key == now_key %} <span class="badge badge-primary align-middle">{{ t('today') }}</span>{% endif %} <span class="text-sm font-sans text-base-content/60 align-middle whitespace-nowrap">{{ tn('{n} event', '{n} events', total) }}</span></h2>
+      {% if next_day %}<a rel="nofollow" class="btn btn-sm btn-pop bg-base-100" href="{{ events_url(base, day=next_day) }}" aria-label="{{ t('Next day with events') }}" title="{{ t('Next day with events') }}">→</a>{% else %}<span class="btn btn-sm btn-disabled">→</span>{% endif %}
       {% else %}
-      <span class="flex-1 text-sm text-base-content/60">{{ total }} event{{ '' if total == 1 else 's' }}</span>
+      <span class="flex-1 text-sm text-base-content/60">{{ tn('{n} event', '{n} events', total) }}</span>
       {% endif %}
       <form method="get" action="/events" class="{{ 'basis-full flex justify-end' if view == 'day' }}">
         {% for k, v in base.items() if k != 'sort' and v %}<input type="hidden" name="{{ k }}" value="{{ v }}" />{% endfor %}
-        <select name="sort" class="select select-sm" data-autosubmit aria-label="Sort">
-          {% for k, n in ([('likes','Most liked'),('newest','Newest'),('name','A–Z')] if view == 'day' else [('likes','Most liked'),('date','By date'),('name','A–Z'),('newest','Newest')]) %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}
+        <select name="sort" class="select select-sm" data-autosubmit aria-label="{{ t('Sort') }}">
+          {% for k, n in ([('likes',t('Most liked')),('newest',t('Newest')),('name',t('A–Z'))] if view == 'day' else [('likes',t('Most liked')),('date',t('By date')),('name',t('A–Z')),('newest',t('Newest'))]) %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}
         </select>
       </form>
     </div>
 
     <div class="grid xl:grid-cols-2 gap-3">
       {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_date=(view == 'all'), selectable=(user and my_calendars)) }}{% else %}
-      <div class="panel p-6 xl:col-span-2">No events match{{ ' on ' ~ day_label if view == 'day' }}.
-        {% if user %}<a class="link" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">Add one.</a>{% endif %}</div>{% endfor %}
+      <div class="panel p-6 xl:col-span-2">{{ t('No events match on {day}.', day=day_label) if view == 'day' else t('No events match.') }}
+        {% if user %}<a class="link" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">{{ t('Add one.') }}</a>{% endif %}</div>{% endfor %}
     </div>
 
 
@@ -68,14 +68,14 @@
     <form id="bulk" method="post" action="/calendars/add" class="panel p-3 mt-4 sticky bottom-3 z-10 flex flex-wrap items-center gap-x-4 gap-y-2">
       {{ csrf_input | safe }}
       {% for k, v in base.items() if k != 'sort' and v %}<input type="hidden" name="{{ k }}" value="{{ v }}" />{% endfor %}
-      <label class="label cursor-pointer gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" data-select-all /> Select all on this page</label>
-      <span class="text-sm text-base-content/70" data-selected-count>0 selected</span>
+      <label class="label cursor-pointer gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" data-select-all /> {{ t('Select all on this page') }}</label>
+      <span class="text-sm text-base-content/70" data-selected-count>{{ t('0 selected') }}</span>
       <span class="flex-1"></span>
-      <select name="calendar_id" class="select select-sm w-48" aria-label="Add to calendar">
+      <select name="calendar_id" class="select select-sm w-48" aria-label="{{ t('Add to calendar') }}">
         {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}</option>{% endfor %}
       </select>
-      <button class="btn btn-sm btn-primary btn-pop" data-needs-selection>Add selected</button>
-      <button class="btn btn-sm btn-pop bg-base-100" name="all_matching" value="1">Add all {{ total }} matching</button>
+      <button class="btn btn-sm btn-primary btn-pop" data-needs-selection>{{ t('Add selected') }}</button>
+      <button class="btn btn-sm btn-pop bg-base-100" name="all_matching" value="1">{{ t('Add all {n} matching', n=total) }}</button>
     </form>
     {% endif %}
     {% if view == 'all' and pages > 1 %}

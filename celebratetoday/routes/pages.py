@@ -273,7 +273,9 @@ def library(
         view="day" if by_day else "all",
         sort=sort,
         day_key=dates.key(month, dom) if by_day else "",
-        day_label=dates.label(month, dom) if by_day else "",
+        day_label=dates.label(month, dom, ui.page_lang(lang, "library.html.jinja"))
+        if by_day
+        else "",
         nudge=nudge,
         now_key=dates.key(today.month, today.day),
         year=today.year,
@@ -347,7 +349,7 @@ def event_create(
     except services.InputError as exc:
         return render(
             request, "event_form.html.jinja", status_code=400, user=user, event=None,
-            error=str(exc), **_form_context(data),
+            error=exc, **_form_context(data),
         )  # fmt: skip
     flash(
         request,
@@ -425,7 +427,7 @@ def event_update(
         except services.InputError as exc:
             return render(
                 request, "event_form.html.jinja", status_code=400, user=user, event=e,
-                error=str(exc), **_form_context(data),
+                error=exc, **_form_context(data),
             )  # fmt: skip
     if was == "public" and e["status"] == "pending":
         flash(
@@ -459,7 +461,7 @@ def event_action(
             else:
                 raise NotFoundException()
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect(_back(request, f"/e/{slug}"))
 
 
@@ -517,12 +519,14 @@ def pebble_link_confirm(
             device = services.watch_link_device(conn, data.get("code", ""))
             services.confirm_watch_link(conn, user, data.get("code", ""))
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/pebble/link")
     flash(
         request,
-        f"{device['name']} linked. Go back to the {device['app']}: your calendars show up there.",
+        "{device} linked. Go back to the {app}: your calendars show up there.",
         "success",
+        device=device["name"],
+        app=device["app"],
     )
     return Redirect("/my/watches")
 
@@ -618,7 +622,7 @@ def mytoday_subscribe(
     except ValueError:
         flash(request, "Pick a calendar.", "error")
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect(_back(request, "/mytoday"))
 
 
@@ -645,7 +649,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
                 ids = [e["id"] for e in services.calendar_events(conn, off["id"])]
                 services.add_calendar_events(conn, user, c["id"], ids)
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/my/calendars")
     flash(request, "Calendar created. Add events from the library.", "success")
     return Redirect(services.calendar_url(c) + "/edit")
@@ -737,7 +741,12 @@ def calendar_action(
             fallback = services.calendar_url(c) + "/edit"
             if action == "add":
                 n = services.add_calendar_events(conn, user, calendar_id, _ids(data))
-                flash(request, f"Added to “{c['title']}”." if n else "Already in there.", "success")
+                flash(
+                    request,
+                    "Added to “{title}”." if n else "Already in there.",
+                    "success",
+                    title=c["title"],
+                )
             elif action == "remove":
                 services.remove_calendar_events(conn, user, calendar_id, _ids(data))
                 flash(request, "Removed.", "success")
@@ -751,13 +760,19 @@ def calendar_action(
                 return Redirect("/my/calendars")
             elif action == "clone":
                 new, skipped = services.clone_calendar(conn, user, calendar_id)
-                note = f" {skipped} private events weren't copied." if skipped else ""
-                flash(request, f"Copied to your calendars.{note}", "success")
+                flash(request, "Copied to your calendars.", "success")
+                if skipped:
+                    flash(
+                        request,
+                        ("{n} private event wasn't copied.", "{n} private events weren't copied."),
+                        "info",
+                        n=skipped,
+                    )
                 return Redirect(services.calendar_url(new) + "/edit")
             else:
                 raise NotFoundException()
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect(_back(request, fallback))
 
 
@@ -779,18 +794,22 @@ def calendar_add(request: Request, user: NamedDependency[dict | None], data: For
                 raise services.InputError("Select some events first.")
             n = services.add_calendar_events(conn, user, cid, ids)
         same = len(ids) - n
-        note = f" ({same} already in there)" if n and same else ""
-        flash(
-            request,
-            f"Added {n} event{'' if n == 1 else 's'} to “{c['title']}”.{note}"
-            if n
-            else "Already in that calendar.",
-            "success",
-        )
+        if n:
+            flash(
+                request,
+                ("Added {n} event to “{title}”.", "Added {n} events to “{title}”."),
+                "success",
+                n=n,
+                title=c["title"],
+            )
+            if same:
+                flash(request, "{n} already in there.", "info", n=same)
+        else:
+            flash(request, "Already in that calendar.", "success")
     except (ValueError, services.InputError) as exc:
         flash(
             request,
-            str(exc) if isinstance(exc, services.InputError) else "Pick a calendar.",
+            exc if isinstance(exc, services.InputError) else "Pick a calendar.",
             "error",
         )
     return Redirect(_back(request, "/my/calendars"))
@@ -920,7 +939,7 @@ def claims_submit(
             services.submit_claim(conn, data, client_ip(request), user)
     except services.InputError as exc:
         return render(
-            request, "claims.html.jinja", status_code=400, user=user, form=data, error=str(exc)
+            request, "claims.html.jinja", status_code=400, user=user, form=data, error=exc
         )
     return render(request, "claims_thanks.html.jinja", user=user)
 
