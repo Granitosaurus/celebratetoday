@@ -52,9 +52,9 @@
           <span class="lbl">{{ t('Name days') }}</span>
           {% if name_days | length > 1 %}
           <nav class="names-nav" aria-label="{{ t('Name days by country') }}">
-            <a class="names-arrow" href="?names={{ prev.country }}#name-days" data-names-go="{{ prev.country }}" aria-label="{{ country_name(prev.country, countries.get(prev.country, "")) }}" title="{{ country_name(prev.country, countries.get(prev.country, "")) }}">‹</a>
+            <a class="names-arrow" href="?{{ ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key }}names={{ prev.country }}#name-days" data-names-go="{{ prev.country }}" aria-label="{{ country_name(prev.country, countries.get(prev.country, "")) }}" title="{{ country_name(prev.country, countries.get(prev.country, "")) }}">‹</a>
             <span class="lbl kicker">{{ country_name(nd.country, countries.get(nd.country, "")) }}</span>
-            <a class="names-arrow" href="?names={{ next.country }}#name-days" data-names-go="{{ next.country }}" aria-label="{{ country_name(next.country, countries.get(next.country, "")) }}" title="{{ country_name(next.country, countries.get(next.country, "")) }}">›</a>
+            <a class="names-arrow" href="?{{ ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key }}names={{ next.country }}#name-days" data-names-go="{{ next.country }}" aria-label="{{ country_name(next.country, countries.get(next.country, "")) }}" title="{{ country_name(next.country, countries.get(next.country, "")) }}">›</a>
           </nav>
           {% else %}<span class="lbl kicker">{{ country_name(nd.country, countries.get(nd.country, "")) }}</span>{% endif %}
         </div>
@@ -125,7 +125,7 @@
           {{ t('Submit an event to the shared library. Once an admin has checked it, everyone can find it, like it and put it in their calendars.') }}
           <span class="owner"><span></span><span class="go">{{ t('New event →') }}</span></span>
         </a>
-        <a class="ad notice" href="/my/calendars#new-calendar">
+        <a class="ad notice" href="/my#new-calendar">
           <figure class="photo"><div class="plate">{{ emoji_img('🗓', 'press') }}</div></figure>
           <strong>{{ t('Build A Calendar') }}</strong>
           {{ t('Pick events into a calendar: keep it private, share it by link, or list it for others. Fetch it as JSON, or load it on your Pebble watch.') }}
@@ -134,15 +134,15 @@
       </div>
       <p class="flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/events/new?date={{ today_key }}">{{ t('Add an event') }}</a>
-        <a class="btn" href="/my/calendars">{{ t('Create a calendar') }}</a>
+        <a class="btn" href="/my#new-calendar">{{ t('Create a calendar') }}</a>
         {% if not user %}<a class="btn" href="/auth/login?next=/">{{ t('Log in to start') }}</a>{% endif %}
       </p>
     </div>
     <div>
       <div class="section-head"><h2 class="section-title">{{ t('Browse Calendars') }}</h2><span class="lbl muted">{{ t('Classifieds') }}</span></div>
       <div class="classifieds">
-        {% if official %}{{ calendar_card(official, covers) }}{% endif %}
-        {% for c in calendars %}{{ calendar_card(c, covers) }}{% endfor %}
+        {% if official %}{{ calendar_card(official, covers, liked_calendars, followed) }}{% endif %}
+        {% for c in calendars %}{{ calendar_card(c, covers, liked_calendars, followed) }}{% endfor %}
         {% if name_days | length > 1 %}
         {% set shown = name_days | selectattr('country', 'equalto', names_shown) | first %}
         <a class="ad" href="{{ calendar_url(shown.calendar) }}">

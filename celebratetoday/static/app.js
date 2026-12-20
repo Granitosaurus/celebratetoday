@@ -67,6 +67,29 @@
     });
   }
 
+  // Follow buttons: forms to /mytoday/(un)subscribe; with JS they go to the API and flip in place.
+  for (const f of document.querySelectorAll("form[data-follow]")) {
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      const b = f.querySelector("button");
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.disabled = true;
+      try {
+        const r = await fetch(f.dataset.follow, {
+          method: on ? "DELETE" : "POST",
+          headers: {"x-csrftoken": csrf()},
+          credentials: "same-origin",
+        });
+        if (!r.ok) { f.submit(); return; }  // let the server explain (a limit, a gone calendar)
+        const d = await r.json();
+        b.setAttribute("aria-pressed", d.following ? "true" : "false");
+        b.querySelector("[data-follow-mark]").textContent = d.following ? "✓" : "+";
+        b.querySelector("[data-follow-label]").textContent = d.following ? b.dataset.on : b.dataset.off;
+        f.action = "/mytoday/" + (d.following ? "unsubscribe" : "subscribe");
+      } finally { b.disabled = false; }
+    });
+  }
+
   // Emoji picker: a datalist of every emoji the Pebble can draw, searchable by name,
   // plus a live preview of what will be stored (the first emoji in the box).
   let emojiRows = null;

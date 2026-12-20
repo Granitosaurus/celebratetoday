@@ -2,6 +2,10 @@
 {% from "_macros.html.jinja" import story, kicker_for, event_card with context %}
 {% block title %}{{ label }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
 {% block description %}{% if events %}{{ events | map(attribute='name') | list | slice(1) | first | join(', ') | truncate(150) }}{% endif %}{% endblock %}
+{% block ears %}
+<span>{{ t('Day {n} of {year}', n=doy, year=year) }}</span>
+<span>{{ tn('{n} celebration', '{n} celebrations', stories | length) }}{% if sections or name_days %} · {{ tn('{n} from the calendars', '{n} from the calendars', sections | length + (1 if name_days else 0)) }}{% endif %}</span>
+{% endblock %}
 {% block content %}
 {# A day is a back issue of the paper: its stories first, then a section per calendar. #}
 <header class="edition">

@@ -12,7 +12,7 @@ from litestar.datastructures import Cookie
 from litestar.di import NamedDependency
 from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
-from litestar.params import Body, FromPath, FromQuery
+from litestar.params import Body, FromPath, FromQuery, QueryParameter
 from litestar.response import Redirect, Response, Template
 
 from .. import dates, db, i18n, services, ui
@@ -31,6 +31,19 @@ def _back(request: Request, fallback: str) -> str:
     if ref.startswith(base + "/"):
         return ref[len(base) :]
     return fallback
+
+
+def _followed(conn, user: dict | None) -> set[int]:
+    """Ids of the calendars the viewer follows (shows the follow buttons' state)."""
+    return {c["id"] for c in services.subscribed_calendars(conn, user)} if user else set()
+
+
+def _shown_date(month: int, day: int, year: int) -> date:
+    """That day in `year` for a dateline; Feb 29 in a common year shows as Feb 28."""
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return date(year, month, day - 1)
 
 
 def _year(value: int | None) -> int:
@@ -59,13 +72,18 @@ def index(
     user: NamedDependency[dict | None],
     d: FromQuery[str] = "",
     names: FromQuery[str] = "",
+    date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
-    the country whose name days to show (the arrows' links without JavaScript)."""
+    the country whose name days to show (the arrows' links without JavaScript); `date` (mm-dd)
+    shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
-    month, day = dates.parse_key(d) or (today.month, today.day)
+    scoped = dates.parse_key(date_)
+    if scoped == (2, 29) and not dates.is_leap(today.year):
+        scoped = None  # no such day this year: today's paper
+    month, day = scoped or dates.parse_key(d) or (today.month, today.day)
     try:
         shown = date(today.year, month, day)
     except ValueError:  # Feb 29 asked for in a common year
@@ -94,6 +112,10 @@ def index(
             conn, [c["id"] for c in [*calendars, *([official] if official else [])]], per=6
         )
         grid = services.month_emoji(conn, month, today.year)
+        liked_calendars = services.liked_calendar_ids(
+            conn, user, [c["id"] for c in [*calendars, *([official] if official else [])]]
+        )
+        followed = _followed(conn, user)
     countries_with_names = [nd["country"] for nd in front["name_days"]]
     names_shown = next(
         (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
@@ -108,6 +130,7 @@ def index(
         front=True,
         dateline_day=shown,
         today_key=dates.key(month, day),
+        scoped_key=dates.key(*scoped) if scoped else "",
         label=dates.label(month, day, page_lang),
         doy=doy,
         days_left=days_in_year - doy,
@@ -125,6 +148,8 @@ def index(
         calendars=calendars,
         official=official,
         covers=covers,
+        liked_calendars=liked_calendars,
+        followed=followed,
         countries=services.COUNTRIES,
         content_lang=lang,
         **front,
@@ -191,6 +216,8 @@ def day_page(
         request,
         "day.html.jinja",
         **services.group_day(events, ctx["event_cal"]),
+        dateline_day=_shown_date(month, day, year),
+        dateline_href=f"/{dates.key(month, day)}",
         user=user,
         key=key,
         month=month,
@@ -436,6 +463,8 @@ def event_page(
         also=also,
         homes=homes,
         day_key=dates.key(e["month"], e["day"]),
+        dateline_day=_shown_date(e["month"], e["day"], e["year"] or dates.today().year),
+        dateline_href=f"/{dates.key(e['month'], e['day'])}",
         can_edit=services.can_edit_event(e, user),
         label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
         countries=services.COUNTRIES,
@@ -527,10 +556,13 @@ def calendars(
         covers = services.cover_events(
             conn, [c["id"] for c in [*rows, *([official] if official else [])]]
         )
-        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
+        liked = services.liked_calendar_ids(
+            conn, user, [c["id"] for c in [*rows, *([official] if official else [])]]
+        )
+        followed = _followed(conn, user)
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        liked=liked, official=official, sort=sort, content_lang=lang,
+        liked=liked, followed=followed, official=official, sort=sort, content_lang=lang,
     )  # fmt: skip
 
 
@@ -604,12 +636,51 @@ def watch_remove(
     return Redirect("/my/watches")
 
 
-@get("/mytoday", guards=[require_login], sync_to_thread=True)
-def mytoday(
+@get("/mytoday", sync_to_thread=False)
+def mytoday(request: Request) -> Redirect:
+    """My today is the top of /my now; old links (and a `?day=`) land there."""
+    query = f"?{request.url.query}" if request.url.query else ""
+    return Redirect(f"/my{query}#today", status_code=301)
+
+
+@post("/mytoday/{action:str}", guards=[require_login], sync_to_thread=True)
+def mytoday_subscribe(
+    request: Request, user: NamedDependency[dict | None], action: FromPath[str], data: Form
+) -> Redirect:
+    """Follow a calendar (`calendar_id`) or stop, from /mytoday or a calendar page (the
+    no-JavaScript path of the follow buttons; the URLs keep the old word)."""
+    if action not in ("subscribe", "unsubscribe"):
+        raise NotFoundException()
+    try:
+        cid = int(data.get("calendar_id", ""))
+        with db.connect() as conn:
+            c = services.set_subscription(conn, user, cid, action == "subscribe")
+        if action == "subscribe":
+            flash(
+                request, "Following “{title}”: it shows on My today.", "success", title=c["title"]
+            )
+        else:
+            flash(request, "Stopped following “{title}”.", "success", title=c["title"])
+    except ValueError:
+        flash(request, "Pick a calendar.", "error")
+    except services.InputError as exc:
+        flash(request, exc, "error")
+    return Redirect(_back(request, "/my#following"))
+
+
+@get("/my/calendars", sync_to_thread=False)
+def my_calendars_moved() -> Redirect:
+    return Redirect("/my#my-cals", status_code=301)
+
+
+@get("/my", guards=[require_login], sync_to_thread=True)
+def mine(
     request: Request, user: NamedDependency[dict | None], day: FromQuery[str] = ""
 ) -> Template:
-    """Today in the calendars the user subscribed to. Like /today, the server renders UTC's day
-    and app.js swaps in the browser's local one (`?day=mm-dd`) when they differ."""
+    """Everything that's yours, top to bottom: today in the calendars you follow (like /today,
+    the server renders UTC's day and app.js swaps in the browser's own with `?day=mm-dd`), the
+    calendars you follow, the two ways to add more, then every event and calendar you made with
+    where it stands."""
     now = dates.today()
     md = dates.parse_key(day)
     if md == (2, 29) and not dates.is_leap(now.year):
@@ -617,70 +688,32 @@ def mytoday(
     month, dom = md or (now.month, now.day)
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
-        subscribed = services.subscribed_calendars(conn, user)
-        payload = services.today_payload(conn, subscribed, date(now.year, month, dom), lang)
-        services.translate_calendars(conn, subscribed, lang)
-        taken = {c["id"] for c in subscribed}
+        followed = services.subscribed_calendars(conn, user)
+        payload = services.today_payload(conn, followed, date(now.year, month, dom), lang)
+        services.translate_calendars(conn, followed, lang)
+        taken = {c["id"] for c in followed}
         official = services.official_calendar(conn)
+        rows = services.user_calendars(conn, user["id"])
         choices = [
             c
             for c in [
                 *([official] if official else []),
-                *services.user_calendars(conn, user["id"]),
+                *rows,
                 *services.listed_calendars(conn, limit=200),
             ]
             if c["id"] not in taken
         ]
-    return render(
-        request,
-        "mytoday.html.jinja",
-        user=user,
-        noindex=True,
-        today=payload,
-        subscribed=subscribed,
-        by_id={c["id"]: c for c in subscribed},
-        choices=list({c["id"]: c for c in choices}.values()),
-        key=dates.key(month, dom),
-        nudge=md is None,
-        now_key=dates.key(now.month, now.day),
-        content_lang=lang,
+        events = services.user_events(conn, user["id"])
+    in_review = sum(1 for e in events if e["status"] == "pending") + sum(
+        1 for c in rows if c["is_public"] and c["listing"] == "pending"
     )
-
-
-@post("/mytoday/{action:str}", guards=[require_login], sync_to_thread=True)
-def mytoday_subscribe(
-    request: Request, user: NamedDependency[dict | None], action: FromPath[str], data: Form
-) -> Redirect:
-    """Subscribe to a calendar (`calendar_id`) or unsubscribe, from /mytoday or a calendar
-    page."""
-    if action not in ("subscribe", "unsubscribe"):
-        raise NotFoundException()
-    try:
-        cid = int(data.get("calendar_id", ""))
-        with db.connect() as conn:
-            c = services.set_subscription(conn, user, cid, action == "subscribe")
-        flash(
-            request,
-            f"Subscribed to “{c['title']}”: it shows on My today."
-            if action == "subscribe"
-            else f"Unsubscribed from “{c['title']}”.",
-            "success",
-        )
-    except ValueError:
-        flash(request, "Pick a calendar.", "error")
-    except services.InputError as exc:
-        flash(request, exc, "error")
-    return Redirect(_back(request, "/mytoday"))
-
-
-@get("/my/calendars", guards=[require_login], sync_to_thread=True)
-def my_calendars(request: Request, user: NamedDependency[dict | None]) -> Template:
-    with db.read() as conn:
-        rows = services.user_calendars(conn, user["id"])
-        covers = services.cover_events(conn, [c["id"] for c in rows])
     return render(
-        request, "my_calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        visibility="private",
+        request, "my_calendars.html.jinja", user=user, noindex=True,
+        today=payload, followed_calendars=followed, by_id={c["id"]: c for c in followed},
+        choices=list({c["id"]: c for c in choices}.values()),
+        key=dates.key(month, dom), nudge=md is None, now_key=dates.key(now.month, now.day),
+        calendars=rows, events=events, in_review=in_review, visibility="private",
+        new_event_key=dates.key(month, dom), content_lang=lang,
     )  # fmt: skip
 
 
@@ -697,7 +730,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
                 services.add_calendar_events(conn, user, c["id"], ids)
     except services.InputError as exc:
         flash(request, exc, "error")
-        return Redirect("/my/calendars")
+        return Redirect("/my#new-calendar")
     flash(request, "Calendar created. Add events from the library.", "success")
     return Redirect(services.calendar_url(c) + "/edit")
 
@@ -774,7 +807,7 @@ def calendar_action(
     data: Form,
 ) -> Redirect:
     """Form posts from the calendar pages and the event cards (add to calendar)."""
-    fallback = "/my/calendars"
+    fallback = "/my#my-cals"
     try:
         with db.connect() as conn:
             if action == "settings":
@@ -804,7 +837,7 @@ def calendar_action(
             elif action == "delete":
                 services.delete_calendar(conn, user, calendar_id)
                 flash(request, "Calendar deleted.", "success")
-                return Redirect("/my/calendars")
+                return Redirect("/my#new-calendar")
             elif action == "clone":
                 new, skipped = services.clone_calendar(conn, user, calendar_id)
                 flash(request, "Copied to your calendars.", "success")
@@ -859,7 +892,7 @@ def calendar_add(request: Request, user: NamedDependency[dict | None], data: For
             exc if isinstance(exc, services.InputError) else "Pick a calendar.",
             "error",
         )
-    return Redirect(_back(request, "/my/calendars"))
+    return Redirect(_back(request, "/my#my-cals"))
 
 
 def _matching_ids(conn, user: dict, data: dict) -> list[int]:
@@ -906,9 +939,11 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
         lang = i18n.request_lang(request, user)
         services.translate_calendars(conn, rows, lang)
         covers = services.cover_events(conn, [c["id"] for c in rows])
+        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
+        followed = _followed(conn, user)
     return render(
         request, "profile.html.jinja", user=user, owner=owner, calendars=rows, covers=covers,
-        noindex=not rows, content_lang=lang,
+        liked_calendars=liked, followed=followed, noindex=not rows, content_lang=lang,
     )  # fmt: skip
 
 
@@ -996,8 +1031,8 @@ router = Router(
     route_handlers=[
         index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
-        my_watches, watch_remove, mytoday, mytoday_subscribe,
-        my_calendars, calendar_create,
+        my_watches, watch_remove, mytoday, mytoday_subscribe, mine, my_calendars_moved,
+        calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         set_language, about, terms, claims_form, claims_submit, day_page,

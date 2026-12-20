@@ -108,9 +108,6 @@ a.kicker:hover { text-decoration-style: solid; }
 .masthead-title a { text-decoration: none; color: inherit; }
 .masthead-mark { display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.16em; vertical-align: 0.12em; fill: var(--color-press-blue); }
 .motto { font-style: italic; color: var(--color-ink-soft); margin: 0.35rem 0 0; }
-/* Inner pages: the name on one line, smaller. */
-.masthead-slim { padding-block: 0.7rem 0; }
-.masthead-slim .masthead-title { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
 
 .dateline {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem 1rem;
@@ -121,7 +118,10 @@ a.kicker:hover { text-decoration-style: solid; }
 .dateline nav a { color: inherit; text-decoration: none; padding-block: 0.15rem; border-bottom: 2px solid transparent; }
 .dateline nav a:hover { border-bottom-color: var(--color-marker); }
 .dateline nav a[aria-current="page"] { border-bottom-color: var(--color-ink); }
-.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variation-settings: "SOFT" 50; text-align: center; color: inherit; text-decoration: none; }
+.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variation-settings: "SOFT" 50; text-align: center; }
+.dateline .date a { color: inherit; text-decoration: none; }
+.dateline .date a:hover { background: color-mix(in srgb, var(--color-marker) 50%, transparent); }
+.dateline .date small { font-family: var(--font-label); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); margin-right: 0.4rem; }
 .dateline .tools { display: flex; justify-content: flex-end; gap: 0.6rem; align-items: center; }
 @media (max-width: 900px) {
   .dateline { grid-template-columns: 1fr; text-align: center; }
@@ -238,9 +238,20 @@ span.emoji-mark { font-size: 2rem; line-height: 2.75rem; text-align: center; }
 .clip-form select { font-family: var(--font-label); font-size: 0.75rem; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--rule); max-width: 11rem; padding: 0.1rem 0; }
 .clipped .clip { border-bottom-color: transparent; color: var(--color-press-blue); }
 
-/* Like: "♡ 12". */
-.like { font-family: var(--font-label); font-size: 0.75rem; font-weight: 700; background: none; border: 0; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: none; font-variant-numeric: tabular-nums; display: inline-flex; gap: 0.25rem; }
-.like:hover, .like[aria-pressed="true"] { color: var(--color-error); }
+/* Like: a real button, "♡ 12", that fills red once liked. Big enough to hit on a phone. */
+.like {
+  display: inline-flex; align-items: center; gap: 0.35rem; flex: none; min-height: 2rem; padding: 0.15rem 0.7rem 0.15rem 0.55rem;
+  font-family: var(--font-label); font-size: 0.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1;
+  color: var(--color-ink); background: var(--color-paper-fresh); border: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+  border-radius: 999px; cursor: pointer; text-decoration: none;
+}
+.like [data-like-heart], .like > span:first-child { font-size: 1.05rem; color: var(--color-error); }
+.like:hover { border-color: var(--color-error); background: color-mix(in srgb, var(--color-error) 8%, var(--color-paper-fresh)); }
+.like[aria-pressed="true"] { background: var(--color-error); border-color: var(--color-error); color: var(--color-paper-fresh); }
+.like[aria-pressed="true"] [data-like-heart] { color: var(--color-paper-fresh); }
+span.like { cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .like[aria-pressed="true"] [data-like-heart] { animation: like-pop 0.3s ease-out; } }
+@keyframes like-pop { 50% { transform: scale(1.35); } }
 
 /* Classified ads: whole-card links to calendars. */
 .classifieds { columns: 2 16rem; column-gap: 1.2rem; column-rule: 1px solid var(--rule); }
@@ -255,10 +266,12 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 @media (hover: none) { .ad .go { opacity: 1; } }
 
 /* The month as a crossword: day numbers like clue numbers, black squares off the month. */
-.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--rule-strong); max-width: 26rem; background: var(--color-paper); }
+/* No frame and no black squares: each day draws its own hairline, the blanks before the 1st
+   and after the last are plain paper. */
+.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); max-width: 26rem; border-top: 2px solid var(--rule-strong); }
 .xword .h { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.1em; text-align: center; padding: 0.2rem 0; border-bottom: 1px solid var(--rule-strong); background: color-mix(in srgb, var(--color-ink) 6%, transparent); text-transform: uppercase; }
-.xword a, .xword .blk { position: relative; aspect-ratio: 1; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; place-items: center; text-decoration: none; color: inherit; }
-.xword .blk { background: var(--color-ink); }
+.xword a, .xword .blk { position: relative; aspect-ratio: 1; display: grid; place-items: center; text-decoration: none; color: inherit; }
+.xword a { outline: 1px solid var(--rule); outline-offset: -0.5px; background: var(--color-paper); }
 .xword small { position: absolute; top: 2px; left: 4px; font-family: var(--font-label); font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .xword :is(.emoji-flat, .emoji-glyph) { width: 46%; height: auto; filter: grayscale(1) sepia(0.3); opacity: 0.6; }
 .xword a:hover { background: color-mix(in srgb, var(--color-marker) 60%, transparent); }
@@ -365,10 +378,10 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .listings .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* The month page: a wall calendar, crossword style. */
-.month-wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--rule-strong); background: var(--color-paper); }
+.month-wall { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 2px solid var(--rule-strong); }
 .month-wall .h { font-family: var(--font-label); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 0.3rem 0; border-bottom: 1px solid var(--rule-strong); background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
-.month-wall > a, .month-wall > .blk { min-height: 8.5rem; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.month-wall > .blk { background: var(--color-ink); }
+.month-wall > a, .month-wall > .blk { min-height: 8.5rem; }
+.month-wall > a { outline: 1px solid var(--rule); outline-offset: -0.5px; background: var(--color-paper); }
 .month-wall > a { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.35rem 0.45rem 0.5rem; text-decoration: none; color: inherit; min-width: 0; }
 .month-wall > a:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
 .month-wall > a.today { background: var(--color-marker); }
@@ -382,6 +395,25 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .wall-names { display: none; }
   .wall-marks img { width: 1.1rem; height: 1.1rem; }
 }
+
+/* /my: today from the calendars you follow, the follow list, then ledgers of what you made. */
+.my-today { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.my-today li { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+@media (max-width: 760px) { .my-today { grid-template-columns: minmax(0, 1fr); } }
+.following { list-style: none; margin: 0; padding: 0; columns: 2 20rem; column-gap: 2.5rem; }
+.following li { break-inside: avoid; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
+.following li > .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notices-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-top: 2.6rem; }
+@media (max-width: 620px) { .notices-2 { grid-template-columns: minmax(0, 1fr); } }
+.ledger-wrap { overflow-x: auto; }
+.ledger { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.ledger th { text-align: left; font-family: var(--font-label); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); padding: 0.3rem 0.6rem 0.4rem 0; border-bottom: 1px solid var(--rule-strong); }
+.ledger td { padding: 0.5rem 0.6rem 0.5rem 0; border-bottom: 1px dotted var(--rule); vertical-align: top; }
+.ledger td a { color: inherit; }
+.ledger-name { display: inline-flex; gap: 0.5rem; align-items: center; font-family: var(--font-display); font-weight: 650; font-size: 1.05rem; }
+.ledger-note { display: block; margin-top: 0.2rem; font-size: 0.88rem; font-style: italic; color: var(--color-error); }
+.ledger-actions { white-space: nowrap; text-align: right; }
+.ledger-actions > * { display: inline-flex; margin-left: 0.3rem; vertical-align: middle; }
 
 /* An event page: an article with a side column. */
 .article { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 2rem; margin-top: 0.6rem; }
@@ -400,7 +432,27 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .event-cal { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-press-blue); text-decoration: underline dotted; text-underline-offset: 3px; }
 .event-cal:hover { text-decoration-style: solid; }
 
-/* A calendar card is a classified ad. */
+/* A calendar card is a classified ad: the title link stretches over the card, the like button
+   stays clickable on top. */
+.cal-card { position: relative; }
+.cal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.2rem; }
+.cal-card-head strong { margin: 0.35rem 0 0; }
+.cal-link { color: inherit; text-decoration: none; }
+.cal-link::after { content: ""; position: absolute; inset: 0; }
+.card-actions { display: inline-flex; gap: 0.35rem; align-items: center; flex: none; position: relative; z-index: 1; }
+/* Follow: the same pill as like, in ink; filled once you follow. */
+.follow {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.15rem 0.75rem 0.15rem 0.6rem;
+  font-family: var(--font-label); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1;
+  color: var(--color-ink); background: var(--color-paper-fresh); border: 1.5px solid var(--color-ink); border-radius: 999px; cursor: pointer; text-decoration: none;
+}
+.follow [data-follow-mark], .follow > span:first-child { font-size: 0.95rem; }
+.follow:hover { background: var(--color-marker); }
+.follow[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper-fresh); }
+.follow-form { display: inline-flex; }
+.cal-card:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+.cal-card:hover .go, .cal-card:focus-within .go { opacity: 1; }
+.cal-card:focus-within { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
 .cal-card .cal-emoji { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.35rem 0; }
 .cal-card .cal-emoji img { width: 1.6rem; height: 1.6rem; }
 
@@ -412,9 +464,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .month-name { margin-bottom: 0.25rem; }
 .month-heads, .month-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
 .month-heads { text-align: center; font-family: var(--font-label); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); margin-bottom: 2px; }
-.month-days { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.month-days > * { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.month-days > span { background: color-mix(in srgb, var(--color-ink) 85%, transparent); }
+/* Each day draws its own hairline, so the blanks before the 1st are just empty paper. */
+.month-days > .cal-day { outline: 1px solid var(--rule); outline-offset: -0.5px; }
 .cal-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-family: var(--font-label); font-size: 0.68rem; line-height: 1; text-decoration: none; color: var(--color-ink-soft); opacity: 0.45; }
 .cal-day.has { opacity: 1; color: var(--color-ink); }
 .cal-day:hover { opacity: 1; background: color-mix(in srgb, var(--color-marker) 55%, transparent); }

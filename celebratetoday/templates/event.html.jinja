@@ -2,6 +2,10 @@
 {% from "_macros.html.jinja" import status_badge, like_button, clip, kicker_for with context %}
 {% block title %}{{ e.name }} · {{ label }} · {{ site_name }}{% endblock %}
 {% block description %}{{ e.description or t('{name} on {date}', name=e.name, date=label) }}{% endblock %}
+{% block ears %}
+<span>{{ kicker_for(e) }}</span>
+<span>{% if homes %}{{ tn('In {n} calendar', 'In {n} calendars', homes | length) }} · {% endif %}♡ {{ e.likes }}</span>
+{% endblock %}
 {% block content %}
 {# An event is an article: headline, dateline, photo and text; the side column says where else
    it appears and what else is on the day. #}

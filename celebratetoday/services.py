@@ -1357,7 +1357,7 @@ def set_subscription(conn: sqlite3.Connection, user: dict, calendar_id: int, on:
             "SELECT COUNT(*) AS n FROM calendar_subscriptions WHERE user_id = ?", (user["id"],)
         ).fetchone()["n"]
         if n >= MAX_SUBSCRIPTIONS:
-            raise InputError("You can subscribe to up to {n} calendars.", n=MAX_SUBSCRIPTIONS)
+            raise InputError("You can follow up to {n} calendars.", n=MAX_SUBSCRIPTIONS)
         conn.execute(
             "INSERT OR IGNORE INTO calendar_subscriptions (user_id, calendar_id, created_at)"
             " VALUES (?, ?, ?)",
@@ -2461,3 +2461,31 @@ def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, 
         r["shown_emoji"] = r["emoji_override"] or r["emoji"]
         out.setdefault(r["day"], []).append(r)
     return out
+
+
+def site_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    """The library's size for the masthead: public events, tags in use, browsable calendars."""
+    events = conn.execute(
+        "SELECT COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id"
+        " WHERE e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0"
+    ).fetchone()["n"]
+    calendars = conn.execute(
+        "SELECT COUNT(*) AS n FROM calendars c LEFT JOIN users u ON u.id = c.owner_id"
+        f" WHERE ({LISTED_SQL}) OR (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}')"
+    ).fetchone()["n"]
+    tags = sum(1 for n in tag_counts(conn).values() if n)
+    return {"events": events, "calendars": calendars, "tags": tags}
+
+
+# Order of a person's own events on /my/calendars: what needs their attention first.
+SUBMISSION_ORDER = {"rejected": 0, "pending": 1, "private": 2, "public": 3}
+
+
+def user_events(conn: sqlite3.Connection, user_id: int) -> list[dict]:
+    """Everything a person added, with its review state: declined first (it says why), then in
+    review, private, public; taken-down ones last."""
+    rows = conn.execute(
+        EVENT_SELECT + " WHERE e.owner_id = ? ORDER BY e.month, e.day, e.name COLLATE NOCASE",
+        (user_id,),
+    ).fetchall()
+    return sorted(rows, key=lambda e: (bool(e["hidden"]), SUBMISSION_ORDER.get(e["status"], 9)))
