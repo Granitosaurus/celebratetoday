@@ -37,10 +37,9 @@ def keyset(js):
 
 
 def test_tier_langs():
-    assert translate.tier_langs("tier1")[:3] == ["lt", "lv", "et"]
-    assert len(translate.tier_langs("tier1")) == 12
-    assert "zh-Hans" in translate.tier_langs("tier2")
-    assert translate.tier_langs("lt,de,lt") == ["lt", "de"]
+    assert translate.tier_langs("tier1") == ["lt", "th"]
+    assert translate.tier_langs("tier2") == []
+    assert translate.tier_langs("lt,th,lt") == ["lt", "th"]
     with pytest.raises(ValueError):
         translate.tier_langs("en")
 
@@ -90,12 +89,12 @@ def test_approved_wins_and_stale_machine_is_redone(client):
             status="machine",
         )  # fmt: skip
         services.save_translation(
-            conn, event_id=e["id"], field="description", lang="lv", text="x", status="proposed"
+            conn, event_id=e["id"], field="description", lang="th", text="x", status="proposed"
         )
-    got = keyset(jobs(("lt", "lv")))
+    got = keyset(jobs(("lt", "th")))
     assert not any(t[1] == "name" and t[2] == "lt" for t in got)
     assert not any(t[1] == "description" and t[2] == "lt" for t in got)
-    assert ("event", "description", "lv", "The Moon is full.") in got  # a proposal hides nothing
+    assert ("event", "description", "th", "The Moon is full.") in got  # a proposal hides nothing
     with db.connect() as conn:
         conn.execute("UPDATE events SET description = 'Full again.' WHERE id = ?", (e["id"],))
     assert ("event", "description", "lt", "Full again.") in keyset(jobs())

@@ -16,9 +16,7 @@ are, set `text` to the translation of `source`, and write the file back as JSONL
 per line, `ensure_ascii=False`). Leave a row's `text` empty if you can't translate it; import
 skips it and a later export asks again. Never put the English source in `text`.
 
-`lang` is a code from `config.LANGUAGES` (`lt` Lithuanian, `lv` Latvian, `et` Estonian, `pl`
-Polish, `cs` Czech, `sk` Slovak, `hu` Hungarian, `hr` Croatian, `bg` Bulgarian, `el` Greek,
-`sv` Swedish, `fi` Finnish, `es`, `pt`, `de`, `fr`, `it`, `ja`, `zh-Hans`, `ko`, `id`, `th`).
+`lang` is a code from `config.LANGUAGES` (`lt` Lithuanian, `th` Thai).
 `field` is `name` or `title` (a short title), `description` or `blurb` (one or two sentences).
 `deck` is the calendar the text is from and `country` the event's ISO country code, `WW` for
 worldwide: both are context only.
