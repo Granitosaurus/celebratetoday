@@ -140,10 +140,18 @@ can't host a WebView, so it draws native rows from this JSON).
 Only **content** is translated: event names and descriptions, calendar titles and blurbs. The
 UI stays English (browser translation covers it), so there is no gettext.
 
-- **Languages** live in one place, `config.LANGUAGES` (code -> native name, tier). Tier 1 are
-  the name-day countries (lt lv et pl cs sk hu hr bg el sv fi), tier 2 reach (es pt de fr it ja
-  zh-Hans ko id th). `i18n.normalize_lang` maps whatever a client sends (`LT`, `pt_BR`,
-  `zh-CN`) to a supported code or None; Traditional Chinese is deliberately None.
+- **Languages** live in one place, `config.LANGUAGES` (code -> native name, tier): English (the
+  source), Lithuanian and Thai, the markets actually served. This was 22 languages until
+  2026-12-20 (the name-day countries, then reach languages; see git history for the list);
+  scoping down keeps every catalog and review small. `i18n.normalize_lang` maps whatever a
+  client sends (`LT`, `th-TH`) to a supported code or None, never an error. Everything that
+  lists languages reads this dict: the picker (header dropdown and footer), `/lt/` URL
+  prefixes, hreflang, the Accept-Language parser, `ct ui` and the content tooling. The
+  importers skip rows in other languages (`seed/translations/holidays.json` still holds all
+  22, so enabling one needs no regeneration). To add a language: its line in config, a UI
+  catalog (`ct ui export`/`import`), content names, the Android `locales_config.xml`, the
+  Pebble picker, and a check that the watch fonts can draw it (Thai needs a language pack on
+  the watch).
 - **`source_lang`** on `events` and `calendars` (default `en`; everything before v5 is English)
   says what language the row's own text is in. The text on the row is never replaced.
 - **`translations`** holds one field of one event *or* calendar (CHECK: exactly one of

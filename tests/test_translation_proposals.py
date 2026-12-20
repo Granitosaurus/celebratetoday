@@ -117,7 +117,7 @@ def test_owner_reviews_their_own_events_and_is_approved_at_once(client):
     review(alice, t["id"])
     assert shown(mine["id"])["name"] == "Alisos diena"
     # the owner's own text needs nobody's review
-    own = propose(alice, mine["id"], lang="pl", name="Dzień Alicji")[0]
+    own = propose(alice, mine["id"], lang="th", name="วันของอลิซ")[0]
     assert own["status"] == "approved" and own["reviewed_by"] == alice["id"]
 
 
@@ -185,15 +185,15 @@ def test_daily_limit_and_open_cap(client, monkeypatch):
     bob = make_user("bob@example.social")
     propose(bob, e["id"], name="Vienas", description="Du")
     with pytest.raises(services.InputError, match="today's limit"):
-        propose(bob, e["id"], lang="pl", name="Jeden")
+        propose(bob, e["id"], lang="th", name="หนึ่ง")
     admin = make_user("root@example.social", admin=True)
-    for lang in ("pl", "lv", "et"):  # admins are exempt (and approved at once)
-        assert propose(admin, e["id"], lang=lang, name=lang)[0]["status"] == "approved"
+    for text in ("หนึ่ง", "สอง", "สาม"):  # admins are exempt (and approved at once)
+        assert propose(admin, e["id"], lang="th", name=text)[0]["status"] == "approved"
 
     monkeypatch.setattr(settings, "translations_per_day", 1000)
     monkeypatch.setattr(services, "MAX_OPEN_PROPOSALS", 3)
     with pytest.raises(services.InputError, match="waiting for review"):
-        propose(bob, e["id"], lang="fi", name="Yksi", description="Kaksi")
+        propose(bob, e["id"], lang="th", name="หนึ่ง", description="สอง")
 
 
 def test_tokens_record_and_trusted_tokens_approve(client):
@@ -205,7 +205,7 @@ def test_tokens_record_and_trusted_tokens_approve(client):
     assert t["status"] == "proposed" and t["token_id"] == 7
     admin = make_user("root@example.social", admin=True)
     trusted = {**admin, "is_admin": 0, "token_id": 9, "trust": "trusted"}
-    t2 = propose(trusted, e["id"], lang="pl", name="Zaufany")[0]
+    t2 = propose(trusted, e["id"], lang="th", name="เชื่อถือได้")[0]
     assert t2["status"] == "approved" and t2["token_id"] == 9
 
 
@@ -310,5 +310,5 @@ def test_calendar_page_links_to_translate(client):
         c = services.create_calendar(conn, alice, "Chess", "Games", "♟", "unlisted")
     login_as(client, make_user("bob@example.social"))
     assert f"/translate/calendar/{c['id']}" in client.get(services.calendar_url(c)).text
-    page = client.get(f"/translate/calendar/{c['id']}?lang=de")
+    page = client.get(f"/translate/calendar/{c['id']}?lang=th")
     assert page.status_code == 200 and "Games" in page.text

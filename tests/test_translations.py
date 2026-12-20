@@ -43,10 +43,9 @@ def save(**kw):
 
 def test_language_list():
     assert i18n.SOURCE_LANG == "en"
-    tier1 = {c for c, (_, t) in LANGUAGES.items() if t == 1}
-    tier2 = {c for c, (_, t) in LANGUAGES.items() if t == 2}
-    assert tier1 == {"lt", "lv", "et", "pl", "cs", "sk", "hu", "hr", "bg", "el", "sv", "fi"}
-    assert tier2 == {"es", "pt", "de", "fr", "it", "ja", "zh-Hans", "ko", "id", "th"}
+    # the markets we serve: English, plus Lithuanian and Thai (see config.LANGUAGES)
+    assert set(LANGUAGES) == {"en", "lt", "th"}
+    assert {c for c, (_, t) in LANGUAGES.items() if t == 1} == {"lt", "th"}
 
 
 @pytest.mark.parametrize(
@@ -55,15 +54,15 @@ def test_language_list():
         ("lt", "lt"),
         ("LT", "lt"),
         (" lt ", "lt"),
-        ("pt-BR", "pt"),
-        ("pt_BR", "pt"),
+        ("lt-LT", "lt"),
+        ("lt_LT", "lt"),
+        ("th-TH", "th"),
+        ("TH", "th"),
         ("en-GB", "en"),
-        ("zh-Hans", "zh-Hans"),
-        ("zh-hans-CN", "zh-Hans"),
-        ("zh", "zh-Hans"),
-        ("zh-CN", "zh-Hans"),
+        ("zh-Hans", None),  # not offered (yet): never a surprise language
+        ("zh-CN", None),
         ("zh-TW", None),
-        ("zh-Hant", None),
+        ("pt-BR", None),
         ("nl", None),
         ("", None),
         (None, None),
@@ -185,7 +184,7 @@ def test_translations_go_with_their_event(client):
     owner = make_user()
     with db.connect() as conn:
         e = services.create_event(conn, owner, {**CHESS, "name": "Mine"})
-    save(event_id=e["id"], field="name", lang="de", text="Meins", status="proposed")
+    save(event_id=e["id"], field="name", lang="th", text="ของฉัน", status="proposed")
     with db.connect() as conn:
         services.delete_event(conn, owner, e["id"])
         assert conn.execute("SELECT COUNT(*) AS n FROM translations").fetchone()["n"] == 0
@@ -228,15 +227,15 @@ def test_source_language_needs_no_query(client):
 def test_one_query_for_a_whole_list(client):
     events = [make_event(name=f"Day {i}", day=1 + i) for i in range(30)]
     for e in events:
-        save(event_id=e["id"], field="name", lang="fi", text=f"Päivä {e['day']}", status="machine")
+        save(event_id=e["id"], field="name", lang="th", text=f"วันที่ {e['day']}", status="machine")
     with db.read() as conn:
         rows = [services.get_event(conn, e["id"]) for e in events]
         queries: list[str] = []
         conn.set_trace_callback(queries.append)
-        services.translate_events(conn, rows, "fi")
+        services.translate_events(conn, rows, "th")
         conn.set_trace_callback(None)
     assert len(queries) == 1
-    assert rows[5]["name"] == "Päivä 6"
+    assert rows[5]["name"] == "วันที่ 6"
 
 
 def test_an_event_written_in_lithuanian_can_be_read_in_english(client):

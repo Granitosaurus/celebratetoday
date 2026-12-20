@@ -136,6 +136,9 @@ def _language_context(request: Request, context: dict[str, Any]) -> dict[str, An
     extra: dict[str, Any] = {
         "picker_languages": [(code, name) for code, (name, _) in LANGUAGES.items()],
         "lang_choice": i18n.normalize_lang(choice) or "",
+        # the language this request is in, for the header button: the URL's or ?lang=, else
+        # the saved choice, else what the browser asks for
+        "lang_current": i18n.explicit_lang(request) or i18n.normalize_lang(choice) or auto,
         "lang_auto_name": LANGUAGES[auto][0],
         "lang_next": path + (f"?{urlencode(query)}" if query else ""),
         "canonical_path": path,

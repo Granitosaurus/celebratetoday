@@ -49,7 +49,7 @@ def test_tr_translates_and_falls_back_to_the_english(ui_dir):
     write_catalog(ui_dir)
     assert ui.tr("lt", "Log in") == "Prisijungti"
     assert ui.tr("lt", "A new string") == "A new string"  # not in the catalog yet
-    assert ui.tr("pl", "Log in") == "Log in"  # no catalog for the language
+    assert ui.tr("th", "Log in") == "Log in"  # no catalog for the language
     assert ui.tr("en", "Log in") == "Log in"
     assert ui.tr("lt", "Hello {name}", name="Jonas") == "Hello Jonas"
 
@@ -70,14 +70,14 @@ def test_plural_forms_follow_the_language(ui_dir):
     assert ui.trn("lt", one, other, 1.5) == "1.5 renginio"  # fractions are `many`
     # English, and a language without a catalog, use the source forms
     assert ui.trn("en", one, other, 1) == "1 event" and ui.trn("en", one, other, 3) == "3 events"
-    assert ui.trn("pl", one, other, 2) == "2 events"
+    assert ui.trn("th", one, other, 2) == "2 events"
 
 
 def test_plural_categories_come_from_cldr():
     assert ui.plural_forms("en") == ["one", "other"]
     assert ui.plural_forms("lt") == ["one", "few", "many", "other"]
-    assert ui.plural_forms("zh-Hans") == ["other"]
-    assert ui.plural_forms("pl") == ["one", "few", "many", "other"]
+    assert ui.plural_forms("th") == ["other"]
+    assert ui.plural_forms("en") == ["one", "other"] and ui.plural_forms("lt")[1] == "few"
 
 
 def test_th_keeps_a_link_and_escapes_other_values(ui_dir):
@@ -98,7 +98,7 @@ def test_page_lang_needs_a_catalog_and_a_converted_template(ui_dir):
     assert ui.page_lang("lt", "index.html.jinja") == "lt"
     assert ui.page_lang("lt", "library.html.jinja") == "en"  # not converted
     assert ui.page_lang("en", "index.html.jinja") == "en"
-    assert ui.page_lang("pl", "index.html.jinja") == "en"
+    assert ui.page_lang("th", "index.html.jinja") == "en"
 
 
 def test_a_translated_page_says_so_and_the_rest_stays_english(client, ui_dir):
@@ -143,7 +143,7 @@ def test_dates_in_another_language():
     assert dates.month_name(12, "lt") == "gruodis"
     assert dates.month_abbr(12) == "Dec" and dates.month_abbr(12, "lt")
     assert dates.weekday_heads() == ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
-    assert dates.weekday_heads("lt")[0] == "Pr" and len(dates.weekday_heads("zh-Hans")) == 7
+    assert dates.weekday_heads("lt")[0] == "Pr" and len(dates.weekday_heads("th")) == 7
 
 
 # ------------------------------------------------------------------ extraction and checks
