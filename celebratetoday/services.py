@@ -109,7 +109,17 @@ def set_banned(conn: sqlite3.Connection, acct: str, on: bool) -> dict | None:
 
 
 class InputError(Exception):
-    """A user-facing validation error."""
+    """A user-facing validation error.
+
+    `message` is English text with `{placeholders}` that `params` fill in. `str(exc)` is that
+    English sentence (the JSON API and logs use it); pages show `exc.template` and `exc.params`
+    translated at display time (`ui.tr`, see `web.flash` and `web.render`), so a message's
+    values never need to be spliced into the English before it is looked up."""
+
+    def __init__(self, message: str, **params):
+        super().__init__(message.format(**params) if params else message)
+        self.template = message
+        self.params = params
 
 
 def clean_text(value: object, limit: int) -> str:
@@ -299,7 +309,9 @@ def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool 
         except (TypeError, ValueError):
             raise InputError("Year must be a number, or empty for every year.") from None
         if not YEAR_MIN <= year <= YEAR_MAX:
-            raise InputError(f"Year must be between {YEAR_MIN} and {YEAR_MAX}.")
+            raise InputError(
+                "Year must be between {first} and {last}.", first=YEAR_MIN, last=YEAR_MAX
+            )
     out["year"] = year
     scope = clean_text(data.get("scope", cur.get("scope", WORLDWIDE)), 2).upper() or WORLDWIDE
     if scope not in COUNTRIES:
@@ -365,10 +377,10 @@ def create_event(
             "SELECT COUNT(*) AS n FROM events WHERE owner_id = ?", (user["id"],)
         ).fetchone()["n"]
         if n >= settings.user_max_events:
-            raise InputError(f"You have {n} events, which is the limit.")
+            raise InputError("You have {n} events, which is the limit.", n=n)
     owner = user["id"] if user else None
     if dup := find_duplicate(conn, f, owner_id=owner, status=status):
-        raise InputError(f"“{dup['name']}” already exists on that day.")
+        raise InputError("“{name}” already exists on that day.", name=dup["name"])
     ts = db.iso(db.now())
     base = slugify(f["name"], f["year"]) if status == "public" else private_slug()
     slug = unique_slug(conn, "events", base)
@@ -391,7 +403,7 @@ def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, dat
         raise InputError("You can't edit that event.")
     f = _fields(data, current=e)
     if dup := find_duplicate(conn, f, owner_id=e["owner_id"], status=e["status"], skip=e["id"]):
-        raise InputError(f"“{dup['name']}” already exists on that day.")
+        raise InputError("“{name}” already exists on that day.", name=dup["name"])
     conn.execute(
         """UPDATE events SET name = ?, emoji = ?, month = ?, day = ?, year = ?, scope = ?,
                              tags = ?, description = ?, url = ?, source_lang = ?, updated_at = ?
@@ -458,7 +470,9 @@ def review_event(
     if approve and (
         dup := find_duplicate(conn, e, owner_id=e["owner_id"], status="public", skip=e["id"])
     ):
-        raise InputError(f"The library already has “{dup['name']}” on that day: reject this one.")
+        raise InputError(
+            "The library already has “{name}” on that day: reject this one.", name=dup["name"]
+        )
     conn.execute(
         """UPDATE events SET status = ?, review_note = ?, reviewed_by = ?, reviewed_at = ?
            WHERE id = ?""",
@@ -809,7 +823,7 @@ def create_calendar(
             "SELECT COUNT(*) AS n FROM calendars WHERE owner_id = ?", (user["id"],)
         ).fetchone()["n"]
         if n >= MAX_CALENDARS:
-            raise InputError(f"You have {n} calendars, which is the limit.")
+            raise InputError("You have {n} calendars, which is the limit.", n=n)
     slug = _unique_calendar_slug(conn, owner, slugify(title)[:60])
     ts = db.iso(db.now())
     cur = conn.execute(
@@ -1127,7 +1141,7 @@ def add_calendar_events(
         if not can_use_event(e, user):
             continue
         if have + added >= MAX_CALENDAR_EVENTS:
-            raise InputError(f"A calendar holds at most {MAX_CALENDAR_EVENTS} events.")
+            raise InputError("A calendar holds at most {n} events.", n=MAX_CALENDAR_EVENTS)
         cur = conn.execute(
             "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
             " VALUES (?, ?, ?)",
@@ -1313,7 +1327,7 @@ def set_subscription(conn: sqlite3.Connection, user: dict, calendar_id: int, on:
             "SELECT COUNT(*) AS n FROM calendar_subscriptions WHERE user_id = ?", (user["id"],)
         ).fetchone()["n"]
         if n >= MAX_SUBSCRIPTIONS:
-            raise InputError(f"You can subscribe to up to {MAX_SUBSCRIPTIONS} calendars.")
+            raise InputError("You can subscribe to up to {n} calendars.", n=MAX_SUBSCRIPTIONS)
         conn.execute(
             "INSERT OR IGNORE INTO calendar_subscriptions (user_id, calendar_id, created_at)"
             " VALUES (?, ?, ?)",
@@ -1450,13 +1464,15 @@ def save_translation(
         raise ValueError("give exactly one of event_id, calendar_id")
     kind = "event" if event_id is not None else "calendar"
     if field not in TRANSLATABLE[kind]:
-        raise InputError(f"A {kind} has no field {field!r} to translate.")
+        raise InputError(
+            "A {kind} has no field {field} to translate.", kind=kind, field=repr(field)
+        )
     if status not in ("machine", "proposed", "approved"):
         raise InputError("A translation is saved as machine, proposed or approved.")
     code = i18n.normalize_lang(lang)
     target = get_event(conn, event_id) if kind == "event" else get_calendar(conn, calendar_id)
     if target is None:
-        raise InputError(f"No such {kind}.")
+        raise InputError("No such event." if kind == "event" else "No such calendar.")
     if not code:
         raise InputError("That language isn't supported.")
     if code == target["source_lang"]:
@@ -1557,10 +1573,15 @@ def import_translations(conn: sqlite3.Connection, rows: list[dict]) -> dict[str,
     library event with that name and date, as `ct calendar import` finds it. An approved
     translation from somewhere else (a person, or another source) is kept: only rows whose
     origin has the same source family (the part before ':') are replaced. Returns lists of
-    rows by outcome: saved, same (already there), kept, missing (no such event).
+    rows by outcome: saved, same (already there), kept, missing (no such event), unsupported
+    (a language the site isn't offered in, see config.LANGUAGES; the seed files hold more).
     """
-    out: dict[str, list] = {"saved": [], "same": [], "kept": [], "missing": []}
+    out: dict[str, list] = {"saved": [], "same": [], "kept": [], "missing": [], "unsupported": []}
     for r in rows:
+        code = i18n.normalize_lang(r["lang"])
+        if not code or code == i18n.SOURCE_LANG:
+            out["unsupported"].append(r)
+            continue
         dup = find_duplicate(conn, {**r, "year": r.get("year")}, owner_id=None, status="public")
         if not dup:
             out["missing"].append(r)
@@ -1704,7 +1725,7 @@ def propose_translation(
         raise InputError("Only events and calendars can be translated.")
     target = translation_target(conn, kind, target_id)
     if not can_propose_translation(conn, kind, target, user):
-        raise InputError(f"No such {kind}.")
+        raise InputError("No such event." if kind == "event" else "No such calendar.")
     code = i18n.normalize_lang(lang)
     if not code:
         raise InputError("That language isn't supported.")
@@ -1712,7 +1733,9 @@ def propose_translation(
         raise InputError("That is the language the text is written in.")
     fields = TRANSLATABLE[kind]
     if not isinstance(texts, dict) or set(texts) - set(fields):
-        raise InputError(f"A {kind} has only {' and '.join(fields)} to translate.")
+        raise InputError(
+            "A {kind} has only {fields} to translate.", kind=kind, fields=" and ".join(fields)
+        )
     column = "event_id" if kind == "event" else "calendar_id"
     todo: list[tuple[str, str]] = []
     for f in fields:
@@ -1734,8 +1757,9 @@ def propose_translation(
             raise InputError("That's today's limit for translations. Come back tomorrow!")
         if _open_proposals(conn, user["id"]) + len(todo) > MAX_OPEN_PROPOSALS:
             raise InputError(
-                f"You have {MAX_OPEN_PROPOSALS} translations waiting for review, which is the"
-                " limit. More can go in once some are reviewed."
+                "You have {n} translations waiting for review, which is the limit. More can go in"
+                " once some are reviewed.",
+                n=MAX_OPEN_PROPOSALS,
             )
     rows = []
     for f, clean in todo:

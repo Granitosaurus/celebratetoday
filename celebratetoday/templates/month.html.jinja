@@ -1,10 +1,10 @@
 {% extends "base.html.jinja" %}
-{% block title %}{{ month_name }} · special days · {{ site_name }}{% endblock %}
+{% block title %}{{ month_title(month) }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
 {% block content %}
 <header class="flex items-center gap-3 mb-5">
-  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ prev_month }}" aria-label="Previous month">←</a>
-  <h1 class="font-display text-3xl sm:text-4xl flex-1">{{ month_name }}</h1>
-  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ next_month }}" aria-label="Next month">→</a>
+  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ prev_month }}" aria-label="{{ t('Previous month') }}">←</a>
+  <h1 class="font-display text-3xl sm:text-4xl flex-1">{{ month_title(month) }}</h1>
+  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ next_month }}" aria-label="{{ t('Next month') }}">→</a>
 </header>
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
   {% for d in days %}

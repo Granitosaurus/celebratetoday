@@ -51,7 +51,7 @@ def _log_in(request: Request, user: dict, next_url: str | None) -> Redirect:
         flash(request, "This account is not allowed to use celebratetoday.app.", "error")
         return Redirect("/")
     request.session["user_id"] = user["id"]
-    flash(request, f"Welcome, {user['display_name']}!", "success")
+    flash(request, "Welcome, {name}!", "success", name=user["display_name"])
     return Redirect(_safe_next(next_url))
 
 
@@ -67,7 +67,7 @@ def login_start(request: Request, data: Form) -> Redirect:
         instance = mastodon.normalize_instance(data.get("instance", ""))
         app = mastodon.get_or_register_app(instance)
     except mastodon.MastodonError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/auth/login?" + urlencode({"next": next_url}))
     state = secrets.token_urlsafe(24)
     request.session["oauth"] = {"state": state, "instance": instance, "next": next_url}
@@ -102,7 +102,7 @@ def login_callback(
         with db.connect() as conn:
             user = services.upsert_user(conn, instance, account)
     except mastodon.MastodonError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/auth/login")
     return _log_in(request, user, pending.get("next"))
 
@@ -114,7 +114,7 @@ def bluesky_start(request: Request, data: Form) -> Redirect:
         handle = bluesky.normalize_handle(data.get("handle", ""))
         authorize_url, pending = bluesky.start(handle)
     except bluesky.BlueskyError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/auth/login?" + urlencode({"next": next_url}))
     request.session["bluesky"] = {**pending, "next": next_url}
     request.session["last_handle"] = handle
@@ -142,7 +142,7 @@ def bluesky_callback(
     try:
         account = bluesky.finish(pending, code)
     except bluesky.BlueskyError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect("/auth/login")
     with db.connect() as conn:
         user = services.upsert_user(conn, bluesky.INSTANCE, account)

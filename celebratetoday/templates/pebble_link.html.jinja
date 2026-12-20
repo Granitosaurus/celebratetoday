@@ -1,24 +1,25 @@
 {% extends "base.html.jinja" %}
-{% block title %}Link your {{ device.name }} · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Link your {device}', device=device.name) }} · {{ site_name }}{% endblock %}
 {% block content %}
 <div class="max-w-md mx-auto panel p-6 space-y-4 mt-6">
-  <h1 class="font-display text-3xl">Link your {{ device.name }}</h1>
+  <h1 class="font-display text-3xl">{{ t('Link your {device}', device=device.name) }}</h1>
   {% if not user %}
-  <p class="text-sm text-base-content/75">Log in first. Then you confirm the code shown in the {{ device.app }}, and it can read your calendars, private ones too.</p>
-  <a class="btn btn-primary btn-pop" href="/auth/login?next={{ ('/pebble/link?code=' ~ code) | urlencode }}">Log in</a>
+  <p class="text-sm text-base-content/75">{{ t('Log in first. Then you confirm the code shown in the {app}, and it can read your calendars, private ones too.', app=device.app) }}</p>
+  <a class="btn btn-primary btn-pop" href="/auth/login?next={{ ('/pebble/link?code=' ~ code) | urlencode }}">{{ t('Log in') }}</a>
   {% elif status == 'linked' %}
-  <p>This {{ device.noun }} is already linked.</p><a class="btn btn-sm" href="/my/watches">Your linked devices</a>
+  <p>{{ t('This {noun} is already linked.', noun=device.noun) }}</p><a class="btn btn-sm" href="/my/watches">{{ t('Your linked devices') }}</a>
   {% else %}
   {% if code and status == 'pending' %}
   {# One block inside the alert: it is a flex row, so loose text and <strong>s would become columns. #}
-  <div role="alert" class="alert alert-warning text-sm"><div>Only continue if you just asked to link your account in the {{ device.app }} on your own {{ device.noun }}, and the code shown there is <strong class="font-mono">{{ code }}</strong>. If someone sent you this link, do not confirm: it would give them your calendars, private ones too.</div></div>
-  <p class="text-sm text-base-content/75">Linking lets that {{ device.noun }} read all calendars of <strong>@{{ user.acct }}</strong> until you remove it under <a class="link" href="/my/watches">Linked devices</a>. It can not change anything.</p>
-  {% elif code %}<p role="alert" class="text-error text-sm">That code is wrong or has expired. Start linking again in the {{ device.app }}.</p>{% endif %}
+  <div role="alert" class="alert alert-warning text-sm"><div>{% set code_html %}<strong class="font-mono">{{ code }}</strong>{% endset %}{{ th('Only continue if you just asked to link your account in the {app} on your own {noun}, and the code shown there is {code}. If someone sent you this link, do not confirm: it would give them your calendars, private ones too.', app=device.app, noun=device.noun, code=code_html) }}</div></div>
+  {% set acct_html %}<strong>@{{ user.acct }}</strong>{% endset %}{% set devices_link %}<a class="link" href="/my/watches">{{ t('Linked devices') }}</a>{% endset %}
+  <p class="text-sm text-base-content/75">{{ th('Linking lets that {noun} read all calendars of {acct} until you remove it under {link}. It can not change anything.', noun=device.noun, acct=acct_html, link=devices_link) }}</p>
+  {% elif code %}<p role="alert" class="text-error text-sm">{{ t('That code is wrong or has expired. Start linking again in the {app}.', app=device.app) }}</p>{% endif %}
   <form method="post" action="/pebble/link" class="space-y-3">
     {{ csrf_input | safe }}
-    <label class="floating-label"><span>Link code shown in the {{ device.app }}</span>
+    <label class="floating-label"><span>{{ t('Link code shown in the {app}', app=device.app) }}</span>
       <input name="code" class="input w-full font-mono uppercase" value="{{ code }}" maxlength="9" required autocomplete="off" autocapitalize="characters" /></label>
-    <button class="btn btn-primary btn-pop">Link this {{ device.noun }}</button>
+    <button class="btn btn-primary btn-pop">{{ t('Link this {noun}', noun=device.noun) }}</button>
   </form>
   {% endif %}
 </div>

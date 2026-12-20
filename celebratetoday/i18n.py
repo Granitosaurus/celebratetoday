@@ -56,7 +56,7 @@ def normalize_lang(value: object) -> str | None:
     if primary == "zh":
         parts = low.split("-")
         if low in _SIMPLIFIED or (len(parts) > 1 and parts[1] == "hans"):
-            return "zh-Hans"
+            return "zh-Hans" if "zh-Hans" in LANGUAGES else None
         return None
     return _BY_LOWER.get(primary)
 

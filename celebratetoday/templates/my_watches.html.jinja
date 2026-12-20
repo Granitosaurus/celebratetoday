@@ -1,13 +1,13 @@
 {% extends "base.html.jinja" %}
-{% block title %}Linked devices · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Linked devices') }} · {{ site_name }}{% endblock %}
 {% block content %}
-<h1 class="font-display text-3xl mb-2">Linked devices</h1>
-<p class="text-sm text-base-content/70 mb-5">A linked watch or phone can read all your calendars, private ones too. Remove a device to cut that off. Link one from the Pebble app's settings, or from the Android widget's settings.</p>
+<h1 class="font-display text-3xl mb-2">{{ t('Linked devices') }}</h1>
+<p class="text-sm text-base-content/70 mb-5">{{ t("A linked watch or phone can read all your calendars, private ones too. Remove a device to cut that off. Link one from the Pebble app's settings, or from the Android widget's settings.") }}</p>
 <ul class="space-y-2 max-w-xl">
   {% for l in links %}<li class="panel p-3 flex items-center gap-3">
     {% set d = devices.get(l.device, devices['watch']) %}<span class="text-2xl" aria-hidden="true">{{ d.icon }}</span>
-    <span class="flex-1 text-sm">{{ d.name }}, linked {{ l.linked_at[:10] }}<span class="block text-xs text-base-content/60">{{ ('Last synced ' ~ l.last_used_at[:10]) if l.last_used_at else 'Not used yet' }}</span></span>
-    <form method="post" action="/my/watches/{{ l.id }}/remove">{{ csrf_input | safe }}<button class="btn btn-sm">Remove</button></form>
-  </li>{% else %}<li class="panel p-4 text-base-content/70">Nothing linked.</li>{% endfor %}
+    <span class="flex-1 text-sm">{{ t('{device}, linked {date}', device=d.name, date=l.linked_at[:10]) }}<span class="block text-xs text-base-content/60">{{ t('Last synced {date}', date=l.last_used_at[:10]) if l.last_used_at else t('Not used yet') }}</span></span>
+    <form method="post" action="/my/watches/{{ l.id }}/remove">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Remove') }}</button></form>
+  </li>{% else %}<li class="panel p-4 text-base-content/70">{{ t('Nothing linked.') }}</li>{% endfor %}
 </ul>
 {% endblock %}
