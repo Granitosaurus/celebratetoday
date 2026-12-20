@@ -321,3 +321,58 @@ def test_edit_form_keeps_the_source_text(client):
     login_as(client, admin)
     form = client.get(f"/e/{chess['slug']}/edit?lang=lt").text
     assert f'value="{CHESS["name"]}"' in form
+
+
+# ------------------------------------------------------------------ stale sources
+
+
+def _read_lt(event_id):
+    with db.read() as conn:
+        (row,) = services.translate_events(conn, [services.get_event(conn, event_id)], "lt")
+    return row
+
+
+def _edit(event_id, **changes):
+    admin = make_user("admin@example.social", admin=True)
+    with db.connect() as conn:
+        e = services.get_event(conn, event_id)
+        services.update_event(conn, admin, event_id, {**e, **changes})
+
+
+def test_machine_translation_of_an_edited_source_is_not_shown(client):
+    e = make_event()
+    save(event_id=e["id"], field="name", lang="lt", text="Šachmatų diena", status="machine")
+    save(event_id=e["id"], field="description", lang="lt", text="FIDE diena", status="machine")
+    assert _read_lt(e["id"])["name"] == "Šachmatų diena"
+    _edit(e["id"], name="World Chess Day")
+    row = _read_lt(e["id"])
+    assert row["name"] == "World Chess Day"  # name was edited: the source text
+    assert row["description"] == "FIDE diena"  # the description wasn't: still translated
+    # saving the machine row again for the new source brings it back
+    save(
+        event_id=e["id"], field="name", lang="lt", text="Pasaulio šachmatų diena", status="machine"
+    )
+    assert _read_lt(e["id"])["name"] == "Pasaulio šachmatų diena"
+
+
+def test_approved_translation_stays_after_the_source_is_edited(client):
+    e = make_event()
+    save(event_id=e["id"], field="name", lang="lt", text="Šachmatai", status="approved")
+    _edit(e["id"], name="International Chess Day!")
+    assert _read_lt(e["id"])["name"] == "Šachmatai"
+
+
+def test_approved_beats_a_stale_machine_row(client):
+    e = make_event()
+    save(event_id=e["id"], field="name", lang="lt", text="Mašininis", status="machine")
+    save(event_id=e["id"], field="name", lang="lt", text="Patvirtintas", status="approved")
+    _edit(e["id"], name="Chess Day")
+    assert _read_lt(e["id"])["name"] == "Patvirtintas"
+
+
+def test_stale_machine_row_is_hidden_in_the_json_too(client):
+    chess, _ = _translated_official()
+    _edit(chess["id"], name="Chess Day", description="Changed.")
+    ev = client.get("/today.json?date=2027-07-20&lang=lt").json()["events"][0]
+    assert ev["name"] == "Šachmatų diena"  # approved: kept
+    assert ev["description"] == "Changed."  # machine, source edited: the source text
