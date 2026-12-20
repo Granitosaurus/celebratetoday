@@ -17,7 +17,8 @@ events_app = App(name="events", help="Event library: review queue, takedowns, li
 claims = App(name="claims", help="Copyright / trademark / abuse claims inbox.")
 calendars_app = App(name="calendar", help="Calendar takedowns and listing.")
 translations_app = App(name="translations", help="Event text in other languages.")
-for sub in (admin, events_app, claims, calendars_app, translations_app):
+ui_app = App(name="ui", help="Interface text in other languages (seed/translations/ui/).")
+for sub in (admin, events_app, claims, calendars_app, translations_app, ui_app):
     app.command(sub)
 
 
@@ -400,6 +401,103 @@ def resolve(claim_id: int, note: str = "", dismiss: bool = False, reopen: bool =
     with _conn() as conn:
         ok = services.resolve_claim(conn, claim_id, status, note)
     print(f"#{claim_id} -> {status}" if ok else "not found")
+
+
+# ---------------------------------------------------------------- interface text
+
+
+@ui_app.command(name="stats")
+def ui_stats(langs: str = "tier1") -> None:
+    """How many interface strings the templates hold, and how many each language still lacks."""
+    from . import ui
+
+    entries, problems = ui.extract()
+    print(f"{len(entries)} strings ({sum(len(e.key) for e in entries):,} characters)")
+    for p in problems:
+        print(f"  problem: {p}")
+    for lang in ui.lang_list(langs):
+        print(f"  {lang}: {len(ui.missing(lang))} missing")
+
+
+@ui_app.command(name="check")
+def ui_check() -> None:
+    """Fail on template calls that can't be extracted, and on catalog entries that are stale
+    (English text no longer in a template) or have placeholders that differ from the source."""
+    from . import ui
+
+    entries, problems = ui.extract()
+    by_key = {e.key: e for e in entries}
+    for path in sorted(ui.UI_DIR.glob("*.json")):
+        lang = path.stem
+        for key, value in ui.catalog(lang).items():
+            entry = by_key.get(key)
+            if entry is None:
+                problems.append(f"{lang}: unused entry {key!r}")
+            elif ui.check_entry(entry, value) is None:
+                problems.append(f"{lang}: bad placeholders or forms for {key!r}")
+    for p in problems:
+        print(p)
+    if problems:
+        raise SystemExit(1)
+    print(f"ok: {len(entries)} strings")
+
+
+@ui_app.command(name="export")
+def ui_export(out: Path, langs: str = "lt") -> None:
+    """Write the strings a language lacks into the directory OUT, `<lang>.jsonl`: rows
+    {lang, id, source, text: ""}; for a plural also `plural` (the English plural) and `forms` (the
+    categories to fill), with `text` an empty object. Fill them following
+    seed/translations/machine/GUIDE.md ("Interface text") and read them back with `import`."""
+    from . import ui
+
+    out.mkdir(parents=True, exist_ok=True)
+    for lang in ui.lang_list(langs):
+        rows = []
+        for e in ui.missing(lang):
+            row = {"lang": lang, "id": e.id, "source": e.source, "where": e.where}
+            if e.other is not None:
+                row |= {"plural": e.other, "forms": ui.plural_forms(lang), "text": {}}
+            else:
+                row["text"] = ""
+            rows.append(row)
+        (out / f"{lang}.jsonl").write_text(
+            "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+        )
+        print(f"{lang}: wrote {len(rows)} strings to {out / (lang + '.jsonl')}")
+
+
+@ui_app.command(name="import")
+def ui_import(path: Path, origin: str = "machine:claude-code") -> None:
+    """Read filled `export` rows (a file, or a directory of them) into the catalogs. Rows that
+    fail the checks (empty, placeholders changed, markup added, too long, a plural form missing)
+    or whose id isn't a current string are listed and skipped."""
+    from . import ui
+
+    files = sorted(path.glob("*.jsonl")) if path.is_dir() else [path]
+    index = {e.id: e for e in ui.extract()[0]}
+    got: dict[str, dict] = {}
+    skipped = unfilled = 0
+    for file in files:
+        for line in file.read_text().splitlines():
+            if not line.strip():
+                continue
+            r = json.loads(line)
+            entry = index.get(r["id"])
+            if entry is None:
+                skipped += 1
+                continue
+            if not r["text"]:
+                unfilled += 1
+                continue
+            text = ui.check_entry(entry, r["text"])
+            if text is None:
+                print(f"rejected {r['lang']} {entry.key!r}: {r['text']!r}")
+                continue
+            got.setdefault(r["lang"], {})[entry.key] = text
+    for lang, strings in got.items():
+        ui.save_catalog(lang, {**ui.catalog(lang), **strings}, origin)
+        print(f"{lang}: added {len(strings)}; {len(ui.missing(lang))} still missing")
+    print(f"{skipped} not current, {unfilled} left empty")
 
 
 def main() -> None:

@@ -11,7 +11,7 @@ os.environ["CT_RATE_LIMIT"] = "0"  # one app for the whole run; limits would car
 
 from litestar.testing import TestClient  # noqa: E402
 
-from celebratetoday import db, mastodon, services  # noqa: E402
+from celebratetoday import db, mastodon, services, ui  # noqa: E402
 from celebratetoday.app import app, session_config  # noqa: E402
 from celebratetoday.config import settings  # noqa: E402
 
@@ -38,6 +38,16 @@ class FakeMastodon:
 
     def revoke_token(self, app, token):
         self.revoked.append(token)
+
+
+@pytest.fixture(autouse=True)
+def no_ui_catalogs(tmp_path_factory, monkeypatch):
+    """Tests never see the interface catalogs the repo ships (seed/translations/ui/): the pages
+    render in English unless a test writes a catalog of its own (see test_ui.py)."""
+    monkeypatch.setattr(ui, "UI_DIR", tmp_path_factory.mktemp("ui"))
+    ui.catalog.cache_clear()
+    yield
+    ui.catalog.cache_clear()
 
 
 @pytest.fixture
