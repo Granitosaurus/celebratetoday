@@ -125,6 +125,7 @@ def _configure_jinja(engine: JinjaTemplateEngine) -> None:
         calendar_url=services.calendar_url,
         calendar_visibility=services.calendar_visibility,
         event_url=services.event_url,
+        lang_attrs=i18n.lang_attrs,
         claim_kinds=services.CLAIM_KINDS,
     )
 

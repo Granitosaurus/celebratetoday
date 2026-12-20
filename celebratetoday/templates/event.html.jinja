@@ -7,12 +7,12 @@
   <div class="flex items-start gap-4">
     <div class="text-6xl leading-none" style="font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif">{{ e.emoji or '·' }}</div>
     <div class="min-w-0">
-      <h1 class="font-display text-3xl leading-tight">{{ e.name }}</h1>
+      <h1 class="font-display text-3xl leading-tight"{{ lang_attrs(e, 'name') }}>{{ e.name }}</h1>
       <p class="text-base-content/70"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, every year{% endif %} · {{ countries[e.scope] }}</p>
       <p class="mt-1 flex flex-wrap gap-1.5">{{ status_badge(e) }}{% for t in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ t }}" title="{{ tags[t] }}">{{ t }}</a>{% endfor %}</p>
     </div>
   </div>
-  {% if e.description %}<p>{{ e.description }}</p>{% endif %}
+  {% if e.description %}<p{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
   {% if e.url %}<p class="text-sm"><a class="link" href="{{ e.url }}" rel="noopener nofollow ugc">Source ↗</a></p>{% endif %}
   <div class="flex flex-wrap items-center gap-3">
     {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}

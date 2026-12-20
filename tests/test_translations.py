@@ -376,3 +376,32 @@ def test_stale_machine_row_is_hidden_in_the_json_too(client):
     ev = client.get("/today.json?date=2027-07-20&lang=lt").json()["events"][0]
     assert ev["name"] == "Šachmatų diena"  # approved: kept
     assert ev["description"] == "Changed."  # machine, source edited: the source text
+
+
+# ------------------------------------------------------------------ lang attributes
+
+
+def test_translated_fields_say_so_and_the_rest_stays_english(client):
+    """The page chrome is English, so only the fields we translated carry lang and
+    translate="no" (a browser's own translation would garble them); the untranslated
+    description beside a translated name doesn't claim to be Lithuanian."""
+    chess = make_event()
+    make_official([chess])
+    save(event_id=chess["id"], field="name", lang="lt", text="Šachmatų diena", status="approved")
+    for url in (f"/e/{chess['slug']}?lang=lt", "/calendar/official?lang=lt", "/07-20?lang=lt"):
+        page = client.get(url).text
+        assert '<html lang="en">' in page
+        assert 'lang="lt" translate="no">Šachmatų diena</' in page, url
+        assert 'lang="lt" translate="no">The day FIDE was founded.' not in page
+    english = client.get(f"/e/{chess['slug']}").text
+    assert ' lang="lt" translate="no"' not in english
+
+
+def test_lang_attrs_for_an_event_written_in_another_language(client):
+    e = make_event(name="Joninės", month=6, day=24, source_lang="lt", description="")
+    page = client.get(f"/e/{e['slug']}").text
+    assert ' lang="lt">Joninės</h1>' in page
+    # translated to English: shown as English, nothing to mark
+    save(event_id=e["id"], field="name", lang="en", text="Midsummer", status="approved")
+    page = client.get(f"/e/{e['slug']}?lang=en").text
+    assert '<h1 class="font-display text-3xl leading-tight">Midsummer</h1>' in page

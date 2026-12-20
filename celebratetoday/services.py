@@ -1526,12 +1526,11 @@ def _apply_translations(
         if key not in best or t["status"] == "approved":
             best[key] = (t["text"], t["status"])
     for r in rows:
-        hit = False
         for f in fields:
             if (r["id"], f) in best:
                 r[f] = best[(r["id"], f)][0]
-                hit = True
-        if hit:
+                r.setdefault("translated", {})[f] = lang
+        if r.get("translated"):
             r["lang"] = lang
     return rows
 
@@ -1539,8 +1538,9 @@ def _apply_translations(
 def translate_events(conn: sqlite3.Connection, events: list[dict], lang: str) -> list[dict]:
     """Show events in `lang`: per field (name, description), the approved translation, else
     the machine one, else the source text. Changes the dicts in place and returns the list;
-    `e["lang"]` becomes `lang` when any field was translated. One query for the whole list,
-    whatever its length; none when every event is already written in `lang`."""
+    `e["lang"]` becomes `lang` when any field was translated, and `e["translated"]`
+    maps each translated field to `lang` (templates mark those with `lang_attrs`). One query
+    for the whole list, whatever its length; none when every event is already in `lang`."""
     return _apply_translations(conn, events, lang, "event")
 
 

@@ -163,6 +163,14 @@ UI stays English (browser translation covers it), so there is no gettext.
   per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
   list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
   identical to the index's WHERE or sqlite won't use the partial index.
+- **Marking translated text**: the page chrome is English (`<html lang="en">`) until the UI is
+  translated, so a translated field carries its own language: `translate_events` /
+  `translate_calendars` put `row["translated"] = {field: lang}` and templates print
+  `{{ lang_attrs(row, 'name') }}` (`i18n.lang_attrs`) on the element: ` lang="lt"
+  translate="no"` for a field we translated (a browser's own translation of the page would
+  otherwise garble it), ` lang="<source_lang>"` for source text that isn't English, nothing
+  for English. `/mytoday`'s event cards render from the JSON payload, which has no such
+  info yet, so they are not marked.
 - **Stale sources**: a `machine` row whose `source_hash` no longer matches the current source
   text (the event or calendar was edited) is skipped on read, so the field shows the source
   until `ct translate run` rewrites it. An `approved` row stays shown (a person checked it, and
