@@ -52,6 +52,28 @@ worldwide: both are context only.
 - "Library" in a blurb means the site's collection of events, not a book library.
 - Plain text: no quotes, notes or explanations around the translation.
 
+## Descriptions
+
+A `description` is the one- or two-sentence fact under an event's name: what the day marks, who
+observes it, and often something to do ("Celebrates ...; serve it at a family meal."). Translate
+the whole thing as natural prose in the target language.
+
+- Same facts, same order of ideas; add nothing, drop nothing (no extra context, no opinions).
+- Keep the tone: light and a little playful for food and fun days, plain for UN and remembrance days.
+- A suggestion after a semicolon ("; wear a tie today to join in") stays a suggestion, in the
+  polite form the language uses to address a reader (Lithuanian: plural/polite imperative,
+  "Apsirenkite kaklaraištį", or an impersonal "verta ..."). Be consistent within a language.
+- Names of people, organisations, places, products and works: the established form in the target
+  language if there is one, else keep the original. Titles and organisations such as "UN",
+  "UNESCO", "WHO": the language's usual abbreviation (Lithuanian: JT, UNESCO, PSO).
+- Numbers, years, times (`02:36 UTC`) and codes (`U+1F956`) stay exactly; dates inside a sentence
+  ("the third Monday of January") are written the way the language writes them.
+- "National" in the text ("National Pizza Day is...") refers to the day, not the reader's nation:
+  see the names rule above.
+- Don't start every sentence the same way: "Celebrates ..." is many hundreds of sentences, so
+  vary it naturally ("Šventė skirta ...", "Proga pagerbti ...", "Diena, kai ...").
+- No full stop is added or removed: if the source ends with one, the translation does.
+
 ## Checks (what import rejects)
 
 Empty; longer than the column cap (`services.TRANSLATION_MAX`) or more than twice the source
