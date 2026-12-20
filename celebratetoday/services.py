@@ -1509,14 +1509,20 @@ def _apply_translations(
     ids = sorted({r["id"] for r in rows if r["lang"] != lang})
     if not ids:  # the source language, or every row is already written in `lang`
         return rows
+    # A machine row written for an older source text is wrong now (the source was edited), so
+    # it is skipped until the next `ct translate run` rewrites it. An approved row is kept: a
+    # person checked it and most edits are typo fixes; the review queue flags it for a re-check.
+    current = {(r["id"], f): source_hash(r[f]) for r in rows if r["lang"] != lang for f in fields}
     best: dict[tuple[int, str], tuple[str, str]] = {}
     for t in conn.execute(
-        f"""SELECT {column} AS target, field, text, status FROM translations
+        f"""SELECT {column} AS target, field, text, status, source_hash FROM translations
             WHERE {column} IN (SELECT value FROM json_each(?)) AND lang = ?
               AND {column} IS NOT NULL AND {_SHOWN_SQL}""",
         (json.dumps(ids), lang),
     ):
         key = (t["target"], t["field"])
+        if t["status"] == "machine" and t["source_hash"] != current.get(key):
+            continue
         if key not in best or t["status"] == "approved":
             best[key] = (t["text"], t["status"])
     for r in rows:
