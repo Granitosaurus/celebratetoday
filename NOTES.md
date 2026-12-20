@@ -181,7 +181,7 @@ UI stays English (browser translation covers it), so there is no gettext.
   info yet, so they are not marked.
 - **Stale sources**: a `machine` row whose `source_hash` no longer matches the current source
   text (the event or calendar was edited) is skipped on read, so the field shows the source
-  until `ct translate run` rewrites it. An `approved` row stays shown (a person checked it, and
+  until it is translated again (`ct translate export` and `import`). An `approved` row stays shown (a person checked it, and
   most edits are typo fixes); the review queue flags it. Check is per field, so an edited name
   doesn't hide a still-valid translated description.
 - **Which language** a request gets is `i18n.request_lang(request, user)`, the one resolver
@@ -205,6 +205,39 @@ UI stays English (browser translation covers it), so there is no gettext.
   Left out on purpose: days where a country reuses one name for two days (BG 26 Dec and
   Orthodox Easter Monday, HU 15 Mar and 23 Oct), GR 26 Dec (named for the Synaxis), and
   Greek Orthodox Easter / Holy Saturday / Pentecost, which python-holidays doesn't list.
+
+### Machine translation (`translate.py`, `ct translate`, phase 3)
+- **Scope**: the site's own text, i.e. public events with `owner_id IS NULL` and the title/blurb
+  of site calendars. User events and calendars are left to their owners (a later
+  "Translate this calendar"). A field is queued per language when it has no approved row and
+  its machine row is missing or has an old `source_hash`. Only `machine` rows are written, so
+  approved and proposed rows are never touched.
+- **Names**: name-day names are never translated. City, animal, plant and public-holiday names
+  come from Wikidata / python-holidays as approved rows, so their names are skipped
+  (`NAMES_FROM_ELSEWHERE`, matched on the calendar slug) unless the event is also in another
+  site calendar (e.g. "Dog" is an emoji too). `--fill-names` machine-translates whatever names
+  those imports left missing.
+- **Translation memory**, `seed/translations/machine/<lang>.json` (apart from the trusted
+  imports one folder up): `source_hash -> text`, plus `origin`
+  (file default) and `origins` (exceptions); `en.json` holds the sources for reviewers. Keyed by
+  source text, so a text on many events (name-day blurbs) is translated once and an edited source
+  simply stops matching. Deploy: `ct translate load` (safe to re-run; run it after `ct calendar
+  import` of a changed deck, since new hashes only match new rows).
+- **Filling the memory** has no API backend: the work is done by Claude Code (or a person).
+  `ct translate export todo/ --langs lt --deck official --fields name` writes chunks of 200
+  texts, one language and deck each (`lt-official-001.jsonl`, rows `{lang, id, field, deck,
+  country, source, text: ""}`); a translator fills `text` following
+  `seed/translations/machine/GUIDE.md` (one subagent per chunk works well); `ct translate
+  import todo/ --origin machine:claude-code` checks the answers and adds them to the memory and
+  the database. Empty rows are skipped, so a run can be stopped and restarted. Official is the
+  scope for now (2,255 names = 54k characters per language; its 2,319 descriptions are 259k, so
+  names go first with `--fields name`; a field without a translation shows the source).
+- **Checks** on every answer (`translate.check`): not empty, within `TRANSLATION_MAX` and at most
+  twice the source (+40), and every U+ code and 3-4 digit number (years) of the source still
+  there. Other numbers may use local formatting (2,5 mln). Rejected ones stay queued.
+- `ct translate stats [--deck official] [--fields name]` gives the size: tier 1 over the whole
+  seed data is ~11.6k unique texts (~886k characters), ~139k texts x languages and ~10.6M
+  characters; the Official calendar alone is ~4.6k texts.
 
 ### Interface text (`ui.py`, `ct ui`, 2026-12-20)
 

@@ -70,6 +70,10 @@ ct events list [--status pending] [-q chess] [--tag food] [--untagged]
 ct calendar list [--public] / calendar hide <id> [--unhide]   # flags P/H, then L listed, R in review, X declined
 ct claims list [--all] / show <id> / resolve <id> [--note ..] [--dismiss|--reopen]
 ct stats / backup / serve / init-db / import / export / official / enrich
+ct translate load                       # save seed/translations/machine/ as machine rows (re-runnable)
+ct translate stats [--langs tier1]      # what is left to translate, per deck
+ct translate export todo/ [--langs lt] [--deck official] [--fields name]   # chunks for a translator
+ct translate import todo/                # check and store the filled chunks (GUIDE.md in seed/translations/machine/)
 ct ui stats | export todo/ --langs lt | import todo/ | check   # interface text, seed/translations/ui/
 ```
 
