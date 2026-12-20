@@ -41,6 +41,14 @@ worldwide: both are context only.
   day. Drop it: "National Pizza Day" -> "Picos diena" (Lithuanian). Keep the country only
   when the day is about that country itself ("National Day of Mexico").
   `country` `WW` days that say "World" or "International" keep that word.
+- **Names that are a command.** "Hug a Newsperson Day", "Take the Stairs Day", "Spread
+  Goodness Day": the verb is an order, and most languages can't put a command in front of
+  "day" ("Lipk laiptais diena" is not Lithuanian). Name the act with a noun phrase instead
+  ("Lipimo laiptais diena", "Gerumo skleidimo diena"). Only if the language has no such noun
+  form, put the command in quotation marks before "day".
+- **Don't calque a name that means something else** in the target language. "Boxing Day" is
+  the day after Christmas, not a day for boxers; use the language's own term for that holiday
+  (Lithuanian: "Antroji Kalėdų diena"), or keep the English name when there isn't one.
 - "Library" in a blurb means the site's collection of events, not a book library.
 - Plain text: no quotes, notes or explanations around the translation.
 
