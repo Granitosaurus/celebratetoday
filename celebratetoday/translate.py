@@ -16,22 +16,20 @@ file per language mapping `services.source_hash(source text)` to the translated 
 `en.json` with the source texts for reviewers. Keying by source text means a text that
 appears on many events (the name-day blurbs, repeated emoji facts) is translated once, and a
 source edit automatically orphans its old translation. `load` applies the memory to a
-database; `run` translates what the memory lacks with a backend and adds it to the memory.
+database; `import` adds checked answers to the memory.
 
-Backends are pluggable (`BACKENDS`): `anthropic` calls the Claude API (`ANTHROPIC_API_KEY`
-or an `ant auth login` profile, model from `CT_TRANSLATE_MODEL`). Without an API key,
-`export` writes the pending texts to a JSONL file and `import` reads translations back, so
-any tool or person can fill them.
+There is no translation backend in the code: `export` writes the pending texts as small JSONL
+chunks (one language each), a translator fills in `text` (Claude Code, following
+`seed/translations/machine/GUIDE.md`, or a person) and `import` checks and stores the answers.
 """
 
 from __future__ import annotations
 
 import json
-import os
 import re
 import sqlite3
 from collections import defaultdict
-from collections.abc import Callable, Iterable
+from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -125,12 +123,16 @@ def find_jobs(
     *,
     decks: Iterable[str] | None = None,
     fill_names: bool = False,
+    fields: Iterable[str] | None = None,
 ) -> list[Job]:
     """Every (target, field, lang) that has no approved translation and no up-to-date
     machine one. `decks` limits it to events in those calendar slugs (and those calendars'
-    own title/blurb); the library events in no calendar count as the deck `library`."""
+    own title/blurb); the library events in no calendar count as the deck `library`.
+    `fields` limits it to those fields (`name`, `description`, `title`, `blurb`): names first
+    is cheap, and a field without a translation just shows the source text."""
     langs = list(langs)
     only = set(decks) if decks else None
+    wanted = set(fields) if fields else None
     jobs: list[Job] = []
 
     def need(have: dict, text: str) -> bool:
@@ -146,7 +148,7 @@ def find_jobs(
         if only is not None and c["slug"] not in only:
             continue
         for f in FIELDS["calendar"]:
-            if not c[f].strip():
+            if not c[f].strip() or (wanted is not None and f not in wanted):
                 continue
             for lang in langs:
                 if lang != c["source_lang"] and need(seen.get((c["id"], lang, f), {}), c[f]):
@@ -163,7 +165,9 @@ def find_jobs(
             else next((d for d in event_decks if d != services.OFFICIAL_SLUG), event_decks[0])
         )
         for f in FIELDS["event"]:
-            if not e[f].strip() or (f == "name" and not _name_wanted(e["decks"], fill_names)):
+            if not e[f].strip() or (wanted is not None and f not in wanted):
+                continue
+            if f == "name" and not _name_wanted(e["decks"], fill_names):
                 continue
             for lang in langs:
                 if lang != e["source_lang"] and need(seen.get((e["id"], lang, f), {}), e[f]):
@@ -270,7 +274,7 @@ def apply_memory(conn: sqlite3.Connection, jobs: list[Job], memory: Memory) -> l
     return left
 
 
-# ------------------------------------------------------------------ backends
+# ------------------------------------------------------------------ items
 
 
 @dataclass(frozen=True, slots=True)
@@ -282,104 +286,6 @@ class Item:
     field: str
     deck: str
     scope: str = "WW"
-
-
-Backend = Callable[[list[Item], str], dict[str, str]]  # items, lang -> {hash: text}
-
-GUIDE = """You translate short calendar texts for celebratetoday.app, a site and Pebble \
-watch app that lists special days. Translate each item from English into {language} ({code}).
-Each item has a `field`, the `deck` (calendar) it is from and a `country` (ISO code, WW for
-worldwide) for context.
-
-- Natural, idiomatic {language} that a native speaker would write; not word for word.
-- Keep it as short as the English, or shorter. These show on a small watch screen.
-- A `name` is a title: no full stop, capitalised the way {language} writes titles.
-- A `description` or `blurb` is one or two plain sentences, same facts, nothing added.
-- Proper names of people, places, companies and works: use the established {language} form
-  if one exists, else keep the original. If a fact rests on an English name or wordplay
-  (e.g. a name that is different in {language}), give the English name in brackets once.
-- Words quoted in another language (a holiday's or a feast's own name, "jmeniny", Cyrillic)
-  stay as written. If that language is {language}, drop the "in {language}" around them.
-- Keep years, codes such as U+1F386, version numbers and times exactly. Other numbers and
-  dates may use {language} formatting (2,5 mln; 22 September -> local order), same values.
-- Observance names such as "National Pizza Day" from one country (country is not WW): do not
-  write "national", which would read as the reader's own nation; translate as "Pizza Day",
-  or name the country if the day is about that country itself.
-- "Library" in a blurb means the site's collection of events, not a book library.
-- Plain text: no quotes, notes or explanations around the translation."""
-
-
-def anthropic_backend(model: str | None = None) -> Backend:
-    """The Claude API through the official SDK (`pip install anthropic`). Credentials come
-    from ANTHROPIC_API_KEY or an `ant auth login` profile; the model from
-    CT_TRANSLATE_MODEL."""
-    import anthropic  # optional dependency: `uv sync --extra translate`
-
-    client = anthropic.Anthropic()
-    model = model or os.environ.get("CT_TRANSLATE_MODEL", "claude-opus-5-5")
-    schema = {
-        "type": "object",
-        "properties": {
-            "translations": {
-                "type": "array",
-                "items": {
-                    "type": "object",
-                    "properties": {"id": {"type": "string"}, "text": {"type": "string"}},
-                    "required": ["id", "text"],
-                    "additionalProperties": False,
-                },
-            }
-        },
-        "required": ["translations"],
-        "additionalProperties": False,
-    }
-
-    def translate(items: list[Item], lang: str) -> dict[str, str]:
-        # short ids keep the answer small; they map back to source hashes below
-        payload = [
-            {"id": str(n), "field": it.field, "deck": it.deck, "country": it.scope,
-             "text": it.text}
-            for n, it in enumerate(items, 1)
-        ]  # fmt: skip
-        with client.messages.stream(
-            model=model,
-            max_tokens=64000,
-            system=GUIDE.format(language=_english_name(lang), code=lang),
-            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
-            messages=[
-                {
-                    "role": "user",
-                    "content": "Translate the `text` of each item. Answer with every id.\n"
-                    + json.dumps(payload, ensure_ascii=False),
-                }
-            ],
-        ) as stream:
-            msg = stream.get_final_message()
-        if msg.stop_reason != "end_turn":
-            raise RuntimeError(f"{lang}: the model stopped with {msg.stop_reason}")
-        text = next(b.text for b in msg.content if b.type == "text")
-        by_id = {str(n): it.hash for n, it in enumerate(items, 1)}
-        return {
-            by_id[t["id"]]: t["text"] for t in json.loads(text)["translations"] if t["id"] in by_id
-        }
-
-    translate.origin = f"machine:{model}"  # type: ignore[attr-defined]
-    return translate
-
-
-BACKENDS: dict[str, Callable[..., Backend]] = {"anthropic": anthropic_backend}
-
-ENGLISH_NAMES = {
-    "lt": "Lithuanian", "lv": "Latvian", "et": "Estonian", "pl": "Polish", "cs": "Czech",
-    "sk": "Slovak", "hu": "Hungarian", "hr": "Croatian", "bg": "Bulgarian", "el": "Greek",
-    "sv": "Swedish", "fi": "Finnish", "es": "Spanish", "pt": "Portuguese", "de": "German",
-    "fr": "French", "it": "Italian", "ja": "Japanese", "zh-Hans": "Simplified Chinese",
-    "ko": "Korean", "id": "Indonesian", "th": "Thai",
-}  # fmt: skip
-
-
-def _english_name(code: str) -> str:
-    return ENGLISH_NAMES.get(code, LANGUAGES[code][0])
 
 
 # ------------------------------------------------------------------ checks and batches

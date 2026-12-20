@@ -158,83 +158,66 @@ def test_batches_keep_decks_apart():
     assert all(len({i.deck for i in b}) == 1 for b in bs)
 
 
-def test_cli_run_with_a_backend_then_load(client, seed_dir, monkeypatch, capsys):
-    make_set("Moon 2027", [ev("Full Moon", "The Moon is full.")])
-    calls = []
-
-    def fake(**_):
-        def go(items, lang):
-            calls.append((lang, len(items)))
-            return {it.hash: f"[{lang}] {it.text}" for it in items}
-
-        go.origin = "machine:fake"
-        return go
-
-    monkeypatch.setitem(translate.BACKENDS, "fake", fake)
-    cli.translate_run(langs="lt,lv", backend="fake")
-    assert {lang for lang, _ in calls} == {"lt", "lv"}
-    assert jobs(("lt", "lv")) == []
-    assert json.loads((seed_dir / "lv.json").read_text())["origin"] == "machine:fake"
-    # a fresh database gets the same rows from the memory alone, with no backend
-    with db.connect() as conn:
-        conn.execute("DELETE FROM translations")
-    cli.translate_load(langs="lt,lv")
-    assert jobs(("lt", "lv")) == []
-    assert "saved 8 machine translations" in capsys.readouterr().out
-
-
-def test_cli_export_import(client, seed_dir, tmp_path, capsys):
-    make_set("Moon 2027", [ev("Full Moon", "The Moon is full.")])
-    out = tmp_path / "todo.jsonl"
-    cli.translate_export(out, langs="lt")
-    rows = [json.loads(line) for line in out.read_text().splitlines()]
-    assert {r["text"] for r in rows} == {"Moon 2027", "A set.", "Full Moon", "The Moon is full."}
-    done = tmp_path / "done.jsonl"
-    done.write_text(
-        "\n".join(
-            json.dumps({**r, "text": "" if r["field"] == "blurb" else "LT " + r["text"]})
-            for r in rows
+def fill(out_dir, make):
+    """Fill the `text` of every row of every chunk in `out_dir` with make(row)."""
+    for p in sorted(out_dir.glob("*.jsonl")):
+        rows = [json.loads(line) for line in p.read_text().splitlines()]
+        p.write_text(
+            "\n".join(json.dumps({**r, "text": make(r)}, ensure_ascii=False) for r in rows)
         )
-    )
-    cli.translate_import(done, origin="machine:agent")
+
+
+def test_fields_filter(client, seed_dir):
+    make_set("Moon 2027", [ev("Full Moon", "The Moon is full.")])
+    assert {j.field for j in jobs()} == {"title", "blurb", "name", "description"}
+    assert {j.field for j in jobs(fields=["name"])} == {"name"}
+    assert {j.field for j in jobs(fields=["name", "title"])} == {"name", "title"}
+
+
+def test_export_writes_chunks_with_an_empty_text(client, seed_dir, tmp_path, capsys):
+    make_set("Moon 2027", [ev(f"Moon {n}", "x", day=n) for n in range(1, 6)])
+    out = tmp_path / "todo"
+    cli.translate_export(out, langs="lt", deck=["moon-2027"], fields="name", chunk=2)
+    assert "wrote 5 texts in 3 files" in capsys.readouterr().out
+    assert sorted(p.name for p in out.glob("*.jsonl")) == [
+        "lt-moon-2027-001.jsonl", "lt-moon-2027-002.jsonl", "lt-moon-2027-003.jsonl",
+    ]  # fmt: skip
+    rows = [
+        json.loads(line) for p in sorted(out.glob("*.jsonl")) for line in p.read_text().splitlines()
+    ]
+    assert {r["source"] for r in rows} == {f"Moon {n}" for n in range(1, 6)}
+    assert {r["text"] for r in rows} == {""}  # never pre-filled with the English
+    assert {(r["lang"], r["field"], r["country"]) for r in rows} == {("lt", "name", "WW")}
+
+
+def test_import_chunks_then_load(client, seed_dir, tmp_path, capsys):
+    make_set("Moon 2027", [ev("Full Moon", "The Moon is full.")])
+    out = tmp_path / "todo"
+    cli.translate_export(out, langs="lt")
+    capsys.readouterr()
+    # a blurb left empty is skipped quietly; one that lost a number is rejected
+    fill(out, lambda r: "" if r["field"] == "blurb" else "LT " + r["source"])
+    cli.translate_import(out)
     printed = capsys.readouterr().out
-    assert "rejected lt" in printed and "added 3" in printed
+    assert "added 3" in printed and "1 left empty" in printed and "rejected" not in printed
     assert {j.field for j in jobs()} == {"blurb"}
     lt = json.loads((seed_dir / "lt.json").read_text())
-    assert lt["origin"] == "machine:agent" and len(lt["strings"]) == 3
+    assert lt["origin"] == "machine:claude-code" and len(lt["strings"]) == 3
+    # a fresh database gets the same rows from the memory alone
+    with db.connect() as conn:
+        conn.execute("DELETE FROM translations")
+    cli.translate_load(langs="lt")
+    assert {j.field for j in jobs()} == {"blurb"}
 
 
-def test_anthropic_backend_request_and_parse(monkeypatch):
-    anthropic = pytest.importorskip("anthropic")
-    sent = {}
-
-    class Stream:
-        def __enter__(self):
-            return self
-
-        def __exit__(self, *a):
-            return False
-
-        def get_final_message(self):
-            payload = json.loads(sent["messages"][0]["content"].split("\n", 1)[1])
-            out = {"translations": [{"id": p["id"], "text": "LT " + p["text"]} for p in payload]}
-            block = type("B", (), {"type": "text", "text": json.dumps(out)})
-            return type("M", (), {"stop_reason": "end_turn", "content": [block]})
-
-    class Client:
-        def __init__(self, *a, **kw):
-            self.messages = self
-
-        def stream(self, **kw):
-            sent.update(kw)
-            return Stream()
-
-    monkeypatch.setattr(anthropic, "Anthropic", Client)
-    monkeypatch.setenv("CT_TRANSLATE_MODEL", "some-model")
-    fn = translate.anthropic_backend()
-    item = translate.Item("h1", "Pizza Day", "name", "official", "US")
-    assert fn([item], "lt") == {"h1": "LT Pizza Day"}
-    assert fn.origin == "machine:some-model"
-    assert sent["model"] == "some-model" and "Lithuanian (lt)" in sent["system"]
-    assert sent["output_config"]["format"]["type"] == "json_schema"
-    assert '"country": "US"' in sent["messages"][0]["content"]
+def test_import_rejects_checks_and_unknown_ids(client, seed_dir, tmp_path, capsys):
+    make_set("Year 2027", [ev("Year 2027 Day", "In 2027.")])
+    out = tmp_path / "todo"
+    cli.translate_export(out, langs="lt", fields="name,description")
+    capsys.readouterr()
+    fill(out, lambda r: "Diena" if r["field"] == "name" else "Be metų.")  # the year is lost
+    with (out / "lt-extra-001.jsonl").open("w") as fh:
+        fh.write(json.dumps({"lang": "lt", "id": "0" * 16, "text": "Svetimas"}) + "\n")
+    cli.translate_import(out, origin="machine:test")
+    printed = capsys.readouterr().out
+    assert "rejected lt" in printed and "1 not pending" in printed and "added 0" in printed

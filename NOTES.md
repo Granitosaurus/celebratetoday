@@ -165,7 +165,7 @@ UI stays English (browser translation covers it), so there is no gettext.
   identical to the index's WHERE or sqlite won't use the partial index.
 - **Stale sources**: a `machine` row whose `source_hash` no longer matches the current source
   text (the event or calendar was edited) is skipped on read, so the field shows the source
-  until `ct translate run` rewrites it. An `approved` row stays shown (a person checked it, and
+  until it is translated again (`ct translate export` and `import`). An `approved` row stays shown (a person checked it, and
   most edits are typo fixes); the review queue flags it. Check is per field, so an edited name
   doesn't hide a still-valid translated description.
 - **Which language** a request gets is `i18n.request_lang(request, user)`, the one resolver
@@ -207,17 +207,21 @@ UI stays English (browser translation covers it), so there is no gettext.
   source text, so a text on many events (name-day blurbs) is translated once and an edited source
   simply stops matching. Deploy: `ct translate load` (safe to re-run; run it after `ct calendar
   import` of a changed deck, since new hashes only match new rows).
-- **Filling the memory**: `ct translate run --langs tier1` with the `anthropic` backend
-  (`uv sync --extra translate`; `ANTHROPIC_API_KEY` or `ant auth login`; model from `--model` or
-  `CT_TRANSLATE_MODEL`). Batches are one deck at a time (shared context) of at most 60 texts /
-  6,000 characters, the memory is saved after every batch, and a failed batch is skipped, so a
-  run can be stopped and restarted. Without an API key: `ct translate export todo.jsonl`, fill in
-  `text`, `ct translate import done.jsonl --origin machine:<who>`.
+- **Filling the memory** has no API backend: the work is done by Claude Code (or a person).
+  `ct translate export todo/ --langs lt --deck official --fields name` writes chunks of 200
+  texts, one language and deck each (`lt-official-001.jsonl`, rows `{lang, id, field, deck,
+  country, source, text: ""}`); a translator fills `text` following
+  `seed/translations/machine/GUIDE.md` (one subagent per chunk works well); `ct translate
+  import todo/ --origin machine:claude-code` checks the answers and adds them to the memory and
+  the database. Empty rows are skipped, so a run can be stopped and restarted. Official is the
+  scope for now (2,255 names = 54k characters per language; its 2,319 descriptions are 259k, so
+  names go first with `--fields name`; a field without a translation shows the source).
 - **Checks** on every answer (`translate.check`): not empty, within `TRANSLATION_MAX` and at most
   twice the source (+40), and every U+ code and 3-4 digit number (years) of the source still
   there. Other numbers may use local formatting (2,5 mln). Rejected ones stay queued.
-- `ct translate stats` gives the size: tier 1 over the seed data is ~11.6k unique texts,
-  ~886k characters, so ~139k texts x languages and ~10.6M characters; tier 2 ~8.9M more.
+- `ct translate stats [--deck official] [--fields name]` gives the size: tier 1 over the whole
+  seed data is ~11.6k unique texts (~886k characters), ~139k texts x languages and ~10.6M
+  characters; the Official calendar alone is ~4.6k texts.
 
 ### Language selection (phase 1b, 2026-12-19)
 

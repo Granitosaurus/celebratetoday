@@ -13,10 +13,6 @@ dependencies = [
     "dnspython>=2.7,<3",
 ]
 
-[project.optional-dependencies]
-# `ct translate run --backend anthropic` (batch machine translation); not needed to serve
-translate = ["anthropic>=2.20"]
-
 [project.scripts]
 ct = "celebratetoday.cli:main"
 
