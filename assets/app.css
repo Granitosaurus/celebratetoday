@@ -184,10 +184,20 @@ a.kicker:hover { text-decoration-style: solid; }
 
 /* Press photo: a printed emoji, multiplied onto the paper so it shows through the dots. */
 .photo { margin: 0 0 0.6rem; }
+.story-kicker { display: inline-block; margin-bottom: 0.35rem; }
+/* No frame: the emoji sits on a square of halftone tint in the spot blue (the sparkle's and the
+   kickers' colour) with crisp edges, like a newspaper graphic printed without a keyline. */
 .photo .plate {
-  display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%;
-  background: color-mix(in srgb, var(--color-paper) 93%, var(--color-ink)); border: 1px solid var(--rule); overflow: hidden;
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%;
 }
+.photo .plate::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  /* One 12px tile holds a diagonal pair of whole dots (the spot blue, #3f6f8f, at half
+     strength); `space` fits whole tiles only, so no dot is ever cut by the edge. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cg fill='%233f6f8f' fill-opacity='.5'%3E%3Ccircle cx='3' cy='3' r='1.15'/%3E%3Ccircle cx='9' cy='9' r='1.15'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 12px 12px; background-repeat: space;
+}
+.photo .plate > * { position: relative; z-index: 1; }
 .photo .plate img { width: 62%; height: auto; mix-blend-mode: multiply; }
 .photo .plate .emoji-glyph { font-size: 5rem; text-align: center; filter: sepia(0.35) saturate(0.7); }
 .photo.square .plate { aspect-ratio: 1; }
@@ -256,6 +266,26 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .xword a.today { background: var(--color-marker); }
 .xword a.past :is(.emoji-flat, .emoji-glyph) { opacity: 0.3; }
 
+/* "Take today with you": the apps, tucked under the lead story. */
+.take-along { display: grid; gap: 0.1rem; margin-top: 1.4rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+.take-along a { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0.2rem; text-decoration: none; color: inherit; font-size: 0.93rem; line-height: 1.3; border-bottom: 1px dotted var(--rule); }
+.take-along a:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+.take-along img { width: 1.6rem; height: 1.6rem; }
+.take-along b { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; }
+.take-along .go { color: var(--color-press-blue); font-weight: 700; }
+
+/* Name days: one country at a time, arrows to step through them. */
+.names-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.names-nav { display: inline-flex; align-items: center; gap: 0.2rem; }
+.names-arrow { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1px solid var(--rule); color: var(--color-ink); text-decoration: none; font-size: 1.1rem; line-height: 1; }
+.names-arrow:hover { background: var(--color-marker); border-color: var(--color-ink); }
+.names-nav .kicker { min-width: 6.5rem; text-align: center; }
+/* All countries share one grid cell: the box is as tall as the longest list and never jumps. */
+.names-stack { display: grid; }
+.names-stack > [data-names-set] { grid-area: 1 / 1; display: flex; flex-direction: column; }
+.names-stack .more { margin-top: auto; align-self: flex-start; padding-top: 0.6rem; }
+.names-stack > .names-off { visibility: hidden; }
+
 /* Sky report */
 .sky { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
 .sky img { width: 100%; height: auto; mix-blend-mode: multiply; }
@@ -280,8 +310,12 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .features-grid p { font-size: 0.93rem; }
 .lower { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
 .lower > * { min-width: 0; }
-.notices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin-top: 1.6rem; }
+.notices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; margin-top: 1.6rem; }
 .notices .ad { margin-bottom: 1rem; }
+.notice { display: flex; flex-direction: column; }
+.notice .photo { margin: -0.1rem -0.2rem 0.5rem; }
+.notice .photo .plate img { width: 46%; }
+.notice .owner { margin-top: auto; padding-top: 0.5rem; }
 @media (max-width: 620px) { .notices { grid-template-columns: minmax(0, 1fr); } }
 .hint { color: var(--color-ink-soft); font-style: italic; margin: 0 0 0.7rem; font-size: 0.93rem; }
 .tomorrow { grid-column: 1 / -1; border-top: 1px solid var(--rule-strong); border-bottom: 3px double var(--rule-strong); padding-block: 0.5rem; display: flex; gap: 0.4rem 1.2rem; align-items: baseline; flex-wrap: wrap; }

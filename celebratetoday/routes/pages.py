@@ -54,10 +54,16 @@ def _decorate(conn, user, events: list[dict], lang: str) -> dict:
 
 
 @get("/", sync_to_thread=True)
-def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str] = "") -> Template:
+def index(
+    request: Request,
+    user: NamedDependency[dict | None],
+    d: FromQuery[str] = "",
+    names: FromQuery[str] = "",
+) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
-    `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's."""
+    `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
+    the country whose name days to show (the arrows' links without JavaScript)."""
     today = dates.today()
     month, day = dates.parse_key(d) or (today.month, today.day)
     try:
@@ -74,9 +80,13 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
             *(f["event"] for f in front["features"]),
         ]
         ctx = _decorate(conn, user, every, lang)
-        calendars = services.translate_calendars(
-            conn, services.listed_calendars(conn, limit=8), lang
-        )
+        # The name-day calendars are one ad (they have their own box above), not ten.
+        calendars = [
+            c
+            for c in services.listed_calendars(conn, limit=24)
+            if not (c["owner_id"] is None and c["slug"].startswith(services.FRONT_NAME_DAYS_PREFIX))
+        ][:7]
+        services.translate_calendars(conn, calendars, lang)
         official = services.official_calendar(conn)
         if official:
             services.translate_calendars(conn, [official], lang)
@@ -84,6 +94,11 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
             conn, [c["id"] for c in [*calendars, *([official] if official else [])]], per=6
         )
         grid = services.month_emoji(conn, month, today.year)
+    countries_with_names = [nd["country"] for nd in front["name_days"]]
+    names_shown = next(
+        (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
+        countries_with_names[0] if countries_with_names else "",
+    )
     days_in_year = 366 if dates.is_leap(today.year) else 365
     doy = dates.day_of_year(month, day, today.year)
     return render(
@@ -98,6 +113,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         days_left=days_in_year - doy,
         days_in_year=days_in_year,
         moon=dates.moon(shown),
+        names_shown=names_shown,
         month=month,
         day=day,
         month_heading=dates.month_name(month, page_lang),

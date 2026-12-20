@@ -339,7 +339,7 @@ def test_home_page_is_celebrate_today(client):
     page = client.get("/?d=07-20").text
     assert "Celebrate" in page and "July 20" in page and "Chess Day" in page
     assert 'class="xword"' in page  # the month as a crossword
-    for cta in ("Add an event", "Create a calendar", "Create your events"):
+    for cta in ("Add an event", "Create a calendar", "Create Events"):
         assert cta in page
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
 

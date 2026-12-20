@@ -13,7 +13,7 @@ LT = {
     "Events": "Renginiai",
     "Calendars": "Kalendoriai",
     "Log in": "Prisijungti",
-    "Make the days your own": "Kurkite savo dienas",
+    "Add Yours": "Pridėkite savo",
     "{n} event || {n} events": {
         "one": "{n} renginys",
         "few": "{n} renginiai",
@@ -113,7 +113,7 @@ def test_a_translated_page_says_so_and_the_rest_stays_english(client, ui_dir):
     home = client.get("/lt/")
     assert '<html lang="lt">' in home.text
     assert "Prisijungti" in home.text and "Renginiai" in home.text
-    assert "Kurkite savo dienas" in home.text
+    assert "Pridėkite savo" in home.text
     # the pages that stay English (about, terms) say so
     about = client.get("/lt/about")
     assert '<html lang="en">' in about.text and "Prisijungti" not in about.text
@@ -261,7 +261,7 @@ def test_the_site_is_unchanged_without_a_catalog(client):
     for url in ("/", "/today", "/07-20", f"/e/{e['slug']}", "/lt/", "/lt/07-20"):
         page = client.get(url)
         assert page.status_code == 200 and '<html lang="en">' in page.text, url
-    assert "Celebrate today" in client.get("/lt/").text
+    assert "Add Yours" in client.get("/lt/").text
     assert i18n.SOURCE_LANG == "en"
 
 

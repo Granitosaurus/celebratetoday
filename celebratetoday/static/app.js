@@ -3,6 +3,30 @@
 (() => {
   const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
 
+  // Front page name days: arrows step through the countries in place (they are links to
+  // ?names=XX without JavaScript); the last country picked is remembered.
+  const nameDays = document.querySelector("[data-name-days]");
+  if (nameDays) {
+    const sets = [...nameDays.querySelectorAll("[data-names-set]")];
+    const show = (code, focus) => {
+      const target = sets.find(s => s.dataset.namesSet === code);
+      if (!target) return false;
+      // the others stay in the layout (one shared grid cell), just invisible and inert
+      for (const s of sets) { const off = s !== target; s.classList.toggle("names-off", off); s.inert = off; }
+      if (focus) target.querySelector(`[data-names-go]:last-of-type`)?.focus();
+      return true;
+    };
+    let saved = null;
+    try { saved = localStorage.getItem("ct-names"); } catch (e) {}
+    if (saved && !new URLSearchParams(location.search).has("names")) show(saved, false);
+    nameDays.addEventListener("click", e => {
+      const a = e.target.closest("[data-names-go]");
+      if (!a) return;
+      e.preventDefault();
+      if (show(a.dataset.namesGo, true)) { try { localStorage.setItem("ct-names", a.dataset.namesGo); } catch (err) {} }
+    });
+  }
+
   // <form data-confirm="..."> asks first
   for (const f of document.querySelectorAll("form[data-confirm]")) {
     f.addEventListener("submit", e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); });

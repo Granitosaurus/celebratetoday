@@ -55,15 +55,16 @@
    lg (the row under the fold) or md (the side column). #}
 {% macro story(e, liked, my_calendars, in_calendar, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true) -%}
 <article class="story {{ _clipped(e, my_calendars, in_calendar) }}{{ ' lead' if size == 'xl' }}" id="event-{{ e.id }}">
+  {# Over a photo the kicker reads first: section, picture, headline. The lead keeps it with its text. #}
+  {% set kicker_on_top = photo and size != 'xl' %}
+  {% if kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
   {% if photo %}
   <figure class="photo {{ photo }}">
     <div class="plate">{{ emoji_img(e.shown_emoji or e.emoji, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div>
-    {% if size == 'xl' %}<figcaption>{{ t('The day’s key emoji, as it appears on the watch.') }}</figcaption>{% endif %}
   </figure>
   {% endif %}
   <div>
-    {% if kicker and kicker_url %}<a class="lbl kicker" href="{{ kicker_url }}">{{ kicker }}</a>
-    {% elif kicker %}<span class="lbl kicker">{{ kicker }}</span>{% endif %}
+    {% if not kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
     {% set tag = 'h2' if size == 'xl' else 'h3' %}
     <{{ tag }} class="headline headline-{{ size }}"><a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></{{ tag }}>
     {% if deck %}<p class="deck">{{ deck }}</p>{% endif %}
@@ -72,8 +73,14 @@
       {{ clip(e, my_calendars, in_calendar, user) }}
       {% if likes %}{{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}{% endif %}
     </div>
+    {% if caller is defined %}{{ caller() }}{% endif %}
   </div>
 </article>
+{%- endmacro %}
+
+{% macro _kicker(kicker, kicker_url) -%}
+{% if kicker and kicker_url %}<a class="lbl kicker story-kicker" href="{{ kicker_url }}">{{ kicker }}</a>
+{% elif kicker %}<span class="lbl kicker story-kicker">{{ kicker }}</span>{% endif %}
 {%- endmacro %}
 
 {# A moon phase's name in the page language (dates.MOON_PHASES). #}

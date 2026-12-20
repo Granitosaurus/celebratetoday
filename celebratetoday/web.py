@@ -18,6 +18,7 @@ from . import db, i18n, services, ui
 from .config import (
     ANDROID_URL,
     LANGUAGES,
+    PEBBLE_URL,
     REPO_URL,
     SITE_NAME,
     SOCIAL_HANDLE,
@@ -223,6 +224,7 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
             "android_url": ANDROID_URL,
+            "pebble_url": PEBBLE_URL,
             "social_handle": SOCIAL_HANDLE,
             "social_url": SOCIAL_URL,
             "base_url": settings.base_url,

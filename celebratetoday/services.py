@@ -2264,9 +2264,38 @@ def stats(conn: sqlite3.Connection) -> dict:
 # its section out. Stories come from the Official calendar.
 FRONT_FEATURES = ("animals", "fruit-and-vegetable-of-the-day", "cities", "emoji-of-the-day")
 FRONT_SKY = "astronomy"
-# Name days by interface language; others get the default.
-FRONT_NAME_DAYS = {"lt": "name-days-lithuania"}
-FRONT_NAME_DAYS_DEFAULT = "name-days-lithuania"
+# Name days: every site calendar whose slug starts with this, one country each, stepped through
+# with arrows. The interface language picks the country shown first.
+FRONT_NAME_DAYS_PREFIX = "name-days-"
+FRONT_NAME_DAYS_BY_LANG = {
+    "lt": "LT",
+    "lv": "LV",
+    "et": "EE",
+    "pl": "PL",
+    "cs": "CZ",
+    "sk": "SK",
+    "hu": "HU",
+    "hr": "HR",
+    "bg": "BG",
+    "el": "GR",
+}
+FRONT_NAME_DAYS_DEFAULT = "LT"
+
+
+def name_days(conn: sqlite3.Connection, month: int, day: int, year: int) -> list[dict]:
+    """Each name-day calendar with names on this day: {calendar, country, names}, in
+    country-code order."""
+    out = []
+    for r in conn.execute(
+        "SELECT slug FROM calendars WHERE owner_id IS NULL AND slug LIKE ? ORDER BY slug",
+        (FRONT_NAME_DAYS_PREFIX + "%",),
+    ).fetchall():
+        cal, rows = site_calendar_day(conn, r["slug"], month, day, year)
+        if cal and rows:
+            out.append(
+                {"calendar": cal, "country": rows[0]["scope"], "names": [e["name"] for e in rows]}
+            )
+    return sorted(out, key=lambda nd: nd["country"])
 
 
 def site_calendar_day(
@@ -2341,9 +2370,7 @@ def front_page(
             features.append({"calendar": cal, "event": rows[0]})
 
     sky_cal, sky = site_calendar_day(conn, FRONT_SKY, month, day, year)
-    names_cal, names = site_calendar_day(
-        conn, FRONT_NAME_DAYS.get(lang, FRONT_NAME_DAYS_DEFAULT), month, day, year
-    )
+    names = name_days(conn, month, day, year)
     from . import dates as _dates
 
     (tm, td) = _dates.prev_next(month, day)[1]
@@ -2357,7 +2384,11 @@ def front_page(
         lang,
     )
     translate_calendars(
-        conn, [f["calendar"] for f in features] + [c for c in (sky_cal, names_cal) if c], lang
+        conn,
+        [f["calendar"] for f in features]
+        + [nd["calendar"] for nd in names]
+        + ([sky_cal] if sky_cal else []),
+        lang,
     )
     return {
         "lead": lead,
@@ -2365,8 +2396,8 @@ def front_page(
         "features": features,
         "sky_calendar": sky_cal,
         "sky": sky,
-        "names_calendar": names_cal,
-        "names": [e["name"] for e in names],
+        "name_days": names,
+        "name_days_first": FRONT_NAME_DAYS_BY_LANG.get(lang, FRONT_NAME_DAYS_DEFAULT),
         "tomorrow": tomorrow[:3],
         "tomorrow_key": _dates.key(tm, td),
     }
