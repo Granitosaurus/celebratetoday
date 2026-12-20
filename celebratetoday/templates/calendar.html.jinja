@@ -6,7 +6,7 @@
 <header class="panel p-5 mb-6 space-y-3">
   <div class="flex flex-wrap items-start gap-3">
     <div class="flex-1 min-w-0">
-      <h1 class="font-display text-3xl">{{ c.emoji }} {{ c.title }}</h1>
+      <h1 class="font-display text-3xl"{{ lang_attrs(c, 'title') }}>{{ c.emoji }} {{ c.title }}</h1>
       <p class="text-sm text-base-content/70">{% if c.owner_acct %}by <a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% else %}the official calendar{% endif %} · {{ events | length }} events {{ calendar_badge(c) if can_edit }}</p>
     </div>
     {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
@@ -15,7 +15,7 @@
     {% if user %}<a class="btn btn-sm btn-pop bg-base-100" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">Translate</a>{% endif %}
     {% if can_edit %}<a class="btn btn-sm btn-pop btn-primary" href="{{ calendar_url(c) }}/edit">Edit</a>{% endif %}
   </div>
-  {% if c.blurb %}<p>{{ c.blurb }}</p>{% endif %}
+  {% if c.blurb %}<p{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</p>{% endif %}
   <div class="text-sm flex flex-wrap items-center gap-2">
     <span class="font-semibold">Dataset:</span>
     <code class="bg-base-200 rounded px-2 py-1 break-all">{{ base_url }}/api/calendars/{{ c.id }}/export.json</code>
@@ -32,7 +32,7 @@
     {% for e in items %}<li class="flex items-baseline gap-2 py-1 border-b border-base-content/10">
       <span class="w-10 text-sm text-base-content/60 shrink-0"><a class="link" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ m }}/{{ e.day }}</a></span>
       <span class="emoji-md">{{ e.shown_emoji or '·' }}</span>
-      <a class="link link-hover truncate" href="{{ event_url(e) }}">{{ e.name }}</a></li>{% endfor %}
+      <a class="link link-hover truncate" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>{% endfor %}
   </ul>
 </section>
 {% else %}<div class="panel p-6">No events yet.</div>{% endfor %}

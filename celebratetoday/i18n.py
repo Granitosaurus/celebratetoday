@@ -10,6 +10,7 @@ from __future__ import annotations
 import re
 
 from litestar import Request
+from markupsafe import Markup
 
 from .config import LANGUAGES, SOURCE_LANG
 
@@ -168,3 +169,18 @@ def _url_prefix_middleware(app):
         await app(scope, receive, send)
 
     return wrapped
+
+
+def lang_attrs(row: dict, field: str) -> Markup:
+    """HTML attributes for one text field of an event or calendar row, for templates.
+
+    The page's own text is English (`<html lang="en">`), so a field in another language says
+    so. A field we translated gets `lang` and `translate="no"`: it is already in the reader's
+    language, and a browser's own translation of the page would garble it. A field shown in
+    its source text, when that isn't English, gets `lang` only (the browser may translate it).
+    Nothing for English text."""
+    shown = (row.get("translated") or {}).get(field)
+    if shown:
+        return Markup(f' lang="{shown}" translate="no"' if shown != SOURCE_LANG else "")
+    source = row.get("source_lang") or SOURCE_LANG
+    return Markup(f' lang="{source}"' if source != SOURCE_LANG else "")
