@@ -1357,7 +1357,7 @@ def set_subscription(conn: sqlite3.Connection, user: dict, calendar_id: int, on:
             "SELECT COUNT(*) AS n FROM calendar_subscriptions WHERE user_id = ?", (user["id"],)
         ).fetchone()["n"]
         if n >= MAX_SUBSCRIPTIONS:
-            raise InputError("You can subscribe to up to {n} calendars.", n=MAX_SUBSCRIPTIONS)
+            raise InputError("You can follow up to {n} calendars.", n=MAX_SUBSCRIPTIONS)
         conn.execute(
             "INSERT OR IGNORE INTO calendar_subscriptions (user_id, calendar_id, created_at)"
             " VALUES (?, ?, ?)",

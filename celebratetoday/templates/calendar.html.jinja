@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import calendar_badge, like_button with context %}
+{% from "_macros.html.jinja" import calendar_badge, like_button, follow_button with context %}
 {% block title %}{{ c.title }} · {{ t('calendar') }} · {{ site_name }}{% endblock %}
 {% block description %}{{ c.blurb or t('{title}: a calendar of special days.', title=c.title) }}{% endblock %}
 {% block ears %}
@@ -17,12 +17,14 @@
     <p class="meta lbl">
       {% if c.owner_acct %}<span>{% set owner_link %}<a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% endset %}{{ th('by {link}', link=owner_link) }}</span>{% endif %}
       <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
-      {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
       {% if can_edit %}{{ calendar_badge(c) }}{% endif %}
+    </p>
+    <p class="card-actions mt-3">
+      {% if can_subscribe or not user %}{{ follow_button(c, subscribed) }}{% endif %}
+      {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
     </p>
     {% if c.hidden %}<div role="alert" class="alert alert-error mt-3">{{ t('This calendar was taken down.') }}</div>{% endif %}
     <div class="flex flex-wrap gap-2 mt-4">
-      {% if can_subscribe %}<form method="post" action="/mytoday/{{ 'unsubscribe' if subscribed else 'subscribe' }}">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-sm {{ '' if subscribed else 'btn-primary' }}">{{ t('Unsubscribe') if subscribed else t('Subscribe') }}</button></form>{% endif %}
       {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Copy to mine') }}</button></form>{% endif %}
       {% if user %}<a class="btn btn-sm btn-ghost" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>{% endif %}
       {% if can_edit %}<a class="btn btn-sm" href="{{ calendar_url(c) }}/edit">{{ t('Edit') }}</a>{% endif %}

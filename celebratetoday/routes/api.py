@@ -44,6 +44,36 @@ def _like_calendar(user: dict, calendar_id: int, liked: bool) -> Response:
     return Response({"liked": liked, "count": c["likes"]})
 
 
+def _follow_calendar(user: dict, calendar_id: int, on: bool) -> Response:
+    """Follow a calendar (its events show on My today), or stop."""
+    try:
+        with db.connect() as conn:
+            services.set_subscription(conn, user, calendar_id, on)
+    except services.InputError as exc:
+        return err(str(exc), 404 if str(exc) == "No such calendar." else 400)
+    return Response({"following": on})
+
+
+@post(
+    "/api/calendars/{calendar_id:int}/follow",
+    sync_to_thread=True,
+    guards=[require_login],
+    status_code=200,
+)
+def calendar_follow(user: NamedDependency[dict | None], calendar_id: FromPath[int]) -> Response:
+    return _follow_calendar(user, calendar_id, True)
+
+
+@delete(
+    "/api/calendars/{calendar_id:int}/follow",
+    sync_to_thread=True,
+    guards=[require_login],
+    status_code=200,
+)
+def calendar_unfollow(user: NamedDependency[dict | None], calendar_id: FromPath[int]) -> Response:
+    return _follow_calendar(user, calendar_id, False)
+
+
 @post(
     "/api/events/{event_id:int}/like", sync_to_thread=True, guards=[require_login], status_code=200
 )
@@ -309,6 +339,8 @@ router = Router(
         event_unlike,
         calendar_like,
         calendar_unlike,
+        calendar_follow,
+        calendar_unfollow,
         calendar_export,
         today_json,
         mytoday_json,

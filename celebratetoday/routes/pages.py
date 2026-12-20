@@ -33,6 +33,11 @@ def _back(request: Request, fallback: str) -> str:
     return fallback
 
 
+def _followed(conn, user: dict | None) -> set[int]:
+    """Ids of the calendars the viewer follows (shows the follow buttons' state)."""
+    return {c["id"] for c in services.subscribed_calendars(conn, user)} if user else set()
+
+
 def _shown_date(month: int, day: int, year: int) -> date:
     """That day in `year` for a dateline; Feb 29 in a common year shows as Feb 28."""
     try:
@@ -105,6 +110,7 @@ def index(
         liked_calendars = services.liked_calendar_ids(
             conn, user, [c["id"] for c in [*calendars, *([official] if official else [])]]
         )
+        followed = _followed(conn, user)
     countries_with_names = [nd["country"] for nd in front["name_days"]]
     names_shown = next(
         (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
@@ -137,6 +143,7 @@ def index(
         official=official,
         covers=covers,
         liked_calendars=liked_calendars,
+        followed=followed,
         countries=services.COUNTRIES,
         content_lang=lang,
         **front,
@@ -546,9 +553,10 @@ def calendars(
         liked = services.liked_calendar_ids(
             conn, user, [c["id"] for c in [*rows, *([official] if official else [])]]
         )
+        followed = _followed(conn, user)
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        liked=liked, official=official, sort=sort, content_lang=lang,
+        liked=liked, followed=followed, official=official, sort=sort, content_lang=lang,
     )  # fmt: skip
 
 
@@ -669,21 +677,20 @@ def mytoday(
 def mytoday_subscribe(
     request: Request, user: NamedDependency[dict | None], action: FromPath[str], data: Form
 ) -> Redirect:
-    """Subscribe to a calendar (`calendar_id`) or unsubscribe, from /mytoday or a calendar
-    page."""
+    """Follow a calendar (`calendar_id`) or stop, from /mytoday or a calendar page (the
+    no-JavaScript path of the follow buttons; the URLs keep the old word)."""
     if action not in ("subscribe", "unsubscribe"):
         raise NotFoundException()
     try:
         cid = int(data.get("calendar_id", ""))
         with db.connect() as conn:
             c = services.set_subscription(conn, user, cid, action == "subscribe")
-        flash(
-            request,
-            f"Subscribed to “{c['title']}”: it shows on My today."
-            if action == "subscribe"
-            else f"Unsubscribed from “{c['title']}”.",
-            "success",
-        )
+        if action == "subscribe":
+            flash(
+                request, "Following “{title}”: it shows on My today.", "success", title=c["title"]
+            )
+        else:
+            flash(request, "Stopped following “{title}”.", "success", title=c["title"])
     except ValueError:
         flash(request, "Pick a calendar.", "error")
     except services.InputError as exc:
@@ -925,9 +932,10 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
         services.translate_calendars(conn, rows, lang)
         covers = services.cover_events(conn, [c["id"] for c in rows])
         liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
+        followed = _followed(conn, user)
     return render(
         request, "profile.html.jinja", user=user, owner=owner, calendars=rows, covers=covers,
-        liked_calendars=liked, noindex=not rows, content_lang=lang,
+        liked_calendars=liked, followed=followed, noindex=not rows, content_lang=lang,
     )  # fmt: skip
 
 

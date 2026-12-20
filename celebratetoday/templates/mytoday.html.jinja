@@ -4,7 +4,7 @@
 {% block content %}
 <header class="mb-4">
   <h1 class="font-display text-3xl">{{ today.label }} <span class="badge badge-primary align-middle">{{ t('my today') }}</span></h1>
-  <p class="text-sm text-base-content/60">{{ t('From the calendars you subscribed to') }} · <a class="link" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }}</a></p>
+  <p class="text-sm text-base-content/60">{{ t('From the calendars you follow') }} · <a class="link" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }}</a></p>
 </header>
 <div class="grid xl:grid-cols-2 gap-3 mb-8">
   {% for e in today.events %}
@@ -20,17 +20,17 @@
     </div>
   </article>
   {% else %}
-  <div class="panel p-6 xl:col-span-2">{% if subscribed %}{{ t('Nothing in your calendars today.') }} <a class="link" href="/{{ key }}">{{ t('See everything on {label}.', label=today.label) }}</a>{% else %}{{ t('Subscribe to a calendar below and its events show up here every day.') }}{% endif %}</div>
+  <div class="panel p-6 xl:col-span-2">{% if subscribed %}{{ t('Nothing in your calendars today.') }} <a class="link" href="/{{ key }}">{{ t('See everything on {label}.', label=today.label) }}</a>{% else %}{{ t('Follow a calendar below and its events show up here every day.') }}{% endif %}</div>
   {% endfor %}
 </div>
 
 <section class="panel p-5 space-y-4 max-w-3xl">
-  <h2 class="font-display text-xl">{{ t('Your calendars') }}</h2>
+  <h2 class="font-display text-xl">{{ t('Calendars you follow') }}</h2>
   <ul class="space-y-2">
     {% for c in subscribed %}<li class="flex items-center gap-3">
       <span class="text-2xl" aria-hidden="true">{{ c.emoji or '📅' }}</span>
       <a class="link link-hover flex-1 truncate" href="{{ calendar_url(c) }}">{{ c.title }}</a>
-      <form method="post" action="/mytoday/unsubscribe">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-xs">{{ t('Unsubscribe') }}</button></form>
+      <form method="post" action="/mytoday/unsubscribe">{{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" /><button class="btn btn-xs">{{ t('Unfollow') }}</button></form>
     </li>{% else %}<li class="text-sm text-base-content/70">{{ t('None yet.') }}</li>{% endfor %}
   </ul>
   {% if choices %}
@@ -39,10 +39,10 @@
     <select name="calendar_id" class="select select-sm join-item w-64" aria-label="{{ t('Calendar') }}">
       {% for c in choices %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ (' ' ~ t('(mine)')) if c.owner_id == user.id }}</option>{% endfor %}
     </select>
-    <button class="btn btn-sm join-item btn-primary">{{ t('Subscribe') }}</button>
+    <button class="btn btn-sm join-item btn-primary">{{ t('Follow') }}</button>
   </form>
   {% endif %}
   {% set json_url %}<code>{{ base_url }}/mytoday.json</code>{% endset %}{% set devices_link %}<a class="link" href="/my/watches">{{ t('linked devices') }}</a>{% endset %}
-  <p class="text-xs text-base-content/60">{{ th('Any calendar page has a Subscribe button too. A linked phone or watch reads this list as JSON from {url} ({link}).', url=json_url, link=devices_link) }}</p>
+  <p class="text-xs text-base-content/60">{{ th('Every calendar has a Follow button too. A linked phone or watch reads this list as JSON from {url} ({link}).', url=json_url, link=devices_link) }}</p>
 </section>
 {% endblock %}

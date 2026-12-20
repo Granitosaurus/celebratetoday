@@ -46,7 +46,7 @@ def test_subscribe_from_page_and_see_today(client):
     mine = make_calendar(alice, "Secret", "private", [chess])
     login_as(client, alice)
     page = client.get("/mytoday?day=07-20")
-    assert page.status_code == 200 and "Subscribe to a calendar below" in page.text
+    assert page.status_code == 200 and "Follow a calendar below" in page.text
     assert post(client, "/mytoday/subscribe", {"calendar_id": games["id"]}).status_code in (
         302,
         303,
@@ -63,8 +63,9 @@ def test_subscribe_from_page_and_see_today(client):
     ]
     r = client.get("/mytoday.json?date=2027-07-20")
     assert r.headers["cache-control"] == "private, no-store"
-    # the calendar page offers unsubscribe now, and it works
-    assert "Unsubscribe" in client.get(services.calendar_url(games)).text
+    # the calendar page shows it as followed now, and unfollowing works
+    page = client.get(services.calendar_url(games)).text
+    assert 'class="follow" aria-pressed="true"' in page and "Following" in page
     post(client, "/mytoday/unsubscribe", {"calendar_id": games["id"]})
     data = client.get("/mytoday.json?date=2027-07-20").json()
     assert [c["id"] for c in data["calendars"]] == [mine["id"]]
@@ -133,3 +134,21 @@ def test_subscription_cap(client):
 def test_unknown_action_is_404(client):
     login_as(client, make_user())
     assert post(client, "/mytoday/explode", {"calendar_id": 1}).status_code == 404
+
+
+
+def test_follow_and_unfollow_through_the_api(client):
+    alice, bob = make_user(), make_user("bob@example.social")
+    games = make_calendar(alice, "Games", "unlisted", [make_event()])
+    login_as(client, bob)
+    token = {"x-csrftoken": csrf(client)}
+    r = client.post(f"/api/calendars/{games['id']}/follow", headers=token)
+    assert r.status_code == 200 and r.json() == {"following": True}
+    assert 'class="follow" aria-pressed="true"' in client.get(services.calendar_url(games)).text
+    r = client.delete(f"/api/calendars/{games['id']}/follow", headers=token)
+    assert r.json() == {"following": False}
+    with db.connect() as conn:
+        assert services.subscribed_calendars(conn, bob) == []
+    # someone else's private calendar can't be followed
+    secret = make_calendar(alice, "Secret", "private", [make_event(name="Hidden Day")])
+    assert client.post(f"/api/calendars/{secret['id']}/follow", headers=token).status_code == 404

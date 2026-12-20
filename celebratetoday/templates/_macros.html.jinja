@@ -118,13 +118,29 @@
 {% endif %}
 {%- endmacro %}
 
+{# Follow a calendar: its events then show on My today (and a linked phone or watch). A form
+   to /mytoday/subscribe without JavaScript; app.js sends it to the API and flips it in place. #}
+{% macro follow_button(c, following) -%}
+{% if user %}
+<form method="post" action="/mytoday/{{ 'unsubscribe' if following else 'subscribe' }}" class="follow-form" data-follow="/api/calendars/{{ c.id }}/follow">
+  {{ csrf_input | safe }}<input type="hidden" name="calendar_id" value="{{ c.id }}" />
+  <button type="submit" class="follow" aria-pressed="{{ 'true' if following else 'false' }}" data-on="{{ t('Following') }}" data-off="{{ t('Follow') }}" title="{{ t('Its events show on My today') }}"><span data-follow-mark aria-hidden="true">{{ '✓' if following else '+' }}</span><span data-follow-label>{{ t('Following') if following else t('Follow') }}</span></button>
+</form>
+{% else %}
+<a class="follow" href="/auth/login?next={{ path }}" title="{{ t('Log in to follow calendars') }}"><span aria-hidden="true">+</span><span>{{ t('Follow') }}</span></a>
+{% endif %}
+{%- endmacro %}
+
 {# A calendar as a classified ad. The title's link covers the whole card; the like button sits
    on top of it. `liked_cals` is the set of calendar ids the viewer liked. #}
-{% macro calendar_card(c, covers, liked_cals=none) -%}
+{% macro calendar_card(c, covers, liked_cals=none, followed=none) -%}
 <article class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'official' }}">
   <div class="cal-card-head">
     <strong><a class="cal-link" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></strong>
-    {{ like_button('/api/calendars/%d/like' % c.id, c.id in (liked_cals or ()), c.likes, user, c.owner_id) }}
+    <span class="card-actions">
+      {{ follow_button(c, c.id in (followed or ())) }}
+      {{ like_button('/api/calendars/%d/like' % c.id, c.id in (liked_cals or ()), c.likes, user, c.owner_id) }}
+    </span>
   </div>
   {% if c.blurb %}<span class="block line-clamp-3"{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</span>{% endif %}
   {% set marks = covers.get(c.id, []) %}{% if marks %}<span class="cal-emoji" aria-hidden="true">{% for m in marks %}{{ emoji_img(m, 'flat') }}{% endfor %}</span>{% endif %}
