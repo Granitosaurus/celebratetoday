@@ -1,47 +1,47 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import emoji_field with context %}
-{% block title %}{{ 'Edit' if event else 'New' }} event · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Edit event') if event else t('New event') }} · {{ site_name }}{% endblock %}
 {% block content %}
 <div class="max-w-xl mx-auto panel p-6 space-y-4">
-  <h1 class="font-display text-3xl">{{ 'Edit event' if event else 'Add an event' }}</h1>
+  <h1 class="font-display text-3xl">{{ t('Edit event') if event else t('Add an event') }}</h1>
   {% if error %}<div role="alert" class="alert alert-error">{{ error }}</div>{% endif %}
   <form method="post" action="{{ (event_url(event) ~ '/edit') if event else '/events/new' }}" class="space-y-4"{{ " data-prefill-today" if prefill_today }}>
     {{ csrf_input | safe }}
-    <label class="floating-label"><span>Name</span>
-      <input name="name" class="input w-full" required maxlength="80" value="{{ form.name or '' }}" placeholder="International Chess Day" /></label>
+    <label class="floating-label"><span>{{ t('Name') }}</span>
+      <input name="name" class="input w-full" required maxlength="80" value="{{ form.name or '' }}" placeholder="{{ t('International Chess Day') }}" /></label>
     {{ emoji_field(form.emoji) }}
-    <p class="text-xs text-base-content/60 -mt-2">One emoji, no flags or skin tones (the watch draws those all the same). Search the 1,300 the Pebble can draw.</p>
+    <p class="text-xs text-base-content/60 -mt-2">{{ t('One emoji, no flags or skin tones (the watch draws those all the same). Search the {count} the Pebble can draw.', count=num(1300)) }}</p>
     <div class="grid grid-cols-2 gap-3">
-      <label class="floating-label"><span>Month</span>
-        <select name="month" class="select w-full" required>{% for n in month_names %}<option value="{{ loop.index }}" {{ 'selected' if form.month | string == loop.index | string }}>{{ n }}</option>{% endfor %}</select></label>
-      <label class="floating-label"><span>Day</span>
+      <label class="floating-label"><span>{{ t('Month') }}</span>
+        <select name="month" class="select w-full" required>{% for n in month_names %}<option value="{{ loop.index }}" {{ 'selected' if form.month | string == loop.index | string }}>{{ month_title(loop.index) }}</option>{% endfor %}</select></label>
+      <label class="floating-label"><span>{{ t('Day') }}</span>
         <input name="day" type="number" min="1" max="31" class="input w-full" required value="{{ form.day or '' }}" /></label>
     </div>
     <details class="text-sm" {{ 'open' if form.year }}>
-      <summary class="cursor-pointer text-base-content/70">Only for one specific year? (floating days)</summary>
-      <label class="floating-label mt-2 w-40"><span>Year</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
+      <summary class="cursor-pointer text-base-content/70">{{ t('Only for one specific year? (floating days)') }}</summary>
+      <label class="floating-label mt-2 w-40"><span>{{ t('Year') }}</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
     </details>
-    <label class="floating-label"><span>Where is it observed?</span>
-      <select name="scope" class="select w-full"><option value="WW">Worldwide</option>{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if form.scope == code }}>{{ name }}</option>{% endfor %}</select></label>
-    <div data-tag-picker data-max="{{ max_tags }}">
-      <span class="text-sm font-semibold">Tags</span>
+    <label class="floating-label"><span>{{ t('Where is it observed?') }}</span>
+      <select name="scope" class="select w-full"><option value="WW">{{ t('Worldwide') }}</option>{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if form.scope == code }}>{{ country_name(code, name) }}</option>{% endfor %}</select></label>
+    <div data-tag-picker data-max="{{ max_tags }}" data-remove="{{ t('Remove') }}" data-invalid="{{ t('Pick a tag from the list') }}">
+      <span class="text-sm font-semibold">{{ t('Tags') }}</span>
       <input type="hidden" name="tags" value="{{ form.tags or '' }}" />
-      <div data-tag-chips class="flex flex-wrap gap-1.5 my-1">{% for t in (form.tags or '').split() %}<span class="tag-chip on">{{ t }}</span>{% endfor %}</div>
-      <input name="tag_entry" class="input input-sm w-full" list="tag-options" placeholder="Start typing: space, music, food…" autocomplete="off" data-tag-entry />
-      <datalist id="tag-options">{% for t, n in tags.items() %}<option value="{{ t }}" label="{{ n }}"></option>{% endfor %}</datalist>
-      <p class="text-xs text-base-content/60 mt-1">Pick from the existing tags (up to {{ max_tags }}); new ones can't be created.</p>
+      <div data-tag-chips class="flex flex-wrap gap-1.5 my-1">{% for tag in (form.tags or '').split() %}<span class="tag-chip on">{{ tag_name(tag) }}</span>{% endfor %}</div>
+      <input name="tag_entry" class="input input-sm w-full" list="tag-options" placeholder="{{ t('Start typing: space, music, food…') }}" autocomplete="off" data-tag-entry />
+      <datalist id="tag-options">{% for tag, n in tags.items() %}<option value="{{ tag }}" label="{{ tag_name(n) }}" data-name="{{ tag_name(tag) }}"></option>{% endfor %}</datalist>
+      <p class="text-xs text-base-content/60 mt-1">{{ t("Pick from the existing tags (up to {max}); new ones can't be created.", max=max_tags) }}</p>
     </div>
-    <label class="floating-label"><span>Description (optional)</span>
+    <label class="floating-label"><span>{{ t('Description (optional)') }}</span>
       <textarea name="description" class="textarea w-full" rows="2" maxlength="300">{{ form.description or '' }}</textarea></label>
-    <label class="floating-label"><span>Source link (optional, https://)</span>
+    <label class="floating-label"><span>{{ t('Source link (optional, https://)') }}</span>
       <input name="url" class="input w-full" maxlength="500" value="{{ form.url or '' }}" /></label>
     {% if not event %}
     <fieldset class="space-y-2">
-      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="private" class="radio radio-sm radio-primary mt-0.5" checked /><span class="text-sm"><strong>Private</strong>: only you, for your own calendars.</span></label>
-      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="public" class="radio radio-sm radio-primary mt-0.5" /><span class="text-sm"><strong>Submit to the library</strong>: an admin checks it, then everyone can use it.</span></label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="private" class="radio radio-sm radio-primary mt-0.5" checked /><span class="text-sm">{% set lbl %}<strong>{{ t('Private') }}</strong>{% endset %}{{ th('{label}: only you, for your own calendars.', label=lbl) }}</span></label>
+      <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="public" class="radio radio-sm radio-primary mt-0.5" /><span class="text-sm">{% set lbl %}<strong>{{ t('Submit to the library') }}</strong>{% endset %}{{ th('{label}: an admin checks it, then everyone can use it.', label=lbl) }}</span></label>
     </fieldset>
-    {% elif event.status == 'public' and not is_admin %}<p class="text-xs text-warning">Saving a change sends this event back to review.</p>{% endif %}
-    <div class="flex gap-2"><button class="btn btn-primary btn-pop">Save</button><a class="btn btn-ghost" href="{{ event_url(event) if event else '/events' }}">Cancel</a></div>
+    {% elif event.status == 'public' and not is_admin %}<p class="text-xs text-warning">{{ t('Saving a change sends this event back to review.') }}</p>{% endif %}
+    <div class="flex gap-2"><button class="btn btn-primary btn-pop">{{ t('Save') }}</button><a class="btn btn-ghost" href="{{ event_url(event) if event else '/events' }}">{{ t('Cancel') }}</a></div>
   </form>
 </div>
 {% endblock %}

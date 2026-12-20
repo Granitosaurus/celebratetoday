@@ -128,7 +128,7 @@ def propose_submit(
                 conn, user, kind=kind, target_id=target_id, lang=code, texts=texts
             )
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
         return Redirect(_form_url(kind, target_id, code))
     if all(r["status"] == "approved" for r in rows):
         flash(request, "Saved. The translation shows now.", "success")
@@ -176,9 +176,13 @@ def review(request: Request, user: NamedDependency[dict | None], data: Form) -> 
                 done += 1
             except services.InputError:
                 skipped += 1
-    word = "approved" if decision == "approve" else "declined"
-    extra = f" {skipped} skipped (already reviewed, or not yours to review)." if skipped else ""
-    flash(request, f"{done} translation{'' if done == 1 else 's'} {word}.{extra}", "success")
+    if decision == "approve":
+        done_message = ("{n} translation approved.", "{n} translations approved.")
+    else:
+        done_message = ("{n} translation declined.", "{n} translations declined.")
+    flash(request, done_message, "success", n=done)
+    if skipped:
+        flash(request, "{n} skipped (already reviewed, or not yours to review).", "info", n=skipped)
     return Redirect(back)
 
 
@@ -191,7 +195,7 @@ def withdraw(
             services.withdraw_translation(conn, user, translation_id)
         flash(request, "Withdrawn.", "success")
     except services.InputError as exc:
-        flash(request, str(exc), "error")
+        flash(request, exc, "error")
     return Redirect(_back(request, "/my/translations"))
 
 

@@ -95,6 +95,13 @@ body {
   font-weight: 900;
   letter-spacing: -0.02em;
 }
+/* Big headings are set with a line-height of 1. Lithuanian capitals (Š, Ž, Č) and ogoneks (ę, ą)
+   reach above and below that and crowd the lines around them; Thai stacks vowel and tone marks
+   even higher. Give those languages room at the large sizes (smaller text already has it), and
+   keep Thai's tight letter-spacing off. :lang() follows the page's <html lang>. */
+:lang(lt) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl) { line-height: 1.25; }
+:lang(th) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl) { line-height: 1.4; }
+:lang(th) .font-display { letter-spacing: 0; }
 .fieldset, .fieldset > *, .floating-label { min-width: 0; }
 .input, .textarea, .select { min-width: 0; }
 

@@ -135,21 +135,26 @@
     const hidden = picker.querySelector("input[type=hidden]");
     const entry = picker.querySelector("[data-tag-entry]");
     const chips = picker.querySelector("[data-tag-chips]");
-    const allowed = new Set([...picker.querySelectorAll("datalist option")].map(o => o.value));
+    const options = [...picker.querySelectorAll("datalist option")];
+    const allowed = new Set(options.map(o => o.value));
+    // the tag's name in the page language (data-name) for chips; typing it works as well
+    const names = new Map(options.map(o => [o.value, o.dataset.name || o.value]));
+    const bySpoken = new Map(options.map(o => [(o.dataset.name || o.value).toLowerCase(), o.value]));
     const max = Number(picker.dataset.max || 5);
     const tags = () => hidden.value.split(/\s+/).filter(Boolean);
     const render = () => {
       chips.replaceChildren(...tags().map(t => {
         const b = document.createElement("button");
-        b.type = "button"; b.className = "tag-chip on"; b.textContent = t + " ×"; b.title = "Remove";
+        b.type = "button"; b.className = "tag-chip on"; b.textContent = (names.get(t) || t) + " ×"; b.title = picker.dataset.remove || "Remove";
         b.addEventListener("click", () => { hidden.value = tags().filter(x => x !== t).join(" "); render(); });
         return b;
       }));
     };
     const add = () => {
-      const v = entry.value.trim().toLowerCase().replace(/,$/, "");
+      let v = entry.value.trim().toLowerCase().replace(/,$/, "");
+      v = bySpoken.get(v) || v;
       if (allowed.has(v) && !tags().includes(v) && tags().length < max) { hidden.value = [...tags(), v].join(" "); entry.value = ""; render(); }
-      else if (v && !allowed.has(v)) entry.setCustomValidity("Pick a tag from the list");
+      else if (v && !allowed.has(v)) entry.setCustomValidity(picker.dataset.invalid || "Pick a tag from the list");
     };
     entry.addEventListener("input", () => entry.setCustomValidity(""));
     entry.addEventListener("change", add);

@@ -209,7 +209,7 @@ UI stays English (browser translation covers it), so there is no gettext.
 ### Interface text (`ui.py`, `ct ui`, 2026-12-20)
 
 The site's own text (nav, buttons, headings, messages) is translated apart from the content.
-Step 2 of the plan, in Lithuanian only so far, on the home, day, today and event pages.
+Step 2 of the plan, in Lithuanian first.
 
 - **Catalog**: `seed/translations/ui/<lang>.json`, `{"strings": {English text: translation}}`,
   keyed by the English itself. Plurals are `"{n} event || {n} events": {"one":, "few":,
@@ -230,11 +230,27 @@ Step 2 of the plan, in Lithuanian only so far, on the home, day, today and event
 - **Workflow**: `ct ui stats`, `ct ui export todo/ --langs lt` (the strings still missing, with
   `where` = template:line), a translator fills `text` following `seed/translations/ui/GUIDE.md`,
   `ct ui import todo/`, `ct ui check` (no unextractable `t()` call, no unused or malformed
-  catalog entry; run it in CI-like checks). 179 strings, about 3k characters: a language is
-  one small pass.
-- Not done: the other templates, the `InputError`/`flash()` messages in Python, `app.js`
-  strings, terms/privacy/about (those stay English: a machine-translated legal text isn't
-  authoritative), and the other 21 languages.
+  catalog entry; run it in CI-like checks). 435 strings, about 11k characters: a language is
+  two small passes (the first 179 were the home, day and event pages).
+- **Messages from Python** (`InputError`, `flash()`, a form's `error=`) are translated where they
+  are shown, not where they are raised, so no language needs to be known in `services.py`:
+  `InputError("“{name}” already exists on that day.", name=...)` keeps `str(exc)` as the English
+  sentence (the JSON API and logs use it) and carries `.template` and `.params`;
+  `flash(request, message, kind, **params)` takes a literal with `{placeholders}`, an
+  `InputError`, or a `(one, other)` pair for a plural (count in `n=`) and stores the template
+  and params in the session; `render()` looks them up in the page's language
+  (`web._shown_message`, `ui.tr`/`ui.trn`). Never build one with an f-string: `ct ui check`
+  and the test `test_python_messages_are_extracted` fail on it (the extractor reads
+  `InputError(`, `flash(request, ` and `error=` in `ui.PYTHON_SOURCES` with `ast`). The helpers
+  take `lang`/`text` positional-only, so any placeholder name works (`{lang}` too).
+- **Converted**: every page except admin, about, terms, privacy and the claims form (they stay
+  English; machine-translated legal text isn't authoritative). `app.js` gets its two phrases
+  from `data-*` attributes (the tag picker). Admin flash messages and the JSON API are English.
+- **Typography**: `assets/app.css` gives the big headings (text-4xl and up, line-height 1) more
+  room under `:lang(lt)` and `:lang(th)`; Lithuanian ogoneks and Thai tone marks collide with the
+  neighbouring lines otherwise. A new language with tall marks needs a line there.
+- The interface language of a page is the visitor's language even if the page has no content
+  (login, forms): `render()` uses `request_lang` when the handler passes no `content_lang`.
 
 ### Language selection (phase 1b, 2026-12-19)
 

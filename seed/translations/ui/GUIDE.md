@@ -40,6 +40,18 @@ naturally says so ("a calendar").
 - Tag names (`culture`, `history`, ...) and their descriptions are short lowercase words;
   keep them lowercase unless the language capitalizes such words.
 
+## Messages from the server
+
+Rows whose `where` is a `.py` file are sentences the server shows after an action (a green or red
+box at the top of the next page, or an error under a form). They are complete sentences, often
+with a count or a name in `{braces}` (`{n}`, `{title}`, `{name}`): keep the placeholders and let
+the sentence read naturally around them. `{title}` and `{name}` are names the user typed; leave
+them as they come. A plural row (`{n} event || {n} events`) works as above. Some messages tell the
+person what to do next ("Come back tomorrow!"): keep the friendly tone.
+
+`{device}` and `{app}` (e.g. "Pebble watch", "Pebble app") are English product names inserted as
+they are; write the sentence so that works.
+
 ## Checks (what import rejects)
 
 Empty; placeholders that differ from the source's; added `<` or `>`; longer than three times the

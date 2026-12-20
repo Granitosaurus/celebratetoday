@@ -84,8 +84,40 @@ def require_admin(connection: ASGIConnection, _: BaseRouteHandler) -> None:
         raise NotFoundException()
 
 
-def flash(request: Request, message: str, kind: str = "info") -> None:
-    request.session.setdefault("flash", []).append({"message": message, "kind": kind})
+def flash(request: Request, message, kind: str = "info", **params) -> None:
+    """Queue a message for the next page.
+
+    `message` is English text whose `{placeholders}` take `params`; an `InputError` (its own
+    template and params); or a `(one, other)` pair of English forms for a plural, the count
+    being `params["n"]`. The session keeps the English sentence and the template with its
+    params; `render` shows it in the language of the page it lands on (`ui.tr`), so the
+    string can be looked up in the catalog without its values spliced in."""
+    if isinstance(message, services.InputError):
+        key, params, english = message.template, message.params, str(message)
+    elif isinstance(message, tuple):
+        key = list(message)
+        english = (message[0] if params["n"] == 1 else message[1]).format(**params)
+    elif isinstance(message, Exception):  # some other error: its text, as it is
+        key, english = None, str(message)
+    else:
+        key, english = message, (message.format(**params) if params else message)
+    entry: dict = {"message": english, "kind": kind, "key": key}
+    if params:
+        entry["params"] = params
+    request.session.setdefault("flash", []).append(entry)
+
+
+def _shown_message(entry: dict, lang: str) -> dict:
+    """A queued flash message in `lang` (English if the catalog has nothing or it is an old
+    session without a template)."""
+    key, params = entry.get("key"), entry.get("params", {})
+    if key is None:
+        return entry
+    if isinstance(key, list):
+        text = ui.trn(lang, key[0], key[1], params["n"], **params)
+    else:
+        text = ui.tr(lang, key, **params)
+    return {**entry, "message": text}
 
 
 def _asset_version() -> str:
@@ -170,9 +202,18 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
     context.setdefault("user", None)
     lang_context = _language_context(request, context)
     headers = lang_context.pop("headers")
+    # The interface language: the language of this request (a page with content passes it as
+    # `content_lang`) where this page's text is translated. Pages without content (login,
+    # forms) still follow the visitor's language.
+    wanted = context.get("content_lang") or i18n.request_lang(request, context.get("user"))
     context.setdefault("content_lang", SOURCE_LANG)
-    # The interface language: the content language where this page's text is translated.
-    context["ui_lang"] = ui.page_lang(context["content_lang"], template)
+    context["ui_lang"] = ui.page_lang(wanted, template)
+    flashes = [_shown_message(f, context["ui_lang"]) for f in flashes]
+    error = context.get("error")  # a form page's validation message
+    if isinstance(error, services.InputError):
+        context["error"] = ui.tr(context["ui_lang"], error.template, **error.params)
+    elif isinstance(error, str):
+        context["error"] = ui.tr(context["ui_lang"], error)
     return Template(
         template,
         status_code=status_code,
