@@ -221,9 +221,10 @@ def test_calendars_and_their_events(client):
     assert r.status_code == 404
 
 
-def test_api_needs_no_csrf_but_has_no_writes(client):
+def test_api_needs_no_csrf(client):
     token = new_token(make_user())
-    assert client.post("/api/v1/events", headers=auth(token)).status_code == 405
+    assert client.delete("/api/v1/events", headers=auth(token)).status_code == 405
+    assert client.post("/api/v1/events", json={}, headers=auth(token)).status_code == 400
 
 
 # ------------------------------------------------------------------ MCP
@@ -283,7 +284,12 @@ def test_mcp_lists_the_read_tools(client):
         "get_event",
         "list_calendars",
         "list_calendar_events",
+        "propose_translation",
+        "propose_event",
+        "list_my_proposals",
     }
+    assert tools["search_events"]["annotations"]["readOnlyHint"] is True
+    assert tools["propose_event"]["annotations"].get("readOnlyHint") is not True
     assert "public library" in tools["search_events"]["description"]
     assert tools["get_event"]["inputSchema"]["required"] == ["event_id"]
 
@@ -323,3 +329,145 @@ def test_mcp_tool_call_counts_once_against_the_rate_limit(client):
     assert mcp.call("whoami")["isError"] is False  # 3
     assert mcp.call("whoami")["isError"] is False  # 4
     assert mcp.post("tools/list").status_code == 429  # 5
+
+
+# ------------------------------------------------------------------ proposals
+
+
+def test_propose_translation_waits_in_the_admin_queue(client):
+    e = make_event(description="The day FIDE was founded.")
+    alice = make_user()
+    token = new_token(alice)
+    r = client.post(
+        "/api/v1/translations",
+        json={"kind": "event", "id": e["id"], "lang": "lt", "name": "Šachmatų diena"},
+        headers=auth(token),
+    )
+    assert r.status_code == 201, r.text
+    [t] = r.json()["translations"]
+    assert (t["field"], t["lang"], t["status"]) == ("name", "lt", "proposed")
+    with db.read() as conn:
+        row = conn.execute("SELECT * FROM translations WHERE id = ?", (t["id"],)).fetchone()
+        admin = make_user("root@example.social", admin=True)
+        queue = services.translation_queue(conn, admin, as_admin=True)
+    assert row["token_id"] and row["author_id"] == alice["id"] and row["origin"] == "api"
+    assert [q["id"] for q in queue] == [t["id"]]
+    mine = client.get("/api/v1/translations/mine", headers=auth(token)).json()
+    assert [m["id"] for m in mine["translations"]] == [t["id"]]
+
+    # the same text again, a wrong field, an unknown language: 400 with a reason
+    for body in (
+        {"kind": "event", "id": e["id"], "lang": "lt", "name": "Šachmatų diena"},
+        {"kind": "event", "id": e["id"], "lang": "lt", "title": "x"},
+        {"kind": "event", "id": e["id"], "lang": "xx", "name": "x"},
+    ):
+        r = client.post("/api/v1/translations", json=body, headers=auth(token))
+        assert r.status_code == 400 and r.json()["error"], body
+
+
+def test_trusted_tokens_and_owners_approve_at_once(client):
+    e = make_event()
+    admin = make_user("root@example.social", admin=True)
+    trusted = new_token(admin, trust="trusted")
+    r = client.post(
+        "/api/v1/translations",
+        json={"kind": "event", "id": e["id"], "lang": "de", "name": "Schachtag"},
+        headers=auth(trusted),
+    )
+    assert r.json()["translations"][0]["status"] == "approved"
+    got = client.get(f"/api/v1/events/{e['id']}", headers=auth(trusted)).json()
+    assert got["translations"]["de"]["name"] == {"text": "Schachtag", "status": "approved"}
+
+    standard = new_token(admin)  # an admin's standard token waits like anyone's
+    r = client.post(
+        "/api/v1/translations",
+        json={"kind": "event", "id": e["id"], "lang": "fr", "name": "Jour des échecs"},
+        headers=auth(standard),
+    )
+    assert r.json()["translations"][0]["status"] == "proposed"
+
+    alice = make_user()
+    cal = make_calendar(alice, "Alice Days", "private", [e])
+    r = client.post(
+        "/api/v1/translations",
+        json={"kind": "calendar", "id": cal["id"], "lang": "lt", "title": "Alisos dienos"},
+        headers=auth(new_token(alice)),
+    )
+    assert r.json()["translations"][0]["status"] == "approved"  # her own calendar
+
+
+def test_cannot_propose_on_what_the_token_cannot_see(client):
+    bob = make_user("bob@example.social")
+    secret = make_event(bob, status="private", name="Bob Secret Day")
+    r = client.post(
+        "/api/v1/translations",
+        json={"kind": "event", "id": secret["id"], "lang": "lt", "name": "x"},
+        headers=auth(new_token(make_user())),
+    )
+    assert r.status_code == 400 and "No such event" in r.json()["error"]
+
+
+def test_missing_lists_what_still_needs_a_language(client):
+    alice = make_user()
+    e1, e2 = make_event(), make_event(name="Pizza Day", month=2, day=9)
+    cal = make_calendar(alice, "Mine", "private", [e1, e2])
+    token = new_token(make_user("root@example.social", admin=True), trust="trusted")
+    client.post(
+        "/api/v1/translations",
+        json={"kind": "event", "id": e1["id"], "lang": "lt", "name": "Šachmatų diena"},
+        headers=auth(token),
+    )
+    r = client.get(
+        f"/api/v1/calendars/{cal['id']}/events",
+        params={"missing": "lt"},
+        headers=auth(new_token(alice)),
+    )
+    assert [e["name"] for e in r.json()["events"]] == ["Pizza Day"]
+    r = client.get(
+        f"/api/v1/calendars/{cal['id']}/events",
+        params={"missing": "klingon"},
+        headers=auth(new_token(alice)),
+    )
+    assert r.status_code == 400
+
+
+def test_propose_event_goes_to_review_or_straight_in_when_trusted(client):
+    alice = make_user()
+    body = {"name": "World Pebble Day", "emoji": "⌚", "month": 4, "day": 11, "tags": "tech"}
+    r = client.post("/api/v1/events", json=body, headers=auth(new_token(alice)))
+    assert r.status_code == 201, r.text
+    e = r.json()
+    assert (e["status"], e["owner"], e["tags"]) == ("pending", alice["acct"], ["tech"])
+    with db.read() as conn:
+        assert [q["id"] for q in services.review_queue(conn)] == [e["id"]]
+    r = client.post("/api/v1/events", json=body, headers=auth(new_token(alice)))
+    assert r.status_code == 400  # same name on the same day
+
+    admin = make_user("root@example.social", admin=True)
+    r = client.post(
+        "/api/v1/events",
+        json={**body, "name": "World Watch Day"},
+        headers=auth(new_token(admin, trust="trusted")),
+    )
+    assert r.json()["status"] == "public"
+    r = client.post(
+        "/api/v1/events",
+        json={**body, "name": "Flag Day", "emoji": "🇱🇹"},
+        headers=auth(new_token(alice)),
+    )
+    assert r.status_code == 400 and "emoji" in r.json()["error"].lower()
+
+
+def test_mcp_propose_tools(client):
+    e = make_event()
+    mcp = MCP(client, new_token(make_user()))
+    mcp.start()
+    res = mcp.call(
+        "propose_translation", data={"kind": "event", "id": e["id"], "lang": "pl", "name": "Dzień"}
+    )
+    assert res["isError"] is False
+    assert res["structuredContent"]["translations"][0]["status"] == "proposed"
+    res = mcp.call("propose_translation", data={"kind": "event", "id": e["id"], "lang": "zz"})
+    assert res["isError"] is True
+    listed = mcp.call("list_my_proposals")["structuredContent"]["translations"]
+    assert len(listed) == 1

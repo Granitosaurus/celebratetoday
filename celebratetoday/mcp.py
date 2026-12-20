@@ -24,7 +24,10 @@ INSTRUCTIONS = (
     f"{SITE_NAME} is a shared library of special days. An event is one named observance on a"
     " day of the year with one key emoji; a calendar collects events. Use search_events to find"
     " events, get_event for one event's fields, list_calendars and list_calendar_events to read"
-    " calendars. Everything is read-only for now."
+    " calendars. To contribute, use propose_translation (one event or calendar into one"
+    " language) and propose_event (a new library event; search first). Proposals wait for"
+    " review unless the token is trusted; list_my_proposals shows how they were decided."
+    " To translate a whole calendar, page through list_calendar_events with missing=<lang>."
 )
 
 # litestar-mcp 0.23 walks a Router's `route_handlers` and its `routes`, so it registers every
