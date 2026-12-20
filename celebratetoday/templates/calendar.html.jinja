@@ -6,7 +6,7 @@
 <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
 <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('the official calendar') }}{% endif %} · ♡ {{ c.likes }}</span>
 {% endblock %}
-{% block dateline %}<small>{{ t('Calendar') }}</small><a href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a>{% endblock %}
+{% block dateline %}{% endblock %}
 {% block content %}
 {# A calendar is a supplement: its own title page, then its days month by month as listings. #}
 <div class="article">

@@ -4,7 +4,7 @@
 <span>{{ tn('{n} day', '{n} days', days | length) }}</span>
 <span>{{ tn('{n} celebration', '{n} celebrations', by_day.values() | map('length') | sum, n=num(by_day.values() | map('length') | sum)) }}</span>
 {% endblock %}
-{% block dateline %}<small>{{ t('Month') }}</small>{{ month_title(month) }}{% endblock %}
+{% block dateline %}{% endblock %}
 {% block content %}
 {# The month as a wall calendar in the crossword style of the front page: each square names the
    day's first stories. #}

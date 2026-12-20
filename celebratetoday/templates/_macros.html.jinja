@@ -18,7 +18,7 @@
   <button class="clip" type="submit">✂ {{ t('Clip') }}</button>
 </form>
 {% elif user %}
-<a class="clip" href="/my/calendars">✂ {{ t('Clip') }}</a>
+<a class="clip" href="/my#new-calendar">✂ {{ t('Clip') }}</a>
 {% else %}
 <a class="clip" href="/auth/login?next={{ path }}" title="{{ t('Log in to keep events in your own calendars') }}">✂ {{ t('Clip') }}</a>
 {% endif %}

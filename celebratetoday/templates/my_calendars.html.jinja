@@ -1,14 +1,64 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import calendar_badge, status_badge, visibility_picker, emoji_field with context %}
+{% from "_macros.html.jinja" import calendar_badge, status_badge, visibility_picker, emoji_field, follow_button with context %}
 {% block title %}{{ t('Mine') }} · {{ site_name }}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }} · {{ tn('{n} calendar', '{n} calendars', calendars | length, n=num(calendars | length)) }}</span>
 <span>{% if in_review %}{{ tn('{n} in review', '{n} in review', in_review) }}{% else %}@{{ user.acct }}{% endif %}</span>
 {% endblock %}
-{% block dateline %}<small>{{ t('Section') }}</small>{{ t('Mine') }}{% endblock %}
+{% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
+{% block dateline %}{% endblock %}
 {% block content %}
-{# Your desk: what you sent in and where each piece stands, plus the two ways to add more. #}
-<div class="notices notices-2">
+{# Everything that's yours, in order: today from the calendars you follow, the calendars you
+   follow, the two ways to add more, then what you made and where each piece stands. #}
+<section aria-labelledby="today">
+  <header class="section-head">
+    <h2 class="section-title" id="today">{{ t('My today') }} <span class="lbl muted">{{ today.label }}</span></h2>
+    <a class="more lbl mt-0" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }} →</a>
+  </header>
+  {% if today.events %}
+  <ul class="my-today">
+    {% for e in today.events %}
+    <li>
+      {{ emoji_img(e.emoji, 'flat', 'emoji-mark') }}
+      <div class="min-w-0">
+        <a class="hl font-display text-lg" href="{{ e.url }}">{{ e.name }}</a>
+        <p class="meta lbl mt-0.5">{% for cid in e.calendars %}<a class="kicker" href="{{ calendar_url(by_id[cid]) }}">{{ by_id[cid].title }}</a>{% endfor %}</p>
+        {% if e.description %}<p class="text-sm mt-1">{{ e.description }}</p>{% endif %}
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="hint">{% if followed_calendars %}{{ t('Nothing in your calendars today.') }} <a class="link" href="/{{ key }}">{{ t('See everything on {label}.', label=today.label) }}</a>{% else %}{{ t('Follow a calendar below and its events show up here every day.') }}{% endif %}</p>
+  {% endif %}
+</section>
+
+<section class="mt-10" aria-labelledby="following">
+  <header class="section-head">
+    <h2 class="section-title" id="following">{{ t('Calendars you follow') }}</h2>
+    <a class="more lbl mt-0" href="/calendars">{{ t('All calendars') }} →</a>
+  </header>
+  {% if followed_calendars %}
+  <ul class="following">
+    {% for c in followed_calendars %}
+    <li>{{ emoji_img(c.emoji, 'flat', 'emoji-flat') if c.emoji }}<a class="hl" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a>{{ follow_button(c, true) }}</li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="hint">{{ t('None yet.') }}</p>{% endif %}
+  {% if choices %}
+  <form method="post" action="/mytoday/subscribe" class="flex flex-wrap gap-2 items-center mt-4">
+    {{ csrf_input | safe }}
+    <select name="calendar_id" class="select select-sm max-w-xs" aria-label="{{ t('Calendar') }}">
+      {% for c in choices %}<option value="{{ c.id }}">{{ c.title }}{{ (' ' ~ t('(mine)')) if c.owner_id == user.id }}</option>{% endfor %}
+    </select>
+    <button class="btn btn-sm btn-primary">{{ t('Follow') }}</button>
+  </form>
+  {% endif %}
+  {% set json_url %}<code>{{ base_url }}/mytoday.json</code>{% endset %}{% set devices_link %}<a class="link" href="/my/watches">{{ t('linked devices') }}</a>{% endset %}
+  <p class="hint mt-3">{{ th('Every calendar has a Follow button too. A linked phone or watch reads this list as JSON from {url} ({link}).', url=json_url, link=devices_link) }}</p>
+</section>
+
+<div class="notices notices-2 mt-10">
   <a class="ad notice" href="/events/new?date={{ new_event_key }}">
     <figure class="photo"><div class="plate">{{ emoji_img('✍', 'press') }}</div></figure>
     <strong>{{ t('Add an event') }}</strong>

@@ -36,7 +36,7 @@
         <a href="/"{% if path == '/' %} aria-current="page"{% endif %}>{{ t('Today') }}</a>
         <a href="/events"{% if path.startswith('/events') %} aria-current="page"{% endif %}>{{ t('Events') }}</a>
         <a href="/calendars"{% if path.startswith('/calendar') %} aria-current="page"{% endif %}>{{ t('Calendars') }}</a>
-        {% if user %}<a href="/my/calendars"{% if path.startswith('/my') %} aria-current="page"{% endif %}>{{ t('Mine') }}</a>{% endif %}
+        {% if user %}<a href="/my"{% if path.startswith('/my') %} aria-current="page"{% endif %}>{{ t('Mine') }}</a>{% endif %}
         {% if is_admin %}<a href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
       </nav>
       <div class="date">{% block dateline %}<a href="{{ dateline_href or '/' }}">{{ long_date(dateline_day) }}</a>{% endblock %}</div>
@@ -60,8 +60,8 @@
           </div>
           <ul tabindex="0" class="dropdown-content menu w-60">
             <li class="menu-title truncate">@{{ user.acct }}</li>
-            <li><a href="/mytoday">{{ t('My today') }}</a></li>
-            <li><a href="/my/calendars">{{ t('My calendars') }}</a></li>
+            <li><a href="/my#today">{{ t('My today') }}</a></li>
+            <li><a href="/my#my-cals">{{ t('My calendars') }}</a></li>
             <li><a href="/my/translations">{{ t('My translations') }}</a></li>
             <li><a rel="nofollow" href="/events?tab=mine">{{ t('My events') }}</a></li>
             <li><a href="/user/{{ user.acct }}">{{ t('My public page') }}</a></li>

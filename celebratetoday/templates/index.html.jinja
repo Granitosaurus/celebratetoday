@@ -125,7 +125,7 @@
           {{ t('Submit an event to the shared library. Once an admin has checked it, everyone can find it, like it and put it in their calendars.') }}
           <span class="owner"><span></span><span class="go">{{ t('New event →') }}</span></span>
         </a>
-        <a class="ad notice" href="/my/calendars#new-calendar">
+        <a class="ad notice" href="/my#new-calendar">
           <figure class="photo"><div class="plate">{{ emoji_img('🗓', 'press') }}</div></figure>
           <strong>{{ t('Build A Calendar') }}</strong>
           {{ t('Pick events into a calendar: keep it private, share it by link, or list it for others. Fetch it as JSON, or load it on your Pebble watch.') }}
@@ -134,7 +134,7 @@
       </div>
       <p class="flex flex-wrap gap-3">
         <a class="btn btn-primary" href="/events/new?date={{ today_key }}">{{ t('Add an event') }}</a>
-        <a class="btn" href="/my/calendars">{{ t('Create a calendar') }}</a>
+        <a class="btn" href="/my#new-calendar">{{ t('Create a calendar') }}</a>
         {% if not user %}<a class="btn" href="/auth/login?next=/">{{ t('Log in to start') }}</a>{% endif %}
       </p>
     </div>

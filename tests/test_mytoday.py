@@ -33,8 +33,12 @@ def linked_token(client, user) -> str:
 
 
 def test_mytoday_needs_login(client):
-    r = client.get("/mytoday", follow_redirects=False)
+    r = client.get("/my", follow_redirects=False)
     assert r.status_code in (302, 303, 401)
+    # the old addresses moved into /my
+    r = client.get("/mytoday?day=07-20", follow_redirects=False)
+    assert r.status_code == 301 and r.headers["location"] == "/my?day=07-20#today"
+    assert client.get("/my/calendars", follow_redirects=False).headers["location"] == "/my#my-cals"
     assert client.get("/mytoday.json").status_code == 401
 
 

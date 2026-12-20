@@ -396,8 +396,14 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .wall-marks img { width: 1.1rem; height: 1.1rem; }
 }
 
-/* Your desk (/my/calendars): ledgers of what you sent in. */
-.notices-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-top: 0.4rem; }
+/* /my: today from the calendars you follow, the follow list, then ledgers of what you made. */
+.my-today { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
+.my-today li { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+@media (max-width: 760px) { .my-today { grid-template-columns: minmax(0, 1fr); } }
+.following { list-style: none; margin: 0; padding: 0; columns: 2 20rem; column-gap: 2.5rem; }
+.following li { break-inside: avoid; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
+.following li > .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.notices-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-top: 2.6rem; }
 @media (max-width: 620px) { .notices-2 { grid-template-columns: minmax(0, 1fr); } }
 .ledger-wrap { overflow-x: auto; }
 .ledger { width: 100%; border-collapse: collapse; font-size: 0.97rem; }

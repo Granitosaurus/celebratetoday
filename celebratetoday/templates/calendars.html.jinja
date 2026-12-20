@@ -5,13 +5,13 @@
 <span>{{ tn('{n} calendar', '{n} calendars', site_counts.calendars, n=num(site_counts.calendars)) }}</span>
 <span>{{ t('Copy one and make it yours') }}</span>
 {% endblock %}
-{% block dateline %}<small>{{ t('Section') }}</small>{{ t('Calendars') }}{% endblock %}
+{% block dateline %}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-5">
   <h1 class="font-display text-3xl flex-1">{{ t('Calendars') }}</h1>
   <form method="get"><select name="sort" class="select select-sm" data-autosubmit aria-label="{{ t('Sort') }}">
     {% for k, n in [('likes',t('Most liked')),('newest',t('Newest')),('events',t('Most events'))] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}</select></form>
-  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/my/calendars">{{ t('Make your own') }}</a>{% endif %}
+  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/my#new-calendar">{{ t('Make your own') }}</a>{% endif %}
 </header>
 <p class="text-sm text-base-content/70 mb-5">{{ t('A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.') }}</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
