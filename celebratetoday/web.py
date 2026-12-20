@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import time
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlencode
 
 from litestar import Request
 from litestar.connection import ASGIConnection
@@ -12,8 +14,16 @@ from litestar.handlers.base import BaseRouteHandler
 from litestar.middleware.rate_limit import RateLimitConfig
 from litestar.response import Template
 
-from . import db, services
-from .config import REPO_URL, SITE_NAME, SOCIAL_HANDLE, SOCIAL_URL, SOURCE_LANG, settings
+from . import db, i18n, services
+from .config import (
+    LANGUAGES,
+    REPO_URL,
+    SITE_NAME,
+    SOCIAL_HANDLE,
+    SOCIAL_URL,
+    SOURCE_LANG,
+    settings,
+)
 
 
 def client_ip(request: Request) -> str:
@@ -88,16 +98,80 @@ def _asset_version() -> str:
     return f"{settings.version}-{newest // 10**9:x}"
 
 
+LANG_CACHE_SECONDS = 300
+_lang_cache: dict[str, tuple[float, set[str]]] = {}
+
+
+def translated_langs() -> set[str]:
+    """`services.translated_langs`, re-read every few minutes (per database, for tests)."""
+    key = str(settings.data_dir)
+    hit = _lang_cache.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < LANG_CACHE_SECONDS:
+        return hit[1]
+    with db.read() as conn:
+        langs = services.translated_langs(conn)
+    _lang_cache.clear()
+    _lang_cache[key] = (now, langs)
+    return langs
+
+
+def clear_lang_cache() -> None:
+    _lang_cache.clear()
+
+
+def _language_context(request: Request, context: dict[str, Any]) -> dict[str, Any]:
+    """The footer picker, and for pages with translated content (handlers pass
+    `content_lang`) the canonical URL, hreflang alternates and indexing.
+
+    A page in language X has its canonical URL under /X/ (English: no prefix). hreflang
+    lists English, x-default (both the plain URL) and each language that has any shown
+    translation; a language without one yet is the English page again, so its URLs stay
+    `noindex` and out of hreflang until the batch fills it."""
+    path = request.url.path
+    user = context.get("user")
+    choice = (user or {}).get("lang") or request.cookies.get(i18n.LANG_COOKIE)
+    query = [(k, v) for k, v in request.query_params.multi_items() if k != "lang"]
+    auto = i18n.parse_accept_language(request.headers.get("accept-language")) or SOURCE_LANG
+    extra: dict[str, Any] = {
+        "picker_languages": [(code, name) for code, (name, _) in LANGUAGES.items()],
+        "lang_choice": i18n.normalize_lang(choice) or "",
+        "lang_auto_name": LANGUAGES[auto][0],
+        "lang_next": path + (f"?{urlencode(query)}" if query else ""),
+        "canonical_path": path,
+        "alternates": [],
+        "headers": {},
+    }
+    if "content_lang" not in context:
+        return extra
+    lang = context["content_lang"]
+    extra["canonical_path"] = i18n.lang_path(lang, path)
+    if i18n.explicit_lang(request) is None:
+        # the plain URL's language comes from the account, the cookie or Accept-Language
+        extra["headers"]["vary"] = "Accept-Language, Cookie"
+    shown = translated_langs()
+    if lang != SOURCE_LANG and lang not in shown:
+        context["noindex"] = True
+    if shown and not context.get("noindex"):
+        base = settings.base_url
+        extra["alternates"] = (
+            [(SOURCE_LANG, base + path)]
+            + [(code, base + i18n.lang_path(code, path)) for code in LANGUAGES if code in shown]
+            + [("x-default", base + path)]
+        )
+    return extra
+
+
 def render(request: Request, template: str, status_code: int = 200, **context: Any) -> Template:
     flashes = request.session.pop("flash", []) if "session" in request.scope else []
     context.setdefault("user", None)
-    # Translated content (`?lang=`) duplicates the English page, so keep it out of search
-    # engines until language URLs with hreflang exist.
-    if context.setdefault("content_lang", SOURCE_LANG) != SOURCE_LANG:
-        context["noindex"] = True
+    lang_context = _language_context(request, context)
+    headers = lang_context.pop("headers")
+    context.setdefault("content_lang", SOURCE_LANG)
     return Template(
         template,
         status_code=status_code,
+        headers=headers or None,
         context={
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
@@ -108,6 +182,8 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             "flashes": flashes,
             "is_admin": services.is_admin(context.get("user")),
             "path": request.url.path,
+            "url_lang": i18n.url_lang(request),
+            **lang_context,
             **context,
         },
     )

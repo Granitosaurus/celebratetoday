@@ -101,7 +101,7 @@ def calendar_export(
         if not services.can_view_calendar(c, user):
             raise NotFoundException()
         payload = services.export_payload(
-            conn, c, year=year, full=bool(full), lang=i18n.request_lang(request)
+            conn, c, year=year, full=bool(full), lang=i18n.request_lang(request, user)
         )
     if user and user.get("link_id"):
         with db.connect() as conn:
@@ -115,6 +115,8 @@ def calendar_export(
         "cache-control": "public, max-age=300" if shared else "private, no-store",
         "access-control-allow-origin": "*" if shared else "null",
     }
+    if i18n.explicit_lang(request) is None:
+        headers["vary"] = "Accept-Language, Cookie"  # the language came from the request
     if request.headers.get("if-none-match") == etag:
         return Response(None, status_code=304, headers=headers)
     return Response(body, media_type="application/json", headers=headers)
@@ -184,7 +186,7 @@ def _today_response(
             found = [(official["id"], official)] if official else []
         shown = [c for _, c in found if visible(c)]
         missing = [i for i, c in found if not visible(c)]
-        payload = services.today_payload(conn, shown, day, i18n.request_lang(request))
+        payload = services.today_payload(conn, shown, day, i18n.request_lang(request, user))
     if user and user.get("link_id"):
         with db.connect() as conn:
             services.touch_watch_link(conn, user["link_id"])
@@ -197,6 +199,8 @@ def _today_response(
         headers |= {"cache-control": "private, no-store", "access-control-allow-origin": "null"}
     else:
         headers |= {"cache-control": "public, max-age=300", "access-control-allow-origin": "*"}
+    if i18n.explicit_lang(request) is None:
+        headers["vary"] = "Accept-Language, Cookie"  # the language came from the request
     if request.headers.get("if-none-match") == etag:
         return Response(None, status_code=304, headers=headers)
     return Response(body, media_type="application/json", headers=headers)

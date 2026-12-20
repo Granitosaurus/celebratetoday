@@ -21,7 +21,7 @@ from litestar.static_files import create_static_files_router
 from litestar.template.config import TemplateConfig
 from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import db, services, webstats
+from . import db, i18n, services, webstats
 from .config import settings
 from .routes import admin, api, auth, meta, pages, translations
 from .web import current_user, render
@@ -242,4 +242,5 @@ def create_app() -> Litestar:
 
 
 app = create_app()
+i18n.install_url_prefix(app)  # /lt/... pages; before webstats, which counts the URL as sent
 webstats.install(app, stats)  # counts everything, including 404s and 429s
