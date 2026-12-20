@@ -3024,6 +3024,57 @@ def access_token_needs_touch(viewer: dict) -> bool:
     return last is None or db.now() - last >= TOKEN_TOUCH_EVERY
 
 
+def token_actor(conn: sqlite3.Connection, viewer: dict) -> tuple[dict, bool]:
+    """Who a token's write acts as, and whether it is trusted. A trusted token (only an
+    admin's, and only while they stay admin) acts as its owner, the admin; any other token
+    acts as its viewer, which is never an admin."""
+    if viewer.get("trust") == "trusted":
+        owner = get_user(conn, viewer["id"])
+        if is_admin(owner) and not owner["banned"]:
+            return {**owner, "token_id": viewer.get("token_id"), "trust": "trusted"}, True
+    return viewer, False
+
+
+def propose_event(conn: sqlite3.Connection, viewer: dict, data: dict) -> dict:
+    """A new event from a token, submitted to the public library: it waits in the admin
+    review queue, or joins the library at once from a trusted token. The event is the token
+    owner's, like one they made on the site."""
+    actor, trusted = token_actor(conn, viewer)
+    e = create_event(conn, actor, data)
+    e = submit_event(conn, actor, e["id"])
+    if trusted:
+        e = review_event(conn, actor, e["id"], True)
+    return e
+
+
+def shown_translations(conn: sqlite3.Connection, kind: str, target_id: int) -> dict:
+    """{lang: {field: {"text", "status"}}} with the text each language shows now: approved
+    beats machine."""
+    column = "event_id" if kind == "event" else "calendar_id"
+    out: dict[str, dict] = {}
+    for t in conn.execute(
+        f"SELECT lang, field, text, status FROM translations WHERE {column} = ?"
+        f" AND status IN ('approved', 'machine') ORDER BY lang, field",
+        (target_id,),
+    ):
+        have = out.setdefault(t["lang"], {}).get(t["field"])
+        if have is None or t["status"] == "approved":
+            out[t["lang"]][t["field"]] = {"text": t["text"], "status": t["status"]}
+    return out
+
+
+def approved_event_ids(conn: sqlite3.Connection, ids: list[int], lang: str) -> set[int]:
+    """Of these events, the ones whose name has an approved translation in `lang`."""
+    return {
+        r["event_id"]
+        for r in conn.execute(
+            "SELECT DISTINCT event_id FROM translations WHERE lang = ? AND field = 'name'"
+            " AND status = 'approved' AND event_id IN (SELECT value FROM json_each(?))",
+            (lang, json.dumps(ids)),
+        )
+    }
+
+
 def touch_access_token(conn: sqlite3.Connection, token_id: int) -> None:
     conn.execute(
         "UPDATE access_tokens SET last_used_at = ? WHERE id = ?", (db.iso(db.now()), token_id)

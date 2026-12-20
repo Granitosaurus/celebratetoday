@@ -650,9 +650,9 @@ lighting effect.
 
 Personal access tokens (`access_tokens`, hash only, `ctp_` prefix so they can't be mixed up
 with watch tokens) authenticate `/api/v1/*` and `/mcp`. A token's viewer is never an admin;
-`trust` is `trusted` only for an admin's token and only while they stay admin, and is read
-by nothing yet: the propose tools will use it (trusted: approve on the spot; standard: into
-the review queue). The rate limit is per token per minute, in memory (`TokenRateLimiter`;
+`trust` is `trusted` only for an admin's token and only while they stay admin: its proposals
+are approved on the spot (`auto_approves_translation`; `token_actor` makes a trusted
+token's new event act as the admin), every other token's land in the normal review queues. The rate limit is per token per minute, in memory (`TokenRateLimiter`;
 fine because `ct serve` is always one worker). `last_used_at` is written at most every 5
 minutes so reads don't take the write lock each time.
 
@@ -666,9 +666,12 @@ so the `tool()` helper passes it as the route `description`. `/api/v1` and `/mcp
 errors (`json_error`), not the login redirect, and are excluded from CSRF (bearer only, and
 litestar-mcp rejects cross-origin `Origin` headers on `/mcp`).
 
-Propose tools (translation, new event, fact fix) wait for the translations table and the
-review queue: they will be `POST` routes here with `mcp_tool=`, writing `proposed` rows tagged
-with `token_id`, auto-approved when `trust == "trusted"`.
+Propose tools are `POST` routes with `mcp_tool=` and a dataclass body, which litestar-mcp
+exposes as one `data` object argument. `propose_translation` calls the same
+`services.propose_translation` as the web form (rows tagged `token_id`, `origin='api'`, the
+same daily and open-proposal limits); `propose_event` creates the owner's event and submits
+it to the library. Not built yet: fact fixes to existing events, which need an edit-suggestion
+queue (see Follow-ups).
 
 ## Pebble watch linking
 
