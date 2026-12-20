@@ -437,8 +437,10 @@ lighting effect.
   description. Each other section is a named site calendar, themed, never picked dynamically:
   `FRONT_FEATURES` ("Of the day"), `FRONT_SKY` (sky box, plus the moon from `dates.moon`),
   `FRONT_NAME_DAYS` by interface language. A missing calendar leaves its section out.
-- Not yet redrawn: day, event, calendar, month, /events and the forms. They use the new
-  components but their old layouts (and the system emoji font in a few places).
+- **Redrawn**: front page, day (`services.group_day`: stories, then a section per calendar,
+  name days by country), event (article + side column), calendar (listings), month (wall
+  calendar, `services.month_stories`). **Not yet**: /events, /calendars, the forms, the "my"
+  pages, login/about/admin: new components, old layouts.
 
 ## Follow-ups
 
