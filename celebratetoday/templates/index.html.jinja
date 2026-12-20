@@ -52,9 +52,9 @@
           <span class="lbl">{{ t('Name days') }}</span>
           {% if name_days | length > 1 %}
           <nav class="names-nav" aria-label="{{ t('Name days by country') }}">
-            <a class="names-arrow" href="?names={{ prev.country }}#name-days" data-names-go="{{ prev.country }}" aria-label="{{ country_name(prev.country, countries.get(prev.country, "")) }}" title="{{ country_name(prev.country, countries.get(prev.country, "")) }}">‹</a>
+            <a class="names-arrow" href="?{{ ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key }}names={{ prev.country }}#name-days" data-names-go="{{ prev.country }}" aria-label="{{ country_name(prev.country, countries.get(prev.country, "")) }}" title="{{ country_name(prev.country, countries.get(prev.country, "")) }}">‹</a>
             <span class="lbl kicker">{{ country_name(nd.country, countries.get(nd.country, "")) }}</span>
-            <a class="names-arrow" href="?names={{ next.country }}#name-days" data-names-go="{{ next.country }}" aria-label="{{ country_name(next.country, countries.get(next.country, "")) }}" title="{{ country_name(next.country, countries.get(next.country, "")) }}">›</a>
+            <a class="names-arrow" href="?{{ ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key }}names={{ next.country }}#name-days" data-names-go="{{ next.country }}" aria-label="{{ country_name(next.country, countries.get(next.country, "")) }}" title="{{ country_name(next.country, countries.get(next.country, "")) }}">›</a>
           </nav>
           {% else %}<span class="lbl kicker">{{ country_name(nd.country, countries.get(nd.country, "")) }}</span>{% endif %}
         </div>

@@ -344,6 +344,17 @@ def test_home_page_is_celebrate_today(client):
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
 
 
+def test_front_page_of_another_day(client):
+    make_event(name="Chess Day", emoji="♟", month=7, day=20, tags=["games"])
+    make_event(name="Pancake Day", emoji="🥞", month=7, day=21, tags=["food"])
+    page = client.get("/?date=07-21").text
+    assert ">Pancake Day</a></h2>" in page and "Chess Day" not in page
+    assert "July 21" in page  # the dateline is that day
+    assert 'data-today-key="07-21"' in page  # with ?date= app.js never swaps the day
+    # a bad date is ignored and d still works: July 20's lead (July 21 is only tomorrow's teaser)
+    assert ">Chess Day</a></h2>" in client.get("/?date=nonsense&d=07-20").text
+
+
 def test_curator_description_fills_only_empty(client):
     e = make_event()  # client fixture sets up the database
     with db.connect() as conn:

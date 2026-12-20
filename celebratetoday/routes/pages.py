@@ -12,7 +12,7 @@ from litestar.datastructures import Cookie
 from litestar.di import NamedDependency
 from litestar.enums import RequestEncodingType
 from litestar.exceptions import NotFoundException
-from litestar.params import Body, FromPath, FromQuery
+from litestar.params import Body, FromPath, FromQuery, QueryParameter
 from litestar.response import Redirect, Response, Template
 
 from .. import dates, db, i18n, services, ui
@@ -72,13 +72,18 @@ def index(
     user: NamedDependency[dict | None],
     d: FromQuery[str] = "",
     names: FromQuery[str] = "",
+    date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
-    the country whose name days to show (the arrows' links without JavaScript)."""
+    the country whose name days to show (the arrows' links without JavaScript); `date` (mm-dd)
+    shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
-    month, day = dates.parse_key(d) or (today.month, today.day)
+    scoped = dates.parse_key(date_)
+    if scoped == (2, 29) and not dates.is_leap(today.year):
+        scoped = None  # no such day this year: today's paper
+    month, day = scoped or dates.parse_key(d) or (today.month, today.day)
     try:
         shown = date(today.year, month, day)
     except ValueError:  # Feb 29 asked for in a common year
@@ -125,6 +130,7 @@ def index(
         front=True,
         dateline_day=shown,
         today_key=dates.key(month, day),
+        scoped_key=dates.key(*scoped) if scoped else "",
         label=dates.label(month, day, page_lang),
         doy=doy,
         days_left=days_in_year - doy,
