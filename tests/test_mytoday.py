@@ -136,7 +136,6 @@ def test_unknown_action_is_404(client):
     assert post(client, "/mytoday/explode", {"calendar_id": 1}).status_code == 404
 
 
-
 def test_follow_and_unfollow_through_the_api(client):
     alice, bob = make_user(), make_user("bob@example.social")
     games = make_calendar(alice, "Games", "unlisted", [make_event()])

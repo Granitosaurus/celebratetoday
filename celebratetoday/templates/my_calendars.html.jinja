@@ -1,22 +1,95 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import calendar_card, calendar_badge, visibility_picker, emoji_field with context %}
-{% block title %}{{ t('My calendars') }} · {{ site_name }}{% endblock %}
+{% from "_macros.html.jinja" import calendar_badge, status_badge, visibility_picker, emoji_field with context %}
+{% block title %}{{ t('Mine') }} · {{ site_name }}{% endblock %}
+{% block ears %}
+<span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }} · {{ tn('{n} calendar', '{n} calendars', calendars | length, n=num(calendars | length)) }}</span>
+<span>{% if in_review %}{{ tn('{n} in review', '{n} in review', in_review) }}{% else %}@{{ user.acct }}{% endif %}</span>
+{% endblock %}
+{% block dateline %}<small>{{ t('Section') }}</small>{{ t('Mine') }}{% endblock %}
 {% block content %}
-<header class="flex items-center gap-3 mb-5"><h1 class="font-display text-3xl flex-1">{{ t('My calendars') }}</h1><a class="link text-sm" href="/my/watches">{{ t('Linked devices') }}</a></header>
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
-  {% for c in calendars %}<div class="space-y-1">{{ calendar_card(c, covers) }}<div class="px-1">{{ calendar_badge(c) }}</div></div>{% else %}
-  {% set link %}<a class="link" href="/events">{{ t('library') }}</a>{% endset %}<p class="text-base-content/70 sm:col-span-2">{{ th('None yet. Make one below, then add events from the {link}.', link=link) }}</p>{% endfor %}
+{# Your desk: what you sent in and where each piece stands, plus the two ways to add more. #}
+<div class="notices notices-2">
+  <a class="ad notice" href="/events/new?date={{ new_event_key }}">
+    <figure class="photo"><div class="plate">{{ emoji_img('✍', 'press') }}</div></figure>
+    <strong>{{ t('Add an event') }}</strong>
+    {{ t("Add a day with its own key emoji, a date and a few tags. Events start private: they're yours alone until you decide otherwise.") }}
+    <span class="owner"><span></span><span class="go">{{ t('New event →') }}</span></span>
+  </a>
+  <a class="ad notice" href="#new-calendar">
+    <figure class="photo"><div class="plate">{{ emoji_img('🗓', 'press') }}</div></figure>
+    <strong>{{ t('Build a calendar') }}</strong>
+    {{ t('Pick events into a calendar: keep it private, share it by link, or list it for others. Fetch it as JSON, or load it on your Pebble watch.') }}
+    <span class="owner"><span></span><span class="go">{{ t('New calendar →') }}</span></span>
+  </a>
 </div>
-<form method="post" action="/my/calendars" id="new-calendar" class="panel p-5 max-w-xl space-y-4">
+
+<section class="mt-10" aria-labelledby="my-events">
+  <header class="section-head">
+    <h2 class="section-title" id="my-events">{{ t('Your events') }}</h2>
+    <a class="more lbl mt-0" rel="nofollow" href="/events?tab=mine">{{ t('In the library →') }}</a>
+  </header>
+  {% if events %}
+  <div class="ledger-wrap">
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ t('Event') }}</th><th scope="col">{{ t('Date') }}</th><th scope="col">{{ t('Status') }}</th><th scope="col"><span class="sr-only">{{ t('Actions') }}</span></th></tr></thead>
+    <tbody>
+    {% for e in events %}
+    <tr>
+      <td><span class="ledger-name">{{ emoji_img(e.emoji, 'flat', 'emoji-flat') if e.emoji }}<a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></span>
+        {% if e.status == 'rejected' and e.review_note %}<span class="ledger-note">{{ t('Not accepted into the library: {note}', note=e.review_note) }}</span>{% endif %}</td>
+      <td class="lbl muted"><a href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% if e.year %} {{ e.year }}{% endif %}</td>
+      <td>{% if e.status == 'public' and not e.hidden %}<span class="badge badge-success badge-sm">{{ t('public') }}</span>{% else %}{{ status_badge(e) }}{% endif %}</td>
+      <td class="ledger-actions">
+        <a class="btn btn-xs" href="{{ event_url(e) }}/edit">{{ t('Edit') }}</a>
+        {% if e.status in ('private', 'rejected') and not e.hidden %}<form method="post" action="{{ event_url(e) }}/submit">{{ csrf_input | safe }}<button class="btn btn-xs btn-primary">{{ t('Submit to the library') }}</button></form>{% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="hint">{{ t('No events yet. Add your first one above.') }}</p>
+  {% endif %}
+</section>
+
+<section class="mt-10" aria-labelledby="my-cals">
+  <header class="section-head">
+    <h2 class="section-title" id="my-cals">{{ t('Your calendars') }}</h2>
+    <a class="more lbl mt-0" href="/my/watches">{{ t('Linked devices') }} →</a>
+  </header>
+  {% if calendars %}
+  <div class="ledger-wrap">
+  <table class="ledger">
+    <thead><tr><th scope="col">{{ t('Calendar') }}</th><th scope="col">{{ t('Events') }}</th><th scope="col">{{ t('Status') }}</th><th scope="col"><span class="sr-only">{{ t('Actions') }}</span></th></tr></thead>
+    <tbody>
+    {% for c in calendars %}
+    <tr>
+      <td><span class="ledger-name">{{ emoji_img(c.emoji, 'flat', 'emoji-flat') if c.emoji }}<a class="hl" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></span>
+        {% if c.listing == 'rejected' and c.listing_note %}<span class="ledger-note">“{{ c.listing_note }}”</span>{% endif %}</td>
+      <td class="lbl muted">{{ num(c.event_count) }}</td>
+      <td>{{ calendar_badge(c) }}</td>
+      <td class="ledger-actions"><a class="btn btn-xs" href="{{ calendar_url(c) }}/edit">{{ t('Edit') }}</a></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  {% set link %}<a class="link" href="/events">{{ t('library') }}</a>{% endset %}<p class="hint">{{ th('None yet. Make one below, then add events from the {link}.', link=link) }}</p>
+  {% endif %}
+</section>
+
+<form method="post" action="/my/calendars" id="new-calendar" class="box mt-10 max-w-xl space-y-4">
   {{ csrf_input | safe }}
-  <h2 class="font-display text-2xl">{{ t('New calendar') }}</h2>
+  <h2 class="section-title">{{ t('New calendar') }}</h2>
   <label class="floating-label"><span>{{ t('Title') }}</span><input name="title" class="input w-full" required maxlength="60" placeholder="{{ t('Food days') }}" /></label>
   {{ emoji_field('', required=false) }}
   <label class="floating-label"><span>{{ t('About it (optional)') }}</span><textarea name="blurb" class="textarea w-full" rows="2" maxlength="500"></textarea></label>
-  <fieldset class="space-y-1"><legend class="text-sm font-semibold mb-1">{{ t('Start from') }}</legend>
-    <label class="text-sm flex items-center gap-2"><input type="radio" name="start" value="" class="radio radio-sm" checked /> {{ t('Empty') }}</label>
-    <label class="text-sm flex items-center gap-2"><input type="radio" name="start" value="official" class="radio radio-sm" /> {{ t('A copy of the Official calendar') }}</label></fieldset>
+  <fieldset class="space-y-1"><legend class="fieldset-legend mb-1">{{ t('Start from') }}</legend>
+    <label class="flex items-center gap-2"><input type="radio" name="start" value="" class="radio radio-sm" checked /> {{ t('Empty') }}</label>
+    <label class="flex items-center gap-2"><input type="radio" name="start" value="official" class="radio radio-sm" /> {{ t('A copy of the Official calendar') }}</label></fieldset>
   {{ visibility_picker('private') }}
-  <button class="btn btn-primary btn-pop">{{ t('Create') }}</button>
+  <button class="btn btn-primary">{{ t('Create') }}</button>
 </form>
 {% endblock %}

@@ -2475,3 +2475,17 @@ def site_counts(conn: sqlite3.Connection) -> dict[str, int]:
     ).fetchone()["n"]
     tags = sum(1 for n in tag_counts(conn).values() if n)
     return {"events": events, "calendars": calendars, "tags": tags}
+
+
+# Order of a person's own events on /my/calendars: what needs their attention first.
+SUBMISSION_ORDER = {"rejected": 0, "pending": 1, "private": 2, "public": 3}
+
+
+def user_events(conn: sqlite3.Connection, user_id: int) -> list[dict]:
+    """Everything a person added, with its review state: declined first (it says why), then in
+    review, private, public; taken-down ones last."""
+    rows = conn.execute(
+        EVENT_SELECT + " WHERE e.owner_id = ? ORDER BY e.month, e.day, e.name COLLATE NOCASE",
+        (user_id,),
+    ).fetchall()
+    return sorted(rows, key=lambda e: (bool(e["hidden"]), SUBMISSION_ORDER.get(e["status"], 9)))

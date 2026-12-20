@@ -700,12 +700,18 @@ def mytoday_subscribe(
 
 @get("/my/calendars", guards=[require_login], sync_to_thread=True)
 def my_calendars(request: Request, user: NamedDependency[dict | None]) -> Template:
+    """Everything the person submitted, events and calendars, each with where it stands, and
+    the two ways to add more."""
     with db.read() as conn:
         rows = services.user_calendars(conn, user["id"])
-        covers = services.cover_events(conn, [c["id"] for c in rows])
+        events = services.user_events(conn, user["id"])
+    in_review = sum(1 for e in events if e["status"] == "pending") + sum(
+        1 for c in rows if c["is_public"] and c["listing"] == "pending"
+    )
     return render(
-        request, "my_calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        visibility="private",
+        request, "my_calendars.html.jinja", user=user, calendars=rows, events=events,
+        in_review=in_review, visibility="private", today_key=None,
+        new_event_key=dates.key(dates.today().month, dates.today().day),
     )  # fmt: skip
 
 
