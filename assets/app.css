@@ -238,9 +238,20 @@ span.emoji-mark { font-size: 2rem; line-height: 2.75rem; text-align: center; }
 .clip-form select { font-family: var(--font-label); font-size: 0.75rem; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--rule); max-width: 11rem; padding: 0.1rem 0; }
 .clipped .clip { border-bottom-color: transparent; color: var(--color-press-blue); }
 
-/* Like: "♡ 12". */
-.like { font-family: var(--font-label); font-size: 0.75rem; font-weight: 700; background: none; border: 0; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: none; font-variant-numeric: tabular-nums; display: inline-flex; gap: 0.25rem; }
-.like:hover, .like[aria-pressed="true"] { color: var(--color-error); }
+/* Like: a real button, "♡ 12", that fills red once liked. Big enough to hit on a phone. */
+.like {
+  display: inline-flex; align-items: center; gap: 0.35rem; flex: none; min-height: 2rem; padding: 0.15rem 0.7rem 0.15rem 0.55rem;
+  font-family: var(--font-label); font-size: 0.8rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1;
+  color: var(--color-ink); background: var(--color-paper-fresh); border: 1.5px solid color-mix(in srgb, var(--color-ink) 45%, transparent);
+  border-radius: 999px; cursor: pointer; text-decoration: none;
+}
+.like [data-like-heart], .like > span:first-child { font-size: 1.05rem; color: var(--color-error); }
+.like:hover { border-color: var(--color-error); background: color-mix(in srgb, var(--color-error) 8%, var(--color-paper-fresh)); }
+.like[aria-pressed="true"] { background: var(--color-error); border-color: var(--color-error); color: var(--color-paper-fresh); }
+.like[aria-pressed="true"] [data-like-heart] { color: var(--color-paper-fresh); }
+span.like { cursor: default; }
+@media (prefers-reduced-motion: no-preference) { .like[aria-pressed="true"] [data-like-heart] { animation: like-pop 0.3s ease-out; } }
+@keyframes like-pop { 50% { transform: scale(1.35); } }
 
 /* Classified ads: whole-card links to calendars. */
 .classifieds { columns: 2 16rem; column-gap: 1.2rem; column-rule: 1px solid var(--rule); }
@@ -412,9 +423,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .month-name { margin-bottom: 0.25rem; }
 .month-heads, .month-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
 .month-heads { text-align: center; font-family: var(--font-label); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); margin-bottom: 2px; }
-.month-days { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
-.month-days > * { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-.month-days > span { background: color-mix(in srgb, var(--color-ink) 85%, transparent); }
+/* Each day draws its own hairline, so the blanks before the 1st are just empty paper. */
+.month-days > .cal-day { outline: 1px solid var(--rule); outline-offset: -0.5px; }
 .cal-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-family: var(--font-label); font-size: 0.68rem; line-height: 1; text-decoration: none; color: var(--color-ink-soft); opacity: 0.45; }
 .cal-day.has { opacity: 1; color: var(--color-ink); }
 .cal-day:hover { opacity: 1; background: color-mix(in srgb, var(--color-marker) 55%, transparent); }

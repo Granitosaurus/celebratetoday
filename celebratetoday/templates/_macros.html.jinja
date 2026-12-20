@@ -33,9 +33,10 @@
   <div class="min-w-0 flex-1">
     <div class="flex items-start justify-between gap-3">
       <h3><a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></h3>
-      {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}{% if cal %}<a class="event-cal" href="{{ calendar_url(cal) }}" title="{{ cal.title }}"{{ lang_attrs(cal, 'title') }}>{{ cal.title }}</a>{% endif %}
+      {{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}
     </div>
     <div class="meta mt-1 text-xs">
+      {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}{% if cal %}<a class="event-cal" href="{{ calendar_url(cal) }}" title="{{ cal.title }}"{{ lang_attrs(cal, 'title') }}>{{ cal.title }}</a>{% endif %}
       {% if show_date %}<a class="link lbl" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% endif %}
       <span class="badge badge-ghost badge-sm" title="{{ country_name(e.scope, countries[e.scope] if countries else '') }}">{{ e.scope }}</span>
       {% if e.year %}<span class="badge badge-ghost badge-sm">{{ t('{year} only', year=e.year) }}</span>{% endif %}
@@ -45,7 +46,6 @@
     {% if e.description %}<p class="mt-1.5"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
     <div class="byline">
       {{ clip(e, my_calendars, in_calendar, user) }}
-      {{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}
     </div>
   </div>
 </article>
