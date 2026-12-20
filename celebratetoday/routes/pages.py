@@ -37,14 +37,16 @@ def _year(value: int | None) -> int:
     return value if value and 2000 <= value <= 2100 else dates.today().year
 
 
-def _decorate(conn, user, events: list[dict]) -> dict:
-    """Context every event list needs: which ones the viewer liked, and their calendars."""
+def _decorate(conn, user, events: list[dict], lang: str) -> dict:
+    """Context every event list needs: which ones the viewer liked, their calendars, and the
+    public calendar each card names in its corner."""
     ids = [e["id"] for e in events]
     mine = services.user_calendars(conn, user["id"]) if user else []
     return {
         "liked": services.liked_event_ids(conn, user, ids),
         "my_calendars": mine,
         "in_calendar": services.calendar_event_ids(conn, [c["id"] for c in mine]),
+        "event_cal": services.event_calendars(conn, ids, lang),
     }
 
 
@@ -62,7 +64,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         events = services.translate_events(
             conn, services.day_events(conn, user, month, day, today.year), lang
         )
-        ctx = _decorate(conn, user, events)
+        ctx = _decorate(conn, user, events, lang)
         calendars = services.translate_calendars(
             conn, services.listed_calendars(conn, limit=6), lang
         )
@@ -72,8 +74,21 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         covers = services.cover_events(
             conn, [c["id"] for c in [*calendars, *([official] if official else [])]]
         )
-        counts = services.counts_by_date(conn, user, month=month, year=today.year)
-        total = services.list_events(conn, user, limit=1)[1]
+        # Last month, this month, next month (the year turns over in January and December).
+        counts: dict[tuple[int, int], int] = {}
+        months = []
+        for step in (-1, 0, 1):
+            n = (month - 1 + step) % 12 + 1
+            y = today.year + (month - 1 + step) // 12
+            counts |= services.counts_by_date(conn, user, month=n, year=y)
+            months.append(
+                (
+                    n,
+                    dates.month_name(n, ui.page_lang(lang, "index.html.jinja")),
+                    range(1, dates.DAYS_IN_MONTH[n - 1] + 1),
+                    calendar.monthrange(y, n)[0],
+                )
+            )
     return render(
         request,
         "index.html.jinja",
@@ -86,11 +101,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         covers=covers,
         official=official,
         counts=counts,
-        total=total,
-        month=month,
-        month_name=dates.month_name(month, ui.page_lang(lang, "index.html.jinja")),
-        days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
-        lead=calendar.monthrange(today.year, month)[0],
+        months=months,
         month_names=dates.MONTH_NAMES,
         content_lang=lang,
         **ctx,
@@ -111,7 +122,7 @@ def today(
         events = services.translate_events(
             conn, services.day_events(conn, user, month, dom, now.year), lang
         )
-        ctx = _decorate(conn, user, events)
+        ctx = _decorate(conn, user, events, lang)
     return render(
         request,
         "today.html.jinja",
@@ -151,7 +162,7 @@ def day_page(
         events = services.translate_events(
             conn, services.day_events(conn, user, month, day, year), lang
         )
-        ctx = _decorate(conn, user, events)
+        ctx = _decorate(conn, user, events, lang)
     return render(
         request,
         "day.html.jinja",
@@ -241,7 +252,7 @@ def library(
             )
         services.translate_events(conn, events, lang)
         counts = services.counts_by_date(conn, user, **filters)
-        ctx = _decorate(conn, user, events)
+        ctx = _decorate(conn, user, events, lang)
         tag_counts = services.tag_counts(conn)
     # Weekday of the 1st of each month this year (Monday = 0), to lay the grids out.
     leads = [calendar.monthrange(today.year, n)[0] for n in range(1, 13)]
@@ -376,20 +387,13 @@ def event_page(
     with db.read() as conn:
         e = _event_or_404(conn, slug, user)
         services.translate_events(conn, [e], lang)
-        ctx = _decorate(conn, user, [e])
-        in_calendars = conn.execute(
-            """SELECT COUNT(*) AS n FROM calendar_events ce
-               JOIN calendars c ON c.id = ce.calendar_id
-               WHERE ce.event_id = ? AND c.is_public = 1 AND c.hidden = 0""",
-            (e["id"],),
-        ).fetchone()["n"]
+        ctx = _decorate(conn, user, [e], lang)
     return render(
         request,
         "event.html.jinja",
         user=user,
         e=e,
         can_edit=services.can_edit_event(e, user),
-        in_calendars=in_calendars,
         label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
         countries=services.COUNTRIES,
         tags=services.TAGS,

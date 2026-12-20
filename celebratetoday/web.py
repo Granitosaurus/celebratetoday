@@ -16,6 +16,7 @@ from litestar.response import Template
 
 from . import db, i18n, services, ui
 from .config import (
+    ANDROID_URL,
     LANGUAGES,
     REPO_URL,
     SITE_NAME,
@@ -221,6 +222,7 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
         context={
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
+            "android_url": ANDROID_URL,
             "social_handle": SOCIAL_HANDLE,
             "social_url": SOCIAL_URL,
             "base_url": settings.base_url,

@@ -17,7 +17,7 @@
   {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen flex flex-col bg-base-200"{% if today_key %} data-today-key="{{ today_key }}"{% endif %}{% block body_attrs %}{% endblock %}>
-  <header class="sticky top-0 z-20 bg-base-100/90 backdrop-blur border-b-2 border-base-content">
+  <header class="sticky top-0 z-20 bg-base-100/90 backdrop-blur masthead">
     <div class="mx-auto {% block nav_width %}max-w-6xl{% endblock %} flex items-center gap-2 px-3 py-2">
       <a href="/" class="flex items-center gap-2 mr-2 group">
         <img src="/static/favicon.svg" alt="" class="w-8 h-8 transition group-hover:-rotate-12" />
@@ -78,7 +78,7 @@
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="border-t-2 border-base-content bg-base-100 text-sm">
+  <footer class="masthead-foot bg-base-100 text-sm">
     <div class="mx-auto max-w-6xl px-4 py-6 space-y-5">
       <div class="flex flex-wrap gap-4 items-center justify-between">
         <div>

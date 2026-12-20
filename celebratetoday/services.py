@@ -1263,6 +1263,36 @@ def cover_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 8
     return out
 
 
+def event_calendars(conn: sqlite3.Connection, event_ids: list[int], lang: str) -> dict[int, dict]:
+    """The one public calendar to name on each event's card: the most specific listed one (the
+    fewest events, then the most liked), and the Official calendar only when it is the sole
+    home. An event can be in many calendars; a card has room for one name."""
+    if not event_ids:
+        return {}
+    rows = conn.execute(
+        CALENDAR_SELECT.replace(
+            "FROM calendars c", ", ce.event_id AS for_event FROM calendars c", 1
+        )
+        + " JOIN calendar_events ce ON ce.calendar_id = c.id"
+        + " WHERE ce.event_id IN (SELECT value FROM json_each(?))"
+        + f" AND (({LISTED_SQL}) OR (c.owner_id IS NULL AND c.is_public = 1 AND c.hidden = 0))",
+        (json.dumps(sorted(set(event_ids))),),
+    ).fetchall()
+    best: dict[int, dict] = {}
+    for r in rows:
+        rank = (
+            r["owner_id"] is None and r["slug"] == OFFICIAL_SLUG,
+            r["event_count"],
+            -r["likes"],
+            r["id"],
+        )
+        if r["for_event"] not in best or rank < best[r["for_event"]][0]:
+            best[r["for_event"]] = (rank, r)
+    unique = {r["id"]: r for _, r in best.values()}
+    translate_calendars(conn, list(unique.values()), lang)
+    return {eid: unique[r["id"]] for eid, (_, r) in best.items()}
+
+
 def export_payload(
     conn: sqlite3.Connection,
     c: dict,

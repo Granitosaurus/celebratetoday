@@ -4,8 +4,7 @@
 {% block content %}
 <header class="mb-4">
   <h1 class="font-display text-3xl">{{ today.label }} <span class="badge badge-primary align-middle">{{ t('my today') }}</span></h1>
-  {% set ev_n = tn('{n} event', '{n} events', today.events | length) %}{% set cal_n = tn('{n} calendar', '{n} calendars', subscribed | length) %}
-  <p class="text-sm text-base-content/60">{{ th('{events} from {calendars} you subscribed to', events=ev_n, calendars=cal_n) }} · <a class="link" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }}</a></p>
+  <p class="text-sm text-base-content/60">{{ t('From the calendars you subscribed to') }} · <a class="link" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }}</a></p>
 </header>
 <div class="grid xl:grid-cols-2 gap-3 mb-8">
   {% for e in today.events %}

@@ -24,6 +24,11 @@ LT = {
 }
 
 
+# A string the templates still pass through tn(): the one plural left once the pages stopped
+# printing event counts.
+UNREVIEWED = "{n} of your own events aren't in the library; an admin looks at those before listing."
+
+
 @pytest.fixture
 def ui_dir(tmp_path, monkeypatch):
     monkeypatch.setattr(ui, "UI_DIR", tmp_path)
@@ -156,7 +161,7 @@ def test_templates_extract_cleanly():
     entries, problems = ui.extract()
     assert problems == []
     keys = {e.key for e in entries}
-    assert "Log in" in keys and "{n} event || {n} events" in keys
+    assert "Log in" in keys and f"{UNREVIEWED} || {UNREVIEWED}" in keys
     assert "culture" in keys  # tag names come from services.TAGS
     assert all(e.id for e in entries) and len({e.id for e in entries}) == len(entries)
 
@@ -199,7 +204,7 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
     out = tmp_path / "todo"
     cli.ui_export(out, langs="lt")
     rows = [json.loads(line) for line in (out / "lt.jsonl").read_text().splitlines()]
-    plural = next(r for r in rows if r["source"] == "{n} event")
+    plural = next(r for r in rows if r["source"] == UNREVIEWED)
     assert plural["forms"] == ["one", "few", "many", "other"] and plural["text"] == {}
     assert next(r for r in rows if r["source"] == "Log in")["text"] == ""
 
@@ -220,7 +225,7 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "rejected lt 'Add'" in printed
     assert ui.catalog("lt")["Log in"] == "Prisijungti"
-    assert isinstance(ui.catalog("lt")["{n} event || {n} events"], dict)
+    assert isinstance(ui.catalog("lt")[f"{UNREVIEWED} || {UNREVIEWED}"], dict)
     assert "Add" not in ui.catalog("lt")
     assert len(ui.missing("lt")) < len(rows)
     # a second export only asks for what is still missing

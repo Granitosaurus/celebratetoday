@@ -6,76 +6,99 @@
   themes: false;
 }
 
-/* Light: cream sticker-paper, tomato + teal + sunny accents, chunky radii. */
+/* Light: pastel pop. Lilac-cream paper, bubblegum / mint / butter / sky accents, all with ink
+   text on top, and one hard ink outline + offset shadow to keep the comic-print feel. */
 @plugin "./vendor/daisyui-theme.mjs" {
   name: "celebrate";
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: oklch(98.5% 0.012 85);
-  --color-base-200: oklch(95.5% 0.022 85);
-  --color-base-300: oklch(90% 0.03 80);
-  --color-base-content: oklch(27% 0.04 265);
-  --color-primary: oklch(64% 0.19 32);
-  --color-primary-content: oklch(98% 0.01 60);
-  --color-secondary: oklch(62% 0.11 190);
-  --color-secondary-content: oklch(98% 0.01 190);
-  --color-accent: oklch(85% 0.16 90);
-  --color-accent-content: oklch(30% 0.06 70);
-  --color-neutral: oklch(30% 0.04 265);
-  --color-neutral-content: oklch(96% 0.01 85);
-  --color-info: oklch(62% 0.13 245);
-  --color-info-content: oklch(98% 0.01 245);
-  --color-success: oklch(62% 0.14 150);
-  --color-success-content: oklch(98% 0.01 150);
-  --color-warning: oklch(78% 0.15 70);
-  --color-warning-content: oklch(28% 0.05 70);
-  --color-error: oklch(58% 0.2 25);
-  --color-error-content: oklch(98% 0.01 25);
+  --color-base-100: oklch(99% 0.008 95);
+  --color-base-200: oklch(96.5% 0.022 300);
+  --color-base-300: oklch(91.5% 0.035 300);
+  --color-base-content: oklch(28% 0.055 285);
+  --color-primary: oklch(80% 0.11 10);
+  --color-primary-content: oklch(27% 0.06 10);
+  --color-secondary: oklch(83% 0.09 185);
+  --color-secondary-content: oklch(27% 0.05 190);
+  --color-accent: oklch(91% 0.11 95);
+  --color-accent-content: oklch(30% 0.06 80);
+  --color-neutral: oklch(32% 0.05 285);
+  --color-neutral-content: oklch(96% 0.015 300);
+  --color-info: oklch(82% 0.08 235);
+  --color-info-content: oklch(27% 0.05 245);
+  --color-success: oklch(84% 0.1 160);
+  --color-success-content: oklch(27% 0.05 160);
+  --color-warning: oklch(89% 0.11 85);
+  --color-warning-content: oklch(30% 0.06 75);
+  --color-error: oklch(76% 0.12 22);
+  --color-error-content: oklch(26% 0.06 22);
+  /* look switches, read by the rules below */
+  --look-dots: color-mix(in oklch, var(--color-primary) 45%, transparent);
+  --look-offset: 4px;
+  --look-offset-sm: 3px;
+  --look-border: var(--color-base-content);
+  --look-title-shadow: 3px 3px 0 var(--color-primary);
+  --look-font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
+  --look-weight: 900;
+  --look-tilt: -2deg;
+  --look-cta: color-mix(in oklch, var(--color-secondary) 35%, var(--color-base-100));
+  --look-disc-border: var(--color-base-content);
   --radius-selector: 1rem;
   --radius-field: 0.75rem;
   --radius-box: 1.25rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 2px;
-  --depth: 1;
+  --depth: 0;
   --noise: 0;
 }
 
-/* Dark: night-sky ink with the confetti glowing on it. */
+/* Dark: the evening edition. Warm charcoal newsprint, cream type, serif headlines, hairline
+   rules and muted spot colours: no dots, no hard shadows. */
 @plugin "./vendor/daisyui-theme.mjs" {
   name: "celebratedark";
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: oklch(25% 0.035 275);
-  --color-base-200: oklch(21% 0.032 275);
-  --color-base-300: oklch(17% 0.028 275);
-  --color-base-content: oklch(93% 0.015 85);
-  --color-primary: oklch(72% 0.17 32);
-  --color-primary-content: oklch(20% 0.04 30);
-  --color-secondary: oklch(74% 0.11 190);
-  --color-secondary-content: oklch(18% 0.03 190);
-  --color-accent: oklch(86% 0.15 90);
-  --color-accent-content: oklch(25% 0.05 70);
-  --color-neutral: oklch(32% 0.04 275);
-  --color-neutral-content: oklch(92% 0.015 85);
-  --color-info: oklch(72% 0.12 245);
-  --color-info-content: oklch(18% 0.03 245);
-  --color-success: oklch(74% 0.14 150);
-  --color-success-content: oklch(18% 0.03 150);
-  --color-warning: oklch(82% 0.14 75);
-  --color-warning-content: oklch(22% 0.04 75);
-  --color-error: oklch(68% 0.19 25);
-  --color-error-content: oklch(16% 0.03 25);
-  --radius-selector: 1rem;
-  --radius-field: 0.75rem;
-  --radius-box: 1.25rem;
+  --color-base-100: oklch(25% 0.012 70);
+  --color-base-200: oklch(20.5% 0.01 70);
+  --color-base-300: oklch(16.5% 0.008 70);
+  --color-base-content: oklch(88% 0.018 85);
+  --color-primary: oklch(70% 0.075 28);
+  --color-primary-content: oklch(19% 0.02 28);
+  --color-secondary: oklch(71% 0.05 165);
+  --color-secondary-content: oklch(19% 0.02 165);
+  --color-accent: oklch(77% 0.075 85);
+  --color-accent-content: oklch(21% 0.03 85);
+  --color-neutral: oklch(31% 0.012 70);
+  --color-neutral-content: oklch(90% 0.015 85);
+  --color-info: oklch(71% 0.05 240);
+  --color-info-content: oklch(19% 0.02 240);
+  --color-success: oklch(72% 0.07 155);
+  --color-success-content: oklch(19% 0.02 155);
+  --color-warning: oklch(79% 0.08 80);
+  --color-warning-content: oklch(21% 0.03 80);
+  --color-error: oklch(67% 0.1 25);
+  --color-error-content: oklch(18% 0.03 25);
+  --radius-selector: 0.75rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 2px;
-  --depth: 1;
+  --border: 1px;
+  --depth: 0;
   --noise: 0;
+  --look-dots: transparent;
+  --look-offset: 0px;
+  --look-offset-sm: 0px;
+  --look-border: color-mix(in oklch, var(--color-base-content) 28%, transparent);
+  --look-title-shadow: none;
+  --look-font: "Iowan Old Style", "Charter", "Source Serif 4", "Noto Serif", Georgia, serif;
+  --look-weight: 800;
+  --look-tilt: 0deg;
+  --look-cta: color-mix(in oklch, var(--color-base-content) 5%, var(--color-base-100));
+  --look-disc-border: color-mix(in oklch, var(--color-base-content) 35%, transparent);
 }
 
 @source "../celebratetoday/templates";
@@ -85,14 +108,18 @@
 body {
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Quicksand",
     system-ui, sans-serif;
-  /* confetti dots */
-  background-image: radial-gradient(color-mix(in oklch, var(--color-base-content) 9%, transparent) 1px,
-      transparent 1.2px);
-  background-size: 18px 18px;
+  /* halftone: a pastel dot screen, strongest at the top and thinning out down the page */
+  background-image: radial-gradient(var(--look-dots) 1.3px, transparent 1.7px);
+  background-size: 16px 16px;
+  background-attachment: fixed;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--color-base-200) 65%);
 }
 .font-display {
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
-  font-weight: 900;
+  font-family: var(--look-font);
+  font-weight: var(--look-weight);
   letter-spacing: -0.02em;
 }
 /* Big headings are set with a line-height of 1. Lithuanian capitals (Š, Ž, Č) and ogoneks (ę, ą)
@@ -108,17 +135,17 @@ body {
 /* Chunky "sticker" panel: hard offset shadow like a sticker lifting off. */
 .panel {
   background: var(--color-base-100);
-  border: 2px solid var(--color-base-content);
+  border: var(--border) solid var(--look-border);
   border-radius: var(--radius-box);
-  box-shadow: 4px 4px 0 var(--color-base-content);
+  box-shadow: var(--look-offset) var(--look-offset) 0 var(--look-border);
 }
 .btn-pop {
-  border: 2px solid var(--color-base-content) !important;
-  box-shadow: 3px 3px 0 var(--color-base-content);
+  border: var(--border) solid var(--look-border) !important;
+  box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border);
   transition: transform 0.08s, box-shadow 0.08s;
 }
-.btn-pop:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--color-base-content); }
-.btn-pop:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--color-base-content); }
+.btn-pop:hover { transform: translate(-1px, -1px); box-shadow: var(--look-offset) var(--look-offset) 0 var(--look-border); }
+.btn-pop:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--look-border); }
 
 /* ------------------------------------------------------------- days and events */
 
@@ -145,22 +172,34 @@ body {
 .day-cell:hover { border-color: var(--color-base-content); }
 .day-cell.today { border-color: var(--color-primary); background: color-mix(in oklch, var(--color-primary) 10%, var(--color-base-100)); }
 
-/* The year calendar on /events: one small square per day, shaded by how many events match,
-   with the count as a tiny superscript. */
+/* The calendar widget, on the home page (3 months, `month-big`) and on /events (12). One style:
+   days with events sit on the page background in a soft tile, empty days fade. No colour fill
+   and no counts. */
+.month-name { margin-bottom: 0.25rem; }
+.month-heads, .month-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.month-heads { text-align: center; font-size: 0.6rem; text-transform: uppercase; opacity: 0.5; margin-bottom: 2px; }
+.month-big .month-heads { font-size: 0.65rem; }
+.month-big .month-days, .month-big .month-heads { gap: 4px; }
 .cal-day {
-  position: relative; display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
-  border-radius: 0.3rem; font-size: 0.68rem; line-height: 1; border: 1.5px solid transparent;
+  display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
+  border-radius: 0.4rem; font-size: 0.68rem; line-height: 1; border: 1.5px solid transparent;
+  opacity: 0.38;
 }
-.cal-day sup { position: absolute; top: 0; right: 1px; font-size: 0.5rem; font-weight: 700; opacity: 0.75; }
-.cal-day:hover { border-color: var(--color-base-content); }
-.cal-day-big { font-size: 0.95rem; border-radius: 0.5rem; }
-.cal-day-big sup { font-size: 0.6rem; top: 2px; right: 4px; }
-.cal-day.heat-0 { opacity: 0.4; }
-.cal-day.heat-1 { background: color-mix(in oklch, var(--color-primary) 18%, var(--color-base-100)); }
-.cal-day.heat-2 { background: color-mix(in oklch, var(--color-primary) 40%, var(--color-base-100)); }
-.cal-day.heat-3 { background: color-mix(in oklch, var(--color-primary) 70%, var(--color-base-100)); color: var(--color-primary-content); }
+.cal-day.has {
+  opacity: 1; background: var(--color-base-200);
+  border-color: color-mix(in oklch, var(--color-base-content) 14%, transparent);
+}
+.cal-day:hover { opacity: 1; border-color: var(--color-base-content); }
+.month-big .cal-day { font-size: 0.95rem; border-radius: 0.5rem; }
 .cal-day.now { font-weight: 800; text-decoration: underline; }
-.cal-day.sel { border-color: var(--color-base-content); box-shadow: 1px 1px 0 var(--color-base-content); }
+.cal-day.sel { opacity: 1; border-color: var(--color-base-content); box-shadow: 1px 1px 0 var(--color-base-content); }
+
+/* The calendar an event card belongs to: muted, top right. */
+.event-cal {
+  flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: 0.7rem; line-height: 1.4; color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
+}
+.event-cal:hover { color: var(--color-base-content); text-decoration: underline; }
 
 /* A calendar card: a "tear-off" header with its key emoji underneath. */
 .cal-card { overflow: hidden; }
@@ -172,3 +211,55 @@ body {
 
 .tag-chip { border: 1.5px solid color-mix(in oklch, var(--color-base-content) 25%, transparent); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; }
 .tag-chip:hover, .tag-chip.on { background: var(--color-base-content); color: var(--color-base-100); }
+
+/* ------------------------------------------------------------- pastel pop-art touches */
+
+/* Big headings: ink letters with a flat bubblegum copy knocked off to the corner. */
+.pop-title { text-shadow: var(--look-title-shadow); }
+:lang(th) .pop-title, :lang(lt) .pop-title { text-shadow: var(--look-title-shadow); }
+
+/* The date on the home page: a tilted butter-yellow sticker. */
+.date-sticker {
+  display: inline-block; margin-bottom: 0.6rem; padding: 0.15rem 0.8rem;
+  background: var(--color-accent); color: var(--color-accent-content);
+  border: var(--border) solid var(--look-border); border-radius: 999px;
+  box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border);
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  transform: rotate(var(--look-tilt));
+}
+
+/* Event emoji sit on a flat pastel disc, cycling through the palette like a sticker sheet. */
+.event-card > .emoji-xl {
+  display: flex; align-items: center; justify-content: center; align-self: flex-start;
+  width: 3.25rem; height: 3.25rem; font-size: 1.75rem; border-radius: 999px;
+  border: var(--border) solid var(--look-disc-border); background: var(--color-primary);
+}
+.event-card:nth-child(4n+2) > .emoji-xl { background: var(--color-secondary); }
+.event-card:nth-child(4n+3) > .emoji-xl { background: var(--color-accent); }
+.event-card:nth-child(4n+4) > .emoji-xl { background: var(--color-info); }
+.event-card { border-color: color-mix(in oklch, var(--color-base-content) 30%, transparent); }
+.event-card:hover { box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border); transform: translate(-1px, -1px); }
+
+/* Calendar cards: the tear-off header gets a Ben-Day dot screen. */
+.cal-card .cal-top {
+  background-image: radial-gradient(color-mix(in oklch, var(--color-base-content) 16%, transparent) 1.1px, transparent 1.5px);
+  background-size: 7px 7px;
+}
+
+/* Pastel colours are too light to read as text on paper: darken them for the few text uses. */
+.text-primary { color: color-mix(in oklch, var(--color-primary) 55%, var(--color-base-content)); }
+.text-warning { color: color-mix(in oklch, var(--color-warning) 40%, var(--color-base-content)); }
+.text-success { color: color-mix(in oklch, var(--color-success) 40%, var(--color-base-content)); }
+.text-secondary { color: color-mix(in oklch, var(--color-secondary) 45%, var(--color-base-content)); }
+.text-info { color: color-mix(in oklch, var(--color-info) 40%, var(--color-base-content)); }
+.badge-primary, .badge-success, .badge-warning, .badge-info, .badge-error { border: 1.5px solid var(--color-base-content); }
+
+/* Panels pick up a pastel corner so the page isn't all cream. */
+.cta { background: var(--look-cta); }
+
+/* Centered home page. */
+.center-stack { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.center-stack .event-card { text-align: left; }
+/* Header and footer rules follow the theme's line colour (hairline in the evening edition). */
+.masthead { border-bottom: var(--border) solid var(--look-border); }
+.masthead-foot { border-top: var(--border) solid var(--look-border); }

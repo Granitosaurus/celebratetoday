@@ -9,7 +9,7 @@
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
   {% for d in days %}
   <a class="day-cell" href="/{{ key(month, d) }}">
-    <span class="flex justify-between"><strong>{{ d }}</strong><span class="text-xs opacity-60">{{ counts.get(d, 0) or '' }}</span></span>
+    <span class="flex justify-between"><strong>{{ d }}</strong></span>
     <span class="text-lg leading-tight break-all">{% for e in by_day.get(d, [])[:8] %}{{ e.emoji or '·' }}{% endfor %}</span>
   </a>
   {% endfor %}

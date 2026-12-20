@@ -15,6 +15,8 @@ load_dotenv()
 
 SITE_NAME = "celebratetoday.app"
 REPO_URL = "https://github.com/Granitosaurus/celebratetoday.app"
+# The Android app. Becomes the F-Droid listing once it is there.
+ANDROID_URL = "https://github.com/Granitosaurus/celebratetoday-android"
 # The official account. Linked with rel="me" so Mastodon can verify the site on its profile.
 SOCIAL_HANDLE = ""
 SOCIAL_URL = ""

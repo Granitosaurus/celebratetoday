@@ -16,7 +16,6 @@
   {% if e.url %}<p class="text-sm"><a class="link" href="{{ e.url }}" rel="noopener nofollow ugc">{{ t('Source ↗') }}</a></p>{% endif %}
   <div class="flex flex-wrap items-center gap-3">
     {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
-    <span class="text-xs text-base-content/60">{{ tn('in {n} public calendar', 'in {n} public calendars', in_calendars) }}</span>
     {% if e.owner_acct %}<span class="text-xs text-base-content/60">{% set owner %}<a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a>{% endset %}{{ th('by {owner}', owner=owner) }}</span>{% else %}<span class="text-xs text-base-content/60">{{ t('source: {source}', source=e.source) }}</span>{% endif %}
     <a class="link text-xs" rel="nofollow" href="/translate/event/{{ e.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>
     <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a>
