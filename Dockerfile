@@ -67,6 +67,9 @@ RUN uv sync --locked --no-dev --no-install-project
 
 COPY celebratetoday ./celebratetoday
 COPY README.md ./
+# The interface catalogs (read at runtime) and the translation memory/holiday names that
+# `ct translate load` and `ct translations import` read.
+COPY seed/translations ./seed/translations
 COPY --from=css /build/out/app.css ./celebratetoday/static/app.css
 RUN uv sync --locked --no-dev
 
