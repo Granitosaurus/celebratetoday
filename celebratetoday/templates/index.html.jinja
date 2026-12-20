@@ -141,8 +141,8 @@
     <div>
       <div class="section-head"><h2 class="section-title">{{ t('Browse Calendars') }}</h2><span class="lbl muted">{{ t('Classifieds') }}</span></div>
       <div class="classifieds">
-        {% if official %}{{ calendar_card(official, covers) }}{% endif %}
-        {% for c in calendars %}{{ calendar_card(c, covers) }}{% endfor %}
+        {% if official %}{{ calendar_card(official, covers, liked_calendars) }}{% endif %}
+        {% for c in calendars %}{{ calendar_card(c, covers, liked_calendars) }}{% endfor %}
         {% if name_days | length > 1 %}
         {% set shown = name_days | selectattr('country', 'equalto', names_shown) | first %}
         <a class="ad" href="{{ calendar_url(shown.calendar) }}">

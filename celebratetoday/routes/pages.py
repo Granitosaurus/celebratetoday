@@ -102,6 +102,9 @@ def index(
             conn, [c["id"] for c in [*calendars, *([official] if official else [])]], per=6
         )
         grid = services.month_emoji(conn, month, today.year)
+        liked_calendars = services.liked_calendar_ids(
+            conn, user, [c["id"] for c in [*calendars, *([official] if official else [])]]
+        )
     countries_with_names = [nd["country"] for nd in front["name_days"]]
     names_shown = next(
         (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
@@ -133,6 +136,7 @@ def index(
         calendars=calendars,
         official=official,
         covers=covers,
+        liked_calendars=liked_calendars,
         countries=services.COUNTRIES,
         content_lang=lang,
         **front,
@@ -539,7 +543,9 @@ def calendars(
         covers = services.cover_events(
             conn, [c["id"] for c in [*rows, *([official] if official else [])]]
         )
-        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
+        liked = services.liked_calendar_ids(
+            conn, user, [c["id"] for c in [*rows, *([official] if official else [])]]
+        )
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
         liked=liked, official=official, sort=sort, content_lang=lang,
@@ -918,9 +924,10 @@ def profile(request: Request, user: NamedDependency[dict | None], acct: FromPath
         lang = i18n.request_lang(request, user)
         services.translate_calendars(conn, rows, lang)
         covers = services.cover_events(conn, [c["id"] for c in rows])
+        liked = services.liked_calendar_ids(conn, user, [c["id"] for c in rows])
     return render(
         request, "profile.html.jinja", user=user, owner=owner, calendars=rows, covers=covers,
-        noindex=not rows, content_lang=lang,
+        liked_calendars=liked, noindex=not rows, content_lang=lang,
     )  # fmt: skip
 
 
