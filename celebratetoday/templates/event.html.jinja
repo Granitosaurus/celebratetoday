@@ -18,6 +18,7 @@
     {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
     <span class="text-xs text-base-content/60">in {{ in_calendars }} public calendar{{ '' if in_calendars == 1 else 's' }}</span>
     {% if e.owner_acct %}<span class="text-xs text-base-content/60">by <a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a></span>{% else %}<span class="text-xs text-base-content/60">source: {{ e.source }}</span>{% endif %}
+    <a class="link text-xs" rel="nofollow" href="/translate/event/{{ e.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">Translate</a>
     <a class="link text-xs" href="/claims?target={{ (base_url ~ path) | urlencode }}">Report</a>
   </div>
   {% if user and my_calendars %}

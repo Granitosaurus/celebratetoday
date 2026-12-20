@@ -1,0 +1,29 @@
+{# Review list shared by /my/translations and /admin/translations. Needs `queue` and `languages`. #}
+{% set labels = {'name': 'Name', 'description': 'Fact', 'title': 'Title', 'blurb': 'Description'} %}
+{% if queue %}
+<form method="post" action="/translations/review" class="space-y-3">
+  {{ csrf_input | safe }}
+  <div class="panel p-3 flex flex-wrap gap-2 items-center">
+    <span class="text-sm text-base-content/70 flex-1">Tick several, or use each card's buttons. Fix the text before approving if it needs it.</span>
+    <button name="decision" value="approve" class="btn btn-sm btn-success">Approve ticked</button>
+    <button name="decision" value="reject" class="btn btn-sm btn-error btn-outline">Decline ticked</button>
+  </div>
+  {% for t in queue %}
+  <div class="event-card flex gap-3">
+    <input type="checkbox" name="t_{{ t.id }}" class="checkbox checkbox-sm mt-1" aria-label="Select translation {{ t.id }}" />
+    <div class="min-w-0 flex-1 text-sm space-y-1">
+      <div><a class="font-bold link link-hover" href="{{ t.target_url }}">{{ t.target_emoji }} {{ t.target_label }}</a>
+        <span class="text-xs text-base-content/70">· {{ labels[t.field] }} · {{ languages[t.lang][0] if t.lang in languages else t.lang }} ({{ t.lang }}) · {% if t.author_acct %}by @{{ t.author_acct }}{% else %}by a removed account{% endif %}{% if t.token_id %} via a token{% endif %} · {{ t.created_at | human }}</span></div>
+      <div class="text-xs bg-base-200 rounded-lg p-2">{{ t.source_text }}</div>
+      {% if t.stale %}<div class="text-xs text-warning">The source text changed after this was written.</div>{% endif %}
+      {% if t.current_text %}<div class="text-xs text-base-content/70">Shown now ({{ t.current_status }}): {{ t.current_text }}</div>{% endif %}
+      <textarea name="text_{{ t.id }}" class="textarea textarea-sm w-full" rows="2" aria-label="Proposed text">{{ t.text }}</textarea>
+      <div class="flex gap-2">
+        <button name="decision" value="approve:{{ t.id }}" class="btn btn-xs btn-success">Approve</button>
+        <button name="decision" value="reject:{{ t.id }}" class="btn btn-xs btn-error btn-outline">Decline</button>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</form>
+{% else %}<p class="text-base-content/70">Nothing waiting. ✨</p>{% endif %}

@@ -36,6 +36,7 @@ CREATE TABLE IF NOT EXISTS users (
     account_created_at TEXT,
     is_admin           INTEGER NOT NULL DEFAULT 0,  -- set with `ct admin grant`
     banned             INTEGER NOT NULL DEFAULT 0,
+    lang               TEXT,            -- content language picked in the footer; NULL: automatic
     created_at         TEXT NOT NULL,
     last_login_at      TEXT NOT NULL,
     UNIQUE (instance, remote_id)
@@ -244,9 +245,12 @@ CREATE UNIQUE INDEX IF NOT EXISTS translations_event_shown
 CREATE UNIQUE INDEX IF NOT EXISTS translations_calendar_shown
     ON translations (calendar_id, lang, field, status)
     WHERE calendar_id IS NOT NULL AND status IN ('approved', 'machine');
+-- The review queues (oldest proposals first, per language) and the per-author daily limit.
+CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, created_at);
+CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -272,6 +276,11 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
                 conn.execute(
                     f"ALTER TABLE {table} ADD COLUMN source_lang TEXT NOT NULL DEFAULT 'en'"
                 )
+    if version < 6:
+        # v6: the content language a person picked (NULL: worked out per request).
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(users)")}
+        if "lang" not in cols:
+            conn.execute("ALTER TABLE users ADD COLUMN lang TEXT")
 
 
 def now() -> datetime:

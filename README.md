@@ -39,6 +39,7 @@ uses atproto's `http://localhost` development client, which redirects to `127.0.
 | `CT_RATE_LIMIT` | `10` | Per-IP POSTs/minute on login, new events, claims; `0` disables |
 | `CT_EVENTS_PER_DAY` | `40` | New events per user per day (admins exempt) |
 | `CT_USER_MAX_EVENTS` | `1000` | Events per user |
+| `CT_TRANSLATIONS_PER_DAY` | `200` | Translation proposals per user per day (admins and trusted tokens exempt) |
 | `CT_CONTACT_EMAIL` | empty | Shown on `/claims` as an alternative channel |
 | `CT_STATS_DIR` | empty | Drop directory for operator traffic stats (see NOTES.md) |
 
@@ -89,8 +90,9 @@ for non-admins).
   users subscribe to calendars and see `/mytoday` (and `/mytoday.json` for a linked phone).
 - **Calendars**: private / link only / listed. `/calendar/official`,
   `/user/<acct>/calendar/<slug>`, JSON at `/api/calendars/<id>/export.json`.
-- **Translations**: event and calendar text in 22 languages (`config.LANGUAGES`), read with
-  `?lang=lt` on pages and the JSON endpoints; the UI stays English.
+- **Translations**: event and calendar text in 22 languages (`config.LANGUAGES`), under
+  `/lt/...` URLs or `?lang=lt`, otherwise picked from the account, the footer language
+  picker, or Accept-Language; the UI stays English.
 - **Claims** (`/claims`) land in a table for an admin to read; nothing is automated.
 
 See `NOTES.md` for decisions, the export format and follow-ups.

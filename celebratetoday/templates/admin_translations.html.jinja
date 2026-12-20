@@ -1,0 +1,11 @@
+{% extends "base.html.jinja" %}
+{% block title %}Translations · Admin · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-4xl mb-2"><a class="link link-hover" href="/admin">Admin</a> · Translations</h1>
+<p class="text-sm text-base-content/70 mb-4">Proposals on library events and the site's own calendars. Owners review the rest on their own page. Approving replaces the shown text, machine or approved.</p>
+<div class="join mb-4 flex-wrap">
+  <a class="join-item btn btn-xs {{ 'btn-active' if not lang }}" href="/admin/translations">all ({{ counts.values() | sum }})</a>
+  {% for code, n in counts.items() %}<a class="join-item btn btn-xs {{ 'btn-active' if code == lang }}" href="/admin/translations?lang={{ code | urlencode }}">{{ code }} ({{ n }})</a>{% endfor %}
+</div>
+{% include "_translation_queue.html.jinja" %}
+{% endblock %}

@@ -97,7 +97,7 @@ def test_migration_from_v4_defaults_to_english(tmp_path):
         )
     db.init_db(path)
     with sqlite3.connect(path) as conn:
-        assert conn.execute("PRAGMA user_version").fetchone()[0] == db.SCHEMA_VERSION == 5
+        assert conn.execute("PRAGMA user_version").fetchone()[0] == db.SCHEMA_VERSION >= 5
         assert conn.execute("SELECT source_lang FROM events").fetchone()[0] == "en"
         assert conn.execute("SELECT source_lang FROM calendars").fetchone()[0] == "en"
         assert conn.execute("SELECT COUNT(*) FROM translations").fetchone()[0] == 0
@@ -305,7 +305,9 @@ def test_pages_lang(client):
     assert CHESS["name"] in plain.text and 'name="robots"' not in plain.text
     page = client.get("/07-20?lang=lt")
     assert "Šachmatų diena" in page.text
-    assert 'name="robots" content="noindex' in page.text  # until language URLs exist
+    # indexable under its language URL (see test_language.py for hreflang and noindex)
+    assert 'name="robots"' not in page.text
+    assert '<link rel="canonical" href="http://testserver/lt/07-20" />' in page.text
     assert "Šachmatų diena" in client.get(f"/e/{chess['slug']}?lang=lt").text
     cal = client.get("/calendar/official?lang=lt").text
     assert "Oficialus" in cal and "Šachmatų diena" in cal

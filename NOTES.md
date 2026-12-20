@@ -104,7 +104,8 @@ can't host a WebView, so it draws native rows from this JSON).
   not the whole library: the library day now carries every curated set (cities, animals,
   name days...), far too much for a widget.
 - `?lang=lt` gives translated names, descriptions and calendar names (see Translations);
-  `lang` echoes the language asked for, `en` when it isn't supported.
+  without it the language comes from the account, the cookie or Accept-Language. `lang`
+  echoes the language shown.
 - `?tz=Asia/Bangkok` picks "today" in that zone; `?date=YYYY-MM-DD` or `MM-DD` (the zone's
   year) overrides it. Without either it is UTC's today. Bad values are a 400 `{"error"}`.
 - Readable keys, unlike the watch export (this is not stored in localStorage), and absolute
@@ -162,13 +163,15 @@ UI stays English (browser translation covers it), so there is no gettext.
   per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
   list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
   identical to the index's WHERE or sqlite won't use the partial index.
-- **`?lang=`** is read by `i18n.request_lang(request)`, the single helper to extend with
-  account / cookie / Accept-Language / `/lt/` URLs. Used by `/`, `/today`, day pages, `/events`,
-  event pages, calendar pages, `/calendars`, profiles, `/mytoday`, `/today.json`,
-  `/mytoday.json` (which now always carry `"lang"`) and the watch export (`"lang"` only
-  when not English). Edit forms always show the source text. Unknown languages are not an
-  error: the answer is English. Pages rendered in another language are `noindex` (in
-  `web.render`) until language URLs with hreflang exist. Order stays the source order.
+- **Which language** a request gets is `i18n.request_lang(request, user)`, the one resolver
+  every route uses: explicit (`?lang=lt`, then a `/lt/` URL prefix) > the account's saved
+  language (`users.lang`, schema v6; a linked watch or phone token carries its owner's) >
+  the footer picker's `lang` cookie > Accept-Language (q values; English counts like any
+  language) > English. Unsupported values are skipped at every step, never an error.
+  Used by `/`, `/today`, day pages, `/events`, event pages, calendar pages, `/calendars`,
+  profiles, `/mytoday`, `/today.json`, `/mytoday.json` (which always carry `"lang"`) and the
+  watch export (`"lang"` only when not English). Edit forms always show the source text.
+  Order stays the source order. See "Language selection" below.
 - **Trusted imports** (phase 2): `seed/translations/*.json` rows are
   `{name, month, day, year, field, lang, text, origin}`, matched to the public library event
   the same way `ct calendar import` finds it (name + date + year), and saved as `approved`
@@ -211,6 +214,34 @@ UI stays English (browser translation covers it), so there is no gettext.
 - `ct translate stats` gives the size: tier 1 over the seed data is ~11.6k unique texts,
   ~886k characters, so ~139k texts x languages and ~10.6M characters; tier 2 ~8.9M more.
 
+### Language selection (phase 1b, 2026-12-19)
+
+- **`/lt/...` URLs**: `i18n.install_url_prefix` wraps the app's top-level ASGI handler (not
+  `middleware=[...]`, which Litestar runs after routing) and strips a supported code off the
+  path before routing, remembering it as `i18n.url_lang(request)`. So every route works under
+  every prefix with no duplicated handlers; `/en/...` is explicit English. Codes are matched
+  case-insensitively (`/zh-hans/` works, canonical says `/zh-Hans/`).
+- **Canonical and hreflang** (`web._language_context`, only for pages whose handler passes
+  `content_lang`): canonical is the page's URL under its language's prefix (English: none).
+  hreflang lists `en` and `x-default` (the plain URL) plus every language with at least one
+  shown translation (`services.translated_langs`, cached 5 minutes). A language with none
+  yet would be the English page again, so its prefixed URLs are `noindex` and left out of
+  hreflang until the batch fills it. The check is per site, not per page.
+- **Plain URLs** follow account / cookie / Accept-Language, so they send
+  `Vary: Accept-Language, Cookie` (pages, `/today.json`, the watch export) unless the URL
+  itself names the language. Crawlers send no cookie and usually no Accept-Language, so they
+  see English on plain URLs and find the rest through hreflang.
+- **Footer picker** (`POST /lang`, CSRF-protected): Automatic or one language. Saves to
+  `users.lang` when logged in and to the `lang` cookie (1 year) either way, then redirects to
+  the same page under the new prefix (English and Automatic: the plain URL). Automatic clears
+  both. JS submits on change; the Save button is the no-JS path.
+- Internal links stay unprefixed: after a `/lt/` landing, the next page goes by account /
+  cookie / Accept-Language. Prefixing every template link is a possible follow-up.
+- Clients: the Android widget sends `?lang=` (phone or per-app locale) to `/today.json` and
+  `Accept-Language` to `/mytoday.json`, so a linked phone still prefers the account's
+  language; the Pebble app sends the watch language as `Accept-Language` and its settings
+  override as `?lang=`.
+
 
 
 - Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus
@@ -233,6 +264,37 @@ UI stays English (browser translation covers it), so there is no gettext.
   in the home and usable (`services.export_is_shareable`).
 - Admin routes 404 for non-admins (guard), so the area isn't advertised.
 
+
+### Proposals and review (phase 4, 2026-12-19)
+
+- **Anyone signed in proposes** a translation of what they can see (`can_view_event` /
+  `can_view_calendar`): `/translate/<event|calendar>/<id>?lang=`. The form starts from the
+  shown text (approved, else machine) and only the fields the person changed are sent.
+  A proposal is a `proposed` row on the **original** event or calendar.
+- **Who reviews** (`services.translation_reviewer`): admins for site-owned events and
+  calendars and for every library event (status public, whoever submitted it, for the same
+  reason an owner's edit of a library event goes back to review); the owner for the rest.
+  Owners review on `/my/translations`, admins on `/admin/translations`; both post to
+  `/translations/review` (approve/decline, bulk or one, with an optional corrected text).
+- **Approved at once** (`services.auto_approves_translation`, the one hook): when the
+  proposer could review it (an owner translating their own non-library event or calendar,
+  an admin) or the viewer is a token with `trust == "trusted"` (PR #16: only an admin's
+  own token). Tokens never act as admins (`is_admin` 0); `token_id` is stored on the row.
+- **Approving promotes the proposal row** to `approved` and deletes the previous approved
+  row for that (target, lang, field), so author/token/origin stay on the shown text.
+  Declined rows stay as `rejected`, and the same text can't be proposed again (nor an
+  approved or waiting one).
+- **Limits**: `CT_TRANSLATIONS_PER_DAY` (200) per author per UTC day and
+  `MAX_OPEN_PROPOSALS` (500) waiting per author; admins, trusted tokens and auto-approved
+  owners are exempt. The POST is also behind the per-IP `write_rate_limit`. Proposals by
+  banned authors drop out of the queues.
+- The queue flags a proposal whose source text changed after it was written
+  (`source_hash`), and shows the text shown now.
+- **Curated calendars already reference events**: `calendar_events` is a join table,
+  `clone_calendar` copies references, and `import_calendar_spec` reuses any matching
+  library event (a user's approved one included), so a translation shows everywhere the
+  event is used. The one gap: renaming an event in a set spec creates a new event (the
+  dedupe key is the name), and the old one's translations go with it.
 
 ## Bluesky login (atproto OAuth, `bluesky.py`)
 

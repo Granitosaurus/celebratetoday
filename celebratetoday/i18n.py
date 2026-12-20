@@ -13,7 +13,19 @@ from litestar import Request
 
 from .config import LANGUAGES, SOURCE_LANG
 
-__all__ = ["LANGUAGES", "SOURCE_LANG", "normalize_lang", "request_lang", "tier"]
+__all__ = [
+    "LANGUAGES",
+    "LANG_COOKIE",
+    "SOURCE_LANG",
+    "explicit_lang",
+    "install_url_prefix",
+    "lang_path",
+    "normalize_lang",
+    "parse_accept_language",
+    "preferred_lang",
+    "request_lang",
+    "tier",
+]
 
 _BY_LOWER = {code.lower(): code for code in LANGUAGES}
 _TAG_RE = re.compile(r"^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{1,8})*$")
@@ -52,8 +64,107 @@ def tier(code: str) -> int:
     return LANGUAGES[code][1]
 
 
-def request_lang(request: Request) -> str:
-    """The content language for this request. Today: `?lang=` if supported, else the source
-    language. This is the one place later code extends (account setting, cookie,
-    Accept-Language, `/lt/` URLs), so handlers should call it rather than read `lang`."""
-    return normalize_lang(request.query_params.get("lang")) or SOURCE_LANG
+# ----------------------------------------------------------------- picking one per request
+
+LANG_COOKIE = "lang"  # set by the footer picker (POST /lang)
+URL_LANG = "ct.url_lang"  # scope key: the language of a /lt/... URL prefix, see install_url_prefix
+_ACCEPT_MAX_PARTS = 20
+
+
+def parse_accept_language(header: str | None) -> str | None:
+    """The supported language an Accept-Language header prefers most, or None.
+
+    Highest q wins, ties go to the earlier entry, `q=0` and `*` never match. English counts
+    like any other language, so `en-US, lt;q=0.8` is English."""
+    best, best_q = None, 0.0
+    for part in (header or "").split(",")[:_ACCEPT_MAX_PARTS]:
+        tag, _, params = part.strip().partition(";")
+        q = 1.0
+        for param in params.split(";"):
+            key, _, value = param.strip().partition("=")
+            if key.strip().lower() == "q":
+                try:
+                    q = float(value)
+                except ValueError:
+                    q = 0.0
+        code = normalize_lang(tag)
+        if code and q > best_q:
+            best, best_q = code, q
+    return best
+
+
+def url_lang(request: Request) -> str | None:
+    """The language of the URL prefix this request came in on (`/lt/e/x` -> `lt`), or None."""
+    return request.scope.get(URL_LANG)
+
+
+def explicit_lang(request: Request) -> str | None:
+    """The language the URL itself asks for: `?lang=` first, then a `/lt/...` prefix."""
+    return normalize_lang(request.query_params.get("lang")) or url_lang(request)
+
+
+def preferred_lang(request: Request, user: dict | None = None) -> str:
+    """The visitor's standing preference: the account's saved language, then the picker's
+    cookie, then Accept-Language, then the source language."""
+    if user:
+        code = normalize_lang(user.get("lang"))
+        if code:
+            return code
+    return (
+        normalize_lang(request.cookies.get(LANG_COOKIE))
+        or parse_accept_language(request.headers.get("accept-language"))
+        or SOURCE_LANG
+    )
+
+
+def request_lang(request: Request, user: dict | None = None) -> str:
+    """The content language for this request, always a code from config.LANGUAGES.
+
+    Explicit `lang` (`?lang=lt` or a `/lt/` URL prefix) > the account's saved language >
+    the picker's cookie > Accept-Language > English. Unsupported values at any step are
+    skipped, never an error, since clients pass whatever the phone or watch is set to.
+    `user` is the viewer when the handler has one (a session login or a linked device's
+    token); without it the account step is skipped. Handlers call this rather than reading
+    `lang` themselves."""
+    return explicit_lang(request) or preferred_lang(request, user)
+
+
+def lang_path(code: str | None, path: str) -> str:
+    """`path` (unprefixed, starting with /) under `code`'s URL prefix; English has none."""
+    if not code or code == SOURCE_LANG:
+        return path
+    return f"/{code}{path}" if path != "/" else f"/{code}/"
+
+
+def install_url_prefix(app) -> None:
+    """Serve every page under `/<lang>/` too (`/lt/e/chess-day` is `/e/chess-day` in
+    Lithuanian), by stripping a supported language code off the path before routing and
+    remembering it in the scope (`url_lang`). `/en/...` works and means explicit English.
+
+    Wraps the app's top-level ASGI handler rather than using `middleware=[...]`, because
+    Litestar runs app-level middleware after routing."""
+    app.asgi_handler = _url_prefix_middleware(app.asgi_handler)
+
+
+def _strip_prefix(path: str) -> tuple[str, str | None]:
+    segment, slash, rest = path[1:].partition("/")
+    code = _BY_LOWER.get(segment.lower()) if segment else None
+    if code is None:
+        return path, None
+    return "/" + rest, code
+
+
+def _url_prefix_middleware(app):
+    async def wrapped(scope, receive, send):
+        if scope["type"] == "http":
+            path, code = _strip_prefix(scope["path"])
+            if code:
+                scope = dict(scope)
+                scope["path"] = path
+                raw = scope.get("raw_path")
+                if raw:
+                    scope["raw_path"] = b"/" + raw[1:].partition(b"/")[2]
+                scope[URL_LANG] = code
+        await app(scope, receive, send)
+
+    return wrapped
