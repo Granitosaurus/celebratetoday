@@ -8,7 +8,6 @@ The `ct` CLI (celebratetoday/cli.py) is the separate, in-container app CLI.
 
 from __future__ import annotations
 
-import base64
 import hashlib
 import os
 import re
@@ -353,7 +352,7 @@ FLAKE_NIX = ROOT / "flake.nix"
 _TAILWIND_URL = (
     "https://github.com/tailwindlabs/tailwindcss/releases/download/{version}/tailwindcss-{arch}"
 )
-_DAISYUI_URL = "https://github.com/saadeghi/daisyui/releases/download/v{version}/{name}"
+_NOTO_EMOJI_URL = "https://github.com/googlefonts/noto-emoji/raw/{version}/fonts/NotoColorEmoji.ttf"
 
 
 def _sha256(url: str) -> bytes:
@@ -371,20 +370,20 @@ def _set_dockerfile_arg(text: str, name: str, value: str) -> str:
 
 @task
 def update_asset_hashes(c):
-    """Recompute the pinned sha256s of the Tailwind/daisyUI downloads.
+    """Recompute the pinned sha256s of the Tailwind and Noto Color Emoji downloads.
 
-    Renovate bumps TAILWIND_VERSION/DAISYUI_VERSION (Dockerfile) and
-    daisyuiVersion (flake.nix) but can't recompute checksums, so the image
-    build fails on those PRs until this is run on the branch. It trusts
-    whatever the release currently serves -- review the diff before pushing.
+    Renovate bumps TAILWIND_VERSION/NOTO_EMOJI_VERSION (Dockerfile) and notoEmojiVersion
+    (flake.nix) but can't recompute checksums, so the image build fails on those PRs until
+    this is run on the branch. It trusts whatever the release currently serves -- review the
+    diff before pushing.
     """
     dockerfile = DOCKERFILE.read_text()
     tailwind = re.search(r"^ARG TAILWIND_VERSION=(\S+)$", dockerfile, re.M).group(1)
-    daisyui = re.search(r"^ARG DAISYUI_VERSION=(\S+)$", dockerfile, re.M).group(1)
+    noto = re.search(r"^ARG NOTO_EMOJI_VERSION=(\S+)$", dockerfile, re.M).group(1)
     flake = FLAKE_NIX.read_text()
-    flake_daisyui = re.search(r'daisyuiVersion = "([^"]+)";', flake).group(1)
-    if flake_daisyui != daisyui:
-        raise SystemExit(f"daisyUI differs: Dockerfile {daisyui}, flake.nix {flake_daisyui}")
+    flake_noto = re.search(r'notoEmojiVersion = "([^"]+)";', flake).group(1)
+    if f"v{flake_noto}" != noto:
+        raise SystemExit(f"Noto emoji differs: Dockerfile {noto}, flake.nix {flake_noto}")
 
     for arg, arch in (
         ("TAILWIND_SHA256_AMD64", "linux-x64"),
@@ -392,17 +391,13 @@ def update_asset_hashes(c):
     ):
         digest = _sha256(_TAILWIND_URL.format(version=tailwind, arch=arch))
         dockerfile = _set_dockerfile_arg(dockerfile, arg, digest.hex())
-    for arg, name in (
-        ("DAISYUI_SHA256", "daisyui.mjs"),
-        ("DAISYUI_THEME_SHA256", "daisyui-theme.mjs"),
-    ):
-        digest = _sha256(_DAISYUI_URL.format(version=daisyui, name=name))
-        dockerfile = _set_dockerfile_arg(dockerfile, arg, digest.hex())
-        sri = "sha256-" + base64.b64encode(digest).decode()
-        flake, count = re.subn(rf'(/{re.escape(name)}";\s*hash = )"[^"]+"', rf'\g<1>"{sri}"', flake)
-        if count != 1:
-            raise SystemExit(f"could not find the {name} hash in {FLAKE_NIX}")
+    digest = _sha256(_NOTO_EMOJI_URL.format(version=noto)).hex()
+    dockerfile = _set_dockerfile_arg(dockerfile, "NOTO_EMOJI_SHA256", digest)
+    pattern = r'(NotoColorEmoji\.ttf";\s*sha256 = )"[^"]+"'
+    flake, count = re.subn(pattern, rf'\g<1>"{digest}"', flake)
+    if count != 1:
+        raise SystemExit(f"could not find the NotoColorEmoji.ttf hash in {FLAKE_NIX}")
 
     DOCKERFILE.write_text(dockerfile)
     FLAKE_NIX.write_text(flake)
-    print(f"hashes updated for tailwind {tailwind}, daisyUI {daisyui} -- review `git diff`")
+    print(f"hashes updated for tailwind {tailwind}, Noto emoji {noto} -- review `git diff`")

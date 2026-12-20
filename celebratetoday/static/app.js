@@ -3,18 +3,6 @@
 (() => {
   const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
 
-  // light / dark toggle
-  const toggle = document.querySelector("[data-theme-toggle]");
-  if (toggle) {
-    const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "celebratedark" : "celebrate")) === "celebratedark";
-    toggle.checked = dark();
-    toggle.addEventListener("change", () => {
-      const t = toggle.checked ? "celebratedark" : "celebrate";
-      document.documentElement.dataset.theme = t;
-      try { localStorage.setItem("theme", t); } catch (e) {}
-    });
-  }
-
   // <form data-confirm="..."> asks first
   for (const f of document.querySelectorAll("form[data-confirm]")) {
     f.addEventListener("submit", e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); });

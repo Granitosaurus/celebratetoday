@@ -72,6 +72,23 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   impossible. The enrichment prompt makes emoji unique **within a day**, which is what the
   watch shows.
 
+### Printed emoji images (2026-12-20, gazette redesign)
+
+Pages show emoji as images, not with the visitor's emoji font, so they look the same on every
+device and fit the newsprint look. `scripts/press_emoji.py` draws every allow-listed codepoint
+with Noto Color Emoji and writes `static/emoji/press/<HEX>.webp` (480px halftone in four muted
+process inks, placed on the page with `mix-blend-mode: multiply`) and `static/emoji/flat/<HEX>.webp`
+(72px plain glyph for small places). Templates call `emoji_img(char, kind, cls, alt)`, which
+falls back to the character when no image exists.
+
+- Built in the Dockerfile's `emoji` stage, `press-emoji` in the dev shell (`dev` runs it once).
+  Output is gitignored: about 64MB and 11 CPU-minutes, cached until the script, allow-list or lock
+  change. Python deps are the `press` dependency group, not runtime ones.
+- The font is Google's v2.051 release file, pinned by sha256 in both flake.nix and the
+  Dockerfile. nixpkgs' own build of the font differs byte for byte, so don't use it. Local
+  and Docker output are byte-identical.
+- No colour glyph for 2192 → , 25AF ▯ , 25BA ► , 2605 ★ (text-only symbols): they fall back to text.
+
 ## Export format (`/api/calendars/<id>/export.json`)
 
 ```json
@@ -394,6 +411,34 @@ Step 2 of the plan, in Lithuanian first.
 - `/img/` hits served from Cloudflare's edge never reach the app, so they aren't counted.
 - On stork, once: `mkdir /var/lib/roost-drop/celebratetoday.app && podman unshare chown 10001:10001
   /var/lib/roost-drop/celebratetoday.app` (check the container uid in the Dockerfile first).
+
+## The gazette look (2026-12-20)
+
+The site is a friendly newspaper on newsprint: one muted light look (no dark theme, no toggle),
+Fraunces for display, Newsreader for text, Libre Franklin for labels, ink black plus one spot
+blue and a yellow highlighter. Design study: `docs/design/gazette-prototype.html` (open it in a
+browser). Owner decisions: the sparkle mark, emoji printed as "newsprint colour" halftones
+(section above), the motto "Something worth celebrating, every day of the year", no pointer
+lighting effect.
+
+- **CSS** (`assets/app.css`): daisyUI is gone. Our own components keep daisyUI's class names
+  (`btn`, `badge`, `input`, `menu`, `dropdown`, `tabs`, ...) so pages not yet redrawn still work;
+  Tailwind stays only for layout utilities. Newspaper pieces: `.story` (a front-page entry;
+  `.clipped` when it is in one of the viewer's calendars, lifted off the page with tape),
+  `.headline` + `.hl` (headline links get a highlighter sweep), `.photo` (a press photo),
+  `.box`, `.ad` (classified ad; calendar cards), `.xword` (the month as a crossword), `.lbl`
+  (labels), `.more` ("→" links). Clicking conventions: headline = the event's page, a kicker
+  naming a calendar = that calendar, blue "→" = go elsewhere, "✂ Clip" = add to a calendar.
+- **Fonts** are self-hosted (`static/fonts/`, latin + latin-ext, OFL) because the CSP allows
+  only 'self'. Thai falls back to the system's Noto Thai. The paper is a baked tile
+  (`static/paper.webp`, `scripts/paper_texture.py`), not a live shader.
+- **Front page** (`services.front_page`): stories are the Official calendar's events that day
+  (the whole library when there is no Official calendar), the lead is the first with a
+  description. Each other section is a named site calendar, themed, never picked dynamically:
+  `FRONT_FEATURES` ("Of the day"), `FRONT_SKY` (sky box, plus the moon from `dates.moon`),
+  `FRONT_NAME_DAYS` by interface language. A missing calendar leaves its section out.
+- Not yet redrawn: day, event, calendar, month, /events and the forms. They use the new
+  components but their old layouts (and the system emoji font in a few places).
 
 ## Follow-ups
 

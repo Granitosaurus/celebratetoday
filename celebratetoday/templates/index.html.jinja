@@ -1,75 +1,140 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import event_card, calendar_card, month_grid with context %}
-{% block title %}{{ t('Celebrate today') }} · {{ site_name }}{% endblock %}
+{% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name with context %}
+{% set front = true %}
+{% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
+{% block main_class %}pb-6{% endblock %}
+
+{% block ears %}
+<span>{{ t('Day {n} of {total}', n=doy, total=days_in_year) }} · {{ tn('{n} day to go', '{n} days to go', days_left) }}</span>
+{% set n_stories = (1 if lead else 0) + stories | length %}
+<span>{{ tn('{n} celebration today', '{n} celebrations today', n_stories) }}{% if features %} · {{ tn('{n} from the calendars', '{n} from the calendars', features | length) }}{% endif %}</span>
+{% endblock %}
+
 {% block content %}
-<section class="center-stack">
-  <p class="date-sticker">{{ label }}</p>
-  <h1 class="font-display pop-title text-5xl sm:text-6xl mb-1">{{ t('Celebrate today') }}</h1>
-  <p class="text-base-content/70 mb-6">{% if events %}{{ t('Things to celebrate today, each with its own emoji.') }}{% else %}{{ t('Nothing on the calendar for {date} yet.', date=label) }}{% endif %}</p>
-  {% if events %}
-  <div class="grid md:grid-cols-2 gap-3 w-full">
-    {% for e in events[:8] %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% endfor %}
+<div class="front">
+  <div>
+    {% if lead %}
+    {{ story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=kicker_for(lead), dropcap=true) }}
+    {% else %}
+    <div class="box">
+      <h2 class="headline headline-lg">{{ t('Nothing on the calendar for {date} yet.', date=label) }}</h2>
+      <p>{% set add %}<a class="link" href="/events/new?date={{ today_key }}">{{ t('add an event for {date}', date=label) }}</a>{% endset %}{{ th('Be the first: {link}.', link=add) }}</p>
+    </div>
+    {% endif %}
   </div>
-  {% if events | length > 8 %}<p class="mt-3"><a rel="nofollow" class="link" href="/events?view=day&amp;day={{ today_key }}">{{ t('More on {date} →', date=label) }}</a></p>{% endif %}
-  {% else %}
-  <div class="panel p-6 w-full">{% set add %}<a class="link" href="/events/new?date={{ today_key }}">{{ t('add an event for {date}', date=label) }}</a>{% endset %}{{ th('Be the first: {link}.', link=add) }}</div>
+
+  <aside class="front-side" aria-label="{{ t('Almanac') }}">
+    <section class="box">
+      <span class="lbl">{{ t('Sky report') }}</span>
+      <h2 class="box-title">{{ moon_name(moon.name) }}</h2>
+      <div class="sky">
+        {{ emoji_img(moon.emoji, 'press', alt=moon_name(moon.name)) }}
+        <dl>
+          <dt>{{ t('Moon') }}</dt><dd>{{ t('{lit}% lit, day {age} of 29', lit=moon.lit, age=moon.age) }}</dd>
+          {% for e in sky %}<dt>{{ t('Today') }}</dt><dd><a class="link" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></dd>{% endfor %}
+        </dl>
+      </div>
+      {% if sky_calendar %}<a class="more lbl" href="{{ calendar_url(sky_calendar) }}"{{ lang_attrs(sky_calendar, 'title') }}>{{ sky_calendar.title }} →</a>{% endif %}
+    </section>
+
+    {% if names %}
+    <section class="box">
+      <span class="lbl"{{ lang_attrs(names_calendar, 'title') }}>{{ names_calendar.title }}</span>
+      <h2 class="box-title">{{ t('Happy name day to') }}</h2>
+      <ul class="names">{% for n in names[:12] %}<li>{{ n }}</li>{% endfor %}</ul>
+      <a class="more lbl" href="{{ calendar_url(names_calendar) }}">{{ t('All name days →') }}</a>
+    </section>
+    {% endif %}
+
+    {% if stories | length > 3 %}
+    <section class="box">
+      <span class="lbl">{{ t('Also today') }}</span>
+      <ul class="briefs mt-2">
+        {% for e in stories[3:] %}
+        <li class="flex gap-2 items-start">{{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>
+    </section>
+    {% endif %}
+  </aside>
+
+  {% if stories %}
+  <div class="fold" aria-hidden="true"></div>
+  <div class="trio">
+    {% for e in stories[:3] %}
+    {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=kicker_for(e)) }}
+    {% endfor %}
+  </div>
   {% endif %}
-  <div class="mt-6 flex flex-wrap justify-center gap-2">
-    <a class="btn btn-primary btn-pop" href="/events">{{ t('All events') }}</a>
-    <a class="btn btn-pop bg-base-100" href="/events/new?date={{ today_key }}">{{ t('Add an event') }}</a>
-    <a class="btn btn-pop bg-base-100" href="/my/calendars">{{ t('Create a calendar') }}</a>
-  </div>
-</section>
 
-<section class="mt-10" aria-label="{{ t('Calendar') }}">
-  <div class="panel p-4 sm:p-5">
-    <div class="grid sm:grid-cols-3 gap-x-8 gap-y-6">
-      {% for n, name, days, lead in months %}{{ month_grid(n, name, days, lead, counts, {}, today_key, today_key, big=true) }}{% endfor %}
+  {% if features %}
+  <section class="features" aria-labelledby="feat-h">
+    <header class="section-head"><h2 class="section-title" id="feat-h">{{ t('Of the day') }}</h2><a class="more lbl" href="/calendars">{{ t('All ready-made calendars →') }}</a></header>
+    <div class="features-grid">
+      {% for f in features %}
+      {{ story(f.event, f.event.id in liked, my_calendars, in_calendar, user, size='md', photo='square', kicker=f.calendar.title, kicker_url=calendar_url(f.calendar), likes=false) }}
+      {% endfor %}
     </div>
-    <p class="text-xs text-base-content/60 mt-4 text-center">{% set browse %}<a rel="nofollow" class="link" href="/events?view=day&amp;day={{ today_key }}">{{ t('Browse the whole year') }}</a>{% endset %}{{ t('Faded days have no events yet.') }} {{ th('{link}.', link=browse) }}</p>
-  </div>
-  <div class="panel cta mt-5 p-5 flex flex-col items-center text-center gap-3">
-    <div class="emoji-xl" aria-hidden="true">📱</div>
+  </section>
+  {% endif %}
+
+  <section class="lower">
     <div>
-      <h2 class="font-display text-xl">{{ t('Celebrate today on Android') }}</h2>
-      <p class="text-sm text-base-content/70">{{ t("A home screen widget with the days celebrated today, and this site as an app. F-Droid is coming; for now it's on GitHub.") }}</p>
+      <div class="section-head"><h2 class="section-title">{{ month_heading }}</h2><span class="lbl muted">{{ t('The month, across') }}</span></div>
+      <p class="hint">{{ t('Every square is a day with something to celebrate. Pick one to read its page.') }}</p>
+      <div class="xword">
+        {% for h in weekday_heads() %}<span class="h">{{ h }}</span>{% endfor %}
+        {% for _ in range(month_lead) %}<span class="blk"></span>{% endfor %}
+        {% for d in range(1, month_days + 1) %}
+        <a href="/{{ '%02d-%02d' % (month, d) }}" class="{{ 'today' if d == day else ('past' if d < day else '') }}" aria-label="{{ date_label(month, d) }}"{% if d == day %} aria-current="date"{% endif %}><small>{{ d }}</small>{% if grid.get(d) %}{{ emoji_img(grid[d], 'flat') }}{% endif %}</a>
+        {% endfor %}
+        {% for _ in range((7 - (month_lead + month_days) % 7) % 7) %}<span class="blk"></span>{% endfor %}
+      </div>
+      <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Browse the whole year') }} →</a>
+      <div class="section-head mt-8"><h2 class="section-title">{{ t('Make the days your own') }}</h2><span class="lbl muted">{{ t('Notices') }}</span></div>
+      <div class="notices">
+        <div class="ad">
+          <strong>{{ t('Create your events') }}</strong>
+          {{ t("Add a day with its own key emoji, a date and a few tags. Events start private: they're yours alone until you decide otherwise.") }}
+        </div>
+        <div class="ad">
+          <strong>{{ t('Make them public') }}</strong>
+          {{ t('Submit an event to the shared library. Once an admin has checked it, everyone can find it, like it and put it in their calendars.') }}
+        </div>
+        <div class="ad">
+          <strong>{{ t('Build a calendar') }}</strong>
+          {{ t('Pick events into a calendar: keep it private, share it by link, or list it for others. Fetch it as JSON, or load it on your Pebble watch.') }}
+        </div>
+        <a class="ad boxed" rel="noopener" href="{{ android_url }}">
+          <strong>{{ t('Celebrate today on Android') }}</strong>
+          {{ t("A home screen widget with the days celebrated today, and this site as an app. F-Droid is coming; for now it's on GitHub.") }}
+          <span class="owner"><span></span><span class="go">{{ t('Get the Android app') }} →</span></span>
+        </a>
+      </div>
+      <p class="flex flex-wrap gap-3">
+        <a class="btn btn-primary" href="/events/new?date={{ today_key }}">{{ t('Add an event') }}</a>
+        <a class="btn" href="/my/calendars">{{ t('Create a calendar') }}</a>
+        {% if not user %}<a class="btn" href="/auth/login?next=/">{{ t('Log in to start') }}</a>{% endif %}
+      </p>
     </div>
-    <a class="btn btn-primary btn-pop" rel="noopener" href="{{ android_url }}">{{ t('Get the Android app') }}</a>
-  </div>
-</section>
+    <div>
+      <div class="section-head"><h2 class="section-title">{{ t('Ready-made calendars') }}</h2><span class="lbl muted">{{ t('Classifieds') }}</span></div>
+      <p class="hint">{{ t('Start from one of these, then make it yours.') }}</p>
+      <div class="classifieds">
+        {% if official %}{{ calendar_card(official, covers) }}{% endif %}
+        {% for c in calendars %}{{ calendar_card(c, covers) }}{% endfor %}
+      </div>
+      <a class="more lbl" href="/calendars">{{ t('All calendars') }} →</a>
+    </div>
+  </section>
 
-<section class="mt-14 text-center">
-  <h2 class="font-display text-3xl mb-1">{{ t('Make the days your own') }}</h2>
-  <p class="text-base-content/70 mb-6 max-w-2xl mx-auto">{{ t('Keep the events you care about, add the ones that are missing, and share the lot.') }}</p>
-  <div class="grid md:grid-cols-3 gap-4">
-    <div class="panel p-5 flex flex-col items-center">
-      <div class="emoji-xl mb-2">✍️</div>
-      <h3 class="font-bold text-lg mb-1">{{ t('Create your events') }}</h3>
-      <p class="text-sm text-base-content/80">{{ t("Add a day with its own key emoji, a date and a few tags. Events start private: they're yours alone until you decide otherwise.") }}</p>
-    </div>
-    <div class="panel p-5 flex flex-col items-center">
-      <div class="emoji-xl mb-2">🌍</div>
-      <h3 class="font-bold text-lg mb-1">{{ t('Make them public') }}</h3>
-      <p class="text-sm text-base-content/80">{{ t('Submit an event to the shared library. Once an admin has checked it, everyone can find it, like it and put it in their calendars.') }}</p>
-    </div>
-    <div class="panel p-5 flex flex-col items-center">
-      <div class="emoji-xl mb-2">🗓️</div>
-      <h3 class="font-bold text-lg mb-1">{{ t('Build a calendar') }}</h3>
-      <p class="text-sm text-base-content/80">{{ t('Pick events into a calendar: keep it private, share it by link, or list it for others. Fetch it as JSON, or load it on your Pebble watch.') }}</p>
-    </div>
-  </div>
-  {% if not user %}<p class="mt-6"><a class="btn btn-primary btn-pop" href="/auth/login?next=/">{{ t('Log in to start') }}</a><span class="block text-sm text-base-content/60 mt-2">{{ t('with Mastodon or Bluesky') }}</span></p>{% endif %}
-</section>
+  {% if tomorrow %}
+  <section class="tomorrow" aria-label="{{ t('Tomorrow') }}">
+    <a class="more lbl mt-0" href="/{{ tomorrow_key }}">{{ t('In tomorrow’s edition →') }}</a>
+    <p>{% for e in tomorrow %}<em><a href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></em>{{ ' · ' if not loop.last }}{% endfor %}</p>
+  </section>
+  {% endif %}
 
-{% if calendars or official %}
-<section class="mt-14 text-center">
-  <h2 class="font-display text-3xl mb-1">{{ t('Ready-made calendars') }}</h2>
-  <p class="text-base-content/70 mb-6">{{ t('Start from one of these, then make it yours.') }}</p>
-  <div class="flex flex-wrap justify-center gap-5 text-left [&>*]:w-full sm:[&>*]:w-[calc(50%-0.625rem)] lg:[&>*]:w-[calc(33.333%-0.85rem)]">
-    {% if official %}{{ calendar_card(official, covers) }}{% endif %}
-    {% for c in calendars %}{{ calendar_card(c, covers) }}{% endfor %}
-  </div>
-  <p class="mt-6"><a class="btn btn-pop bg-base-100" href="/calendars">{{ t('All calendars') }}</a></p>
-</section>
-{% endif %}
+</div>
 {% endblock %}

@@ -334,6 +334,17 @@ def date_label(ctx, month: int, day: int) -> str:
 
 
 @pass_context
+def long_date(ctx, day=None) -> str:
+    """'Sunday, December 20, 2026' in the page language: the newspaper's dateline."""
+    from babel.dates import format_date
+
+    from . import dates
+
+    lang = ctx.get("ui_lang", SOURCE_LANG)
+    return format_date(day or dates.today(), format="full", locale=locale(lang))
+
+
+@pass_context
 def tag_name(ctx, slug: str) -> str:
     """A tag's name (`culture`); the catalog holds the slugs like any other string."""
     return tr(ctx.get("ui_lang", SOURCE_LANG), slug)
@@ -377,6 +388,7 @@ GLOBALS = {
     "tn": tn,
     "num": num,
     "date_label": date_label,
+    "long_date": long_date,
     "tag_name": tag_name,
     "month_title": month_title,
     "month_abbr": month_abbr,

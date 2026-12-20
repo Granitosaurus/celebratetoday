@@ -1,265 +1,445 @@
-/* celebratetoday.app stylesheet: Tailwind v4 + daisyUI, built by `build-css`.
-   source(none) + explicit @source, same reasoning as giveaway.quest: the
-   build runs from different working directories in dev and in Docker. */
+/* celebratetoday.app stylesheet: the gazette. One muted light look, newsprint on a desk.
+
+   Built by `build-css` (Tailwind v4 standalone CLI). daisyUI is gone: the components below are
+   our own, kept under daisyUI's old class names (btn, badge, input, menu, ...) so pages that
+   haven't been redrawn yet keep working. Tailwind stays for its layout utilities until every
+   page uses the gazette classes; then it can go too. Design study:
+   docs/design/gazette-prototype.html. source(none) + explicit @source: the build runs from
+   different working directories in dev and in Docker. */
 @import "tailwindcss" source(none);
-@plugin "./vendor/daisyui.mjs" {
-  themes: false;
-}
-
-/* Light: pastel pop. Lilac-cream paper, bubblegum / mint / butter / sky accents, all with ink
-   text on top, and one hard ink outline + offset shadow to keep the comic-print feel. */
-@plugin "./vendor/daisyui-theme.mjs" {
-  name: "celebrate";
-  default: true;
-  prefersdark: false;
-  color-scheme: "light";
-  --color-base-100: oklch(99% 0.008 95);
-  --color-base-200: oklch(96.5% 0.022 300);
-  --color-base-300: oklch(91.5% 0.035 300);
-  --color-base-content: oklch(28% 0.055 285);
-  --color-primary: oklch(80% 0.11 10);
-  --color-primary-content: oklch(27% 0.06 10);
-  --color-secondary: oklch(83% 0.09 185);
-  --color-secondary-content: oklch(27% 0.05 190);
-  --color-accent: oklch(91% 0.11 95);
-  --color-accent-content: oklch(30% 0.06 80);
-  --color-neutral: oklch(32% 0.05 285);
-  --color-neutral-content: oklch(96% 0.015 300);
-  --color-info: oklch(82% 0.08 235);
-  --color-info-content: oklch(27% 0.05 245);
-  --color-success: oklch(84% 0.1 160);
-  --color-success-content: oklch(27% 0.05 160);
-  --color-warning: oklch(89% 0.11 85);
-  --color-warning-content: oklch(30% 0.06 75);
-  --color-error: oklch(76% 0.12 22);
-  --color-error-content: oklch(26% 0.06 22);
-  /* look switches, read by the rules below */
-  --look-dots: color-mix(in oklch, var(--color-primary) 45%, transparent);
-  --look-offset: 4px;
-  --look-offset-sm: 3px;
-  --look-border: var(--color-base-content);
-  --look-title-shadow: 3px 3px 0 var(--color-primary);
-  --look-font: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, sans-serif;
-  --look-weight: 900;
-  --look-tilt: -2deg;
-  --look-cta: color-mix(in oklch, var(--color-secondary) 35%, var(--color-base-100));
-  --look-disc-border: var(--color-base-content);
-  --radius-selector: 1rem;
-  --radius-field: 0.75rem;
-  --radius-box: 1.25rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 2px;
-  --depth: 0;
-  --noise: 0;
-}
-
-/* Dark: the evening edition. Warm charcoal newsprint, cream type, serif headlines, hairline
-   rules and muted spot colours: no dots, no hard shadows. */
-@plugin "./vendor/daisyui-theme.mjs" {
-  name: "celebratedark";
-  default: false;
-  prefersdark: true;
-  color-scheme: "dark";
-  --color-base-100: oklch(25% 0.012 70);
-  --color-base-200: oklch(20.5% 0.01 70);
-  --color-base-300: oklch(16.5% 0.008 70);
-  --color-base-content: oklch(88% 0.018 85);
-  --color-primary: oklch(70% 0.075 28);
-  --color-primary-content: oklch(19% 0.02 28);
-  --color-secondary: oklch(71% 0.05 165);
-  --color-secondary-content: oklch(19% 0.02 165);
-  --color-accent: oklch(77% 0.075 85);
-  --color-accent-content: oklch(21% 0.03 85);
-  --color-neutral: oklch(31% 0.012 70);
-  --color-neutral-content: oklch(90% 0.015 85);
-  --color-info: oklch(71% 0.05 240);
-  --color-info-content: oklch(19% 0.02 240);
-  --color-success: oklch(72% 0.07 155);
-  --color-success-content: oklch(19% 0.02 155);
-  --color-warning: oklch(79% 0.08 80);
-  --color-warning-content: oklch(21% 0.03 80);
-  --color-error: oklch(67% 0.1 25);
-  --color-error-content: oklch(18% 0.03 25);
-  --radius-selector: 0.75rem;
-  --radius-field: 0.5rem;
-  --radius-box: 0.75rem;
-  --size-selector: 0.25rem;
-  --size-field: 0.25rem;
-  --border: 1px;
-  --depth: 0;
-  --noise: 0;
-  --look-dots: transparent;
-  --look-offset: 0px;
-  --look-offset-sm: 0px;
-  --look-border: color-mix(in oklch, var(--color-base-content) 28%, transparent);
-  --look-title-shadow: none;
-  --look-font: "Iowan Old Style", "Charter", "Source Serif 4", "Noto Serif", Georgia, serif;
-  --look-weight: 800;
-  --look-tilt: 0deg;
-  --look-cta: color-mix(in oklch, var(--color-base-content) 5%, var(--color-base-100));
-  --look-disc-border: color-mix(in oklch, var(--color-base-content) 35%, transparent);
-}
-
+@import "./fonts.css";
 @source "../celebratetoday/templates";
+@source "../celebratetoday/static/app.js";
 
-/* ------------------------------------------------------------- base */
+/* Tokens. The daisyUI colour names stay so existing utilities (text-base-content/70,
+   bg-base-200, text-primary) keep meaning something. */
+@theme {
+  --color-paper: #f0ede6;        /* newsprint */
+  --color-paper-fresh: #f7f5f0;  /* a clipping, a field, a raised box */
+  --color-ink: #1f1b18;          /* warm press black */
+  --color-ink-soft: #4a443e;
+  --color-press-blue: #3f6f8f;   /* the one spot colour */
+  --color-marker: #f2d77a;       /* highlighter */
 
+  --color-base-100: #f7f5f0;
+  --color-base-200: #ebe7df;
+  --color-base-300: #dcd7cc;
+  --color-base-content: #1f1b18;
+  --color-primary: #3f6f8f;
+  --color-primary-content: #f7f5f0;
+  --color-secondary: #4a443e;
+  --color-accent: #f2d77a;
+  --color-info: #3f6f8f;
+  --color-success: #3d6b45;
+  --color-warning: #8a6416;
+  --color-error: #9b3b36;
+
+  --font-serif: "Newsreader", "Charter", "Iowan Old Style", Georgia, serif;
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-label: "Libre Franklin", "Franklin Gothic Medium", "Arial Narrow", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --rule: color-mix(in srgb, var(--color-ink) 22%, transparent);
+  --rule-strong: var(--color-ink);
+}
+
+/* ------------------------------------------------------------------ base */
+
+html { background: var(--color-paper); }
 body {
-  font-family: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", "Quicksand",
-    system-ui, sans-serif;
-  /* halftone: a pastel dot screen, strongest at the top and thinning out down the page */
-  background-image: radial-gradient(var(--look-dots) 1.3px, transparent 1.7px);
-  background-size: 16px 16px;
-  background-attachment: fixed;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+  background: var(--color-paper) url("/static/paper.webp") repeat;
+  background-size: 512px 512px;
+  font-optical-sizing: auto;
 }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(to bottom, transparent, var(--color-base-200) 65%);
-}
+:lang(th) body { font-family: var(--font-serif), "Noto Serif Thai", "Noto Sans Thai", sans-serif; }
+::selection { background: var(--color-marker); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+
+/* Lithuanian capitals and ogoneks, and Thai's stacked marks, need taller lines at display sizes. */
+:lang(lt) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl, .masthead-title, .headline-xl) { line-height: 1.2; }
+:lang(th) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl, .masthead-title, .headline-xl) { line-height: 1.4; letter-spacing: 0; }
+
 .font-display {
-  font-family: var(--look-font);
-  font-weight: var(--look-weight);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 750;
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.015em;
 }
-/* Big headings are set with a line-height of 1. Lithuanian capitals (Š, Ž, Č) and ogoneks (ę, ą)
-   reach above and below that and crowd the lines around them; Thai stacks vowel and tone marks
-   even higher. Give those languages room at the large sizes (smaller text already has it), and
-   keep Thai's tight letter-spacing off. :lang() follows the page's <html lang>. */
-:lang(lt) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl) { line-height: 1.25; }
-:lang(th) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl) { line-height: 1.4; }
-:lang(th) .font-display { letter-spacing: 0; }
-.fieldset, .fieldset > *, .floating-label { min-width: 0; }
-.input, .textarea, .select { min-width: 0; }
-
-/* Chunky "sticker" panel: hard offset shadow like a sticker lifting off. */
-.panel {
-  background: var(--color-base-100);
-  border: var(--border) solid var(--look-border);
-  border-radius: var(--radius-box);
-  box-shadow: var(--look-offset) var(--look-offset) 0 var(--look-border);
+/* Small caps-like labels: kickers, eyebrows, bylines. */
+.lbl {
+  font-family: var(--font-label);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
-.btn-pop {
-  border: var(--border) solid var(--look-border) !important;
-  box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border);
-  transition: transform 0.08s, box-shadow 0.08s;
+.kicker { color: var(--color-press-blue); }
+a.kicker { text-decoration: underline dotted; text-underline-offset: 3px; }
+a.kicker:hover { text-decoration-style: solid; }
+.muted { color: var(--color-ink-soft); }
+
+/* ------------------------------------------------------------------ page frame */
+
+.sheet {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-left: max(1rem, env(safe-area-inset-left, 0px));
+  padding-right: max(1rem, env(safe-area-inset-right, 0px));
 }
-.btn-pop:hover { transform: translate(-1px, -1px); box-shadow: var(--look-offset) var(--look-offset) 0 var(--look-border); }
-.btn-pop:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--look-border); }
 
-/* ------------------------------------------------------------- days and events */
+.ears {
+  display: flex; justify-content: space-between; gap: 0.5rem 1rem; flex-wrap: wrap;
+  padding-block: 0.6rem 0.4rem; border-bottom: 1px solid var(--rule); color: var(--color-ink-soft);
+}
+.masthead { text-align: center; padding-block: 0.6rem 0; }
+.masthead-title {
+  margin: 0; font-family: var(--font-display); font-weight: 850; line-height: 0.95;
+  font-size: clamp(2.6rem, 8vw, 6.2rem); letter-spacing: -0.025em;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+}
+.masthead-title a { text-decoration: none; color: inherit; }
+.masthead-mark { display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.16em; vertical-align: 0.12em; fill: var(--color-press-blue); }
+.motto { font-style: italic; color: var(--color-ink-soft); margin: 0.35rem 0 0; }
+/* Inner pages: the name on one line, smaller. */
+.masthead-slim { padding-block: 0.7rem 0; }
+.masthead-slim .masthead-title { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
 
-/* The big key emoji of an event. Noto Emoji-like sizing; the watch draws it monochrome. */
+.dateline {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem 1rem;
+  margin-top: 0.7rem; padding-block: 0.4rem;
+  border-top: 3px double var(--rule-strong); border-bottom: 1px solid var(--rule-strong);
+}
+.dateline nav { display: flex; gap: 0.25rem 1rem; flex-wrap: wrap; align-items: center; }
+.dateline nav a { color: inherit; text-decoration: none; padding-block: 0.15rem; border-bottom: 2px solid transparent; }
+.dateline nav a:hover { border-bottom-color: var(--color-marker); }
+.dateline nav a[aria-current="page"] { border-bottom-color: var(--color-ink); }
+.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variation-settings: "SOFT" 50; text-align: center; color: inherit; text-decoration: none; }
+.dateline .tools { display: flex; justify-content: flex-end; gap: 0.6rem; align-items: center; }
+@media (max-width: 900px) {
+  .dateline { grid-template-columns: 1fr; text-align: center; }
+  .dateline nav, .dateline .tools { justify-content: center; }
+}
+
+.colophon {
+  margin-top: 3rem; padding-block: 1rem 2rem; border-top: 3px double var(--rule-strong);
+  display: flex; justify-content: space-between; gap: 1rem 2rem; flex-wrap: wrap; font-size: 0.9rem;
+}
+.colophon a { color: inherit; }
+
+/* The fold: on the front page, a soft crease across the sheet between the lead and the rest. */
+.fold {
+  grid-column: 1 / -1; height: 14px; margin-inline: calc(-1 * max(1rem, env(safe-area-inset-left, 0px)));
+  background: linear-gradient(to bottom, transparent 0, rgb(0 0 0 / 0.045) 45%, rgb(0 0 0 / 0.09) 50%, rgb(255 255 255 / 0.5) 54%, transparent 100%);
+}
+
+/* ------------------------------------------------------------------ newspaper pieces */
+
+/* A story: a printed entry you can clip out. Clipped ones (in one of your calendars) lift off
+   the page with a strip of tape and a shadow. */
+.story { position: relative; padding: 0.9rem; margin: -0.9rem; }
+.story::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color 0.2s; }
+.story:hover::after, .story:focus-within::after { border-color: color-mix(in srgb, var(--color-ink) 40%, transparent); }
+.story.clipped { background: var(--color-paper-fresh); transform: translate(-2px, -5px) rotate(-0.7deg);
+  box-shadow: 6px 9px 18px -8px rgb(0 0 0 / 0.3), 2px 3px 3px rgb(0 0 0 / 0.12); }
+.story.clipped:nth-child(even) { transform: translate(-2px, -5px) rotate(0.8deg); }
+.story.clipped::after { border-color: transparent; }
+.story.clipped::before {
+  content: ""; position: absolute; top: -10px; left: 50%; width: 88px; height: 22px; transform: translateX(-50%) rotate(-3deg);
+  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
+  border-inline: 1px dashed rgb(0 0 0 / 0.1);
+}
+@media (prefers-reduced-motion: no-preference) { .story { transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s, background-color 0.35s; } }
+
+.headline { font-family: var(--font-display); font-variation-settings: "SOFT" 100; line-height: 1.05; margin: 0.15rem 0 0.35rem; font-weight: 750; }
+.headline-xl { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; }
+.headline-lg { font-size: 1.6rem; }
+.headline-md { font-size: 1.25rem; font-weight: 700; line-height: 1.12; }
+/* Headlines link to the event: a highlighter sweeps under them on hover. */
+.hl {
+  color: inherit; text-decoration: none;
+  background-image: linear-gradient(var(--color-marker), var(--color-marker)); background-repeat: no-repeat;
+  background-size: 0% 0.38em; background-position: 0 92%;
+}
+@media (prefers-reduced-motion: no-preference) { .hl { transition: background-size 0.25s ease; } }
+.story:hover .hl, .event-card:hover .hl, .hl:hover, .hl:focus-visible { background-size: 100% 0.38em; }
+.hl::after { content: " ›"; color: var(--color-press-blue); font-weight: 400; opacity: 0; }
+.story:hover .hl::after, .event-card:hover .hl::after, .hl:hover::after, .hl:focus-visible::after { opacity: 1; }
+@media (hover: none) { .hl::after { opacity: 1; } }
+
+.deck { font-style: italic; font-size: 1.2rem; color: var(--color-ink-soft); margin: 0 0 0.7rem; }
+.dropcap::first-letter {
+  font-family: var(--font-display); font-weight: 800; float: left; font-size: 3.4em; line-height: 0.82;
+  padding: 0.06em 0.08em 0 0; color: var(--color-press-blue);
+}
+.byline { display: flex; gap: 0.4rem 0.9rem; align-items: center; flex-wrap: wrap; margin-top: 0.6rem; color: var(--color-ink-soft); }
+.meta { display: flex; gap: 0.3rem 0.6rem; flex-wrap: wrap; align-items: center; color: var(--color-ink-soft); }
+
+/* Press photo: a printed emoji, multiplied onto the paper so it shows through the dots. */
+.photo { margin: 0 0 0.6rem; }
+.photo .plate {
+  display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%;
+  background: color-mix(in srgb, var(--color-paper) 93%, var(--color-ink)); border: 1px solid var(--rule); overflow: hidden;
+}
+.photo .plate img { width: 62%; height: auto; mix-blend-mode: multiply; }
+.photo .plate .emoji-glyph { font-size: 5rem; text-align: center; filter: sepia(0.35) saturate(0.7); }
+.photo.square .plate { aspect-ratio: 1; }
+.photo.square .plate img { width: 80%; }
+.photo.wide .plate { aspect-ratio: 16 / 10; }
+.photo.wide .plate img { width: 46%; }
+.photo figcaption { font-family: var(--font-label); font-size: 0.72rem; color: var(--color-ink-soft); margin-top: 0.3rem; line-height: 1.35; }
+.photo figcaption b { color: var(--color-ink); }
+
+/* Printed emoji at text size and in small places. */
+.emoji-press { mix-blend-mode: multiply; }
+.emoji-flat { display: inline-block; width: 1.25em; height: 1.25em; vertical-align: -0.25em; }
+.emoji-glyph { font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
+.emoji-mark { width: 2.75rem; height: 2.75rem; flex: none; mix-blend-mode: multiply; }
+span.emoji-mark { font-size: 2rem; line-height: 2.75rem; text-align: center; }
+/* legacy sizes, still used by pages not yet redrawn */
 .emoji-xl { font-size: 2.25rem; line-height: 1; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
 .emoji-md { font-size: 1.6rem; line-height: 1; font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji", sans-serif; }
 
-.event-card {
-  position: relative;
-  background: var(--color-base-100);
-  border: 2px solid color-mix(in oklch, var(--color-base-content) 18%, transparent);
-  border-radius: 1rem;
-  padding: 0.75rem;
-  transition: border-color 0.1s;
-}
-.event-card:hover { border-color: var(--color-base-content); }
+/* Side boxes: a heavy rule on top, a small label, a title. */
+.box { border-top: 3px solid var(--rule-strong); padding-top: 0.5rem; }
+.box-title { font-family: var(--font-display); font-size: 1.25rem; font-weight: 750; margin: 0.2rem 0 0.5rem; font-variation-settings: "SOFT" 100; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; flex-wrap: wrap; border-top: 3px double var(--rule-strong); padding-top: 0.6rem; margin-bottom: 0.9rem; }
+.section-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 800; margin: 0; font-variation-settings: "SOFT" 100; }
 
-.day-cell {
-  display: flex; flex-direction: column; gap: 0.25rem;
-  min-height: 4.5rem; padding: 0.4rem 0.5rem;
-  border: 2px solid color-mix(in oklch, var(--color-base-content) 15%, transparent);
-  border-radius: 0.75rem; background: var(--color-base-100);
-}
-.day-cell:hover { border-color: var(--color-base-content); }
-.day-cell.today { border-color: var(--color-primary); background: color-mix(in oklch, var(--color-primary) 10%, var(--color-base-100)); }
+/* "Go somewhere" links: one look everywhere. */
+.more { display: inline-block; margin-top: 0.6rem; color: var(--color-press-blue); text-decoration: none; border-bottom: 1.5px solid currentColor; }
+.more:hover { color: var(--color-ink); background: var(--color-marker); }
 
-/* The calendar widget, on the home page (3 months, `month-big`) and on /events (12). One style:
-   days with events sit on the page background in a soft tile, empty days fade. No colour fill
-   and no counts. */
+/* The clip action: the one verb on a story. */
+.clip {
+  font-family: var(--font-label); font-weight: 700; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase;
+  background: none; border: 0; border-bottom: 1.5px solid var(--color-marker); color: var(--color-ink);
+  cursor: pointer; padding: 0.15rem 0; display: inline-flex; gap: 0.35rem; align-items: center; text-decoration: none;
+}
+.clip:hover { background: var(--color-marker); }
+.clip-form { display: inline-flex; gap: 0.5rem; align-items: center; }
+.clip-form select { font-family: var(--font-label); font-size: 0.75rem; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--rule); max-width: 11rem; padding: 0.1rem 0; }
+.clipped .clip { border-bottom-color: transparent; color: var(--color-press-blue); }
+
+/* Like: "♡ 12". */
+.like { font-family: var(--font-label); font-size: 0.75rem; font-weight: 700; background: none; border: 0; color: var(--color-ink-soft); cursor: pointer; padding: 0; text-decoration: none; font-variant-numeric: tabular-nums; display: inline-flex; gap: 0.25rem; }
+.like:hover, .like[aria-pressed="true"] { color: var(--color-error); }
+
+/* Classified ads: whole-card links to calendars. */
+.classifieds { columns: 2 16rem; column-gap: 1.2rem; column-rule: 1px solid var(--rule); }
+.ad { display: block; break-inside: avoid; border: 1px solid var(--rule-strong); padding: 0.55rem 0.65rem; margin-bottom: 0.8rem; font-size: 0.92rem; line-height: 1.35; text-decoration: none; color: inherit; }
+.ad strong { display: flex; gap: 0.4rem; align-items: center; font-family: var(--font-label); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.15rem; }
+.ad strong img { width: 1.3rem; height: 1.3rem; }
+.ad .owner { display: flex; justify-content: space-between; gap: 0.5rem; color: var(--color-ink-soft); font-family: var(--font-label); font-size: 0.7rem; margin-top: 0.35rem; }
+.ad .go { color: var(--color-press-blue); font-weight: 700; opacity: 0; }
+.ad.boxed { border-width: 2px; box-shadow: inset 0 0 0 3px var(--color-paper), inset 0 0 0 4px var(--color-ink); padding: 0.8rem; }
+a.ad:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
+@media (hover: none) { .ad .go { opacity: 1; } }
+
+/* The month as a crossword: day numbers like clue numbers, black squares off the month. */
+.xword { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 2px solid var(--rule-strong); max-width: 26rem; background: var(--color-paper); }
+.xword .h { font-family: var(--font-label); font-size: 0.62rem; letter-spacing: 0.1em; text-align: center; padding: 0.2rem 0; border-bottom: 1px solid var(--rule-strong); background: color-mix(in srgb, var(--color-ink) 6%, transparent); text-transform: uppercase; }
+.xword a, .xword .blk { position: relative; aspect-ratio: 1; border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: grid; place-items: center; text-decoration: none; color: inherit; }
+.xword .blk { background: var(--color-ink); }
+.xword small { position: absolute; top: 2px; left: 4px; font-family: var(--font-label); font-size: 0.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.xword :is(.emoji-flat, .emoji-glyph) { width: 46%; height: auto; filter: grayscale(1) sepia(0.3); opacity: 0.6; }
+.xword a:hover { background: color-mix(in srgb, var(--color-marker) 60%, transparent); }
+.xword a:hover :is(.emoji-flat, .emoji-glyph), .xword a.today :is(.emoji-flat, .emoji-glyph) { filter: none; opacity: 1; }
+.xword a.today { background: var(--color-marker); }
+.xword a.past :is(.emoji-flat, .emoji-glyph) { opacity: 0.3; }
+
+/* Sky report */
+.sky { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.8rem; align-items: center; }
+.sky img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.sky dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; font-size: 0.92rem; }
+.sky dt { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); padding-top: 0.2rem; }
+.sky dd { margin: 0; font-variant-numeric: tabular-nums; }
+.names { columns: 2; column-gap: 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.95rem; }
+.names li { break-inside: avoid; }
+.names li::before { content: "· "; color: var(--color-press-blue); }
+
+/* ------------------------------------------------------------------ the front page */
+
+.front { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 1.6rem 2rem; margin-top: 1.4rem; }
+.front > * { min-width: 0; }
+.front-side { border-left: 1px solid var(--rule); padding-left: 2rem; display: grid; gap: 1.4rem; align-content: start; }
+.lead { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.lead .photo .plate { aspect-ratio: 1; }
+.lead .photo .plate img { width: 74%; }
+.trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.features { grid-column: 1 / -1; }
+.features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
+.features-grid p { font-size: 0.93rem; }
+.lower { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
+.lower > * { min-width: 0; }
+.notices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; margin-top: 1.6rem; }
+.notices .ad { margin-bottom: 1rem; }
+@media (max-width: 620px) { .notices { grid-template-columns: minmax(0, 1fr); } }
+.hint { color: var(--color-ink-soft); font-style: italic; margin: 0 0 0.7rem; font-size: 0.93rem; }
+.tomorrow { grid-column: 1 / -1; border-top: 1px solid var(--rule-strong); border-bottom: 3px double var(--rule-strong); padding-block: 0.5rem; display: flex; gap: 0.4rem 1.2rem; align-items: baseline; flex-wrap: wrap; }
+.tomorrow p { margin: 0; flex: 1 1 20rem; }
+.tomorrow em { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
+.tomorrow em a { color: inherit; text-decoration: none; }
+.tomorrow em a:hover { background: var(--color-marker); }
+.briefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
+@media (max-width: 900px) {
+  .front { grid-template-columns: minmax(0, 1fr); }
+  .front-side { border-left: 0; padding-left: 0; border-top: 3px double var(--rule-strong); padding-top: 0.8rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.4rem 2rem; }
+  .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lower { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .lead, .trio { grid-template-columns: minmax(0, 1fr); }
+  .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem 1rem; }
+  .features-grid .headline-md { font-size: 1.05rem; }
+  .features-grid p { font-size: 0.85rem; }
+}
+
+/* ------------------------------------------------------------------ cards on inner pages */
+
+/* An event in a list: a story in miniature, ruled off from the one above. */
+.event-card { position: relative; display: flex; gap: 0.8rem; padding: 0.8rem 0.4rem 0.9rem; border-top: 1px solid var(--rule); }
+.event-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; margin: 0; font-variation-settings: "SOFT" 100; }
+.event-card.clipped { background: var(--color-paper-fresh); box-shadow: 4px 6px 14px -8px rgb(0 0 0 / 0.3); }
+.event-cal { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-press-blue); text-decoration: underline dotted; text-underline-offset: 3px; }
+.event-cal:hover { text-decoration-style: solid; }
+
+/* A calendar card is a classified ad. */
+.cal-card .cal-emoji { display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0.35rem 0; }
+.cal-card .cal-emoji img { width: 1.6rem; height: 1.6rem; }
+
+/* Tag chips */
+.tag-chip { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.04em; border: 1px solid var(--rule); padding: 0.02rem 0.4rem; text-decoration: none; color: var(--color-ink-soft); background: transparent; cursor: pointer; }
+.tag-chip:hover, .tag-chip.on { background: var(--color-ink); color: var(--color-paper-fresh); border-color: var(--color-ink); }
+
+/* Month grids on /events: the crossword's quieter cousin. */
 .month-name { margin-bottom: 0.25rem; }
-.month-heads, .month-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
-.month-heads { text-align: center; font-size: 0.6rem; text-transform: uppercase; opacity: 0.5; margin-bottom: 2px; }
-.month-big .month-heads { font-size: 0.65rem; }
-.month-big .month-days, .month-big .month-heads { gap: 4px; }
-.cal-day {
-  display: flex; align-items: center; justify-content: center; aspect-ratio: 1;
-  border-radius: 0.4rem; font-size: 0.68rem; line-height: 1; border: 1.5px solid transparent;
-  opacity: 0.38;
-}
-.cal-day.has {
-  opacity: 1; background: var(--color-base-200);
-  border-color: color-mix(in oklch, var(--color-base-content) 14%, transparent);
-}
-.cal-day:hover { opacity: 1; border-color: var(--color-base-content); }
-.month-big .cal-day { font-size: 0.95rem; border-radius: 0.5rem; }
+.month-heads, .month-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; }
+.month-heads { text-align: center; font-family: var(--font-label); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); margin-bottom: 2px; }
+.month-days { border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.month-days > * { border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.month-days > span { background: color-mix(in srgb, var(--color-ink) 85%, transparent); }
+.cal-day { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; font-family: var(--font-label); font-size: 0.68rem; line-height: 1; text-decoration: none; color: var(--color-ink-soft); opacity: 0.45; }
+.cal-day.has { opacity: 1; color: var(--color-ink); }
+.cal-day:hover { opacity: 1; background: color-mix(in srgb, var(--color-marker) 55%, transparent); }
+.month-big .cal-day { font-size: 0.9rem; }
 .cal-day.now { font-weight: 800; text-decoration: underline; }
-.cal-day.sel { opacity: 1; border-color: var(--color-base-content); box-shadow: 1px 1px 0 var(--color-base-content); }
+.cal-day.sel { opacity: 1; background: var(--color-marker); color: var(--color-ink); font-weight: 800; }
+.day-cell { display: flex; flex-direction: column; gap: 0.25rem; min-height: 4.5rem; padding: 0.4rem 0.5rem; border: 1px solid var(--rule); text-decoration: none; color: inherit; }
+.day-cell:hover { background: color-mix(in srgb, var(--color-marker) 40%, transparent); }
+.day-cell.today { background: var(--color-marker); }
 
-/* The calendar an event card belongs to: muted, top right. */
-.event-cal {
-  flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  font-size: 0.7rem; line-height: 1.4; color: color-mix(in oklch, var(--color-base-content) 50%, transparent);
+/* ------------------------------------------------------------------ components (daisyUI names) */
+
+.panel { background: color-mix(in srgb, var(--color-paper-fresh) 70%, transparent); border-top: 3px solid var(--rule-strong); border-bottom: 1px solid var(--rule); }
+.cta { background: transparent; }
+.rounded-box { border-radius: 0; }
+
+.link { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; cursor: pointer; }
+.link:hover { text-decoration-color: var(--color-press-blue); background: color-mix(in srgb, var(--color-marker) 50%, transparent); }
+.link-hover { text-decoration: none; }
+.link-hover:hover { text-decoration: underline; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; flex-wrap: nowrap;
+  min-height: 2.4rem; padding: 0.35rem 1rem; border: 1.5px solid var(--color-ink); border-radius: 2px;
+  background: transparent; color: var(--color-ink); cursor: pointer; text-decoration: none; white-space: nowrap;
+  font-family: var(--font-label); font-weight: 700; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.1;
 }
-.event-cal:hover { color: var(--color-base-content); text-decoration: underline; }
+.btn:hover { background: var(--color-ink); color: var(--color-paper-fresh); }
+.btn:disabled, .btn-disabled { opacity: 0.45; pointer-events: none; }
+.btn-sm { min-height: 2rem; padding: 0.25rem 0.7rem; font-size: 0.72rem; }
+.btn-xs { min-height: 1.6rem; padding: 0.1rem 0.5rem; font-size: 0.66rem; }
+.btn-primary { background: var(--color-ink); color: var(--color-paper-fresh); }
+.btn-primary:hover { background: var(--color-press-blue); border-color: var(--color-press-blue); }
+.btn-ghost { border-color: transparent; }
+.btn-ghost:hover { background: color-mix(in srgb, var(--color-marker) 60%, transparent); color: var(--color-ink); border-color: transparent; }
+.btn-active { border-bottom: 2px solid var(--color-ink); }
+.btn-error { border-color: var(--color-error); color: var(--color-error); }
+.btn-error:hover { background: var(--color-error); color: var(--color-paper-fresh); }
+.btn-success { border-color: var(--color-success); color: var(--color-success); }
+.btn-success:hover { background: var(--color-success); color: var(--color-paper-fresh); }
+.btn-circle { border-radius: 999px; padding: 0; width: 2rem; }
 
-/* A calendar card: a "tear-off" header with its key emoji underneath. */
-.cal-card { overflow: hidden; }
-.cal-card .cal-top {
-  background: var(--color-primary); color: var(--color-primary-content);
-  padding: 0.35rem 0.8rem; font-weight: 800; letter-spacing: 0.02em;
+.badge {
+  display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.05rem 0.4rem; border: 1px solid var(--color-ink);
+  font-family: var(--font-label); font-weight: 700; font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.4; white-space: nowrap;
 }
-.cal-card .cal-emoji { display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.75rem; min-height: 4rem; font-size: 1.5rem; }
+.badge-sm { font-size: 0.6rem; padding: 0 0.35rem; }
+.badge-ghost { border-color: var(--rule); color: var(--color-ink-soft); }
+.badge-primary, .badge-info { border-color: var(--color-press-blue); color: var(--color-press-blue); }
+.badge-success { border-color: var(--color-success); color: var(--color-success); }
+.badge-warning { border-color: var(--color-warning); color: var(--color-warning); background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
+.badge-error { border-color: var(--color-error); color: var(--color-error); }
 
-.tag-chip { border: 1.5px solid color-mix(in oklch, var(--color-base-content) 25%, transparent); border-radius: 999px; padding: 0.05rem 0.55rem; font-size: 0.75rem; }
-.tag-chip:hover, .tag-chip.on { background: var(--color-base-content); color: var(--color-base-100); }
-
-/* ------------------------------------------------------------- pastel pop-art touches */
-
-/* Big headings: ink letters with a flat bubblegum copy knocked off to the corner. */
-.pop-title { text-shadow: var(--look-title-shadow); }
-:lang(th) .pop-title, :lang(lt) .pop-title { text-shadow: var(--look-title-shadow); }
-
-/* The date on the home page: a tilted butter-yellow sticker. */
-.date-sticker {
-  display: inline-block; margin-bottom: 0.6rem; padding: 0.15rem 0.8rem;
-  background: var(--color-accent); color: var(--color-accent-content);
-  border: var(--border) solid var(--look-border); border-radius: 999px;
-  box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border);
-  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
-  transform: rotate(var(--look-tilt));
+.input, .select, .textarea {
+  font: inherit; font-size: 1rem; color: var(--color-ink); background-color: var(--color-paper-fresh);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 40%, transparent); border-radius: 2px;
+  padding: 0.45rem 0.6rem; min-height: 2.5rem; min-width: 0; max-width: 100%;
 }
+.input:focus, .select:focus, .textarea:focus { outline: 2px solid var(--color-press-blue); outline-offset: 0; border-color: var(--color-ink); }
+.select { padding-right: 1.8rem; appearance: none; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-ink) 50%), linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position: calc(100% - 14px) 52%, calc(100% - 9px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.textarea { min-height: 6rem; line-height: 1.45; }
+.input-sm, .select-sm, .textarea-sm { min-height: 2rem; padding-block: 0.25rem; font-size: 0.9rem; }
+.input-xs, .select-xs { min-height: 1.6rem; padding-block: 0.1rem; font-size: 0.8rem; }
+.checkbox, .radio { accent-color: var(--color-ink); width: 1.05rem; height: 1.05rem; cursor: pointer; flex: none; }
+.checkbox-sm, .radio-sm { width: 0.95rem; height: 0.95rem; }
+.radio-primary { accent-color: var(--color-press-blue); }
+.label { display: inline-flex; align-items: center; }
 
-/* Event emoji sit on a flat pastel disc, cycling through the palette like a sticker sheet. */
-.event-card > .emoji-xl {
-  display: flex; align-items: center; justify-content: center; align-self: flex-start;
-  width: 3.25rem; height: 3.25rem; font-size: 1.75rem; border-radius: 999px;
-  border: var(--border) solid var(--look-disc-border); background: var(--color-primary);
-}
-.event-card:nth-child(4n+2) > .emoji-xl { background: var(--color-secondary); }
-.event-card:nth-child(4n+3) > .emoji-xl { background: var(--color-accent); }
-.event-card:nth-child(4n+4) > .emoji-xl { background: var(--color-info); }
-.event-card { border-color: color-mix(in oklch, var(--color-base-content) 30%, transparent); }
-.event-card:hover { box-shadow: var(--look-offset-sm) var(--look-offset-sm) 0 var(--look-border); transform: translate(-1px, -1px); }
+/* Field labels sit above their field (daisyUI's floating labels, made static). */
+.floating-label { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.floating-label > span { font-family: var(--font-label); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); }
+.fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 0.35rem; }
+.fieldset-legend { font-family: var(--font-label); font-weight: 700; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; }
 
-/* Calendar cards: the tear-off header gets a Ben-Day dot screen. */
-.cal-card .cal-top {
-  background-image: radial-gradient(color-mix(in oklch, var(--color-base-content) 16%, transparent) 1.1px, transparent 1.5px);
-  background-size: 7px 7px;
-}
+.join { display: inline-flex; align-items: stretch; }
+.join > .join-item + .join-item { margin-left: -1px; }
 
-/* Pastel colours are too light to read as text on paper: darken them for the few text uses. */
-.text-primary { color: color-mix(in oklch, var(--color-primary) 55%, var(--color-base-content)); }
-.text-warning { color: color-mix(in oklch, var(--color-warning) 40%, var(--color-base-content)); }
-.text-success { color: color-mix(in oklch, var(--color-success) 40%, var(--color-base-content)); }
-.text-secondary { color: color-mix(in oklch, var(--color-secondary) 45%, var(--color-base-content)); }
-.text-info { color: color-mix(in oklch, var(--color-info) 40%, var(--color-base-content)); }
-.badge-primary, .badge-success, .badge-warning, .badge-info, .badge-error { border: 1.5px solid var(--color-base-content); }
+.alert { display: flex; gap: 0.6rem; align-items: center; padding: 0.6rem 0.8rem; border: 1.5px solid var(--color-ink); background: var(--color-paper-fresh); }
+.alert-info { border-color: var(--color-press-blue); }
+.alert-success { border-color: var(--color-success); }
+.alert-warning { border-color: var(--color-warning); background: color-mix(in srgb, var(--color-marker) 35%, var(--color-paper-fresh)); }
+.alert-error { border-color: var(--color-error); color: var(--color-error); }
 
-/* Panels pick up a pastel corner so the page isn't all cream. */
-.cta { background: var(--look-cta); }
+.dropdown { position: relative; display: inline-block; }
+.dropdown > [role="button"] { cursor: pointer; }
+.dropdown-content { position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 30; min-width: 12rem; text-align: left; }
+.dropdown-end .dropdown-content { left: auto; right: 0; }
+.dropdown:not(:focus-within) .dropdown-content { display: none; }
 
-/* Centered home page. */
-.center-stack { text-align: center; display: flex; flex-direction: column; align-items: center; }
-.center-stack .event-card { text-align: left; }
-/* Header and footer rules follow the theme's line colour (hairline in the evening edition). */
-.masthead { border-bottom: var(--border) solid var(--look-border); }
-.masthead-foot { border-top: var(--border) solid var(--look-border); }
+.menu { list-style: none; margin: 0; padding: 0.35rem; display: flex; flex-direction: column; background: var(--color-paper-fresh); border: 1.5px solid var(--color-ink); box-shadow: 4px 6px 14px -6px rgb(0 0 0 / 0.35); }
+.menu li > a, .menu li > button, .menu li > form > button { display: block; width: 100%; text-align: left; padding: 0.35rem 0.6rem; background: none; border: 0; font: inherit; font-size: 0.95rem; color: inherit; text-decoration: none; cursor: pointer; }
+.menu li > a:hover, .menu li > button:hover, .menu li > form > button:hover { background: color-mix(in srgb, var(--color-marker) 60%, transparent); }
+.menu-title { padding: 0.35rem 0.6rem; font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
+.menu .menu-active { background: var(--color-marker); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 0 1.2rem; border-bottom: 1px solid var(--rule-strong); }
+.tab { font-family: var(--font-label); font-weight: 700; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.4rem 0; margin-bottom: -1px; border-bottom: 3px solid transparent; text-decoration: none; color: var(--color-ink-soft); cursor: pointer; }
+.tab:hover { color: var(--color-ink); border-bottom-color: var(--color-marker); }
+.tab-active { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.tabs-sm .tab { font-size: 0.68rem; }
+
+.divider { display: flex; align-items: center; gap: 0.8rem; margin-block: 1rem; font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); }
+.divider::before, .divider::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+
+.stats { display: inline-grid; grid-auto-flow: row; border: 1px solid var(--rule-strong); }
+.stat { padding: 0.6rem 1rem; border-bottom: 1px solid var(--rule); }
+.stat-title { font-family: var(--font-label); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-ink-soft); }
+.stat-value { font-family: var(--font-display); font-size: 1.8rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+@media (min-width: 640px) { .sm\:stats-horizontal { grid-auto-flow: column; } .sm\:stats-horizontal .stat { border-bottom: 0; border-right: 1px solid var(--rule); } }
+
+dialog { border: 1.5px solid var(--color-ink); background: var(--color-paper-fresh); color: var(--color-ink); padding: 1.2rem; max-width: min(36rem, calc(100vw - 2rem)); margin: auto; }
+dialog::backdrop { background: rgb(31 27 24 / 0.35); }
+
+.text-primary { color: var(--color-press-blue); }

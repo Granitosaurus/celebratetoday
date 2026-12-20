@@ -16,18 +16,15 @@
       ];
       forAll = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
 
-      daisyuiVersion = "5.8.3";
-      daisyui =
+
+      # Noto Color Emoji exactly as the Dockerfile's `emoji` stage downloads it (nixpkgs builds its
+      # own copy from source, which differs byte for byte), so local and production photos match.
+      notoEmojiVersion = "2.051";
+      notoEmoji =
         pkgs:
         pkgs.fetchurl {
-          url = "https://github.com/saadeghi/daisyui/releases/download/v${daisyuiVersion}/daisyui.mjs";
-          hash = "sha256-sedY56cZyiE+xRsuvMWGeN1beahFsoU8uKdCa1NoB2I=";
-        };
-      daisyuiTheme =
-        pkgs:
-        pkgs.fetchurl {
-          url = "https://github.com/saadeghi/daisyui/releases/download/v${daisyuiVersion}/daisyui-theme.mjs";
-          hash = "sha256-49xqApxemNrbHrEIqnVZ38bb41sDNGdwk84ET5PjGXw=";
+          url = "https://github.com/googlefonts/noto-emoji/raw/v${notoEmojiVersion}/fonts/NotoColorEmoji.ttf";
+          sha256 = "72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b";
         };
     in
     {
@@ -36,18 +33,25 @@
         let
           python = pkgs.python313;
 
-          # Tailwind v4 standalone CLI + daisyUI as a local plugin file, so no node_modules.
+          # Tailwind v4 standalone CLI, so no node_modules.
           build-css = pkgs.writeShellScriptBin "build-css" ''
             set -euo pipefail
             cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
-            mkdir -p assets/vendor celebratetoday/static
-            ln -sf ${daisyui pkgs} assets/vendor/daisyui.mjs
-            ln -sf ${daisyuiTheme pkgs} assets/vendor/daisyui-theme.mjs
+            mkdir -p celebratetoday/static
             exec ${pkgs.tailwindcss_4}/bin/tailwindcss -i assets/app.css -o celebratetoday/static/app.css "$@"
+          '';
+
+          # Prints every Pebble emoji as a halftone press photo into static/emoji (gitignored).
+          press-emoji = pkgs.writeShellScriptBin "press-emoji" ''
+            set -euo pipefail
+            cd "$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+            exec uv run --group press python scripts/press_emoji.py \
+              --font ${notoEmoji pkgs} --out celebratetoday/static/emoji "$@"
           '';
 
           dev = pkgs.writeShellScriptBin "dev" ''
             set -euo pipefail
+            [ -d celebratetoday/static/emoji/press ] || press-emoji
             build-css --minify
             exec uv run ct serve --reload --debug "$@"
           '';
@@ -66,6 +70,7 @@
               pkgs.sqlite
               pkgs.ruff
               build-css
+              press-emoji
               pkgs.ty
               pkgs.cf # Cloudflare CLI (cf), for dashboard changes via CLI
               dev
@@ -88,6 +93,7 @@
               echo "celebratetoday.app dev shell"
               echo "  dev                 build css + run server with reload"
               echo "  build-css --watch   rebuild tailwind on template changes"
+              echo "  press-emoji         print the emoji press photos (about a minute)"
               echo "  uv run ct --help     admin CLI"
             '';
           };

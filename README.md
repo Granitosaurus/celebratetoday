@@ -8,14 +8,14 @@ public and listed after an admin approves) and load one as JSON, for example on 
 Events can be private (yours) or public (admin-approved library), exactly like stickers on
 sticker.homes; calendars work like its homes. Login is Mastodon or Bluesky.
 
-Stack: Python 3.13 · Litestar · SQLite (FTS5) · Jinja · Tailwind v4 + daisyUI · vanilla JS
+Stack: Python 3.13 · Litestar · SQLite (FTS5) · Jinja · Tailwind v4 (layout utilities) + own CSS · vanilla JS
 (no inline scripts) · cyclopts CLI. The skeleton is `~/projects/sticker.homes`.
 
 ## Development
 
 ```sh
 cp .env.example .env          # set CT_SECRET_KEY at least
-nix develop                   # python, uv, tailwind+daisyUI, ruff; runs `uv sync`
+nix develop                   # python, uv, tailwind, ruff; runs `uv sync`
 uv run ct import seed/events.json && uv run ct official   # load the dataset
 dev                           # build CSS, serve http://127.0.0.1:8000 with reload
 uv run pytest -W error::DeprecationWarning

@@ -55,55 +55,63 @@ def _decorate(conn, user, events: list[dict], lang: str) -> dict:
 
 @get("/", sync_to_thread=True)
 def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str] = "") -> Template:
-    """Home: today's events, the month at a glance, what the site is for, top calendars.
+    """The front page: today's stories from the Official calendar, a section per curated
+    calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's."""
     today = dates.today()
     month, day = dates.parse_key(d) or (today.month, today.day)
+    try:
+        shown = date(today.year, month, day)
+    except ValueError:  # Feb 29 asked for in a common year
+        shown = today
     lang = i18n.request_lang(request, user)
+    page_lang = ui.page_lang(lang, "index.html.jinja")
     with db.read() as conn:
-        events = services.translate_events(
-            conn, services.day_events(conn, user, month, day, today.year), lang
-        )
-        ctx = _decorate(conn, user, events, lang)
+        front = services.front_page(conn, user, month, day, today.year, lang)
+        every = [
+            *([front["lead"]] if front["lead"] else []),
+            *front["stories"],
+            *(f["event"] for f in front["features"]),
+        ]
+        ctx = _decorate(conn, user, every, lang)
         calendars = services.translate_calendars(
-            conn, services.listed_calendars(conn, limit=6), lang
+            conn, services.listed_calendars(conn, limit=8), lang
         )
         official = services.official_calendar(conn)
         if official:
             services.translate_calendars(conn, [official], lang)
         covers = services.cover_events(
-            conn, [c["id"] for c in [*calendars, *([official] if official else [])]]
+            conn, [c["id"] for c in [*calendars, *([official] if official else [])]], per=6
         )
-        # Last month, this month, next month (the year turns over in January and December).
-        counts: dict[tuple[int, int], int] = {}
-        months = []
-        for step in (-1, 0, 1):
-            n = (month - 1 + step) % 12 + 1
-            y = today.year + (month - 1 + step) // 12
-            counts |= services.counts_by_date(conn, user, month=n, year=y)
-            months.append(
-                (
-                    n,
-                    dates.month_name(n, ui.page_lang(lang, "index.html.jinja")),
-                    range(1, dates.DAYS_IN_MONTH[n - 1] + 1),
-                    calendar.monthrange(y, n)[0],
-                )
-            )
+        grid = services.month_emoji(conn, month, today.year)
+    days_in_year = 366 if dates.is_leap(today.year) else 365
+    doy = dates.day_of_year(month, day, today.year)
     return render(
         request,
         "index.html.jinja",
         user=user,
+        front=True,
+        dateline_day=shown,
         today_key=dates.key(month, day),
-        now_key=dates.key(month, day),
-        label=dates.label(month, day, ui.page_lang(lang, "index.html.jinja")),
-        events=events,
+        label=dates.label(month, day, page_lang),
+        doy=doy,
+        days_left=days_in_year - doy,
+        days_in_year=days_in_year,
+        moon=dates.moon(shown),
+        month=month,
+        day=day,
+        month_heading=dates.month_name(month, page_lang),
+        month_days=dates.DAYS_IN_MONTH[month - 1]
+        if month != 2 or dates.is_leap(today.year)
+        else 28,
+        month_lead=calendar.monthrange(today.year, month)[0],
+        grid=grid,
         calendars=calendars,
-        covers=covers,
         official=official,
-        counts=counts,
-        months=months,
-        month_names=dates.MONTH_NAMES,
+        covers=covers,
+        countries=services.COUNTRIES,
         content_lang=lang,
+        **front,
         **ctx,
     )
 

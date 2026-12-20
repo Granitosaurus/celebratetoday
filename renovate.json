@@ -45,15 +45,15 @@
     },
     {
       "customType": "regex",
-      "description": "daisyUI version in flake.nix",
+      "description": "Noto Color Emoji version in flake.nix",
       "managerFilePatterns": [
         "/(^|/)flake\\.nix$/"
       ],
       "matchStrings": [
-        "daisyuiVersion = \"(?<currentValue>[^\"]+)\";"
+        "notoEmojiVersion = \"(?<currentValue>[^\"]+)\";"
       ],
-      "datasourceTemplate": "github-releases",
-      "depNameTemplate": "saadeghi/daisyui",
+      "datasourceTemplate": "github-tags",
+      "depNameTemplate": "googlefonts/noto-emoji",
       "extractVersionTemplate": "^v(?<version>.+)$"
     },
     {
@@ -89,25 +89,12 @@
       "groupName": "python dependencies (non-major)"
     },
     {
-      "description": "Dockerfile ARG for daisyUI has no leading v",
-      "matchManagers": [
-        "custom.regex"
-      ],
-      "matchFileNames": [
-        "Dockerfile"
-      ],
-      "matchDepNames": [
-        "saadeghi/daisyui"
-      ],
-      "extractVersion": "^v(?<version>.+)$"
-    },
-    {
-      "description": "Downloaded CSS tooling: Renovate can't recompute the pinned checksums",
+      "description": "Downloaded build assets (Tailwind, the emoji font): Renovate can't recompute the pinned checksums",
       "matchDepNames": [
         "tailwindlabs/tailwindcss",
-        "saadeghi/daisyui"
+        "googlefonts/noto-emoji"
       ],
-      "groupName": "css tooling",
+      "groupName": "downloaded build assets",
       "labels": [
         "needs-hashes"
       ],

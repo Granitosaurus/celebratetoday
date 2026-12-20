@@ -13,7 +13,7 @@ LT = {
     "Events": "Renginiai",
     "Calendars": "Kalendoriai",
     "Log in": "Prisijungti",
-    "Celebrate today": "Švęskime šiandien",
+    "Make the days your own": "Kurkite savo dienas",
     "{n} event || {n} events": {
         "one": "{n} renginys",
         "few": "{n} renginiai",
@@ -113,7 +113,7 @@ def test_a_translated_page_says_so_and_the_rest_stays_english(client, ui_dir):
     home = client.get("/lt/")
     assert '<html lang="lt">' in home.text
     assert "Prisijungti" in home.text and "Renginiai" in home.text
-    assert "Švęskime šiandien" in home.text
+    assert "Kurkite savo dienas" in home.text
     # the pages that stay English (about, terms) say so
     about = client.get("/lt/about")
     assert '<html lang="en">' in about.text and "Prisijungti" not in about.text
@@ -213,8 +213,8 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
             return "Prisijungti"
         if "forms" in r:
             return {c: r["source"].replace("{n}", "{n} x") for c in r["forms"]}
-        if r["source"] == "Add":
-            return "Pridėti {oops}"  # bad: placeholder invented
+        if r["source"] == "Clip":
+            return "Iškirpti {oops}"  # bad: placeholder invented
         return ""
 
     (out / "lt.jsonl").write_text(
@@ -223,10 +223,10 @@ def test_export_fill_import_round_trip(client, ui_dir, tmp_path, capsys):
     capsys.readouterr()
     cli.ui_import(out)
     printed = capsys.readouterr().out
-    assert "rejected lt 'Add'" in printed
+    assert "rejected lt 'Clip'" in printed
     assert ui.catalog("lt")["Log in"] == "Prisijungti"
     assert isinstance(ui.catalog("lt")[f"{UNREVIEWED} || {UNREVIEWED}"], dict)
-    assert "Add" not in ui.catalog("lt")
+    assert "Clip" not in ui.catalog("lt")
     assert len(ui.missing("lt")) < len(rows)
     # a second export only asks for what is still missing
     cli.ui_export(out, langs="lt")

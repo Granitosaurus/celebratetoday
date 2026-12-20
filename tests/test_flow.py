@@ -238,7 +238,7 @@ def test_official_calendar_is_listed_once(client):
         )
         services.fill_official(conn, services.official_calendar(conn))
     text = client.get("/calendars").text
-    assert text.count(">Official<") + text.count("Official</") == 1
+    assert text.count(f'href="/calendar/{services.OFFICIAL_SLUG}"') == 1
 
 
 def test_add_to_calendar_from_event_card(client):
@@ -337,9 +337,9 @@ def test_mass_add_selected_and_all_matching(client):
 def test_home_page_is_celebrate_today(client):
     make_event(name="Chess Day", emoji="♟", month=7, day=20, tags=["games"])
     page = client.get("/?d=07-20").text
-    assert "Celebrate today" in page and "July 20" in page and "Chess Day" in page
-    assert "Browse by month" not in page and "cal-day" in page  # month widget instead
-    for cta in ("All events", "Add an event", "Create a calendar", "Create your events"):
+    assert "Celebrate" in page and "July 20" in page and "Chess Day" in page
+    assert 'class="xword"' in page  # the month as a crossword
+    for cta in ("Add an event", "Create a calendar", "Create your events"):
         assert cta in page
     assert client.get("/?d=garbage").status_code == 200  # falls back to today
 
