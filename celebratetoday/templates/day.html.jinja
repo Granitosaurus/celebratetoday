@@ -1,22 +1,64 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import event_card with context %}
+{% from "_macros.html.jinja" import story, kicker_for, event_card with context %}
 {% block title %}{{ label }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
 {% block description %}{% if events %}{{ events | map(attribute='name') | list | slice(1) | first | join(', ') | truncate(150) }}{% endif %}{% endblock %}
 {% block content %}
-<header class="flex flex-wrap items-center gap-3 mb-5">
-  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ prev_key }}" aria-label="{{ t('Previous day') }}">←</a>
-  <div class="flex-1 min-w-0">
-    <h1 class="font-display text-3xl sm:text-4xl">{{ label }}</h1>
-    <p class="text-sm text-base-content/60">{{ t('Day {n} of {year}', n=doy, year=year) }} · <a class="link" href="/month/{{ month }}">{{ month_title(month) }}</a> · <a class="link" href="/{{ doy }}?y={{ year }}">/{{ doy }}</a></p>
+{# A day is a back issue of the paper: its stories first, then a section per calendar. #}
+<header class="edition">
+  <a class="edition-arrow" href="/{{ prev_key }}" rel="prev"><span aria-hidden="true">‹</span> <span class="lbl">{{ t('Previous day') }}</span></a>
+  <div class="edition-title">
+    <p class="lbl muted">{{ t('Day {n} of {year}', n=doy, year=year) }} · <a class="link" href="/month/{{ month }}">{{ month_title(month) }}</a></p>
+    <h1 class="headline headline-page">{{ label }}</h1>
   </div>
-  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ next_key }}" aria-label="{{ t('Next day') }}">→</a>
-  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/events/new?date={{ key }}">{{ t('Add an event') }}</a>{% endif %}
+  <a class="edition-arrow next" href="/{{ next_key }}" rel="next"><span class="lbl">{{ t('Next day') }}</span> <span aria-hidden="true">›</span></a>
 </header>
-{% if events %}
-<div class="grid md:grid-cols-2 gap-3">
-  {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% endfor %}
+
+{% if stories %}
+<div class="trio mt-8">
+  {% for e in stories[:3] %}{{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=kicker_for(e)) }}{% endfor %}
 </div>
-{% else %}
-<div class="panel p-6">{{ t('Nothing here yet.') }} {% if user %}<a class="link" href="/events/new?date={{ key }}">{{ t('Add the first event.') }}</a>{% else %}{% set login %}<a class="link" href="/auth/login?next={{ path }}">{{ t('Log in') }}</a>{% endset %}{{ th('{link} to add one.', link=login) }}{% endif %}</div>
+{% if stories | length > 3 %}
+<div class="day-list mt-8">
+  {% for e in stories[3:] %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_cal=false) }}{% endfor %}
+</div>
 {% endif %}
+{% endif %}
+
+{% for s in sections %}
+<section class="mt-10" aria-labelledby="sec-{{ s.calendar.id }}">
+  <header class="section-head">
+    <h2 class="section-title" id="sec-{{ s.calendar.id }}"><a class="hl" href="{{ calendar_url(s.calendar) }}"{{ lang_attrs(s.calendar, 'title') }}>{{ s.calendar.title }}</a></h2>
+    <a class="more lbl mt-0" href="{{ calendar_url(s.calendar) }}">{{ t('Open calendar →') }}</a>
+  </header>
+  <div class="day-list">
+    {% for e in s.events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_cal=false) }}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+
+{% if name_days %}
+<section class="mt-10" aria-labelledby="sec-names">
+  <header class="section-head"><h2 class="section-title" id="sec-names">{{ t('Name days') }}</h2></header>
+  <div class="names-grid">
+    {% for nd in name_days %}
+    <div class="box">
+      <a class="lbl kicker" href="{{ calendar_url(nd.calendar) }}">{{ country_name(nd.country, countries.get(nd.country, '')) }}</a>
+      <p class="mt-1">{{ nd.names | join(' · ') }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+{% if not events %}
+<div class="box mt-8">
+  <h2 class="box-title">{{ t('Nothing here yet.') }}</h2>
+  <p>{% if user %}<a class="link" href="/events/new?date={{ key }}">{{ t('Add the first event.') }}</a>{% else %}{% set login %}<a class="link" href="/auth/login?next={{ path }}">{{ t('Log in') }}</a>{% endset %}{{ th('{link} to add one.', link=login) }}{% endif %}</p>
+</div>
+{% endif %}
+
+<p class="mt-10 flex flex-wrap gap-3">
+  <a class="btn btn-primary" href="/events/new?date={{ key }}">{{ t('Add an event') }}</a>
+  <a class="btn" rel="nofollow" href="/events?view=day&amp;day={{ key }}">{{ t('Browse the whole year') }}</a>
+</p>
 {% endblock %}

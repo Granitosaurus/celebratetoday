@@ -1,17 +1,25 @@
 {% extends "base.html.jinja" %}
 {% block title %}{{ month_title(month) }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
 {% block content %}
-<header class="flex items-center gap-3 mb-5">
-  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ prev_month }}" aria-label="{{ t('Previous month') }}">←</a>
-  <h1 class="font-display text-3xl sm:text-4xl flex-1">{{ month_title(month) }}</h1>
-  <a class="btn btn-sm btn-pop bg-base-100" href="/month/{{ next_month }}" aria-label="{{ t('Next month') }}">→</a>
+{# The month as a wall calendar in the crossword style of the front page: each square names the
+   day's first stories. #}
+<header class="edition">
+  <a class="edition-arrow" href="/month/{{ prev_month }}" rel="prev"><span aria-hidden="true">‹</span> <span class="lbl">{{ month_title(prev_month) }}</span></a>
+  <div class="edition-title"><h1 class="headline headline-page">{{ month_title(month) }}</h1></div>
+  <a class="edition-arrow next" href="/month/{{ next_month }}" rel="next"><span class="lbl">{{ month_title(next_month) }}</span> <span aria-hidden="true">›</span></a>
 </header>
-<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
-  {% for d in days %}
-  <a class="day-cell" href="/{{ key(month, d) }}">
-    <span class="flex justify-between"><strong>{{ d }}</strong></span>
-    <span class="text-lg leading-tight break-all">{% for e in by_day.get(d, [])[:8] %}{{ e.emoji or '·' }}{% endfor %}</span>
+<div class="month-wall mt-6">
+  {% for h in weekday_heads() %}<span class="h">{{ h }}</span>{% endfor %}
+  {% for _ in range(lead) %}<span class="blk"></span>{% endfor %}
+  {% for d in days %}{% set items = by_day.get(d, []) %}
+  <a class="{{ 'today' if d == today_day }}" href="/{{ key(month, d) }}"{% if d == today_day %} aria-current="date"{% endif %}>
+    <small>{{ d }}</small>
+    {% if items %}
+    <span class="wall-marks" aria-hidden="true">{% for e in items[:4] %}{{ emoji_img(e.shown_emoji or e.emoji, 'flat') }}{% endfor %}</span>
+    <span class="wall-names">{% for e in items[:2] %}<span{{ lang_attrs(e, 'name') }}>{{ e.name }}</span>{% endfor %}{% if items | length > 2 %}<span class="muted">{{ t('+{n} more', n=items | length - 2) }}</span>{% endif %}</span>
+    {% endif %}
   </a>
   {% endfor %}
+  {% for _ in range((7 - (lead + days | length) % 7) % 7) %}<span class="blk"></span>{% endfor %}
 </div>
 {% endblock %}

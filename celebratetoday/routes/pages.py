@@ -190,6 +190,7 @@ def day_page(
     return render(
         request,
         "day.html.jinja",
+        **services.group_day(events, ctx["event_cal"]),
         user=user,
         key=key,
         month=month,
@@ -213,18 +214,25 @@ def month_page(
 ) -> Template:
     if not 1 <= month <= 12:
         raise NotFoundException()
+    year = dates.today().year
+    lang = i18n.request_lang(request, user)
     with db.read() as conn:
         counts = {d: n for (m, d), n in services.counts_by_date(conn, user, month=month).items()}
-        events, _ = services.list_events(conn, user, month=month, sort="date", limit=2000)
-    by_day: dict[int, list[dict]] = {}
-    for e in events:
-        if len(by_day.setdefault(e["day"], [])) < 40:
-            by_day[e["day"]].append(e)
+        # Each day shows its stories (the Official calendar's events), like the front page.
+        by_day = services.month_stories(conn, month, year)
+        if not by_day:  # no Official calendar: the whole library
+            events, _ = services.list_events(conn, user, month=month, sort="date", limit=2000)
+            for e in events:
+                by_day.setdefault(e["day"], []).append(e)
+        services.translate_events(conn, [e for day in by_day.values() for e in day[:2]], lang)
     return render(
         request,
         "month.html.jinja",
         user=user,
         month=month,
+        lead=calendar.monthrange(year, month)[0],
+        today_day=dates.today().day if dates.today().month == month else 0,
+        content_lang=lang,
         month_name=dates.month_name(month),
         prev_month=12 if month == 1 else month - 1,
         next_month=1 if month == 12 else month + 1,
@@ -410,13 +418,24 @@ def event_page(
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
         e = _event_or_404(conn, slug, user)
-        services.translate_events(conn, [e], lang)
+        # "Also on this day": the day's other stories, like a related-articles column.
+        _, also = services.site_calendar_day(
+            conn, services.OFFICIAL_SLUG, e["month"], e["day"], e["year"] or dates.today().year
+        )
+        also = [a for a in also if a["id"] != e["id"]][:6]
+        services.translate_events(conn, [e, *also], lang)
         ctx = _decorate(conn, user, [e], lang)
+        homes = services.translate_calendars(
+            conn, services.event_home_calendars(conn, e["id"]), lang
+        )
     return render(
         request,
         "event.html.jinja",
         user=user,
         e=e,
+        also=also,
+        homes=homes,
+        day_key=dates.key(e["month"], e["day"]),
         can_edit=services.can_edit_event(e, user),
         label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
         countries=services.COUNTRIES,
