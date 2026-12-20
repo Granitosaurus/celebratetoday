@@ -23,7 +23,7 @@ from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import db, services, webstats
 from .config import settings
-from .routes import admin, api, auth, meta, pages
+from .routes import admin, api, auth, meta, pages, translations
 from .web import current_user, render
 
 log = logging.getLogger("celebratetoday")
@@ -202,6 +202,7 @@ def create_app() -> Litestar:
         route_handlers=[
             # Handlers live in Routers on purpose: registering a sync_to_thread handler directly
             # on the app when GET and POST share a path makes Litestar 2.24 wrap it twice.
+            translations.router,
             pages.router,
             api.router,
             admin.router,

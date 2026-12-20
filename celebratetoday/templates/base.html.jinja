@@ -43,6 +43,7 @@
             <li class="menu-title truncate">@{{ user.acct }}</li>
             <li><a href="/mytoday">My today</a></li>
             <li><a href="/my/calendars">My calendars</a></li>
+            <li><a href="/my/translations">My translations</a></li>
             <li><a rel="nofollow" href="/events?tab=mine">My events</a></li>
             <li><a href="/user/{{ user.acct }}">My public page</a></li>
             <li><form method="post" action="/auth/logout">{{ csrf_input | safe }}<button type="submit">Log out</button></form></li>

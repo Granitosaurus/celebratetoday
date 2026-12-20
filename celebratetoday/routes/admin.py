@@ -15,7 +15,8 @@ from litestar.enums import RequestEncodingType
 from litestar.params import Body, FromPath, FromQuery
 from litestar.response import Redirect, Template
 
-from .. import db, services
+from .. import db, i18n, services
+from ..config import LANGUAGES
 from ..web import flash, render, require_admin
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
@@ -131,6 +132,27 @@ def listing_review(
     return Redirect("/admin#listings")
 
 
+@get("/translations", sync_to_thread=True)
+def translations(
+    request: Request, user: NamedDependency[dict | None], lang: FromQuery[str] = ""
+) -> Template:
+    """Translation proposals on site-owned events and calendars and on library events. The
+    review buttons post to `/translations/review`, which owners use too."""
+    code = i18n.normalize_lang(lang) or ""
+    with db.read() as conn:
+        queue = services.translation_queue(conn, user, as_admin=True, lang=code or None)
+        counts = services.translation_queue_count(conn, user, as_admin=True)
+    return render(
+        request,
+        "admin_translations.html.jinja",
+        user=user,
+        queue=queue,
+        counts=counts,
+        lang=code,
+        languages=LANGUAGES,
+    )
+
+
 @post("/claims/{claim_id:int}", sync_to_thread=True)
 def claim_update(
     request: Request, user: NamedDependency[dict | None], claim_id: FromPath[int], data: Form
@@ -153,6 +175,7 @@ router = Router(
         event_action,
         calendar_action,
         listing_review,
+        translations,
         claim_update,
     ],
 )

@@ -70,6 +70,8 @@ class Settings:
     # Per user: new events per day, and events kept in all.
     events_per_day: int = 40
     user_max_events: int = 1000
+    # Per user: translation proposals per day (admins and trusted tokens are exempt).
+    translations_per_day: int = 200
     # Drop directory for the operator's traffic stats (see webstats.py); empty = off.
     stats_dir: str = ""
     version: str = __version__
@@ -124,6 +126,7 @@ def load_settings() -> Settings:
         contact_email=os.environ.get("CT_CONTACT_EMAIL", "").strip(),
         events_per_day=_int("CT_EVENTS_PER_DAY", 40),
         user_max_events=_int("CT_USER_MAX_EVENTS", 1000),
+        translations_per_day=_int("CT_TRANSLATIONS_PER_DAY", 200),
         stats_dir=os.environ.get("CT_STATS_DIR", "").strip(),
         version=os.environ.get("CT_VERSION", "").strip() or __version__,
     )

@@ -1,0 +1,40 @@
+{% extends "base.html.jinja" %}
+{% set labels = {'name': 'Name', 'description': 'Fact', 'title': 'Title', 'blurb': 'Description'} %}
+{% set label = target.name if kind == 'event' else target.title %}
+{% block title %}Translate {{ label }} · {{ site_name }}{% endblock %}
+{% block content %}
+<div class="max-w-2xl mx-auto panel p-6 space-y-4">
+  <h1 class="font-display text-3xl">Translate <a class="link" href="{{ target_url }}">{{ target.emoji }} {{ label }}</a></h1>
+  <p class="text-sm text-base-content/70">The {{ kind }} is written in {{ languages_all[target.source_lang][0] if target.source_lang in languages_all else target.source_lang }}.
+    {% if auto %}You can approve this one, so what you save shows right away.
+    {% elif reviewer == 'owner' %}Its owner reviews what you send before it shows.
+    {% else %}An admin reviews what you send before it shows.{% endif %}
+    {% if have %}Already shown in: {% for c in have %}<a class="link" href="{{ target_url }}?lang={{ c | urlencode }}">{{ c }}</a>{{ ', ' if not loop.last }}{% endfor %}.{% endif %}</p>
+  <form method="get" action="/translate/{{ kind }}/{{ target.id }}" class="join">
+    <select name="lang" class="select select-sm join-item" aria-label="Language">
+      {% if not lang %}<option value="">Pick a language</option>{% endif %}
+      {% for code, (native, tier) in languages.items() %}<option value="{{ code }}" {{ 'selected' if code == lang }}>{{ native }} ({{ code }})</option>{% endfor %}
+    </select>
+    <button class="btn btn-sm join-item">Choose</button>
+  </form>
+  {% if lang %}
+  <form method="post" action="/translate/{{ kind }}/{{ target.id }}" class="space-y-5">
+    {{ csrf_input | safe }}<input type="hidden" name="lang" value="{{ lang }}" />
+    {% for f in fields %}
+    {% set start = f.approved or f.machine %}
+    <div class="space-y-1">
+      <div class="text-sm font-semibold">{{ labels[f.name] }}</div>
+      <p class="text-sm bg-base-200 rounded-xl p-2">{{ f.source }}</p>
+      {% if f.machine and not f.approved %}<p class="text-xs text-base-content/60">The text below is a machine translation. Fix it, or leave it as it is.</p>{% endif %}
+      <input type="hidden" name="was_{{ f.name }}" value="{{ start }}" />
+      {% if f.long %}<textarea name="{{ f.name }}" class="textarea w-full" rows="3" maxlength="{{ f.max }}" aria-label="{{ labels[f.name] }} in {{ lang }}">{{ start }}</textarea>
+      {% else %}<input name="{{ f.name }}" class="input w-full" maxlength="{{ f.max }}" value="{{ start }}" aria-label="{{ labels[f.name] }} in {{ lang }}" />{% endif %}
+      {% for t in f.mine %}<p class="text-xs text-base-content/60">You proposed “{{ t }}”, waiting for review.</p>{% endfor %}
+    </div>
+    {% endfor %}
+    <div class="flex gap-2"><button class="btn btn-primary btn-pop">{{ 'Save' if auto else 'Send for review' }}</button><a class="btn btn-ghost" href="{{ target_url }}">Cancel</a></div>
+  </form>
+  {% endif %}
+  <p class="text-xs text-base-content/60"><a class="link" href="/my/translations">Your translations</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html.jinja" %}
+{% set labels = {'name': 'Name', 'description': 'Fact', 'title': 'Title', 'blurb': 'Description'} %}
+{% block title %}Translations · {{ site_name }}{% endblock %}
+{% block content %}
+<h1 class="font-display text-4xl mb-2">Translations</h1>
+<p class="text-sm text-base-content/70 mb-6">Translations people propose for your own events and calendars wait here for you. Library events and the site's calendars are reviewed by an admin. To translate something, open it and choose “Translate”.</p>
+<section class="mb-10">
+  <h2 class="font-display text-2xl mb-3">Waiting for your review</h2>
+  {% include "_translation_queue.html.jinja" %}
+</section>
+<section>
+  <h2 class="font-display text-2xl mb-3">What you proposed</h2>
+  {% if mine %}
+  <ul class="space-y-2">
+    {% for t in mine %}
+    <li class="event-card text-sm flex flex-wrap items-center gap-2">
+      <a class="link font-semibold" href="{{ t.target_url }}?lang={{ t.lang | urlencode }}">{{ t.target_emoji }} {{ t.target_label }}</a>
+      <span class="text-xs text-base-content/70">{{ labels[t.field] }} · {{ t.lang }} · {{ t.created_at | human }}</span>
+      <span class="badge badge-sm {{ {'approved': 'badge-success', 'rejected': 'badge-error', 'proposed': 'badge-ghost'}[t.status] }}">{{ {'approved': 'approved', 'rejected': 'declined', 'proposed': 'waiting'}[t.status] }}</span>
+      <span class="w-full">{{ t.text }}</span>
+      {% if t.status == 'proposed' %}<form method="post" action="/translations/{{ t.id }}/withdraw">{{ csrf_input | safe }}<button class="btn btn-xs btn-ghost">Withdraw</button></form>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}<p class="text-base-content/70">Nothing yet.</p>{% endif %}
+</section>
+{% endblock %}
