@@ -108,9 +108,6 @@ a.kicker:hover { text-decoration-style: solid; }
 .masthead-title a { text-decoration: none; color: inherit; }
 .masthead-mark { display: inline-block; width: 0.5em; height: 0.5em; margin: 0 0.16em; vertical-align: 0.12em; fill: var(--color-press-blue); }
 .motto { font-style: italic; color: var(--color-ink-soft); margin: 0.35rem 0 0; }
-/* Inner pages: the name on one line, smaller. */
-.masthead-slim { padding-block: 0.7rem 0; }
-.masthead-slim .masthead-title { font-size: clamp(1.9rem, 4.5vw, 2.8rem); }
 
 .dateline {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0.5rem 1rem;
@@ -121,7 +118,10 @@ a.kicker:hover { text-decoration-style: solid; }
 .dateline nav a { color: inherit; text-decoration: none; padding-block: 0.15rem; border-bottom: 2px solid transparent; }
 .dateline nav a:hover { border-bottom-color: var(--color-marker); }
 .dateline nav a[aria-current="page"] { border-bottom-color: var(--color-ink); }
-.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variation-settings: "SOFT" 50; text-align: center; color: inherit; text-decoration: none; }
+.dateline .date { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; font-variation-settings: "SOFT" 50; text-align: center; }
+.dateline .date a { color: inherit; text-decoration: none; }
+.dateline .date a:hover { background: color-mix(in srgb, var(--color-marker) 50%, transparent); }
+.dateline .date small { font-family: var(--font-label); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-ink-soft); margin-right: 0.4rem; }
 .dateline .tools { display: flex; justify-content: flex-end; gap: 0.6rem; align-items: center; }
 @media (max-width: 900px) {
   .dateline { grid-template-columns: 1fr; text-align: center; }

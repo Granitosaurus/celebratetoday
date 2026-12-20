@@ -33,6 +33,14 @@ def _back(request: Request, fallback: str) -> str:
     return fallback
 
 
+def _shown_date(month: int, day: int, year: int) -> date:
+    """That day in `year` for a dateline; Feb 29 in a common year shows as Feb 28."""
+    try:
+        return date(year, month, day)
+    except ValueError:
+        return date(year, month, day - 1)
+
+
 def _year(value: int | None) -> int:
     return value if value and 2000 <= value <= 2100 else dates.today().year
 
@@ -191,6 +199,8 @@ def day_page(
         request,
         "day.html.jinja",
         **services.group_day(events, ctx["event_cal"]),
+        dateline_day=_shown_date(month, day, year),
+        dateline_href=f"/{dates.key(month, day)}",
         user=user,
         key=key,
         month=month,
@@ -436,6 +446,8 @@ def event_page(
         also=also,
         homes=homes,
         day_key=dates.key(e["month"], e["day"]),
+        dateline_day=_shown_date(e["month"], e["day"], e["year"] or dates.today().year),
+        dateline_href=f"/{dates.key(e['month'], e['day'])}",
         can_edit=services.can_edit_event(e, user),
         label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
         countries=services.COUNTRIES,

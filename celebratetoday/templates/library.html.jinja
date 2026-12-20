@@ -3,6 +3,11 @@
 {% set base = {'tab': tab, 'q': q, 'tag': tag, 'country': country, 'sort': sort, 'view': view, 'day': day_key} %}
 {% block title %}{{ t('Events') }} · {{ site_name }}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
+{% block ears %}
+<span>{{ tn('{n} event', '{n} events', site_counts.events, n=num(site_counts.events)) }} · {{ tn('{n} tag', '{n} tags', site_counts.tags, n=num(site_counts.tags)) }}</span>
+<span>{% if q or tag or country or view == 'day' or tab == 'mine' %}{{ tn('{n} match', '{n} match', total, n=num(total)) }}{% else %}{{ t('Every day of {year}', year=year) }}{% endif %}</span>
+{% endblock %}
+{% block dateline %}<small>{{ t('Section') }}</small>{{ t('Events') }}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-4">
   <h1 class="font-display text-3xl flex-1">{{ t('Events') }}</h1>

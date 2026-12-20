@@ -1,6 +1,11 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import calendar_card with context %}
 {% block title %}{{ t('Calendars') }} · {{ site_name }}{% endblock %}
+{% block ears %}
+<span>{{ tn('{n} calendar', '{n} calendars', site_counts.calendars, n=num(site_counts.calendars)) }}</span>
+<span>{{ t('Copy one and make it yours') }}</span>
+{% endblock %}
+{% block dateline %}<small>{{ t('Section') }}</small>{{ t('Calendars') }}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-5">
   <h1 class="font-display text-3xl flex-1">{{ t('Calendars') }}</h1>

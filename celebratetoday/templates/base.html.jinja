@@ -20,17 +20,17 @@
 <body class="min-h-screen flex flex-col"{% if today_key %} data-today-key="{{ today_key }}"{% endif %}{% block body_attrs %}{% endblock %}>
   {% set sparkle %}<svg class="masthead-mark" viewBox="-50 -50 100 100" aria-hidden="true"><path d="M0-46C4-14 14-4 46 0 14 4 4 14 0 46-4 14-14 4-46 0-14-4-4-14 0-46Z"/></svg>{% endset %}
   <header class="sheet w-full">
-    {% if front %}
-    <div class="ears lbl">{% block ears %}{% endblock %}</div>
+    {# The same masthead on every page. Its ears (the small lines above) and the middle of the
+       dateline say something about the page; these defaults are the library's almanac. #}
+    <div class="ears lbl">{% block ears %}
+      <span>{{ t('Day {n} of {total}', n=almanac.doy, total=almanac.days_in_year) }} · {{ tn('{n} day to go', '{n} days to go', almanac.days_left) }}</span>
+      <span>{{ tn('{n} event', '{n} events', site_counts.events, n=num(site_counts.events)) }} · {{ tn('{n} calendar', '{n} calendars', site_counts.calendars, n=num(site_counts.calendars)) }}</span>
+    {% endblock %}</div>
     <div class="masthead">
-      <h1 class="masthead-title">Celebrate{{ sparkle | safe }}Today</h1>
+      {% if front %}<h1 class="masthead-title">Celebrate{{ sparkle | safe }}Today</h1>
+      {% else %}<p class="masthead-title"><a href="/">Celebrate{{ sparkle | safe }}Today</a></p>{% endif %}
       <p class="motto">{{ t('Something worth celebrating, every day of the year') }}</p>
     </div>
-    {% else %}
-    <div class="masthead masthead-slim">
-      <p class="masthead-title"><a href="/">Celebrate{{ sparkle | safe }}Today</a></p>
-    </div>
-    {% endif %}
     <div class="dateline">
       <nav class="lbl" aria-label="{{ t('Sections') }}">
         <a href="/"{% if path == '/' %} aria-current="page"{% endif %}>{{ t('Today') }}</a>
@@ -39,7 +39,7 @@
         {% if user %}<a href="/my/calendars"{% if path.startswith('/my') %} aria-current="page"{% endif %}>{{ t('Mine') }}</a>{% endif %}
         {% if is_admin %}<a href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
       </nav>
-      <a class="date" href="/">{{ long_date(dateline_day) }}</a>
+      <div class="date">{% block dateline %}<a href="{{ dateline_href or '/' }}">{{ long_date(dateline_day) }}</a>{% endblock %}</div>
       <div class="tools">
         <div class="dropdown dropdown-end">
           <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1 px-2" title="{{ t('Language') }}" aria-label="{{ t('Language') }}">

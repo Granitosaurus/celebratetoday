@@ -2,6 +2,11 @@
 {% from "_macros.html.jinja" import calendar_badge, like_button with context %}
 {% block title %}{{ c.title }} · {{ t('calendar') }} · {{ site_name }}{% endblock %}
 {% block description %}{{ c.blurb or t('{title}: a calendar of special days.', title=c.title) }}{% endblock %}
+{% block ears %}
+<span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
+<span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('the official calendar') }}{% endif %} · ♡ {{ c.likes }}</span>
+{% endblock %}
+{% block dateline %}<small>{{ t('Calendar') }}</small><a href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a>{% endblock %}
 {% block content %}
 {# A calendar is a supplement: its own title page, then its days month by month as listings. #}
 <div class="article">
@@ -11,7 +16,7 @@
     {% if c.blurb %}<p class="deck"{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</p>{% endif %}
     <p class="meta lbl">
       {% if c.owner_acct %}<span>{% set owner_link %}<a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% endset %}{{ th('by {link}', link=owner_link) }}</span>{% endif %}
-      <span>{{ tn('{n} event', '{n} events', events | length) }}</span>
+      <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
       {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
       {% if can_edit %}{{ calendar_badge(c) }}{% endif %}
     </p>

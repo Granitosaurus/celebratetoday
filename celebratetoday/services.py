@@ -2461,3 +2461,17 @@ def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, 
         r["shown_emoji"] = r["emoji_override"] or r["emoji"]
         out.setdefault(r["day"], []).append(r)
     return out
+
+
+def site_counts(conn: sqlite3.Connection) -> dict[str, int]:
+    """The library's size for the masthead: public events, tags in use, browsable calendars."""
+    events = conn.execute(
+        "SELECT COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id"
+        " WHERE e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0"
+    ).fetchone()["n"]
+    calendars = conn.execute(
+        "SELECT COUNT(*) AS n FROM calendars c LEFT JOIN users u ON u.id = c.owner_id"
+        f" WHERE ({LISTED_SQL}) OR (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}')"
+    ).fetchone()["n"]
+    tags = sum(1 for n in tag_counts(conn).values() if n)
+    return {"events": events, "calendars": calendars, "tags": tags}

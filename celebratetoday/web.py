@@ -14,7 +14,7 @@ from litestar.handlers.base import BaseRouteHandler
 from litestar.middleware.rate_limit import RateLimitConfig
 from litestar.response import Template
 
-from . import db, i18n, services, ui
+from . import dates, db, i18n, services, ui
 from .config import (
     ANDROID_URL,
     LANGUAGES,
@@ -152,6 +152,32 @@ def translated_langs() -> set[str]:
 
 def clear_lang_cache() -> None:
     _lang_cache.clear()
+    _counts_cache.clear()
+
+
+_counts_cache: dict[str, tuple[float, dict[str, int]]] = {}
+
+
+def site_counts() -> dict[str, int]:
+    """`services.site_counts` for the masthead, re-read every few minutes (per database)."""
+    key = str(settings.data_dir)
+    hit = _counts_cache.get(key)
+    now = time.monotonic()
+    if hit and now - hit[0] < LANG_CACHE_SECONDS:
+        return hit[1]
+    with db.read() as conn:
+        counts = services.site_counts(conn)
+    _counts_cache.clear()
+    _counts_cache[key] = (now, counts)
+    return counts
+
+
+def almanac() -> dict[str, int]:
+    """Where today sits in the year, for the masthead's ears."""
+    today = dates.today()
+    total = 366 if dates.is_leap(today.year) else 365
+    doy = dates.day_of_year(today.month, today.day, today.year)
+    return {"doy": doy, "days_in_year": total, "days_left": total - doy, "year": today.year}
 
 
 def _language_context(request: Request, context: dict[str, Any]) -> dict[str, Any]:
@@ -224,6 +250,8 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
             "android_url": ANDROID_URL,
+            "almanac": almanac(),
+            "site_counts": site_counts(),
             "pebble_url": PEBBLE_URL,
             "social_handle": SOCIAL_HANDLE,
             "social_url": SOCIAL_URL,
