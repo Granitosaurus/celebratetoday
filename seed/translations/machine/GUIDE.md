@@ -72,6 +72,22 @@ the whole thing as natural prose in the target language.
   vary it naturally ("Šventė skirta ...", "Proga pagerbti ...", "Diena, kai ...").
 - No full stop is added or removed: if the source ends with one, the translation does.
 
+## Calendars: name days, public holidays, astronomy
+
+- **Name-day descriptions** are built from a template ("Name day in Lithuania, Latvia and Croatia.",
+  "Bulgarian name day (имен ден) on Sveti Todor."). Translate the template once and apply it
+  everywhere identically; country names in the language's usual form (Lithuanian: Lietuvoje,
+  Latvijoje, Kroatijoje, Čekijoje ...; use the locative, "Vardadienis Lietuvoje ir Latvijoje.").
+  The local word for the custom stays in brackets as given (имен ден, vardadienis, jmeniny).
+  Names after "on" (Sveti Todor, Vasilyovden) are not translated; transliterated saints'
+  days keep their form.
+- **Public holidays**: the holiday's own name is given in the source ("Ден на Освобождението in
+  Bulgarian."); keep that name as written and translate the rest. Historical facts stay exact.
+- **Astronomy and moon**: names such as "New Moon", "Full Moon", "Perseids", "Total Solar Eclipse"
+  use the language's established astronomy terms (Lithuanian: Jaunatis, Pilnatis, Perseidai,
+  visiškas Saulės užtemimas). Keep times (`02:36 UTC`) and degrees exactly.
+- Calendar `title` is a short title; `blurb` one or two sentences, like a description.
+
 ## Checks (what import rejects)
 
 Empty; longer than the column cap (`services.TRANSLATION_MAX`) or more than twice the source
