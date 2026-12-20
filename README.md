@@ -74,6 +74,7 @@ ct translate load                       # save seed/translations/machine/ as mac
 ct translate stats [--langs tier1]      # what is left to translate, per deck
 ct translate export todo/ [--langs lt] [--deck official] [--fields name]   # chunks for a translator
 ct translate import todo/                # check and store the filled chunks (GUIDE.md in seed/translations/machine/)
+ct ui stats | export todo/ --langs lt | import todo/ | check   # interface text, seed/translations/ui/
 ```
 
 The review queue, listing requests, claims inbox and takedown buttons are at `/admin` (a 404

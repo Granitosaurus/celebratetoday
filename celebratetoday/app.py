@@ -21,7 +21,7 @@ from litestar.static_files import create_static_files_router
 from litestar.template.config import TemplateConfig
 from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import db, i18n, services, webstats
+from . import db, i18n, services, ui, webstats
 from .config import settings
 from .routes import admin, api, auth, meta, pages, translations
 from .web import current_user, render
@@ -125,6 +125,8 @@ def _configure_jinja(engine: JinjaTemplateEngine) -> None:
         calendar_url=services.calendar_url,
         calendar_visibility=services.calendar_visibility,
         event_url=services.event_url,
+        lang_attrs=i18n.lang_attrs,
+        **ui.GLOBALS,
         claim_kinds=services.CLAIM_KINDS,
     )
 

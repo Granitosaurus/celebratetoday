@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import re
 
+from jinja2 import pass_context
 from litestar import Request
+from markupsafe import Markup
 
 from .config import LANGUAGES, SOURCE_LANG
 
@@ -168,3 +170,21 @@ def _url_prefix_middleware(app):
         await app(scope, receive, send)
 
     return wrapped
+
+
+@pass_context
+def lang_attrs(ctx, row: dict, field: str) -> Markup:
+    """HTML attributes for one text field of an event or calendar row, for templates.
+
+    Relative to the page's own language (`ui_lang`: English until the page's interface is
+    translated, see `ui`): a field in another language says so with `lang`. A field we
+    translated also gets `translate="no"`: it is already in the reader's language, and a
+    browser's own translation of the page would garble it. Source text that isn't in the page
+    language gets `lang` only (the browser may translate it). Nothing for text in the page's
+    language."""
+    page = ctx.get("ui_lang", SOURCE_LANG)
+    shown = (row.get("translated") or {}).get(field)
+    if shown:
+        return Markup(f' lang="{shown}" translate="no"' if shown != page else "")
+    source = row.get("source_lang") or SOURCE_LANG
+    return Markup(f' lang="{source}"' if source != page else "")

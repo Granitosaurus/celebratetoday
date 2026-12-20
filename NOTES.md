@@ -163,6 +163,14 @@ UI stays English (browser translation covers it), so there is no gettext.
   per list (`IN (SELECT value FROM json_each(?))`, so no bound-parameter limit), none when the
   list is already in the asked language. Keep the `status IN ('approved', 'machine')` text
   identical to the index's WHERE or sqlite won't use the partial index.
+- **Marking translated text**: the page chrome is English (`<html lang="en">`) until the UI is
+  translated, so a translated field carries its own language: `translate_events` /
+  `translate_calendars` put `row["translated"] = {field: lang}` and templates print
+  `{{ lang_attrs(row, 'name') }}` (`i18n.lang_attrs`) on the element: ` lang="lt"
+  translate="no"` for a field we translated (a browser's own translation of the page would
+  otherwise garble it), ` lang="<source_lang>"` for source text that isn't English, nothing
+  for English. `/mytoday`'s event cards render from the JSON payload, which has no such
+  info yet, so they are not marked.
 - **Stale sources**: a `machine` row whose `source_hash` no longer matches the current source
   text (the event or calendar was edited) is skipped on read, so the field shows the source
   until it is translated again (`ct translate export` and `import`). An `approved` row stays shown (a person checked it, and
@@ -222,6 +230,36 @@ UI stays English (browser translation covers it), so there is no gettext.
 - `ct translate stats [--deck official] [--fields name]` gives the size: tier 1 over the whole
   seed data is ~11.6k unique texts (~886k characters), ~139k texts x languages and ~10.6M
   characters; the Official calendar alone is ~4.6k texts.
+
+### Interface text (`ui.py`, `ct ui`, 2026-12-20)
+
+The site's own text (nav, buttons, headings, messages) is translated apart from the content.
+Step 2 of the plan, in Lithuanian only so far, on the home, day, today and event pages.
+
+- **Catalog**: `seed/translations/ui/<lang>.json`, `{"strings": {English text: translation}}`,
+  keyed by the English itself. Plurals are `"{n} event || {n} events": {"one":, "few":,
+  "many":, "other":}` with the language's CLDR categories (`ui.plural_forms`, via Babel). A
+  string with no entry, or whose English was edited (its key then misses), shows in English:
+  a stale catalog degrades, never breaks, and there is no hash to keep in step.
+- **Templates** call `t("Log in")`, `tn("{n} event", "{n} events", n)`, and `th("... {link}.",
+  link=...)` for a sentence around a link built in the template (the sentence is trusted, the
+  values are escaped unless already markup). Placeholders are `{name}`. Don't name a loop
+  variable `t`. Dates, month and weekday names, numbers and country names come from Babel
+  (`date_label`, `month_title`, `month_abbr`, `weekday_heads`, `num`, `country_name`), not the
+  catalog: Lithuanian writes "gruodžio 26 d." with the month in the genitive.
+- **Which pages**: a page is shown translated only if its template is in
+  `ui.TRANSLATED_TEMPLATES` and the language has a catalog (`ui.page_lang`); `render()` sets
+  `ui_lang` from that and base.html uses it for `<html lang>`. Add a template to the set when
+  all its text, and its macros' text, is wrapped. Until then it is fully English, so
+  `<html lang>` never lies. `lang_attrs` marks content relative to the page language.
+- **Workflow**: `ct ui stats`, `ct ui export todo/ --langs lt` (the strings still missing, with
+  `where` = template:line), a translator fills `text` following `seed/translations/ui/GUIDE.md`,
+  `ct ui import todo/`, `ct ui check` (no unextractable `t()` call, no unused or malformed
+  catalog entry; run it in CI-like checks). 179 strings, about 3k characters: a language is
+  one small pass.
+- Not done: the other templates, the `InputError`/`flash()` messages in Python, `app.js`
+  strings, terms/privacy/about (those stay English: a machine-translated legal text isn't
+  authoritative), and the other 21 languages.
 
 ### Language selection (phase 1b, 2026-12-19)
 
