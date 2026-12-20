@@ -70,6 +70,7 @@ ct events list [--status pending] [-q chess] [--tag food] [--untagged]
 ct calendar list [--public] / calendar hide <id> [--unhide]   # flags P/H, then L listed, R in review, X declined
 ct claims list [--all] / show <id> / resolve <id> [--note ..] [--dismiss|--reopen]
 ct stats / backup / serve / init-db / import / export / official / enrich
+ct ui stats | export todo/ --langs lt | import todo/ | check   # interface text, seed/translations/ui/
 ```
 
 The review queue, listing requests, claims inbox and takedown buttons are at `/admin` (a 404

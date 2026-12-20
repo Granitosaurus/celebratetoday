@@ -51,12 +51,41 @@ def parse_key(value: str) -> tuple[int, int] | None:
     return (month, day) if is_valid(month, day) else None
 
 
-def label(month: int, day: int) -> str:
-    return f"{MONTH_NAMES[month - 1]} {day}"
+def _locale(lang: str):
+    from babel import Locale
+
+    return Locale.parse(lang, sep="-")
 
 
-def month_name(month: int) -> str:
-    return MONTH_NAMES[month - 1]
+def label(month: int, day: int, lang: str = "en") -> str:
+    """'December 26'; in another language the way it writes a day and month (Lithuanian
+    'gruodžio 26 d.': the month is in the genitive, which only a date format knows)."""
+    if lang == "en":
+        return f"{MONTH_NAMES[month - 1]} {day}"
+    from babel.dates import format_skeleton
+
+    return format_skeleton("MMMMd", date(2000, month, day), locale=_locale(lang))
+
+
+def month_name(month: int, lang: str = "en") -> str:
+    """The month on its own (a heading), nominative: 'gruodis'."""
+    if lang == "en":
+        return MONTH_NAMES[month - 1]
+    return _locale(lang).months["stand-alone"]["wide"][month]
+
+
+def month_abbr(month: int, lang: str = "en") -> str:
+    if lang == "en":
+        return MONTH_NAMES[month - 1][:3]
+    return _locale(lang).months["stand-alone"]["abbreviated"][month]
+
+
+def weekday_heads(lang: str = "en") -> list[str]:
+    """Monday-first two-letter headings for the month grid ('Mo'...; Lithuanian 'Pr'...)."""
+    if lang == "en":
+        return ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+    short = _locale(lang).days["format"]["short"]
+    return [short[i] for i in range(7)]
 
 
 def day_of_year(month: int, day: int, year: int) -> int:

@@ -14,7 +14,7 @@ from litestar.handlers.base import BaseRouteHandler
 from litestar.middleware.rate_limit import RateLimitConfig
 from litestar.response import Template
 
-from . import db, i18n, services
+from . import db, i18n, services, ui
 from .config import (
     LANGUAGES,
     REPO_URL,
@@ -168,6 +168,8 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
     lang_context = _language_context(request, context)
     headers = lang_context.pop("headers")
     context.setdefault("content_lang", SOURCE_LANG)
+    # The interface language: the content language where this page's text is translated.
+    context["ui_lang"] = ui.page_lang(context["content_lang"], template)
     return Template(
         template,
         status_code=status_code,

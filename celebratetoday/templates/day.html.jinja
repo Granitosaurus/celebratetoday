@@ -1,22 +1,22 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import event_card with context %}
-{% block title %}{{ label }} · special days · {{ site_name }}{% endblock %}
+{% block title %}{{ label }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
 {% block description %}{% if events %}{{ events | map(attribute='name') | list | slice(1) | first | join(', ') | truncate(150) }}{% endif %}{% endblock %}
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-5">
-  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ prev_key }}" aria-label="Previous day">←</a>
+  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ prev_key }}" aria-label="{{ t('Previous day') }}">←</a>
   <div class="flex-1 min-w-0">
     <h1 class="font-display text-3xl sm:text-4xl">{{ label }}</h1>
-    <p class="text-sm text-base-content/60">Day {{ doy }} of {{ year }} · <a class="link" href="/month/{{ month }}">{{ label.split(' ')[0] }}</a> · <a class="link" href="/{{ doy }}?y={{ year }}">/{{ doy }}</a></p>
+    <p class="text-sm text-base-content/60">{{ t('Day {n} of {year}', n=doy, year=year) }} · <a class="link" href="/month/{{ month }}">{{ month_title(month) }}</a> · <a class="link" href="/{{ doy }}?y={{ year }}">/{{ doy }}</a></p>
   </div>
-  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ next_key }}" aria-label="Next day">→</a>
-  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/events/new?date={{ key }}">Add an event</a>{% endif %}
+  <a class="btn btn-sm btn-pop bg-base-100" href="/{{ next_key }}" aria-label="{{ t('Next day') }}">→</a>
+  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/events/new?date={{ key }}">{{ t('Add an event') }}</a>{% endif %}
 </header>
 {% if events %}
 <div class="grid md:grid-cols-2 gap-3">
   {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% endfor %}
 </div>
 {% else %}
-<div class="panel p-6">Nothing here yet. {% if user %}<a class="link" href="/events/new?date={{ key }}">Add the first event.</a>{% else %}<a class="link" href="/auth/login?next={{ path }}">Log in</a> to add one.{% endif %}</div>
+<div class="panel p-6">{{ t('Nothing here yet.') }} {% if user %}<a class="link" href="/events/new?date={{ key }}">{{ t('Add the first event.') }}</a>{% else %}{% set login %}<a class="link" href="/auth/login?next={{ path }}">{{ t('Log in') }}</a>{% endset %}{{ th('{link} to add one.', link=login) }}{% endif %}</div>
 {% endif %}
 {% endblock %}

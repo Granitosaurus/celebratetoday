@@ -198,6 +198,36 @@ UI stays English (browser translation covers it), so there is no gettext.
   Orthodox Easter Monday, HU 15 Mar and 23 Oct), GR 26 Dec (named for the Synaxis), and
   Greek Orthodox Easter / Holy Saturday / Pentecost, which python-holidays doesn't list.
 
+### Interface text (`ui.py`, `ct ui`, 2026-12-20)
+
+The site's own text (nav, buttons, headings, messages) is translated apart from the content.
+Step 2 of the plan, in Lithuanian only so far, on the home, day, today and event pages.
+
+- **Catalog**: `seed/translations/ui/<lang>.json`, `{"strings": {English text: translation}}`,
+  keyed by the English itself. Plurals are `"{n} event || {n} events": {"one":, "few":,
+  "many":, "other":}` with the language's CLDR categories (`ui.plural_forms`, via Babel). A
+  string with no entry, or whose English was edited (its key then misses), shows in English:
+  a stale catalog degrades, never breaks, and there is no hash to keep in step.
+- **Templates** call `t("Log in")`, `tn("{n} event", "{n} events", n)`, and `th("... {link}.",
+  link=...)` for a sentence around a link built in the template (the sentence is trusted, the
+  values are escaped unless already markup). Placeholders are `{name}`. Don't name a loop
+  variable `t`. Dates, month and weekday names, numbers and country names come from Babel
+  (`date_label`, `month_title`, `month_abbr`, `weekday_heads`, `num`, `country_name`), not the
+  catalog: Lithuanian writes "gruodžio 26 d." with the month in the genitive.
+- **Which pages**: a page is shown translated only if its template is in
+  `ui.TRANSLATED_TEMPLATES` and the language has a catalog (`ui.page_lang`); `render()` sets
+  `ui_lang` from that and base.html uses it for `<html lang>`. Add a template to the set when
+  all its text, and its macros' text, is wrapped. Until then it is fully English, so
+  `<html lang>` never lies. `lang_attrs` marks content relative to the page language.
+- **Workflow**: `ct ui stats`, `ct ui export todo/ --langs lt` (the strings still missing, with
+  `where` = template:line), a translator fills `text` following `seed/translations/ui/GUIDE.md`,
+  `ct ui import todo/`, `ct ui check` (no unextractable `t()` call, no unused or malformed
+  catalog entry; run it in CI-like checks). 179 strings, about 3k characters: a language is
+  one small pass.
+- Not done: the other templates, the `InputError`/`flash()` messages in Python, `app.js`
+  strings, terms/privacy/about (those stay English: a machine-translated legal text isn't
+  authoritative), and the other 21 languages.
+
 ### Language selection (phase 1b, 2026-12-19)
 
 - **`/lt/...` URLs**: `i18n.install_url_prefix` wraps the app's top-level ASGI handler (not

@@ -1,14 +1,14 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import event_card with context %}
-{% block title %}Today · {{ label }} · {{ site_name }}{% endblock %}
+{% block title %}{{ t('Today') }} · {{ label }} · {{ site_name }}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
 {% block content %}
 <header class="mb-4">
-  <h1 class="font-display text-3xl">{{ label }} <span class="badge badge-primary align-middle">today</span></h1>
-  <p class="text-sm text-base-content/60">{{ events | length }} event{{ '' if events | length == 1 else 's' }} · <a class="link" href="/events?view=day&amp;day={{ key }}">browse, filter and sort</a></p>
+  <h1 class="font-display text-3xl">{{ label }} <span class="badge badge-primary align-middle">{{ t('today') }}</span></h1>
+  <p class="text-sm text-base-content/60">{{ tn('{n} event', '{n} events', events | length) }} · <a class="link" href="/events?view=day&amp;day={{ key }}">{{ t('browse, filter and sort') }}</a></p>
 </header>
 <div class="grid xl:grid-cols-2 gap-3">
   {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% else %}
-  <div class="panel p-6 xl:col-span-2">Nothing here yet. {% if user %}<a class="link" href="/events/new?date={{ key }}">Add the first event.</a>{% endif %}</div>{% endfor %}
+  <div class="panel p-6 xl:col-span-2">{{ t('Nothing here yet.') }} {% if user %}<a class="link" href="/events/new?date={{ key }}">{{ t('Add the first event.') }}</a>{% endif %}</div>{% endfor %}
 </div>
 {% endblock %}

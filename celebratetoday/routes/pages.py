@@ -15,7 +15,7 @@ from litestar.exceptions import NotFoundException
 from litestar.params import Body, FromPath, FromQuery
 from litestar.response import Redirect, Response, Template
 
-from .. import dates, db, i18n, services
+from .. import dates, db, i18n, services, ui
 from ..config import settings
 from ..web import flash, render, require_login, write_rate_limit
 from .auth import _safe_next
@@ -80,7 +80,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         user=user,
         today_key=dates.key(month, day),
         now_key=dates.key(month, day),
-        label=dates.label(month, day),
+        label=dates.label(month, day, ui.page_lang(lang, "index.html.jinja")),
         events=events,
         calendars=calendars,
         covers=covers,
@@ -88,7 +88,7 @@ def index(request: Request, user: NamedDependency[dict | None], d: FromQuery[str
         counts=counts,
         total=total,
         month=month,
-        month_name=dates.month_name(month),
+        month_name=dates.month_name(month, ui.page_lang(lang, "index.html.jinja")),
         days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
         lead=calendar.monthrange(today.year, month)[0],
         month_names=dates.MONTH_NAMES,
@@ -118,7 +118,7 @@ def today(
         user=user,
         noindex=bool(request.url.query),
         events=events,
-        label=dates.label(month, dom),
+        label=dates.label(month, dom, ui.page_lang(lang, "today.html.jinja")),
         key=dates.key(month, dom),
         nudge=md is None,
         now_key=dates.key(now.month, now.day),
@@ -160,7 +160,7 @@ def day_page(
         month=month,
         day=day,
         year=year,
-        label=dates.label(month, day),
+        label=dates.label(month, day, ui.page_lang(lang, "day.html.jinja")),
         doy=dates.day_of_year(month, day, year),
         prev_key=dates.key(pm, pd),
         next_key=dates.key(nm, nd),
@@ -388,7 +388,7 @@ def event_page(
         e=e,
         can_edit=services.can_edit_event(e, user),
         in_calendars=in_calendars,
-        label=dates.label(e["month"], e["day"]),
+        label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
         countries=services.COUNTRIES,
         tags=services.TAGS,
         noindex=e["status"] != "public",
