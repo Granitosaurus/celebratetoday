@@ -1556,10 +1556,15 @@ def import_translations(conn: sqlite3.Connection, rows: list[dict]) -> dict[str,
     library event with that name and date, as `ct calendar import` finds it. An approved
     translation from somewhere else (a person, or another source) is kept: only rows whose
     origin has the same source family (the part before ':') are replaced. Returns lists of
-    rows by outcome: saved, same (already there), kept, missing (no such event).
+    rows by outcome: saved, same (already there), kept, missing (no such event), unsupported
+    (a language the site isn't offered in, see config.LANGUAGES; the seed files hold more).
     """
-    out: dict[str, list] = {"saved": [], "same": [], "kept": [], "missing": []}
+    out: dict[str, list] = {"saved": [], "same": [], "kept": [], "missing": [], "unsupported": []}
     for r in rows:
+        code = i18n.normalize_lang(r["lang"])
+        if not code or code == i18n.SOURCE_LANG:
+            out["unsupported"].append(r)
+            continue
         dup = find_duplicate(conn, {**r, "year": r.get("year")}, owner_id=None, status="public")
         if not dup:
             out["missing"].append(r)

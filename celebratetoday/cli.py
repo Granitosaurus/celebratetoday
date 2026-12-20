@@ -360,7 +360,8 @@ def translations_import(*paths: Path) -> None:
         print(
             f"{path.name}: {len(res['saved'])} saved, {len(res['same'])} unchanged,"
             f" {len(res['kept'])} kept (approved from another source),"
-            f" {len(res['missing'])} for events not in the library"
+            f" {len(res['missing'])} for events not in the library,"
+            f" {len(res['unsupported'])} in languages the site isn't offered in"
         )
         for name in sorted({(r["name"], r["month"], r["day"]) for r in res["missing"]})[:20]:
             print(f"  missing: {name[0]} ({name[2]}.{name[1]})")

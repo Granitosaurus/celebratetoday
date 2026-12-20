@@ -30,6 +30,17 @@
         {% if is_admin %}<a href="/admin" class="btn btn-ghost btn-sm text-secondary">{{ t('Admin') }}</a>{% endif %}
       </nav>
       <div class="ml-auto flex items-center gap-2">
+        <div class="dropdown dropdown-end">
+          <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1 px-2" title="{{ t('Language') }}" aria-label="{{ t('Language') }}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span class="hidden sm:inline text-xs uppercase">{{ lang_current }}</span>
+          </div>
+          <ul tabindex="0" class="dropdown-content menu bg-base-100 rounded-box z-30 w-56 p-2 panel mt-2">
+            {% for code, label in [('', t('Automatic ({name})', name=lang_auto_name))] + picker_languages %}
+            <li><form method="post" action="/lang">{{ csrf_input | safe }}<input type="hidden" name="next" value="{{ lang_next }}" /><input type="hidden" name="lang" value="{{ code }}" /><button type="submit"{% if code %} lang="{{ code }}"{% endif %}{% if lang_choice == code %} class="menu-active" aria-current="true"{% endif %}>{{ label }}</button></form></li>
+            {% endfor %}
+          </ul>
+        </div>
         <label class="swap swap-rotate btn btn-ghost btn-circle btn-sm" title="{{ t('Toggle light / dark') }}">
           <input type="checkbox" data-theme-toggle aria-label="{{ t('Toggle light and dark theme') }}" />
           <svg class="swap-off w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
@@ -85,7 +96,7 @@
           <form method="post" action="/lang" class="flex items-center gap-2">
             {{ csrf_input | safe }}
             <input type="hidden" name="next" value="{{ lang_next }}" />
-            <label for="content-lang" class="text-base-content/70">{{ t('Language of days and calendars') }}</label>
+            <label for="content-lang" class="text-base-content/70">{{ t('Language') }}</label>
             <select id="content-lang" name="lang" class="select select-sm select-bordered" data-autosubmit>
               <option value=""{% if not lang_choice %} selected{% endif %}>{{ t('Automatic ({name})', name=lang_auto_name) }}</option>
               {% for code, name in picker_languages %}<option value="{{ code }}" lang="{{ code }}"{% if lang_choice == code %} selected{% endif %}>{{ name }}</option>

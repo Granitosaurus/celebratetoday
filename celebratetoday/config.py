@@ -24,37 +24,23 @@ MASTODON_SCOPES = "read:accounts"
 # Shown at the top of /terms. Change it whenever the wording of the terms changes.
 TERMS_UPDATED = "15 December 2026"
 
-# Languages event and calendar text can be translated into (the UI itself stays English).
-# code (BCP 47, as stored in `translations.lang` and passed as `?lang=`) -> (native name, tier).
-# Tier 0 is the source language of the curated data; tier 1 are the name-day countries
-# (local content already on the site), tier 2 the big-reach languages. Batch fills go by tier.
+# The languages the site is offered in: its interface (seed/translations/ui/) and the text of
+# events and calendars (the `translations` table). Scoped to the markets we actually serve:
+# English (the source language of the curated data) and Lithuanian and Thai. code (BCP 47, as
+# stored in `translations.lang` and passed as `?lang=`) -> (native name, tier). Tier 0 is the
+# source language; tier 1 are the languages translated in batches (`ct ui`, `ct translate`).
+#
+# Adding a language is this one line plus its catalogs: `ct ui export` / `import` for the
+# interface, the content tooling for names and facts, a `lang` entry in the Android app's
+# locales_config.xml and the Pebble app's picker, and a check that the watch's fonts can draw it
+# (Thai needs a language pack on the watch). Importers and the picker ignore anything not here.
+# An earlier version listed 22 languages (the name-day countries, then reach languages): see
+# git history for the list.
 SOURCE_LANG = "en"
 LANGUAGES: dict[str, tuple[str, int]] = {
     "en": ("English", 0),
-    # tier 1: the countries we serve name days and public holidays for
     "lt": ("Lietuvių", 1),
-    "lv": ("Latviešu", 1),
-    "et": ("Eesti", 1),
-    "pl": ("Polski", 1),
-    "cs": ("Čeština", 1),
-    "sk": ("Slovenčina", 1),
-    "hu": ("Magyar", 1),
-    "hr": ("Hrvatski", 1),
-    "bg": ("Български", 1),
-    "el": ("Ελληνικά", 1),
-    "sv": ("Svenska", 1),
-    "fi": ("Suomi", 1),
-    # tier 2: reach
-    "es": ("Español", 2),
-    "pt": ("Português", 2),
-    "de": ("Deutsch", 2),
-    "fr": ("Français", 2),
-    "it": ("Italiano", 2),
-    "ja": ("日本語", 2),
-    "zh-Hans": ("简体中文", 2),
-    "ko": ("한국어", 2),
-    "id": ("Bahasa Indonesia", 2),
-    "th": ("ไทย", 2),
+    "th": ("ไทย", 1),
 }
 
 
