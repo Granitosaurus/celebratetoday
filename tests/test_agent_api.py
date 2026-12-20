@@ -371,17 +371,17 @@ def test_trusted_tokens_and_owners_approve_at_once(client):
     trusted = new_token(admin, trust="trusted")
     r = client.post(
         "/api/v1/translations",
-        json={"kind": "event", "id": e["id"], "lang": "de", "name": "Schachtag"},
+        json={"kind": "event", "id": e["id"], "lang": "th", "name": "วันหมากรุก"},
         headers=auth(trusted),
     )
     assert r.json()["translations"][0]["status"] == "approved"
     got = client.get(f"/api/v1/events/{e['id']}", headers=auth(trusted)).json()
-    assert got["translations"]["de"]["name"] == {"text": "Schachtag", "status": "approved"}
+    assert got["translations"]["th"]["name"] == {"text": "วันหมากรุก", "status": "approved"}
 
     standard = new_token(admin)  # an admin's standard token waits like anyone's
     r = client.post(
         "/api/v1/translations",
-        json={"kind": "event", "id": e["id"], "lang": "fr", "name": "Jour des échecs"},
+        json={"kind": "event", "id": e["id"], "lang": "lt", "name": "Šachmatų diena"},
         headers=auth(standard),
     )
     assert r.json()["translations"][0]["status"] == "proposed"
@@ -463,7 +463,7 @@ def test_mcp_propose_tools(client):
     mcp = MCP(client, new_token(make_user()))
     mcp.start()
     res = mcp.call(
-        "propose_translation", data={"kind": "event", "id": e["id"], "lang": "pl", "name": "Dzień"}
+        "propose_translation", data={"kind": "event", "id": e["id"], "lang": "lt", "name": "Diena"}
     )
     assert res["isError"] is False
     assert res["structuredContent"]["translations"][0]["status"] == "proposed"
