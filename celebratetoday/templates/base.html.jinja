@@ -27,7 +27,7 @@
       <span>{{ tn('{n} event', '{n} events', site_counts.events, n=num(site_counts.events)) }} · {{ tn('{n} calendar', '{n} calendars', site_counts.calendars, n=num(site_counts.calendars)) }}</span>
     {% endblock %}</div>
     <div class="masthead">
-      {% if front %}<h1 class="masthead-title">Celebrate{{ sparkle | safe }}Today</h1>
+      {% if front %}<h1 class="masthead-title"><a href="/">Celebrate{{ sparkle | safe }}Today</a></h1>
       {% else %}<p class="masthead-title"><a href="/">Celebrate{{ sparkle | safe }}Today</a></p>{% endif %}
       <p class="motto">{{ t('Something worth celebrating, every day of the year') }}</p>
     </div>

@@ -66,7 +66,7 @@ def test_account_language_beats_cookie_and_header_but_not_explicit(client):
     user = make_user()
     with db.connect() as conn:
         services.set_user_lang(conn, user["id"], "lt")
-        cid = services.official_calendar(conn)["id"]
+        cid = services.international_calendar(conn)["id"]
     login_as(client, user)
     client.cookies.set("lang", "en")
     url = f"/mytoday.json?date=2027-07-20&calendars={cid}"
@@ -114,7 +114,7 @@ def test_language_prefix_serves_every_page(client):
     chess, _ = _translated_official()
     assert "Šachmatų diena" in client.get("/lt/07-20").text
     assert "Šachmatų diena" in client.get(f"/lt/e/{chess['slug']}").text
-    assert "Oficialus" in client.get("/lt/calendar/official").text
+    assert "Oficialus" in client.get("/lt/calendar/international").text
     assert client.get("/lt").status_code == 200
     assert client.get("/lt/").status_code == 200
     assert client.get("/LT/07-20").status_code == 200  # case doesn't matter

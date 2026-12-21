@@ -24,7 +24,7 @@ def make_event(**kw):
 
 def make_official(events):
     with db.connect() as conn:
-        c = services.create_calendar(conn, None, "Official", "Every day", "🎉", "unlisted")
+        c = services.create_calendar(conn, None, "International", "Every day", "🎉", "unlisted")
         for e in events:
             conn.execute(
                 "INSERT INTO calendar_events (calendar_id, event_id, created_at) VALUES (?, ?, ?)",
@@ -283,7 +283,7 @@ def test_mytoday_json_lang(client):
     user = make_user()
     login_as(client, user)
     with db.read() as conn:
-        cid = services.official_calendar(conn)["id"]
+        cid = services.international_calendar(conn)["id"]
     data = client.get(f"/mytoday.json?date=2027-07-20&calendars={cid}&lang=LT").json()
     assert data["lang"] == "lt"
     assert data["events"][0]["name"] == "Šachmatų diena"
@@ -308,7 +308,7 @@ def test_pages_lang(client):
     assert 'name="robots"' not in page.text
     assert '<link rel="canonical" href="http://testserver/lt/07-20" />' in page.text
     assert "Šachmatų diena" in client.get(f"/e/{chess['slug']}?lang=lt").text
-    cal = client.get("/calendar/official?lang=lt").text
+    cal = client.get("/calendar/international?lang=lt").text
     assert "Oficialus" in cal and "Šachmatų diena" in cal
     assert "Šachmatų diena" in client.get("/today?day=07-20&lang=lt").text
 
@@ -387,7 +387,7 @@ def test_translated_fields_say_so_and_the_rest_stays_english(client):
     chess = make_event()
     make_official([chess])
     save(event_id=chess["id"], field="name", lang="lt", text="Šachmatų diena", status="approved")
-    for url in (f"/e/{chess['slug']}?lang=lt", "/calendar/official?lang=lt", "/07-20?lang=lt"):
+    for url in (f"/e/{chess['slug']}?lang=lt", "/calendar/international?lang=lt", "/07-20?lang=lt"):
         page = client.get(url).text
         assert '<html lang="en">' in page
         assert 'lang="lt" translate="no">Šachmatų diena</' in page, url

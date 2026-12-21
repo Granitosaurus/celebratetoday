@@ -16,7 +16,7 @@ Stack: Python 3.13 · Litestar · SQLite (FTS5) · Jinja · Tailwind v4 (layout 
 ```sh
 cp .env.example .env          # set CT_SECRET_KEY at least
 nix develop                   # python, uv, tailwind, ruff; runs `uv sync`
-uv run ct import seed/events.json && uv run ct official   # load the dataset
+uv run ct import seed/events.json && uv run ct curate     # load the dataset
 dev                           # build CSS, serve http://127.0.0.1:8000 with reload
 uv run pytest -W error::DeprecationWarning
 ruff check . && ruff format .
@@ -55,7 +55,7 @@ uv run ct enrich build/enrich/batch-000.json --apply
 uv run python scripts/describe.py --out build/describe   # one-line descriptions
 uv run ct describe build/describe/batch-000.json --apply
 uv run ct export seed/events.json                       # write the cleaned library back
-uv run ct official --rebuild                            # refresh the Official calendar
+uv run ct curate                                        # file events into International + countries
 ```
 
 ## Admin CLI

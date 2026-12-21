@@ -56,7 +56,7 @@ def robots() -> Response:
 def sitemap() -> Response:
     with db.read() as conn:
         cals = services.listed_calendars(conn, limit=5000)
-        official = services.official_calendar(conn)
+        intl = services.international_calendar(conn)
         events = conn.execute(
             """SELECT slug, updated_at FROM events e LEFT JOIN users u ON u.id = e.owner_id
                WHERE e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0"""
@@ -66,8 +66,8 @@ def sitemap() -> Response:
         for p in ("/", "/events", "/calendars", "/about", "/terms")
     ]
     urls += [f"<url><loc>{escape(settings.url('/' + k))}</loc></url>" for k in dates.all_keys()]
-    if official and official["event_count"]:
-        cals = [official, *cals]
+    if intl and intl["event_count"]:
+        cals = [intl, *cals]
     for c in cals:
         urls.append(
             f"<url><loc>{escape(settings.url(services.calendar_url(c)))}</loc>"

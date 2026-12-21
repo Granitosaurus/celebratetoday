@@ -78,6 +78,19 @@
 </article>
 {%- endmacro %}
 
+{# A muted story-shaped invitation to add an event, for gaps in a row of stories. #}
+{% macro cta_card(url, mark, kicker, headline, text) -%}
+<a class="story story-cta" href="{{ url }}">
+  <span class="lbl kicker story-kicker">{{ kicker }}</span>
+  <figure class="photo wide"><div class="plate">{{ emoji_img(mark, 'press') }}</div></figure>
+  <div>
+    <h3 class="headline headline-lg"><span class="hl">{{ headline }}</span></h3>
+    <p>{{ text }}</p>
+    <span class="more lbl">{{ t('New event →') }}</span>
+  </div>
+</a>
+{%- endmacro %}
+
 {% macro _kicker(kicker, kicker_url) -%}
 {% if kicker and kicker_url %}<a class="lbl kicker story-kicker" href="{{ kicker_url }}">{{ kicker }}</a>
 {% elif kicker %}<span class="lbl kicker story-kicker">{{ kicker }}</span>{% endif %}
@@ -134,7 +147,7 @@
 {# A calendar as a classified ad. The title's link covers the whole card; the like button sits
    on top of it. `liked_cals` is the set of calendar ids the viewer liked. #}
 {% macro calendar_card(c, covers, liked_cals=none, followed=none) -%}
-<article class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'official' }}">
+<article class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'international' }}">
   <div class="cal-card-head">
     <strong><a class="cal-link" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></strong>
     <span class="card-actions">

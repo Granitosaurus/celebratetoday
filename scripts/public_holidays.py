@@ -1,9 +1,10 @@
 """Generate seed/calendars/holidays-<cc>.json: one public holiday calendar per country.
 
-The countries are the ones with their own name day sets. Each calendar is "<Country> Public
-Holidays" and lasts: fixed-date holidays are every-year events (`year` null), movable ones
-(Easter and the feasts that hang off it, Midsummer, Mother's Day) get one event per year
-asked for. Re-run with a later year and `ct calendar import` the files again to top the
+The countries are the ones with their own name day sets. Each spec fills that country's
+calendar (titled with the country's name; `ct curate` adds its national days from the library),
+every holiday tagged `holiday`. Fixed-date holidays are every-year events (`year` null),
+movable ones (Easter and the feasts that hang off it, Midsummer, Mother's Day) get one event
+per year asked for. Re-run with a later year and `ct calendar import` the files again to top the
 calendars up; events that already exist are reused.
 
 Holidays observed in several countries (Easter, Christmas, May Day...) are one shared event,
@@ -459,7 +460,7 @@ def rows(cc: str, years: list[int]) -> list[dict]:
         for (month, day), year in dates:
             out.append({
                 "name": ev["name"], "emoji": ev["emoji"], "month": month, "day": day,
-                "year": year, "scope": ev["scope"], "tags": ev["tags"],
+                "year": year, "scope": ev["scope"], "tags": holiday_tags(ev["tags"]),
                 "description": ev["description"],
             })  # fmt: skip
     out.sort(key=lambda e: (e["year"] or 0, e["month"], e["day"], e["name"]))
@@ -491,6 +492,11 @@ def check(years: list[int]) -> None:
                 print(f"{cc} {y}: we have {d} {mine[d]}, python-holidays doesn't")
 
 
+def holiday_tags(tags: str) -> str:
+    """`holiday` first (it marks a day off by law), then the event's own, six at most."""
+    return " ".join(list(dict.fromkeys(["holiday", *tags.split()]))[:6])
+
+
 def main(argv: list[str]) -> None:
     if argv and argv[0] == "--check":
         check([int(a) for a in argv[1:]] or [2027])
@@ -500,9 +506,11 @@ def main(argv: list[str]) -> None:
     for cc, (country, lang, emoji, note, _build) in COUNTRIES.items():
         events = rows(cc, years)
         spec = {
-            "title": f"{country} Public Holidays",
-            "blurb": f"Public holidays in {country}, with their {lang} names. Holidays that "
-            f"move, like Easter, are listed for {span}.{note}",
+            "title": country,
+            "country": cc,
+            "blurb": f"Days marked in {country}: its public holidays, with their {lang} names, "
+            f"and its national days. Holidays that move, like Easter, are listed for {span}."
+            f"{note}",
             "emoji": emoji,
             "events": events,
         }

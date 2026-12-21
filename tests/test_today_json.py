@@ -18,7 +18,7 @@ def make_event(user=None, status="public", **kw):
 def make_calendar(user, title, visibility, events, official=False):
     with db.connect() as conn:
         if official:
-            c = services.create_calendar(conn, None, "Official", "", "🎉", "unlisted")
+            c = services.create_calendar(conn, None, "International", "", "🎉", "unlisted")
         else:
             c = services.create_calendar(conn, user, title, "", "📅", visibility)
         if official:
@@ -48,9 +48,9 @@ def test_defaults_to_official_and_shape(client):
     assert data["calendars"] == [
         {
             "id": official["id"],
-            "name": "Official",
+            "name": "International",
             "emoji": "🎉",
-            "url": "http://testserver/calendar/official",
+            "url": "http://testserver/calendar/international",
         }
     ]
     assert data["events"] == [

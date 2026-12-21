@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name with context %}
+{% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name, cta_card with context %}
 {% set front = true %}
 {% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
 {% block main_class %}pb-6{% endblock %}
@@ -14,7 +14,7 @@
 <div class="front">
   <div>
     {% if lead %}
-    {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=kicker_for(lead), dropcap=true) %}
+    {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=stories_calendar.title if stories_calendar else kicker_for(lead), kicker_url=calendar_url(stories_calendar) if stories_calendar else '', dropcap=true) %}
     <aside class="take-along" aria-label="{{ t('Apps') }}">
       <span class="lbl muted">{{ t('Take today with you') }}</span>
       <a href="{{ android_url }}" rel="noopener">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>
@@ -26,6 +26,18 @@
       <h2 class="headline headline-lg">{{ t('Nothing on the calendar for {date} yet.', date=label) }}</h2>
       <p>{% set add %}<a class="link" href="/events/new?date={{ today_key }}">{{ t('add an event for {date}', date=label) }}</a>{% endset %}{{ th('Be the first: {link}.', link=add) }}</p>
     </div>
+    {% endif %}
+
+    {% if stories %}
+    <section class="also">
+      <span class="lbl">{{ t('Also today') }}</span>
+      <ul class="briefs mt-2">
+        {% for e in stories[:10] %}
+        <li class="flex gap-2 items-start">{{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
+        {% endfor %}
+      </ul>
+      <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>
+    </section>
     {% endif %}
   </div>
 
@@ -65,27 +77,42 @@
       {% endfor %}
     </section>
     {% endif %}
-
-    {% if stories | length > 3 %}
-    <section class="box">
-      <span class="lbl">{{ t('Also today') }}</span>
-      <ul class="briefs mt-2">
-        {% for e in stories[3:] %}
-        <li class="flex gap-2 items-start">{{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
-        {% endfor %}
-      </ul>
-      <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>
-    </section>
-    {% endif %}
   </aside>
 
-  {% if stories %}
+  {% if row %}
   <div class="fold" aria-hidden="true"></div>
-  <div class="trio">
-    {% for e in stories[:3] %}
-    {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=kicker_for(e)) }}
+  <section class="row-stack" id="row" data-row aria-label="{{ t('Calendars') }}">
+    {% for r in row %}
+    {% set prev = row[loop.index0 - 1] %}{% set next = row[(loop.index0 + 1) % (row | length)] %}
+    {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+    <div data-row-set="{{ r.calendar.slug }}"{% if r.calendar.slug != row_shown %} hidden{% endif %}>
+      <header class="section-head">
+        <h2 class="section-title"><a href="{{ calendar_url(r.calendar) }}"{{ lang_attrs(r.calendar, 'title') }}>{{ r.calendar.title }}</a></h2>
+        {% if row | length > 1 %}
+        <nav class="names-nav" aria-label="{{ t('Calendars') }}">
+          <a class="names-arrow" href="?{{ dq }}row={{ prev.calendar.slug }}#row" data-row-go="{{ prev.calendar.slug }}" aria-label="{{ prev.calendar.title }}" title="{{ prev.calendar.title }}">‹</a>
+          <span class="lbl kicker">{{ loop.index }} / {{ row | length }}</span>
+          <a class="names-arrow" href="?{{ dq }}row={{ next.calendar.slug }}#row" data-row-go="{{ next.calendar.slug }}" aria-label="{{ next.calendar.title }}" title="{{ next.calendar.title }}">›</a>
+        </nav>
+        {% endif %}
+      </header>
+      <div class="trio">
+        {% for e in r.events %}
+                {% set tags = [] %}{% for tag in e.tags.split()[:2] %}{% set _ = tags.append(tag_name(tag)) %}{% endfor %}
+        {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=tags | join(' · ')) }}
+        {% endfor %}
+        {# Fewer than three that day: the gaps invite people to fill them. #}
+        {% set gaps = 3 - r.events | length %}
+        {% if gaps >= 1 %}{% set cname = country_name(r.calendar.country, countries.get(r.calendar.country, '')) %}
+        {{ cta_card('/events/new?date=' ~ today_key ~ '&country=' ~ r.calendar.country, '✍', cname, t('Add a day in {country}', country=cname), t('Know something {country} marks on {date}? Add it, and once it is checked everyone will see it here.', country=cname, date=label)) }}
+        {% endif %}
+        {% if gaps >= 2 %}
+        {{ cta_card('/events/new?date=' ~ today_key, '🌱', t('Your own day'), t('Start your own day'), t('A birthday, an anniversary or a day only your friends celebrate: keep it private or share it.')) }}
+        {% endif %}
+      </div>
+    </div>
     {% endfor %}
-  </div>
+  </section>
   {% endif %}
 
   {% if features %}
@@ -93,7 +120,27 @@
     <header class="section-head"><h2 class="section-title" id="feat-h">{{ t('Of the day') }}</h2><a class="more lbl" href="/calendars">{{ t('All ready-made calendars →') }}</a></header>
     <div class="features-grid">
       {% for f in features %}
-      {{ story(f.event, f.event.id in liked, my_calendars, in_calendar, user, size='md', photo='square', kicker=f.calendar.title, kicker_url=calendar_url(f.calendar), likes=false) }}
+      {% set slug = f.calendar.slug %}{% set n = f.events | length %}
+      {% set shown = feat_shown.get(slug, 0) if feat_shown.get(slug, 0) < n else 0 %}
+      {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+      {# One card per calendar; its arrows step through the day's events (links without JS). #}
+      <div class="feature" id="feat-{{ slug }}" data-cycle>
+        <div class="feature-head">
+          <a class="lbl kicker story-kicker" href="{{ calendar_url(f.calendar) }}"{{ lang_attrs(f.calendar, 'title') }}>{{ f.calendar.title }}</a>
+          {% if n > 1 %}
+          <nav class="cycle-nav" aria-label="{{ f.calendar.title }}">
+            <span class="lbl kicker" data-cycle-count aria-live="polite">{{ shown + 1 }} / {{ n }}</span>
+            <a class="names-arrow" href="?{{ dq }}feat={{ slug }}.{{ (shown - 1) % n }}#feat-{{ slug }}" data-cycle-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">↑</a>
+            <a class="names-arrow" href="?{{ dq }}feat={{ slug }}.{{ (shown + 1) % n }}#feat-{{ slug }}" data-cycle-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">↓</a>
+          </nav>
+          {% endif %}
+        </div>
+        {% for e in f.events %}
+        <div data-cycle-item{% if loop.index0 != shown %} hidden{% endif %}>
+          {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='md', photo='square') }}
+        </div>
+        {% endfor %}
+      </div>
       {% endfor %}
     </div>
   </section>
@@ -141,8 +188,15 @@
     <div>
       <div class="section-head"><h2 class="section-title">{{ t('Browse Calendars') }}</h2><span class="lbl muted">{{ t('Classifieds') }}</span></div>
       <div class="classifieds">
-        {% if official %}{{ calendar_card(official, covers, liked_calendars, followed) }}{% endif %}
+        {% if intl %}{{ calendar_card(intl, covers, liked_calendars, followed) }}{% endif %}
         {% for c in calendars %}{{ calendar_card(c, covers, liked_calendars, followed) }}{% endfor %}
+        {% if home_country %}
+        <a class="ad" href="{{ calendar_url(home_country) }}">
+          <strong>{{ t('Countries') }}</strong>
+          {{ t('Public holidays and national days, one calendar per country ({n} so far), starting with {country}.', n=country_count, country=home_country.title) }}
+          <span class="owner"><span>{{ t('official') }}</span><span class="go">{{ t('Open calendar →') }}</span></span>
+        </a>
+        {% endif %}
         {% if name_days | length > 1 %}
         {% set shown = name_days | selectattr('country', 'equalto', names_shown) | first %}
         <a class="ad" href="{{ calendar_url(shown.calendar) }}">

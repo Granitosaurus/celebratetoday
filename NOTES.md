@@ -47,11 +47,47 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   own non-library events to a *listed* calendar sends it back to `pending`. Directories
   (`/calendars`, profiles, sitemap) filter on `services.LISTED_SQL`; new directory queries
   must use it too. Unlisted/private pages send `noindex`.
-- **The Official calendar** (`owner_id NULL`, slug `official`) is built by
-  `ct official`: every library event with an emoji, minus the `faith|military|politics` tags
-  and a coarse name regex (`EXCLUDE_FROM_OFFICIAL_*`). Those events stay in the library and
-  on day pages, and anyone can add them to their own calendars. Admins edit it like any
-  calendar.
+- **Site calendars by scope** (2026-12-22; before that one "Official" calendar held everything,
+  ~60% of it US national days). `ct curate` (`services.fill_site_calendars`) files every
+  library event with an emoji by its scope (rules and why: docs/front-page.md). Military,
+  royal and political days (`EXCLUDE_FROM_SITE_*`: tags or a coarse name regex) go nowhere
+  unless they are a country's public holiday (tag `holiday`); remembrance days are kept:
+  - `WW` -> **International Days** (`owner_id NULL`, slug `international`). Only worldwide,
+    non-religious events (`EXCLUDE_FROM_INTERNATIONAL_*`: the `faith` tag or a religious name):
+    a country-scoped event found in it is moved to its country (emoji override kept), a
+    religious one is dropped, so worldwide religious days are in no site calendar.
+  - a country code -> that **country's calendar**, religious days included (`calendars.country`, schema v7, unique per
+    country among site calendars), titled with Babel's short English name ("United States",
+    "Russia"), slug from the title, made listed the first time an event needs it (64 today).
+    Its public holidays come from `seed/calendars/holidays-<cc>.json` (`"country": "LT"` in the
+    spec), every one tagged `holiday` (also added to reused library events like Christmas Day,
+    so the tag means "a day off by law somewhere"). Re-importing a country spec prunes only
+    spec events, never the country's library events.
+  Excluded events stay in the library and on day pages, and anyone can add them to their own
+  calendars. `ct curate` also renames the pre-v7 calendars in place (Official -> International
+  Days, US Days and "<Country> Public Holidays" -> the country), keeping ids, likes and follows
+  and dropping their title/blurb translations; run `ct translate load` after it.
+- **US "national days"** have no authority behind them: Congress stopped commemorative laws in
+  1995 (Senate resolutions are symbolic), a few dozen are presidential proclamations, the rest
+  are self-declared (companies, charities, fans; National Day Calendar registers them for a
+  fee). The United States blurb says so.
+- **Lead fallback** (`services._front_stories`): on a day International Days has nothing, the
+  lead and "Also today" come from the visitor's country calendar (`FRONT_ROW_BY_LANG`), else the
+  row's first country; `stories_calendar` names it for the kicker and it is dropped from the
+  row. Same for tomorrow's teaser.
+- **Front page three-up row** (`services.front_row`): one country calendar at a time, the
+  interface language's country first (`FRONT_ROW_BY_LANG`: en US, lt LT, th TH), the rest by
+  title, with arrows like the name days (`?row=<slug>` without JS, the pick remembered in
+  localStorage `ct-row`). Only the day's own events (top three by likes); a calendar with
+  nothing that day is left out of the arrows, and the row disappears when none has anything.
+  Hidden sets use `hidden` (not the name days' stacked grid) so their lazy pictures aren't
+  fetched until shown. The classifieds show the country calendars as one "Countries" ad.
+- **Front page widgets** (2026-12-22): "of the day" cards carry up to `FRONT_FEATURE_MAX`
+  events and step through them with ↑/↓ (`data-cycle` in app.js; `?feat=<slug>.<n>` without
+  JS). The country row pads a short day with `cta_card` invitations; the first links to
+  `/events/new?date=mm-dd&country=XX`, which preselects the scope.
+- **Name-day country** comes from the calendar's slug, not the first event's scope: a name in
+  two countries' sets (Ieva, Adomas) is one event scoped to whichever set added it first.
 - Likes replace the prototype's votes. They rank events on day pages.
 
 ## Tags and emoji
@@ -67,7 +103,7 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
 - A calendar may **override** an event's emoji (`calendar_events.emoji`), so two calendars
   can disagree and a user can make days unique inside their own set. The export applies it.
 - Imported and curated-set events may have no emoji (name days have none on purpose);
-  user-created ones must. The Official calendar skips emoji-less events.
+  user-created ones must. International Days and the country calendars skip emoji-less events.
 - Uniqueness: the firmware has ~1,300 glyphs for ~2,500 events, so global uniqueness is
   impossible. The enrichment prompt makes emoji unique **within a day**, which is what the
   watch shows.
@@ -92,7 +128,7 @@ falls back to the character when no image exists.
 ## Export format (`/api/calendars/<id>/export.json`)
 
 ```json
-{"v": 2, "calendar": "official", "name": "Official",
+{"v": 2, "calendar": "international", "name": "International Days",
  "days": {"07-20": [{"n": "International Chess Day", "e": "♟", "s": "WW"}]}}
 ```
 
@@ -109,15 +145,15 @@ can't host a WebView, so it draws native rows from this JSON).
 ```json
 {"v": 1, "lang": "en", "date": "2026-12-18", "label": "December 18",
  "url": "https://celebratetoday.app/12-18",
- "calendars": [{"id": 1, "name": "Official", "emoji": "🎉",
-                "url": "https://celebratetoday.app/calendar/official"}],
+ "calendars": [{"id": 1, "name": "International Days", "emoji": "🌍",
+                "url": "https://celebratetoday.app/calendar/international"}],
  "events": [{"id": 42, "name": "International Migrants Day", "emoji": "🧳", "scope": "WW",
              "description": "...", "url": "https://celebratetoday.app/e/...",
              "calendars": [1]}],
  "missing": [7]}
 ```
 
-- `?calendars=1,5` (comma list, at most 50, order kept); default is the Official calendar,
+- `?calendars=1,5` (comma list, at most 50, order kept); default is International Days,
   not the whole library: the library day now carries every curated set (cities, animals,
   name days...), far too much for a widget.
 - `?lang=lt` gives translated names, descriptions and calendar names (see Translations);
@@ -241,8 +277,8 @@ UI stays English (browser translation covers it), so there is no gettext.
   simply stops matching. Deploy: `ct translate load` (safe to re-run; run it after `ct calendar
   import` of a changed deck, since new hashes only match new rows).
 - **Filling the memory** has no API backend: the work is done by Claude Code (or a person).
-  `ct translate export todo/ --langs lt --deck official --fields name` writes chunks of 200
-  texts, one language and deck each (`lt-official-001.jsonl`, rows `{lang, id, field, deck,
+  `ct translate export todo/ --langs lt --deck international --fields name` writes chunks of 200
+  texts, one language and deck each (`lt-international-001.jsonl`, rows `{lang, id, field, deck,
   country, source, text: ""}`); a translator fills `text` following
   `seed/translations/machine/GUIDE.md` (one subagent per chunk works well); `ct translate
   import todo/ --origin machine:claude-code` checks the answers and adds them to the memory and
@@ -252,7 +288,7 @@ UI stays English (browser translation covers it), so there is no gettext.
 - **Checks** on every answer (`translate.check`): not empty, within `TRANSLATION_MAX` and at most
   twice the source (+40), and every U+ code and 3-4 digit number (years) of the source still
   there. Other numbers may use local formatting (2,5 mln). Rejected ones stay queued.
-- `ct translate stats [--deck official] [--fields name]` gives the size: tier 1 over the whole
+- `ct translate stats [--deck international] [--fields name]` gives the size: tier 1 over the whole
   seed data is ~11.6k unique texts (~886k characters), ~139k texts x languages and ~10.6M
   characters; the Official calendar alone is ~4.6k texts.
 
@@ -432,8 +468,8 @@ lighting effect.
 - **Fonts** are self-hosted (`static/fonts/`, latin + latin-ext, OFL) because the CSP allows
   only 'self'. Thai falls back to the system's Noto Thai. The paper is a baked tile
   (`static/paper.webp`, `scripts/paper_texture.py`), not a live shader.
-- **Front page** (`services.front_page`): stories are the Official calendar's events that day
-  (the whole library when there is no Official calendar), the lead is the first with a
+- **Front page** (`services.front_page`): stories are International Days' events that day
+  (the whole library when there is none), the lead is the first with a
   description. Each other section is a named site calendar, themed, never picked dynamically:
   `FRONT_FEATURES` ("Of the day"), `FRONT_SKY` (sky box, plus the moon from `dates.moon`),
   `FRONT_NAME_DAYS` by interface language. A missing calendar leaves its section out.
@@ -463,13 +499,41 @@ calendars (never admin powers) and is revoked on `/my/watches`. The `/api/pebble
 answer `access-control-allow-origin: *` (the page's origin is `null`) and are excluded from
 CSRF; abuse is limited by the rate limit and the 15 minute code expiry.
 
+### Wikidata observances (`ct wikidata import`, schema v8, 2026-12-22)
+
+`scripts/wikidata_observances.py` pulls every Wikidata item with a fixed day in the year (P837)
+that is a holiday, observance, world day, awareness day or public holiday (3,702 items; SPARQL
+lists them, `wbgetentities` fills them in, CC0). Steps: `fetch` writes `seed/wikidata/raw.json`;
+`chunks` splits it for reviewers (subagents following `seed/wikidata/GUIDE.md`, which defers to
+docs/front-page.md); `check` validates and `merge` collects their answers in
+`seed/wikidata/decisions.jsonl`; `review-data` builds the owner's review page (unclear rows,
+kept military/political holidays, keep/drop samples) and `apply-review` takes the owner's calls
+(`owner: true`, never asked again); `build` writes `seed/wikidata/observances.json` and
+`seed/translations/wikidata.json` (LT/TH labels as machine rows).
+First pass: 1,420 kept (208 worldwide, the rest in 228 country calendars, 746 public
+holidays), 596 duplicates of library events, the rest dropped (religious 983, plus military,
+political, defunct, movable, ancient and duds).
+
+`ct wikidata import <file>` (`services.import_wikidata`, idempotent): an item is matched by
+`events.wikidata`, else by name and day (then linked, not duplicated); new events are public
+library events with `source = "wikidata"`, filed by `ct curate` like any other. `duplicates`
+only give their library event the item's popularity. `events.popularity` is the sitelink count
+(how many Wikipedias cover it) and only rises; ordering everywhere is likes, then popularity,
+then name. Then `ct translations import seed/translations/wikidata.json`.
+Re-running `fetch` + `chunks` reviews only new items (decisions are kept by QID).
+Gaps: Kosovo (XK) isn't in `countries.json`, so its holidays were dropped; a country holiday
+that duplicates a worldwide library event (Emancipation Day, May 1) isn't in that country's
+calendar.
+
 ## Curated sets (Astronomy, Astronomy 2027)
 
 A curated set is a listed calendar owned by the site, loaded from `seed/calendars/<name>.json`
 with `ct calendar import <file>` (idempotent). Events that already exist in the library are
 reused; new ones are public library events with `source = "set"`, which keeps them **out of
-the Official calendar** (`fill_official` skips that source; they still show on day pages).
-A spec with `"official": true` (Astronomy) uses source `set-official` instead, so its events join Official and survive `ct official --rebuild`.
+International Days and the country calendars** (`fill_site_calendars` skips that source; they
+still show on day pages). A spec with `"international": true` (Astronomy) uses source
+`set-official` instead, so its events are filed by scope like the library's and survive
+`ct curate --rebuild`.
 `seed/calendars/astronomy.json` is hand-written and yearly (`year` null: solstices,
 meteor showers, discoveries and birthdays that return on the same date).
 `astronomy-<year>.json` is generated by `scripts/astronomy.py <year>` with skyfield (seasons,

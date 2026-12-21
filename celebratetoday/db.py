@@ -67,6 +67,8 @@ CREATE TABLE IF NOT EXISTS events (
     url          TEXT NOT NULL DEFAULT '',    -- https:// source / official page
     source       TEXT NOT NULL DEFAULT 'user',  -- 'user' | 'un' | 'thereisadayforthat' | ...
     source_lang  TEXT NOT NULL DEFAULT 'en',    -- language name/description are written in
+    popularity   INTEGER NOT NULL DEFAULT 0,    -- Wikipedias covering it; ranks after likes
+    wikidata     TEXT,                          -- Wikidata item (Q...) it was imported from
     status       TEXT NOT NULL DEFAULT 'private',
     review_note  TEXT NOT NULL DEFAULT '',
     reviewed_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -123,6 +125,7 @@ CREATE TABLE IF NOT EXISTS calendars (
     blurb       TEXT NOT NULL DEFAULT '',
     emoji       TEXT NOT NULL DEFAULT '',
     source_lang TEXT NOT NULL DEFAULT 'en',      -- language title/blurb are written in
+    country     TEXT,                            -- site calendar of one country (ISO code)
     is_public   INTEGER NOT NULL DEFAULT 0,
     hidden      INTEGER NOT NULL DEFAULT 0,      -- admin takedown
     listing              TEXT NOT NULL DEFAULT 'unlisted',
@@ -250,7 +253,7 @@ CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, cre
 CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
-SCHEMA_VERSION = 6
+SCHEMA_VERSION = 8
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -281,6 +284,27 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
         cols = {r[1] for r in conn.execute("PRAGMA table_info(users)")}
         if "lang" not in cols:
             conn.execute("ALTER TABLE users ADD COLUMN lang TEXT")
+    if version < 7:
+        # v7: country calendars (`ct curate` fills them and renames the old site calendars).
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(calendars)")}
+        if "country" not in cols:
+            conn.execute("ALTER TABLE calendars ADD COLUMN country TEXT")
+    if version < 8:
+        # v8: a starting popularity (Wikipedia sitelinks) and the Wikidata item an event
+        # came from (`ct wikidata import`).
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
+        if "popularity" not in cols:
+            conn.execute("ALTER TABLE events ADD COLUMN popularity INTEGER NOT NULL DEFAULT 0")
+        if "wikidata" not in cols:
+            conn.execute("ALTER TABLE events ADD COLUMN wikidata TEXT")
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS events_wikidata ON events (wikidata)"
+        " WHERE wikidata IS NOT NULL"
+    )
+    conn.execute(
+        "CREATE UNIQUE INDEX IF NOT EXISTS calendars_country ON calendars (country)"
+        " WHERE owner_id IS NULL AND country IS NOT NULL"
+    )
 
 
 def now() -> datetime:

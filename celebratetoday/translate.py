@@ -38,12 +38,11 @@ from .config import LANGUAGES, SOURCE_LANG
 
 SEED_DIR = Path(__file__).resolve().parent.parent / "seed" / "translations" / "machine"
 
-# Calendar slugs whose event *names* are filled by another importer (Wikidata labels,
-# python-holidays local names) or are names that are never translated (name days).
+# Calendar slugs whose event *names* are filled by another importer (Wikidata labels) or are
+# names that are never translated (name days). A country calendar's public holidays (tag
+# `holiday`) get theirs from python-holidays too; its other days are translated here.
 NAME_DAY_PREFIX = "name-days-"
-NAMES_FROM_ELSEWHERE = re.compile(
-    r"^(animals|cities|fruit-and-vegetable-of-the-day|[a-z-]+-public-holidays|name-days-.+)$"
-)
+NAMES_FROM_ELSEWHERE = re.compile(r"^(animals|cities|fruit-and-vegetable-of-the-day|name-days-.+)$")
 
 FIELDS = {"event": ("name", "description"), "calendar": ("title", "blurb")}
 
@@ -85,16 +84,21 @@ class Job:
 def _site_events(conn: sqlite3.Connection) -> list[dict]:
     """Public site events with the slugs of the site calendars that hold them."""
     rows = conn.execute(
-        """SELECT e.id, e.name, e.description, e.source_lang, e.scope,
+        """SELECT e.id, e.name, e.description, e.source_lang, e.scope, e.tags,
                   (SELECT group_concat(c.slug, ' ') FROM calendar_events ce
                      JOIN calendars c ON c.id = ce.calendar_id
-                    WHERE ce.event_id = e.id AND c.owner_id IS NULL) AS decks
+                    WHERE ce.event_id = e.id AND c.owner_id IS NULL) AS decks,
+                  (SELECT group_concat(c.slug, ' ') FROM calendar_events ce
+                     JOIN calendars c ON c.id = ce.calendar_id
+                    WHERE ce.event_id = e.id AND c.owner_id IS NULL
+                      AND c.country IS NOT NULL) AS country_decks
            FROM events e
            WHERE e.owner_id IS NULL AND e.status = 'public' AND e.hidden = 0
            ORDER BY e.month, e.day, e.id"""
     ).fetchall()
     for r in rows:
         r["decks"] = sorted((r["decks"] or "").split())
+        r["country_decks"] = set((r["country_decks"] or "").split())
     return rows
 
 
@@ -109,12 +113,16 @@ def _existing(conn: sqlite3.Connection, column: str) -> dict[tuple[int, str, str
     return out
 
 
-def _name_wanted(decks: list[str], fill_names: bool) -> bool:
+def _name_wanted(e: dict, fill_names: bool) -> bool:
+    decks = e["decks"]
     if any(d.startswith(NAME_DAY_PREFIX) for d in decks):
         return False  # a name day is a name, in every language
     if fill_names or not decks:
         return True
-    return not all(NAMES_FROM_ELSEWHERE.match(d) for d in decks)
+    holiday = services.HOLIDAY_TAG in e["tags"].split()
+    return not all(
+        NAMES_FROM_ELSEWHERE.match(d) or (holiday and d in e["country_decks"]) for d in decks
+    )
 
 
 def find_jobs(
@@ -162,12 +170,12 @@ def find_jobs(
         deck = (
             event_decks[0]
             if len(event_decks) == 1
-            else next((d for d in event_decks if d != services.OFFICIAL_SLUG), event_decks[0])
+            else next((d for d in event_decks if d != services.INTERNATIONAL_SLUG), event_decks[0])
         )
         for f in FIELDS["event"]:
             if not e[f].strip() or (wanted is not None and f not in wanted):
                 continue
-            if f == "name" and not _name_wanted(e["decks"], fill_names):
+            if f == "name" and not _name_wanted(e, fill_names):
                 continue
             for lang in langs:
                 if lang != e["source_lang"] and need(seen.get((e["id"], lang, f), {}), e[f]):
