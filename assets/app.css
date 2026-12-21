@@ -648,8 +648,10 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .burger-toggle:checked ~ .burger .burger-lines { display: none; }
   .burger-toggle:checked ~ .burger .burger-x { display: inline; }
   .burger-toggle:focus-visible ~ .burger { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
-  .dateline .date, .dateline .tools { display: none; flex-basis: 100%; justify-content: center; }
-  .burger-toggle:checked ~ .date { display: block; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
+  /* The date stays: it says which day "today" is before the first story. */
+  .dateline .date { flex-basis: 100%; text-align: center; padding-top: 0.35rem; border-top: 1px solid var(--rule); }
+  .dateline .date:empty { display: none; }
+  .dateline .tools { display: none; flex-basis: 100%; justify-content: center; }
   .burger-toggle:checked ~ .tools { display: flex; padding-bottom: 0.3rem; }
 
   /* Fewer rules: one strong line per section instead of double lines stacked on boxes. */
@@ -676,7 +678,7 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .row-stack .names-nav > a:first-child { grid-column: 1; grid-row: 1; }
   .row-stack .names-nav > a:last-child { grid-column: 3; grid-row: 1; }
   .row-stack .names-nav .kicker { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
-  .row-stack .names-arrow, .cycle-nav .names-arrow { width: 2.2rem; height: 2.2rem; border-radius: 50%; font-size: 1.3rem; }
+  .row-stack .names-arrow { width: 2.2rem; height: 2.2rem; border-radius: 50%; font-size: 1.3rem; }
 
   /* "Of the day": the calendar's name above, the arrows on the picture, the count at its foot.
      The head has a fixed height so the arrows can sit on the square picture below it. */
@@ -684,12 +686,14 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .feature-head { justify-content: center; align-items: flex-end; height: 2.3rem; min-height: 0; text-align: center; }
   .feature-head .story-kicker { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .cycle-nav { position: absolute; left: 0; right: 0; top: 2.65rem; aspect-ratio: 1; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-inline: 0.2rem; pointer-events: none; }
-  .cycle-nav .names-arrow { pointer-events: auto; background: color-mix(in srgb, var(--color-paper-fresh) 88%, transparent); font-size: 0; }
+  /* Bare arrows on the picture: no button shape, a paper-coloured halo keeps them legible on the dots. */
+  .cycle-nav .names-arrow { pointer-events: auto; width: 2.2rem; height: 3rem; border: 0; background: none; font-size: 0; color: var(--color-ink); text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
+  .cycle-nav .names-arrow:hover { background: none; color: var(--color-press-blue); }
   .cycle-nav [data-cycle-step="-1"] { order: 0; }
   .cycle-nav [data-cycle-step="1"] { order: 2; }
-  .cycle-nav [data-cycle-step="-1"]::before { content: "‹"; font-size: 1.3rem; }
-  .cycle-nav [data-cycle-step="1"]::before { content: "›"; font-size: 1.3rem; }
-  .cycle-nav .kicker { position: absolute; bottom: 0.35rem; left: 50%; transform: translateX(-50%); margin: 0; padding: 0.1rem 0.45rem; background: color-mix(in srgb, var(--color-paper-fresh) 88%, transparent); }
+  .cycle-nav [data-cycle-step="-1"]::before { content: "‹"; font-size: 2rem; line-height: 1; }
+  .cycle-nav [data-cycle-step="1"]::before { content: "›"; font-size: 2rem; line-height: 1; }
+  .cycle-nav .kicker { position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%); margin: 0; text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
   .cycle-down { animation-name: cycle-from-right; }
   .cycle-up { animation-name: cycle-from-left; }
 
