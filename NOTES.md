@@ -49,11 +49,14 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   must use it too. Unlisted/private pages send `noindex`.
 - **Site calendars by scope** (2026-12-22; before that one "Official" calendar held everything,
   ~60% of it US national days). `ct curate` (`services.fill_site_calendars`) files every
-  library event with an emoji, minus the `faith|military|politics` tags and a coarse name regex
-  (`EXCLUDE_FROM_OFFICIAL_*`), by its scope:
-  - `WW` -> **International Days** (`owner_id NULL`, slug `international`). Only worldwide
-    events: a country-scoped event found in it is moved to its country (emoji override kept).
-  - a country code -> that **country's calendar** (`calendars.country`, schema v7, unique per
+  library event with an emoji by its scope (rules and why: docs/front-page.md). Military,
+  royal and political days (`EXCLUDE_FROM_SITE_*`: tags or a coarse name regex) go nowhere
+  unless they are a country's public holiday (tag `holiday`); remembrance days are kept:
+  - `WW` -> **International Days** (`owner_id NULL`, slug `international`). Only worldwide,
+    non-religious events (`EXCLUDE_FROM_INTERNATIONAL_*`: the `faith` tag or a religious name):
+    a country-scoped event found in it is moved to its country (emoji override kept), a
+    religious one is dropped, so worldwide religious days are in no site calendar.
+  - a country code -> that **country's calendar**, religious days included (`calendars.country`, schema v7, unique per
     country among site calendars), titled with Babel's short English name ("United States",
     "Russia"), slug from the title, made listed the first time an event needs it (64 today).
     Its public holidays come from `seed/calendars/holidays-<cc>.json` (`"country": "LT"` in the
@@ -68,6 +71,10 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   1995 (Senate resolutions are symbolic), a few dozen are presidential proclamations, the rest
   are self-declared (companies, charities, fans; National Day Calendar registers them for a
   fee). The United States blurb says so.
+- **Lead fallback** (`services._front_stories`): on a day International Days has nothing, the
+  lead and "Also today" come from the visitor's country calendar (`FRONT_ROW_BY_LANG`), else the
+  row's first country; `stories_calendar` names it for the kicker and it is dropped from the
+  row. Same for tomorrow's teaser.
 - **Front page three-up row** (`services.front_row`): one country calendar at a time, the
   interface language's country first (`FRONT_ROW_BY_LANG`: en US, lt LT, th TH), the rest by
   title, with arrows like the name days (`?row=<slug>` without JS, the pick remembered in

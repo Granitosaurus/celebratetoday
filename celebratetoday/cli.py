@@ -251,7 +251,7 @@ def export(path: Path) -> None:
 @app.command
 def curate(rebuild: bool = False) -> None:
     """Sort the public library into International Days (worldwide events) and one calendar per
-    country (events scoped to it), skipping what `services.EXCLUDE_FROM_OFFICIAL_*` leaves out.
+    country (events scoped to it), skipping what `services.EXCLUDE_FROM_*` leaves out.
     Makes missing calendars and renames the pre-2026-12-22 ones (Official, US Days, "<Country>
     Public Holidays"). Re-run after tagging or importing. --rebuild empties International first."""
     with _conn() as conn:

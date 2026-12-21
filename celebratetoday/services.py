@@ -1089,17 +1089,32 @@ def ensure_country_calendar(
     return c
 
 
-# International Days and the country calendars get every library event except these:
-# religious observances, royal and military anniversaries and partisan political days. They
+# What the site calendars leave out (owner decision 2026-12-22, docs/front-page.md): royal
+# and military anniversaries and partisan political days, except a country's official ones
+# (its public holidays, tag `holiday`), and religious days from International Days. A
+# country's calendar keeps its religious days (they are often its public holidays).
+# Remembrance days stay: remembering victims and survivors is worth marking. Excluded events
 # stay in the library (and on day pages) and can be added to anyone's own calendar.
-# Deliberately coarse; it is tuned with `ct curate --rebuild`.
-EXCLUDE_FROM_OFFICIAL_TAGS = {"faith", "military", "politics"}
-EXCLUDE_FROM_OFFICIAL_RE = re.compile(
-    r"\b(saint|st\.|christ|easter|coronation|jubilee|pentecost|advent|lent|epiphany|"
-    r"ramadan|eid|diwali|hanukkah|passover|vesak|royal|queen|king|prince|princess|"
+# Deliberately coarse; tune it and re-run `ct curate --rebuild`.
+EXCLUDE_FROM_SITE_TAGS = {"military", "politics"}
+EXCLUDE_FROM_SITE_RE = re.compile(
+    r"\b(coronation|jubilee|royal|queen|king|prince|princess|"
     r"trump|biden|republican|democrat|abortion|nra|gun)\b",
     re.I,
 )
+EXCLUDE_FROM_INTERNATIONAL_TAGS = {"faith"}
+EXCLUDE_FROM_INTERNATIONAL_RE = re.compile(
+    r"\b(saint|st\.|christ|easter|pentecost|advent|lent|epiphany|ramadan|eid|diwali|"
+    r"hanukkah|passover|vesak)\b",
+    re.I,
+)
+
+
+def _religious(e: dict) -> bool:
+    return bool(
+        EXCLUDE_FROM_INTERNATIONAL_TAGS & set(e["tags"].split())
+        or EXCLUDE_FROM_INTERNATIONAL_RE.search(e["name"])
+    )
 
 
 # Events created by `ct calendars import` (a curated set such as Astronomy 2027) are public
@@ -1217,17 +1232,18 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
 
 
 def _site_pick(conn: sqlite3.Connection) -> list[dict]:
-    """The library events that pass the site calendars' rules (see fill_site_calendars)."""
-    return [
-        e
-        for e in conn.execute(
-            EVENT_SELECT
-            + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != '' AND e.source != ?",
-            (SET_SOURCE,),
-        ).fetchall()
-        if not EXCLUDE_FROM_OFFICIAL_TAGS & set(e["tags"].split())
-        and not EXCLUDE_FROM_OFFICIAL_RE.search(e["name"])
-    ]
+    """The library events that may go in a site calendar (see fill_site_calendars)."""
+    return conn.execute(
+        EVENT_SELECT
+        + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != '' AND e.source != ?",
+        (SET_SOURCE,),
+    ).fetchall()
+
+
+def _military_or_political(e: dict) -> bool:
+    return bool(
+        EXCLUDE_FROM_SITE_TAGS & set(e["tags"].split()) or EXCLUDE_FROM_SITE_RE.search(e["name"])
+    )
 
 
 def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict[str, int]:
@@ -1260,11 +1276,29 @@ def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict
         )
         touched |= {intl["id"], home["id"]}
         added[home["slug"]] = added.get(home["slug"], 0) + 1
+    for e in conn.execute(
+        EVENT_SELECT.replace(
+            "FROM events e", "FROM calendar_events ce JOIN events e ON e.id = ce.event_id", 1
+        )
+        + " WHERE ce.calendar_id = ?",
+        (intl["id"],),
+    ).fetchall():
+        if _religious(e):  # International never holds religious days, even added by hand
+            conn.execute(
+                "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?",
+                (intl["id"], e["id"]),
+            )
+            touched.add(intl["id"])
     homes: dict[str, dict] = {}
     for e in _site_pick(conn):
+        official = HOLIDAY_TAG in e["tags"].split()
         if e["scope"] == WORLDWIDE:
+            if _religious(e) or _military_or_political(e):
+                continue  # religious days are only in country calendars
             home = intl
         elif e["scope"] in COUNTRIES:
+            if _military_or_political(e) and not official:
+                continue  # a country's military/political days only when they are holidays
             home = homes.get(e["scope"]) or ensure_country_calendar(conn, e["scope"])
             homes[e["scope"]] = home
         else:
@@ -2568,15 +2602,40 @@ def month_emoji(conn: sqlite3.Connection, month: int, year: int) -> dict[int, st
     return out
 
 
+def _front_stories(
+    conn: sqlite3.Connection, month: int, day: int, year: int, lang: str, row: list[dict]
+) -> tuple[dict | None, list[dict], dict | None]:
+    """(International Days, the day's stories, the country calendar they came from if not
+    International). On a day International Days has nothing, the stories come from the
+    visitor's country calendar (by interface language), else the first country in the row;
+    on a fresh site without International Days, from the whole library."""
+    intl, stories = site_calendar_day(conn, INTERNATIONAL_SLUG, month, day, year)
+    if intl is None:
+        stories = day_events(conn, None, month, day, year)
+        for e in stories:
+            e["shown_emoji"] = e["emoji"]
+        return None, stories, None
+    if stories:
+        return intl, stories, None
+    home = country_calendar(conn, FRONT_ROW_BY_LANG.get(lang, ""))
+    if home:
+        cal, rows = site_calendar_day(conn, home["slug"], month, day, year)
+        if cal and rows:
+            return intl, rows, cal
+    if row:  # the row holds three; the lead and "Also today" want the whole day
+        cal, rows = site_calendar_day(conn, row[0]["calendar"]["slug"], month, day, year)
+        return intl, rows, cal
+    return intl, [], None
+
+
 def front_page(
     conn: sqlite3.Connection, user: dict | None, month: int, day: int, year: int, lang: str
 ) -> dict:
     """Everything the front page shows for one day, translated into `lang`."""
-    intl, stories = site_calendar_day(conn, INTERNATIONAL_SLUG, month, day, year)
-    if intl is None:  # a fresh site without International Days: the whole library
-        stories = day_events(conn, None, month, day, year)
-        for e in stories:
-            e["shown_emoji"] = e["emoji"]
+    row = front_row(conn, month, day, year, lang)
+    intl, stories, source = _front_stories(conn, month, day, year, lang, row)
+    if source is not None:  # the lead comes from a country calendar: not in the row twice
+        row = [r for r in row if r["calendar"]["id"] != source["id"]]
     if user:  # the viewer's own events that day, after the paper's
         seen = {e["id"] for e in stories}
         stories += [
@@ -2596,13 +2655,11 @@ def front_page(
 
     sky_cal, sky = site_calendar_day(conn, FRONT_SKY, month, day, year)
     names = name_days(conn, month, day, year)
-    row = front_row(conn, month, day, year, lang)
     from . import dates as _dates
 
     (tm, td) = _dates.prev_next(month, day)[1]
-    _, tomorrow = site_calendar_day(conn, INTERNATIONAL_SLUG, tm, td, year + (tm < month))
-    if intl is None:
-        tomorrow = day_events(conn, None, tm, td, year + (tm < month))
+    ty = year + (tm < month)
+    _, tomorrow, _ = _front_stories(conn, tm, td, ty, lang, front_row(conn, tm, td, ty, lang))
 
     translate_events(
         conn,
@@ -2621,10 +2678,12 @@ def front_page(
         [f["calendar"] for f in features]
         + [nd["calendar"] for nd in names]
         + [r["calendar"] for r in row]
-        + ([sky_cal] if sky_cal else []),
+        + ([sky_cal] if sky_cal else [])
+        + ([source] if source else []),
         lang,
     )
     return {
+        "stories_calendar": source,
         "lead": lead,
         "stories": stories,
         "features": features,

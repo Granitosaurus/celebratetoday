@@ -14,7 +14,7 @@
 <div class="front">
   <div>
     {% if lead %}
-    {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=kicker_for(lead), dropcap=true) %}
+    {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=stories_calendar.title if stories_calendar else kicker_for(lead), kicker_url=calendar_url(stories_calendar) if stories_calendar else '', dropcap=true) %}
     <aside class="take-along" aria-label="{{ t('Apps') }}">
       <span class="lbl muted">{{ t('Take today with you') }}</span>
       <a href="{{ android_url }}" rel="noopener">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>
@@ -98,8 +98,7 @@
       </header>
       <div class="trio">
         {% for e in r.events %}
-        {# the calendar names the country already: just the tags #}
-        {% set tags = [] %}{% for tag in e.tags.split()[:2] %}{% set _ = tags.append(tag_name(tag)) %}{% endfor %}
+                {% set tags = [] %}{% for tag in e.tags.split()[:2] %}{% set _ = tags.append(tag_name(tag)) %}{% endfor %}
         {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=tags | join(' · ')) }}
         {% endfor %}
       </div>

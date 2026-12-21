@@ -2,6 +2,8 @@
 
 Litestar + sqlite web app (a fork of the sticker.homes skeleton); read `README.md`
 (run/config/CLI) and `NOTES.md` (design decisions, gotchas) before changing things.
+Before touching the front page, site calendars or content imports read `docs/front-page.md`
+(what goes where, what never leads, layout and style rules set by the owner).
 
 Vocabulary: an **event** is one named observance with a key emoji, a **day** is an
 `mm-dd` page listing its events, a **calendar** collects events (private, link-only or

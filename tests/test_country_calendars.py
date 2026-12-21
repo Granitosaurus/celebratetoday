@@ -102,6 +102,8 @@ def test_front_row_starts_with_the_language_country(client):
     from celebratetoday import db, services
 
     with db.connect() as conn:
+        for d in (24, 21):  # International has something, so the row keeps every country
+            services.create_event(conn, None, _ev(f"World Day {d}", 12, d, "WW"), status="public")
         for name, d in (("National A Day", 24), ("National B Day", 24), ("National C Day", 21)):
             services.create_event(conn, None, _ev(name, 12, d, "US"), status="public")
         services.fill_site_calendars(conn)
@@ -124,3 +126,73 @@ def test_front_row_starts_with_the_language_country(client):
     lt_page = client.get("/lt/?date=12-24").text  # Lithuanian: Lithuania first
     assert 'data-row-set="lithuania">' in lt_page
     assert 'data-row-set="united-states" hidden' in lt_page
+
+
+def test_religious_days_only_in_country_calendars(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        mk = services.create_event
+        mk(conn, None, _ev("Diwali", 11, 8, "WW", "🪔", "faith culture"), status="public")
+        mk(conn, None, _ev("Vesak Day", 5, 12, "WW", "🪷", "culture"), status="public")  # name
+        mk(conn, None, _ev("Saint Casimir's Day", 3, 4, "LT", "🌸", "faith"), status="public")
+        mk(conn, None, _ev("King's Birthday", 6, 1, "GB", "🎂", "culture"), status="public")
+        chess = mk(conn, None, _ev("Chess Day", 7, 20, "WW"), status="public")
+        intl = services.ensure_international(conn)
+        conn.execute(  # added by hand: curate takes it out again
+            "INSERT INTO calendar_events (calendar_id, event_id, created_at)"
+            " SELECT ?, id, '2026-01-01' FROM events WHERE name = 'Diwali'",
+            (intl["id"],),
+        )
+        services.fill_site_calendars(conn)
+        assert [e["id"] for e in services.calendar_events(conn, intl["id"])] == [chess["id"]]
+        assert _names(conn, services.country_calendar(conn, "LT")) == ["Saint Casimir's Day"]
+        assert services.country_calendar(conn, "GB") is None  # royal days stay out everywhere
+
+
+def test_official_military_and_political_days_stay_in_their_country(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        mk = services.create_event
+        mk(
+            conn,
+            None,
+            _ev("Armed Forces Day", 11, 23, "LT", "🎖", "holiday military"),
+            status="public",
+        )
+        mk(conn, None, _ev("Tank Day", 9, 15, "LT", "🛡", "military"), status="public")
+        mk(conn, None, _ev("Party Day", 4, 2, "LT", "🗳", "politics"), status="public")
+        mk(conn, None, _ev("Peace Day", 9, 21, "WW", "🕊", "holiday politics"), status="public")
+        mk(conn, None, _ev("Holocaust Remembrance Day", 1, 27, "WW", "🕯", "history rights"),
+           status="public")  # fmt: skip
+        services.fill_site_calendars(conn)
+        assert _names(conn, services.country_calendar(conn, "LT")) == ["Armed Forces Day"]
+        # remembrance stays; International never takes political days, official or not
+        assert _names(conn, services.international_calendar(conn)) == ["Holocaust Remembrance Day"]
+
+
+def test_front_page_falls_back_to_the_visitors_country(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        mk = services.create_event
+        mk(conn, None, {**_ev("Chess Day", 7, 20, "WW"), "description": "Play."}, status="public")
+        mk(conn, None, {**_ev("National Cocoa Day", 12, 13, "US"), "description": "Sip."},
+           status="public")  # fmt: skip
+        services.fill_site_calendars(conn)
+        lt = services.import_calendar_spec(conn, LT_SPEC)[0]
+        front = services.front_page(conn, None, 12, 13, 2026, "en")
+        assert front["lead"]["name"] == "National Cocoa Day"
+        assert front["stories_calendar"]["slug"] == "united-states"
+        assert "united-states" not in [r["calendar"]["slug"] for r in front["row"]]
+        # Lithuanian visitors get Lithuania; with nothing there, the first country in the row
+        front = services.front_page(conn, None, 12, 24, 2026, "lt")
+        assert front["stories_calendar"]["id"] == lt["id"]
+        front = services.front_page(conn, None, 12, 13, 2026, "lt")
+        assert front["stories_calendar"]["slug"] == "united-states"
+        # International wins whenever it has something
+        front = services.front_page(conn, None, 7, 20, 2026, "en")
+        assert front["stories_calendar"] is None and front["lead"]["name"] == "Chess Day"
+    page = client.get("/?date=12-13").text
+    assert 'href="/calendar/united-states"' in page and "National Cocoa Day" in page
