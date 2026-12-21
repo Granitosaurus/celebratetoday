@@ -15,6 +15,7 @@ import secrets
 import sqlite3
 from dataclasses import replace
 from datetime import date, timedelta
+from functools import cache
 from pathlib import Path
 
 from . import bluesky, dates, db, emoji, i18n, mastodon
@@ -192,6 +193,7 @@ TAGS = {
     "faith": "Faith & tradition",
     "military": "Military & veterans",
     "politics": "Politics & government",
+    "holiday": "Public holidays",  # a day off by law; set by the country specs
 }
 
 SORTS = {
@@ -690,7 +692,7 @@ BLURB_MAX = 500
 MAX_CALENDARS = 100
 MAX_CALENDAR_EVENTS = 2000
 VISIBILITIES = ("private", "unlisted", "listed")
-OFFICIAL_SLUG = "official"
+INTERNATIONAL_SLUG = "international"
 # Calendars that may appear in directories: the front page, /calendars, profiles, the sitemap.
 LISTED_SQL = (
     "c.is_public = 1 AND c.hidden = 0 AND COALESCE(u.banned, 0) = 0 AND c.listing = 'listed'"
@@ -951,22 +953,146 @@ def listed_calendars(
     return conn.execute(
         CALENDAR_SELECT
         + f" WHERE {LISTED_SQL} AND event_count > 0"
-        # The Official calendar has its own card above this list; other site-owned sets are listed.
-        + f" AND NOT (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}')"
+        # International Days has its own card above this list; other site-owned sets are listed.
+        + f" AND NOT (c.owner_id IS NULL AND c.slug = '{INTERNATIONAL_SLUG}')"
         + " AND LOWER(c.title) LIKE ? ESCAPE '\\'"
         + f" ORDER BY {OPEN_SORTS.get(sort, OPEN_SORTS['likes'])} LIMIT ? OFFSET ?",
         (needle, limit, offset),
     ).fetchall()
 
 
-def official_calendar(conn: sqlite3.Connection) -> dict | None:
-    return get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+def international_calendar(conn: sqlite3.Connection) -> dict | None:
+    return get_calendar_by_path(conn, None, INTERNATIONAL_SLUG)
 
 
-# The Official calendar is every library event except these: religious observances, royal
-# and military anniversaries and partisan political days. They stay in the library (and
-# on day pages) and can be added to anyone's own calendar. Deliberately coarse; it is
-# tuned with `ct official --rebuild`.
+# Site calendars are sorted by scope: worldwide events go in International Days, an event
+# scoped to one country goes in that country's calendar (`calendars.country`), together with
+# the country's public holidays (from its seed/calendars spec, tagged `holiday`). A country
+# calendar is made the first time an event needs one.
+INTERNATIONAL_TITLE = "International Days"
+INTERNATIONAL_BLURB = (
+    "Days marked around the world: the UN and international observances, the seasons and the"
+    " sky, and the fun days celebrated everywhere."
+)
+INTERNATIONAL_EMOJI = "🌍"
+HOLIDAY_TAG = "holiday"
+COUNTRY_EMOJI = {"US": "🗽", "GB": "💂", "CA": "🍁", "IN": "🪷", "AU": "🦘", "DE": "🥨",
+                 "JP": "🗾", "IE": "☘", "MX": "🌮", "BR": "⚽", "TH": "🐘"}  # fmt: skip
+US_BLURB = (
+    "Days marked in the United States: the long tail of national days, from National Pizza Day"
+    " to National Pet Day. Nobody rules on these: most were started by a company, a charity or"
+    " a fan and caught on."
+)
+
+
+def _country_title(cc: str) -> str:
+    """The country's short English name (Babel: "Russia", not "Russian Federation")."""
+    from babel import Locale
+
+    return Locale("en").territories.get(cc) or COUNTRIES.get(cc, cc)
+
+
+def _country_blurb(cc: str) -> str:
+    if cc == "US":
+        return US_BLURB
+    return f"Days marked in {_country_title(cc)}: its public holidays and national days."
+
+
+def country_calendar(conn: sqlite3.Connection, cc: str) -> dict | None:
+    return conn.execute(
+        CALENDAR_SELECT + " WHERE c.owner_id IS NULL AND c.country = ?", (cc,)
+    ).fetchone()
+
+
+def country_calendars(conn: sqlite3.Connection) -> list[dict]:
+    """Every country calendar that is public, by title."""
+    return conn.execute(
+        CALENDAR_SELECT
+        + " WHERE c.owner_id IS NULL AND c.country IS NOT NULL AND c.is_public = 1"
+        + " AND c.hidden = 0 ORDER BY c.title COLLATE NOCASE"
+    ).fetchall()
+
+
+@cache
+def _country_by_slug() -> dict[str, str]:
+    """Slugified English country name (both spellings) -> code."""
+    out = {slugify(name): cc for cc, name in COUNTRIES.items()}
+    out.update({slugify(_country_title(cc)): cc for cc in COUNTRIES})
+    return out
+
+
+def _rename_site_calendar(
+    conn, c: dict, title: str, blurb: str, country: str | None, slug: str = ""
+) -> None:
+    """Retitle a site calendar in place (likes, follows and ids stay). Its title/blurb
+    translations go: they were of the old text."""
+    conn.execute(
+        "UPDATE calendars SET slug = ?, title = ?, blurb = ?, country = ?, updated_at = ?"
+        " WHERE id = ?",
+        (slug or slugify(title)[:60], title, blurb, country, db.iso(db.now()), c["id"]),
+    )
+    conn.execute(
+        "DELETE FROM translations WHERE calendar_id = ? AND field IN ('title', 'blurb')",
+        (c["id"],),
+    )
+
+
+def _adopt_legacy_calendars(conn: sqlite3.Connection) -> None:
+    """Before 2026-12-22 the site had Official (slug official), US Days (us-days) and
+    "<Country> Public Holidays"; turn them into International Days and country calendars."""
+    if (c := get_calendar_by_path(conn, None, "official")) and not international_calendar(conn):
+        _rename_site_calendar(
+            conn, c, INTERNATIONAL_TITLE, INTERNATIONAL_BLURB, None, INTERNATIONAL_SLUG
+        )
+        conn.execute("UPDATE calendars SET emoji = ? WHERE id = ?", (INTERNATIONAL_EMOJI, c["id"]))
+    by_name = _country_by_slug()
+    for c in conn.execute(
+        CALENDAR_SELECT
+        + " WHERE c.owner_id IS NULL AND c.country IS NULL"
+        + " AND (c.slug = 'us-days' OR c.slug LIKE '%-public-holidays')"
+    ).fetchall():
+        cc = "US" if c["slug"] == "us-days" else by_name.get(c["slug"][: -len("-public-holidays")])
+        if cc and not country_calendar(conn, cc):
+            _rename_site_calendar(conn, c, _country_title(cc), _country_blurb(cc), cc)
+
+
+def ensure_international(conn: sqlite3.Connection) -> dict:
+    _adopt_legacy_calendars(conn)
+    c = international_calendar(conn)
+    if c is None:
+        c = create_calendar(
+            conn, None, INTERNATIONAL_TITLE, INTERNATIONAL_BLURB, INTERNATIONAL_EMOJI, "listed"
+        )
+        conn.execute(
+            "UPDATE calendars SET slug = ?, listing = 'listed' WHERE id = ?",
+            (INTERNATIONAL_SLUG, c["id"]),
+        )
+        c = get_calendar(conn, c["id"])
+    return c
+
+
+def ensure_country_calendar(
+    conn: sqlite3.Connection, cc: str, title: str = "", blurb: str = "", emoji_: str = ""
+) -> dict:
+    """The site calendar for a country, made (listed) when missing. A spec's title, blurb
+    and emoji win over the defaults."""
+    _adopt_legacy_calendars(conn)
+    title = title or _country_title(cc)
+    blurb = blurb or _country_blurb(cc)
+    c = country_calendar(conn, cc)
+    if c is None:
+        c = create_calendar(conn, None, title, blurb, emoji_ or COUNTRY_EMOJI.get(cc, ""), "listed")
+        conn.execute(
+            "UPDATE calendars SET country = ?, listing = 'listed' WHERE id = ?", (cc, c["id"])
+        )
+        c = get_calendar(conn, c["id"])
+    return c
+
+
+# International Days and the country calendars get every library event except these:
+# religious observances, royal and military anniversaries and partisan political days. They
+# stay in the library (and on day pages) and can be added to anyone's own calendar.
+# Deliberately coarse; it is tuned with `ct curate --rebuild`.
 EXCLUDE_FROM_OFFICIAL_TAGS = {"faith", "military", "politics"}
 EXCLUDE_FROM_OFFICIAL_RE = re.compile(
     r"\b(saint|st\.|christ|easter|coronation|jubilee|pentecost|advent|lent|epiphany|"
@@ -977,23 +1103,34 @@ EXCLUDE_FROM_OFFICIAL_RE = re.compile(
 
 
 # Events created by `ct calendars import` (a curated set such as Astronomy 2027) are public
-# library events, but they only belong to their own calendar, not to Official.
+# library events, but they only belong to their own calendar, not to International Days.
 SET_SOURCE = "set"
-OFFICIAL_SET_SOURCE = "set-official"  # the same, for sets whose events also go in Official
+OFFICIAL_SET_SOURCE = "set-official"  # the same, for sets whose events also go in International
 
 
 def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, int, int]:
     """Sync a curated calendar owned by the site to a spec:
     {"title", "blurb", "emoji", "events": [{name, emoji, month, day, year?, scope?, tags?,
     description?}]}. Events that already exist in the library are reused, new ones are public
-    library events with source "set" (kept out of Official unless the spec says
-    "official": true). Idempotent, and the spec wins: set events (source set/set-official)
+    library events with source "set" (kept out of International Days unless the spec says
+    "international": true). A spec with "country": "LT" fills that country's calendar (its
+    public holidays, tagged `holiday`, which is added to reused library events too) and leaves
+    the country's library events in it alone. Idempotent, and the spec wins: set events
+    (source set/set-official)
     take the spec's emoji, and when no other calendar holds them its other fields too; events
     that left the spec are dropped from the calendar, and deleted when a set event ends up
     in no calendar. Library events from other sources are never changed or deleted.
     Returns (calendar, new events, added)."""
     title = spec.get("title")
-    c = get_calendar_by_path(conn, None, slugify(str(title))[:60])
+    country = spec.get("country")
+    if country is not None and country not in COUNTRIES:
+        raise InputError("Unknown country {country}.", country=str(country))
+    if country:
+        c = ensure_country_calendar(
+            conn, country, str(title or ""), spec.get("blurb", ""), spec.get("emoji", "")
+        )
+    else:
+        c = get_calendar_by_path(conn, None, slugify(str(title))[:60])
     if not c:
         c = create_calendar(
             conn, None, title, spec.get("blurb", ""), spec.get("emoji", ""), "private"
@@ -1025,8 +1162,16 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
                     )  # fmt: skip
                 elif f["emoji"] != src_of["emoji"]:
                     conn.execute("UPDATE events SET emoji = ? WHERE id = ?", (f["emoji"], eid))
+            if HOLIDAY_TAG in f["tags"].split():
+                # a public holiday is one wherever it is used, even a library event's
+                tags = conn.execute("SELECT tags FROM events WHERE id = ?", (eid,)).fetchone()
+                if HOLIDAY_TAG not in tags["tags"].split():
+                    conn.execute(
+                        "UPDATE events SET tags = ? WHERE id = ?",
+                        (clean_tags(f"{HOLIDAY_TAG} {tags['tags']}"), eid),
+                    )
         else:
-            src = OFFICIAL_SET_SOURCE if spec.get("official") else SET_SOURCE
+            src = OFFICIAL_SET_SOURCE if spec.get("international") else SET_SOURCE
             eid = create_event(conn, None, row, source=src, status="public")["id"]
             created += 1
         keep.add(eid)
@@ -1036,12 +1181,14 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
             (c["id"], eid, db.iso(db.now())),
         ).rowcount
     for r in conn.execute(
-        "SELECT ce.event_id, e.source FROM calendar_events ce JOIN events e ON e.id = ce.event_id"
-        " WHERE ce.calendar_id = ?",
+        "SELECT ce.event_id, e.source, e.scope FROM calendar_events ce"
+        " JOIN events e ON e.id = ce.event_id WHERE ce.calendar_id = ?",
         (c["id"],),
     ).fetchall():
         if r["event_id"] in keep:
             continue
+        if country and r["scope"] == country and r["source"] not in set_sources:
+            continue  # the country's library events, put there by fill_site_calendars
         conn.execute(
             "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?",
             (c["id"], r["event_id"]),
@@ -1053,36 +1200,86 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
             ).fetchone()
         ):
             conn.execute("DELETE FROM events WHERE id = ?", (r["event_id"],))
-    if spec.get("official") and (off := official_calendar(conn)):
-        fill_official(conn, off)
+    if spec.get("international") or country:
+        fill_site_calendars(conn)
+    meta = _calendar_meta(title, spec.get("blurb", ""), spec.get("emoji", ""))
     conn.execute(
         "UPDATE calendars SET blurb = ?, emoji = ?, is_public = 1, listing = 'listed' WHERE id = ?",
-        (*_calendar_meta(title, spec.get("blurb", ""), spec.get("emoji", ""))[1:], c["id"]),
+        (*meta[1:], c["id"]),
     )
+    if country and meta[0] != c["title"]:
+        conn.execute(
+            "UPDATE calendars SET title = ?, slug = ? WHERE id = ?",
+            (meta[0], slugify(meta[0])[:60], c["id"]),
+        )
     _touch_calendar(conn, c["id"])
     return get_calendar(conn, c["id"]), created, added
 
 
-def fill_official(conn: sqlite3.Connection, c: dict) -> int:
-    """Add the library events that pass the Official rules and aren't in yet."""
-    n = 0
-    for e in conn.execute(
-        EVENT_SELECT
-        + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != '' AND e.source != ?",
-        (SET_SOURCE,),
+def _site_pick(conn: sqlite3.Connection) -> list[dict]:
+    """The library events that pass the site calendars' rules (see fill_site_calendars)."""
+    return [
+        e
+        for e in conn.execute(
+            EVENT_SELECT
+            + " WHERE e.status = 'public' AND e.hidden = 0 AND e.emoji != '' AND e.source != ?",
+            (SET_SOURCE,),
+        ).fetchall()
+        if not EXCLUDE_FROM_OFFICIAL_TAGS & set(e["tags"].split())
+        and not EXCLUDE_FROM_OFFICIAL_RE.search(e["name"])
+    ]
+
+
+def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict[str, int]:
+    """Sort the library into International Days (worldwide events) and the country
+    calendars (events scoped to one country), making calendars as needed. Country events
+    still in International move to their country with their emoji override. `rebuild`
+    first empties International. Returns {calendar slug: events added or moved in}."""
+    intl = ensure_international(conn)
+    if rebuild:
+        conn.execute("DELETE FROM calendar_events WHERE calendar_id = ?", (intl["id"],))
+    added: dict[str, int] = {}
+    touched: set[int] = set()
+    now = db.iso(db.now())
+    for r in conn.execute(
+        "SELECT ce.event_id, e.scope FROM calendar_events ce JOIN events e ON e.id = ce.event_id"
+        " WHERE ce.calendar_id = ? AND e.scope != ?",
+        (intl["id"], WORLDWIDE),
     ).fetchall():
-        if EXCLUDE_FROM_OFFICIAL_TAGS & set(e["tags"].split()):
+        if r["scope"] not in COUNTRIES:
             continue
-        if EXCLUDE_FROM_OFFICIAL_RE.search(e["name"]):
+        home = ensure_country_calendar(conn, r["scope"])
+        conn.execute(
+            "UPDATE OR IGNORE calendar_events SET calendar_id = ? WHERE calendar_id = ?"
+            " AND event_id = ?",
+            (home["id"], intl["id"], r["event_id"]),
+        )
+        conn.execute(  # already in both: drop the International copy
+            "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?",
+            (intl["id"], r["event_id"]),
+        )
+        touched |= {intl["id"], home["id"]}
+        added[home["slug"]] = added.get(home["slug"], 0) + 1
+    homes: dict[str, dict] = {}
+    for e in _site_pick(conn):
+        if e["scope"] == WORLDWIDE:
+            home = intl
+        elif e["scope"] in COUNTRIES:
+            home = homes.get(e["scope"]) or ensure_country_calendar(conn, e["scope"])
+            homes[e["scope"]] = home
+        else:
             continue
-        n += conn.execute(
+        n = conn.execute(
             "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
             " VALUES (?, ?, ?)",
-            (c["id"], e["id"], db.iso(db.now())),
+            (home["id"], e["id"], now),
         ).rowcount
-    if n:
-        _touch_calendar(conn, c["id"])
-    return n
+        if n:
+            added[home["slug"]] = added.get(home["slug"], 0) + n
+            touched.add(home["id"])
+    for cid in touched:
+        _touch_calendar(conn, cid)
+    return added
 
 
 def calendar_events(conn: sqlite3.Connection, calendar_id: int) -> list[dict]:
@@ -1265,7 +1462,7 @@ def cover_events(conn: sqlite3.Connection, calendar_ids: list[int], per: int = 8
 
 def event_calendars(conn: sqlite3.Connection, event_ids: list[int], lang: str) -> dict[int, dict]:
     """The one public calendar to name on each event's card: the most specific listed one (the
-    fewest events, then the most liked), and the Official calendar only when it is the sole
+    fewest events, then the most liked), and International Days only when it is the sole
     home. An event can be in many calendars; a card has room for one name."""
     if not event_ids:
         return {}
@@ -1281,7 +1478,7 @@ def event_calendars(conn: sqlite3.Connection, event_ids: list[int], lang: str) -
     best: dict[int, dict] = {}
     for r in rows:
         rank = (
-            r["owner_id"] is None and r["slug"] == OFFICIAL_SLUG,
+            r["owner_id"] is None and r["slug"] == INTERNATIONAL_SLUG,
             r["event_count"],
             -r["likes"],
             r["id"],
@@ -2261,7 +2458,7 @@ def stats(conn: sqlite3.Connection) -> dict:
 # ------------------------------------------------------------------ front page
 # The front page is laid out from named site calendars, each themed into its own section,
 # rather than from whatever happens to be popular. A calendar that doesn't exist (yet) leaves
-# its section out. Stories come from the Official calendar.
+# its section out. Stories come from International Days.
 FRONT_FEATURES = ("animals", "fruit-and-vegetable-of-the-day", "cities", "emoji-of-the-day")
 FRONT_SKY = "astronomy"
 # Name days: every site calendar whose slug starts with this, one country each, stepped through
@@ -2280,6 +2477,11 @@ FRONT_NAME_DAYS_BY_LANG = {
     "el": "GR",
 }
 FRONT_NAME_DAYS_DEFAULT = "LT"
+# The three-up row under the fold: one country calendar's events of the day at a time, stepped
+# through with arrows like the name days. The interface language's country comes first, then
+# the rest by title; calendars with nothing that day are skipped.
+FRONT_ROW_BY_LANG = {"en": "US", "lt": "LT", "th": "TH"}
+FRONT_ROW_SIZE = 3
 
 
 def name_days(conn: sqlite3.Connection, month: int, day: int, year: int) -> list[dict]:
@@ -2292,8 +2494,15 @@ def name_days(conn: sqlite3.Connection, month: int, day: int, year: int) -> list
     ).fetchall():
         cal, rows = site_calendar_day(conn, r["slug"], month, day, year)
         if cal and rows:
+            # The country is the calendar's, not the first name's: a name shared with another
+            # country's set (Adomas, Ieva) is one event scoped to whichever set added it first.
+            cc = _country_by_slug().get(r["slug"][len(FRONT_NAME_DAYS_PREFIX) :])
             out.append(
-                {"calendar": cal, "country": rows[0]["scope"], "names": [e["name"] for e in rows]}
+                {
+                    "calendar": cal,
+                    "country": cc or rows[0]["scope"],
+                    "names": [e["name"] for e in rows],
+                }
             )
     return sorted(out, key=lambda nd: nd["country"])
 
@@ -2323,9 +2532,25 @@ def site_calendar_day(
     return c, rows
 
 
+def front_row(conn: sqlite3.Connection, month: int, day: int, year: int, lang: str) -> list[dict]:
+    """The country calendars the three-up row steps through, each {calendar, events} with its
+    events that day; calendars with nothing on the day are left out."""
+    first = FRONT_ROW_BY_LANG.get(lang, "")
+    out = []
+    for r in conn.execute(
+        "SELECT slug FROM calendars WHERE owner_id IS NULL AND country IS NOT NULL"
+        " ORDER BY country != ?, title COLLATE NOCASE",
+        (first,),
+    ).fetchall():
+        cal, rows = site_calendar_day(conn, r["slug"], month, day, year)
+        if cal and rows:
+            out.append({"calendar": cal, "events": rows[:FRONT_ROW_SIZE]})
+    return out
+
+
 def month_emoji(conn: sqlite3.Connection, month: int, year: int) -> dict[int, str]:
-    """Day -> the emoji of that day's most liked Official event, for the month grid."""
-    c = get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+    """Day -> the emoji of that day's most liked International Days event, for the month grid."""
+    c = get_calendar_by_path(conn, None, INTERNATIONAL_SLUG)
     if not c:
         return {}
     out: dict[int, str] = {}
@@ -2347,8 +2572,8 @@ def front_page(
     conn: sqlite3.Connection, user: dict | None, month: int, day: int, year: int, lang: str
 ) -> dict:
     """Everything the front page shows for one day, translated into `lang`."""
-    official, stories = site_calendar_day(conn, OFFICIAL_SLUG, month, day, year)
-    if official is None:  # a fresh site without the Official calendar: the whole library
+    intl, stories = site_calendar_day(conn, INTERNATIONAL_SLUG, month, day, year)
+    if intl is None:  # a fresh site without International Days: the whole library
         stories = day_events(conn, None, month, day, year)
         for e in stories:
             e["shown_emoji"] = e["emoji"]
@@ -2371,22 +2596,31 @@ def front_page(
 
     sky_cal, sky = site_calendar_day(conn, FRONT_SKY, month, day, year)
     names = name_days(conn, month, day, year)
+    row = front_row(conn, month, day, year, lang)
     from . import dates as _dates
 
     (tm, td) = _dates.prev_next(month, day)[1]
-    _, tomorrow = site_calendar_day(conn, OFFICIAL_SLUG, tm, td, year + (tm < month))
-    if official is None:
+    _, tomorrow = site_calendar_day(conn, INTERNATIONAL_SLUG, tm, td, year + (tm < month))
+    if intl is None:
         tomorrow = day_events(conn, None, tm, td, year + (tm < month))
 
     translate_events(
         conn,
-        [*([lead] if lead else []), *stories, *(f["event"] for f in features), *sky, *tomorrow],
+        [
+            *([lead] if lead else []),
+            *stories,
+            *(f["event"] for f in features),
+            *sky,
+            *tomorrow,
+            *(e for r in row for e in r["events"]),
+        ],
         lang,
     )
     translate_calendars(
         conn,
         [f["calendar"] for f in features]
         + [nd["calendar"] for nd in names]
+        + [r["calendar"] for r in row]
         + ([sky_cal] if sky_cal else []),
         lang,
     )
@@ -2398,13 +2632,14 @@ def front_page(
         "sky": sky,
         "name_days": names,
         "name_days_first": FRONT_NAME_DAYS_BY_LANG.get(lang, FRONT_NAME_DAYS_DEFAULT),
+        "row": row,
         "tomorrow": tomorrow[:3],
         "tomorrow_key": _dates.key(tm, td),
     }
 
 
 def group_day(events: list[dict], event_cal: dict[int, dict]) -> dict:
-    """A day page laid out like the front page: the stories (the Official calendar's events,
+    """A day page laid out like the front page: the stories (International Days' events,
     the viewer's own, anything without a listed calendar), then one section per other site or
     listed calendar, and the name-day calendars as name lists. `event_cal` is
     `event_calendars`' pick of one calendar per event."""
@@ -2413,10 +2648,11 @@ def group_day(events: list[dict], event_cal: dict[int, dict]) -> dict:
     names: dict[int, dict] = {}
     for e in events:
         c = event_cal.get(e["id"])
-        if c is None or (c["owner_id"] is None and c["slug"] == OFFICIAL_SLUG):
+        if c is None or (c["owner_id"] is None and c["slug"] == INTERNATIONAL_SLUG):
             stories.append(e)
         elif c["owner_id"] is None and c["slug"].startswith(FRONT_NAME_DAYS_PREFIX):
-            names.setdefault(c["id"], {"calendar": c, "country": e["scope"], "names": []})
+            cc = _country_by_slug().get(c["slug"][len(FRONT_NAME_DAYS_PREFIX) :], e["scope"])
+            names.setdefault(c["id"], {"calendar": c, "country": cc, "names": []})
             names[c["id"]]["names"].append(e["name"])
         else:
             sections.setdefault(c["id"], {"calendar": c, "events": []})["events"].append(e)
@@ -2429,20 +2665,21 @@ def group_day(events: list[dict], event_cal: dict[int, dict]) -> dict:
 
 def event_home_calendars(conn: sqlite3.Connection, event_id: int, limit: int = 8) -> list[dict]:
     """The public calendars an event is in that anyone may browse: site calendars and listed
-    ones, the Official calendar first."""
+    ones, International Days first."""
     return conn.execute(
         CALENDAR_SELECT
         + " JOIN calendar_events ce ON ce.calendar_id = c.id WHERE ce.event_id = ?"
         + f" AND (({LISTED_SQL}) OR (c.owner_id IS NULL AND c.is_public = 1 AND c.hidden = 0))"
-        + f" ORDER BY (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}') DESC, likes DESC, c.title"
+        + f" ORDER BY (c.owner_id IS NULL AND c.slug = '{INTERNATIONAL_SLUG}') DESC,"
+        + " likes DESC, c.title"
         + " LIMIT ?",
         (event_id, limit),
     ).fetchall()
 
 
 def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, list[dict]]:
-    """Day -> the Official calendar's events that day, most liked first; {} without it."""
-    c = get_calendar_by_path(conn, None, OFFICIAL_SLUG)
+    """Day -> International Days' events that day, most liked first; {} without it."""
+    c = get_calendar_by_path(conn, None, INTERNATIONAL_SLUG)
     if not c:
         return {}
     out: dict[int, list[dict]] = {}
@@ -2471,7 +2708,7 @@ def site_counts(conn: sqlite3.Connection) -> dict[str, int]:
     ).fetchone()["n"]
     calendars = conn.execute(
         "SELECT COUNT(*) AS n FROM calendars c LEFT JOIN users u ON u.id = c.owner_id"
-        f" WHERE ({LISTED_SQL}) OR (c.owner_id IS NULL AND c.slug = '{OFFICIAL_SLUG}')"
+        f" WHERE ({LISTED_SQL}) OR (c.owner_id IS NULL AND c.slug = '{INTERNATIONAL_SLUG}')"
     ).fetchone()["n"]
     tags = sum(1 for n in tag_counts(conn).values() if n)
     return {"events": events, "calendars": calendars, "tags": tags}

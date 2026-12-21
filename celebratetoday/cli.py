@@ -232,12 +232,7 @@ def import_(path: Path, status: str = "public") -> None:
                         (services.clean_text(r["description"], services.DESCRIPTION_MAX),
                          r["name"], r["month"], r["day"]),
                     )  # fmt: skip
-        if not services.official_calendar(conn):
-            services.create_calendar(conn, None, "Official", "Every library event.", "🎉", "listed")
-            conn.execute(
-                "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
-                (services.OFFICIAL_SLUG,),
-            )
+        services.ensure_international(conn)
     print(f"imported {added}, skipped {skipped}")
 
 
@@ -254,17 +249,16 @@ def export(path: Path) -> None:
 
 
 @app.command
-def official(rebuild: bool = False) -> None:
-    """Fill the Official calendar with the public events not excluded by the default rules
-    (see `services.EXCLUDE_FROM_OFFICIAL`). Re-run after tagging."""
+def curate(rebuild: bool = False) -> None:
+    """Sort the public library into International Days (worldwide events) and one calendar per
+    country (events scoped to it), skipping what `services.EXCLUDE_FROM_OFFICIAL_*` leaves out.
+    Makes missing calendars and renames the pre-2026-12-22 ones (Official, US Days, "<Country>
+    Public Holidays"). Re-run after tagging or importing. --rebuild empties International first."""
     with _conn() as conn:
-        c = services.official_calendar(conn)
-        if not c:
-            sys.exit("run `ct import` first")
-        if rebuild:
-            conn.execute("DELETE FROM calendar_events WHERE calendar_id = ?", (c["id"],))
-        n = services.fill_official(conn, c)
-    print(f"added {n} events to the Official calendar")
+        added = services.fill_site_calendars(conn, rebuild=rebuild)
+    for slug, n in sorted(added.items(), key=lambda kv: -kv[1]):
+        print(f"{slug}: +{n}")
+    print(f"filed {sum(added.values())} events into {len(added)} calendars")
 
 
 @app.command
@@ -491,7 +485,7 @@ def translate_export(
     chunk: int = 200,
 ) -> None:
     """Write the texts still to translate into the directory OUT as JSONL chunks, one language
-    and one deck per chunk, at most --chunk texts each: `lt-official-001.jsonl`. A row is
+    and one deck per chunk, at most --chunk texts each: `lt-international-001.jsonl`. A row is
     {lang, id, field, deck, country, source, text}; the translator fills `text` (empty)
     following seed/translations/machine/GUIDE.md. Read the files back with `import`."""
     from . import translate

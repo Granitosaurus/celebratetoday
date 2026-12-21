@@ -134,7 +134,7 @@
 {# A calendar as a classified ad. The title's link covers the whole card; the like button sits
    on top of it. `liked_cals` is the set of calendar ids the viewer liked. #}
 {% macro calendar_card(c, covers, liked_cals=none, followed=none) -%}
-<article class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'official' }}">
+<article class="ad cal-card{{ ' boxed' if not c.owner_acct and c.slug == 'international' }}">
   <div class="cal-card-head">
     <strong><a class="cal-link" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></strong>
     <span class="card-actions">

@@ -212,8 +212,8 @@ def _today_response(
         elif user:
             found = [(c["id"], c) for c in services.subscribed_calendars(conn, user)]
         else:
-            official = services.official_calendar(conn)
-            found = [(official["id"], official)] if official else []
+            intl = services.international_calendar(conn)
+            found = [(intl["id"], intl)] if intl else []
         shown = [c for _, c in found if visible(c)]
         missing = [i for i, c in found if not visible(c)]
         payload = services.today_payload(conn, shown, day, i18n.request_lang(request, user))

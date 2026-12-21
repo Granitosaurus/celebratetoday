@@ -6,7 +6,7 @@ For whoever fills the chunks that `ct translate export` writes (Claude Code, or 
 ## The job
 
 ```
-ct translate export todo/ --langs lt --deck official --fields name   # chunks of 200
+ct translate export todo/ --langs lt --deck international --fields name   # chunks of 200
 # fill `text` in every row of todo/*.jsonl (one chunk per translator is fine)
 ct translate import todo/ --origin machine:claude-code                # checks, then stores
 ```

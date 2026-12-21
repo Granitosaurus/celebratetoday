@@ -317,6 +317,13 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .lead { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
 .lead .photo .plate { aspect-ratio: 1; }
 .lead .photo .plate img { width: 74%; }
+.also { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 0.8rem; }
+.also .briefs { display: block; columns: 2 16rem; column-gap: 2rem; }
+.also .briefs li { break-inside: avoid; margin-bottom: 0.45rem; }
+.row-stack { grid-column: 1 / -1; }
+.row-stack .section-head { align-items: center; }
+.row-stack .section-title a { color: inherit; text-decoration: none; }
+.row-stack .section-title a:hover { text-decoration: underline; }
 .trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .features { grid-column: 1 / -1; }
 .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }

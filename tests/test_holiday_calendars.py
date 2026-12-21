@@ -40,8 +40,8 @@ def test_holiday_calendars_import_once_and_share_events(client):
         for f in FILES:
             assert services.import_calendar_spec(conn, json.loads(f.read_text()))[1:] == (0, 0)
         # the sets stay out of Official
-        official = services.create_calendar(conn, None, "Official", "", "🎉", "listed")
-        services.fill_official(conn, official)
+        official = services.create_calendar(conn, None, "International", "", "🎉", "listed")
+        services.fill_site_calendars(conn)
         names = {e["name"] for e in services.calendar_events(conn, official["id"])}
         assert "Lithuanian Statehood Day" not in names
 

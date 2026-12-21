@@ -72,12 +72,14 @@ def index(
     user: NamedDependency[dict | None],
     d: FromQuery[str] = "",
     names: FromQuery[str] = "",
+    row: FromQuery[str] = "",
     date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
-    the country whose name days to show (the arrows' links without JavaScript); `date` (mm-dd)
+    the country whose name days to show and `row` the calendar slug of the three-up row (the
+    arrows' links without JavaScript); `date` (mm-dd)
     shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
     scoped = dates.parse_key(date_)
@@ -96,24 +98,36 @@ def index(
             *([front["lead"]] if front["lead"] else []),
             *front["stories"],
             *(f["event"] for f in front["features"]),
+            *(e for r in front["row"] for e in r["events"]),
         ]
         ctx = _decorate(conn, user, every, lang)
-        # The name-day calendars are one ad (they have their own box above), not ten.
+        # The name-day and country calendars are one ad each (they have their own boxes
+        # above), not dozens.
         calendars = [
             c
-            for c in services.listed_calendars(conn, limit=24)
-            if not (c["owner_id"] is None and c["slug"].startswith(services.FRONT_NAME_DAYS_PREFIX))
+            for c in services.listed_calendars(conn, limit=120)
+            if not (
+                c["owner_id"] is None
+                and (c["slug"].startswith(services.FRONT_NAME_DAYS_PREFIX) or c["country"])
+            )
         ][:7]
+        country_cals = services.country_calendars(conn)
+        home_country = next(
+            (c for c in country_cals if c["country"] == services.FRONT_ROW_BY_LANG.get(lang)),
+            country_cals[0] if country_cals else None,
+        )
+        if home_country:
+            services.translate_calendars(conn, [home_country], lang)
         services.translate_calendars(conn, calendars, lang)
-        official = services.official_calendar(conn)
-        if official:
-            services.translate_calendars(conn, [official], lang)
+        intl = services.international_calendar(conn)
+        if intl:
+            services.translate_calendars(conn, [intl], lang)
         covers = services.cover_events(
-            conn, [c["id"] for c in [*calendars, *([official] if official else [])]], per=6
+            conn, [c["id"] for c in [*calendars, *([intl] if intl else [])]], per=6
         )
         grid = services.month_emoji(conn, month, today.year)
         liked_calendars = services.liked_calendar_ids(
-            conn, user, [c["id"] for c in [*calendars, *([official] if official else [])]]
+            conn, user, [c["id"] for c in [*calendars, *([intl] if intl else [])]]
         )
         followed = _followed(conn, user)
     countries_with_names = [nd["country"] for nd in front["name_days"]]
@@ -121,6 +135,8 @@ def index(
         (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
         countries_with_names[0] if countries_with_names else "",
     )
+    row_slugs = [r["calendar"]["slug"] for r in front["row"]]
+    row_shown = row if row in row_slugs else (row_slugs[0] if row_slugs else "")
     days_in_year = 366 if dates.is_leap(today.year) else 365
     doy = dates.day_of_year(month, day, today.year)
     return render(
@@ -137,6 +153,7 @@ def index(
         days_in_year=days_in_year,
         moon=dates.moon(shown),
         names_shown=names_shown,
+        row_shown=row_shown,
         month=month,
         day=day,
         month_heading=dates.month_name(month, page_lang),
@@ -146,7 +163,9 @@ def index(
         month_lead=calendar.monthrange(today.year, month)[0],
         grid=grid,
         calendars=calendars,
-        official=official,
+        intl=intl,
+        country_count=len(country_cals),
+        home_country=home_country,
         covers=covers,
         liked_calendars=liked_calendars,
         followed=followed,
@@ -447,7 +466,7 @@ def event_page(
         e = _event_or_404(conn, slug, user)
         # "Also on this day": the day's other stories, like a related-articles column.
         _, also = services.site_calendar_day(
-            conn, services.OFFICIAL_SLUG, e["month"], e["day"], e["year"] or dates.today().year
+            conn, services.INTERNATIONAL_SLUG, e["month"], e["day"], e["year"] or dates.today().year
         )
         also = [a for a in also if a["id"] != e["id"]][:6]
         services.translate_events(conn, [e, *also], lang)
@@ -551,18 +570,16 @@ def calendars(
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
         rows = services.listed_calendars(conn, sort=sort, limit=96)
-        official = services.official_calendar(conn)
-        services.translate_calendars(conn, [*rows, *([official] if official else [])], lang)
-        covers = services.cover_events(
-            conn, [c["id"] for c in [*rows, *([official] if official else [])]]
-        )
+        intl = services.international_calendar(conn)
+        services.translate_calendars(conn, [*rows, *([intl] if intl else [])], lang)
+        covers = services.cover_events(conn, [c["id"] for c in [*rows, *([intl] if intl else [])]])
         liked = services.liked_calendar_ids(
-            conn, user, [c["id"] for c in [*rows, *([official] if official else [])]]
+            conn, user, [c["id"] for c in [*rows, *([intl] if intl else [])]]
         )
         followed = _followed(conn, user)
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
-        liked=liked, followed=followed, official=official, sort=sort, content_lang=lang,
+        liked=liked, followed=followed, intl=intl, sort=sort, content_lang=lang,
     )  # fmt: skip
 
 
@@ -692,12 +709,12 @@ def mine(
         payload = services.today_payload(conn, followed, date(now.year, month, dom), lang)
         services.translate_calendars(conn, followed, lang)
         taken = {c["id"] for c in followed}
-        official = services.official_calendar(conn)
+        intl = services.international_calendar(conn)
         rows = services.user_calendars(conn, user["id"])
         choices = [
             c
             for c in [
-                *([official] if official else []),
+                *([intl] if intl else []),
                 *rows,
                 *services.listed_calendars(conn, limit=200),
             ]
@@ -725,7 +742,9 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
                 conn, user, data.get("title"), data.get("blurb"), data.get("emoji"),
                 data.get("visibility", "private"),
             )  # fmt: skip
-            if data.get("start") == "official" and (off := services.official_calendar(conn)):
+            if data.get("start") == "international" and (
+                off := services.international_calendar(conn)
+            ):
                 ids = [e["id"] for e in services.calendar_events(conn, off["id"])]
                 services.add_calendar_events(conn, user, c["id"], ids)
     except services.InputError as exc:

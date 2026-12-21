@@ -27,6 +27,29 @@
     });
   }
 
+  // Front page three-up row: the same, one calendar at a time (links to ?row=<slug>). The
+  // others are hidden, not stacked, so their pictures aren't fetched until shown.
+  const row = document.querySelector("[data-row]");
+  if (row) {
+    const sets = [...row.querySelectorAll("[data-row-set]")];
+    const show = (slug, focus) => {
+      const target = sets.find(s => s.dataset.rowSet === slug);
+      if (!target) return false;
+      for (const s of sets) s.hidden = s !== target;
+      if (focus) target.querySelector("[data-row-go]:last-of-type")?.focus();
+      return true;
+    };
+    let saved = null;
+    try { saved = localStorage.getItem("ct-row"); } catch (e) {}
+    if (saved && !new URLSearchParams(location.search).has("row")) show(saved, false);
+    row.addEventListener("click", e => {
+      const a = e.target.closest("[data-row-go]");
+      if (!a) return;
+      e.preventDefault();
+      if (show(a.dataset.rowGo, true)) { try { localStorage.setItem("ct-row", a.dataset.rowGo); } catch (err) {} }
+    });
+  }
+
   // <form data-confirm="..."> asks first
   for (const f of document.querySelectorAll("form[data-confirm]")) {
     f.addEventListener("submit", e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); });

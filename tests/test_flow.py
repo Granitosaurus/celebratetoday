@@ -231,14 +231,16 @@ def test_new_event_form_roundtrip(client):
 def test_official_calendar_is_listed_once(client):
     make_event()
     with db.connect() as conn:
-        services.create_calendar(conn, None, "Official", "Every library event.", "🎉", "listed")
+        services.create_calendar(
+            conn, None, "International", "Every library event.", "🎉", "listed"
+        )
         conn.execute(
             "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
-            (services.OFFICIAL_SLUG,),
+            (services.INTERNATIONAL_SLUG,),
         )
-        services.fill_official(conn, services.official_calendar(conn))
+        services.fill_site_calendars(conn)
     text = client.get("/calendars").text
-    assert text.count(f'href="/calendar/{services.OFFICIAL_SLUG}"') == 1
+    assert text.count(f'href="/calendar/{services.INTERNATIONAL_SLUG}"') == 1
 
 
 def test_add_to_calendar_from_event_card(client):
@@ -511,18 +513,18 @@ def test_import_curated_calendar(client):
     assert "Astronomy" in client.get("/api/pebble/calendars").text
     with db.connect() as conn:
         assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
-        official = services.official_calendar(conn) or services.create_calendar(
+        official = services.international_calendar(conn) or services.create_calendar(
             conn, None, "Official", "", "🎉", "listed"
         )
-        services.fill_official(conn, official)
+        services.fill_site_calendars(conn)
         names = {e["name"] for e in services.calendar_events(conn, official["id"])}
         assert "Total Solar Eclipse 2027" not in names
         gem = {"name": "Geminid Meteor Shower", "emoji": "🌠", "month": 12, "day": 14}
-        spec2 = {**spec, "title": "Astronomy Yearly", "official": True, "events": [gem]}
+        spec2 = {**spec, "title": "Astronomy Yearly", "international": True, "events": [gem]}
         services.import_calendar_spec(conn, spec2)
         names = {e["name"] for e in services.calendar_events(conn, official["id"])}
         assert "Geminid Meteor Shower" in names
-        services.fill_official(conn, official)  # a rebuild keeps it
+        services.fill_site_calendars(conn)  # a rebuild keeps it
 
 
 def test_event_filter_urls_are_kept_away_from_crawlers(client):
@@ -538,12 +540,14 @@ def test_event_filter_urls_are_kept_away_from_crawlers(client):
 def test_official_card_shows_covers_and_blurb(client):
     make_event(emoji="🎂")
     with db.connect() as conn:  # the same setup `ct import` does
-        services.create_calendar(conn, None, "Official", "Every day worth marking.", "🎉", "listed")
+        services.create_calendar(
+            conn, None, "International", "Every day worth marking.", "🎉", "listed"
+        )
         conn.execute(
             "UPDATE calendars SET slug = ?, listing = 'listed' WHERE owner_id IS NULL",
-            (services.OFFICIAL_SLUG,),
+            (services.INTERNATIONAL_SLUG,),
         )
-        services.fill_official(conn, services.official_calendar(conn))
+        services.fill_site_calendars(conn)
     page = client.get("/calendars").text
     assert "empty for now" not in page
     assert "Every day worth marking." in page
