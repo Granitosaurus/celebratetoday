@@ -328,6 +328,24 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .features { grid-column: 1 / -1; }
 .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
 .features-grid p { font-size: 0.93rem; }
+.feature { min-width: 0; }
+.feature-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; min-height: 1.6rem; }
+.feature-head .story-kicker { margin-bottom: 0; }
+.cycle-nav { display: inline-flex; align-items: center; gap: 0.2rem; }
+.cycle-nav .kicker { margin-right: 0.2rem; white-space: nowrap; }
+.feature [data-cycle-item] > .story { margin-top: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
+  .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
+}
+@keyframes cycle-from-below { from { opacity: 0; transform: translateY(1.2rem); } }
+@keyframes cycle-from-above { from { opacity: 0; transform: translateY(-1.2rem); } }
+/* Placeholders in a short row of stories: shaped like a story, muted, an invitation. */
+.story-cta { display: block; color: inherit; text-decoration: none; opacity: 0.62; }
+.story-cta::after { border-color: color-mix(in srgb, var(--color-ink) 22%, transparent); }
+.story-cta:hover, .story-cta:focus-visible { opacity: 1; }
+.story-cta .plate img { filter: grayscale(1); opacity: 0.55; }
+.story-cta p { font-size: 0.95rem; }
 .lower { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem; }
 .lower > * { min-width: 0; }
 .notices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; margin-top: 1.6rem; }

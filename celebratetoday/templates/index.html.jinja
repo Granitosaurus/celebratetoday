@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name with context %}
+{% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name, cta_card with context %}
 {% set front = true %}
 {% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
 {% block main_class %}pb-6{% endblock %}
@@ -101,6 +101,14 @@
                 {% set tags = [] %}{% for tag in e.tags.split()[:2] %}{% set _ = tags.append(tag_name(tag)) %}{% endfor %}
         {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=tags | join(' · ')) }}
         {% endfor %}
+        {# Fewer than three that day: the gaps invite people to fill them. #}
+        {% set gaps = 3 - r.events | length %}
+        {% if gaps >= 1 %}{% set cname = country_name(r.calendar.country, countries.get(r.calendar.country, '')) %}
+        {{ cta_card('/events/new?date=' ~ today_key ~ '&country=' ~ r.calendar.country, '✍', cname, t('Add a day in {country}', country=cname), t('Know something {country} marks on {date}? Add it, and once it is checked everyone will see it here.', country=cname, date=label)) }}
+        {% endif %}
+        {% if gaps >= 2 %}
+        {{ cta_card('/events/new?date=' ~ today_key, '🌱', t('Your own day'), t('Start your own day'), t('A birthday, an anniversary or a day only your friends celebrate: keep it private or share it.')) }}
+        {% endif %}
       </div>
     </div>
     {% endfor %}
@@ -112,7 +120,27 @@
     <header class="section-head"><h2 class="section-title" id="feat-h">{{ t('Of the day') }}</h2><a class="more lbl" href="/calendars">{{ t('All ready-made calendars →') }}</a></header>
     <div class="features-grid">
       {% for f in features %}
-      {{ story(f.event, f.event.id in liked, my_calendars, in_calendar, user, size='md', photo='square', kicker=f.calendar.title, kicker_url=calendar_url(f.calendar), likes=false) }}
+      {% set slug = f.calendar.slug %}{% set n = f.events | length %}
+      {% set shown = feat_shown.get(slug, 0) if feat_shown.get(slug, 0) < n else 0 %}
+      {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+      {# One card per calendar; its arrows step through the day's events (links without JS). #}
+      <div class="feature" id="feat-{{ slug }}" data-cycle>
+        <div class="feature-head">
+          <a class="lbl kicker story-kicker" href="{{ calendar_url(f.calendar) }}"{{ lang_attrs(f.calendar, 'title') }}>{{ f.calendar.title }}</a>
+          {% if n > 1 %}
+          <nav class="cycle-nav" aria-label="{{ f.calendar.title }}">
+            <span class="lbl kicker" data-cycle-count aria-live="polite">{{ shown + 1 }} / {{ n }}</span>
+            <a class="names-arrow" href="?{{ dq }}feat={{ slug }}.{{ (shown - 1) % n }}#feat-{{ slug }}" data-cycle-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">↑</a>
+            <a class="names-arrow" href="?{{ dq }}feat={{ slug }}.{{ (shown + 1) % n }}#feat-{{ slug }}" data-cycle-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">↓</a>
+          </nav>
+          {% endif %}
+        </div>
+        {% for e in f.events %}
+        <div data-cycle-item{% if loop.index0 != shown %} hidden{% endif %}>
+          {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='md', photo='square') }}
+        </div>
+        {% endfor %}
+      </div>
       {% endfor %}
     </div>
   </section>

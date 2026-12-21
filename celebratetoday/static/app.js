@@ -50,6 +50,28 @@
     });
   }
 
+  // "Of the day" cards: ↑/↓ step through the calendar's events of the day in place (links to
+  // ?feat=<slug>.<n> without JavaScript). The new one slides in from the side it came from.
+  for (const card of document.querySelectorAll("[data-cycle]")) {
+    const items = [...card.querySelectorAll("[data-cycle-item]")];
+    const count = card.querySelector("[data-cycle-count]");
+    let at = Math.max(0, items.findIndex(i => !i.hidden));
+    card.addEventListener("click", e => {
+      const a = e.target.closest("[data-cycle-step]");
+      if (!a) return;
+      e.preventDefault();
+      const step = Number(a.dataset.cycleStep);
+      at = (at + step + items.length) % items.length;
+      items.forEach((it, i) => {
+        it.hidden = i !== at;
+        it.classList.remove("cycle-up", "cycle-down");
+      });
+      void items[at].offsetWidth;  // restart the animation
+      items[at].classList.add(step > 0 ? "cycle-down" : "cycle-up");
+      if (count) count.textContent = `${at + 1} / ${items.length}`;
+    });
+  }
+
   // <form data-confirm="..."> asks first
   for (const f of document.querySelectorAll("form[data-confirm]")) {
     f.addEventListener("submit", e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); });

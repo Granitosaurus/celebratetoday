@@ -73,13 +73,15 @@ def index(
     d: FromQuery[str] = "",
     names: FromQuery[str] = "",
     row: FromQuery[str] = "",
+    feat: FromQuery[str] = "",
     date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
-    the country whose name days to show and `row` the calendar slug of the three-up row (the
-    arrows' links without JavaScript); `date` (mm-dd)
+    the country whose name days to show, `row` the calendar slug of the three-up row and
+    `feat` (`slug.n`) the event an "of the day" card shows (the arrows' links without
+    JavaScript); `date` (mm-dd)
     shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
     scoped = dates.parse_key(date_)
@@ -97,7 +99,7 @@ def index(
         every = [
             *([front["lead"]] if front["lead"] else []),
             *front["stories"],
-            *(f["event"] for f in front["features"]),
+            *(e for f in front["features"] for e in f["events"]),
             *(e for r in front["row"] for e in r["events"]),
         ]
         ctx = _decorate(conn, user, every, lang)
@@ -135,6 +137,9 @@ def index(
         (c for c in (names.upper(), front["name_days_first"]) if c in countries_with_names),
         countries_with_names[0] if countries_with_names else "",
     )
+    # `feat=animals.2`: which event an "of the day" card shows (its arrows without JS)
+    feat_slug, _, feat_n = feat.partition(".")
+    feat_shown = {feat_slug: int(feat_n)} if feat_n.isdigit() else {}
     row_slugs = [r["calendar"]["slug"] for r in front["row"]]
     row_shown = row if row in row_slugs else (row_slugs[0] if row_slugs else "")
     days_in_year = 366 if dates.is_leap(today.year) else 365
@@ -154,6 +159,7 @@ def index(
         moon=dates.moon(shown),
         names_shown=names_shown,
         row_shown=row_shown,
+        feat_shown=feat_shown,
         month=month,
         day=day,
         month_heading=dates.month_name(month, page_lang),
@@ -412,6 +418,7 @@ def event_new(
     user: NamedDependency[dict | None],
     date: FromQuery[str] = "",
     name: FromQuery[str] = "",
+    country: FromQuery[str] = "",
 ) -> Template:
     md = dates.parse_key(date)
     prefill_today = md is None  # no date asked for: today (the browser corrects to its own day)
@@ -419,6 +426,8 @@ def event_new(
         t = dates.today()
         md = (t.month, t.day)
     form = {"name": name, "month": md[0], "day": md[1]}
+    if country.upper() in services.COUNTRIES:  # "add a day in Lithuania" from the front page
+        form["scope"] = country.upper()
     return render(
         request, "event_form.html.jinja", user=user, event=None, prefill_today=prefill_today,
         **_form_context(form),

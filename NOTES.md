@@ -82,6 +82,10 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   nothing that day is left out of the arrows, and the row disappears when none has anything.
   Hidden sets use `hidden` (not the name days' stacked grid) so their lazy pictures aren't
   fetched until shown. The classifieds show the country calendars as one "Countries" ad.
+- **Front page widgets** (2026-12-22): "of the day" cards carry up to `FRONT_FEATURE_MAX`
+  events and step through them with ↑/↓ (`data-cycle` in app.js; `?feat=<slug>.<n>` without
+  JS). The country row pads a short day with `cta_card` invitations; the first links to
+  `/events/new?date=mm-dd&country=XX`, which preselects the scope.
 - **Name-day country** comes from the calendar's slug, not the first event's scope: a name in
   two countries' sets (Ieva, Adomas) is one event scoped to whichever set added it first.
 - Likes replace the prototype's votes. They rank events on day pages.

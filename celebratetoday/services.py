@@ -2495,6 +2495,7 @@ def stats(conn: sqlite3.Connection) -> dict:
 # its section out. Stories come from International Days.
 FRONT_FEATURES = ("animals", "fruit-and-vegetable-of-the-day", "cities", "emoji-of-the-day")
 FRONT_SKY = "astronomy"
+FRONT_FEATURE_MAX = 12  # events per "of the day" card, stepped through with arrows
 # Name days: every site calendar whose slug starts with this, one country each, stepped through
 # with arrows. The interface language picks the country shown first.
 FRONT_NAME_DAYS_PREFIX = "name-days-"
@@ -2650,8 +2651,8 @@ def front_page(
     features = []
     for slug in FRONT_FEATURES:
         cal, rows = site_calendar_day(conn, slug, month, day, year)
-        if cal and rows:
-            features.append({"calendar": cal, "event": rows[0]})
+        if cal and rows:  # stepped through with arrows on the page
+            features.append({"calendar": cal, "events": rows[:FRONT_FEATURE_MAX]})
 
     sky_cal, sky = site_calendar_day(conn, FRONT_SKY, month, day, year)
     names = name_days(conn, month, day, year)
@@ -2666,7 +2667,7 @@ def front_page(
         [
             *([lead] if lead else []),
             *stories,
-            *(f["event"] for f in features),
+            *(e for f in features for e in f["events"]),
             *sky,
             *tomorrow,
             *(e for r in row for e in r["events"]),

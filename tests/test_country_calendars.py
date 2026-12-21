@@ -196,3 +196,50 @@ def test_front_page_falls_back_to_the_visitors_country(client):
         assert front["stories_calendar"] is None and front["lead"]["name"] == "Chess Day"
     page = client.get("/?date=12-13").text
     assert 'href="/calendar/united-states"' in page and "National Cocoa Day" in page
+
+
+def test_short_country_row_is_filled_with_invitations(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        services.create_event(conn, None, _ev("World Day", 10, 1, "WW"), status="public")
+        services.create_event(conn, None, _ev("Pasillo Day", 10, 1, "EC"), status="public")
+        services.create_event(conn, None, _ev("Tea Day", 10, 1, "GB"), status="public")
+        services.create_event(conn, None, _ev("Scone Day", 10, 1, "GB"), status="public")
+        services.fill_site_calendars(conn)
+    page = client.get("/?date=10-01").text
+    row = page.split('id="row"')[1].split("</section>")[0]
+    ecuador = row.split('data-row-set="ecuador"')[1].split("data-row-set=")[0]
+    uk = row.split('data-row-set="united-kingdom"')[1]
+    # one event: a country invitation and a generic one; two events: only the country one
+    assert ecuador.count("story-cta") == 2 and "/events/new?date=10-01&amp;country=EC" in ecuador
+    assert uk.count("story-cta") == 1 and "country=GB" in uk
+
+
+def test_new_event_form_takes_the_country(client):
+    from conftest import login_as, make_user
+
+    login_as(client, make_user())
+    assert 'value="LT" selected' in client.get("/events/new?date=10-01&country=lt").text
+    assert (
+        "selected"
+        not in client.get("/events/new?date=10-01&country=zz")
+        .text.split('name="scope"')[1]
+        .split("</select>")[0]
+    )
+
+
+def test_of_the_day_cards_step_through_the_day(client):
+    from celebratetoday import db, services
+
+    spec = {"title": "Animals", "blurb": "", "emoji": "🐾",
+            "events": [_ev(n, 10, 1, "WW", e, "animals") for n, e in
+                       (("Fox", "🦊"), ("Owl", "🦉"), ("Bee", "🐝"))]}  # fmt: skip
+    with db.connect() as conn:
+        services.import_calendar_spec(conn, spec)
+    page = client.get("/?date=10-01").text
+    assert "1 / 3" in page and "feat=animals.1#feat-animals" in page
+    assert page.count("data-cycle-item hidden") == 2
+    assert "2 / 3" in client.get("/?date=10-01&feat=animals.1").text
+    assert "1 / 3" in client.get("/?date=10-01&feat=animals.9").text  # out of range: first
+    assert 'class="masthead-title"><a href="/">' in page

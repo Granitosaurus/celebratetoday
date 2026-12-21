@@ -58,7 +58,8 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
 
 1. **Ears**: day of the year and days left; today's celebration count. Useful metadata
    only, never newspaper role-play.
-2. **Masthead**: the sparkle mark and the motto.
+2. **Masthead**: the sparkle mark and the motto. The title always links to `/` (today's
+   paper), on the front page too, so it resets a `?date=` page.
 3. **Lead and "Also today"** (left): today's International Days events. The lead is the
    first with a description; "Also today" lists the rest (up to 10). When International Days
    has nothing that day (66 days today), they come from the visitor's country calendar (by
@@ -70,9 +71,14 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
 5. **Country row**: three of today's events from one country calendar, arrows to step
    through countries. The interface language's country comes first (en: United States,
    lt: Lithuania, th: Thailand), then the rest by name. Only today's events; countries with
-   nothing today are skipped, and the row disappears when none has anything.
-6. **Of the day**: one event each from Animals, Fruit and Vegetable, Cities and Emoji of the
-   Day. Explicit curated calendars, never dynamic picks.
+   nothing today are skipped, and the row disappears when none has anything. A row with fewer
+   than three events fills the gaps with muted, story-shaped invitations: the first gap asks
+   for a day in that country on that date (the new-event form opens with both filled in),
+   the second for a day of your own.
+6. **Of the day**: one card each for Animals, Fruit and Vegetable, Cities and Emoji of the
+   Day. Explicit curated calendars, never dynamic picks. A card shows the calendar's first
+   event of the day with "1 / 5 ↑ ↓" to step through the rest (they slide in vertically),
+   and has the like button like every other story.
 7. **The month** as a crossword, **Add yours** notices, **Browse calendars** classifieds
    (International Days first; name-day and country calendars are one ad each).
 8. **Tomorrow's edition**: a teaser of tomorrow's International Days events.
