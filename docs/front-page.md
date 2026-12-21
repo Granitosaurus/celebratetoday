@@ -50,8 +50,8 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
 
 ### Ranking
 
-- The most liked events lead. Until likes exist, a starting popularity score (e.g. how many
-  Wikipedia languages have the article) should order them. *Not built yet.*
+- The most liked events lead; ties go to popularity (how many Wikipedias cover the day, from
+  Wikidata), then name.
 - Prefer an event with a write-up: a bare name makes a poor headline.
 
 ## Layout (top to bottom)
@@ -62,7 +62,7 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
    paper), on the front page too, so it resets a `?date=` page.
 3. **Lead and "Also today"** (left): today's International Days events. The lead is the
    first with a description; "Also today" lists the rest (up to 10). When International Days
-   has nothing that day (66 days today), they come from the visitor's country calendar (by
+   has nothing that day (38 days today), they come from the visitor's country calendar (by
    interface language), else the first country in the row; the lead's kicker then names and
    links that calendar, and that country leaves the row below so nothing shows twice.
    Tomorrow's teaser falls back the same way.

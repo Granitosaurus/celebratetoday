@@ -23,7 +23,11 @@ translate_app = App(
     name="translate", help="Machine translations of the site library (seed/translations/machine/)."
 )
 ui_app = App(name="ui", help="Interface text in other languages (seed/translations/ui/).")
-for sub in (admin, events_app, claims, calendars_app, translations_app, translate_app, ui_app):
+wikidata_app = App(
+    name="wikidata", help="Observances from Wikidata (scripts/wikidata_observances.py)."
+)
+for sub in (admin, events_app, claims, calendars_app, translations_app, translate_app, ui_app,
+            wikidata_app):  # fmt: skip
     app.command(sub)
 
 
@@ -246,6 +250,17 @@ def export(path: Path) -> None:
         ).fetchall()
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
     print(f"wrote {len(rows)} events to {path}")
+
+
+@wikidata_app.command(name="import")
+def wikidata_import(path: Path) -> None:
+    """Load seed/wikidata/observances.json into the library (new events, links to existing
+    ones, popularity). Then run `ct curate` and `ct translations import
+    seed/translations/wikidata.json`."""
+    spec = json.loads(path.read_text())
+    with _conn() as conn:
+        out = services.import_wikidata(conn, spec)
+    print(", ".join(f"{k} {v}" for k, v in out.items()))
 
 
 @app.command

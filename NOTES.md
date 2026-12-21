@@ -499,6 +499,32 @@ calendars (never admin powers) and is revoked on `/my/watches`. The `/api/pebble
 answer `access-control-allow-origin: *` (the page's origin is `null`) and are excluded from
 CSRF; abuse is limited by the rate limit and the 15 minute code expiry.
 
+### Wikidata observances (`ct wikidata import`, schema v8, 2026-12-22)
+
+`scripts/wikidata_observances.py` pulls every Wikidata item with a fixed day in the year (P837)
+that is a holiday, observance, world day, awareness day or public holiday (3,702 items; SPARQL
+lists them, `wbgetentities` fills them in, CC0). Steps: `fetch` writes `seed/wikidata/raw.json`;
+`chunks` splits it for reviewers (subagents following `seed/wikidata/GUIDE.md`, which defers to
+docs/front-page.md); `check` validates and `merge` collects their answers in
+`seed/wikidata/decisions.jsonl`; `review-data` builds the owner's review page (unclear rows,
+kept military/political holidays, keep/drop samples) and `apply-review` takes the owner's calls
+(`owner: true`, never asked again); `build` writes `seed/wikidata/observances.json` and
+`seed/translations/wikidata.json` (LT/TH labels as machine rows).
+First pass: 1,420 kept (208 worldwide, the rest in 228 country calendars, 746 public
+holidays), 596 duplicates of library events, the rest dropped (religious 983, plus military,
+political, defunct, movable, ancient and duds).
+
+`ct wikidata import <file>` (`services.import_wikidata`, idempotent): an item is matched by
+`events.wikidata`, else by name and day (then linked, not duplicated); new events are public
+library events with `source = "wikidata"`, filed by `ct curate` like any other. `duplicates`
+only give their library event the item's popularity. `events.popularity` is the sitelink count
+(how many Wikipedias cover it) and only rises; ordering everywhere is likes, then popularity,
+then name. Then `ct translations import seed/translations/wikidata.json`.
+Re-running `fetch` + `chunks` reviews only new items (decisions are kept by QID).
+Gaps: Kosovo (XK) isn't in `countries.json`, so its holidays were dropped; a country holiday
+that duplicates a worldwide library event (Emancipation Day, May 1) isn't in that country's
+calendar.
+
 ## Curated sets (Astronomy, Astronomy 2027)
 
 A curated set is a listed calendar owned by the site, loaded from `seed/calendars/<name>.json`

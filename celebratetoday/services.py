@@ -197,10 +197,10 @@ TAGS = {
 }
 
 SORTS = {
-    "likes": "likes DESC, e.name COLLATE NOCASE",
+    "likes": "likes DESC, e.popularity DESC, e.name COLLATE NOCASE",
     "newest": "e.created_at DESC, e.id DESC",
     "name": "e.name COLLATE NOCASE",
-    "date": "e.month, e.day, likes DESC, e.name COLLATE NOCASE",
+    "date": "e.month, e.day, likes DESC, e.popularity DESC, e.name COLLATE NOCASE",
 }
 
 EVENT_SELECT = """
@@ -397,6 +397,86 @@ def create_event(
         ),
     )  # fmt: skip
     return get_event(conn, cur.lastrowid)
+
+
+WIKIDATA_SOURCE = "wikidata"
+
+
+def import_wikidata(conn: sqlite3.Connection, spec: dict) -> dict[str, int]:
+    """Load seed/wikidata/observances.json (scripts/wikidata_observances.py build):
+    {"events": [{qid, name, emoji, month, day, year, scope, tags, description, url,
+    popularity}], "duplicates": [{qid, name, month, day, popularity}]}.
+
+    An event is found by its Wikidata item, else by name and date in the library (then it is
+    linked, not duplicated); new ones are public library events with source `wikidata`. The
+    spec wins for its own events' fields; a library event from elsewhere only gets the
+    popularity and the link. `duplicates` are library events Wikidata has under another name:
+    they get its popularity. A `wikidata` event that left the spec is deleted unless someone
+    put it in a calendar of their own. Run `ct curate` afterwards. Idempotent."""
+    out = dict.fromkeys(("created", "updated", "linked", "boosted", "missing", "retired"), 0)
+    now = db.iso(db.now())
+
+    def link(eid: int, qid: str, popularity: int) -> None:
+        conn.execute(
+            "UPDATE events SET popularity = MAX(popularity, ?) WHERE id = ?", (popularity, eid)
+        )
+        if not conn.execute("SELECT 1 FROM events WHERE wikidata = ?", (qid,)).fetchone():
+            conn.execute(
+                "UPDATE events SET wikidata = ? WHERE id = ? AND wikidata IS NULL", (qid, eid)
+            )
+
+    keep: set[str] = set()
+    for row in spec.get("events", []):
+        qid, pop = str(row["qid"]), int(row.get("popularity") or 0)
+        keep.add(qid)
+        f = _fields(row)
+        cur = conn.execute("SELECT * FROM events WHERE wikidata = ?", (qid,)).fetchone()
+        if cur and cur["source"] == WIKIDATA_SOURCE:
+            # Popularity only rises: another item of the same name and day may have raised it.
+            changed = conn.execute(
+                "UPDATE events SET emoji = ?, scope = ?, tags = ?, description = ?, url = ?,"
+                " popularity = MAX(popularity, ?), updated_at = ? WHERE id = ? AND ((emoji,"
+                " scope, tags, description, url) IS NOT (?, ?, ?, ?, ?) OR popularity < ?)",
+                (f["emoji"], f["scope"], f["tags"], f["description"], f["url"], pop, now,
+                 cur["id"], f["emoji"], f["scope"], f["tags"], f["description"], f["url"], pop),
+            ).rowcount  # fmt: skip
+            out["updated"] += changed
+        elif cur:
+            link(cur["id"], qid, pop)
+        elif dup := find_duplicate(conn, f, owner_id=None, status="public"):
+            link(dup["id"], qid, pop)
+            out["linked"] += 1
+        else:
+            e = create_event(conn, None, row, source=WIKIDATA_SOURCE, status="public")
+            conn.execute(
+                "UPDATE events SET popularity = ?, wikidata = ? WHERE id = ?", (pop, qid, e["id"])
+            )
+            out["created"] += 1
+    for row in spec.get("duplicates", []):
+        e = conn.execute(
+            "SELECT id FROM events WHERE owner_id IS NULL AND status = 'public'"
+            " AND LOWER(name) = LOWER(?) AND month = ? AND day = ? ORDER BY year IS NOT NULL",
+            (row["name"], int(row["month"]), int(row["day"])),
+        ).fetchone()
+        if e:
+            link(e["id"], str(row["qid"]), int(row.get("popularity") or 0))
+            out["boosted"] += 1
+        else:
+            out["missing"] += 1
+    for r in conn.execute(
+        "SELECT id, wikidata FROM events WHERE source = ?", (WIKIDATA_SOURCE,)
+    ).fetchall():
+        if r["wikidata"] in keep:
+            continue
+        used = conn.execute(
+            "SELECT 1 FROM calendar_events ce JOIN calendars c ON c.id = ce.calendar_id"
+            " WHERE ce.event_id = ? AND c.owner_id IS NOT NULL",
+            (r["id"],),
+        ).fetchone()
+        if not used:
+            conn.execute("DELETE FROM events WHERE id = ?", (r["id"],))
+            out["retired"] += 1
+    return out
 
 
 def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, data: dict) -> dict:
@@ -605,7 +685,8 @@ def day_events(
     params |= {"month": month, "day": day, "year": year}
     return conn.execute(
         f"""{EVENT_SELECT} WHERE {where_v} AND e.month = :month AND e.day = :day
-            AND (e.year IS NULL OR e.year = :year) ORDER BY likes DESC, e.name COLLATE NOCASE""",
+            AND (e.year IS NULL OR e.year = :year)
+            ORDER BY likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
         params,
     ).fetchall()
 
@@ -1325,7 +1406,7 @@ def calendar_events(conn: sqlite3.Connection, calendar_id: int) -> list[dict]:
            FROM calendar_events ce JOIN events e ON e.id = ce.event_id
            LEFT JOIN users u ON u.id = e.owner_id
            WHERE ce.calendar_id = ?
-           ORDER BY e.month, e.day, likes DESC, e.name COLLATE NOCASE""",
+           ORDER BY e.month, e.day, likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
         (calendar_id,),
     ).fetchall()
     for r in rows:
@@ -1641,7 +1722,9 @@ def today_payload(
                  AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0""",
             [*ids, day.month, day.day, day.year],
         ).fetchall()
-        rows.sort(key=lambda r: (rank[r["calendar_id"]], -r["likes"], r["name"].lower()))
+        rows.sort(
+            key=lambda r: (rank[r["calendar_id"]], -r["likes"], -r["popularity"], r["name"].lower())
+        )
         translate_events(conn, rows, lang)
         for r in rows:
             if r["id"] in events:
@@ -2559,7 +2642,7 @@ def site_calendar_day(
         + """ WHERE ce.calendar_id = ? AND e.month = ? AND e.day = ?
               AND (e.year IS NULL OR e.year = ?) AND e.status = 'public' AND e.hidden = 0
               AND COALESCE(u.banned, 0) = 0
-            ORDER BY likes DESC, e.name COLLATE NOCASE""",
+            ORDER BY likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
         (c["id"], month, day, year),
     ).fetchall()
     for r in rows:
@@ -2595,7 +2678,7 @@ def month_emoji(conn: sqlite3.Connection, month: int, year: int) -> dict[int, st
            WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)
              AND e.status = 'public' AND e.hidden = 0
            ORDER BY e.day, (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) DESC,
-                    e.id""",
+                    e.popularity DESC, e.id""",
         (c["id"], month, year),
     ):
         if r["emoji"] and r["day"] not in out:
@@ -2752,7 +2835,7 @@ def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, 
         )
         + """ WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)
               AND e.status = 'public' AND e.hidden = 0 AND COALESCE(u.banned, 0) = 0
-            ORDER BY e.day, likes DESC, e.name COLLATE NOCASE""",
+            ORDER BY e.day, likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
         (c["id"], month, year),
     ):
         r["shown_emoji"] = r["emoji_override"] or r["emoji"]
