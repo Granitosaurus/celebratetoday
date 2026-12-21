@@ -50,7 +50,7 @@ TRANSLATED_TEMPLATES = frozenset(
         "month.html.jinja", "profile.html.jinja", "error.html.jinja", "login.html.jinja",
         "event_form.html.jinja", "calendar_edit.html.jinja", "my_calendars.html.jinja",
         "my_translations.html.jinja", "my_watches.html.jinja",
-        "pebble_link.html.jinja", "translate.html.jinja",
+        "pebble_link.html.jinja", "translate.html.jinja", "android.html.jinja",
     }
 )  # fmt: skip
 

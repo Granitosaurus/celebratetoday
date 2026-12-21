@@ -287,6 +287,21 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .take-along b { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; }
 .take-along .go { color: var(--color-press-blue); font-weight: 700; }
 
+/* The Android page: numbered steps and the widget's picture (beside the text on wide screens,
+   inside "Add the widget" on narrow ones). */
+.steps { list-style: none; counter-reset: step; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 2.4rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.1rem; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; color: var(--color-press-blue); }
+.widget-shot { margin: 0; }
+.widget-shot img { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 1.25rem; box-shadow: 4px 8px 18px -8px rgb(0 0 0 / 0.4); }
+.widget-shot figcaption { margin-top: 0.6rem; }
+.widget-shot-inline { display: none; margin-top: 1.2rem; }
+@media (max-width: 900px) {
+  .android-page .front-side { display: none; }
+  .widget-shot-inline { display: block; }
+  .widget-shot-inline img { max-width: 17rem; }
+}
+
 /* Name days: one country at a time, arrows to step through them. */
 .names-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .names-nav { display: inline-flex; align-items: center; gap: 0.2rem; }
@@ -607,3 +622,88 @@ dialog { border: 1.5px solid var(--color-ink); background: var(--color-paper-fre
 dialog::backdrop { background: rgb(31 27 24 / 0.35); }
 
 .text-primary { color: var(--color-press-blue); }
+
+/* ------------------------------------------------------------------ phones
+   Everything below only changes narrow screens: wide screens keep the layout above as is. */
+
+/* The menu button of the dateline (base.html.jinja): hidden until the phone layout. */
+.burger-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.burger { display: none; }
+
+@media (max-width: 900px) {
+  /* The almanac's first box has its own rule on top: no second one above it. */
+  .front-side { border-top: 0; padding-top: 0; }
+}
+
+@media (max-width: 620px) {
+  /* Masthead: no ears; the sections and a menu button on one line, the date, language and
+     account behind the button. */
+  .ears { display: none; }
+  .masthead { padding-top: 1rem; }
+  .dateline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; text-align: left; gap: 0.3rem 0.8rem; }
+  .dateline nav { justify-content: flex-start; gap: 0.25rem 0.9rem; }
+  .burger { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-right: -0.4rem; cursor: pointer; color: var(--color-ink); }
+  .burger svg { width: 1.4rem; height: 1.4rem; }
+  .burger .burger-x { display: none; }
+  .burger-toggle:checked ~ .burger .burger-lines { display: none; }
+  .burger-toggle:checked ~ .burger .burger-x { display: inline; }
+  .burger-toggle:focus-visible ~ .burger { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
+  /* The date stays: it says which day "today" is before the first story. */
+  .dateline .date { flex-basis: 100%; text-align: center; padding-top: 0.35rem; border-top: 1px solid var(--rule); }
+  .dateline .date:empty { display: none; }
+  .dateline .tools { display: none; flex-basis: 100%; justify-content: center; }
+  .burger-toggle:checked ~ .tools { display: flex; padding-bottom: 0.3rem; }
+
+  /* Fewer rules: one strong line per section instead of double lines stacked on boxes. */
+  .section-head { border-top-width: 2px; border-top-style: solid; margin-top: 0.4rem; }
+  .box { border-top-width: 2px; }
+  .fold { display: none; }
+  .take-along a:last-child { border-bottom: 0; }
+  .front-side { gap: 2rem; }
+  .lower { gap: 2.4rem; }
+
+  /* The front page centres on a phone: section titles, stories and their actions. */
+  .front .section-head { flex-direction: column; align-items: center; text-align: center; gap: 0.2rem; }
+  .front .story { text-align: center; }
+  .front .story .byline { justify-content: center; }
+  .lead .photo .plate { aspect-ratio: 4 / 3; }
+  .lead .photo .plate img { width: 52%; }
+  .lead .dropcap::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
+  .front .story :is(.take-along, .also) { text-align: left; }
+
+  /* Country row: the arrows sit either side of the calendar's name, the count under it. */
+  .row-stack .section-head { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 2.4rem; align-items: center; }
+  .row-stack .section-title { grid-column: 2; grid-row: 1; }
+  .row-stack .names-nav { display: contents; }
+  .row-stack .names-nav > a:first-child { grid-column: 1; grid-row: 1; }
+  .row-stack .names-nav > a:last-child { grid-column: 3; grid-row: 1; }
+  .row-stack .names-nav .kicker { grid-column: 1 / -1; grid-row: 2; min-width: 0; }
+  .row-stack .names-arrow { width: 2.2rem; height: 2.2rem; border-radius: 50%; font-size: 1.3rem; }
+
+  /* "Of the day": the calendar's name above, the arrows on the picture, the count at its foot.
+     The head has a fixed height so the arrows can sit on the square picture below it. */
+  .feature { position: relative; }
+  .feature-head { justify-content: center; align-items: flex-end; height: 2.3rem; min-height: 0; text-align: center; }
+  .feature-head .story-kicker { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cycle-nav { position: absolute; left: 0; right: 0; top: 2.65rem; aspect-ratio: 1; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-inline: 0.2rem; pointer-events: none; }
+  /* Bare arrows on the picture: no button shape, a paper-coloured halo keeps them legible on the dots. */
+  .cycle-nav .names-arrow { pointer-events: auto; width: 2.2rem; height: 3rem; border: 0; background: none; font-size: 0; color: var(--color-ink); text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
+  .cycle-nav .names-arrow:hover { background: none; color: var(--color-press-blue); }
+  .cycle-nav [data-cycle-step="-1"] { order: 0; }
+  .cycle-nav [data-cycle-step="1"] { order: 2; }
+  .cycle-nav [data-cycle-step="-1"]::before { content: "‹"; font-size: 2rem; line-height: 1; }
+  .cycle-nav [data-cycle-step="1"]::before { content: "›"; font-size: 2rem; line-height: 1; }
+  .cycle-nav .kicker { position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%); margin: 0; text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
+  .cycle-down { animation-name: cycle-from-right; }
+  .cycle-up { animation-name: cycle-from-left; }
+
+  /* Notices: a small picture beside the text, not a tall card each. */
+  .notice { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: 0.9rem; align-content: start; }
+  .notice .photo { grid-column: 1; grid-row: 1 / span 3; margin: 0; width: 4.5rem; min-width: 0; }
+  .notice .photo .plate { width: 100%; }
+  .notice .photo .plate { aspect-ratio: 1; }
+  .notice .photo .plate img { width: 78%; }
+  .notice .photo .plate .emoji-glyph { font-size: 2.6rem; }
+}
+@keyframes cycle-from-right { from { opacity: 0; transform: translateX(1.4rem); } }
+@keyframes cycle-from-left { from { opacity: 0; transform: translateX(-1.4rem); } }

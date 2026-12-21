@@ -1,0 +1,62 @@
+{% extends "base.html.jinja" %}
+{% block title %}{{ t('Celebrate Today for Android') }} · {{ site_name }}{% endblock %}
+{% block description %}{{ t('The website as an app, plus a home screen widget with the days celebrated today.') }}{% endblock %}
+{% block dateline %}{% endblock %}
+{% block content %}
+{# The Android app's page. In the app (`in_app`) it is the welcome shown once at the first launch:
+   no download link, and a way on to the front page. #}
+<div class="article android-page">
+  <div class="article-main">
+    <span class="lbl kicker">{{ t('Welcome') if in_app else 'Android' }}</span>
+    <h1 class="headline headline-page">{{ t('Today’s days on your home screen') }}</h1>
+    <p class="deck">{{ t('This app is celebratetoday.app, plus a widget that shows what is celebrated today without opening anything.') }}</p>
+
+    <section class="mt-6">
+      <header class="section-head"><h2 class="section-title">{{ t('Add the widget') }}</h2></header>
+      <ol class="steps">
+        <li>{{ t('Touch and hold an empty spot on your home screen, then tap Widgets.') }}</li>
+        <li>{{ t('Find Celebrate Today and drag Today onto the home screen.') }}</li>
+        <li>{{ t('Make it as big as you like: it lists every event of the day and scrolls.') }}</li>
+      </ol>
+      <p class="mt-3">{{ t('The arrows step through the days and ⟳ refreshes it. Tap an event to read about it here in the app. It updates itself about every half hour and just after midnight.') }}</p>
+      <figure class="widget-shot widget-shot-inline">
+        <img src="/static/android-widget.webp" width="504" height="710" alt="{{ t('The Today widget on a home screen: a day’s events from several calendars, with arrows, settings and refresh at the top.') }}" />
+        <figcaption class="lbl muted">{{ t('The widget, showing the calendars someone follows') }}</figcaption>
+      </figure>
+    </section>
+
+    <section class="mt-6">
+      <header class="section-head"><h2 class="section-title">{{ t('Your calendars on it') }}</h2></header>
+      <p>{{ t('Out of the box the widget shows the Official calendar. To show the calendars you follow instead:') }}</p>
+      <ol class="steps">
+        <li>{{ t('Tap the settings button on the widget (the sliders), then Link this phone.') }}</li>
+        <li>{% set mine %}<a class="link" href="/my">{{ t('Mine') }}</a>{% endset %}{{ th('Log in and confirm the code the app shows. From then on the widget shows your {link} page: every calendar you follow, in one list.', link=mine) }}</li>
+      </ol>
+      <p class="mt-3 muted">{% set devices %}<a class="link" href="/my/watches">{{ t('Linked devices') }}</a>{% endset %}{{ th('The phone can only read your calendars. Remove it any time under {link}.', link=devices) }}</p>
+    </section>
+
+    <section class="mt-6">
+      <header class="section-head"><h2 class="section-title">{{ t('In your language') }}</h2></header>
+      <p>{{ t('Day names and descriptions come in your language where they have been translated, otherwise in English. The widget follows the language saved on your account, else the app’s: on Android 13 and later, set it under Settings, Apps, Celebrate Today, Language.') }}</p>
+    </section>
+
+    {% if in_app %}
+    <p class="mt-8"><a class="btn btn-primary" href="/">{{ t('On to today’s front page') }} →</a></p>
+    <p class="mt-3 muted">{{ t('You see this page once. If you need it again, it is linked at the bottom of every page.') }}</p>
+    {% else %}
+    <section class="mt-6">
+      <header class="section-head"><h2 class="section-title">{{ t('Get the app') }}</h2></header>
+      <p>{{ t('For Android 8 and later. Download the APK from GitHub and open it to install; later versions install over it.') }}</p>
+      <p class="mt-3"><a class="btn btn-primary" href="{{ android_url }}/releases/latest" rel="noopener">{{ t('Download for Android') }} ↗</a></p>
+      <p class="mt-3 muted">{% set source %}<a class="link" href="{{ android_url }}" rel="noopener">GitHub</a>{% endset %}{{ th('Free and open source, the code is on {link}.', link=source) }}</p>
+    </section>
+    {% endif %}
+  </div>
+  <aside class="front-side">
+    <figure class="widget-shot">
+      <img src="/static/android-widget.webp" width="504" height="710" alt="{{ t('The Today widget on a home screen: a day’s events from several calendars, with arrows, settings and refresh at the top.') }}" />
+      <figcaption class="lbl muted">{{ t('The widget, showing the calendars someone follows') }}</figcaption>
+    </figure>
+  </aside>
+</div>
+{% endblock %}

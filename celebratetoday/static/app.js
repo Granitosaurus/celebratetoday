@@ -3,6 +3,22 @@
 (() => {
   const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content || "";
 
+  // A horizontal swipe on a phone: calls go(1) for right-to-left (next), go(-1) for back.
+  // Vertical scrolling stays untouched (passive listeners, mostly-horizontal moves only).
+  const onSwipe = (el, go) => {
+    let x0 = null, y0 = 0;
+    el.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) { x0 = null; return; }
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    el.addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  };
+
   // Front page name days: arrows step through the countries in place (they are links to
   // ?names=XX without JavaScript); the last country picked is remembered.
   const nameDays = document.querySelector("[data-name-days]");
@@ -19,6 +35,10 @@
     let saved = null;
     try { saved = localStorage.getItem("ct-names"); } catch (e) {}
     if (saved && !new URLSearchParams(location.search).has("names")) show(saved, false);
+    onSwipe(nameDays, dir => {
+      const arrows = nameDays.querySelectorAll("[data-names-set]:not(.names-off) [data-names-go]");
+      arrows[dir > 0 ? arrows.length - 1 : 0]?.click();
+    });
     nameDays.addEventListener("click", e => {
       const a = e.target.closest("[data-names-go]");
       if (!a) return;
@@ -42,6 +62,10 @@
     let saved = null;
     try { saved = localStorage.getItem("ct-row"); } catch (e) {}
     if (saved && !new URLSearchParams(location.search).has("row")) show(saved, false);
+    onSwipe(row, dir => {
+      const arrows = row.querySelectorAll("[data-row-set]:not([hidden]) [data-row-go]");
+      arrows[dir > 0 ? arrows.length - 1 : 0]?.click();
+    });
     row.addEventListener("click", e => {
       const a = e.target.closest("[data-row-go]");
       if (!a) return;
@@ -56,6 +80,7 @@
     const items = [...card.querySelectorAll("[data-cycle-item]")];
     const count = card.querySelector("[data-cycle-count]");
     let at = Math.max(0, items.findIndex(i => !i.hidden));
+    onSwipe(card, dir => card.querySelector(`[data-cycle-step="${dir}"]`)?.click());
     card.addEventListener("click", e => {
       const a = e.target.closest("[data-cycle-step]");
       if (!a) return;

@@ -16,7 +16,7 @@ from litestar.params import Body, FromPath, FromQuery, QueryParameter
 from litestar.response import Redirect, Response, Template
 
 from .. import dates, db, i18n, services, ui
-from ..config import settings
+from ..config import ANDROID_APP_COOKIE, settings
 from ..web import flash, render, require_login, write_rate_limit
 from .auth import _safe_next
 
@@ -1013,6 +1013,36 @@ def set_language(request: Request, user: NamedDependency[dict | None], data: For
     return response
 
 
+# ----------------------------------------------------------------- the Android app
+
+
+@get("/android", sync_to_thread=False)
+def android(request: Request, app: FromQuery[str] = "") -> Template | Redirect:
+    """What the Android app is and how to add its widget. The app opens `/android?app=1` at
+    launch: the first time it shows this page as a welcome, then the front page (a cookie,
+    which the app shares with Chrome, remembers it). Without `app` it is the public page,
+    with the download link."""
+    in_app = bool(app)
+    if in_app and request.cookies.get(ANDROID_APP_COOKIE):
+        return Redirect("/")
+    response = render(
+        request, "android.html.jinja", user=_peek(request), in_app=in_app, noindex=in_app
+    )
+    if in_app:
+        response.set_cookie(
+            Cookie(
+                key=ANDROID_APP_COOKIE,
+                value="1",
+                max_age=LANG_COOKIE_AGE * 5,
+                path="/",
+                samesite="lax",
+                httponly=True,
+                secure=settings.base_url.startswith("https://"),
+            )
+        )
+    return response
+
+
 @get("/about", sync_to_thread=False)
 def about(request: Request) -> Template:
     return render(request, "about.html.jinja", user=_peek(request), tags=services.TAGS)
@@ -1063,6 +1093,6 @@ router = Router(
         calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
-        set_language, about, terms, claims_form, claims_submit, day_page,
+        set_language, android, about, terms, claims_form, claims_submit, day_page,
     ],
 )  # fmt: skip

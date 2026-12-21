@@ -16,6 +16,7 @@ from litestar.response import Template
 
 from . import dates, db, i18n, services, ui
 from .config import (
+    ANDROID_APP_COOKIE,
     ANDROID_URL,
     LANGUAGES,
     PEBBLE_URL,
@@ -250,6 +251,7 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
             "android_url": ANDROID_URL,
+            "in_android_app": bool(request.cookies.get(ANDROID_APP_COOKIE)),
             "almanac": almanac(),
             "site_counts": site_counts(),
             "pebble_url": PEBBLE_URL,

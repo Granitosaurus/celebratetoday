@@ -17,6 +17,9 @@ SITE_NAME = "celebratetoday.app"
 REPO_URL = "https://github.com/Granitosaurus/celebratetoday.app"
 # The Android app. Becomes the F-Droid listing once it is there.
 ANDROID_URL = "https://github.com/Granitosaurus/celebratetoday-android"
+# Set when the Android app opens its welcome (/android?app=1); pages read it to tell they are
+# shown inside the app (Chrome shares its cookies with the app).
+ANDROID_APP_COOKIE = "android_welcomed"
 # The Pebble watch app. Becomes the Rebble store listing once it is there.
 PEBBLE_URL = "https://github.com/Granitosaurus/celebratetoday-pebble"
 # The official account. Linked with rel="me" so Mastodon can verify the site on its profile.
