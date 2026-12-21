@@ -466,12 +466,19 @@ def translate_load(
     langs: str = "all", deck: list[str] | None = None, fill_names: bool = False
 ) -> None:
     """Save the seed/translations/machine/ memory into the database as machine rows, wherever a
-    field has no approved row and no up-to-date machine row. Safe to re-run."""
+    field has no approved row and no up-to-date machine row, and rewrite machine rows whose
+    translation the memory has since corrected. Safe to re-run."""
     from . import translate
 
     jobs = _jobs(langs, deck, fill_names)
-    n = _save_jobs(jobs, translate.Memory.load())
-    print(f"saved {n:,} machine translations; {len(jobs) - n:,} still untranslated")
+    memory = translate.Memory.load()
+    n = _save_jobs(jobs, memory)
+    with _conn() as conn:
+        fixed = translate.refresh_machine(conn, memory, translate.tier_langs(langs))
+    print(
+        f"saved {n:,} machine translations, corrected {fixed:,}; "
+        f"{len(jobs) - n:,} still untranslated"
+    )
 
 
 @translate_app.command(name="export")

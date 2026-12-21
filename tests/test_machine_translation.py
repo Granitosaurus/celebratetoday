@@ -133,6 +133,37 @@ def test_memory_round_trip_dedupes_by_source(client, seed_dir):
     assert jobs() == left  # done rows don't come back
 
 
+def test_load_rewrites_corrected_machine_rows_only(client, seed_dir):
+    make_set("Cheese", [ev("Brie", "Soft cheese."), ev("Feta", "Brined cheese.", day=2)])
+    m = translate.Memory.load()
+    for it in translate.pending_items(jobs())["lt"]:
+        m.put("lt", it.text, f"LT {it.text}", "machine:test")
+    m.save()
+    with db.connect() as conn:
+        translate.apply_memory(conn, jobs(), translate.Memory.load())
+        feta = conn.execute("SELECT id FROM events WHERE name = 'Feta'").fetchone()["id"]
+        services.save_translation(
+            conn, field="description", lang="lt", text="Sūrymo sūris.", status="approved",
+            event_id=feta,
+        )  # fmt: skip
+    m = translate.Memory.load()
+    m.put("lt", "Soft cheese.", "Minkštas sūris.", "machine:review")
+    m.put("lt", "Brined cheese.", "Sūrus sūris.", "machine:review")
+    m.save()
+    with db.connect() as conn:
+        # the machine row under Feta's approved one is refreshed too; it stays hidden
+        assert translate.refresh_machine(conn, translate.Memory.load(), ["lt"]) == 2
+        rows = {
+            (r["text"], r["status"])
+            for r in conn.execute(
+                "SELECT text, status FROM translations WHERE field = 'description'"
+            )
+        }
+        assert translate.refresh_machine(conn, translate.Memory.load(), ["lt"]) == 0
+    assert ("Minkštas sūris.", "machine") in rows
+    assert ("Sūrymo sūris.", "approved") in rows
+
+
 @pytest.mark.parametrize(
     "src,out,ok",
     [

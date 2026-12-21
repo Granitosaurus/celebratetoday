@@ -33,7 +33,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from . import services
+from . import db, services
 from .config import LANGUAGES, SOURCE_LANG
 
 SEED_DIR = Path(__file__).resolve().parent.parent / "seed" / "translations" / "machine"
@@ -272,6 +272,21 @@ def apply_memory(conn: sqlite3.Connection, jobs: list[Job], memory: Memory) -> l
             **{"event_id" if j.kind == "event" else "calendar_id": j.target_id},
         )  # fmt: skip
     return left
+
+
+def refresh_machine(conn: sqlite3.Connection, memory: Memory, langs: Iterable[str]) -> int:
+    """Rewrite machine rows whose source is unchanged but whose text the memory has since
+    corrected (a reviewed translation); returns how many changed. Approved and proposed rows
+    are never touched."""
+    n = 0
+    for lang in langs:
+        for h, text in memory.strings.get(lang, {}).items():
+            n += conn.execute(
+                "UPDATE translations SET text = ?, origin = ?, updated_at = ?"
+                " WHERE status = 'machine' AND lang = ? AND source_hash = ? AND text != ?",
+                (text, memory.origins[lang][h], db.iso(db.now()), lang, h, text),
+            ).rowcount
+    return n
 
 
 # ------------------------------------------------------------------ items

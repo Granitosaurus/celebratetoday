@@ -42,7 +42,7 @@
   for (const i of document.querySelectorAll("[data-select-on-focus]")) i.addEventListener("focus", () => i.select());
   for (const b of document.querySelectorAll("[data-copy]")) {
     b.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = "Copied"; } catch (e) {}
+      try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = b.dataset.copied || "Copied"; } catch (e) {}
     });
   }
 

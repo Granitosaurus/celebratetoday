@@ -35,7 +35,7 @@
       <span class="lbl">{{ t('Dataset:') }}</span>
       <p class="mt-2"><code class="dataset">{{ base_url }}/api/calendars/{{ c.id }}/export.json</code></p>
       <p class="flex gap-3 items-center mt-2">
-        <button type="button" class="btn btn-xs" data-copy="{{ base_url }}/api/calendars/{{ c.id }}/export.json">{{ t('Copy') }}</button>
+        <button type="button" class="btn btn-xs" data-copy="{{ base_url }}/api/calendars/{{ c.id }}/export.json" data-copied="{{ t('Copied') }}">{{ t('Copy') }}</button>
         <a class="more lbl mt-0" href="/api/calendars/{{ c.id }}/export.json">{{ t('view') }} →</a>
       </p>
       <p class="mt-3"><a class="link lbl muted" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a></p>
