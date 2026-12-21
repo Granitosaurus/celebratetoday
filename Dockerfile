@@ -79,6 +79,8 @@ COPY README.md ./
 # The interface catalogs (read at runtime) and the translation memory/holiday names that
 # `ct translate load` and `ct translations import` read.
 COPY seed/translations ./seed/translations
+# The Wikidata observances `ct wikidata import` reads (scripts/wikidata_observances.py build).
+COPY seed/wikidata/observances.json ./seed/wikidata/observances.json
 COPY --from=css /build/out/app.css ./celebratetoday/static/app.css
 COPY --from=emoji /build/out ./celebratetoday/static/emoji
 RUN uv sync --locked --no-dev
