@@ -17,7 +17,7 @@
     {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=stories_calendar.title if stories_calendar else kicker_for(lead), kicker_url=calendar_url(stories_calendar) if stories_calendar else '', dropcap=true) %}
     <aside class="take-along" aria-label="{{ t('Apps') }}">
       <span class="lbl muted">{{ t('Take today with you') }}</span>
-      <a href="{{ android_url }}" rel="noopener">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>
+      <a href="/android">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>
       <a href="{{ pebble_url }}" rel="noopener">{{ emoji_img('⌚', 'flat') }}<span><b>Pebble</b> {{ t('Today’s days on your wrist, even offline') }}</span><span class="go" aria-hidden="true">→</span></a>
     </aside>
     {% endcall %}

@@ -287,6 +287,21 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .take-along b { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; margin-right: 0.3rem; }
 .take-along .go { color: var(--color-press-blue); font-weight: 700; }
 
+/* The Android page: numbered steps and the widget's picture (beside the text on wide screens,
+   inside "Add the widget" on narrow ones). */
+.steps { list-style: none; counter-reset: step; margin: 0.4rem 0 0; padding: 0; display: grid; gap: 0.55rem; }
+.steps li { counter-increment: step; position: relative; padding-left: 2.4rem; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: -0.1rem; font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; color: var(--color-press-blue); }
+.widget-shot { margin: 0; }
+.widget-shot img { display: block; width: 100%; max-width: 22rem; height: auto; border-radius: 1.25rem; box-shadow: 4px 8px 18px -8px rgb(0 0 0 / 0.4); }
+.widget-shot figcaption { margin-top: 0.6rem; }
+.widget-shot-inline { display: none; margin-top: 1.2rem; }
+@media (max-width: 900px) {
+  .android-page .front-side { display: none; }
+  .widget-shot-inline { display: block; }
+  .widget-shot-inline img { max-width: 17rem; }
+}
+
 /* Name days: one country at a time, arrows to step through them. */
 .names-head { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
 .names-nav { display: inline-flex; align-items: center; gap: 0.2rem; }

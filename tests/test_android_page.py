@@ -1,0 +1,30 @@
+"""/android: the public page about the Android app, and the welcome the app opens once."""
+
+
+def test_public_page_has_the_download(client):
+    r = client.get("/android")
+    assert r.status_code == 200
+    assert "Add the widget" in r.text
+    assert "/releases/latest" in r.text
+    assert "noindex" not in r.text
+    assert "android_welcomed" not in r.headers.get("set-cookie", "")
+
+
+def test_app_launch_welcomes_once_then_goes_to_the_front_page(client):
+    first = client.get("/android?app=1", follow_redirects=False)
+    assert first.status_code == 200
+    assert "Add the widget" in first.text
+    assert "/releases/latest" not in first.text  # already installed
+    assert 'href="/"' in first.text
+    assert "noindex" in first.text
+    assert "android_welcomed=1" in first.headers["set-cookie"]
+
+    again = client.get("/android?app=1", follow_redirects=False)
+    assert again.status_code in (302, 303)
+    assert again.headers["location"] == "/"
+    # the public page still shows for someone who has seen the welcome
+    assert client.get("/android").status_code == 200
+
+
+def test_every_page_links_the_android_page(client):
+    assert 'href="/android"' in client.get("/").text
