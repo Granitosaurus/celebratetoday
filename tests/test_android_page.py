@@ -28,3 +28,10 @@ def test_app_launch_welcomes_once_then_goes_to_the_front_page(client):
 
 def test_every_page_links_the_android_page(client):
     assert 'href="/android"' in client.get("/").text
+
+
+def test_phone_menu_works_without_javascript(client):
+    # the date, language and account fold behind a checkbox + label on phones (CSS only)
+    page = client.get("/calendars").text
+    assert 'id="dateline-more" class="burger-toggle"' in page
+    assert 'for="dateline-more" class="burger"' in page

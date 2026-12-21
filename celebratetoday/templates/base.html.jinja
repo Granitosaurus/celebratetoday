@@ -32,6 +32,9 @@
       <p class="motto">{{ t('Something worth celebrating, every day of the year') }}</p>
     </div>
     <div class="dateline">
+      {# On phones the date, language and account fold behind a menu button: a checkbox and its
+         label, so it works without JavaScript. Both are hidden on wider screens. #}
+      <input type="checkbox" id="dateline-more" class="burger-toggle" aria-label="{{ t('Menu') }}" />
       <nav class="lbl" aria-label="{{ t('Sections') }}">
         <a href="/"{% if path == '/' %} aria-current="page"{% endif %}>{{ t('Today') }}</a>
         <a href="/events"{% if path.startswith('/events') %} aria-current="page"{% endif %}>{{ t('Events') }}</a>
@@ -39,6 +42,7 @@
         {% if user %}<a href="/my"{% if path.startswith('/my') %} aria-current="page"{% endif %}>{{ t('Mine') }}</a>{% endif %}
         {% if is_admin %}<a href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
       </nav>
+      <label for="dateline-more" class="burger" title="{{ t('Menu') }}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="burger-lines" d="M4 7h16M4 12h16M4 17h16"/><path class="burger-x" d="M6 6l12 12M18 6L6 18"/></svg></label>
       <div class="date">{% block dateline %}<a href="{{ dateline_href or '/' }}">{{ long_date(dateline_day) }}</a>{% endblock %}</div>
       <div class="tools">
         <div class="dropdown dropdown-end">
