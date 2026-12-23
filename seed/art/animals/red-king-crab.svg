@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#e4553a"/></linearGradient>
+<radialGradient id="sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e0503a"/><stop offset=".6" stop-color="#c23426"/><stop offset="1" stop-color="#8c201a"/></radialGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fa744a"/><stop offset="1" stop-color="#cc3c28"/></linearGradient>
+<path id="lb" d="M306 299L387 327Q398 332 395 340L377 353L298 321ZM395 336L415 417L393 423L369 344ZM412 414Q441 446 453 490Q417 462 395 426Z"/>
+<path id="lm" d="M309 266L402 242Q416 246 413 254L408 270L315 290ZM413 245L471 293L457 311L397 267ZM474 299Q495 338 491 382Q466 348 454 307Z"/>
+<path id="lf" d="M299 239L387 176Q401 176 404 188L403 200L311 257ZM398 175L455 193L449 215L392 201ZM444 199Q462 165 492 140Q486 182 462 209Z"/>
+<g id="sp">
+<path d="M323 222L324 199L338 212ZM354 200L356 177L369 190ZM419 182L434 165L435 188Z"/>
+<path d="M334 261L341 239L350 255ZM366 252L375 230L382 246ZM436 264L458 253L449 276Z"/>
+<path d="M338 311L355 294L354 317ZM366 320L385 305L380 326ZM399 356L423 363L404 373ZM407 389L431 397L413 406Z"/>
+</g>
+<g id="jt">
+<circle cx="394" cy="189" r="13"/><circle cx="450" cy="204" r="11"/>
+<circle cx="405" cy="256" r="13"/><circle cx="464" cy="302" r="11"/>
+<circle cx="383" cy="340" r="13"/><circle cx="404" cy="419" r="11"/>
+</g>
+<g id="hand">
+<path fill="url(#cl)" d="M-15 4C-32-8-37-34-30-55C-30-80-22-98-4-109Q-12-85-7-66Q0-60 6-70Q10-87 0-108C24-98 36-74 33-48C32-22 24-4 13 5Q0 10-15 4Z"/>
+<path fill="#f08a5a" d="M-22-48Q-18-64-8-58Q-14-46-20-34Q-25-38-22-48ZM15-55l15-9-5 17zM22-32l17-4-11 15z"/>
+</g>
+<path id="tips" d="M-27-78Q-21-98-4-109Q-12-93-10-77Q-18-83-27-78ZM0-108Q21-99 29-77Q18-84 8-76Q10-92 0-108Z"/>
+</defs>
+<g id="legs-back" fill="url(#leg)"><use href="#lb"/><use href="#lb" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="legs-middle" fill="url(#leg)"><use href="#lm"/><use href="#lm" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="legs-front" fill="url(#leg)"><use href="#lf"/><use href="#lf" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leg-joints" fill="#ebc08f"><use href="#jt"/><use href="#jt" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leg-spines" fill="#d84c2e"><use href="#sp"/><use href="#sp" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="claw-left">
+<path fill="url(#cl)" d="M218 236L164 190Q154 176 166 166Q178 158 188 170L236 212Z"/>
+<circle cx="173" cy="176" r="15" fill="#ebc08f"/>
+<use href="#hand" transform="translate(172 167) rotate(17) scale(-.93 .93)"/>
+</g>
+<g id="claw-right">
+<path fill="url(#cl)" d="M280 212L336 160Q352 148 366 162Q376 176 364 188L302 240Z"/>
+<circle cx="349" cy="172" r="20" fill="#ebc08f"/>
+<use href="#hand" transform="translate(347 161) rotate(-17) scale(1.3)"/>
+</g>
+<g id="claw-tips" fill="#3b1a17">
+<use href="#tips" transform="translate(172 167) rotate(17) scale(-.93 .93)"/>
+<use href="#tips" transform="translate(347 161) rotate(-17) scale(1.3)"/>
+</g>
+<g id="antennae" fill="none" stroke="#a62b1f" stroke-width="6" stroke-linecap="round"><path d="M245 192Q238 162 222 146M267 192Q274 162 290 146"/></g>
+<g id="eyes" fill="#1a1214">
+<ellipse cx="231" cy="196" rx="9" ry="12" transform="rotate(-25 231 196)"/>
+<ellipse cx="281" cy="196" rx="9" ry="12" transform="rotate(25 281 196)"/>
+<circle cx="229" cy="192" r="3" fill="#fff"/><circle cx="279" cy="192" r="3" fill="#fff"/>
+</g>
+<g id="shell">
+<path fill="url(#sh)" d="M256 190C266 200 280 200 294 206C314 216 325 240 324 265C325 298 312 322 292 332Q274 342 256 338Q238 342 220 332C200 322 187 298 188 265C187 240 198 216 218 206C232 200 246 200 256 190Z"/>
+</g>
+<g id="shell-grooves" fill="none" stroke="#6e1a16" stroke-width="8" stroke-linecap="round">
+<path d="M222 219Q233 232 228 244M290 219Q279 232 284 244M201 268Q214 274 219 286M311 268Q298 274 293 286"/>
+</g>
+<g id="shell-spines" fill="#ffbe86" stroke="#ffbe86" stroke-width="3" stroke-linejoin="round">
+<path d="M243 208L256 165L269 208Q256 216 243 208Z"/>
+<path d="M213 221L194 201L227 208ZM196 248L172 235L201 232ZM192 280L167 278L190 264ZM200 312L178 322L191 297ZM229 336L218 357L214 327Z"/>
+<path d="M299 221L318 201L285 208ZM316 248L340 235L311 232ZM320 280L345 278L322 264ZM312 312L334 322L321 297ZM283 336L294 357L298 327Z"/>
+<path d="M246 248L256 226L266 248Q256 254 246 248ZM205 260L213 240L224 258Q215 265 205 260ZM288 258L299 240L307 260Q297 265 288 258ZM246 310L256 289L266 310Q256 316 246 310ZM220 301L228 282L238 299Q229 306 220 301ZM274 299L284 282L292 301Q283 306 274 299Z"/>
+</g>
+</svg>

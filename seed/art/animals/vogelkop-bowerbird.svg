@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67E4A"/><stop offset="1" stop-color="#85623A"/></linearGradient>
+<linearGradient id="gIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33220F"/><stop offset="1" stop-color="#513823"/></linearGradient>
+<linearGradient id="gRoof" gradientUnits="userSpaceOnUse" x1="90" y1="60" x2="430" y2="400"><stop offset="0" stop-color="#A98050"/><stop offset="1" stop-color="#916B3D"/></linearGradient>
+<linearGradient id="sL" gradientUnits="userSpaceOnUse" x1="90" y1="60" x2="430" y2="400"><stop offset="0" stop-color="#FBE0AC"/><stop offset="1" stop-color="#F0CE96"/></linearGradient>
+<linearGradient id="sM" gradientUnits="userSpaceOnUse" x1="90" y1="60" x2="430" y2="400"><stop offset="0" stop-color="#E6BC7A"/><stop offset="1" stop-color="#D6A968"/></linearGradient>
+<linearGradient id="sD" gradientUnits="userSpaceOnUse" x1="90" y1="60" x2="430" y2="400"><stop offset="0" stop-color="#BA8E56"/><stop offset="1" stop-color="#A67D4A"/></linearGradient>
+<clipPath id="wall"><path d="M282 200H440C456 260 466 320 470 390H282Z"/></clipPath>
+<radialGradient id="glow"><stop offset="0" stop-color="#FBE9C4" stop-opacity=".85"/><stop offset=".65" stop-color="#FBE9C4" stop-opacity=".7"/><stop offset="1" stop-color="#FBE9C4" stop-opacity="0"/></radialGradient>
+<radialGradient id="fA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF8154"/><stop offset="1" stop-color="#E4572E"/></radialGradient>
+<radialGradient id="fB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFAA85"/><stop offset="1" stop-color="#F57A50"/></radialGradient>
+<linearGradient id="bA" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#36B29B"/><stop offset="1" stop-color="#1F8A78"/></linearGradient>
+<linearGradient id="bB" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#72DEC7"/><stop offset="1" stop-color="#3DB8A2"/></linearGradient>
+<linearGradient id="gUp" gradientUnits="userSpaceOnUse" x1="345" y1="300" x2="450" y2="450"><stop offset="0" stop-color="#806A43"/><stop offset="1" stop-color="#6E5A3A"/></linearGradient>
+<linearGradient id="gUn" gradientUnits="userSpaceOnUse" x1="340" y1="350" x2="410" y2="450"><stop offset="0" stop-color="#A88D5E"/><stop offset="1" stop-color="#A58959"/></linearGradient>
+<linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="370" y1="362" x2="440" y2="425"><stop offset="0" stop-color="#5F4C2D"/><stop offset="1" stop-color="#493920"/></linearGradient>
+<g id="petals"><circle cx="0" cy="-12" r="11"/><circle cx="11.5" cy="-3.7" r="11"/><circle cx="7" cy="9.7" r="11"/><circle cx="-7" cy="9.7" r="11"/><circle cx="-11.5" cy="-3.7" r="11"/></g>
+<path id="case" d="M-24 3C-23-10-10-17 4-16C16-15 24-7 27 5C18 14 4 17-8 15C-18 14-24 10-24 3Z"/>
+<ellipse id="shine" cx="-4" cy="-6" rx="13" ry="6.5" fill="#E2FAF0" transform="rotate(-10)"/>
+</defs>
+
+<g id="ground"/>
+
+<g id="bower-back">
+<path fill="url(#gBack)" d="M30 392C44 236 130 50 252 48C374 50 460 236 474 392Z"/>
+<g fill="none" stroke="url(#sD)" stroke-width="14" stroke-linecap="round">
+<path d="M128 104L98 134M92 158L64 196M66 214L42 252M50 270L32 316M40 330L28 372"/>
+<path d="M376 104L408 136M412 158L440 194M438 214L462 254M454 270L474 318M464 330L478 368"/>
+</g>
+</g>
+
+<g id="bower-interior">
+<path fill="url(#gIn)" d="M54 394V300C54 240 104 203 169 203C234 203 284 240 284 300V394C210 402 130 402 54 394Z"/>
+</g>
+
+<g id="bower-roof">
+<path fill="url(#gRoof)" fill-rule="evenodd" d="M34 392C48 236 134 52 252 50C370 52 456 236 470 392L276 392V308C276 245 230 213 169 213C108 213 62 245 62 308V392Z"/>
+</g>
+
+<g id="bower-sticks" fill="none" stroke-width="15" stroke-linecap="round">
+<!-- lower row -->
+<g stroke="url(#sD)"><path d="M73 250Q52 310 46 390M310 250Q318 320 320 388M349 250Q362 320 366 390M388 250Q406 320 412 392M427 250Q450 320 456 390"/></g>
+<g stroke="url(#sM)"><path d="M57 256Q36 320 30 396M330 250Q340 320 343 398M408 250Q428 320 434 398M104 238Q74 268 68 318M258 252Q276 290 278 390"/></g>
+<g stroke="url(#sL)"><path d="M84 256Q62 310 58 398M291 250Q298 320 296 397M369 250Q384 320 389 398M446 250Q470 320 476 397"/></g>
+<!-- middle row, ends fringe the arch -->
+<g stroke="url(#sD)"><path d="M132 132Q96 190 75 270M183 136Q166 180 159 222M235 130Q230 180 229 226M280 136Q290 210 292 282M331 130Q356 200 367 270M369 130Q408 190 424 270"/></g>
+<g stroke="url(#sM)"><path d="M114 135Q66 200 46 282M166 130Q142 180 132 236M217 136Q208 180 205 216M266 130Q272 190 272 266M314 136Q336 210 343 286M390 135Q440 200 460 282"/></g>
+<g stroke="url(#sL)"><path d="M148 138Q118 190 103 256M201 130Q188 170 182 229M252 136Q253 190 251 246M296 130Q312 200 317 272M349 136Q382 210 394 284"/></g>
+<!-- top row -->
+<g stroke="url(#sD)"><path d="M218 54Q156 88 126 160M245 54Q226 110 221 178M266 50Q304 94 316 158M298 58Q382 86 414 174"/></g>
+<g stroke="url(#sM)"><path d="M206 58Q122 86 90 174M238 50Q200 94 189 158M259 54Q278 110 283 178M286 54Q348 88 378 160"/></g>
+<g stroke="url(#sL)"><path d="M230 54Q178 98 158 176M252 48Q252 100 252 160M274 54Q326 98 346 176"/></g>
+<!-- stray twigs, set at an angle -->
+<g stroke="url(#sD)" stroke-width="12"><path d="M150 112L112 172M322 84L372 130M398 196L444 236M300 180L330 236"/></g>
+<g stroke="url(#sL)" stroke-width="12"><path d="M106 178L70 232M186 92L166 142M392 150L420 198M272 176L290 232M142 216L154 240M216 206L212 236M244 228L262 262"/></g>
+<g clip-path="url(#wall)"><ellipse cx="376" cy="344" rx="112" ry="98" fill="url(#glow)"/></g>
+</g>
+
+<g id="pile-flowers">
+<path fill="#B5401F" d="M34 462C36 424 66 392 88 390C112 392 140 424 142 462C120 474 56 474 34 462Z"/>
+<g fill="url(#fA)"><use href="#petals" x="88" y="400"/></g>
+<g fill="url(#fB)"><use href="#petals" x="66" y="426"/></g>
+<g fill="url(#fA)"><use href="#petals" x="110" y="427"/><use href="#petals" x="46" y="456"/></g>
+<g fill="url(#fB)"><use href="#petals" x="130" y="456"/><use href="#petals" x="88" y="457"/></g>
+<g fill="#FFE2A0"><circle cx="88" cy="400" r="7.5"/><circle cx="66" cy="426" r="7.5"/><circle cx="110" cy="427" r="7.5"/><circle cx="46" cy="456" r="7.5"/><circle cx="130" cy="456" r="7.5"/><circle cx="88" cy="457" r="7.5"/></g>
+</g>
+
+<g id="pile-beetles">
+<path fill="#0F4D42" d="M176 462C184 430 212 400 234 398C258 400 286 430 294 462C270 476 200 476 176 462Z"/>
+<g transform="translate(234 407) rotate(-8)"><use href="#case" fill="url(#bB)"/><use href="#shine"/></g>
+<g transform="translate(209 431) rotate(-14)"><use href="#case" fill="url(#bA)"/><use href="#shine"/></g>
+<g transform="translate(259 432) rotate(12)"><use href="#case" fill="url(#bA)"/><use href="#shine"/></g>
+<g transform="translate(190 458) rotate(-6)"><use href="#case" fill="url(#bB)"/><use href="#shine"/></g>
+<g transform="translate(281 459) rotate(8)"><use href="#case" fill="url(#bB)"/><use href="#shine"/></g>
+<g transform="translate(235 461)"><use href="#case" fill="url(#bA)"/><use href="#shine"/></g>
+</g>
+
+<g id="bird-tail">
+<path fill="url(#gUp)" d="M412 368C440 392 464 416 489 442Q492 445 489 448L473 467Q470 470 467 468C448 456 430 450 402 446Z"/>
+</g>
+
+<g id="bird-legs" fill="none" stroke="#2E2620" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M380 436L367 480M343 485Q356 478 367 480L374 485"/>
+<path d="M412 436L423 480M400 485Q412 478 423 480L431 485"/>
+</g>
+
+<g id="bird-body">
+<path fill="url(#gUp)" d="M334 336C336 348 339 356 337 372C335 398 345 420 364 435C371 441 374 450 382 451C388 452 392 449 397 449C403 449 407 454 414 452C424 449 432 444 440 436C452 428 452 418 446 408C436 392 428 380 416 370C400 357 383 346 381 326L350 320Z"/>
+<path fill="url(#gUn)" d="M336 338C338 350 339 358 337 372C335 398 345 420 364 435C371 441 374 450 382 451C388 452 392 449 397 449C403 449 407 454 414 452C420 450 426 447 431 443C404 436 380 416 370 392C364 374 362 352 352 338Z"/>
+</g>
+
+<g id="bird-wing">
+<path fill="url(#gWing)" d="M374 361C400 358 432 386 450 424C422 428 386 416 371 392C363 379 363 365 374 361Z"/>
+</g>
+
+<g id="bird-head">
+<path fill="url(#gUp)" d="M333 318C336 305 346 299 357 299C372 300 381 312 382 327C383 338 380 350 370 352C356 353 342 349 336 341C333 335 332 326 333 318Z"/>
+<path fill="#A88D5E" d="M334 329C342 330 350 335 354 342C357 348 358 354 359 360L338 362C339 352 334 342 334 329Z"/>
+</g>
+
+<g id="bird-bill">
+<path fill="#2E2620" d="M338 311C325 311 313 319 308 334C318 329 328 331 338 330Q342 320 338 311Z"/>
+</g>
+
+<g id="bird-eye">
+<circle cx="354" cy="318" r="10.5" fill="#B59A6A"/>
+<circle cx="354" cy="318" r="7" fill="#2E2620"/>
+<circle cx="351.500" cy="315.500" r="2.300" fill="#F4E8D0"/>
+</g>
+</svg>

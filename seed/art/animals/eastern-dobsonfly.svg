@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="215" y1="250" x2="300" y2="490">
+      <stop offset="0" stop-color="#E0D2B2"/><stop offset=".6" stop-color="#D3C4A3"/><stop offset="1" stop-color="#BDAE92"/>
+    </linearGradient>
+    <linearGradient id="gHind" gradientUnits="userSpaceOnUse" x1="256" y1="260" x2="256" y2="486">
+      <stop offset="0" stop-color="#8E7C62"/><stop offset="1" stop-color="#6F5E48"/>
+    </linearGradient>
+    <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="225" y1="155" x2="285" y2="208">
+      <stop offset="0" stop-color="#CFA26C"/><stop offset="1" stop-color="#A07B50"/>
+    </linearGradient>
+    <linearGradient id="gPro" gradientUnits="userSpaceOnUse" x1="228" y1="198" x2="286" y2="252">
+      <stop offset="0" stop-color="#A98356"/><stop offset="1" stop-color="#7A5A38"/>
+    </linearGradient>
+    <linearGradient id="gJaw" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="256" y2="168">
+      <stop offset="0" stop-color="#55301A"/><stop offset="1" stop-color="#7A4827"/>
+    </linearGradient>
+    <radialGradient id="gEye" cx=".35" cy=".3" r=".7">
+      <stop offset="0" stop-color="#54473A"/><stop offset=".5" stop-color="#1F1914"/>
+    </radialGradient>
+  </defs>
+
+  <g id="legs">
+    <g id="legsR" fill="none" stroke="#4A3826" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M272 224 Q312 212 340 188" stroke-width="14"/>
+      <path d="M340 188 Q364 160 388 150 L412 150" stroke-width="12"/>
+      <path d="M272 260 Q314 246 356 252" stroke-width="14"/>
+      <path d="M356 252 Q394 262 420 286 L444 292" stroke-width="12"/>
+      <path d="M272 276 Q316 288 346 314" stroke-width="14"/>
+      <path d="M346 314 Q372 346 384 384 L402 404" stroke-width="12"/>
+    </g>
+    <use xlink:href="#legsR" href="#legsR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="abdomen">
+    <ellipse cx="256" cy="264" rx="30" ry="26" fill="#694C2E"/>
+    <path d="M234 270 L278 270 C284 330 278 400 256 430 C234 400 228 330 234 270Z" fill="#7B5D3C"/>
+  </g>
+
+  <g id="hind-wings">
+    <path id="hindR" d="M256 258 C276 256 284 290 288 320 C296 350 306 376 306 408 C306 448 288 484 266 486 C258 486 255 476 255 460Z" fill="url(#gHind)"/>
+    <use xlink:href="#hindR" href="#hindR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="front-wings">
+    <path d="M256 243 C272 240 282 256 285 285 C289 325 303 360 303 402 C303 446 290 484 273 492 C264 486 258 462 256 428Z" fill="url(#gWing)"/>
+    <path d="M256 243 C240 240 230 256 227 285 C223 325 209 360 209 402 C209 446 222 484 239 492 C248 486 254 462 256 428Z" fill="url(#gWing)"/>
+  </g>
+
+  <g id="wing-veins">
+    <g id="veinsR" fill="none" stroke="#5A4938" stroke-linecap="round">
+      <path d="M256 250 L256 430" stroke-width="4.5"/>
+      <path d="M265 250 C269 290 278 340 279.500 390 C280 425 279 455 275 480" stroke-width="6.5"/>
+      <path d="M279 258 C286 318 301 358 301 402 C301 440 291 468 281 482" stroke-width="4.5"/>
+      <path d="M256 306 L272 301 M256 360 L278 355 M256 414 L279 409 M276 330 L291 325 M280 380 L299 375 M280 430 L298 426" stroke-width="4.5"/>
+    </g>
+    <use xlink:href="#veinsR" href="#veinsR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="wing-spots">
+    <g id="spotsR" fill="#FBF7EC">
+      <circle cx="266" cy="332" r="5.5"/>
+      <circle cx="267.500" cy="385" r="6.5"/>
+      <circle cx="268.500" cy="433" r="5.5"/>
+      <circle cx="288" cy="352" r="5.8"/>
+      <circle cx="290.500" cy="403" r="6.5"/>
+    </g>
+    <use xlink:href="#spotsR" href="#spotsR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="pronotum">
+    <path d="M234 194 L278 194 C285 206 286 236 281 246 C274 255 238 255 231 246 C226 236 227 206 234 194Z" fill="url(#gPro)"/>
+  </g>
+
+  <g id="antennae">
+    <path id="antR" d="M286 168 C304 142 322 92 362 50" fill="none" stroke="#3A2A1B" stroke-width="4.7" stroke-linecap="round"/>
+    <use xlink:href="#antR" href="#antR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="jaws">
+    <path id="jawR" d="M289 172 C314 112 284 62 226 20 C273 66 299 116 270 172Z" fill="url(#gJaw)"/>
+    <use xlink:href="#jawR" href="#jawR" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="head">
+    <path d="M232 160 C246 155 266 155 280 160 C292 163 296 174 294 186 C290 198 276 204 256 204 C236 204 222 198 218 186 C216 174 220 163 232 160Z" fill="url(#gHead)"/>
+  </g>
+
+  <g id="eyes">
+    <circle cx="224" cy="179" r="9" fill="url(#gEye)"/>
+    <circle cx="288" cy="179" r="9" fill="url(#gEye)"/>
+  </g>
+</svg>

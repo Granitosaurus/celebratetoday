@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="270" y1="100" x2="490" y2="230"><stop offset="0" stop-color="#F0DD92"/><stop offset=".3" stop-color="#E8F0DA"/><stop offset="1" stop-color="#DAECEC"/></linearGradient>
+<linearGradient id="th" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBFF85"/><stop offset=".55" stop-color="#96E650"/><stop offset="1" stop-color="#6CC23C"/></linearGradient>
+<linearGradient id="ab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9AEAFF"/><stop offset=".5" stop-color="#55CBFF"/><stop offset="1" stop-color="#35B0F8"/></linearGradient>
+<radialGradient id="ey" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#CFC768"/><stop offset=".6" stop-color="#99923F"/><stop offset="1" stop-color="#706B30"/></radialGradient>
+<linearGradient id="fc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8FFA0"/><stop offset="1" stop-color="#D8EA52"/></linearGradient>
+</defs>
+<g id="hindwings" transform="translate(0 10)">
+<path id="hw" fill="url(#wg)" d="M270 154C304 159 340 167 386 169C434 171 482 180 490 199C496 218 472 230 440 234C390 241 332 238 302 221C283 209 272 190 266 176Z"/>
+<use href="#hw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewings" transform="translate(0 10)">
+<path id="fw" fill="url(#wg)" d="M270 128C316 112 408 99 460 101C485 102 496 116 488 130C475 150 424 157 376 157C332 157 296 151 270 148Z"/>
+<use href="#fw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-veins" transform="translate(0 10)" fill="none" stroke="#AC8C36" stroke-linecap="round">
+<g id="vr">
+<path stroke-width="7" d="M274 130C316 115 408 102 460 104C478 105 488 111 489 119M276 157C306 162 342 170 386 172C434 174 476 182 488 196"/>
+<path stroke-width="3" stroke="#BCA55C" d="M280 140C340 133 410 129 476 130M280 169C340 188 410 196 478 208"/>
+<path stroke-width="3" stroke="#BCA55C" d="M488 130C475 150 424 157 376 157C332 157 296 151 274 148M490 199C496 218 472 230 440 234C390 241 332 238 302 221C285 210 275 193 269 179"/>
+</g>
+<use href="#vr" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-marks" transform="translate(0 10)" stroke="#9C6210" stroke-width="14" stroke-linecap="round">
+<path d="M434 109L461 110M434 180L461 184M78 109L51 110M78 180L51 184"/>
+</g>
+<g id="legs" transform="translate(0 10)" fill="none" stroke="#8A7A48" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M234 134L209 124L203 112M278 134L303 124L309 112"/>
+</g>
+<g id="abdomen" transform="translate(0 10)">
+<path fill="url(#ab)" d="M240 180C238 196 240 204 242 214C240 250 238 290 239 330C240 362 237 380 239 392C241 408 248 413 256 413C264 413 271 408 273 392C275 380 272 362 273 330C274 290 272 250 270 214C272 204 274 196 272 180Z"/>
+</g>
+<g id="abdomen-stripe" transform="translate(0 10)">
+<path fill="#2B2A33" d="M251 183C251 230 251 280 249 330C248 360 243 376 244 394C245 407 250 412 256 412C262 412 267 407 268 394C269 376 264 360 263 330C261 280 261 230 261 183Z"/>
+</g>
+<g id="tail-appendages" transform="translate(0 10)" fill="#2B2A33">
+<path d="M246 402C240 412 240 422 244 428C251 424 255 416 255 406ZM266 402C272 412 272 422 268 428C261 424 257 416 257 406Z"/>
+</g>
+<g id="thorax" transform="translate(0 10)">
+<path fill="url(#th)" d="M256 110C277 110 289 123 290 143C291 167 281 189 268 192C262 194 250 194 244 192C231 189 221 167 222 143C223 123 235 110 256 110Z"/>
+</g>
+<g id="head" transform="translate(0 10)">
+<path fill="url(#fc)" d="M256 56C281 56 295 71 297 92C299 114 280 122 256 122C232 122 213 114 215 92C217 71 231 56 256 56Z"/>
+</g>
+<g id="eyes" transform="translate(0 10)">
+<path fill="url(#ey)" d="M256 102C248 91 216 89 216 108C216 122 230 129 242 126C251 124 256 118 256 112Z"/>
+<path fill="url(#ey)" d="M256 102C264 91 296 89 296 108C296 122 282 129 270 126C261 124 256 118 256 112Z"/>
+<path stroke="#48441F" stroke-width="3.5" stroke-linecap="round" d="M256 101V116"/>
+<ellipse cx="232" cy="102" rx="7" ry="4.5" fill="#FBF8D0"/>
+<ellipse cx="273" cy="102" rx="5.5" ry="4" fill="#ECE8B0"/>
+</g>
+<g id="face-bullseye" transform="translate(0 10)">
+<path fill="none" stroke="#2596F5" stroke-width="10" stroke-linecap="round" d="M237 78C238 60 274 60 275 78"/>
+<circle cx="256" cy="81" r="10" fill="#24222C"/>
+</g>
+</svg>

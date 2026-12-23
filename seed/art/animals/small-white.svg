@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="40" y1="90" x2="300" y2="330">
+<stop offset="0" stop-color="#FFFDF2"/><stop offset="1" stop-color="#F3EDCB"/>
+</linearGradient>
+<linearGradient id="hw" gradientUnits="userSpaceOnUse" x1="100" y1="250" x2="330" y2="430">
+<stop offset="0" stop-color="#F6F0CF"/><stop offset="1" stop-color="#E4DAA2"/>
+</linearGradient>
+<radialGradient id="dust" gradientUnits="userSpaceOnUse" cx="256" cy="250" r="90">
+<stop offset="0" stop-color="#8F8E84"/><stop offset=".45" stop-color="#B9B8AE" stop-opacity=".8"/><stop offset="1" stop-color="#B9B8AE" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#77746D"/><stop offset="1" stop-color="#3E3C39"/>
+</linearGradient>
+</defs>
+<g id="hindwings">
+<path id="hl" fill="url(#hw)" d="M250 260C205 250 140 255 112 285C88 312 98 362 130 395C160 428 205 438 230 412C248 390 254 330 256 285Z"/>
+<use href="#hl" transform="matrix(-1 0 0 1 512 0)"/>
+<g fill="none" stroke="#B5AC7C" stroke-width="7" stroke-linecap="round">
+<path id="he" d="M108 293C93 320 102 363 132 395C160 426 202 436 228 413"/>
+<use href="#he" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+</g>
+<g id="hindwing-marks" fill="#4A4A4C">
+<ellipse cx="145" cy="293" rx="19" ry="15" transform="rotate(-15 145 293)"/>
+<ellipse cx="367" cy="293" rx="19" ry="15" transform="rotate(15 367 293)"/>
+</g>
+<g id="forewings">
+<path id="fl" fill="url(#fw)" d="M252 228C215 170 130 112 46 101C27 99 18 111 22 130C33 185 58 245 92 270C130 295 205 275 254 262Z"/>
+<use href="#fl" transform="matrix(-1 0 0 1 512 0)"/>
+<g fill="none" stroke="#A9A48F" stroke-width="6" stroke-linecap="round">
+<path id="fe" d="M24 136C35 188 59 245 92 270C128 294 195 279 248 264"/>
+<use href="#fe" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+</g>
+<g id="wing-base-dusting" fill="url(#dust)">
+<path d="M252 228C225 190 190 165 170 160C175 210 185 250 195 275C215 272 235 267 254 262Z"/>
+<path d="M260 228C287 190 322 165 342 160C337 210 327 250 317 275C297 272 277 267 258 262Z"/>
+</g>
+<g id="wing-veins" fill="none" stroke="#A9A48F" stroke-width="3" stroke-linecap="round" opacity=".5">
+<path id="v" d="M240 245C190 215 140 180 90 150M240 250C185 240 130 225 75 205M238 256C200 260 150 262 110 258M240 285C205 300 165 320 130 340M240 292C215 325 195 360 170 390"/>
+<use href="#v" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewing-tips" fill="#525255">
+<path id="tl" d="M128 125C100 110 72 103 46 101C27 99 18 111 22 130C24 142 26 150 29 159C40 156 39 145 50 143C60 141 63 133 75 133C89 132 94 124 106 125C115 126 121 127 128 125Z"/>
+<use href="#tl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewing-spots" fill="#4A4A4C">
+<circle cx="112" cy="168" r="19"/><circle cx="118" cy="230" r="19"/>
+<circle cx="400" cy="168" r="19"/><circle cx="394" cy="230" r="19"/>
+</g>
+<g id="antennae" fill="none" stroke="#55534F" stroke-width="8" stroke-linecap="round">
+<path d="M246 190C232 150 215 120 194 96"/><path d="M266 190C280 150 297 120 318 96"/>
+<g fill="#4A4A4C" stroke="none"><ellipse cx="192" cy="93" rx="10" ry="16" transform="rotate(-40 192 93)"/><ellipse cx="320" cy="93" rx="10" ry="16" transform="rotate(40 320 93)"/></g>
+</g>
+<g id="abdomen">
+<path fill="url(#bd)" d="M256 262C273 262 275 300 272 335C269 365 263 382 256 382C249 382 243 365 240 335C237 300 239 262 256 262Z"/>
+</g>
+<g id="thorax">
+<ellipse cx="256" cy="244" rx="22" ry="36" fill="url(#bd)"/>
+<ellipse cx="251" cy="238" rx="10" ry="23" fill="#C9C7BC" opacity=".55"/>
+</g>
+<g id="head">
+<circle cx="256" cy="200" r="19" fill="url(#bd)"/>
+<circle cx="241" cy="196" r="8" fill="#38372F"/><circle cx="271" cy="196" r="8" fill="#38372F"/>
+<circle cx="239" cy="193" r="2.5" fill="#fff"/><circle cx="269" cy="193" r="2.5" fill="#fff"/>
+</g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="body" d="M256,50.5 C240,42 223,38.5 204,38.5 C181,38.5 159,43 140.500,52 C119,63 101,78 90.500,96.500 C77,116 69,138 69,162 C69,187 74,210 84.500,231 C96,253 113,271 134,283 C155,296 179,303.500 204,303.500 C230,303.500 255,296 275,285 C285,280 296,277 308,277 C320,277 331,279 341.500,285 C352,291 361,299 367,309 C375,319 379,331 379,343 C379,356 377,369 373,381 C367,395 359,406 349,414 C337,425 323,431 308,432 L308,462 C329,462 351,459 371,452 C392,442 410,428 423,409 C438,390 445,368 445,343 C445,318 440,294 429,273 C416,251 399,233 378.500,221 C357,208 333,201 308,201 C283,201 258,210 237,220 C227,226 216,228.500 204,228.500 C192,228.500 180,226 170,221 C159,215 150,207 143,197 C135,187 131,175 131,162 C131,149 133,135 137,123.500 C144,110 152,100 163.500,92 C176,82 190,77.500 204,77.500 C217,77.500 229,79 240,85 Z"/>
+  <clipPath id="clip"><use href="#body"/></clipPath>
+  <path id="band" d="M-27,-46 Q10,0 -16,46 L16,46 Q-10,0 27,-46 Z"/>
+  <path id="edge" d="M-27,-46 Q10,0 -16,46 M16,46 Q-10,0 27,-46" fill="none"/>
+  <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="440" y2="470">
+    <stop offset="0" stop-color="#F8DDBA"/><stop offset="1" stop-color="#E9BC8C"/>
+  </linearGradient>
+  <linearGradient id="head" gradientUnits="userSpaceOnUse" x1="10" y1="-34" x2="50" y2="34">
+    <stop offset="0" stop-color="#DA8546"/><stop offset="1" stop-color="#B75F2C"/>
+  </linearGradient>
+  <linearGradient id="neck" gradientUnits="userSpaceOnUse" x1="-34" y1="0" x2="12" y2="0">
+    <stop offset="0" stop-color="#D98F55" stop-opacity="0"/><stop offset="1" stop-color="#C87239"/>
+  </linearGradient>
+</defs>
+
+<g id="shadow"/>
+
+<g id="tail-tip" transform="translate(-15.4 -15.3) scale(1.06)">
+  <path fill="#8C7A62" d="M330,429 C312,433 298,434 284,432 C258,429 232,423 203,414 C224,431 250,448 278,455 C295,461 310,463 330,461 Z"/>
+</g>
+
+<g id="body-base" transform="translate(-15.4 -15.3) scale(1.06)">
+  <use href="#body" fill="url(#base)"/>
+</g>
+
+<g id="body-shading" transform="translate(-15.4 -15.3) scale(1.06)">
+  <g clip-path="url(#clip)" fill="none" stroke-linecap="round">
+    <use href="#body" stroke="#B9784A" stroke-width="16" opacity="0.35"/>
+    <path d="M240,62 C160,30 90,90 100,165 C108,240 175,285 256,250 C345,205 420,265 410,350 C402,420 350,450 300,445" stroke="#FFF0DA" stroke-width="20" opacity="0.4"/>
+  </g>
+</g>
+
+<g id="bands" transform="translate(-15.4 -15.3) scale(1.06)">
+  <g clip-path="url(#clip)" fill="#B4683A">
+    <use href="#band" transform="translate(202.2 58) rotate(-1) scale(.8 .6)"/>
+    <use href="#band" transform="translate(134.4 84.7) rotate(-42) scale(.9 .72)"/>
+    <use href="#band" transform="translate(100.4 152.9) rotate(-85) scale(.95 .83)"/>
+    <use href="#band" transform="translate(124.3 228.8) rotate(230) scale(1 .93)"/>
+    <use href="#band" transform="translate(194.9 265.6) rotate(185)"/>
+    <use href="#band" transform="translate(275.9 244.1) rotate(-18)"/>
+    <use href="#band" transform="translate(356.8 251.2) rotate(28)"/>
+    <use href="#band" transform="translate(408 314.3) rotate(74) scale(1 .92)"/>
+    <use href="#band" transform="translate(399 393.4) rotate(119) scale(.92 .8)"/>
+    <use href="#band" transform="translate(342 441.3) rotate(161) scale(.78 .62)"/>
+  </g>
+</g>
+
+<g id="band-edges" transform="translate(-15.4 -15.3) scale(1.06)">
+  <g clip-path="url(#clip)" stroke="#5E2F1B" stroke-width="9">
+    <use href="#edge" transform="translate(202.2 58) rotate(-1) scale(.8 .6)"/>
+    <use href="#edge" transform="translate(134.4 84.7) rotate(-42) scale(.9 .72)"/>
+    <use href="#edge" transform="translate(100.4 152.9) rotate(-85) scale(.95 .83)"/>
+    <use href="#edge" transform="translate(124.3 228.8) rotate(230) scale(1 .93)"/>
+    <use href="#edge" transform="translate(194.9 265.6) rotate(185)"/>
+    <use href="#edge" transform="translate(275.9 244.1) rotate(-18)"/>
+    <use href="#edge" transform="translate(356.8 251.2) rotate(28)"/>
+    <use href="#edge" transform="translate(408 314.3) rotate(74) scale(1 .92)"/>
+    <use href="#edge" transform="translate(399 393.4) rotate(119) scale(.92 .8)"/>
+    <use href="#edge" transform="translate(342 441.3) rotate(161) scale(.78 .62)"/>
+  </g>
+</g>
+
+<g id="neck" transform="translate(-15.4 -15.3) scale(1.06)">
+  <path transform="translate(248 67.7) rotate(25)" fill="url(#neck)" d="M-30,-17 Q-12,-19 8,-19 L8,19 Q-12,18 -30,17 Z"/>
+</g>
+
+<g id="head" transform="translate(-15.4 -15.3) scale(1.06)">
+  <path transform="translate(248 67.7) rotate(25)" fill="url(#head)" d="M-5,-18 C6,-19 8,-33 24,-33 C40,-33 58,-22 71,-13 Q79,-7 79,0 Q79,7 71,13 C58,22 40,33 24,33 C8,33 6,19 -5,18 Z"/>
+</g>
+
+<g id="head-highlight" transform="translate(-15.4 -15.3) scale(1.06)">
+  <ellipse transform="translate(248 67.7) rotate(25)" cx="34" cy="-7" rx="26" ry="11" fill="#F0A868" opacity="0.5"/>
+</g>
+
+<g id="eyes" transform="translate(-15.4 -15.3) scale(1.06)">
+  <g transform="translate(248 67.7) rotate(25)" fill="#F2B23F">
+    <ellipse cx="47" cy="-21" rx="10" ry="8" transform="rotate(30 47 -21)"/>
+    <ellipse cx="47" cy="21" rx="10" ry="8" transform="rotate(-30 47 21)"/>
+  </g>
+</g>
+
+<g id="pupils" transform="translate(-15.4 -15.3) scale(1.06)">
+  <g transform="translate(248 67.7) rotate(25)" fill="#24140D">
+    <ellipse cx="48" cy="-22" rx="6.5" ry="4" transform="rotate(30 48 -22)"/>
+    <ellipse cx="48" cy="22" rx="6.5" ry="4" transform="rotate(-30 48 22)"/>
+  </g>
+</g>
+</svg>

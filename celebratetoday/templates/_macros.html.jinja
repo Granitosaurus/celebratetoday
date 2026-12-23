@@ -29,7 +29,7 @@
 {% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false, selectable=false, show_cal=true) -%}
 <article class="event-card {{ _clipped(e, my_calendars, in_calendar) }}" id="event-{{ e.id }}">
   {% if selectable %}<input type="checkbox" class="checkbox checkbox-sm mt-1" name="sel_{{ e.id }}" value="1" form="bulk" data-sel aria-label="{{ t('Select {name}', name=e.name) }}" />{% endif %}
-  {{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-mark') }}
+  {{ event_img(e, 'flat', 'emoji-mark') }}
   <div class="min-w-0 flex-1">
     <div class="flex items-start justify-between gap-3">
       <h3><a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></h3>
@@ -60,7 +60,7 @@
   {% if kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
   {% if photo %}
   <figure class="photo {{ photo }}">
-    <div class="plate">{{ emoji_img(e.shown_emoji or e.emoji, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div>
+    <div class="plate">{{ event_img(e, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div>
   </figure>
   {% endif %}
   <div>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="190" y1="170" x2="320" y2="370">
+      <stop offset="0" stop-color="#c4c668"/><stop offset="1" stop-color="#9ba04a"/>
+    </linearGradient>
+    <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="305" y1="50" x2="380" y2="165">
+      <stop offset="0" stop-color="#cfd27a"/><stop offset="1" stop-color="#aaae55"/>
+    </linearGradient>
+    <linearGradient id="gBill" gradientUnits="userSpaceOnUse" x1="415" y1="72" x2="432" y2="122">
+      <stop offset="0" stop-color="#696b70"/><stop offset=".45" stop-color="#3e3f42"/><stop offset="1" stop-color="#2c2d30"/>
+    </linearGradient>
+    <linearGradient id="gRump" gradientUnits="userSpaceOnUse" x1="110" y1="240" x2="150" y2="300">
+      <stop offset="0" stop-color="#fa8a55"/><stop offset="1" stop-color="#e0602f"/>
+    </linearGradient>
+    <linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="60" y1="340" x2="90" y2="395">
+      <stop offset="0" stop-color="#a3ab58"/><stop offset="1" stop-color="#74803b"/>
+    </linearGradient>
+    <linearGradient id="gBlue" gradientUnits="userSpaceOnUse" x1="90" y1="50" x2="180" y2="-30">
+      <stop offset="0" stop-color="#8fb5bc"/><stop offset="1" stop-color="#5a8d98"/>
+    </linearGradient>
+    <linearGradient id="gRock" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e2e4e6"/><stop offset="1" stop-color="#cfd1d3"/>
+    </linearGradient>
+    <radialGradient id="gLore">
+      <stop offset=".7" stop-color="#8c9645"/><stop offset="1" stop-color="#8c9645" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sEdge" d="M-34 -31C10 -34 34 -19 34 0C34 19 10 34 -34 31Z"/>
+    <path id="sFill" d="M-36 -24C2 -27 22 -15 22 0C22 15 2 27 -36 24Z"/>
+    <path id="sFill2" d="M-36 -25C4 -28 24 -16 24 0C24 16 4 28 -36 25Z"/>
+    <g id="sb"><use href="#sEdge" fill="#4a5629"/><use href="#sFill2" fill="#c2c566"/></g>
+    <g id="sw"><use href="#sEdge" fill="#2f3820"/><use href="#sFill" fill="#9dab58"/></g>
+    <path id="pBody" d="M284 118C256 140 180 205 112 284C94 306 90 332 104 346C130 374 190 387 240 380C312 368 378 300 387 215C391 178 398 150 396 112Z"/>
+    <clipPath id="cBody"><use href="#pBody"/></clipPath>
+    <clipPath id="cWing"><path d="M315 176C282 169 242 197 197 247C160 288 116 326 84 359C120 359 170 347 217 328C284 301 338 262 338 212C338 190 331 179 315 176Z"/></clipPath>
+  </defs>
+
+  <g id="rock">
+    <path d="M122 492L130 470L150 452L178 435L236 442L300 431L340 444L364 468L378 492Z" fill="url(#gRock)"/>
+    <path d="M122 492L130 470L172 462L214 492Z" fill="#b4b6b8"/>
+    <path d="M300 431L340 444L364 468L378 492L276 492L322 464Z" fill="#9a9c9e"/>
+  </g>
+
+  <g id="tail">
+    <path d="M108 292L32 361Q26 367 31 373L57 403Q63 409 70 404L142 358Z" fill="url(#gTail)"/>
+  </g>
+
+  <g id="far-leg" fill="none" stroke="#55575b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M277 360L275 428" stroke-width="23"/>
+    <path d="M275 430Q296 431 311 443M275 430Q285 437 290 448M275 430Q264 434 257 444" stroke-width="17"/>
+  </g>
+
+  <g id="body"><use href="#pBody" fill="url(#gBody)"/></g>
+
+  <g id="rump-patch">
+    <path d="M168 222C150 240 132 260 112 284C100 298 95 314 96 328L140 312L196 246C194 232 184 222 168 222Z" fill="url(#gRump)"/>
+  </g>
+
+  <g id="near-leg">
+    <path d="M202 370L200 430M200 432Q222 433 236 446M200 432Q210 440 214 452M200 432Q184 436 172 447" fill="none" stroke="#36373a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M190 372L214 372L211 432L189 432Z" fill="#36373a"/>
+    <path d="M168 340C170 372 184 394 203 394C224 394 240 372 244 336Z" fill="#a5a94f"/>
+  </g>
+
+  <g id="body-scales" clip-path="url(#cBody)">
+    <g transform="translate(300 225) rotate(140)">
+      <use href="#sb" x="72" y="-84"/>
+      <use href="#sb" x="26" y="-112"/><use href="#sb" x="26" y="-56"/>
+      <use href="#sb" x="-20" y="-84"/><use href="#sb" x="-20" y="-28"/>
+      <use href="#sb" x="-66" y="-56"/><use href="#sb" x="-66" y="0"/>
+    </g>
+  </g>
+
+  <g id="wing">
+    <path d="M318 168C280 160 235 190 190 240C150 285 105 325 66 366C110 370 170 356 220 336C290 308 346 266 346 210C346 185 338 172 318 168Z" fill="#2f3820"/>
+  </g>
+
+  <g id="wing-scales" clip-path="url(#cWing)">
+    <g transform="translate(300 225) rotate(140)">
+      <use href="#sw" x="72" y="-28"/><use href="#sw" x="72" y="28"/>
+      <use href="#sw" x="26" y="-56"/><use href="#sw" x="26" y="0"/><use href="#sw" x="26" y="56"/>
+      <use href="#sw" x="-20" y="-28"/><use href="#sw" x="-20" y="28"/>
+      <use href="#sw" x="-66" y="0"/>
+    </g>
+  </g>
+
+  <g id="flight-feathers" clip-path="url(#cWing)">
+    <g transform="translate(300 225) rotate(140)" fill="url(#gBlue)">
+      <path d="M98 60C112 50 117 39 117 28C117 20 114 14 109 8C150 14 205 26 250 34C262 38 262 43 254 46C220 54 160 62 98 60Z"/>
+      <path d="M104 -3C113 -10 117 -17 117 -24C150 -15 195 3 230 18C236 22 234 26 228 25C190 16 150 6 104 -3Z"/>
+      <path d="M116 -33C115 -40 112 -47 106 -54C150 -44 185 -22 208 -2C210 2 206 4 200 1C175 -11 145 -24 116 -33Z"/>
+    </g>
+  </g>
+
+  <g id="head">
+    <path d="M401 80C390 54 356 41 325 52C298 62 286 88 280 122C284 138 296 146 308 144C314 160 332 166 344 156C354 166 374 164 380 150C394 148 404 134 403 112Z" fill="url(#gHead)"/>
+  </g>
+
+  <g id="lower-bill">
+    <path d="M392 104C414 106 438 106 451 113C443 127 420 134 394 127Z" fill="#5b5d62"/>
+  </g>
+
+  <g id="upper-bill">
+    <path d="M392 75C430 69 466 90 477 138C478 142 474 143 471 140C460 124 446 114 428 112C416 111 404 113 393 113C388 100 388 86 392 75Z" fill="url(#gBill)"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="352" cy="95" r="29" fill="url(#gLore)"/>
+    <circle cx="352" cy="95" r="22" fill="#f1e294"/>
+    <circle cx="352" cy="95" r="15" fill="#1f1c1a"/>
+    <circle cx="347" cy="90" r="4.5" fill="#f4f1e6"/>
+  </g>
+</svg>

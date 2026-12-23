@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gAbd" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#46291f"/><stop offset="0.45" stop-color="#2B1A15"/><stop offset="1" stop-color="#1f120f"/>
+    </linearGradient>
+    <radialGradient id="gPro" cx="0.34" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#3d2822"/><stop offset="0.5" stop-color="#1C110F"/><stop offset="1" stop-color="#150c0a"/>
+    </radialGradient>
+    <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a493c"/><stop offset="0.7" stop-color="#1C110F"/>
+    </linearGradient>
+    <linearGradient id="gWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4A2A1E"/><stop offset="0.5" stop-color="#8a4f38"/><stop offset="1" stop-color="#a0614a"/>
+    </linearGradient>
+    <linearGradient id="gLeg" x1="1" y1="0" x2="0" y2="0.3">
+      <stop offset="0" stop-color="#5A3021"/><stop offset="1" stop-color="#74402d"/>
+    </linearGradient>
+    <radialGradient id="gGloss" cx="0.5" cy="0.42" r="0.58">
+      <stop offset="0" stop-color="#c4a190"/><stop offset="0.4" stop-color="#b08c7b" stop-opacity="0.9"/><stop offset="1" stop-color="#8A6A5C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gSeg" gradientUnits="userSpaceOnUse" x1="178" y1="0" x2="334" y2="0">
+      <stop offset="0" stop-color="#5a3f34"/><stop offset="0.3" stop-color="#a07a68"/><stop offset="0.6" stop-color="#8f6b5b"/><stop offset="1" stop-color="#3a2620"/>
+    </linearGradient>
+    <clipPath id="cAbd"><path d="M192 236C181 262 177 290 178 322C180 376 212 430 256 430C300 430 332 376 334 322C335 290 331 262 320 236Z"/></clipPath>
+  </defs>
+  <g id="antennae" fill="none" stroke="#6B3D2A" stroke-width="7" stroke-linecap="round">
+    <path d="M243 136C228 72 190 34 130 28C80 25 40 50 26 108"/>
+    <path d="M269 136C284 72 322 34 382 28C432 25 472 50 486 108"/>
+  </g>
+  <g id="hind-legs" fill="url(#gLeg)">
+    <path id="hl" d="M196 282C165 292 135 306 114 320Q108 328 104 340L80 360L97 361L94 370L70 390L88 391L87 396L64 416L82 416C76 445 70 465 64 482Q66 491 73 487C82 468 88 448 94 427L99 406L122 408L107 382L111 377L134 378L119 354Q122 346 128 342C150 336 175 326 205 314Z"/>
+    <use xlink:href="#hl" href="#hl" transform="translate(512 0) scale(-1 1)"/>
+  </g>
+  <g id="middle-legs" fill="url(#gLeg)">
+    <path id="ml" d="M205 246C175 238 145 236 118 240Q108 242 100 246L76 240L86 255L80 259L54 256L64 272C46 288 34 302 25 314Q25 322 32 321C42 310 54 298 64 289L70 304L78 280L82 278L90 293L99 268Q108 263 118 261C145 264 175 270 205 274Z"/>
+    <use xlink:href="#ml" href="#ml" transform="translate(512 0) scale(-1 1)"/>
+  </g>
+  <g id="front-legs" fill="url(#gLeg)">
+    <path id="fl" d="M214 198C190 184 166 168 145 164Q138 161 132 157L126 132L118 146L112 142L106 117L99 131C90 124 78 118 67 116Q60 119 64 124C76 128 86 134 93 141L80 154L105 155L111 161L100 173L124 172L134 180C152 194 172 206 200 218Z"/>
+    <use xlink:href="#fl" href="#fl" transform="translate(512 0) scale(-1 1)"/>
+  </g>
+  <g id="cerci" fill="#673727">
+    <path d="M204 390C200 414 192 438 181 460C202 451 220 435 231 414Z"/>
+    <path d="M308 390C312 414 320 438 331 460C310 451 292 435 281 414Z"/>
+  </g>
+  <g id="abdomen">
+    <path fill="url(#gAbd)" d="M192 236C181 262 177 290 178 322C180 376 212 430 256 430C300 430 332 376 334 322C335 290 331 262 320 236Z"/>
+  </g>
+  <g id="abdomen-segments" clip-path="url(#cAbd)" fill="none">
+    <path stroke="url(#gSeg)" stroke-width="9" d="M170 284Q256 304 342 284M170 312Q256 332 342 312M170 340Q256 360 342 340M170 368Q256 388 342 368M170 395Q256 415 342 395"/>
+    <path stroke="#120A09" stroke-width="5" d="M170 277Q256 297 342 277M170 305Q256 325 342 305M170 333Q256 353 342 333M170 361Q256 381 342 361M170 388Q256 408 342 388"/>
+  </g>
+  <g id="thorax">
+    <path fill="#22140f" d="M202 195C194 215 189 236 187 252Q256 274 325 252C323 236 318 215 310 195Z"/>
+  </g>
+  <g id="wing-stubs" fill="url(#gWing)">
+    <path d="M199 200L240 205C246 232 240 254 220 255C202 256 192 243 193 224Z"/>
+    <path d="M313 200L272 205C266 232 272 254 292 255C310 256 320 243 319 224Z"/>
+  </g>
+  <g id="head">
+    <ellipse cx="256" cy="147" rx="28" ry="23" fill="url(#gHead)"/>
+  </g>
+  <g id="pronotum">
+    <path fill="url(#gPro)" d="M256 141C224 141 198 168 198 195C198 212 226 218 256 218C286 218 314 212 314 195C314 168 288 141 256 141Z"/>
+  </g>
+  <g id="gloss-highlights" fill="url(#gGloss)">
+    <path d="M206 256C188 294 190 356 215 398C228 398 232 384 228 370C219 336 219 306 228 274C230 254 213 244 206 256Z"/>
+  </g>
+</svg>

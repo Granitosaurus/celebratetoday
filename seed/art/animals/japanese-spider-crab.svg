@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="shell" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F08A4B"/><stop offset="0.55" stop-color="#D9562B"/><stop offset="1" stop-color="#A83A1C"/></radialGradient>
+<linearGradient id="finger" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E3CF"/><stop offset="1" stop-color="#D69A6E"/></linearGradient>
+<g id="lb" fill="none" stroke-linecap="round">
+<path d="M232 270L140 310" stroke-width="13"/><path d="M140 310L92 384" stroke-width="12"/>
+<path d="M242 282L182 350" stroke-width="13"/><path d="M182 350L160 420" stroke-width="12"/>
+</g>
+<g id="tb"><path d="M86 383Q81 425 91 471Q96 424 98 386Z"/><path d="M154 419Q156 455 179 492Q170 450 166 421Z"/></g>
+<g id="lf" fill="none" stroke-linecap="round">
+<path d="M232 244L130 207" stroke-width="13"/><path d="M130 207L42 199" stroke-width="12"/>
+<path d="M230 258L122 262" stroke-width="13"/><path d="M122 262L48 310" stroke-width="12"/>
+</g>
+<g id="tf"><path d="M43 193Q20 220 21 274Q31 232 48 204Z"/><path d="M43 306Q24 340 29 394Q37 348 55 314Z"/></g>
+<g id="bl" fill="none" stroke="#F7D9B8" stroke-width="12">
+<path d="M194 230L170 221M98 204L73 202M184 260L158 261M97 278L77 291M196 286L174 296M124 335L109 358M217 310L201 328M174 376L167 398"/>
+</g>
+<g id="jt" fill="#A83A1C"><circle cx="130" cy="207" r="8"/><circle cx="42" cy="199" r="7.5"/><circle cx="122" cy="262" r="8"/><circle cx="48" cy="310" r="7.5"/><circle cx="140" cy="310" r="8"/><circle cx="92" cy="384" r="7.5"/><circle cx="182" cy="350" r="8"/><circle cx="160" cy="420" r="7.5"/></g>
+<g id="arm" fill="none" stroke-linecap="round"><path d="M240 232L140 173" stroke-width="15"/><path d="M140 173L74 99" stroke-width="14"/></g>
+<g id="pin" transform="translate(74 101) rotate(21)">
+<path d="M-6 2C-12-12-12-30-9-44L9-44C12-28 11-12 6 2Q0 7-6 2Z" fill="#E0662F"/>
+<path d="M-10-42C-16-58-14-74-2-87C-6-72-5-56-2-42Z" fill="url(#finger)" stroke="#A8582F" stroke-width="3.5"/>
+<path d="M10-42C15-57 14-72 7-84C8-70 7-56 3-42Z" fill="url(#finger)" stroke="#A8582F" stroke-width="3.5"/>
+<path d="M-9-43Q0-39 9-43" fill="none" stroke="#A83A1C" stroke-width="5"/>
+</g>
+</defs>
+<g id="legs-back"><use href="#lb" stroke="#E8712F"/><use href="#tb" fill="#E0662F"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#lb" stroke="#D95F2A"/><use href="#tb" fill="#D95F2A"/></g></g>
+<g id="legs-front"><use href="#lf" stroke="#EC7733"/><use href="#tf" fill="#E0662F"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#lf" stroke="#DF652D"/><use href="#tf" fill="#D95F2A"/></g></g>
+<g id="leg-blotches"><use href="#bl"/><use href="#bl" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leg-joints"><use href="#jt"/><use href="#jt" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="claw-arms"><use href="#arm" stroke="#E86D2E"/><use href="#arm" stroke="#DC622B" transform="matrix(-1 0 0 1 512 0)"/>
+<path d="M201 209L181 197M112 142L96 124M311 209L331 197M400 142L416 124" stroke="#F7D9B8" stroke-width="14" fill="none"/><g fill="#A83A1C"><circle cx="140" cy="173" r="9.5"/><circle cx="372" cy="173" r="9.5"/></g></g>
+<g id="pincers"><use href="#pin"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#pin"/></g></g>
+<g id="body-shell"><path d="M256 211C270 211 273 225 278 236C287 248 290 258 289 268C287 285 273 293 256 293C239 293 225 285 223 268C222 258 225 248 234 236C239 225 242 211 256 211Z" fill="url(#shell)"/></g>
+<g id="shell-bumps" fill="#F8A266"><circle cx="256" cy="235" r="6"/><circle cx="242" cy="250" r="7"/><circle cx="270" cy="250" r="7"/><circle cx="256" cy="263" r="7.5"/><circle cx="235" cy="269" r="5.5"/><circle cx="277" cy="269" r="5.5"/><circle cx="245" cy="281" r="5"/><circle cx="267" cy="281" r="5"/></g>
+<g id="head-spines" fill="#C4461F"><path d="M245 219Q244 204 241 188Q252 201 256 217Z"/><path d="M267 219Q268 204 271 188Q260 201 256 217Z"/></g>
+<g id="eyes"><g fill="#1F1A1A"><circle cx="234" cy="220" r="9"/><circle cx="278" cy="220" r="9"/></g><g fill="#fff"><circle cx="231" cy="217" r="2.5"/><circle cx="275" cy="217" r="2.5"/></g></g>
+</svg>

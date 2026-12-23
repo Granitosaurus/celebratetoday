@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="0" y1="214" x2="0" y2="298">
+      <stop offset="0" stop-color="#7C8848"/>
+      <stop offset=".2" stop-color="#A3AA5E"/>
+      <stop offset=".45" stop-color="#D3CF84"/>
+      <stop offset=".75" stop-color="#E2DB9C"/>
+      <stop offset="1" stop-color="#E2D8A8"/>
+    </linearGradient>
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="268" x2="0" y2="298">
+      <stop offset="0" stop-color="#F3ECCB"/>
+      <stop offset=".6" stop-color="#EBE2BD"/>
+      <stop offset="1" stop-color="#D3C590"/>
+    </linearGradient>
+    <linearGradient id="gLine" gradientUnits="userSpaceOnUse" x1="0" y1="214" x2="0" y2="298">
+      <stop offset="0" stop-color="#3A402B"/>
+      <stop offset=".6" stop-color="#3F462E"/>
+      <stop offset="1" stop-color="#6E6F45"/>
+    </linearGradient>
+    <linearGradient id="gLineFlip" gradientUnits="userSpaceOnUse" x1="0" y1="298" x2="0" y2="214">
+      <stop offset="0" stop-color="#3A402B"/>
+      <stop offset=".6" stop-color="#3F462E"/>
+      <stop offset="1" stop-color="#6E6F45"/>
+    </linearGradient>
+    <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="100" y1="216" x2="108" y2="296">
+      <stop offset="0" stop-color="#7C8848"/>
+      <stop offset=".3" stop-color="#B9BB6C"/>
+      <stop offset=".66" stop-color="#D8D38E"/>
+      <stop offset=".8" stop-color="#E8DFB6"/>
+      <stop offset="1" stop-color="#D3C590"/>
+    </linearGradient>
+    <linearGradient id="gUpper" gradientUnits="userSpaceOnUse" x1="24" y1="238" x2="104" y2="250">
+      <stop offset="0" stop-color="#7C8848"/>
+      <stop offset=".55" stop-color="#8E9854"/>
+      <stop offset="1" stop-color="#BDBE70"/>
+    </linearGradient>
+    <linearGradient id="gLower" gradientUnits="userSpaceOnUse" x1="50" y1="262" x2="54" y2="279">
+      <stop offset="0" stop-color="#DDCF9C"/>
+      <stop offset="1" stop-color="#B7A468"/>
+    </linearGradient>
+    <linearGradient id="gGill" gradientUnits="userSpaceOnUse" x1="108" y1="226" x2="142" y2="288">
+      <stop offset="0" stop-color="#ABB266"/>
+      <stop offset=".6" stop-color="#DAD590"/>
+      <stop offset="1" stop-color="#EBE2B4"/>
+    </linearGradient>
+    <linearGradient id="gFin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#DBA85A"/>
+      <stop offset="1" stop-color="#B07C38"/>
+    </linearGradient>
+    <radialGradient id="gEye" cx=".38" cy=".34" r=".7">
+      <stop offset="0" stop-color="#FFEBA6"/>
+      <stop offset="1" stop-color="#F0BE48"/>
+    </radialGradient>
+  </defs>
+
+  <g id="tail-fin">
+    <path fill="url(#gFin)" d="M414 236C430 232 440 218 452 209C460 204 470 208 477 217C487 229 492 242 492 257C492 272 487 285 477 296C470 304 460 308 452 303C440 294 430 281 414 276Z"/>
+    <g fill="#3B2E20">
+      <ellipse cx="461" cy="224" rx="7.500" ry="6.500"/>
+      <ellipse cx="477" cy="246" rx="7" ry="7.500"/>
+      <ellipse cx="453" cy="253" rx="7" ry="7"/>
+      <ellipse cx="474" cy="272" rx="7" ry="7"/>
+      <ellipse cx="456" cy="288" rx="7.500" ry="6.500"/>
+    </g>
+  </g>
+
+  <g id="dorsal-fin">
+    <path fill="url(#gFin)" d="M371 230C380 212 392 194 408 185C419 180 427 186 426 198C425 212 417 224 410 238Z"/>
+    <ellipse cx="412" cy="198" rx="7" ry="6.500" fill="#3B2E20"/>
+    <ellipse cx="396" cy="216" rx="7" ry="6.500" fill="#3B2E20"/>
+  </g>
+
+  <g id="anal-fin">
+    <path fill="url(#gFin)" d="M369 282C378 300 390 318 406 327C417 332 425 326 424 314C423 300 415 288 408 274Z"/>
+    <ellipse cx="410" cy="314" rx="7" ry="6.500" fill="#3B2E20"/>
+    <ellipse cx="394" cy="297" rx="7" ry="6.500" fill="#3B2E20"/>
+  </g>
+
+  <g id="pelvic-fin">
+    <path fill="url(#gFin)" d="M242 290C252 308 266 323 283 330C295 334 301 325 296 314C292 304 284 298 279 290Z"/>
+  </g>
+
+  <g id="body">
+    <path fill="url(#gBody)" d="M136 215L265 215C325 215 365 226 430 235Q440 256 430 277C365 286 325 297 265 297L136 297Z"/>
+  </g>
+
+  <g id="belly">
+    <path fill="url(#gBelly)" d="M136 275L265 275C325 275 365 269 433 266L430 277C365 286 325 297 265 297L136 297Z"/>
+  </g>
+
+  <g id="scales" fill="none" stroke-width="6" stroke-linejoin="round">
+    <path stroke="url(#gLine)" d="M138 265.900L168 295.500M138 226.400L208 295.500M168 216.500L248 295.500M208 216.500L268 275.800L288 295M248 216.500L288 256L308 274.800L327 291.500M288 217L308 237.200L327 256L345 272.500L361 286.100M327 220.500L345 239.500L361 256L375 269.700L388 280.900M361 225.900L375 242.300L388 256L400 267.400L411 277.300M388 231.100L400 244.600L411 256L421 266.200L429 274.700M411 234.700L421 245.800L430 256"/>
+    <path stroke="url(#gLineFlip)" transform="matrix(1 0 0 -1 0 512)" d="M138 265.900L168 295.500M138 226.400L208 295.500M168 216.500L248 295.500M208 216.500L268 275.800L288 295M248 216.500L288 256L308 274.800L327 291.500M288 217L308 237.200L327 256L345 272.500L361 286.100M327 220.500L345 239.500L361 256L375 269.700L388 280.900M361 225.900L375 242.300L388 256L400 267.400L411 277.300M388 231.100L400 244.600L411 256L421 266.200L429 274.700M411 234.700L421 245.800L430 256"/>
+  </g>
+
+  <g id="head">
+    <path fill="url(#gHead)" d="M140 215C122 214 106 217 94 222C82 227 72 230 60 232L68 262L94 276C106 287 122 297 140 297C150 280 152 232 140 215Z"/>
+  </g>
+
+  <g id="lower-jaw">
+    <path fill="#3A2320" d="M25 242L106 252L106 266L60 270L28 274Z"/>
+    <path fill="url(#gLower)" d="M31 266C46 264 74 264 106 259C114 268 112 282 104 283C84 278 60 275 34 279C22 280 21 267 31 266Z"/>
+  </g>
+
+  <g id="teeth" fill="#FBF7E8">
+    <path d="M22 242H35Q34 256 28.500 264Q23 256 22 242Z"/>
+    <path d="M34 242H47Q46 256 40.500 264Q35 256 34 242Z"/>
+    <path d="M46 243H59Q58 256 52.500 264Q47 256 46 243Z"/>
+    <path d="M58 244H71Q70 257 64.500 264Q59 257 58 244Z"/>
+    <path d="M70 246H83Q82 258 76.500 264Q71 258 70 246Z"/>
+    <path d="M82 248H94Q93 258 88 264Q83 258 82 248Z"/>
+  </g>
+
+  <g id="upper-jaw">
+    <path fill="url(#gUpper)" d="M20 240C20 232 27 229 35 231C46 234 56 233 66 231C80 230 92 234 100 242C106 248 110 255 106 260C86 252 56 247 30 247C23 247 20 245 20 240Z"/>
+  </g>
+
+  <g id="gill-cover">
+    <path fill="#3F462E" d="M126 222C146 226 153 242 152 260C151 278 143 292 128 293Z"/>
+    <path fill="url(#gGill)" d="M122 226C138 226 144 242 143 259C142 276 134 288 122 287C112 283 111 270 114 257C116 246 113 232 122 226Z"/>
+  </g>
+
+  <g id="pectoral-fin">
+    <path fill="url(#gFin)" d="M143 275C162 274 186 288 197 305C203 316 195 324 182 320C164 315 148 302 140 286Z"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="94" cy="238" r="13.500" fill="url(#gEye)"/>
+    <circle cx="93.500" cy="238.500" r="7.500" fill="#1E1A16"/>
+    <circle cx="90" cy="235.500" r="2.400" fill="#FBF7E8"/>
+  </g>
+</svg>

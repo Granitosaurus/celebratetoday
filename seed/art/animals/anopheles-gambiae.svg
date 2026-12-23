@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gAbd" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E0AE74"/><stop offset=".55" stop-color="#CB935C"/><stop offset="1" stop-color="#A87547"/>
+    </linearGradient>
+    <radialGradient id="gThx" cx=".5" cy=".2" r=".85">
+      <stop offset="0" stop-color="#BA885C"/><stop offset=".55" stop-color="#946744"/><stop offset="1" stop-color="#6B4F3A"/>
+    </radialGradient>
+    <radialGradient id="gHead" cx=".5" cy=".15" r=".9">
+      <stop offset="0" stop-color="#DDAA76"/><stop offset=".6" stop-color="#C49262"/><stop offset="1" stop-color="#966B45"/>
+    </radialGradient>
+    <linearGradient id="gWing" x1="0" y1="0" x2="1" y2=".3">
+      <stop offset="0" stop-color="#D8C7A2"/><stop offset="1" stop-color="#E6D8B6"/>
+    </linearGradient>
+    <linearGradient id="gFar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#B09C78"/><stop offset="1" stop-color="#C0AD88"/>
+    </linearGradient>
+    <radialGradient id="gEye" cx=".5" cy=".2" r=".8">
+      <stop offset="0" stop-color="#4A3630"/><stop offset=".6" stop-color="#1E1614"/>
+    </radialGradient>
+    <path id="wing" d="M288,-36 C328,-66 450,-88 510,-56 C526,-47 536,-37 525,-28 C500,-6 412,0 350,-14 C322,-20 302,-26 288,-36Z"/>
+    <clipPath id="cWing"><path d="M288,-36 C328,-66 450,-88 510,-56 C524,-48 533,-40 529,-33 C523,-36 514,-39 505,-43 C445,-72 335,-50 298,-30Z"/></clipPath>
+  </defs>
+
+  <g id="far-legs" fill="none" stroke="#574132" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M280,264 L442,160 L476,320 Q482,400 488,476"/>
+    <path d="M254,298 L272,372 L260,436 Q264,464 284,478"/>
+    <path d="M236,310 L192,362 L138,424 L80,474"/>
+  </g>
+
+  <g id="far-wing" transform="translate(34 452) rotate(-45)">
+    <use href="#wing" fill="url(#gFar)" transform="translate(288 -36) rotate(-6) scale(.9) translate(-288 36)"/>
+  </g>
+
+  <g id="abdomen" transform="translate(34 452) rotate(-45)">
+    <path fill="url(#gAbd)" d="M322,-24 C360,-30 440,-31 500,-27 C540,-23 570,-12 570,0 C570,12 540,23 500,27 C440,31 360,30 322,24Z"/>
+    <path fill="none" stroke="#8A6A4C" stroke-width="5" stroke-opacity=".6" d="M382,-29 Q391,0 382,29 M428,-29 Q437,0 428,29 M474,-28 Q483,0 474,28 M518,-24 Q526,0 518,24"/>
+  </g>
+
+  <g id="thorax" transform="translate(34 452) rotate(-45)">
+    <path fill="url(#gThx)" d="M208,-15 C222,-15 228,-20 236,-32 C250,-51 270,-55 290,-54 C318,-52 342,-34 342,0 C342,34 320,54 290,54 C264,54 246,46 236,32 C228,20 222,15 208,15Z"/>
+  </g>
+
+  <g id="near-wing" transform="translate(34 452) rotate(-45)">
+    <use href="#wing" fill="url(#gWing)"/>
+    <path fill="none" stroke="#A89470" stroke-width="4" stroke-linecap="round" d="M318,-36 Q412,-48 506,-33 M344,-26 Q412,-28 478,-19"/>
+  </g>
+
+  <g id="wing-spots" transform="translate(34 452) rotate(-45)">
+    <g clip-path="url(#cWing)" fill="none" stroke-width="44">
+      <path stroke="#4A382C" d="M280,-30 L288,-36 C328,-66 450,-88 510,-56 L545,-36"/>
+      <path stroke="#F0DDB0" stroke-dasharray="0 44 21 30 21 30 21 30 21 200" d="M288,-36 C328,-66 450,-88 510,-56 L545,-36"/>
+    </g>
+  </g>
+
+  <g id="near-legs" fill="none" stroke="#3B2A20" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M274,276 L396,214 L428,365 L462,487"/>
+    <path d="M260,292 L312,352 L318,430 Q328,464 352,487"/>
+    <path d="M244,304 L222,378 L178,440 L120,487"/>
+  </g>
+
+  <g id="leg-bands" fill="none" stroke="#F0DDB0" stroke-linejoin="round">
+    <g stroke-width="5.500" stroke-linecap="round" stroke-dasharray="0 27" stroke-dashoffset="-46">
+      <path d="M280,264 L442,160 L476,320 Q482,400 488,476"/>
+      <path d="M254,298 L272,372 L260,436 Q264,464 284,478"/>
+      <path d="M236,310 L192,362 L138,424 L80,474"/>
+      <path d="M274,276 L396,214 L428,365 L462,487"/>
+      <path d="M260,292 L312,352 L318,430 Q328,464 352,487"/>
+      <path d="M244,304 L222,378 L178,440 L120,487"/>
+    </g>
+    <path stroke="#EBD3A0" stroke-width="11.500" d="M389,218 L396,214 L398,222 M426,357 L428,365 L430,373 M443,419 L447,433
+      M435,164 L442,160 L444,168 M474,312 L476,320 L477,328 M481.500,391 L482.500,405
+      M307,346 L312,352 L313,360 M317,422 L318,430 L320,438
+      M270,364 L272,372 L270,380 M261,428 L260,436 L261,444
+      M224,370 L222,378 L217,385 M183,433 L178,440 L172,445 M155,459 L143,468
+      M197,356 L187,368 M143,418 L132,429 M114,444.500 L104,453.500"/>
+  </g>
+
+  <g id="head" transform="translate(34 452) rotate(-45)">
+    <ellipse cx="199" cy="0" rx="33" ry="33" fill="url(#gHead)"/>
+  </g>
+
+  <g id="eye" transform="translate(34 452) rotate(-45)">
+    <ellipse cx="205" cy="-1" rx="14.500" ry="15.500" fill="url(#gEye)"/>
+    <circle cx="204" cy="-9" r="4" fill="#C9B99A"/>
+  </g>
+
+  <g id="antennae" fill="none" stroke="#3B2A20" stroke-linecap="round">
+    <path stroke-width="7" d="M148,305 Q100,300 50,330 M154,297 Q118,255 66,240"/>
+    <path stroke="#6B4F3A" stroke-width="3" d="M110,307 L103,295 M110,307 L106,320 M80,315 L71,305 M80,315 L78,328 M60,324 L50,316 M60,324 L58,337 M123,268 L125,254 M123,268 L110,274 M96,251 L95,238 M96,251 L85,259 M76,243 L73,231 M76,243 L66,251"/>
+  </g>
+
+  <g id="palps" transform="translate(34 452) rotate(-45)" fill="none" stroke="#5A4030" stroke-width="9" stroke-linecap="round">
+    <path d="M174,0 C164,-2 158,-8.500 144,-8.500 L4,-8.500"/>
+    <path d="M174,0 C164,2 158,8.500 144,8.500 L4,8.500"/>
+  </g>
+
+  <g id="palp-bands" transform="translate(34 452) rotate(-45)" fill="none" stroke="#F0DDB0" stroke-width="9.500">
+    <path stroke-linecap="round" d="M4,-8.500 L16,-8.500 M4,8.500 L16,8.500"/>
+    <path d="M4,-8.500 L24,-8.500 M4,8.500 L24,8.500 M49,-8.500 L75,-8.500 M49,8.500 L75,8.500 M100,-8.500 L126,-8.500 M100,8.500 L126,8.500"/>
+  </g>
+
+  <g id="proboscis" transform="translate(34 452) rotate(-45)">
+    <path fill="none" stroke="#3B2A20" stroke-width="8" stroke-linecap="round" d="M174,0 L2,0"/>
+  </g>
+</svg>

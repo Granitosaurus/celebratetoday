@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="322" y1="156" x2="296" y2="335"><stop offset="0" stop-color="#A5642F"/><stop offset=".2" stop-color="#CC8644"/><stop offset=".55" stop-color="#E0A05A"/><stop offset="1" stop-color="#E3A96A"/></linearGradient>
+<linearGradient id="gHaunch" gradientUnits="userSpaceOnUse" x1="395" y1="205" x2="400" y2="476"><stop offset="0" stop-color="#E0A05A" stop-opacity="0"/><stop offset=".25" stop-color="#E4A762"/><stop offset=".6" stop-color="#D6954F"/><stop offset="1" stop-color="#B8733A"/></linearGradient>
+<linearGradient id="gFore" gradientUnits="userSpaceOnUse" x1="246" y1="262" x2="246" y2="476"><stop offset="0" stop-color="#E4A762" stop-opacity="0"/><stop offset=".22" stop-color="#E4A762"/><stop offset=".6" stop-color="#D6954F"/><stop offset="1" stop-color="#B8733A"/></linearGradient>
+<linearGradient id="gFar" gradientUnits="userSpaceOnUse" x1="0" y1="290" x2="0" y2="476"><stop offset="0" stop-color="#7E4822"/><stop offset="1" stop-color="#965B2D"/></linearGradient>
+<linearGradient id="gNeck" gradientUnits="userSpaceOnUse" x1="215" y1="145" x2="226" y2="258"><stop offset="0" stop-color="#AD6A32"/><stop offset=".45" stop-color="#CA8443"/><stop offset=".72" stop-color="#D6924E"/><stop offset="1" stop-color="#DC9B56" stop-opacity="0"/></linearGradient>
+<linearGradient id="gHead" x1=".3" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#DC9A56"/><stop offset="1" stop-color="#BE7A3E"/></linearGradient>
+<linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset=".55" stop-color="#FBF4E8"/><stop offset="1" stop-color="#CDB9A0"/></linearGradient>
+<linearGradient id="gTip" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#FFFAF0"/><stop offset=".5" stop-color="#F3E7D5"/><stop offset="1" stop-color="#B0967A"/></linearGradient>
+<linearGradient id="gTail" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#A9672F"/><stop offset="1" stop-color="#8A5228"/></linearGradient>
+<linearGradient id="gEar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D08C4A"/><stop offset="1" stop-color="#A86632"/></linearGradient>
+<radialGradient id="gEye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4A332A"/><stop offset=".6" stop-color="#2A1C16"/></radialGradient>
+<clipPath id="cBody"><path d="M188 245C188 215 213 203 243 191C280 168 325 154 368 167C412 180 436 215 434 255C432 300 400 325 355 329C310 336 262 334 234 322C205 309 188 283 188 245Z"/></clipPath>
+<clipPath id="cHead"><path d="M110 141C110 131 118 127 128 121C142 111 152 90 182 84C206 80 222 98 219 122C216 146 196 158 172 160C154 162 140 164 126 162C114 160 109 152 110 141Z"/></clipPath>
+</defs>
+<g id="far-legs" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)" fill="url(#gFar)">
+<path d="M198 280C200 330 205 365 204 398L199 475H213L219 398C224 365 240 340 244 300Z"/>
+<path d="M310 300C318 344 358 362 374 394L355 475H369L391 405C395 397 395 390 391 382C378 358 384 345 388 300Z"/>
+</g>
+<g id="tail" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)">
+<path fill="url(#gTail)" d="M412 190C440 200 460 232 467 262C471 280 471 298 465 314C454 302 448 286 445 268C439 246 428 232 410 226Z"/>
+<path fill="url(#gTip)" d="M467 262C471 280 471 298 465 314C454 302 448 286 445 268C452 273 461 270 467 262Z"/>
+</g>
+<g id="body" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)"><path fill="url(#gBody)" d="M188 245C188 215 213 203 243 191C280 168 325 154 368 167C412 180 436 215 434 255C432 300 400 325 355 329C310 336 262 334 234 322C205 309 188 283 188 245Z"/></g>
+<g id="belly" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)"><path clip-path="url(#cBody)" fill="url(#gWhite)" d="M250 302C264 292 276 286 296 284C330 282 350 288 385 300V336H250Z"/></g>
+<g id="near-legs" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)">
+<path fill="url(#gFore)" d="M214 262C220 320 235 360 237 398L234 475H248L252 398C254 365 270 335 276 262Z"/>
+<path fill="url(#gHaunch)" d="M433 235C438 285 408 318 418 344C424 362 440 374 443 388C445 398 440 406 437 414L416 475H402L421 403C412 382 384 370 366 350C338 320 334 262 366 205H425Z"/>
+</g>
+<g id="hooves" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)" fill="#2A1C16">
+<path d="M199 471H214L215 490H188C190 482 195 477 199 471Z"/><path d="M356 471H371L372 490H345C347 482 352 477 356 471Z"/><path d="M234 471H249L250 490H223C225 482 230 477 234 471Z"/><path d="M403 471H418L418 490H391C393 482 399 477 403 471Z"/>
+</g>
+<g id="neck" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)"><path fill="url(#gNeck)" d="M172 160C181 185 188 212 188 245C205 275 262 262 276 176C250 178 233 160 221 124Z"/></g>
+<g id="throat-patch" transform="matrix(1.05 0 0 1.05 -45.9 -25.4)"><path fill="url(#gWhite)" d="M178 164C186 186 192 206 195 232C209 218 214 196 209 164Z"/></g>
+<g id="far-ear" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)"><path fill="#A3622F" d="M207 98C208 70 226 38 254 24C266 48 252 86 218 108Z"/></g>
+<g id="horns" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)" fill="#3B2D27">
+<path d="M150 104L176 69Q179 67 179 71L166 104Z"/><path d="M174 94L200 61Q203 59 203 63L190 96Z"/>
+</g>
+<g id="head" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)">
+<path fill="url(#gHead)" d="M110 141C110 131 118 127 128 121C142 111 152 90 182 84C206 80 222 98 219 122C216 146 196 158 172 160C154 162 140 164 126 162C114 160 109 152 110 141Z"/>
+<path clip-path="url(#cHead)" fill="url(#gWhite)" d="M108 150C128 152 148 148 164 142C178 138 190 142 198 150L180 168H108Z"/>
+</g>
+<g id="near-ear" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)">
+<path fill="url(#gEar)" d="M199 108C212 76 248 54 285 58C284 92 252 122 212 124C202 122 197 116 199 108Z"/>
+<path fill="#EFC6AC" d="M216 109C226 86 250 71 274 68C268 90 246 108 216 109Z"/>
+</g>
+<g id="eye" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)"><circle cx="167" cy="118" r="18.500" fill="#F0C48C"/><circle cx="167" cy="118" r="15" fill="url(#gEye)"/><circle cx="162" cy="112" r="4.800" fill="#FFFAF0"/></g>
+<g id="nose" transform="matrix(1.05 0 0 1.05 -41.7 -4.4)"><path fill="#2A1C16" d="M110 143C109 133 116 128 125 123C130 129 127 141 117 145C113 146 110 146 110 143Z"/></g>
+</svg>

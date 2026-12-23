@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="gBody" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(196 226) rotate(-9) scale(104 62)" fx="-0.1" fy="-0.25">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.6" stop-color="#F7F5EF"/>
+      <stop offset="1" stop-color="#B7C2CC"/>
+    </radialGradient>
+    <linearGradient id="gNeck" gradientUnits="userSpaceOnUse" x1="262" y1="60" x2="318" y2="80">
+      <stop offset="0" stop-color="#43586F"/>
+      <stop offset="1" stop-color="#1F2A38"/>
+    </linearGradient>
+    <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="288" y1="24" x2="318" y2="68">
+      <stop offset="0" stop-color="#43586F"/>
+      <stop offset="1" stop-color="#1F2A38"/>
+    </linearGradient>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="170" y1="196" x2="196" y2="256">
+      <stop offset="0" stop-color="#3D5268"/>
+      <stop offset="1" stop-color="#1B2430"/>
+    </linearGradient>
+    <linearGradient id="gSheen" gradientUnits="userSpaceOnUse" x1="236" y1="206" x2="150" y2="244">
+      <stop offset="0" stop-color="#9ADAD4"/>
+      <stop offset="1" stop-color="#5BA3A6"/>
+    </linearGradient>
+    <linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="90" y1="238" x2="110" y2="290">
+      <stop offset="0" stop-color="#3D5268"/>
+      <stop offset="1" stop-color="#1B2430"/>
+    </linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FF5A50"/>
+      <stop offset="1" stop-color="#DB2A2E"/>
+    </linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FFEC7A"/>
+      <stop offset="1" stop-color="#FFD02E"/>
+    </linearGradient>
+    <linearGradient id="gBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B2F36"/>
+      <stop offset="1" stop-color="#0E1012"/>
+    </linearGradient>
+    <clipPath id="cBill">
+      <path d="M-8,-14 C30,-11 76,-5 121,-8 Q126,-7 122,-4 C94,14 44,16 -8,14 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="far-leg">
+    <path d="M222,264 L233,378 L240,470" fill="none" stroke="#5A6069" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+  <g id="near-leg">
+    <path d="M190,264 L180,385 L172,480" fill="none" stroke="#3F444C" stroke-width="12" stroke-linejoin="round"/>
+  </g>
+  <g id="ankle-joints">
+    <ellipse cx="233" cy="377" rx="11" ry="14" fill="url(#gRed)"/>
+    <ellipse cx="180" cy="385" rx="11" ry="14" fill="url(#gRed)"/>
+  </g>
+  <g id="feet">
+    <path d="M234,462 Q240,456 246,462 Q250,469 274,474 Q281,477 278,482 Q275,485 268,484 L228,484 Q221,482 224,476 Q232,472 234,462 Z" fill="url(#gRed)"/>
+    <path d="M166,469 Q172,463 178,469 Q182,476 206,481 Q213,484 210,489 Q207,492 200,491 L160,491 Q153,489 156,483 Q164,479 166,469 Z" fill="url(#gRed)"/>
+  </g>
+  <g id="tail">
+    <path d="M136,222 C108,236 84,258 68,280 Q64,289 74,290 C100,288 126,282 146,270 Z" fill="url(#gTail)"/>
+  </g>
+  <g id="body">
+    <path d="M262,180 C240,188 204,179 166,189 C132,198 110,222 111,246 C113,270 142,281 178,281 C230,281 278,264 290,230 C293,219 292,210 289,203 Z" fill="url(#gBody)"/>
+  </g>
+  <g id="wing">
+    <path d="M250,218 C240,198 206,198 176,206 C148,214 130,234 122,260 C154,262 196,256 224,246 C243,239 254,230 250,218 Z" fill="url(#gWing)"/>
+  </g>
+  <g id="wing-sheen">
+    <path d="M238,213 C222,203 194,207 176,214 C160,221 150,231 144,242 C170,240 204,234 224,226 C235,222 242,218 238,213 Z" fill="url(#gSheen)"/>
+  </g>
+  <g id="neck">
+    <path d="M261,183 C283,164 288,146 277,122 C262,92 262,54 296,32 L312,60 C290,68 290,88 300,110 C318,146 314,180 290,208 Q278,192 261,183 Z" fill="url(#gNeck)"/>
+  </g>
+  <g id="head">
+    <ellipse cx="306" cy="46" rx="26" ry="21" transform="rotate(12 306 46)" fill="url(#gHead)"/>
+  </g>
+  <g id="bill-base-and-tip">
+    <path transform="translate(330 50) rotate(14)" d="M-8,-14 C30,-11 76,-5 121,-8 Q126,-7 122,-4 C94,14 44,16 -8,14 Z" fill="url(#gRed)"/>
+  </g>
+  <g id="bill-band">
+    <g transform="translate(330 50) rotate(14)">
+      <rect x="42" y="-20" width="36" height="40" fill="url(#gBand)" clip-path="url(#cBill)"/>
+    </g>
+  </g>
+  <g id="saddle-shield">
+    <path transform="translate(330 50) rotate(14)" d="M-4,-17 Q-2,-20 3,-19 C12,-15 20,-17 29,-16 Q40,-14 41,-9 Q38,-3 26,-2 C14,0 4,-1 -2,-4 Q-6,-10 -4,-17 Z" fill="url(#gYellow)"/>
+  </g>
+  <g id="eye">
+    <circle cx="301" cy="42" r="8.5" fill="#FFF0A8"/>
+    <circle cx="302" cy="42" r="4" fill="#0E1012"/>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="plum" gradientUnits="userSpaceOnUse" x1="150" y1="70" x2="270" y2="300">
+      <stop offset="0" stop-color="#252833"/><stop offset=".5" stop-color="#1E2028"/><stop offset="1" stop-color="#191B22"/>
+    </linearGradient>
+    <linearGradient id="tailG" gradientUnits="userSpaceOnUse" x1="400" y1="270" x2="380" y2="320">
+      <stop offset="0" stop-color="#1B1D25"/><stop offset="1" stop-color="#121318"/>
+    </linearGradient>
+    <linearGradient id="wingG" gradientUnits="userSpaceOnUse" x1="220" y1="150" x2="330" y2="310">
+      <stop offset="0" stop-color="#303546"/><stop offset="1" stop-color="#282C39"/>
+    </linearGradient>
+    <linearGradient id="legG" gradientUnits="userSpaceOnUse" x1="0" y1="275" x2="0" y2="335">
+      <stop offset="0" stop-color="#1B1D25"/><stop offset="1" stop-color="#33343B"/>
+    </linearGradient>
+    <linearGradient id="billG" gradientUnits="userSpaceOnUse" x1="0" y1="102" x2="0" y2="132">
+      <stop offset="0" stop-color="#454751"/><stop offset="1" stop-color="#2B2C33"/>
+    </linearGradient>
+    <linearGradient id="edgeG" gradientUnits="userSpaceOnUse" x1="200" y1="210" x2="430" y2="310">
+      <stop offset="0" stop-color="#4A5478" stop-opacity=".5"/><stop offset=".35" stop-color="#4A5478"/><stop offset="1" stop-color="#4A5478"/>
+    </linearGradient>
+    <linearGradient id="glossG" gradientUnits="userSpaceOnUse" x1="170" y1="190" x2="350" y2="220">
+      <stop offset="0" stop-color="#4A5478" stop-opacity="0"/><stop offset=".4" stop-color="#4A5478" stop-opacity=".95"/><stop offset="1" stop-color="#4A5478" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="eyeG" cx=".55" cy=".7" r=".65">
+      <stop offset="0" stop-color="#4A2D1E"/><stop offset="1" stop-color="#3A2418"/>
+    </radialGradient>
+  </defs>
+  <g id="tail">
+    <path fill="url(#tailG)" d="M330 206 L350 203 C376 231 400 255 424 272 L475 306 Q488 315 481 329 L467 354 Q459 365 446 359 L310 290 Z"/>
+  </g>
+  <g id="far-leg">
+    <path fill="#15161C" d="M262 270 L346 268 C342 292 328 306 317 322 L323 377 C332 382 344 389 353 401 C340 397 329 394 319 392 C316 405 311 419 299 434 C300 419 302 406 304 394 C294 403 282 410 266 414 C275 402 286 393 297 387 C287 387 275 386 263 380 C277 375 292 374 308 375 L303 324 C290 308 272 296 262 270 Z"/>
+  </g>
+  <g id="body">
+    <path fill="url(#plum)" d="M150 67 C190 67 204 102 236 126 C292 152 340 190 372 224 C400 256 380 288 346 291 C310 302 262 300 224 284 C170 262 128 228 114 188 C107 168 105 152 102 132 Z"/>
+  </g>
+  <g id="near-leg">
+    <path fill="url(#legG)" d="M178 250 L290 276 C282 300 256 312 242 330 L235 391 C244 396 254 404 261 416 C250 411 240 408 230 406 C227 420 222 434 209 449 C210 434 213 420 216 408 C206 417 194 425 177 429 C186 416 197 407 209 401 C198 401 186 400 174 393 C188 388 204 387 220 388 L227 330 C222 302 208 278 178 250 Z"/>
+  </g>
+  <g id="head">
+    <path fill="url(#plum)" d="M95 112 C102 82 122 66 150 66 C178 66 194 88 194 114 C194 146 166 166 138 164 C116 160 100 148 98 128 Z"/>
+  </g>
+  <g id="wing">
+    <path fill="url(#wingG)" d="M164 182 C172 158 204 150 238 158 C298 178 350 220 392 256 C412 274 430 294 442 317 C400 304 350 296 305 284 C250 270 200 246 176 216 C166 204 161 193 164 182 Z"/>
+  </g>
+  <g id="wing-feathers" fill="url(#edgeG)">
+    <path d="M200 229 C258 262 345 276 434 311 C345 294 250 280 200 229 Z"/>
+    <path d="M232 212 C285 243 350 264 424 300 C345 278 275 260 232 212 Z"/>
+    <path d="M264 197 C310 226 358 252 410 286 C350 264 298 242 264 197 Z"/>
+  </g>
+  <g id="gloss" fill="url(#glossG)">
+    <path d="M176 178 C204 160 240 162 272 178 C306 194 336 218 362 242 C326 220 296 202 262 189 C232 178 204 174 176 178 Z"/>
+  </g>
+  <g id="bill">
+    <path fill="url(#billG)" d="M112 101 L64 104 C45 105 33 112 28 129 C36 127 46 129 58 130 L98 132 C108 132 116 128 118 122 Z"/>
+    <path fill="#191A20" d="M40 119 C64 117 90 117 118 122 C90 122 64 121.500 40 119 Z"/>
+  </g>
+  <g id="bill-bristles">
+    <path fill="#15161C" d="M118 90 C106 91 98 96 90 99 C82 101 74 102 66 104 C72 107 78 107 83 107 C80 109 78 110 75 112 C82 113 87 113 91 112 C89 114 88 115 85 117 C98 118 110 118 118 114 C126 106 126 94 118 90 Z"/>
+  </g>
+  <g id="eye">
+    <circle cx="133" cy="106" r="14" fill="url(#eyeG)"/>
+    <circle cx="127" cy="101" r="6.5" fill="#FFFFFF"/>
+  </g>
+</svg>

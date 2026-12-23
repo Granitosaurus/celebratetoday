@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="420" y2="400"><stop offset="0" stop-color="#C2955A"/><stop offset="1" stop-color="#A0744A"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFE6B0"/><stop offset="0.55" stop-color="#EBBC74"/><stop offset="1" stop-color="#CC9854"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#F4E2D0"/><stop offset="1" stop-color="#D8B89A"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6AC86"/><stop offset="1" stop-color="#B58A64"/></linearGradient>
+<g id="s"><path d="M-34,-29C0,-39 34,-24 50,0C34,24 0,39 -34,29Z" fill="#6E4A28"/><path d="M-36,-26C-6,-34 26,-21 39,0C26,21 -6,34 -36,26Z" fill="url(#sc)"/></g>
+<path id="t" d="M250,115Q295,100 325,132Q364,132 380,168Q418,174 427,214Q462,222 467,262Q493,278 491,312C510,344 500,386 464,388C420,388 385,338 336,322C310,314 285,322 260,335Z"/>
+<path id="b" d="M92,265Q86,222 118,204Q117,160 160,151Q170,112 213,119Q237,93 272,108Q300,108 320,130C340,190 335,290 295,330C255,355 180,348 135,325C110,312 96,295 92,265Z"/>
+<clipPath id="c"><use xlink:href="#t"/><use xlink:href="#b"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="far-hind-leg"><path transform="translate(-24,0)" d="M278,290C330,280 352,325 340,355C330,378 322,390 325,418C345,432 342,447 322,447L268,447C252,444 260,426 284,422C284,395 265,370 265,340Z" fill="#7E5A3E"/></g>
+<g id="far-front-leg"><path d="M108,305C140,300 138,335 122,350L108,377C98,392 76,382 83,368L96,340Z" fill="#7E5A3E"/></g>
+<g id="tail"><use xlink:href="#t" fill="url(#base)"/></g>
+<g id="tail-scales" clip-path="url(#c)">
+<use xlink:href="#s" transform="translate(473,366) rotate(40) scale(.8)"/>
+<use xlink:href="#s" transform="translate(478,318) rotate(56) scale(.85)"/>
+<use xlink:href="#s" transform="translate(434,362) rotate(34) scale(.8)"/>
+<use xlink:href="#s" transform="translate(443,305) rotate(48) scale(.95)"/>
+<use xlink:href="#s" transform="translate(437,255) rotate(48)"/>
+<use xlink:href="#s" transform="translate(401,324) rotate(36) scale(.9)"/>
+<use xlink:href="#s" transform="translate(404,265) rotate(44)"/>
+<use xlink:href="#s" transform="translate(397,208) rotate(46)"/>
+<use xlink:href="#s" transform="translate(362,297) rotate(34)"/>
+<use xlink:href="#s" transform="translate(360,232) rotate(40)"/>
+<use xlink:href="#s" transform="translate(347,167) rotate(34)"/>
+</g>
+<g id="belly"><path d="M95,280C110,350 190,385 265,365C305,352 330,320 315,290L150,260Z" fill="url(#skin)"/></g>
+<g id="body"><use xlink:href="#b" fill="url(#base)"/></g>
+<g id="body-scales" clip-path="url(#c)">
+<use xlink:href="#s" transform="translate(316,300) rotate(30)"/>
+<use xlink:href="#s" transform="translate(318,244) rotate(32)"/>
+<use xlink:href="#s" transform="translate(315,188) rotate(25)"/>
+<use xlink:href="#s" transform="translate(294,132) rotate(14)"/>
+<use xlink:href="#s" transform="translate(268,318) rotate(14)"/>
+<use xlink:href="#s" transform="translate(269,270) rotate(10)"/>
+<use xlink:href="#s" transform="translate(270,220) rotate(8)"/>
+<use xlink:href="#s" transform="translate(263,170) rotate(0)"/>
+<use xlink:href="#s" transform="translate(236,122) rotate(-10)"/>
+<use xlink:href="#s" transform="translate(216,313) rotate(-2)"/>
+<use xlink:href="#s" transform="translate(220,270) rotate(-8)"/>
+<use xlink:href="#s" transform="translate(220,221) rotate(-17)"/>
+<use xlink:href="#s" transform="translate(208,171) rotate(-25)"/>
+<use xlink:href="#s" transform="translate(184,143) rotate(-32)"/>
+<use xlink:href="#s" transform="translate(170,300) rotate(-22)"/>
+<use xlink:href="#s" transform="translate(173,248) rotate(-32)"/>
+<use xlink:href="#s" transform="translate(160,201) rotate(-43)"/>
+<use xlink:href="#s" transform="translate(137,183) rotate(-52)"/>
+<use xlink:href="#s" transform="translate(132,291) rotate(-34) scale(.85)"/>
+<use xlink:href="#s" transform="translate(134,244) rotate(-50)"/>
+<use xlink:href="#s" transform="translate(112,234) rotate(-60) scale(.9)"/>
+</g>
+<g id="near-hind-leg"><path transform="translate(-12,0)" d="M212,305C232,275 300,290 298,335C297,368 268,382 270,415C290,425 290,448 266,448L202,448C184,446 188,424 218,420C222,395 196,372 200,342Q202,320 212,305Z" fill="url(#leg)"/></g>
+<g id="near-front-leg"><path d="M138,310C172,302 180,340 162,357L144,382C132,398 108,386 116,371L129,345C122,330 126,316 138,310Z" fill="url(#leg)"/></g>
+<g id="claws" fill="#F0E0BC" stroke="#6E4A28" stroke-width="4" stroke-linejoin="round">
+<path d="M84,371C66,378 62,396 72,410C74,396 80,390 94,386Z"/>
+<path d="M118,374C96,382 93,403 105,420C106,404 114,396 130,391Z"/>
+<path d="M134,383C118,392 118,406 128,418C129,405 135,400 147,393Z"/>
+<path d="M192,429C176,428 166,436 164,449C176,442 184,445 196,446Z"/>
+<path d="M258,429C246,429 238,437 236,449C246,443 253,445 262,446Z"/>
+</g>
+<g id="head"><path d="M112,240C78,248 52,286 27,317C16,332 26,344 46,343C75,343 108,348 132,325C150,295 142,248 112,240Z" fill="url(#skin)"/><ellipse cx="29" cy="328" rx="7" ry="6" fill="#1E1814"/><path d="M42,340Q62,338 80,331" fill="none" stroke="#8A6A50" stroke-width="5" stroke-linecap="round"/></g>
+<g id="head-scales">
+<use xlink:href="#s" transform="translate(128,292) rotate(-55) scale(.55)"/>
+<use xlink:href="#s" transform="translate(127,262) rotate(-30) scale(.6)"/>
+<use xlink:href="#s" transform="translate(105,256) rotate(-32) scale(.6)"/>
+<use xlink:href="#s" transform="translate(86,275) rotate(-44) scale(.45)"/>
+</g>
+<g id="eye"><circle cx="81" cy="300" r="12" fill="#1E1814"/><circle cx="77" cy="296" r="4" fill="#F4E8D8"/></g>
+</svg>

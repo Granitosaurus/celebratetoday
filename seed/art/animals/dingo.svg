@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="350" y2="440">
+      <stop offset="0" stop-color="#EEB06A"/><stop offset=".55" stop-color="#E09D56"/><stop offset="1" stop-color="#D08A45"/>
+    </linearGradient>
+    <linearGradient id="headCoat" gradientUnits="userSpaceOnUse" x1="-90" y1="-20" x2="55" y2="20">
+      <stop offset="0" stop-color="#EFB470"/><stop offset="1" stop-color="#E6A45D"/>
+    </linearGradient>
+    <linearGradient id="farCoat" gradientUnits="userSpaceOnUse" x1="0" y1="310" x2="0" y2="440">
+      <stop offset="0" stop-color="#A9682F"/><stop offset="1" stop-color="#BC7C42"/>
+    </linearGradient>
+    <linearGradient id="tailCoat" gradientUnits="userSpaceOnUse" x1="402" y1="255" x2="470" y2="350">
+      <stop offset="0" stop-color="#B87436"/><stop offset=".4" stop-color="#D9944E"/><stop offset="1" stop-color="#CB8542"/>
+    </linearGradient>
+    <linearGradient id="belly" gradientUnits="userSpaceOnUse" x1="262" y1="270" x2="272" y2="334">
+      <stop offset="0" stop-color="#A9682F" stop-opacity="0"/><stop offset="1" stop-color="#A9682F" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF1DE"/><stop offset=".6" stop-color="#F8EBD3"/><stop offset="1" stop-color="#E2CBA4"/>
+    </linearGradient>
+    <linearGradient id="tipCream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F8EBD3"/><stop offset="1" stop-color="#DCC092"/>
+    </linearGradient>
+    <linearGradient id="earth" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#C96540"/><stop offset="1" stop-color="#B4512D"/>
+    </linearGradient>
+    <clipPath id="torsoClip"><path d="M150,200 C190,205 215,214 245,219 C290,226 330,221 356,219 C394,217 414,238 415,270 C415,290 400,298 372,298 C340,296 304,316 266,333 C238,344 205,349 185,347 C150,342 122,310 114,275 C108,245 116,215 150,200 Z"/></clipPath>
+    <clipPath id="tailClip"><path d="M398,254 C424,248 446,264 461,292 C475,320 471,346 480,376 C456,376 434,360 427,332 C421,308 420,284 398,276 Z"/></clipPath>
+    <clipPath id="feetClip">
+      <path d="M212,320 L236,320 L235,440 C236,452 238,462 237,472 L201,472 C197,462 204,455 212,450 Z"/>
+      <path d="M290,285 L362,285 C356,350 358,375 356,398 C352,420 347,440 347,472 L306,472 C302,462 310,455 320,449 C324,425 332,412 330,397 C314,374 296,346 290,285 Z"/>
+      <path d="M160,300 L200,300 C196,340 193,390 192,440 C193,452 195,462 194,472 L156,472 C152,462 160,455 168,450 Z"/>
+      <path d="M336,300 L412,280 C410,340 406,370 405,398 C402,420 396,440 396,472 L354,472 C350,462 358,455 369,449 C373,425 381,412 379,397 C360,376 336,350 336,300 Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="ground">
+    <path d="M52,470 C54,450 110,438 180,437 C250,434 340,434 390,440 C436,444 466,456 464,472 C460,488 370,492 258,492 C140,492 54,488 52,470 Z" fill="url(#earth)"/>
+  </g>
+
+  <g id="tail">
+    <path d="M398,254 C424,248 446,264 461,292 C475,320 471,346 480,376 C456,376 434,360 427,332 C421,308 420,284 398,276 Z" fill="url(#tailCoat)"/>
+  </g>
+  <g id="tail-tip">
+    <path clip-path="url(#tailClip)" d="M410,342 Q434,344 446,332 Q460,338 490,324 L490,380 L410,380 Z" fill="url(#tipCream)"/>
+  </g>
+
+  <g id="far-legs" fill="url(#farCoat)">
+    <path d="M208,310 L238,310 C236,350 235,400 235,440 C236,452 238,462 237,472 L201,472 C197,462 204,455 212,450 C213,410 212,370 208,310 Z"/>
+    <path d="M290,285 L362,285 C356,350 358,375 356,398 C352,420 347,440 347,472 L306,472 C302,462 310,455 320,449 C324,425 332,412 330,397 C314,374 296,346 290,285 Z"/>
+  </g>
+
+  <g id="body">
+    <path d="M150,200 C190,205 215,214 245,219 C290,226 330,221 356,219 C394,217 414,238 415,270 C415,290 400,298 372,298 C340,296 304,316 266,333 C238,344 205,349 185,347 C150,342 122,310 114,275 C108,245 116,215 150,200 Z" fill="url(#coat)"/>
+    <path clip-path="url(#torsoClip)" d="M190,262 L370,262 L370,352 L190,352 Z" fill="url(#belly)"/>
+  </g>
+
+  <g id="chest-patch">
+    <path d="M124,232 C140,232 160,254 163,286 C165,308 163,322 156,328 C138,318 126,298 121,274 C118,258 118,242 124,232 Z" fill="url(#cream)"/>
+  </g>
+
+  <g id="near-legs" fill="url(#coat)">
+    <path d="M166,300 C166,270 212,270 208,310 C202,345 194,390 192,440 C193,452 195,462 194,472 L156,472 C152,462 160,455 168,450 C169,410 170,350 166,300 Z"/>
+    <path d="M338,290 C340,250 370,226 400,240 C420,254 415,290 411,320 C407,350 406,372 405,398 C402,420 396,440 396,472 L354,472 C350,462 358,455 369,449 C373,425 381,412 379,397 C360,376 334,340 338,290 Z"/>
+  </g>
+
+  <g id="white-feet" clip-path="url(#feetClip)">
+    <path d="M196,433 Q224,440 242,433 L242,476 L196,476 Z" fill="#E9D7B8"/>
+    <path d="M300,433 Q334,440 360,433 L360,476 L300,476 Z" fill="#E9D7B8"/>
+    <path d="M150,431 Q180,438 200,431 L200,476 L150,476 Z" fill="url(#cream)"/>
+    <path d="M348,431 Q386,438 408,431 L408,476 L348,476 Z" fill="url(#cream)"/>
+  </g>
+
+  <g id="neck">
+    <path d="M124,118 C126,150 124,180 118,210 C113,228 111,244 113,262 C120,228 140,228 160,250 C190,262 230,240 252,220 C222,208 208,170 204,112 Z" fill="url(#coat)"/>
+  </g>
+
+  <g id="far-ear" transform="translate(150 100) rotate(45)">
+    <path d="M-10,-38 C-10,-62 -8,-84 0,-105 C16,-90 28,-66 34,-38 Z" fill="#C5803F"/>
+  </g>
+
+  <g id="head" transform="translate(150 100) rotate(45)">
+    <path d="M-98,-6 C-98,-16 -90,-18 -80,-19 C-62,-21 -46,-24 -34,-30 C-24,-39 -10,-49 10,-49 C34,-49 52,-34 55,-10 C58,20 44,50 14,50 C-8,50 -30,46 -48,46 C-58,46 -66,47 -73,45 C-81,42 -81,32 -73,30 C-56,28 -40,22 -27,12 C-46,11 -68,12 -86,10 C-94,8 -98,2 -98,-6 Z" fill="url(#headCoat)"/>
+  </g>
+
+  <g id="near-ear" transform="translate(150 100) rotate(45)">
+    <path d="M10,-34 C12,-62 20,-88 35,-109 C50,-84 58,-50 53,-16 C40,-22 24,-28 10,-34 Z" fill="#D8924B"/>
+    <path d="M23,-40 C24,-58 28,-72 35,-85 C43,-68 47,-50 45,-32 C38,-36 30,-38 23,-40 Z" fill="#F3CDAE"/>
+  </g>
+
+  <g id="mouth" transform="translate(150 100) rotate(45)">
+    <path d="M-26,12 C-36,10.500 -46,11 -57,11 C-60,16 -59,21 -56,26 C-45,23 -35,19 -26,12 Z" fill="#2B211C"/>
+  </g>
+
+  <g id="eye-nose" transform="translate(150 100) rotate(45)">
+    <path d="M-100,-8 C-100,-20 -88,-22 -80,-19 C-76,-10 -82,0 -92,2 C-98,2 -100,-3 -100,-8 Z" fill="#2B211C"/>
+    <ellipse cx="-13" cy="-18" rx="8" ry="7" fill="#2B211C"/>
+    <circle cx="-16" cy="-19" r="2.4" fill="#F8EBD3"/>
+  </g>
+</svg>

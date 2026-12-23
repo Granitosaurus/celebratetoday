@@ -33,7 +33,7 @@
       <span class="lbl">{{ t('Also today') }}</span>
       <ul class="briefs mt-2">
         {% for e in stories[:10] %}
-        <li class="flex gap-2 items-start">{{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
+        <li class="flex gap-2 items-start">{{ event_img(e, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
         {% endfor %}
       </ul>
       <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>

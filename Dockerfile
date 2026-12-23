@@ -53,6 +53,14 @@ COPY celebratetoday/emoji_allowlist.json ./celebratetoday/
 COPY scripts/press_emoji.py ./scripts/
 RUN .venv/bin/python scripts/press_emoji.py --font /NotoColorEmoji.ttf --out out
 
+# ---- Event drawings: printed the same way, from the SVGs in seed/art ----
+FROM emoji AS art
+RUN apt-get update && apt-get install -y --no-install-recommends librsvg2-bin \
+    && rm -rf /var/lib/apt/lists/*
+COPY scripts/press_art.py ./scripts/
+COPY seed/art ./seed/art
+RUN .venv/bin/python scripts/press_art.py --out art
+
 # ---- Python runtime ----
 FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime
 COPY --from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b /uv /usr/local/bin/uv
@@ -85,6 +93,7 @@ COPY seed/calendars ./seed/calendars
 COPY seed/wikidata/observances.json ./seed/wikidata/observances.json
 COPY --from=css /build/out/app.css ./celebratetoday/static/app.css
 COPY --from=emoji /build/out ./celebratetoday/static/emoji
+COPY --from=art /build/art ./celebratetoday/static/art
 RUN uv sync --locked --no-dev
 
 ENV PATH="/app/.venv/bin:${PATH}" \

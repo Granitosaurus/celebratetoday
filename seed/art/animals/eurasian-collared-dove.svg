@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gBranch" x1="0" y1="350" x2="0" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A98560"/><stop offset="1" stop-color="#6E5038"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="330" y1="250" x2="470" y2="345" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4AC97"/><stop offset="1" stop-color="#9A8371"/>
+    </linearGradient>
+    <linearGradient id="gTip" x1="482" y1="322" x2="454" y2="372" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F1E9E2"/><stop offset="1" stop-color="#D0C2B7"/>
+    </linearGradient>
+    <linearGradient id="gBody" x1="265" y1="190" x2="190" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C9B19C"/><stop offset=".45" stop-color="#E6D6CD"/><stop offset="1" stop-color="#D2BCB0"/>
+    </linearGradient>
+    <linearGradient id="gPrim" x1="300" y1="230" x2="400" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6E645D"/><stop offset="1" stop-color="#453E3A"/>
+    </linearGradient>
+    <linearGradient id="gWing" x1="225" y1="170" x2="235" y2="295" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DAC1A9"/><stop offset="1" stop-color="#BA9F87"/>
+    </linearGradient>
+    <linearGradient id="gNeck" x1="112" y1="130" x2="160" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D8C0B5"/><stop offset=".5" stop-color="#D8C0B5"/><stop offset="1" stop-color="#E3D2C9" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gHead" cx="92" cy="94" r="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E4D3CA"/><stop offset="1" stop-color="#D8C0B5"/>
+    </radialGradient>
+    <linearGradient id="gBar" x1="120" y1="0" x2="180" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#36343A"/><stop offset="1" stop-color="#1F1E21"/>
+    </linearGradient>
+    <linearGradient id="gBill" x1="0" y1="112" x2="0" y2="134" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A484C"/><stop offset="1" stop-color="#2B2A2C"/>
+    </linearGradient>
+    <radialGradient id="gEye" cx="90" cy="107" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8E1F1C"/><stop offset="1" stop-color="#350B0C"/>
+    </radialGradient>
+    <path id="bodyShape" d="M108 90 L143 96 Q146 99 147 104 C152 118 168 134 190 146 C238 164 292 215 331 239 L372 261.500 C378 280 370 306 350 312 C318 294 300 306 262 311 C186 322 100 284 82 226 C75 200 84 176 88 153 Z"/>
+    <path id="tailShape" d="M318 232 L331 239 L486 322 Q491 325 488.500 330 L463 375 Q460 379 455 376 L305 285 Z"/>
+    <clipPath id="cBody"><use href="#bodyShape"/></clipPath>
+    <clipPath id="cTail"><use href="#tailShape"/></clipPath>
+  </defs>
+  <g transform="translate(-3 28)">
+    <g id="branch">
+      <path d="M118 362 C175 350 255 350 336 358 C346 360 346 378 336 379 C255 374 180 374 121 384 C110 385 108 365 118 362 Z" fill="url(#gBranch)"/>
+    </g>
+    <g id="tail"><use href="#tailShape" fill="url(#gTail)"/></g>
+    <g id="tail-tip">
+      <path clip-path="url(#cTail)" d="M464 300 L500 320 L460 392 L424 368 Z" fill="url(#gTip)"/>
+    </g>
+    <g id="legs" fill="none" stroke="#B4505A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M236 300 L230 354" stroke-width="12"/>
+      <path d="M230 354 Q216 351 208 364 M230 354 Q227 358 226 368 M230 354 Q242 352 247 362" stroke-width="10"/>
+      <path d="M194 300 L186 354" stroke-width="12"/>
+      <path d="M186 354 Q172 351 164 364 M186 354 Q183 358 182 368 M186 354 Q198 352 203 362" stroke-width="10"/>
+    </g>
+    <g id="body"><use href="#bodyShape" fill="url(#gBody)"/></g>
+    <g id="wing-tip">
+      <path d="M285 222 C330 240 380 272 412 307 C414 311 411 313 407 312 C365 313 310 304 262 284 Z" fill="url(#gPrim)"/>
+    </g>
+    <g id="wing">
+      <path d="M163 214 C164 180 198 162 232 178 C274 200 318 232 345 262 C349 267 346 271 340 273 C300 291 246 299 208 278 C180 262 162 240 163 214 Z" fill="url(#gWing)"/>
+    </g>
+    <g id="head">
+      <path clip-path="url(#cBody)" d="M60 100 L230 100 L230 240 L60 240 Z" fill="url(#gNeck)"/>
+      <circle cx="108" cy="118" r="41" fill="url(#gHead)"/>
+    </g>
+    <g id="neck-bar-edge" clip-path="url(#cBody)">
+      <path d="M166 116 C160 142 146 156 121 165 C117 167 118 171 122 171 C152 175 178 164 194 136 Z" fill="#FBF8F4" stroke="#FBF8F4" stroke-width="17" stroke-linejoin="round"/>
+    </g>
+    <g id="neck-bar" clip-path="url(#cBody)">
+      <path d="M166 116 C160 142 146 156 121 165 C117 167 118 171 122 171 C152 175 178 164 194 136 Z" fill="url(#gBar)"/>
+    </g>
+    <g id="bill">
+      <path d="M71 112 C58 112 44 116 31 124 C27 127 28 131 33 131 C46 129 59 128 71 127 C77 125 77 113 71 112 Z" fill="url(#gBill)"/>
+    </g>
+    <g id="eye-ring"><circle cx="95" cy="110" r="14.500" fill="#FBF8F4"/></g>
+    <g id="eye">
+      <circle cx="95" cy="110" r="9.500" fill="url(#gEye)"/>
+      <circle cx="92" cy="106.500" r="2.500" fill="#F3DDD6"/>
+    </g>
+  </g>
+</svg>

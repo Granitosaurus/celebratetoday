@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78CF88"/><stop offset="1" stop-color="#43A564"/></linearGradient>
+<linearGradient id="bf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD58A"/><stop offset="1" stop-color="#E5A04C"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A52"/><stop offset="1" stop-color="#E63A2C"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2F6FF"/><stop offset="1" stop-color="#6FD3F5"/></linearGradient>
+<linearGradient id="wh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#DCDDE0"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A353C"/><stop offset="1" stop-color="#1C1A1D"/></linearGradient>
+<clipPath id="hc"><circle cx="328" cy="145" r="76"/></clipPath>
+<clipPath id="bc"><path id="bp" d="M150 0C150 -55 98 -91 20 -91C-70 -91 -130 -50 -158 -12Q-164 0 -152 14C-120 62 -60 93 15 93C95 93 150 55 150 0Z"/></clipPath>
+</defs>
+<g id="ground">
+<path d="M150 466Q205 433 285 462Q222 494 150 466Z" fill="#C98A45"/>
+<path d="M250 470Q310 438 400 456Q345 500 250 470Z" fill="#A96F38"/>
+<path d="M165 466L268 464M265 469L385 458" stroke="#7E5028" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g id="tail">
+<path d="M135 342L66 392Q58 404 68 414L82 428Q92 436 102 426L163 372Z" fill="url(#bk)"/>
+<path d="M88 376L66 392Q58 404 68 414L82 428Q92 436 102 426L119 411Z" fill="url(#bl)"/>
+</g>
+<g id="legs" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M226 344L220 404L239 456M220 458L239 456L269 464" stroke="#CF8A76" stroke-width="16"/>
+<path d="M275 330L280 398L307 452M286 455L307 452L342 457" stroke="#EDA892" stroke-width="18"/>
+</g>
+<g id="body">
+<g transform="translate(231 264) rotate(-45)">
+<use href="#bp" fill="url(#bf)"/>
+<g clip-path="url(#bc)"><path d="M-180 -110H150V-62C80 -40 0 -30 -180 10Z" fill="url(#gr)"/></g>
+</g>
+</g>
+<g id="red-vent">
+<g transform="translate(231 264) rotate(-45)"><g clip-path="url(#bc)">
+<path d="M-175 2C-120 2 -90 30 -35 34C15 38 45 65 40 110L-175 110Z" fill="url(#rd)"/>
+</g></g>
+</g>
+<g id="wing">
+<g transform="translate(231 264) rotate(-45)">
+<path d="M105 -55C85 -90 0 -92 -70 -66C-120 -46 -160 -22 -180 4Q-130 14 -70 20C10 35 100 10 105 -55Z" fill="url(#gr)"/>
+<path d="M-172 4Q-120 -12 -40 -4Q-90 18 -130 12Z" fill="#388F5A"/>
+<path d="M-90 16Q10 26 70 -10" fill="none" stroke="#45A266" stroke-width="10" stroke-linecap="round"/>
+</g>
+</g>
+<g id="shoulder-patch">
+<g transform="translate(231 264) rotate(-45)">
+<path d="M82 -50C68 -76 14 -74 -42 -46C-22 -18 62 -6 82 -50Z" fill="url(#bl)"/>
+</g>
+</g>
+<g id="head">
+<circle cx="328" cy="145" r="76" fill="url(#bf)"/>
+</g>
+<g id="throat">
+<g clip-path="url(#hc)"><path d="M284 164Q340 154 415 160V212Q375 228 335 214Q298 200 284 164Z" fill="url(#wh)"/></g>
+</g>
+<g id="crown-stripe">
+<g clip-path="url(#hc)"><path d="M240 140C250 100 285 88 330 90C365 92 390 102 415 120V50H240Z" fill="url(#bk)"/></g>
+</g>
+<g id="eyebrow">
+<path d="M262 134C290 112 340 108 400 126L397 143C345 127 300 130 266 150Z" fill="#FFFCF0"/>
+</g>
+<g id="eye-stripe">
+<g clip-path="url(#hc)"><path d="M245 164C280 126 345 119 415 140V167C370 164 335 164 300 180C280 190 262 200 245 205Z" fill="url(#bk)"/></g>
+</g>
+<g id="bill">
+<path d="M397 137C428 134 457 145 471 165Q473 171 466 170C445 166 422 170 399 169Q392 153 397 137Z" fill="#4A2E27"/>
+<path d="M397 154C415 156 432 158 446 163C430 167 415 169 399 169Z" fill="#B8714A"/>
+</g>
+<g id="eye">
+<circle cx="366" cy="147" r="14" fill="#8A5238"/>
+<circle cx="366" cy="147" r="10.500" fill="#0E0C0F"/>
+<circle cx="362" cy="143" r="4.500" fill="#fff"/>
+</g>
+</svg>

@@ -17,7 +17,7 @@
     <div class="meta">{{ status_badge(e) }}{% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}" title="{{ tag_name(tags[tag]) }}">{{ tag_name(tag) }}</a>{% endfor %}</div>
 
     <div class="article-body">
-      <figure class="photo square"><div class="plate">{{ emoji_img(e.emoji, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div></figure>
+      <figure class="photo square"><div class="plate">{{ event_img(e, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div></figure>
       <div>
         {% if e.description %}<p class="dropcap"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
         {% if e.url %}<p class="mt-2"><a class="more lbl" href="{{ e.url }}" rel="noopener nofollow ugc">{{ t('Source ↗') }}</a></p>{% endif %}
@@ -61,7 +61,7 @@
     <section class="box">
       <span class="lbl">{{ t('Also on {date}', date=label) }}</span>
       <ul class="briefs mt-2">
-        {% for a in also %}<li class="flex gap-2 items-start">{{ emoji_img(a.shown_emoji or a.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(a) }}"{{ lang_attrs(a, 'name') }}>{{ a.name }}</a></li>{% endfor %}
+        {% for a in also %}<li class="flex gap-2 items-start">{{ event_img(a, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(a) }}"{{ lang_attrs(a, 'name') }}>{{ a.name }}</a></li>{% endfor %}
       </ul>
       <a class="more lbl" href="/{{ day_key }}">{{ t('The whole day →') }}</a>
     </section>

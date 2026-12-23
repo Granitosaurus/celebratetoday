@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="420" y2="480">
+      <stop offset="0" stop-color="#40362d"/><stop offset="1" stop-color="#2B2520"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="420" y2="480">
+      <stop offset="0" stop-color="#F0C04A"/><stop offset="1" stop-color="#E2AF38"/>
+    </linearGradient>
+    <linearGradient id="pale" gradientUnits="userSpaceOnUse" x1="70" y1="110" x2="310" y2="260">
+      <stop offset="0" stop-color="#F6DC8C"/><stop offset="1" stop-color="#EBCB6B"/>
+    </linearGradient>
+    <linearGradient id="headg" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#55483b"/><stop offset="0.7" stop-color="#3A3128"/>
+    </linearGradient>
+    <path id="rear" d="M330 232 C355 232 375 230 400 230 C433 230 458 253 458 284 C458 315 433 338 398 338 C310 338 230 322 120 326 C80 327.500 52 350 52 381 C52 412 78 436 118 438"/>
+    <path id="tailshape" d="M108 407.600 L119 408 C200 412 255 406 320 418 C370 427 425 440 466 427 C425 456 370 460 320 454 C250 446 200 472 117 468 L108 467.600 Z"/>
+    <clipPath id="ctail"><use href="#tailshape"/></clipPath>
+    <clipPath id="cback"><path d="M120 84 C152 81 180 82 198 96 C218 112 231 127 244 144 C253 156 264 175 276 184 C292 195 312 202 331 202 L331 262 L322 262 C295 258 270 241 248 226 C230 213 216 193 203 175 C193 161 184 149 168 135 C156 125 138 116 122 116 Z"/></clipPath>
+  </defs>
+
+  <g id="tail"><use href="#tailshape" fill="url(#dark)"/></g>
+
+  <g id="body-rear" fill="none">
+    <use href="#rear" stroke="url(#dark)" stroke-width="60"/>
+  </g>
+
+  <g id="body-rear-bands" fill="none">
+    <g clip-path="url(#ctail)">
+      <path d="M118 438 C200 442 250 428 320 436 C370 442 420 452 464 428" stroke="url(#gold)" stroke-width="80" stroke-dasharray="18.5 37" stroke-dashoffset="-18.5"/>
+    </g>
+    <path d="M330 232 C355 232 375 230 400 230 C433 230 458 253 458 284 C458 315 433 338 398 338 C310 338 230 322 120 326 C80 327.500 52 350 52 381 C52 412 78 436 118 438" stroke="url(#gold)" stroke-width="60" stroke-dasharray="18.5 37" stroke-dashoffset="-18.5"/>
+    <g stroke="#FFF0C8" stroke-linecap="round" stroke-opacity="0.16">
+      <path d="M334 218 C365 218 380 216 400 216 C420 216 437 228 443 246" stroke-width="16"/>
+      <path d="M385 324 C310 324 230 308 120 312 C76 314 40 342 38 378" stroke-width="16"/>
+      <path d="M110 423 C190 427 250 416 310 424" stroke-width="13"/>
+    </g>
+  </g>
+
+  <g id="body-front">
+    <path fill="url(#dark)" d="M120 84 C152 81 180 82 198 96 C218 112 231 127 244 144 C253 156 264 175 276 184 C292 195 312 202 331 202 L331 262 C301 262 261 253 239 239 C219 226 196 205 184 190 C175 178 166 162 154 152 C145 145 136 131 124 132 Z"/>
+  </g>
+
+  <g id="belly">
+    <path fill="url(#pale)" d="M122 132 C136 131 145 145 154 152 C166 162 175 178 184 190 C196 205 219 226 239 239 C261 253 295 262 324 262 C295 258 270 241 248 226 C230 213 216 193 203 175 C193 161 184 149 168 135 C156 125 138 116 122 116 Z"/>
+  </g>
+
+  <g id="body-front-bands" fill="none">
+    <g clip-path="url(#cback)">
+      <path d="M122 108 C215 100 205 232 330 232" stroke="url(#gold)" stroke-width="96" stroke-dasharray="17 34" stroke-dashoffset="-17"/>
+    </g>
+    <path d="M146 95 C186 91 206 118 226 146 C242 168 254 188 276 201" stroke="#FFF0C8" stroke-opacity="0.16" stroke-width="16" stroke-linecap="round"/>
+  </g>
+
+  <g id="tongue" fill="none" stroke="#4A2A2E" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M60 117 C50 117 44 117 38 119" stroke-width="8"/>
+    <path d="M23 112 C30 114 34 116 38 119 C34 122 30 126 25 131" stroke-width="6"/>
+  </g>
+
+  <g id="head">
+    <path fill="url(#headg)" d="M134 84 C112 79 88 80 70 90 C56 98 50 107 52 116 C54 127 68 133 86 135 C104 138 122 137 132 133 C140 118 140 98 134 84 Z"/>
+    <path fill="url(#pale)" d="M52 116 C54 128 68 134 86 136 C106 139 126 136 142 143 L143 119 C116 124 80 123 53 118 Z"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="84" cy="103" r="14.500" fill="#F0C04A"/>
+    <circle cx="84" cy="103" r="8.500" fill="#0F0D0B"/>
+    <circle cx="81" cy="100" r="3" fill="#F5EBD0"/>
+  </g>
+</svg>

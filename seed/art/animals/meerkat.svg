@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gSand" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#E39A5C"/><stop offset="1" stop-color="#C06A34"/></linearGradient>
+    <linearGradient id="gFur" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#E2BD88"/><stop offset="1" stop-color="#C2935C"/></linearGradient>
+    <linearGradient id="gLeg" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#D3A871"/><stop offset="1" stop-color="#B08150"/></linearGradient>
+    <linearGradient id="gFoot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D7AE"/><stop offset="1" stop-color="#D9B482"/></linearGradient>
+    <linearGradient id="gArm" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#CB9D66"/><stop offset="0.7" stop-color="#AD7C4A"/><stop offset="1" stop-color="#8A6440"/></linearGradient>
+    <linearGradient id="gBelly" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#F6EAD3"/><stop offset="1" stop-color="#E6D2B0"/></linearGradient>
+    <linearGradient id="gTail" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0" stop-color="#B98A56"/><stop offset="1" stop-color="#C4945E"/></linearGradient>
+    <linearGradient id="gFace" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FAF2E2"/><stop offset="1" stop-color="#EBDABC"/></linearGradient>
+    <linearGradient id="gSnout" x1="0.7" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#E9CFA4"/><stop offset="1" stop-color="#B98850"/></linearGradient>
+    <linearGradient id="gDark" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#46352A"/><stop offset="1" stop-color="#2A1F18"/></linearGradient>
+    <clipPath id="cBody"><path d="M176 98 C176 130 168 142 166 168 C164 220 150 280 152 340 C153 376 172 396 208 396 C245 396 263 376 264 340 C266 280 252 220 250 168 C248 142 240 130 240 98 Z"/></clipPath>
+  </defs>
+  <g id="sand-mound">
+    <path d="M48 491 C36 491 38 481 50 477 C100 462 130 434 206 434 C290 434 330 465 400 470 C450 473 490 471 490 482 Q490 491 478 491 Z" fill="url(#gSand)"/>
+  </g>
+  <g id="tail">
+    <path d="M240 377 C302 400 335 351 386 356 C442 361 476 406 473 470 A7 7 0 0 1 459 470 C460 414 430 380 384 376 C338 372 300 424 240 401 Z" fill="url(#gTail)"/>
+  </g>
+  <g id="tail-tip">
+    <path d="M459.8 403.6 C469.5 421.8 474.2 444.4 473 470 A7 7 0 0 1 459 470 C459.4 447.6 454.8 428.7 446.2 413.9 Q451 405 459.8 403.6 Z" fill="url(#gDark)"/>
+  </g>
+  <g id="hind-legs">
+    <path d="M153 345 C152 385 166 405 164 440 L195 440 C195 415 202 400 206 380 Z" fill="url(#gLeg)"/>
+    <path d="M263 345 C265 385 252 405 255 440 L224 440 C223 415 215 400 210 380 Z" fill="url(#gLeg)"/>
+    <path d="M146 446 C146 434 162 430 176 430 C192 430 199 437 199 445 C199 453 192 455 172 455 C154 455 146 454 146 446 Z" fill="url(#gFoot)"/>
+    <path d="M208 447 C208 435 224 431 238 431 C254 431 261 438 261 446 C261 454 254 456 234 456 C216 456 208 455 208 447 Z" fill="url(#gFoot)"/>
+  </g>
+  <g id="body">
+    <path d="M176 98 C176 130 168 142 166 168 C164 220 150 280 152 340 C153 376 172 396 208 396 C245 396 263 376 264 340 C266 280 252 220 250 168 C248 142 240 130 240 98 Z" fill="url(#gFur)"/>
+  </g>
+  <g id="back-bands" clip-path="url(#cBody)" fill="#8A6440">
+    <path d="M270 226 C258 224 246 227 238 236 C248 239 260 240 270 240 Z"/>
+    <path d="M270 260 C258 258 246 261 238 270 C248 273 260 274 270 274 Z"/>
+    <path d="M270 294 C260 292 249 295 241 304 C250 307 260 308 270 308 Z"/>
+    <path d="M270 328 C260 326 250 329 242 338 C250 341 260 342 270 342 Z"/>
+  </g>
+  <g id="belly">
+    <path d="M182 104 C180 150 176 190 170 250 C163 310 164 380 200 384 C236 382 240 320 234 260 C229 200 230 150 228 104 Z" fill="url(#gBelly)"/>
+  </g>
+  <g id="forelegs">
+    <path d="M167 176 C168 160 187 160 189 176 C190 202 197 226 198 247 C198 263 177 264 175 249 C173 226 166 202 167 176 Z" fill="url(#gArm)"/>
+    <path d="M249 178 C249 161 228 160 226 176 C224 202 213 226 211 247 C210 264 231 266 234 251 C240 228 249 204 249 178 Z" fill="url(#gArm)"/>
+  </g>
+  <g id="ears" fill="url(#gDark)">
+    <ellipse cx="141" cy="87" rx="12" ry="14" transform="rotate(8 141 87)"/>
+    <ellipse cx="255" cy="96" rx="14" ry="16" transform="rotate(-10 255 96)"/>
+  </g>
+  <g id="head">
+    <path d="M200 21 C232 21 253 44 252 74 C251 104 232 124 206 125 C176 126 148 104 147 72 C147 42 168 21 200 21 Z" fill="url(#gFur)"/>
+    <path d="M192 50 C200 40 232 42 239 68 C243 96 228 119 204 121 C176 122 154 104 152 78 C150 48 180 40 192 50 Z" fill="url(#gFace)"/>
+  </g>
+  <g id="eye-patches" fill="url(#gDark)">
+    <ellipse cx="172" cy="68" rx="12" ry="17" transform="rotate(8 172 68)"/>
+    <ellipse cx="215" cy="70" rx="15" ry="18" transform="rotate(-12 215 70)"/>
+  </g>
+  <g id="eyes">
+    <ellipse cx="170" cy="69" rx="6.500" ry="8" fill="#6B4224"/>
+    <circle cx="212" cy="70" r="8.500" fill="#6B4224"/>
+    <ellipse cx="169.500" cy="69.500" rx="4.200" ry="5.500" fill="#120C08"/>
+    <circle cx="211.500" cy="70.500" r="5.800" fill="#120C08"/>
+    <circle cx="167.500" cy="65.500" r="2.800" fill="#FFF8EA"/>
+    <circle cx="209" cy="66.500" r="3.400" fill="#FFF8EA"/>
+  </g>
+  <g id="snout">
+    <path d="M190 80 C199 82 208 93 207 105 C205 120 188 127 171 126 C160 125 155 118 158 110 C163 101 176 95 181 86 C183 82 186 79 190 80 Z" fill="url(#gSnout)"/>
+  </g>
+  <g id="nose">
+    <path d="M154 113 C154 104 163 101 171 103 C179 105 179 113 173 118 C166 124 154 122 154 113 Z" fill="#3A271E"/>
+  </g>
+</svg>

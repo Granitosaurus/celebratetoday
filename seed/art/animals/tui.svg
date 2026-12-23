@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="plum" gradientUnits="userSpaceOnUse" x1="110" y1="40" x2="290" y2="370"><stop offset="0" stop-color="#24394A"/><stop offset=".45" stop-color="#14202B"/><stop offset=".72" stop-color="#241F22"/><stop offset="1" stop-color="#6B4A38"/></linearGradient>
+<linearGradient id="bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D2AE82"/><stop offset=".55" stop-color="#B08A60"/><stop offset="1" stop-color="#8A6B4A"/></linearGradient>
+<linearGradient id="tailg" gradientUnits="userSpaceOnUse" x1="350" y1="310" x2="460" y2="480"><stop offset="0" stop-color="#14202B"/><stop offset="1" stop-color="#1D2C40"/></linearGradient>
+<linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7485DC"/><stop offset="1" stop-color="#3B4BA3"/></linearGradient>
+<linearGradient id="bronze" gradientUnits="userSpaceOnUse" x1="240" y1="140" x2="385" y2="320"><stop offset="0" stop-color="#5A4032"/><stop offset=".4" stop-color="#91664A"/><stop offset="1" stop-color="#6E4D3A"/></linearGradient>
+<radialGradient id="sheen"><stop offset="0" stop-color="#66B9C4"/><stop offset=".45" stop-color="#3592A3"/><stop offset=".75" stop-color="#1F7A8C" stop-opacity=".75"/><stop offset="1" stop-color="#1F7A8C" stop-opacity="0"/></radialGradient>
+<linearGradient id="wingg" gradientUnits="userSpaceOnUse" x1="210" y1="190" x2="370" y2="370"><stop offset="0" stop-color="#1C2C3B"/><stop offset="1" stop-color="#0F1922"/></linearGradient>
+<linearGradient id="tealw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FB0BF"/><stop offset="1" stop-color="#1F7A8C"/></linearGradient>
+<linearGradient id="billg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46464B"/><stop offset=".6" stop-color="#2B2B2E"/></linearGradient>
+<radialGradient id="puff" cx=".48" cy=".4" r=".62"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7F8F5"/><stop offset="1" stop-color="#8C9CAC"/></radialGradient>
+<linearGradient id="puffb" x1="1" y1=".2" x2="0" y2=".6"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F7F8F5"/><stop offset="1" stop-color="#5F7288"/></linearGradient>
+<clipPath id="bodyclip"><path d="M108 92C104 120 112 134 108 152C98 182 100 222 118 256C140 300 186 338 240 350C285 360 330 358 362 346C378 340 384 326 376 306C362 268 330 226 296 190C268 160 236 130 212 84Z"/></clipPath>
+<clipPath id="headclip"><path d="M98 84C96 48 122 22 158 22C194 22 214 50 216 88C216 124 192 146 158 146C126 146 100 122 98 84Z"/></clipPath>
+<mask id="behind" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M24 428C100 420 170 415 240 408C320 402 410 392 486 380Q494 394 488 409C410 422 320 434 240 441C170 447 100 456 26 464Q18 446 24 428Z" fill="#000"/></mask>
+</defs>
+<g id="branch"><path d="M24 428C100 420 170 415 240 408C320 402 410 392 486 380Q494 394 488 409C410 422 320 434 240 441C170 447 100 456 26 464Q18 446 24 428Z" fill="url(#bark)"/></g>
+<g id="tail" mask="url(#behind)"><path d="M318 296L362 286C394 340 444 392 487 444C488 464 456 490 434 490C400 440 364 392 322 344Z" fill="url(#tailg)"/><path d="M396 356C420 388 446 414 470 444Q468 453 460 457C436 424 412 394 396 356Z" fill="url(#violet)"/></g>
+<g id="far-leg" fill="none" stroke="#3C3C41" stroke-linecap="round" stroke-linejoin="round"><path d="M214 324L202 408" stroke-width="15"/><path d="M202 411Q182 407 176 425M202 411Q198 416 198 430M202 411Q220 407 225 421" stroke-width="13"/></g>
+<g id="body"><path d="M108 92C104 120 112 134 108 152C98 182 100 222 118 256C140 300 186 338 240 350C285 360 330 358 362 346C378 340 384 326 376 306C362 268 330 226 296 190C268 160 236 130 212 84Z" fill="url(#plum)"/></g>
+<g id="back-sheen" clip-path="url(#bodyclip)"><path d="M238 128C290 160 350 230 392 320L372 330C340 280 300 226 262 192C250 176 242 154 238 128Z" fill="url(#bronze)"/></g>
+<g id="breast-sheen" clip-path="url(#bodyclip)"><ellipse cx="124" cy="238" rx="40" ry="80" transform="rotate(-20 124 238)" fill="url(#sheen)"/></g>
+<g id="near-leg"><path d="M236 326Q262 316 290 334C290 352 280 366 268 372Q250 366 236 326Z" fill="#4A362D"/><g fill="none" stroke="#2B2B2E" stroke-linecap="round" stroke-linejoin="round"><path d="M268 360L260 404" stroke-width="17"/><path d="M260 406Q238 402 231 422M260 406Q255 414 256 429M260 406Q280 402 286 417" stroke-width="14"/></g></g>
+<g id="wing"><path d="M206 196C222 178 252 184 278 206C318 240 366 296 398 350C402 360 394 364 384 360C340 352 280 336 240 300C208 270 192 222 206 196Z" fill="url(#wingg)"/><path d="M244 196C270 198 306 236 330 268C300 258 262 232 244 196Z" fill="url(#violet)"/><path d="M226 258C262 270 316 302 358 340C306 332 246 308 226 258Z" fill="url(#tealw)"/></g>
+<g id="wing-bar"><path d="M214 213C222 208 229 214 235 223C241 231 249 236 252 243C252 250 244 252 237 248C225 242 215 232 212 223Q210 216 214 213Z" fill="#F7F8F5"/></g>
+<g id="head"><path d="M98 84C96 48 122 22 158 22C194 22 214 50 216 88C216 124 192 146 158 146C126 146 100 122 98 84Z" fill="url(#plum)"/><g clip-path="url(#headclip)"><ellipse cx="134" cy="70" rx="54" ry="44" fill="url(#sheen)"/></g></g>
+<g id="neck-filaments" fill="#F7F8F5"><path d="M164 142C179 154 182 176 167 194C163 176 158 160 164 142Z"/><path d="M181 114C200 130 206 156 193 180C186 160 176 140 181 114Z"/><path d="M203 120C222 131 232 150 228 174C214 160 203 142 203 120Z"/><path d="M215 102C234 115 249 134 254 158C237 147 220 126 215 102Z"/></g>
+<g id="bill"><path d="M106 67C76 67 44 79 22 113C46 98 76 95 106 95Q110 81 106 67Z" fill="url(#billg)"/></g>
+<g id="eye"><circle cx="139" cy="70" r="13" fill="#0B0D10"/><circle cx="134.500" cy="65" r="5" fill="#fff"/></g>
+<g id="throat-tufts"><g transform="translate(130 160) scale(.95)"><path d="M2-23C12-24 19-16 18-8C24-3 23 7 17 11C16 19 8 25-4 27C0 24 0 22-2 20C-9 23-17 19-17 11C-24 6-23-4-17-8C-18-17-9-24 2-23Z" fill="url(#puffb)"/></g><g transform="translate(97 155) rotate(10) scale(.95)"><path d="M2-23C12-24 19-16 18-8C24-3 23 7 17 11C16 19 8 25-4 27C0 24 0 22-2 20C-9 23-17 19-17 11C-24 6-23-4-17-8C-18-17-9-24 2-23Z" fill="url(#puff)"/></g></g>
+</svg>

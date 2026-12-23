@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="gBulb" gradientUnits="userSpaceOnUse" cx="212" cy="318" r="175">
+      <stop offset="0" stop-color="#BCDE9E"/><stop offset=".5" stop-color="#ACD48D"/><stop offset="1" stop-color="#A2CD84"/>
+    </radialGradient>
+    <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="222" cy="332" r="185">
+      <stop offset=".5" stop-color="#7FB069" stop-opacity="0"/><stop offset="1" stop-color="#7FB069"/>
+    </radialGradient>
+    <radialGradient id="gHi">
+      <stop offset="0" stop-color="#D3EBBB"/><stop offset=".45" stop-color="#D3EBBB" stop-opacity=".85"/><stop offset="1" stop-color="#D3EBBB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gStub" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D8CFA6"/><stop offset="1" stop-color="#B9AC7A"/>
+    </linearGradient>
+    <linearGradient id="gLeaf" gradientUnits="userSpaceOnUse" x1="-30" y1="-120" x2="30" y2="0">
+      <stop offset="0" stop-color="#5A9C68"/><stop offset="1" stop-color="#478756"/>
+    </linearGradient>
+    <linearGradient id="gLeaf5" gradientUnits="userSpaceOnUse" x1="425" y1="240" x2="480" y2="380">
+      <stop offset="0" stop-color="#5A9C68"/><stop offset="1" stop-color="#478756"/>
+    </linearGradient>
+    <linearGradient id="gVein" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="-60">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset="1" stop-color="#B5D9A5"/>
+    </linearGradient>
+    <linearGradient id="gS2" gradientUnits="userSpaceOnUse" x1="187" y1="197" x2="197" y2="284">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset="1" stop-color="#94C077"/>
+    </linearGradient>
+    <linearGradient id="gS4" gradientUnits="userSpaceOnUse" x1="359" y1="234" x2="318" y2="286">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset="1" stop-color="#94C077"/>
+    </linearGradient>
+    <linearGradient id="gS1" gradientUnits="userSpaceOnUse" x1="86" y1="278" x2="168" y2="331">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset=".72" stop-color="#B4D893"/><stop offset="1" stop-color="#B4D893" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gS3" gradientUnits="userSpaceOnUse" x1="0" y1="212" x2="0" y2="282">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset=".74" stop-color="#B9DB9A"/><stop offset="1" stop-color="#B9DB9A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gS5" gradientUnits="userSpaceOnUse" x1="410" y1="271" x2="350" y2="329">
+      <stop offset="0" stop-color="#BFDDA0"/><stop offset=".72" stop-color="#A9D18A"/><stop offset="1" stop-color="#A9D18A" stop-opacity="0"/>
+    </linearGradient>
+    <path id="leaf" d="M0,4 C-14,6 -29,-4 -30,-18 C-30,-23 -29,-26 -27,-29 C-38,-34 -41,-50 -33,-63 C-38,-72 -35,-88 -24,-96 C-24,-108 -16,-120 -6,-125 C-3,-135 4,-142 13,-147 C17,-139 19,-130 18,-122 C29,-116 34,-103 31,-91 C40,-82 41,-66 33,-57 C39,-46 37,-32 28,-26 C30,-12 16,4 0,4Z" fill="url(#gLeaf)"/>
+    <path id="vein" d="M-9.5,8 C-10,-30 -9,-80 2,-116 Q7,-124 11,-115 C10,-80 10,-35 9.5,8Z" fill="url(#gVein)"/>
+    <path id="bulbShape" d="M256,264 C324,264 373,310 373,370 C373,431 324,476 256,476 C188,476 139,431 139,370 C139,310 188,264 256,264Z"/>
+    <path id="s1" d="M208,420 C270,420 336,402 378,350 L378,372 C340,424 268,440 208,420Z"/>
+    <path id="s2" d="M130,342 C146,361 174,374 216,376 C182,393 146,382 130,362Z"/>
+    <path id="s3" d="M134,412 C152,434 178,446 208,449 C178,465 146,452 134,430Z"/>
+    <clipPath id="cBulb"><use href="#bulbShape"/></clipPath>
+  </defs>
+  <g id="leaves-back">
+    <use href="#leaf" transform="translate(186 188) rotate(-6) scale(1.08)"/>
+    <use href="#leaf" transform="translate(364 228) rotate(42) scale(.98)"/>
+  </g>
+  <g id="stalks-back">
+    <path d="M176.6,193 L177,198 C181,228 186,258 183,300 L213,300 C207,262 199,230 197,196 L196.6,191Z" fill="url(#gS2)"/>
+    <path d="M355,224.5 L352,227.6 C332,246 314,264 302,295 L334,302 C332,280 346,258 365.7,240 L369,237Z" fill="url(#gS4)"/>
+  </g>
+  <g id="base-stub">
+    <path d="M231,464 L233,485 Q234,492 242,492 L270,492 Q278,492 279,485 L281,464Z" fill="url(#gStub)"/>
+  </g>
+  <g id="bulb"><use href="#bulbShape" fill="url(#gBulb)"/></g>
+  <g id="bulb-shade"><use href="#bulbShape" fill="url(#gShade)"/></g>
+  <g id="bulb-highlight">
+    <ellipse cx="212" cy="318" rx="50" ry="31" transform="rotate(-28 212 318)" fill="url(#gHi)"/>
+  </g>
+  <g id="leaf-scars" clip-path="url(#cBulb)">
+    <g fill="#D3EBBB" transform="translate(0 -6)"><use href="#s1"/><use href="#s2"/><use href="#s3"/></g>
+    <g fill="#74A75E"><use href="#s1"/><use href="#s2"/><use href="#s3"/></g>
+  </g>
+  <g id="stalks-front">
+    <path d="M74.6,271 L75.7,275.4 C84,298 120,316 146,337 C158,334 166,320 162,307 C134,296 104,290 92.3,270.6 L91,266Z" fill="url(#gS1)"/>
+    <path d="M264.7,206 L263.5,210.6 C257,234 253,250 244,268 C242,282 284,286 282,268 C276,254 274,238 280.5,215.4 L282,211Z" fill="url(#gS3)"/>
+    <path d="M404,264 C392,276 378,290 350,306 C344,322 352,336 367,338 C378,314 404,292 417,278Z" fill="url(#gS5)"/>
+  </g>
+  <g id="leaves-front">
+    <use href="#leaf" transform="translate(82 266) rotate(-16) scale(-.9 .9)"/>
+    <use href="#leaf" transform="translate(274 206) rotate(16) scale(.93)"/>
+    <path transform="translate(-3 0)" d="M410,274 C406,256 414,240 428,236 C434,234 438,235 441,238 C452,228 472,236 477,250 C488,254 496,272 492,288 C500,300 500,318 493,330 C496,346 490,362 481,368 C480,376 475,384 468,391 C460,386 456,378 454,370 C445,364 440,350 443,338 C432,332 427,318 430,306 C418,306 409,292 412,282 C409,280 409,277 410,274Z" fill="url(#gLeaf5)"/>
+  </g>
+  <g id="leaf-veins">
+    <use href="#vein" transform="translate(186 188) rotate(-6) scale(1.08)"/>
+    <use href="#vein" transform="translate(364 228) rotate(42) scale(.98)"/>
+    <use href="#vein" transform="translate(82 266) rotate(-16) scale(-.9 .9)"/>
+    <use href="#vein" transform="translate(274 206) rotate(16) scale(.93)"/>
+    <path transform="translate(-3 0)" d="M407,264 C434,236 494,276 475,364 Q471,371 466,364 C470,306 442,262 420,278Z" fill="#BADBA3"/>
+  </g>
+</svg>

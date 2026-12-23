@@ -42,6 +42,8 @@ packages = ["celebratetoday"]
 [tool.ruff]
 line-length = 100
 target-version = "py313"
+# one-off exploration scripts, kept as a record
+extend-exclude = ["docs/design"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

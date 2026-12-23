@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#525E69"/><stop offset="1" stop-color="#303840"/></linearGradient>
+<linearGradient id="flank" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#CBD5DA"/><stop offset="0.55" stop-color="#C2CED4"/><stop offset="1" stop-color="#9AA7AE"/></linearGradient>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="235"><stop offset="0" stop-color="#687783"/><stop offset="0.35" stop-color="#687783" stop-opacity="0.95"/><stop offset="1" stop-color="#8E9CA5" stop-opacity="0"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="90" y1="285" x2="150" y2="385"><stop offset="0" stop-color="#F0593F"/><stop offset="1" stop-color="#D9442F"/></linearGradient>
+<linearGradient id="rfin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8503A"/><stop offset="1" stop-color="#9A2F1E"/></linearGradient>
+<linearGradient id="tooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDF9EE"/><stop offset="1" stop-color="#F6EFDC"/></linearGradient>
+<radialGradient id="ring" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F6E9BE"/><stop offset="1" stop-color="#D8C48A"/></radialGradient>
+<radialGradient id="muzzle" gradientUnits="userSpaceOnUse" cx="38" cy="262" r="58"><stop offset="0" stop-color="#6F7E89"/><stop offset="0.45" stop-color="#7D8C96" stop-opacity="0.85"/><stop offset="1" stop-color="#9AA7AE" stop-opacity="0"/></radialGradient>
+<path id="shape" d="M23 243 C24 220 44 197 74 176 C108 153 146 141 190 141 C256 141 314 176 350 211 C366 227 382 234 398 235 C408 246 408 269 398 281 C384 281 366 289 350 304 C308 344 256 376 190 376 C142 376 96 356 62 327 C44 313 29 300 25 288 C22 280 28 277 37 278 C49 279 63 278 63 265 C62 251 48 252 34 251 C26 251 23 249 23 243 Z"/>
+<clipPath id="inBody"><use href="#shape"/></clipPath>
+</defs>
+<g id="tail-fin"><path fill="url(#fin)" d="M386 239 C412 234 442 212 476 196 C487 191 494 197 490 207 C481 230 477 244 477 258 C477 272 481 286 490 309 C494 319 487 325 476 320 C442 304 412 281 386 277 Z"/></g>
+<g id="dorsal-fin"><path fill="url(#fin)" d="M178 156 C190 130 204 107 224 101 C242 96 256 105 268 116 C284 131 300 146 318 160 C322 167 314 180 306 186 L200 170 Z"/></g>
+<g id="adipose-fin"><path fill="url(#fin)" d="M340 212 C343 201 350 195 358 196 C367 197 369 206 368 213 C367 219 368 226 370 232 L350 230 Z"/></g>
+<g id="anal-fin"><path fill="url(#fin)" d="M290 336 C296 356 304 376 315 385 C325 392 333 386 337 374 C343 352 354 326 372 298 C374 284 366 280 356 284 Z"/></g>
+<g id="pelvic-fin"><path fill="url(#rfin)" d="M200 362 C206 384 220 404 236 411 C248 415 254 408 253 396 C252 382 250 368 246 350 Z"/></g>
+<g id="body"><use href="#shape" fill="url(#flank)"/><use href="#shape" fill="url(#muzzle)"/></g>
+<g id="belly-red" clip-path="url(#inBody)"><path fill="url(#red)" d="M10 276 L58 280 C84 298 122 306 170 308 C220 310 262 322 304 344 L290 400 L10 400 Z"/></g>
+<g id="back-shade" clip-path="url(#inBody)"><path fill="url(#back)" d="M10 130 L420 130 L420 262 L10 262 Z"/></g>
+<g id="gill-cover"><path fill="#7F8D97" d="M114 200 C139 224 143 268 121 300 C131 268 131 228 114 200 Z" stroke="#7F8D97" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="pectoral-fin"><path fill="url(#rfin)" d="M138 288 C156 282 184 288 206 304 C216 312 212 321 200 322 C176 324 150 318 138 306 C132 300 132 291 138 288 Z"/></g>
+<g id="mouth"><path fill="#33262A" d="M28 250 C46 250 65 251 65 265 C64 280 46 280 29 279 C31 271 31 260 28 250 Z"/><path fill="none" stroke="#4A5560" stroke-width="6" stroke-linecap="round" d="M27 248 C44 250 63 249 64 263"/><path fill="none" stroke="#A8301F" stroke-width="5" stroke-linecap="round" d="M28 281 C46 282 62 281 64 267"/></g>
+<g id="teeth" fill="url(#tooth)"><rect x="26.500" y="252" width="11" height="21" rx="1.500"/><rect x="39" y="252.500" width="10.500" height="20.500" rx="1.500"/><rect x="51" y="254" width="9" height="19" rx="1.500"/></g>
+<g id="eye"><circle cx="75" cy="230" r="13.500" fill="url(#ring)"/><circle cx="75" cy="230" r="9" fill="#1B1E22"/><circle cx="71.500" cy="226.500" r="2.800" fill="#F4F1E6"/></g>
+</svg>

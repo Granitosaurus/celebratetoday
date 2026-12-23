@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="reedg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c2e883"/><stop offset="1" stop-color="#86bc55"/></linearGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f6f2"/><stop offset="1" stop-color="#bddfdd"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f68cc"/><stop offset="1" stop-color="#253c92"/></linearGradient>
+<linearGradient id="ab" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8af2f4"/><stop offset=".45" stop-color="#3fb4e4"/><stop offset="1" stop-color="#2b78d8"/></linearGradient>
+<radialGradient id="th" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#a2f4f0"/><stop offset=".5" stop-color="#45b8e2"/><stop offset="1" stop-color="#2870cc"/></radialGradient>
+<radialGradient id="eye" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4660"/><stop offset=".6" stop-color="#1C1A24"/></radialGradient>
+<clipPath id="wc"><path d="M0,-6 C55,-18 95,-46 172,-46 C238,-46 275,-27 275,0 C275,27 238,46 172,46 C100,46 50,18 0,8 Z"/></clipPath>
+</defs>
+<g id="reed"><path d="M106,296 Q120,284 134,296 C140,360 148,430 158,495 L128,497 C120,430 112,360 106,296 Z" fill="url(#reedg)"/></g>
+<g id="far-wings"><path transform="translate(150 250) rotate(-55) scale(.97)" d="M0,-6 C55,-18 95,-46 172,-46 C238,-46 275,-27 275,0 C275,27 238,46 172,46 C100,46 50,18 0,8 Z" fill="url(#wg)"/></g>
+<g id="far-wing-bands"><g transform="translate(150 250) rotate(-55) scale(.97)"><path clip-path="url(#wc)" d="M86,-70 C98,-25 78,20 90,70 L204,70 C218,25 198,-25 210,-70 Z" fill="url(#bg)"/></g></g>
+<g id="far-legs" fill="none" stroke="#565069" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M108,288 L52,298 L86,322"/><path d="M118,300 L66,374 L112,384"/><path d="M134,306 L90,446 L134,440"/>
+</g>
+<g id="abdomen"><g transform="translate(166 283) rotate(17)"><rect x="0" y="-10.5" width="320" height="21" rx="10.5" fill="url(#ab)"/></g></g>
+<g id="abdomen-segments"><g transform="translate(166 283) rotate(17)" fill="none" stroke="#1d55a8" stroke-width="4" stroke-linecap="round"><path d="M58,-8V8M100,-8V8M142,-8V8M184,-8V8M226,-8V8M268,-8V8"/></g></g>
+<g id="thorax"><ellipse cx="141" cy="276" rx="47" ry="35" transform="rotate(17 141 276)" fill="url(#th)"/></g>
+<g id="near-wings"><path transform="translate(158 256) rotate(-21)" d="M0,-6 C55,-18 95,-46 172,-46 C238,-46 275,-27 275,0 C275,27 238,46 172,46 C100,46 50,18 0,8 Z" fill="url(#wg)"/></g>
+<g id="near-wing-bands"><g transform="translate(158 256) rotate(-21)"><path clip-path="url(#wc)" d="M86,-70 C98,-25 78,20 90,70 L204,70 C218,25 198,-25 210,-70 Z" fill="url(#bg)"/></g></g>
+<g id="wing-veins" fill="none" stroke="#86b9d0" stroke-width="3.5" stroke-linecap="round" opacity=".7">
+<g transform="translate(150 250) rotate(-55) scale(.97)"><path d="M8,-2 C70,-14 130,-30 252,-22 M8,1 C90,0 170,0 262,4 M8,4 C70,14 130,30 244,26"/></g>
+<g transform="translate(158 256) rotate(-21)"><path d="M8,-2 C70,-14 130,-30 252,-22 M8,1 C90,0 170,0 262,4 M8,4 C70,14 130,30 244,26"/></g>
+</g>
+<g id="near-legs" fill="none" stroke="#1C1A24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M126,302 L84,330 L122,342"/><path d="M150,308 L174,354 L128,366"/><path d="M174,304 L228,360 L138,408"/>
+</g>
+<g id="head"><circle cx="100" cy="227" r="15" fill="url(#eye)"/><ellipse cx="90" cy="262" rx="36" ry="38" fill="url(#th)"/></g>
+<g id="eyes"><circle cx="78" cy="257" r="20" fill="url(#eye)"/><circle cx="72" cy="250" r="6" fill="#e8f4f8"/></g>
+<g id="antennae" fill="none" stroke="#1C1A24" stroke-width="5" stroke-linecap="round"><path d="M64,235 Q48,212 24,208"/><path d="M76,228 Q66,204 46,190"/></g>
+</svg>

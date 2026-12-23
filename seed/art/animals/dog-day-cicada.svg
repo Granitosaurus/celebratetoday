@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#465047"/><stop offset="1" stop-color="#151916"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6EE72"/><stop offset="1" stop-color="#8CC64A"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3F0E2"/><stop offset="1" stop-color="#A9CDBB"/></linearGradient>
+<linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C5DECB"/><stop offset="1" stop-color="#8DB7A0"/></linearGradient>
+<linearGradient id="vein" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="300"><stop offset="0" stop-color="#8CC452"/><stop offset="1" stop-color="#5F7650"/></linearGradient>
+<linearGradient id="eye" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#765C40"/><stop offset="1" stop-color="#2C2118"/></linearGradient>
+<g id="leg-half" fill="none" stroke="#2b312c" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 150L174 130L162 98"/><path d="M208 196L158 200L136 232"/><path d="M214 232L188 276L184 318"/>
+</g>
+<g id="hind-half" transform="translate(226 208) rotate(9)">
+<path d="M0 0C-24 30 -44 90 -40 140C-36 188 -14 212 10 208C38 204 50 160 46 112C40 60 24 22 12 0Z" fill="url(#hw)" fill-opacity="0.92"/>
+<path d="M12 0C24 22 40 60 46 112C50 160 38 204 10 208C-14 212 -36 188 -40 140" fill="none" stroke="#3E4A38" stroke-width="9" stroke-linecap="round"/>
+<path d="M6 14C14 70 18 130 14 204M10 60Q34 110 36 170" fill="none" stroke="#4f6144" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="fore-half" transform="translate(214 156) rotate(29)">
+<path d="M0 0C-28 38 -62 145 -65 255C-67 338 -42 398 0 400C46 402 80 352 82 282C84 182 42 62 14 0Z" fill="url(#wing)" fill-opacity="0.6"/>
+</g>
+<g id="vein-half" transform="translate(214 156) rotate(29)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 0C42 62 84 182 82 282C80 352 46 402 0 400C-42 398 -67 338 -65 255" stroke="#566649" stroke-width="9"/>
+<path d="M0 3C-28 38 -62 145 -65 255" stroke="#8CC452" stroke-width="19"/>
+<path d="M4 8C-16 70 -34 150 -36 290M6 10C2 90 -2 180 4 288M10 10C24 70 48 160 52 268" stroke="url(#vein)" stroke-width="10"/>
+<path d="M-33 140L1 170M1 120L36 140" stroke="#6FA045" stroke-width="9"/>
+<path d="M-64 275L-36 290L4 288L52 268L81 262" stroke="#566649" stroke-width="8"/>
+<path d="M-36 290Q-38 338 -39 378M-10 289Q-6 345 0 394M28 278Q42 320 52 360" stroke="#566649" stroke-width="7"/>
+</g>
+</defs>
+<g transform="translate(256 256) scale(0.92) translate(-256 -273)">
+
+<g id="legs"><use href="#leg-half"/><use href="#leg-half" transform="translate(512 0) scale(-1 1)"/></g>
+
+<g id="hindwings"><use href="#hind-half"/><use href="#hind-half" transform="translate(512 0) scale(-1 1)"/></g>
+
+<g id="abdomen"><path d="M202 222C198 270 214 325 244 362Q256 374 268 362C298 325 314 270 310 222Z" fill="url(#body)"/></g>
+
+<g id="abdomen-marks">
+<path d="M203 232Q222 236 232 250Q220 264 203 262Q201 246 203 232ZM208 280Q218 282 224 292Q220 300 213 299ZM309 232Q290 236 280 250Q292 264 309 262Q311 246 309 232ZM304 280Q294 282 288 292Q292 300 299 299Z" fill="#E6EBE0"/>
+<path d="M213 272Q256 288 299 272M224 309Q256 323 288 309M237 339Q256 348 275 339" fill="none" stroke="#6b776a" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g id="thorax"><path d="M196 150C188 190 194 225 214 244Q256 264 298 244C318 225 324 190 316 150Z" fill="url(#body)"/></g>
+
+<g id="thorax-marks">
+<path d="M212 170Q232 172 238 188Q242 206 232 220Q228 204 218 198Q206 190 212 170ZM300 170Q280 172 274 188Q270 206 280 220Q284 204 294 198Q306 190 300 170ZM249 172H263L259 204Q256 210 253 204Z" fill="url(#green)"/>
+<path d="M232 228L280 252M280 228L232 252" fill="none" stroke="#B2E060" stroke-width="15" stroke-linecap="round"/>
+</g>
+
+<g id="collar">
+<path d="M198 112Q256 100 314 112L328 160Q326 172 312 170Q256 156 200 170Q186 172 184 160Z" fill="url(#body)"/>
+<path d="M194 160Q256 145 318 160" fill="none" stroke="#B2E060" stroke-width="21" stroke-linecap="round"/>
+<path d="M256 118V144" fill="none" stroke="#B2E060" stroke-width="13" stroke-linecap="round"/>
+</g>
+
+<g id="forewings"><use href="#fore-half"/><use href="#fore-half" transform="translate(512 0) scale(-1 1)"/></g>
+
+<g id="wing-veins"><use href="#vein-half"/><use href="#vein-half" transform="translate(512 0) scale(-1 1)"/></g>
+
+<g id="head"><path d="M208 88Q228 76 256 72Q284 76 304 88Q314 104 310 118Q256 106 202 118Q198 104 208 88Z" fill="url(#body)"/></g>
+
+<g id="head-marks">
+<path d="M229 88Q240 84 249 90Q246 102 234 102Q228 96 229 88ZM283 88Q272 84 263 90Q266 102 278 102Q284 96 283 88Z" fill="url(#green)"/>
+</g>
+
+<g id="antennae" fill="none" stroke="#252b26" stroke-width="9" stroke-linecap="round">
+<path d="M232 82Q222 52 196 42"/><path d="M280 82Q290 52 316 42"/>
+</g>
+
+<g id="eyes">
+<ellipse cx="205" cy="100" rx="23" ry="26" fill="url(#eye)"/><ellipse cx="307" cy="100" rx="23" ry="26" fill="url(#eye)"/>
+<circle cx="198" cy="90" r="7" fill="#E8DFD0"/><circle cx="300" cy="90" r="7" fill="#E8DFD0"/>
+</g>
+</g>
+</svg>

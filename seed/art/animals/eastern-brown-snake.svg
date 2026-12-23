@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="330" y2="490"><stop offset="0" stop-color="#E8B678"/><stop offset="1" stop-color="#D3974F"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="330" y2="490"><stop offset="0" stop-color="#94623A"/><stop offset="1" stop-color="#7A4E2A"/></linearGradient>
+<linearGradient id="belly" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="180" y2="370"><stop offset="0" stop-color="#FBEFC9"/><stop offset="1" stop-color="#F1DFAE"/></linearGradient>
+<linearGradient id="sl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#65401F" stop-opacity="0"/><stop offset="1" stop-color="#65401F" stop-opacity=".75"/></linearGradient>
+<linearGradient id="sr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#65401F" stop-opacity=".75"/><stop offset="1" stop-color="#65401F" stop-opacity="0"/></linearGradient>
+<clipPath id="tailclip"><path d="M168 391H195C250 392 312 398 350 401C382 404 392 431 416 432C440 432 458 420 474 400C464 432 444 446 416 446C380 446 370 427 346 424C310 424 250 433 195 433H168Z"/></clipPath>
+</defs>
+<g transform="translate(18 -10)" fill="none">
+<g id="ground-shadow"/>
+<g id="tail">
+<path fill="url(#rim)" d="M168 391H195C250 392 312 398 350 401C382 404 392 431 416 432C440 432 458 420 474 400C464 432 444 446 416 446C380 446 370 427 346 424C310 424 250 433 195 433H168Z"/>
+<path fill="url(#back)" d="M168 393H195C250 394 312 400 350 403C381 406 392 433 416 434C438 434 455 424 469 408C458 431 440 442 416 442C384 442 370 422 346 419C310 418 250 428 195 428H168Z"/>
+</g>
+<g id="body-loops">
+<path stroke="url(#rim)" stroke-width="42" d="M195 352C225 352 245 347 270 348C318 350 350 374 350 411C350 452 306 480 250 476C205 472 165 482 125 480C98 478 82 464 82 444C82 422 100 411 122 411C145 411 165 412 185 412"/>
+<path stroke="url(#back)" stroke-width="35" transform="translate(-1.500 -1.500)" d="M195 352C225 352 245 347 270 348C318 350 350 374 350 411C350 452 306 480 250 476C205 472 165 482 125 480C98 478 82 464 82 444C82 422 100 411 122 411C145 411 165 412 185 412H189"/>
+</g>
+<g id="body-shading" clip-path="url(#tailclip)">
+<rect x="300" y="380" width="29" height="60" fill="url(#sl)"/>
+<rect x="370" y="380" width="24" height="70" fill="url(#sr)"/>
+</g>
+<g id="raised-forebody">
+<path stroke="url(#rim)" stroke-width="42" d="M112 60C172 60 232 76 232 122C232 145 197 170 162 195C127 220 92 245 92 268C92 318 142 352 210 352"/>
+<path stroke="url(#back)" stroke-width="35" transform="translate(-1.500 -1.500)" d="M112 60C172 60 232 76 232 122C232 145 197 170 162 195C127 220 92 245 92 268C92 318 142 352 210 352H211.500"/>
+</g>
+<g id="belly-strip">
+<path fill="url(#belly)" d="M112 78C163 78 214 89 214 122C214 140 181.600 158.800 151.500 180.300C110.800 209.400 74 241 74 268C74 327 130 368 206 369C136 360 90 320 90 268C90 244 125.500 219 161 193.500C195 169 230 144 230 122C230 77 170.500 62 112 62Z"/>
+</g>
+<g id="belly-blotches" fill="#B04E14">
+<ellipse rx="9.500" ry="7" transform="translate(150 72) rotate(5)"/>
+<ellipse rx="9.500" ry="7" transform="translate(196 85) rotate(32)"/>
+<ellipse rx="9.500" ry="7" transform="translate(221.500 121) rotate(88)"/>
+<ellipse rx="9.500" ry="7" transform="translate(197 156) rotate(-37)"/>
+<ellipse rx="9.500" ry="7" transform="translate(156 187) rotate(-36)"/>
+<ellipse rx="9.500" ry="7" transform="translate(107 226) rotate(-45)"/>
+<ellipse rx="9.500" ry="7" transform="translate(82 268) rotate(90)"/>
+<ellipse rx="9.500" ry="7" transform="translate(96 314) rotate(57)"/>
+</g>
+<g id="head">
+<path fill="url(#rim)" d="M124 39C108 39 100 35.500 84 35.500C58 35.500 32 44 32 62C32 78 46 84.500 82 84.500C100 84.500 110 81 124 81Z"/>
+<path fill="url(#back)" d="M126 41C108 41 100 37.500 84 37.500C60 37.500 34 46 34 61C34 74 48 81 82 81C100 81 110 78 126 77Z"/>
+<path fill="url(#belly)" d="M38 69C58 74 90 72 126 62.300V78.200C110 78.500 100 81.500 82 81.500C56 81.500 42 77 38 69Z"/>
+</g>
+<g id="mouth-line"><path stroke="#7A4E2A" stroke-width="4" stroke-linecap="round" d="M36 68C54 74 80 74 100 69"/></g>
+<g id="eye">
+<circle cx="70" cy="55" r="15" fill="#B8763A"/>
+<circle cx="70" cy="55" r="14" fill="#FFAC38"/>
+<circle cx="70" cy="55" r="8" fill="#1A1410"/>
+<circle cx="67" cy="52" r="2.300" fill="#FFF6E0"/>
+<path stroke="#8A5A33" stroke-width="5" stroke-linecap="round" d="M54 43.500C63 38.500 78 38 90 44"/>
+</g>
+<g id="tongue"><path stroke="#3A2420" stroke-width="5.500" stroke-linecap="round" stroke-linejoin="round" d="M35 68C28 68 24 69 19 70L7 64M19 70L9 79"/></g>
+</g>
+</svg>

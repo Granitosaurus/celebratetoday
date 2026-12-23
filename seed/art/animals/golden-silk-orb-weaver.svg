@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="silk" gradientUnits="userSpaceOnUse" cx="256" cy="215" r="280">
+      <stop offset="0" stop-color="#F6DC83"/>
+      <stop offset=".35" stop-color="#F1CC55"/>
+      <stop offset=".8" stop-color="#E8B923"/>
+    </radialGradient>
+    <linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="256" y1="20" x2="330" y2="490">
+      <stop offset="0" stop-color="#E09A38"/>
+      <stop offset=".5" stop-color="#D98E2B"/>
+      <stop offset="1" stop-color="#CB7D20"/>
+    </linearGradient>
+    <linearGradient id="abd" x1="0" y1=".2" x2="1" y2=".4">
+      <stop offset="0" stop-color="#DF9343"/>
+      <stop offset=".5" stop-color="#C9772B"/>
+      <stop offset="1" stop-color="#B26321"/>
+    </linearGradient>
+    <radialGradient id="ceph" cx=".36" cy=".3" r=".8">
+      <stop offset="0" stop-color="#F8F9F9"/>
+      <stop offset=".62" stop-color="#DFE0E1"/>
+      <stop offset="1" stop-color="#A4A7AB"/>
+    </radialGradient>
+    <linearGradient id="tuftg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4A372C"/>
+      <stop offset="1" stop-color="#2E211B"/>
+    </linearGradient>
+    <!-- bottle brush, centred on the leg; +y points towards the foot -->
+    <g id="tuft">
+      <path d="M0 -40C2 -34 5 -31 6 -26C8.500 -16 9.500 -4 9.500 7C9.500 18 7.500 25 5.500 30Q3 35 0 38Q-3 35 -5.500 30C-7.500 25 -9.500 18 -9.500 7C-9.500 -4 -8.500 -16 -6 -26C-5 -31 -2 -34 0 -40Z" fill="url(#tuftg)"/>
+      <path d="M4 -27Q8 -19 9.500 -8M5 -18Q10 -8 11.500 3M6 -8Q11 2 13 13M6 1Q11 10 12.500 22M6 11Q9.500 19 10.500 31M-4 -27Q-8 -19 -9.500 -8M-5 -18Q-10 -8 -11.500 3M-6 -8Q-11 2 -13 13M-6 1Q-11 10 -12.500 22M-6 11Q-9.500 19 -10.500 31" fill="none" stroke="#2E211B" stroke-width="2.200" stroke-linecap="round"/>
+    </g>
+    <!-- right-hand legs, each a single path running from foot to body -->
+    <path id="l1" d="M372 485C380 458 389 425 388 385C386 325 345 255 266 240"/>
+    <path id="l2" d="M484 430C476 395 458 357 440 315C412 250 335 226 268 232"/>
+    <path id="l3" d="M420 168C360 160 305 185 268 220"/>
+    <path id="l4" d="M374 27C366 50 356 77 352 100C345 140 312 180 266 206"/>
+    <g id="bands">
+      <use href="#l1" stroke-dasharray="20 178 11 1000"/>
+      <use href="#l2" stroke-dasharray="20 190 11 1000"/>
+      <use href="#l3" stroke-dasharray="16 1000"/>
+      <use href="#l4" stroke-dasharray="18 114 11 1000"/>
+      <g fill="#2E211B" stroke="none">
+        <circle cx="372" cy="485" r="5.4"/><circle cx="484" cy="430" r="5.4"/>
+        <circle cx="420" cy="168" r="5.4"/><circle cx="374" cy="27" r="5.4"/>
+      </g>
+    </g>
+    <g id="tufts">
+      <use href="#tuft" transform="translate(388 391) rotate(1)"/>
+      <use href="#tuft" transform="translate(446 329) rotate(-23.5)"/>
+      <use href="#tuft" transform="translate(353 96) rotate(191)"/>
+    </g>
+  </defs>
+
+  <g id="web-radials" fill="none" stroke="url(#silk)" stroke-width="3.200" stroke-linecap="round">
+    <path d="M256 215L484 317M256 215L456 456M256 215L317 484M256 215L195 484M256 215L56 456M256 215L28 317M256 215L28 195M256 215L56 56M256 215L195 28M256 215L317 28M256 215L456 56M256 215L484 195"/>
+  </g>
+
+  <g id="web-spirals" fill="none" stroke="url(#silk)" stroke-linejoin="round">
+    <path stroke-width="5" d="M484 317Q440 368 456 456Q368 440 317 484Q256 461 195 484Q144 440 56 456Q72 368 28 317Q51 256 28 195Q72 144 56 56Q144 72 195 28Q256 51 317 28Q368 72 456 56Q440 144 484 195Q461 256 484 317Z"/>
+    <path stroke-width="4.700" d="M429 292Q396 331 408 398Q341 386 302 419Q256 402 210 419Q171 386 104 398Q116 331 83 292Q100 246 83 200Q116 161 104 94Q171 106 210 73Q256 90 302 73Q341 106 408 94Q396 161 429 200Q412 246 429 292Z"/>
+    <path stroke-width="4.300" d="M377 269Q354 296 362 343Q315 335 288 358Q256 346 224 358Q197 335 150 343Q158 296 135 269Q147 237 135 205Q158 178 150 131Q197 139 224 116Q256 128 288 116Q315 139 362 131Q354 178 377 205Q365 237 377 269Z"/>
+  </g>
+
+  <g id="legs-back" fill="none" stroke="url(#leg)" stroke-width="10.8">
+    <use href="#l4"/><use href="#l4" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="legs-third" fill="none" stroke="url(#leg)" stroke-width="10.8">
+    <use href="#l3"/><use href="#l3" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="legs-front" fill="none" stroke="url(#leg)" stroke-width="10.8">
+    <use href="#l2"/><use href="#l2" transform="matrix(-1 0 0 1 512 0)"/>
+    <use href="#l1"/><use href="#l1" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="leg-bands" fill="none" stroke="#2E211B" stroke-width="10.8">
+    <use href="#bands"/><use href="#bands" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="leg-tufts">
+    <use href="#tufts"/><use href="#tufts" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+
+  <g id="abdomen">
+    <path d="M256 60C274 60 282 72 282.500 92L282.500 158C282 180 272 192 256 192C240 192 230 180 229.500 158L229.500 92C230 72 238 60 256 60Z" fill="url(#abd)"/>
+  </g>
+  <g id="abdomen-spots" fill="#FFF3C4">
+    <ellipse cx="243" cy="82" rx="8" ry="9"/><ellipse cx="269" cy="82" rx="8" ry="9"/>
+    <ellipse cx="241.500" cy="111" rx="9" ry="9.500"/><ellipse cx="270.500" cy="111" rx="9" ry="9.500"/>
+    <ellipse cx="241.500" cy="140" rx="9" ry="9.500"/><ellipse cx="270.500" cy="140" rx="9" ry="9.500"/>
+    <ellipse cx="243.500" cy="168" rx="8" ry="8.500"/><ellipse cx="268.500" cy="168" rx="8" ry="8.500"/>
+  </g>
+
+  <g id="cephalothorax">
+    <path d="M256 188C273 188 280 201 279.500 217C279 230 273 236 271 243C269 251 264 255 256 255C248 255 243 251 241 243C239 236 233 230 232.500 217C232 201 239 188 256 188Z" fill="url(#ceph)"/>
+  </g>
+  <g id="cephalothorax-marks">
+    <path d="M243 243C247 248 265 248 269 243C268 251 264 255 256 255C248 255 244 251 243 243Z" fill="#2E211B"/>
+    <path d="M256 203L256 220" fill="none" stroke="#85888C" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="palps" fill="none" stroke="#8A4E1C" stroke-width="7" stroke-linecap="round">
+    <path d="M249 252C244 259 244 266 248 273M263 252C268 259 268 266 264 273"/>
+  </g>
+</svg>

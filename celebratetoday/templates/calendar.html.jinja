@@ -49,7 +49,7 @@
   <ul class="listings">
     {% for e in items %}<li>
       <a class="lbl muted" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(m) }} {{ e.day }}</a>
-      {{ emoji_img(e.shown_emoji, 'flat') if e.shown_emoji else '<span class="emoji-flat"></span>' | safe }}
+      {{ event_img(e, 'flat') if e.shown_emoji else '<span class="emoji-flat"></span>' | safe }}
       <a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>{% endfor %}
   </ul>
 </section>

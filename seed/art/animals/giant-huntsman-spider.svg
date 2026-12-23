@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="470" y2="480"><stop offset="0" stop-color="#F2CC88"/><stop offset="1" stop-color="#DCA75C"/></linearGradient>
+<radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBE0A8"/><stop offset=".6" stop-color="#EAB566"/><stop offset="1" stop-color="#C48D44"/></radialGradient>
+<radialGradient id="ag" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E2B06A"/><stop offset=".6" stop-color="#BF8842"/><stop offset="1" stop-color="#92612E"/></radialGradient>
+</defs>
+<g id="legs-back" fill="none" stroke="url(#lg)" stroke-linecap="round">
+ <g id="br">
+  <path stroke-width="17" d="M272 240Q330 232 390 265M268 250Q322 270 355 326"/>
+  <path stroke-width="14" d="M390 265Q425 290 449 336M355 326Q377 368 381 424"/>
+  <path stroke-width="10.500" d="M449 336Q464 364 492 384M381 424Q385 460 411 490"/>
+ </g>
+ <use xlink:href="#br" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="legs-front" fill="none" stroke="url(#lg)" stroke-linecap="round">
+ <g id="fr">
+  <path stroke-width="17" d="M268 220Q298 156 362 128M274 230Q324 174 398 180"/>
+  <path stroke-width="14" d="M362 128Q402 106 414 72M398 180Q446 169 468 128"/>
+  <path stroke-width="10.500" d="M414 72Q421 48 405 23M468 128Q486 96 480 54"/>
+ </g>
+ <use xlink:href="#fr" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="leg-bands" fill="none" stroke="#6B4526">
+ <g id="bands">
+  <g stroke-width="17" stroke-dasharray="0 50 20 100">
+   <path pathLength="100" d="M272 240Q330 232 390 265"/><path pathLength="100" d="M268 250Q322 270 355 326"/>
+   <path pathLength="100" d="M268 220Q298 156 362 128"/><path pathLength="100" d="M274 230Q324 174 398 180"/>
+  </g>
+  <g stroke-width="14" stroke-dasharray="25 100">
+   <path pathLength="100" d="M390 265Q425 290 449 336"/><path pathLength="100" d="M355 326Q377 368 381 424"/>
+   <path pathLength="100" d="M362 128Q402 106 414 72"/><path pathLength="100" d="M398 180Q446 169 468 128"/>
+  </g>
+  <g stroke-width="11" stroke-dasharray="0 8 30 100">
+   <path pathLength="100" d="M449 336Q464 364 492 384"/><path pathLength="100" d="M381 424Q385 460 411 490"/>
+   <path pathLength="100" d="M414 72Q421 48 405 23"/><path pathLength="100" d="M468 128Q486 96 480 54"/>
+  </g>
+ </g>
+ <use xlink:href="#bands" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="palps" fill="none" stroke="#D39C52" stroke-width="13" stroke-linecap="round">
+ <path d="M242 216Q226 204 231 183"/><path d="M270 216Q286 204 281 183"/>
+</g>
+<g id="chelicerae" fill="#5A3420">
+ <ellipse cx="248" cy="207" rx="8.500" ry="13" transform="rotate(-8 248 207)"/><ellipse cx="264" cy="207" rx="8.500" ry="13" transform="rotate(8 264 207)"/>
+</g>
+<g id="abdomen">
+ <path d="M250 254H262V272H250Z" fill="#92612E"/>
+ <ellipse cx="256" cy="302" rx="28" ry="36" fill="url(#ag)"/>
+</g>
+<g id="abdomen-markings" fill="#6B4526">
+ <path d="M256 272Q263 286 256 305Q249 286 256 272Z"/>
+ <path d="M256 307L271 319Q272 324 267 324L256 317L245 324Q240 324 241 319Z"/>
+ <path d="M256 323L265 330Q263 334 260 333L256 330L252 333Q249 334 247 330Z"/>
+</g>
+<g id="cephalothorax">
+ <path d="M256 207C277 207 289 221 289 237C289 253 275 263 256 263C237 263 223 253 223 237C223 221 235 207 256 207Z" fill="url(#cg)"/>
+</g>
+<g id="cephalothorax-markings">
+ <path d="M229 248Q256 261 283 248Q276 261 256 261Q236 261 229 248Z" fill="#FCE9C4"/>
+ <path d="M256 229Q261 239 256 250Q251 239 256 229Z" fill="#8A5C31"/>
+</g>
+<g id="eyes" fill="#1E1512">
+ <circle cx="245" cy="217" r="3.800"/><circle cx="253" cy="215" r="3"/><circle cx="259" cy="215" r="3"/><circle cx="267" cy="217" r="3.800"/>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="60" y1="70" x2="420" y2="270"><stop offset="0" stop-color="#FCF6E8"/><stop offset=".6" stop-color="#F3EBDA"/><stop offset="1" stop-color="#E4D6BB"/></linearGradient>
+<linearGradient id="hw" gradientUnits="userSpaceOnUse" x1="100" y1="230" x2="400" y2="390"><stop offset="0" stop-color="#F1E6CC"/><stop offset="1" stop-color="#DECBA5"/></linearGradient>
+<radialGradient id="ab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F8D08A"/><stop offset=".6" stop-color="#E5B062"/><stop offset="1" stop-color="#C28E4A"/></radialGradient>
+<radialGradient id="th" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFCF4"/><stop offset=".6" stop-color="#F6EDDB"/><stop offset="1" stop-color="#C7B08A"/></radialGradient>
+<path id="F" d="M0 14C50 48 130 68 196 62C228 59 242 38 233 10C222 -26 190 -52 150 -59C100 -67 40 -42 0 -20Z"/>
+<clipPath id="c"><use href="#F"/></clipPath>
+<path id="H" d="M248 235C205 228 142 234 108 270C82 301 95 346 137 367C180 387 232 362 250 295Z"/>
+<g id="B" clip-path="url(#c)" fill="none" stroke="#5C4838" stroke-width="12" stroke-linejoin="round">
+<path d="M36 52L46 30L35 10L46 -12L35 -32L44 -54"/>
+<path d="M141 78L152 52L139 27L153 2L139 -23L150 -46L140 -72"/>
+<path d="M179 78L189 54L178 31L191 8L178 -16L187 -37L174 -66"/>
+</g>
+<g id="V"><path d="M121 30L95 8L121 -14" fill="none" stroke="#4A3A2E" stroke-width="14" stroke-linejoin="miter" stroke-linecap="round"/><circle cx="69" cy="8" r="9.500" fill="#4A3A2E"/></g>
+<g id="D" fill="#4A3A2E"><circle cx="212" cy="49" r="6.500"/><circle cx="222" cy="33" r="6.500"/><circle cx="222" cy="14" r="6.500"/><circle cx="216" cy="-4" r="6.500"/><circle cx="206" cy="-20" r="6.500"/><circle cx="193" cy="-33" r="6.500"/><circle cx="177" cy="-43" r="6.500"/><circle cx="159" cy="-49" r="6.500"/></g>
+<path id="A" d="M242 153C240 122 222 93 184 82C211 100 228 126 232 158Z"/>
+</defs>
+<g transform="translate(256 256) scale(1.06) translate(-256 -227)">
+<g id="hindwings" fill="url(#hw)"><use href="#H"/><use href="#H" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="hindwing-markings" fill="#A8926F">
+<g id="hm"><circle cx="111" cy="308" r="6"/><circle cx="117" cy="333" r="6"/><circle cx="134" cy="352" r="6"/><circle cx="157" cy="363" r="6"/><circle cx="182" cy="365" r="6"/></g>
+<use href="#hm" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewings">
+<g fill="#A8926F"><use href="#F" transform="translate(242 217) rotate(203)"/><use href="#F" transform="matrix(-1 0 0 1 512 0) translate(242 217) rotate(203)"/></g>
+<g fill="url(#fw)"><use href="#F" transform="translate(242 212) rotate(203)"/></g>
+<g transform="matrix(-1 0 0 1 512 0)"><use href="#F" transform="translate(242 212) rotate(203)" fill="#EFE5CF"/></g>
+</g>
+<g id="forewing-bands"><use href="#B" transform="translate(242 212) rotate(203)"/><use href="#B" transform="matrix(-1 0 0 1 512 0) translate(242 212) rotate(203)"/></g>
+<g id="forewing-v-marks"><use href="#V" transform="translate(242 212) rotate(203)"/><use href="#V" transform="matrix(-1 0 0 1 512 0) translate(242 212) rotate(203)"/></g>
+<g id="forewing-edge-dots"><use href="#D" transform="translate(242 212) rotate(203)"/><use href="#D" transform="matrix(-1 0 0 1 512 0) translate(242 212) rotate(203)"/></g>
+<g id="abdomen"><path d="M256 232C286 232 297 268 296 298C295 334 276 362 256 362C236 362 217 334 216 298C215 268 226 232 256 232Z" fill="url(#ab)"/></g>
+<g id="abdomen-fur" fill="none" stroke="#A4753D" stroke-width="7" stroke-linecap="round">
+<path d="M233 283q9 8 17 8M279 283q-9 8 -17 8M231 310q10 9 20 9M281 310q-10 9 -20 9M238 338q8 8 15 9M274 338q-8 8 -15 9"/>
+<path d="M219 289l-6 9M293 289l6 9M221 316l-6 10M291 316l6 10M234 345l-5 9M278 345l5 9" stroke="#B9854A" stroke-width="9"/>
+</g>
+<g id="thorax">
+<ellipse cx="256" cy="222" rx="37" ry="47" fill="#A8926F"/>
+<ellipse cx="256" cy="218" rx="33" ry="44" fill="url(#th)"/>
+</g>
+<g id="antennae" fill="#2B211B" stroke="#2B211B" stroke-width="5" stroke-linejoin="round"><use href="#A"/><use href="#A" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="head"><ellipse cx="256" cy="170" rx="30" ry="26" fill="#A8926F"/><ellipse cx="256" cy="167" rx="27" ry="23" fill="url(#th)"/></g>
+<g id="eyes" fill="#2B211B"><ellipse cx="232" cy="167" rx="9" ry="12"/><ellipse cx="280" cy="167" rx="9" ry="12"/><circle cx="230" cy="162" r="3" fill="#FAF4E8"/><circle cx="278" cy="162" r="3" fill="#FAF4E8"/></g>
+</g>
+</svg>

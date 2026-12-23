@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="c"><path id="b" d="M41 250C43 230 56 210 78 197C110 177 160 167 206 167C268 167 330 188 372 221C400 243 424 268 446 298C452 310 446 316 436 312C418 298 396 284 366 276C320 264 270 283 200 281C140 280 84 284 58 273C46 269 41 262 41 250Z"/></clipPath>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="180" y1="165" x2="200" y2="285"><stop offset="0" stop-color="#A9C3D8"/><stop offset=".5" stop-color="#7F9DB8"/><stop offset="1" stop-color="#7593AE"/></linearGradient>
+<linearGradient id="stock" gradientUnits="userSpaceOnUse" x1="364" y1="238" x2="426" y2="292"><stop offset="0" stop-color="#36424E" stop-opacity="0"/><stop offset="1" stop-color="#36424E"/></linearGradient>
+<linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7893AB"/><stop offset="1" stop-color="#566A7D"/></linearGradient>
+<linearGradient id="flank" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="410" y2="0"><stop offset="0" stop-color="#CDD5DA"/><stop offset=".7" stop-color="#BDC7CE"/><stop offset="1" stop-color="#A9B1B8" stop-opacity="0"/></linearGradient>
+<linearGradient id="belly" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="283"><stop offset="0" stop-color="#F8E4DD"/><stop offset=".5" stop-color="#F4DDD6"/><stop offset="1" stop-color="#D9AFA6"/></linearGradient>
+<linearGradient id="stripe" gradientUnits="userSpaceOnUse" x1="42" y1="0" x2="338" y2="0"><stop offset="0" stop-color="#303B47"/><stop offset="1" stop-color="#232B34"/></linearGradient>
+<linearGradient id="near" gradientUnits="userSpaceOnUse" x1="432" y1="318" x2="418" y2="376"><stop offset="0" stop-color="#36424E"/><stop offset="1" stop-color="#4C5D6D"/></linearGradient>
+<linearGradient id="far" gradientUnits="userSpaceOnUse" x1="446" y1="302" x2="490" y2="296"><stop offset="0" stop-color="#36424E"/><stop offset="1" stop-color="#5A6B7B"/></linearGradient>
+<linearGradient id="flip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#46545F"/><stop offset="1" stop-color="#2C3641"/></linearGradient>
+<linearGradient id="beakg" gradientUnits="userSpaceOnUse" x1="0" y1="245" x2="0" y2="273"><stop offset="0" stop-color="#5A6E81"/><stop offset=".48" stop-color="#4F6070"/><stop offset=".62" stop-color="#AFA9AD"/><stop offset="1" stop-color="#DDBDB6"/></linearGradient>
+</defs>
+<g id="flukes"><path fill="url(#far)" d="M430 288C448 277 482 282 491 308C478 307 465 313 456 324L438 312Z"/><path fill="url(#near)" d="M421 298C402 318 400 354 417 380C423 358 438 342 456 324C458 312 452 296 440 288Z"/></g>
+<g id="far-flipper"><path fill="#55646F" d="M112 270C113 286 120 297 135 304C138 294 137 282 132 270Z"/></g>
+<g id="dorsal-fin"><path fill="url(#fin)" d="M202 174C224 162 240 143 257 130C261 127 265 129 264 133C260 149 267 165 280 180Z"/></g>
+<g id="body-back"><use href="#b" fill="url(#back)"/><use href="#b" fill="url(#stock)"/></g>
+<g id="lower-flank" clip-path="url(#c)"><path fill="url(#flank)" d="M38 236H300L338 262C365 268 395 282 420 301L380 300H38Z"/></g>
+<g id="belly" clip-path="url(#c)"><path fill="url(#belly)" d="M38 250C80 249 150 252 200 257C250 261 295 263 330 271L300 300H38Z"/></g>
+<g id="pale-line"><path fill="#EFEBDD" d="M54 232C68 212 82 205 98 204C162 199 244 199 296 221C320 231 337 246 348 265C320 252 290 236 250 230H98Z"/></g>
+<g id="side-stripe"><path fill="url(#stripe)" d="M41 246C58 228 78 218 98 217C160 213 240 213 290 234C312 243 326 252 338 264C318 260 300 254 280 249C230 238 160 239 104 242C84 244 64 250 50 256Z"/></g>
+<g id="beak"><path fill="url(#beakg)" d="M45 242C42 246 37 247 33 249C27 252 27 263 33 266C40 269 48 271 58 273C57 261 53 249 45 242Z"/></g>
+<g id="mouth-line"><path fill="none" stroke="#1B222A" stroke-width="3.5" stroke-linecap="round" d="M31 259.5Q39 262 47 260"/></g>
+<g id="jaw-flipper-line"><path fill="#35414C" d="M62 262C86 255 116 254 150 257V270C116 265 88 267 64 269C59 269 58 264 62 262Z"/></g>
+<g id="near-flipper"><path fill="url(#flip)" d="M138 262C139 283 152 301 174 311C178 312 180 310 179 307C177 291 173 275 165 263C158 255 142 254 138 262Z"/></g>
+<g id="eye"><circle cx="96" cy="230" r="12" fill="#C3CED6"/><circle cx="96" cy="230" r="8.5" fill="#0E1216"/><circle cx="93" cy="227" r="3" fill="#F2F4F5"/></g>
+</svg>

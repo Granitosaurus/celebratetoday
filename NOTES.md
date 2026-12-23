@@ -125,6 +125,32 @@ falls back to the character when no image exists.
   and Docker output are byte-identical.
 - No colour glyph for 2192 → , 25AF ▯ , 25BA ► , 2605 ★ (text-only symbols): they fall back to text.
 
+### Event drawings (2026-12-22)
+
+Many events share an emoji that isn't really them (313 birds are 🐦), so the web pages can show a
+drawing of the event instead. The watch, exports and API keep the emoji.
+
+- **Made** by `scripts/draw_events.py` with `claude -p` on a Claude subscription, as SVG: a spec,
+  then a drawing. `--verify` adds a check by Claude and a redraw; it is off because it was most of
+  the cost and usually too strict. Its docstring has the commands. Working files are in `data/event-art/`, which is not in git.
+- **Backfilled** a few at a time, by hand, because drawing uses a lot of credits:
+  `draw_events.py --backfill --limit 20` takes the next events without a drawing (soonest day
+  first; `--dry-run` lists them), then `review_art.py`, then `publish_art.py` and a commit.
+- **Reviewed** with `scripts/review_art.py`, a local page to mark drawings for redo,
+  before publishing.
+- **Published** by `scripts/publish_art.py` to `seed/art/<calendar>/<slug>.svg` (committed: a
+  drawing can't be made the same way twice) and `celebratetoday/event_art.json`.
+- **Printed** from those SVGs by `scripts/press_art.py` into static/art, in the Dockerfile's
+  `art` stage and by `publish_art.py` locally. Same two kinds as the emoji. Gitignored.
+- **Shown** by `event_img(event, kind)` in templates (`celebratetoday/art.py`), matched by date
+  and slug, so there is nothing in the database. Only for site events, and only while the emoji
+  the page would show is the one the drawing replaces: a calendar's own emoji wins. No drawing
+  or no printed image means the emoji. Calendar cards and the front page's month grid still
+  show emoji.
+- Visitors only get the printed images, never the SVGs, and tests check those hold nothing active.
+
+Background and the model comparison: `docs/design/emoji-art/README.md`.
+
 ## Export format (`/api/calendars/<id>/export.json`)
 
 ```json
