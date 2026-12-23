@@ -6,6 +6,7 @@ Choices are saved at once to data/event-art/choices.json:
   redo        drawn again, with your note as advice, by `draw_events.py --flagged`; until then
               `publish_art.py` keeps it off the site
   use anyway  published although the check rejected it
+The newest drawings come first; a redrawn one counts as new.
 "Not on the site yet" shows what you have not published since it was drawn.
 Reload the page to see new drawings; it can stay open while draw_events.py runs. Only this
 computer can open it.
@@ -54,6 +55,9 @@ button, input, select { font: inherit; padding: .25rem .5rem } .note { width: 10
 <option value="approved">Approved</option><option value="rejected">Rejected by the check</option>
 <option value="redrawn">Needed a redraw</option>
 <option value="marked">Marked by you</option></select>
+<select id="sort" aria-label="Order"><option value="newest">Newest first</option>
+<option value="oldest">Oldest first</option>
+<option value="">Calendar order</option></select>
 <input id="find" type="search" placeholder="Name" aria-label="Name">
 <span id="count"></span></header>
 <main></main>
@@ -103,12 +107,18 @@ function filter() {
   }
   $('count').textContent = `${n} of ${cards.length}`;
 }
+function sort() {
+  const way = {newest: -1, oldest: 1}[$('sort').value] || 0;
+  // a stable sort of a copy: `cards` itself stays in calendar order
+  main.append(...[...cards].sort(([a], [b]) => way * (a.drawn - b.drawn)).map(c => c[1]));
+}
 fetch('/items').then(r => r.json()).then(items => {
   for (const c of new Set(items.map(i => i.calendar)))
     $('calendar').append(el('option', {textContent: c, value: c}));
-  cards = items.map(i => [i, card(i)]); main.append(...cards.map(c => c[1])); filter();
+  cards = items.map(i => [i, card(i)]); sort(); filter();
 });
 for (const id of ['calendar', 'show', 'find']) $(id).oninput = filter;
+$('sort').oninput = () => { sort(); scrollTo(0, 0) };
 </script></html>
 """
 
@@ -134,6 +144,7 @@ def items() -> list[dict]:
                     "attempts": len(record["attempts"]),
                     "reason": last.get("check", {}).get("reason", ""),
                     "new": not live.exists() or live.read_bytes() != svg.read_bytes(),
+                    "drawn": svg.stat().st_mtime,
                     "svg": f"{name}.{len(record['attempts'])}.svg" if not last["blocked"] else "",
                     "press": f"{name}.press.webp" if press.exists() else "",
                     "choice": choices.get(name, {}),
