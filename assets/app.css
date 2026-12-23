@@ -340,6 +340,16 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .lead-cycle > .cycle-nav { position: absolute; top: 0.9rem; right: 0; z-index: 2; }
 .lead-cycle > .cycle-nav .kicker { margin: 0; min-width: 3rem; text-align: center; }
 .lead-cycle > .cycle-nav ~ [data-cycle-item] .story-kicker { max-width: calc(100% - 7rem); }
+/* The same over the list on /events: a smaller picture, so the list stays in sight. */
+.browse-cycle { margin: 0.4rem 0 0.75rem; padding-inline: 0.9rem; }
+.browse-cycle > .cycle-nav { right: 0.9rem; }
+/* On a calendar page: between two lines, its own and the first month's. */
+.browse-cycle.ruled { margin-top: 2rem; border-top: 3px double var(--rule-strong); margin-bottom: 0; padding-block: 0.9rem; }
+.browse-cycle.ruled + section { margin-top: 0; }  /* its line is the lower one: the padding above is all the space */
+@media (min-width: 621px) {
+  .browse-cycle .lead { grid-template-columns: 17rem minmax(0, 1fr); gap: 1.6rem; }
+  .browse-cycle .lead .photo { margin-bottom: 0; }  /* beside the text, not over it: even space above and below */
+}
 /* The list picks a story; the one on show is marked. Its headline is what leads to its page. */
 .pick { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.15rem 0.35rem; margin-inline: -0.35rem; color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 750; font-variation-settings: "SOFT" 100; font-size: 1.125rem; line-height: 1.25; }
 .pick:hover { background: color-mix(in srgb, var(--color-marker) 40%, transparent); }
@@ -708,6 +718,12 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .cycle-nav .kicker { position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%); margin: 0; text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
   /* The same on the lead's picture, which is wider and has nothing above it. */
   .lead-cycle > .cycle-nav { top: 0; aspect-ratio: 4 / 3; }
+  .browse-cycle { padding-inline: 0; }
+  .browse-cycle.ruled { border-top-width: 2px; border-top-style: solid; }
+  .browse-cycle .story { margin-inline: 0; padding-inline: 0; }
+  .browse-cycle > .cycle-nav { top: 0.9rem; right: 0; }
+  .browse-cycle .story { text-align: center; }
+  .browse-cycle .story .byline { justify-content: center; }
   .lead-cycle > .cycle-nav .kicker { min-width: 0; }
   .lead-cycle > .cycle-nav ~ [data-cycle-item] .story-kicker { max-width: none; }
   .cycle-down { animation-name: cycle-from-right; }

@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import event_card, month_grid with context %}
+{% from "_macros.html.jinja" import browse_cycle, event_card, month_grid with context %}
 {% set base = {'tab': tab, 'q': q, 'tag': tag, 'country': country, 'sort': sort, 'view': view, 'day': day_key} %}
 {% block title %}{{ t('Events') }} · {{ site_name }}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
@@ -61,6 +61,10 @@
         </select>
       </form>
     </div>
+
+    {# The events listed below, one at a time, as on the front page. #}
+    {% set n = events | length %}{% set shown = story_shown if story_shown < n else 0 %}
+    {{ browse_cycle(events, shown, 0, n, events_url(base, page=page, story=(shown - 1) % n) if n, events_url(base, page=page, story=(shown + 1) % n) if n, liked, my_calendars, in_calendar, user, show_date=(view == 'all')) }}
 
     <div class="grid xl:grid-cols-2 gap-3">
       {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_date=(view == 'all'), selectable=(user and my_calendars)) }}{% else %}

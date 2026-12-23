@@ -22,6 +22,7 @@ from .auth import _safe_next
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 PAGE = 60
+BROWSE_EACH_WAY = 30  # stories sent on either side of the one a calendar page shows
 
 
 def _back(request: Request, fallback: str) -> str:
@@ -48,6 +49,11 @@ def _shown_date(month: int, day: int, year: int) -> date:
 
 def _year(value: int | None) -> int:
     return value if value and 2000 <= value <= 2100 else dates.today().year
+
+
+def _story(value: str) -> int:
+    """`?story=<n>`: which event a carousel shows without JavaScript; anything odd is the first."""
+    return int(value) if value.isdecimal() and len(value) < 4 else 0
 
 
 def _decorate(conn, user, events: list[dict], lang: str) -> dict:
@@ -161,7 +167,7 @@ def index(
         names_shown=names_shown,
         row_shown=row_shown,
         feat_shown=feat_shown,
-        story_shown=int(story) if story.isdecimal() and len(story) < 3 else 0,
+        story_shown=_story(story),
         month=month,
         day=day,
         month_heading=dates.month_name(month, page_lang),
@@ -330,10 +336,13 @@ def library(
     day: FromQuery[str] = "",
     sort: FromQuery[str] = "likes",
     page: FromQuery[int] = 1,
+    story: FromQuery[str] = "",
 ) -> Template:
     """The one place to browse events. Tabs pick the pool (public library / mine), the
     filters narrow it, and the calendar widget shows how many of the matches fall on each
-    day. "All" lists the matches; "By day" steps through them one day at a time."""
+    day. "All" lists the matches; "By day" steps through them one day at a time.
+    `story` (a number, the first is 0) is which of the listed events the carousel shows (its
+    arrows without JavaScript)."""
     page = max(1, page)
     today = dates.today()
     mine = tab == "mine" and user is not None
@@ -381,6 +390,7 @@ def library(
         total=total,
         page=page,
         pages=max(1, -(-total // PAGE)),
+        story_shown=_story(story),
         q=q,
         tag=tag,
         country=country,
@@ -784,7 +794,45 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
     return Redirect(services.calendar_url(c) + "/edit")
 
 
-def _calendar_page(request, user, acct: str | None, slug: str, template: str, **extra) -> Template:
+def _browse(conn, user, c: dict, events: list[dict], story: str, lang: str) -> dict:
+    """Context of a calendar page's carousel: a window of its events around the one on show,
+    `story` (its place in the calendar) or else the first from today on. Name-day calendars
+    have thousands of events, too many to send as stories."""
+    # An event taken down since, or made private by someone else, keeps its line but no story.
+    events = [
+        e
+        for e in events
+        if not (e["hidden"] or e["owner_banned"])
+        and (e["status"] == "public" or e["owner_id"] == c["owner_id"])
+    ]
+    today, total = dates.today(), len(events)
+    coming = (i for i, e in enumerate(events) if (e["month"], e["day"]) >= (today.month, today.day))
+    at = int(story) if story.isdecimal() and len(story) < 6 else next(coming, 0)
+    at = at if at < total else 0
+    if total > 2 * BROWSE_EACH_WAY + 1:
+        first = (at - BROWSE_EACH_WAY) % total
+        window = [events[(first + i) % total] for i in range(2 * BROWSE_EACH_WAY + 1)]
+    else:
+        first, window = 0, events
+    ctx = _decorate(conn, user, window, lang)
+    return {
+        "browse": window,
+        "browse_at": (at - first) % total if total else 0,
+        "browse_first": first,
+        "browse_total": total,
+        "browse_prev": (at - 1) % total if total else 0,
+        "browse_next": (at + 1) % total if total else 0,
+        "liked_events": ctx["liked"],
+        "my_calendars": ctx["my_calendars"],
+        "in_calendar": ctx["in_calendar"],
+        "countries": services.COUNTRIES,
+    }
+
+
+def _calendar_page(
+    request, user, acct: str | None, slug: str, template: str, story: str | None = None, **extra
+) -> Template:
+    """`story` is None for a page without the carousel (the edit page)."""
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
@@ -794,6 +842,8 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
         events = services.translate_events(conn, services.calendar_events(conn, c["id"]), lang)
         liked = services.liked_calendar_ids(conn, user, [c["id"]])
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
+        if story is not None:
+            extra |= _browse(conn, user, c, events, story, lang)
         subscribed = bool(user) and c["id"] in {
             f["id"] for f in services.subscribed_calendars(conn, user)
         }
@@ -803,7 +853,7 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
     return render(
         request, template, user=user, c=c, events=events, by_month=by_month,
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
-        month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c),
+        month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c) or bool(story),
         unreviewed=unrev, subscribed=subscribed,
         can_subscribe=services.can_subscribe_calendar(c, user), content_lang=lang,
         card_url=cards.url(services.calendar_url(c).lstrip("/"), cards.for_calendar(c, lang), lang),
@@ -813,16 +863,23 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
 
 @get("/calendar/{slug:str}", sync_to_thread=True)
 def official_page(
-    request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
+    request: Request,
+    user: NamedDependency[dict | None],
+    slug: FromPath[str],
+    story: FromQuery[str] = "",
 ) -> Template:
-    return _calendar_page(request, user, None, slug, "calendar.html.jinja")
+    return _calendar_page(request, user, None, slug, "calendar.html.jinja", story)
 
 
 @get("/user/{acct:str}/calendar/{slug:str}", sync_to_thread=True)
 def calendar_page(
-    request: Request, user: NamedDependency[dict | None], acct: FromPath[str], slug: FromPath[str]
+    request: Request,
+    user: NamedDependency[dict | None],
+    acct: FromPath[str],
+    slug: FromPath[str],
+    story: FromQuery[str] = "",
 ) -> Template:
-    return _calendar_page(request, user, acct, slug, "calendar.html.jinja")
+    return _calendar_page(request, user, acct, slug, "calendar.html.jinja", story)
 
 
 def _edit_page(request, user, acct, slug) -> Template:

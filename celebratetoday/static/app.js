@@ -74,14 +74,18 @@
     });
   }
 
-  // Today's stories and the "of the day" cards: arrows step through the events in place (links
-  // to ?story=<n> and ?feat=<slug>.<n> without JavaScript), and so does a list of them if the
-  // card has one ([data-cycle-pick]). The new one slides in from the side it came from.
+  // Today's stories, the "of the day" cards and the carousel on /events and calendar pages:
+  // arrows step through the events in place (links to ?story=<n> and ?feat=<slug>.<n> without
+  // JavaScript), and so does a list of them if the card has one ([data-cycle-pick]). The new
+  // one slides in from the side it came from.
   for (const card of document.querySelectorAll("[data-cycle]")) {
     const items = [...card.querySelectorAll("[data-cycle-item]")];
     const picks = [...card.querySelectorAll("[data-cycle-pick]")];
     const count = card.querySelector("[data-cycle-count]");
     let at = Math.max(0, items.findIndex(i => !i.hidden));
+    // a long calendar sends only a window of its events: [first, first + items.length) of total
+    const total = Number(card.dataset.cycleTotal) || items.length;
+    const first = Number(card.dataset.cycleFirst) || 0;
     onSwipe(card, dir => card.querySelector(`[data-cycle-step="${dir}"]`)?.click());
     card.addEventListener("click", e => {
       const a = e.target.closest("[data-cycle-step], [data-cycle-pick]");
@@ -90,7 +94,14 @@
       const picked = a.dataset.cyclePick !== undefined;
       const step = picked ? Number(a.dataset.cyclePick) - at : Number(a.dataset.cycleStep);
       if (!step) return;
-      at = (at + step + items.length) % items.length;
+      const to = at + step;
+      if (total > items.length && (to < 0 || to >= items.length)) {  // past it: load the next one
+        const u = new URL(a.href);
+        u.searchParams.set("story", (first + to + total) % total);
+        location.assign(u);
+        return;
+      }
+      at = (to + items.length) % items.length;
       picks.forEach((p, i) => i === at ? p.setAttribute("aria-current", "true") : p.removeAttribute("aria-current"));
       items.forEach((it, i) => {
         it.hidden = i !== at;
@@ -98,7 +109,7 @@
       });
       void items[at].offsetWidth;  // restart the animation
       items[at].classList.add(step > 0 ? "cycle-down" : "cycle-up");
-      if (count) count.textContent = `${at + 1} / ${items.length}`;
+      if (count) count.textContent = `${(first + at) % total + 1} / ${total}`;
       // picked from the list with the card scrolled away (a phone): bring it back
       if (picked && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
     });
@@ -123,7 +134,8 @@
     });
   }
 
-  // Like buttons: [data-like=<like url>] toggles via the API
+  // Like buttons: [data-like=<like url>] toggles via the API. An event can be on the page twice
+  // (the carousel and the list on /events), so every button for it follows.
   for (const b of document.querySelectorAll("[data-like]")) {
     b.addEventListener("click", async () => {
       const on = b.getAttribute("aria-pressed") === "true";
@@ -136,9 +148,12 @@
         });
         const d = await r.json();
         if (r.ok) {
-          b.setAttribute("aria-pressed", d.liked ? "true" : "false");
-          b.querySelector("[data-like-heart]").textContent = d.liked ? "♥" : "♡";
-          b.querySelector("[data-like-count]").textContent = d.count;
+          for (const s of document.querySelectorAll("[data-like]")) {
+            if (s.dataset.like !== b.dataset.like) continue;
+            s.setAttribute("aria-pressed", d.liked ? "true" : "false");
+            s.querySelector("[data-like-heart]").textContent = d.liked ? "♥" : "♡";
+            s.querySelector("[data-like-count]").textContent = d.count;
+          }
         }
       } finally { b.disabled = false; }
     });
