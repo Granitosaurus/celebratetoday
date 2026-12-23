@@ -3,7 +3,7 @@
 import pytest
 from conftest import login_as, logout, make_user
 
-from celebratetoday import assets
+from celebratetoday import assets, db, services
 
 
 def test_versioned_static_is_kept_for_a_year(client):
@@ -62,3 +62,18 @@ def test_json_is_shared_only_with_its_language_in_the_url(client):
         resp = client.get(path)
         assert resp.headers["cache-control"] == "public, max-age=300"
         assert "vary" not in resp.headers and "set-cookie" not in resp.headers
+
+
+def test_export_is_shared_only_when_public_and_with_its_language(client):
+    alice = make_user()
+    with db.connect() as conn:
+        public = services.create_calendar(conn, alice, "Tea days", "", "🎉", "unlisted")
+        secret = services.create_calendar(conn, alice, "Secret", "", "🎉", "private")
+    login_as(client, alice)
+    url = f"/api/calendars/{public['id']}/export.json"
+    assert client.get(url).headers["cache-control"] == "private, max-age=300"
+    shared = client.get(url + "?lang=lt")
+    assert shared.headers["cache-control"] == "public, max-age=300"
+    assert "set-cookie" not in shared.headers
+    own = client.get(f"/api/calendars/{secret['id']}/export.json?lang=lt")
+    assert own.status_code == 200 and own.headers["cache-control"] == "private, no-store"

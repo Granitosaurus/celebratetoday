@@ -400,6 +400,9 @@ def test_watch_link_flow_gives_a_phone_access_to_private_calendars(client):
     assert client.get(export).status_code == 404
     ok = client.get(export, headers=auth)
     assert ok.status_code == 200 and ok.headers["cache-control"] == "private, no-store"
+    # a language in the URL makes public answers shareable, never this one
+    ok = client.get(export + "?lang=lt", headers=auth)
+    assert ok.status_code == 200 and ok.headers["cache-control"] == "private, no-store"
     me = client.post("/api/pebble/me", data={"token": token}).json()
     assert me["acct"] == "alice@example.social"
     assert [(c["name"], c["visibility"]) for c in me["calendars"]] == [("Mine alone", "private")]

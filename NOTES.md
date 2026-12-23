@@ -173,8 +173,8 @@ a picture of their own; other pages get the site's card.
 ## Caching (2026-12-23)
 
 The site is only reachable through the Cloudflare Tunnel, so Cloudflare sits in front of every
-request. It caches by file extension (images, css, js, fonts; not HTML or JSON) and never a
-response that sets a cookie. The CSRF middleware sets one on any first visit, which is why
+request. It caches by file extension (images, css, js, fonts, plus robots.txt; not HTML, JSON or
+XML, so the sitemap's header only helps its readers) and never a response that sets a cookie. The CSRF middleware sets one on any first visit, which is why
 nothing under `/static` was cached until now.
 
 | What | `Cache-Control` |
@@ -184,7 +184,7 @@ nothing under `/static` was cached until now.
 | `/card/...jpg`, robots.txt, sitemap.xml | `public, max-age=3600` |
 | `/today.json`, public export.json | `max-age=300`, `public` only with the language in the URL |
 | pages | `private, no-cache` |
-| error pages, `/mytoday.json`, private exports | `no-store` |
+| HTML error pages, `/mytoday.json`, private exports | `no-store` |
 
 - **`shared_cache_middleware`** (`app.py`, from sticker.homes) drops Set-Cookie from every
   `public` response. So never mark something `public` that depends on who asks.
@@ -196,7 +196,10 @@ nothing under `/static` was cached until now.
 - **Pages can't be cached at the edge**: each holds the visitor's CSRF token, login and language.
 - **Cloudflare ignores `Vary`** for Accept-Language and Cookie. A Cache Rule for the JSON would
   be safe only because the answers without a language in the URL are `private`.
-- Replacing a font or `paper.webp` in place takes up to a day to reach people: give it a new name.
+- **Browser Cache TTL** in the Cloudflare zone must be "Respect Existing Headers". Its default
+  raises a shorter `max-age` to 4 hours in browsers (seen on sticker.homes), so a taken-down
+  card would linger there. Check: `/card/site.jpg` should arrive with `max-age=3600`.
+- Replacing a font, `paper.webp` or `emoji.json` in place takes up to a day to reach people.
 
 ## Export format (`/api/calendars/<id>/export.json`)
 
