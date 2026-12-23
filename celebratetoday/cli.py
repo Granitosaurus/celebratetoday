@@ -23,11 +23,12 @@ translate_app = App(
     name="translate", help="Machine translations of the site library (seed/translations/machine/)."
 )
 ui_app = App(name="ui", help="Interface text in other languages (seed/translations/ui/).")
+moving_app = App(name="moving", help="Days on another date each year (seed/moving.json).")
 wikidata_app = App(
     name="wikidata", help="Observances from Wikidata (scripts/wikidata_observances.py)."
 )
 for sub in (admin, events_app, claims, calendars_app, translations_app, translate_app, ui_app,
-            wikidata_app):  # fmt: skip
+            moving_app, wikidata_app):  # fmt: skip
     app.command(sub)
 
 
@@ -250,6 +251,17 @@ def export(path: Path) -> None:
         ).fetchall()
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
     print(f"wrote {len(rows)} events to {path}")
+
+
+@moving_app.command(name="import")
+def moving_import(path: Path) -> None:
+    """Date the library's moving days (Easter, the third Monday of January) for every year in
+    `moving.YEARS`. Run it after `ct import` and before the calendars; re-running is safe."""
+    with _conn() as conn:
+        changed, missing = services.import_moving(conn, json.loads(path.read_text()))
+    print(f"{changed} moving days updated, {len(missing)} not in the library")
+    for r in missing:
+        print(f"  missing: {r['name']} ({r['month']:02}-{r['day']:02})")
 
 
 @wikidata_app.command(name="import")

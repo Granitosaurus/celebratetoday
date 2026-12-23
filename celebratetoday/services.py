@@ -18,7 +18,7 @@ from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
 
-from . import bluesky, dates, db, emoji, i18n, mastodon
+from . import bluesky, dates, db, emoji, i18n, mastodon, moving
 from .config import settings
 from .slugs import private_slug, slugify, unique_slug
 
@@ -208,6 +208,9 @@ SELECT e.*, u.acct AS owner_acct, u.display_name AS owner_name, u.banned AS owne
        (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes
 FROM events e LEFT JOIN users u ON u.id = e.owner_id
 """
+# The same by date: a moving event has a row per year, with that year's date (db.py). Always
+# filter it by year, or by a date and a year.
+OCCURRENCE_SELECT = EVENT_SELECT.replace("FROM events e", "FROM occurrences e", 1)
 
 
 def clean_tags(value: object) -> str:
@@ -227,6 +230,59 @@ def get_event(conn: sqlite3.Connection, event_id: int) -> dict | None:
 
 def get_event_by_slug(conn: sqlite3.Connection, slug: str) -> dict | None:
     return conn.execute(EVENT_SELECT + " WHERE e.slug = ?", (slug,)).fetchone()
+
+
+def next_date(conn: sqlite3.Connection, event: dict, today: date | None = None) -> dict:
+    """`event` as its own page shows it: a moving one takes the date it next falls on (its
+    last known one when there is none ahead), so `year` is that date's."""
+    if not event["moves"]:
+        return event
+    today = today or dates.today()
+    at = conn.execute(
+        "SELECT year, month, day FROM event_dates WHERE event_id = ?"
+        " ORDER BY (year, month, day) < (?, ?, ?),"
+        " CASE WHEN (year, month, day) < (?, ?, ?) THEN -year ELSE year END LIMIT 1",
+        (event["id"], *(today.year, today.month, today.day) * 2),
+    ).fetchone()
+    return {**event, **at} if at else event
+
+
+def set_event_dates(conn: sqlite3.Connection, event_id: int, when: list[date]) -> bool:
+    """Make an event a moving one with exactly these dates. Returns whether that changed it."""
+    want = [(d.year, d.month, d.day) for d in when]
+    have = conn.execute(
+        "SELECT year, month, day FROM event_dates WHERE event_id = ? ORDER BY year", (event_id,)
+    ).fetchall()
+    moves = conn.execute("SELECT moves FROM events WHERE id = ?", (event_id,)).fetchone()["moves"]
+    if moves and [(h["year"], h["month"], h["day"]) for h in have] == want:
+        return False
+    conn.execute(
+        "UPDATE events SET moves = 1, updated_at = ? WHERE id = ?", (db.iso(db.now()), event_id)
+    )
+    conn.execute("DELETE FROM event_dates WHERE event_id = ?", (event_id,))
+    conn.executemany(
+        "INSERT INTO event_dates (event_id, year, month, day) VALUES (?, ?, ?, ?)",
+        [(event_id, *d) for d in want],
+    )
+    return True
+
+
+def import_moving(conn: sqlite3.Connection, entries: list[dict]) -> tuple[int, list[dict]]:
+    """Give library events that move their date in each year, from seed/moving.json rows
+    {name, month, day, rule | dates} (see moving.py); month/day are the event's in
+    seed/events.json. Idempotent. Returns (events changed, rows with no such event)."""
+    changed, missing = 0, []
+    for row in entries:
+        e = conn.execute(
+            "SELECT id FROM events WHERE lower(name) = lower(?) AND month = ? AND day = ?"
+            " AND year IS NULL AND owner_id IS NULL AND status = 'public'",
+            (row["name"], row["month"], row["day"]),
+        ).fetchone()
+        if e:
+            changed += set_event_dates(conn, e["id"], moving.dates_for(row))
+        else:
+            missing.append(row)
+    return changed, missing
 
 
 def event_url(event: dict) -> str:
@@ -342,15 +398,19 @@ def find_duplicate(
     conn: sqlite3.Connection, f: dict, *, owner_id: int | None, status: str, skip: int = 0
 ) -> dict | None:
     """Library events collide with other library events; a private one only with the same
-    owner's own, so a private "Christmas" can sit beside the public one."""
+    owner's own, so a private "Christmas" can sit beside the public one. A moving event is
+    found under the date it was imported with, and as a one-year event on any of its dates
+    (first: "Easter 2027" in a country's holidays is the library's Easter)."""
     if status == "public":
         where, params = "status = 'public'", ()
     else:
         where, params = "status != 'public' AND owner_id IS ?", (owner_id,)
     return conn.execute(
-        "SELECT id, slug, name FROM events WHERE lower(name) = lower(?) AND month = ? AND day = ?"
-        f" AND year IS ? AND id != ? AND {where}",
-        (f["name"], f["month"], f["day"], f["year"], skip, *params),
+        "SELECT id, slug, name FROM events WHERE id IN"
+        " (SELECT id FROM events WHERE month = ? AND day = ? AND year IS ?"
+        " UNION ALL SELECT event_id FROM event_dates WHERE month = ? AND day = ? AND year = ?)"
+        f" AND lower(name) = lower(?) AND id != ? AND {where} ORDER BY moves DESC",
+        (*(f["month"], f["day"], f["year"]) * 2, f["name"], skip, *params),
     ).fetchone()
 
 
@@ -484,6 +544,8 @@ def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, dat
     if not can_edit_event(e, user):
         raise InputError("You can't edit that event.")
     f = _fields(data, current=e)
+    if e["moves"]:  # its dates come from seed/moving.json
+        f |= {"month": e["month"], "day": e["day"], "year": e["year"]}
     if dup := find_duplicate(conn, f, owner_id=e["owner_id"], status=e["status"], skip=e["id"]):
         raise InputError("“{name}” already exists on that day.", name=dup["name"])
     conn.execute(
@@ -629,9 +691,11 @@ def _event_where(
     if day:
         where.append("e.day = :day")
         params["day"] = day
-    if year is not None:
+    if year is None:  # any year's events, but a moving one only once
+        where.append("(e.moves = 0 OR e.year = :year)")
+    else:
         where.append("(e.year IS NULL OR e.year = :year)")
-        params["year"] = year
+    params["year"] = dates.today().year if year is None else year
     q = clean_text(q, 80)
     if len(q) >= 3:
         where.append("e.id IN (SELECT rowid FROM events_fts WHERE events_fts MATCH :q)")
@@ -665,11 +729,12 @@ def list_events(
         return [], 0
     clause, params = built
     total = conn.execute(
-        f"SELECT COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id WHERE {clause}",
+        "SELECT COUNT(*) AS n FROM occurrences e LEFT JOIN users u ON u.id = e.owner_id"
+        f" WHERE {clause}",
         params,
     ).fetchone()["n"]
     rows = conn.execute(
-        f"{EVENT_SELECT} WHERE {clause} ORDER BY {SORTS.get(sort, SORTS['likes'])}"
+        f"{OCCURRENCE_SELECT} WHERE {clause} ORDER BY {SORTS.get(sort, SORTS['likes'])}"
         " LIMIT :limit OFFSET :offset",
         {**params, "limit": limit, "offset": offset},
     ).fetchall()
@@ -684,7 +749,7 @@ def day_events(
     where_v, params = _viewer_sql(user)
     params |= {"month": month, "day": day, "year": year}
     return conn.execute(
-        f"""{EVENT_SELECT} WHERE {where_v} AND e.month = :month AND e.day = :day
+        f"""{OCCURRENCE_SELECT} WHERE {where_v} AND e.month = :month AND e.day = :day
             AND (e.year IS NULL OR e.year = :year)
             ORDER BY likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
         params,
@@ -701,21 +766,11 @@ def counts_by_date(
         return {}
     clause, params = built
     rows = conn.execute(
-        f"""SELECT e.month, e.day, COUNT(*) AS n FROM events e
+        f"""SELECT e.month, e.day, COUNT(*) AS n FROM occurrences e
             LEFT JOIN users u ON u.id = e.owner_id WHERE {clause} GROUP BY e.month, e.day""",
         params,
     ).fetchall()
     return {(r["month"], r["day"]): r["n"] for r in rows}
-
-
-def counts_by_month(conn: sqlite3.Connection, user: dict | None) -> dict[int, int]:
-    where_v, params = _viewer_sql(user)
-    rows = conn.execute(
-        f"""SELECT e.month, COUNT(*) AS n FROM events e LEFT JOIN users u ON u.id = e.owner_id
-            WHERE {where_v} GROUP BY e.month""",
-        params,
-    ).fetchall()
-    return {r["month"]: r["n"] for r in rows}
 
 
 def tag_counts(conn: sqlite3.Connection) -> dict[str, int]:
@@ -827,13 +882,24 @@ def can_edit_calendar(c: dict | None, user: dict | None) -> bool:
 
 
 def get_calendar(conn: sqlite3.Connection, calendar_id: int) -> dict | None:
-    return conn.execute(CALENDAR_SELECT + " WHERE c.id = ?", (calendar_id,)).fetchone()
+    """By id, or by the id a site calendar had before it was merged into this one."""
+    return conn.execute(
+        CALENDAR_SELECT
+        + " WHERE c.id = COALESCE((SELECT id FROM calendars WHERE id = :id),"
+        + " (SELECT calendar_id FROM calendar_aliases WHERE old_id = :id))",
+        {"id": calendar_id},
+    ).fetchone()
 
 
 def get_calendar_by_path(conn: sqlite3.Connection, acct: str | None, slug: str) -> dict | None:
+    """By address. A site calendar's former slug finds it too (`calendar_aliases`): compare
+    the slug to redirect."""
     if acct is None:
         return conn.execute(
-            CALENDAR_SELECT + " WHERE c.owner_id IS NULL AND c.slug = ?", (slug,)
+            CALENDAR_SELECT
+            + " WHERE c.owner_id IS NULL AND (c.slug = :slug OR c.id = (SELECT calendar_id"
+            + " FROM calendar_aliases WHERE slug = :slug)) ORDER BY c.slug != :slug LIMIT 1",
+            {"slug": slug},
         ).fetchone()
     return conn.execute(
         CALENDAR_SELECT + " WHERE u.acct = ? AND c.slug = ?", (acct.lower(), slug)
@@ -1204,18 +1270,54 @@ SET_SOURCE = "set"
 OFFICIAL_SET_SOURCE = "set-official"  # the same, for sets whose events also go in International
 
 
+def _absorb_calendars(
+    conn: sqlite3.Connection, c: dict | None, title: str, was: list[str]
+) -> dict | None:
+    """Turn the site calendars at the slugs `was` into `c` (or into a new one called `title`
+    when there is no `c`): followers, likes and other people's old links move along. Their
+    events are left to the spec import, which drops the ones it doesn't list."""
+    for slug in was:
+        old = conn.execute(
+            CALENDAR_SELECT + " WHERE c.owner_id IS NULL AND c.slug = ?", (slug,)
+        ).fetchone()
+        if not old or (c and old["id"] == c["id"]):
+            continue
+        if c is None:
+            _rename_site_calendar(conn, old, title, old["blurb"], old["country"])
+            c = get_calendar(conn, old["id"])
+        else:
+            for table in ("calendar_likes", "calendar_subscriptions", "calendar_events"):
+                conn.execute(
+                    f"UPDATE OR IGNORE {table} SET calendar_id = ? WHERE calendar_id = ?",
+                    (c["id"], old["id"]),
+                )
+            conn.execute(
+                "UPDATE calendar_aliases SET calendar_id = ? WHERE calendar_id = ?",
+                (c["id"], old["id"]),
+            )
+            conn.execute("DELETE FROM calendars WHERE id = ?", (old["id"],))
+        conn.execute(
+            "INSERT OR REPLACE INTO calendar_aliases (slug, old_id, calendar_id) VALUES (?, ?, ?)",
+            (slug, old["id"], c["id"]),
+        )
+    return c
+
+
 def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, int, int]:
     """Sync a curated calendar owned by the site to a spec:
     {"title", "blurb", "emoji", "events": [{name, emoji, month, day, year?, scope?, tags?,
-    description?}]}. Events that already exist in the library are reused, new ones are public
-    library events with source "set" (kept out of International Days unless the spec says
-    "international": true). A spec with "country": "LT" fills that country's calendar (its
-    public holidays, tagged `holiday`, which is added to reused library events too) and leaves
-    the country's library events in it alone. Idempotent, and the spec wins: set events
-    (source set/set-official)
-    take the spec's emoji, and when no other calendar holds them its other fields too; events
-    that left the spec are dropped from the calendar, and deleted when a set event ends up
-    in no calendar. Library events from other sources are never changed or deleted.
+    description?, rule?, dates?}]}. A row with `rule` or `dates` moves (see moving.py), on one
+    with `year` the event is that year's only. "was": ["astronomy-2027"] names site calendars
+    this one takes the place of: the first is renamed when this one doesn't exist yet, others
+    are merged into it (`_absorb_calendars`). Events that already exist in the library are
+    reused, new ones are public library events with source "set" (kept out of International Days
+    unless the spec says "international": true). A spec with "country": "LT" fills that country's
+    calendar (its public holidays, tagged `holiday`, which is added to reused library events too)
+    and leaves the country's library events in it alone. Idempotent, and the spec wins: set events
+    (source set/set-official) take the spec's emoji, and when no other calendar holds them its
+    other fields too; events that left the spec are dropped from the calendar, and deleted when a
+    set event ends up in no calendar. Library events from other sources are never changed or
+    deleted.
     Returns (calendar, new events, added)."""
     title = spec.get("title")
     country = spec.get("country")
@@ -1227,6 +1329,7 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
         )
     else:
         c = get_calendar_by_path(conn, None, slugify(str(title))[:60])
+    c = _absorb_calendars(conn, c, str(title), spec.get("was", []))
     if not c:
         c = create_calendar(
             conn, None, title, spec.get("blurb", ""), spec.get("emoji", ""), "private"
@@ -1270,6 +1373,8 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
             src = OFFICIAL_SET_SOURCE if spec.get("international") else SET_SOURCE
             eid = create_event(conn, None, row, source=src, status="public")["id"]
             created += 1
+        if "rule" in row or "dates" in row:
+            set_event_dates(conn, eid, moving.dates_for(row))
         keep.add(eid)
         added += conn.execute(
             "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
@@ -1397,21 +1502,55 @@ def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict
     return added
 
 
-def calendar_events(conn: sqlite3.Connection, calendar_id: int) -> list[dict]:
-    """Events in a calendar in date order, each with the calendar's emoji applied."""
+def _by_date(e: dict) -> tuple:
+    return (e["month"], e["day"], -e["likes"], -e["popularity"], e["name"].lower())
+
+
+def calendar_events(
+    conn: sqlite3.Connection, calendar_id: int, years: tuple[int, ...] | None = None
+) -> list[dict]:
+    """Events in a calendar in date order, each with the calendar's emoji applied. With
+    `years`, the ones that fall in those years, dated: a moving event is there once per year.
+    Without, everything in the calendar once."""
     rows = conn.execute(
         """SELECT e.*, u.acct AS owner_acct, u.banned AS owner_banned,
                   (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes,
                   ce.emoji AS emoji_override
            FROM calendar_events ce JOIN events e ON e.id = ce.event_id
            LEFT JOIN users u ON u.id = e.owner_id
-           WHERE ce.calendar_id = ?
-           ORDER BY e.month, e.day, likes DESC, e.popularity DESC, e.name COLLATE NOCASE""",
+           WHERE ce.calendar_id = ?""",
         (calendar_id,),
     ).fetchall()
+    if years is not None:
+        when: dict[int, list[dict]] = {}
+        for d in conn.execute(
+            "SELECT d.* FROM calendar_events ce JOIN event_dates d ON d.event_id = ce.event_id"
+            " WHERE ce.calendar_id = ? AND d.year IN (SELECT value FROM json_each(?))"
+            " ORDER BY d.year",
+            (calendar_id, json.dumps(years)),
+        ):
+            at = {"year": d["year"], "month": d["month"], "day": d["day"]}
+            when.setdefault(d["event_id"], []).append(at)
+        plain = [r for r in rows if not r["moves"] and (r["year"] is None or r["year"] in years)]
+        rows = plain + [r | at for r in rows if r["moves"] for at in when.get(r["id"], [])]
     for r in rows:
         r["shown_emoji"] = r["emoji_override"] or r["emoji"]
-    return rows
+    return sorted(rows, key=_by_date)
+
+
+def calendar_years(conn: sqlite3.Connection, calendar_id: int) -> tuple[int, ...]:
+    """The years a calendar has dated events for (moving ones, eclipses), in order."""
+    return tuple(
+        r["year"]
+        for r in conn.execute(
+            """SELECT e.year FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+               WHERE ce.calendar_id = :c AND e.year IS NOT NULL
+               UNION SELECT d.year FROM calendar_events ce
+               JOIN event_dates d ON d.event_id = ce.event_id WHERE ce.calendar_id = :c
+               ORDER BY 1""",
+            {"c": calendar_id},
+        )
+    )
 
 
 def calendar_event_ids(conn: sqlite3.Connection, calendar_ids: list[int]) -> dict[int, set[int]]:
@@ -1614,18 +1753,16 @@ def export_payload(
     lang: str = i18n.SOURCE_LANG,
 ) -> dict:
     """The JSON a watch loads. Short keys because it lands in phone localStorage:
-    n name, e emoji, s scope, y year (floating days only), d description (full=1 only).
-    Events of other years are left out; this year's and next year's floating ones are in.
+    n name, e emoji, s scope, y year (moving and one-year days only), d description (full=1 only).
+    Events of other years are left out; this year's and next year's dated ones are in.
     Names and descriptions are in `lang` where a translation exists (`translate_events`)."""
     year = year or dates.today().year
     days: dict[str, list[dict]] = {}
-    events = calendar_events(conn, c["id"])
+    events = calendar_events(conn, c["id"], (year, year + 1))
     translate_events(conn, events, lang)
     (c,) = translate_calendars(conn, [dict(c)], lang)
     for e in events:
         if e["hidden"] or e["owner_banned"] or not (e["shown_emoji"] or e["name"]):
-            continue
-        if e["year"] is not None and e["year"] not in (year, year + 1):
             continue
         item = {"n": e["name"], "e": e["shown_emoji"], "s": e["scope"]}
         if e["year"] is not None:
@@ -1715,7 +1852,7 @@ def today_payload(
         rows = conn.execute(
             f"""SELECT e.*, ce.calendar_id, ce.emoji AS emoji_override,
                       (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes
-               FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+               FROM calendar_events ce JOIN occurrences e ON e.id = ce.event_id
                LEFT JOIN users u ON u.id = e.owner_id
                WHERE ce.calendar_id IN ({marks}) AND e.month = ? AND e.day = ?
                  AND (e.year IS NULL OR e.year = ?)
@@ -2636,7 +2773,7 @@ def site_calendar_day(
         EVENT_SELECT.replace(
             "FROM events e",
             ", ce.emoji AS emoji_override FROM calendar_events ce"
-            " JOIN events e ON e.id = ce.event_id",
+            " JOIN occurrences e ON e.id = ce.event_id",
             1,
         )
         + """ WHERE ce.calendar_id = ? AND e.month = ? AND e.day = ?
@@ -2674,7 +2811,7 @@ def month_emoji(conn: sqlite3.Connection, month: int, year: int) -> dict[int, st
     out: dict[int, str] = {}
     for r in conn.execute(
         """SELECT e.day, COALESCE(NULLIF(ce.emoji, ''), e.emoji) AS emoji
-           FROM calendar_events ce JOIN events e ON e.id = ce.event_id
+           FROM calendar_events ce JOIN occurrences e ON e.id = ce.event_id
            WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)
              AND e.status = 'public' AND e.hidden = 0
            ORDER BY e.day, (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) DESC,
@@ -2830,7 +2967,7 @@ def month_stories(conn: sqlite3.Connection, month: int, year: int) -> dict[int, 
         EVENT_SELECT.replace(
             "FROM events e",
             ", ce.emoji AS emoji_override FROM calendar_events ce"
-            " JOIN events e ON e.id = ce.event_id",
+            " JOIN occurrences e ON e.id = ce.event_id",
             1,
         )
         + """ WHERE ce.calendar_id = ? AND e.month = ? AND (e.year IS NULL OR e.year = ?)

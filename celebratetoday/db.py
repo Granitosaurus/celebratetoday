@@ -50,8 +50,11 @@ CREATE UNIQUE INDEX IF NOT EXISTS users_acct ON users (acct);
 --   public    approved: in the public library, anyone can use it
 --   rejected  the admin said no (review_note says why); still private
 -- `hidden` is an admin takedown: unusable and unserved for everyone but the owner and
--- admins. `year` is NULL for "every year"; floating days (US Labor Day) are one event
--- per year with the year set. `owner_id` is NULL for the curated seed library.
+-- admins. `year` is NULL for "every year", or the one year an event is for (an eclipse).
+-- `moves` marks a day on another date each year (Labor Day, Easter): its dates are in
+-- `event_dates`, and month/day here are only the date it was imported under, its key. Read
+-- the `occurrences` view for anything about dates. `owner_id` is NULL for the curated seed
+-- library.
 CREATE TABLE IF NOT EXISTS events (
     id           INTEGER PRIMARY KEY AUTOINCREMENT,
     owner_id     INTEGER REFERENCES users(id) ON DELETE SET NULL,
@@ -61,6 +64,7 @@ CREATE TABLE IF NOT EXISTS events (
     month        INTEGER NOT NULL,
     day          INTEGER NOT NULL,
     year         INTEGER,
+    moves        INTEGER NOT NULL DEFAULT 0,    -- 1: dated per year in event_dates
     scope        TEXT NOT NULL DEFAULT 'WW',  -- 'WW' or ISO 3166-1 alpha-2
     tags         TEXT NOT NULL DEFAULT '',    -- space separated, from services.TAGS
     description  TEXT NOT NULL DEFAULT '',
@@ -81,6 +85,17 @@ CREATE TABLE IF NOT EXISTS events (
 CREATE INDEX IF NOT EXISTS events_date ON events (month, day);
 CREATE INDEX IF NOT EXISTS events_owner ON events (owner_id);
 CREATE INDEX IF NOT EXISTS events_status ON events (status);
+
+-- When a moving event (events.moves) falls, one row per year. A year without a row is one it
+-- isn't shown in. Written by `ct moving import` and `ct calendar import` (see moving.py).
+CREATE TABLE IF NOT EXISTS event_dates (
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    year     INTEGER NOT NULL,
+    month    INTEGER NOT NULL,
+    day      INTEGER NOT NULL,
+    PRIMARY KEY (event_id, year)
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS event_dates_date ON event_dates (month, day, year);
 
 -- Full-text index over name/tags/description (trigram: matches inside words).
 CREATE VIRTUAL TABLE IF NOT EXISTS events_fts USING fts5(
@@ -138,6 +153,14 @@ CREATE TABLE IF NOT EXISTS calendars (
 );
 CREATE UNIQUE INDEX IF NOT EXISTS calendars_path ON calendars (COALESCE(owner_id, 0), slug);
 CREATE INDEX IF NOT EXISTS calendars_listing ON calendars (listing);
+
+-- Former addresses of site calendars that were renamed or merged into another ("Astronomy
+-- 2027" into Astronomy), so old links, and watches holding the old id, still work.
+CREATE TABLE IF NOT EXISTS calendar_aliases (
+    slug        TEXT PRIMARY KEY,
+    old_id      INTEGER NOT NULL,
+    calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE
+);
 
 CREATE TABLE IF NOT EXISTS calendar_likes (
     calendar_id INTEGER NOT NULL REFERENCES calendars(id) ON DELETE CASCADE,
@@ -253,7 +276,7 @@ CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, cre
 CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
-SCHEMA_VERSION = 8
+SCHEMA_VERSION = 9
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -297,6 +320,12 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
             conn.execute("ALTER TABLE events ADD COLUMN popularity INTEGER NOT NULL DEFAULT 0")
         if "wikidata" not in cols:
             conn.execute("ALTER TABLE events ADD COLUMN wikidata TEXT")
+    if version < 9:
+        # v9: days that move (`ct moving import` fills event_dates).
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
+        if "moves" not in cols:
+            conn.execute("ALTER TABLE events ADD COLUMN moves INTEGER NOT NULL DEFAULT 0")
+    _create_occurrences(conn)
     conn.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS events_wikidata ON events (wikidata)"
         " WHERE wikidata IS NOT NULL"
@@ -304,6 +333,21 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
     conn.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS calendars_country ON calendars (country)"
         " WHERE owner_id IS NULL AND country IS NOT NULL"
+    )
+
+
+def _create_occurrences(conn: sqlite3.Connection) -> None:
+    """`occurrences`: events with the date each falls on. One row per event, except a moving
+    one has a row per year with that year's month, day and year. Its columns are the events
+    table's, so it is made again whenever that changes."""
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(events)")]
+    plain = ", ".join(f"e.{c}" for c in cols)
+    dated = ", ".join(f"d.{c}" if c in ("month", "day", "year") else f"e.{c}" for c in cols)
+    conn.execute("DROP VIEW IF EXISTS occurrences")
+    conn.execute(
+        f"CREATE VIEW occurrences AS SELECT {plain} FROM events e WHERE e.moves = 0"
+        f" UNION ALL SELECT {dated} FROM event_dates d JOIN events e ON e.id = d.event_id"
+        " WHERE e.moves = 1"
     )
 
 

@@ -47,6 +47,7 @@ def event_card(request: Request, file: FromPath[str]) -> Response[bytes]:
         e = services.get_event_by_slug(conn, _name(file))
         if not services.can_view_event(conn, e, None):
             raise NotFoundException()
+        e = services.next_date(conn, e)
         plain = cards.for_event(e)
         services.translate_events(conn, [e], lang)
     return _picture(cards.best(cards.for_event(e, lang), plain))

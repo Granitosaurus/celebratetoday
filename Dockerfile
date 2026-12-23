@@ -88,8 +88,9 @@ COPY README.md ./
 # `ct translate load` and `ct translations import` read.
 COPY seed/translations ./seed/translations
 # The curated calendar specs (`ct calendar import`) and the Wikidata observances
-# (`ct wikidata import`), so deploy steps can run inside the container.
+# (`ct wikidata import`), and the days that move (`ct moving import`), so deploy steps can run inside the container.
 COPY seed/calendars ./seed/calendars
+COPY seed/moving.json ./seed/moving.json
 COPY seed/wikidata/observances.json ./seed/wikidata/observances.json
 COPY --from=css /build/out/app.css ./celebratetoday/static/app.css
 COPY --from=emoji /build/out ./celebratetoday/static/emoji

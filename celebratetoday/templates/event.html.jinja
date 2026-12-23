@@ -13,7 +13,7 @@
   <article class="article-main">
     <span class="lbl kicker">{{ kicker_for(e) }}</span>
     <h1 class="headline headline-page"{{ lang_attrs(e, 'name') }}>{{ e.name }}</h1>
-    <p class="deck"><a class="link" href="/{{ day_key }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% else %}, {{ t('every year') }}{% endif %} · {{ country_name(e.scope, countries[e.scope]) }}</p>
+    <p class="deck"><a class="link" href="/{{ day_key }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% endif %}{% if e.moves %}, {{ t('on another date each year') }}{% elif not e.year %}, {{ t('every year') }}{% endif %} · {{ country_name(e.scope, countries[e.scope]) }}</p>
     <div class="meta">{{ status_badge(e) }}{% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}" title="{{ tag_name(tags[tag]) }}">{{ tag_name(tag) }}</a>{% endfor %}</div>
 
     <div class="article-body">

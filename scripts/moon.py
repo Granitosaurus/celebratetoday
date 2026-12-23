@@ -1,4 +1,4 @@
-"""Generate seed/calendars/moon-<year>.json: the year's new and full moons.
+"""Fill in a year of seed/calendars/moon.json: its new and full moons.
 
 Phase times and the Moon's distance come from skyfield (JPL DE421). Full moons get their
 traditional northern-hemisphere names; one within about 361,900 km of Earth is a supermoon.
@@ -77,12 +77,9 @@ for t, k in zip(tt, ph):
     })  # fmt: skip
 
 events.sort(key=lambda e: (e["month"], e["day"], e["name"]))
-spec = {
-    "title": f"Moon {year}",
-    "blurb": "Every new and full moon of the year, with their traditional names and any supermoons. Dates are UTC.",
-    "emoji": "🌝",
-    "events": events,
-}
-out = Path(__file__).parent.parent / "seed" / "calendars" / f"moon-{year}.json"
+out = Path(__file__).parent.parent / "seed" / "calendars" / "moon.json"
+spec = json.loads(out.read_text())
+spec["events"] = [e for e in spec["events"] if e["year"] != year] + events
+spec["events"].sort(key=lambda e: (e["year"], e["month"], e["day"]))
 out.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
-print(f"wrote {len(events)} events to {out}")
+print(f"wrote {len(events)} events of {year} to {out}")

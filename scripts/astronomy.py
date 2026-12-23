@@ -1,7 +1,10 @@
-"""Generate seed/calendars/astronomy-<year>.json: the year's major astronomical events.
+"""Fill in a year of seed/calendars/astronomy.json: eclipses, oppositions and elongations as
+events of that year, and the dates Earth is nearest to and farthest from the Sun. Everything
+else in the file (showers, birthdays) is written by hand and stays as it is. The solstices and
+equinoxes are library events dated in seed/moving.json.
 
 Times come from skyfield (JPL DE421 ephemeris), so the dates are computed, not scraped.
-Eclipse circumstances and meteor-shower peak dates are the conventional published ones.
+Solar eclipse circumstances are the published ones: add them to SOLAR for a new year.
 Dates and times are UTC: for people far from Greenwich an event near midnight falls on the
 neighbouring local day, which the descriptions say.
 
@@ -37,44 +40,15 @@ def add(t, name, emoji, description, tags="space science", show_time=True):
     )  # fmt: skip
 
 
-def when(m, d):
-    return ts.utc(year, m, d, 0)
-
-
-def moon(t) -> str:
-    pct = round(float(almanac.fraction_illuminated(eph, "moon", t)) * 100)
-    if pct < 25:
-        return f"The Moon is {pct}% lit, so skies are dark: a good year for it."
-    if pct > 75:
-        return f"The Moon is {pct}% lit, so moonlight will wash out the fainter meteors."
-    return f"The Moon is {pct}% lit, a middling backdrop."
-
-
-# Seasons and the Earth's distance from the Sun
-t, y = almanac.find_discrete(t0, t1, almanac.seasons(eph))
-names = {
-    0: ("March Equinox", "🌱", "Day and night are nearly equal everywhere; spring begins in the north and autumn in the south."),
-    1: ("June Solstice", "☀", "The longest day in the north and the shortest in the south."),
-    2: ("September Equinox", "🍂", "Day and night are nearly equal everywhere; autumn begins in the north and spring in the south."),
-    3: ("December Solstice", "❄", "The shortest day in the north and the longest in the south."),
-}  # fmt: skip
-for a, b in zip(t, y):
-    n, e, d = names[int(b)]
-    add(a, f"{n} {year}", e, d, "weather space")
-
-
 def dist(t):
     return (earth.at(t) - sun.at(t)).distance().km
 
 
 dist.step_days = 30
-for finder, name, emoji, text in (
-    (find_minima, "Perihelion", "🌎", "Earth is closest to the Sun"),
-    (find_maxima, "Aphelion", "🌏", "Earth is farthest from the Sun"),
-):
-    tt, v = finder(t0, t1, dist)
-    for a, km in zip(tt, v):
-        add(a, f"Earth at {name} {year}", emoji, f"{text}, {km / 1e6:.1f} million km away. Seasons come from Earth's tilt, not this distance.")  # fmt: skip
+turning = {}
+for finder, name in ((find_minima, "Perihelion"), (find_maxima, "Aphelion")):
+    tt, _ = finder(t0, t1, dist)
+    turning[f"Earth at {name}"] = f"{tt[0].utc_datetime():%m-%d}"
 
 # Moon: eclipses (lunar computed; solar from the NASA catalogue, they need a shadow path)
 tt, yy, _ = eclipselib.lunar_eclipses(t0, t1, eph)
@@ -120,34 +94,13 @@ for key, label, emoji in (("mercury", "Mercury", "🌟"), ("venus", "Venus", "�
         sky = "after sunset in the evening sky" if east else "before sunrise in the morning sky"
         add(a, f"{label} Greatest {'Eastern' if east else 'Western'} Elongation {year}", emoji, f"{label} is {deg:.0f}° from the Sun, as far as it gets, and easiest to spot {sky}.")  # fmt: skip
 
-# Meteor shower peaks (conventional dates), with the Moon's light that night
-SHOWERS = {
-    2027: [
-        (1, 3, "Quadrantids", "Short, sharp peak of up to about 100 meteors an hour from the leftovers of an asteroid."),
-        (4, 22, "Lyrids", "A modest 10 to 20 an hour, from the dust of comet Thatcher."),
-        (5, 6, "Eta Aquariids", "Debris from Halley's Comet; best seen from the southern hemisphere and the tropics."),
-        (8, 12, "Perseids", "The summer favourite: up to about 100 an hour on warm nights."),
-        (10, 21, "Orionids", "Another gift of Halley's Comet, about 20 an hour."),
-        (11, 17, "Leonids", "Fast meteors from comet Tempel-Tuttle, usually 10 to 15 an hour."),
-        (12, 14, "Geminids", "The year's richest shower, often 100 or more an hour."),
-    ]
-}  # fmt: skip
-for m, d, n, text in SHOWERS.get(year, []):
-    tm = when(m, d)
-    events.append(
-        {
-            "name": f"{n} Meteor Shower Peak {year}", "emoji": "🌠", "month": m, "day": d, "year": year,
-            "scope": "WW", "tags": "space nature", "description": f"{text} {moon(tm)}",
-        }
-    )  # fmt: skip
-
+out = Path(__file__).parent.parent / "seed" / "calendars" / "astronomy.json"
+spec = json.loads(out.read_text())
+kept = [e for e in spec["events"] if e.get("year") != year]
+for e in kept:
+    if e["name"] in turning:
+        e["dates"][str(year)] = turning[e["name"]]
 events.sort(key=lambda e: (e["month"], e["day"], e["name"]))
-spec = {
-    "title": f"Astronomy {year}",
-    "blurb": "The year's major sky events: eclipses, solstices, planet oppositions and meteor showers. Dates are UTC.",
-    "emoji": "🔭",
-    "events": events,
-}
-out = Path(__file__).parent.parent / "seed" / "calendars" / f"astronomy-{year}.json"
+spec["events"] = kept + events
 out.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
-print(f"wrote {len(events)} events to {out}")
+print(f"wrote {len(events)} events of {year} to {out}")
