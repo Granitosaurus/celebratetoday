@@ -2,6 +2,9 @@
 {% from "_macros.html.jinja" import browse_cycle, calendar_badge, like_button, follow_button with context %}
 {% block title %}{{ c.title }} · {{ t('calendar') }} · {{ site_name }}{% endblock %}
 {% block description %}{{ c.blurb or t('{title}: a calendar of special days.', title=c.title) }}{% endblock %}
+{% set feed_url = ('/' ~ content_lang if content_lang != 'en' else '') ~ calendar_url(c) %}
+{% block head %}{% if c.is_public and not c.hidden %}<link rel="alternate" type="application/rss+xml" title="{{ c.title }}" href="{{ feed_url }}/feed.xml" />
+  <link rel="alternate" type="text/calendar" title="{{ c.title }}" href="{{ feed_url }}/feed.ics" />{% endif %}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
 <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('the official calendar') }}{% endif %} · ♡ {{ c.likes }}</span>
@@ -31,6 +34,16 @@
     </div>
   </header>
   <aside class="front-side">
+    {% if c.is_public and not c.hidden %}<section class="box">
+      <span class="lbl">{{ t('In your calendar app') }}</span>
+      <p class="mt-2 text-sm">{{ t('These days beside your own plans, always up to date. In Google Calendar, add the address under “From URL”.') }}</p>
+      <p class="mt-2"><code class="dataset">{{ base_url }}{{ feed_url }}/feed.ics</code></p>
+      <p class="flex flex-wrap gap-3 items-center mt-2">
+        <a class="btn btn-xs" href="webcal://{{ base_url.split('://')[1] }}{{ feed_url }}/feed.ics">{{ t('Open in calendar app') }}</a>
+        <button type="button" class="btn btn-xs" data-copy="{{ base_url }}{{ feed_url }}/feed.ics" data-copied="{{ t('Copied') }}">{{ t('Copy') }}</button>
+        <a class="more lbl mt-0" href="{{ feed_url }}/feed.xml">RSS →</a>
+      </p>
+    </section>{% endif %}
     <section class="box">
       <span class="lbl">{{ t('Dataset:') }}</span>
       <p class="mt-2"><code class="dataset">{{ base_url }}/api/calendars/{{ c.id }}/export.json</code></p>
