@@ -74,14 +74,15 @@ def index(
     names: FromQuery[str] = "",
     row: FromQuery[str] = "",
     feat: FromQuery[str] = "",
+    story: FromQuery[str] = "",
     date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
     """The front page: today's stories from the Official calendar, a section per curated
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
-    the country whose name days to show, `row` the calendar slug of the three-up row and
-    `feat` (`slug.n`) the event an "of the day" card shows (the arrows' links without
-    JavaScript); `date` (mm-dd)
+    the country whose name days to show, `row` the calendar slug of the three-up row,
+    `feat` (`slug.n`) the event an "of the day" card shows and `story` (a number, the lead is 0)
+    which of today's stories leads (the arrows' links without JavaScript); `date` (mm-dd)
     shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
     scoped = dates.parse_key(date_)
@@ -160,6 +161,7 @@ def index(
         names_shown=names_shown,
         row_shown=row_shown,
         feat_shown=feat_shown,
+        story_shown=int(story) if story.isdecimal() and len(story) < 3 else 0,
         month=month,
         day=day,
         month_heading=dates.month_name(month, page_lang),

@@ -16,11 +16,23 @@ Stack: Python 3.13 · Litestar · SQLite (FTS5) · Jinja · Tailwind v4 (layout 
 ```sh
 cp .env.example .env          # set CT_SECRET_KEY at least
 nix develop                   # python, uv, tailwind, ruff; runs `uv sync`
-uv run ct import seed/events.json && uv run ct curate     # load the dataset
+uv run ct import seed/events.json   # the library, once; then the calendars, see below
 dev                           # build CSS, serve http://127.0.0.1:8000 with reload
 uv run pytest -W error::DeprecationWarning
 ruff check . && ruff format .
 uv run ct --help
+```
+
+The front page needs the calendars too. Without International Days it shows the whole library.
+This fills them in (2-3 minutes) and is safe to run again, e.g. after pulling new seed data:
+
+```sh
+uv run ct curate
+for f in seed/calendars/*.json; do uv run ct calendar import "$f"; done
+uv run ct wikidata import seed/wikidata/observances.json
+uv run ct curate
+uv run ct translations import seed/translations/*.json
+uv run ct translate load
 ```
 
 Mastodon redirects back to `CT_BASE_URL/auth/callback`, so log in through

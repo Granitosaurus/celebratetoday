@@ -74,19 +74,24 @@
     });
   }
 
-  // "Of the day" cards: ↑/↓ step through the calendar's events of the day in place (links to
-  // ?feat=<slug>.<n> without JavaScript). The new one slides in from the side it came from.
+  // Today's stories and the "of the day" cards: arrows step through the events in place (links
+  // to ?story=<n> and ?feat=<slug>.<n> without JavaScript), and so does a list of them if the
+  // card has one ([data-cycle-pick]). The new one slides in from the side it came from.
   for (const card of document.querySelectorAll("[data-cycle]")) {
     const items = [...card.querySelectorAll("[data-cycle-item]")];
+    const picks = [...card.querySelectorAll("[data-cycle-pick]")];
     const count = card.querySelector("[data-cycle-count]");
     let at = Math.max(0, items.findIndex(i => !i.hidden));
     onSwipe(card, dir => card.querySelector(`[data-cycle-step="${dir}"]`)?.click());
     card.addEventListener("click", e => {
-      const a = e.target.closest("[data-cycle-step]");
-      if (!a) return;
+      const a = e.target.closest("[data-cycle-step], [data-cycle-pick]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      const step = Number(a.dataset.cycleStep);
+      const picked = a.dataset.cyclePick !== undefined;
+      const step = picked ? Number(a.dataset.cyclePick) - at : Number(a.dataset.cycleStep);
+      if (!step) return;
       at = (at + step + items.length) % items.length;
+      picks.forEach((p, i) => i === at ? p.setAttribute("aria-current", "true") : p.removeAttribute("aria-current"));
       items.forEach((it, i) => {
         it.hidden = i !== at;
         it.classList.remove("cycle-up", "cycle-down");
@@ -94,6 +99,8 @@
       void items[at].offsetWidth;  // restart the animation
       items[at].classList.add(step > 0 ? "cycle-down" : "cycle-up");
       if (count) count.textContent = `${at + 1} / ${items.length}`;
+      // picked from the list with the card scrolled away (a phone): bring it back
+      if (picked && card.getBoundingClientRect().top < 0) card.scrollIntoView({ block: "start" });
     });
   }
 

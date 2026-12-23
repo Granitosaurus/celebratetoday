@@ -60,10 +60,12 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
    only, never newspaper role-play.
 2. **Masthead**: the sparkle mark and the motto. The title always links to `/` (today's
    paper), on the front page too, so it resets a `?date=` page.
-3. **Lead and "Also today"** (left): today's International Days events. The lead is the
-   first with a description; "Also today" lists the rest (up to 10). When International Days
+3. **Today's stories** (left): today's International Days events, one at a time, with
+   "‹ 1 / 4 ›" (or a swipe) to step through them in place. The lead, the first with a
+   description, shows first. Below, a list named after the calendar has them all (up to 11) with
+   the one on show highlighted. Other calendars' events never join them; picking one there shows it above, and its headline leads to its page. When International Days
    has nothing that day (38 days today), they come from the visitor's country calendar (by
-   interface language), else the first country in the row; the lead's kicker then names and
+   interface language), else the first country in the row; their kicker then names and
    links that calendar, and that country leaves the row below so nothing shows twice.
    Tomorrow's teaser falls back the same way.
 4. **Almanac** (right): the sky report (moon phase plus the Astronomy calendar) and name days

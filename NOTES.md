@@ -84,7 +84,8 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   fetched until shown. The classifieds show the country calendars as one "Countries" ad.
 - **Front page widgets** (2026-12-22): "of the day" cards carry up to `FRONT_FEATURE_MAX`
   events and step through them with ↑/↓ (`data-cycle` in app.js; `?feat=<slug>.<n>` without
-  JS). The country row pads a short day with `cta_card` invitations; the first links to
+  JS). Today's stories (the lead) step the same way with ‹/› (`?story=<n>`), and the list under
+  them picks one directly (`data-cycle-pick`). The country row pads a short day with `cta_card` invitations; the first links to
   `/events/new?date=mm-dd&country=XX`, which preselects the scope.
 - **Name-day country** comes from the calendar's slug, not the first event's scope: a name in
   two countries' sets (Ieva, Adomas) is one event scoped to whichever set added it first.

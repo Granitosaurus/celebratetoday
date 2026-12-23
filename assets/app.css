@@ -334,7 +334,17 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .lead .photo .plate img { width: 74%; }
 .also { margin-top: 1.6rem; border-top: 1px solid var(--rule); padding-top: 0.8rem; }
 .also .briefs { display: block; columns: 2 16rem; column-gap: 2rem; }
-.also .briefs li { break-inside: avoid; margin-bottom: 0.45rem; }
+.also .briefs li { break-inside: avoid; margin-bottom: 0.2rem; }
+/* Today's stories, one at a time. The arrows sit across from the kicker, over the text column. */
+.lead-cycle { position: relative; scroll-margin-top: 1rem; }
+.lead-cycle > .cycle-nav { position: absolute; top: 0.9rem; right: 0; z-index: 2; }
+.lead-cycle > .cycle-nav .kicker { margin: 0; min-width: 3rem; text-align: center; }
+.lead-cycle > .cycle-nav ~ [data-cycle-item] .story-kicker { max-width: calc(100% - 7rem); }
+/* The list picks a story; the one on show is marked. Its headline is what leads to its page. */
+.pick { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.15rem 0.35rem; margin-inline: -0.35rem; color: inherit; text-decoration: none; font-family: var(--font-display); font-weight: 750; font-variation-settings: "SOFT" 100; font-size: 1.125rem; line-height: 1.25; }
+.pick:hover { background: color-mix(in srgb, var(--color-marker) 40%, transparent); }
+.pick[aria-current] { background: var(--color-marker); }
+.pick .emoji-flat { flex: none; }
 .row-stack { grid-column: 1 / -1; }
 .row-stack .section-head { align-items: center; }
 .row-stack .section-title a { color: inherit; text-decoration: none; }
@@ -353,6 +363,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
   .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
 }
+.lead-cycle .cycle-down { animation-name: cycle-from-right; }
+.lead-cycle .cycle-up { animation-name: cycle-from-left; }
 @keyframes cycle-from-below { from { opacity: 0; transform: translateY(1.2rem); } }
 @keyframes cycle-from-above { from { opacity: 0; transform: translateY(-1.2rem); } }
 /* Placeholders in a short row of stories: shaped like a story, muted, an invitation. */
@@ -694,6 +706,10 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .cycle-nav [data-cycle-step="-1"]::before { content: "‹"; font-size: 2rem; line-height: 1; }
   .cycle-nav [data-cycle-step="1"]::before { content: "›"; font-size: 2rem; line-height: 1; }
   .cycle-nav .kicker { position: absolute; bottom: 0.3rem; left: 50%; transform: translateX(-50%); margin: 0; text-shadow: 0 0 3px var(--color-paper), 0 0 6px var(--color-paper); }
+  /* The same on the lead's picture, which is wider and has nothing above it. */
+  .lead-cycle > .cycle-nav { top: 0; aspect-ratio: 4 / 3; }
+  .lead-cycle > .cycle-nav .kicker { min-width: 0; }
+  .lead-cycle > .cycle-nav ~ [data-cycle-item] .story-kicker { max-width: none; }
   .cycle-down { animation-name: cycle-from-right; }
   .cycle-up { animation-name: cycle-from-left; }
 

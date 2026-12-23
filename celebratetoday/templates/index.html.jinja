@@ -17,30 +17,52 @@
 <div class="front">
   <div>
     {% if lead %}
-    {% call story(lead, lead.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=stories_calendar.title if stories_calendar else kicker_for(lead), kicker_url=calendar_url(stories_calendar) if stories_calendar else '', dropcap=true) %}
-    <aside class="take-along" aria-label="{{ t('Apps') }}">
-      <span class="lbl muted">{{ t('Take today with you') }}</span>
-{% if not in_android_app %}      <a href="/android">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>{% endif %}
-      <a href="{{ pebble_url }}" rel="noopener">{{ emoji_img('⌚', 'flat') }}<span><b>Pebble</b> {{ t('Today’s days on your wrist, even offline') }}</span><span class="go" aria-hidden="true">→</span></a>
-    </aside>
-    {% endcall %}
+    {# The stories of one calendar, one at a time (International Days, or the country calendar that
+       stands in for it; see services.front_page), not everything on the day: the arrows, a swipe or the list below pick which
+       (links to ?story=<n> without JS). The lead comes first. #}
+    {% set today_stories = ([lead] + stories)[:11] %}{% set n = today_stories | length %}
+    {% set shown = story_shown if story_shown < n else 0 %}
+    {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+    <section class="lead-cycle" id="lead" data-cycle aria-label="{{ t('Today') }}">
+      {% if n > 1 %}
+      <nav class="cycle-nav" aria-label="{{ t('Today') }}">
+        <a class="names-arrow" rel="nofollow" href="?{{ dq }}story={{ (shown - 1) % n }}#lead" data-cycle-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">‹</a>
+        <span class="lbl kicker" data-cycle-count aria-live="polite">{{ shown + 1 }} / {{ n }}</span>
+        <a class="names-arrow" rel="nofollow" href="?{{ dq }}story={{ (shown + 1) % n }}#lead" data-cycle-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">›</a>
+      </nav>
+      {% endif %}
+      {% for e in today_stories %}
+      {# the viewer's own events aren't from the calendar the others came from #}
+      {% set from_cal = stories_calendar if e.owner_id is none else none %}
+      <div data-cycle-item{% if loop.index0 != shown %} hidden{% endif %}>
+        {% call story(e, e.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=from_cal.title if from_cal else kicker_for(e), kicker_url=calendar_url(from_cal) if from_cal else '', dropcap=true) %}
+        <aside class="take-along" aria-label="{{ t('Apps') }}">
+          <span class="lbl muted">{{ t('Take today with you') }}</span>
+          {% if not in_android_app %}<a href="/android">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>{% endif %}
+          <a href="{{ pebble_url }}" rel="noopener">{{ emoji_img('⌚', 'flat') }}<span><b>Pebble</b> {{ t('Today’s days on your wrist, even offline') }}</span><span class="go" aria-hidden="true">→</span></a>
+        </aside>
+        {% endcall %}
+      </div>
+      {% endfor %}
+      {% if n > 1 %}
+      <div class="also">
+        {# Named after the calendar, unless the viewer's own events are among them. #}
+        {% set list_cal = stories_calendar or intl %}
+        <span class="lbl">{% if list_cal and today_stories | rejectattr('owner_id', 'none') | list | length == 0 %}<span{{ lang_attrs(list_cal, 'title') }}>{{ list_cal.title }}</span>{% else %}{{ t('Today') }}{% endif %}</span>
+        <ul class="briefs mt-2">
+          {% for e in today_stories %}
+          <li><a class="pick" rel="nofollow" href="?{{ dq }}story={{ loop.index0 }}#lead" data-cycle-pick="{{ loop.index0 }}"{% if loop.index0 == shown %} aria-current="true"{% endif %}>{{ event_img(e, 'flat', 'emoji-flat') }}<span{{ lang_attrs(e, 'name') }}>{{ e.name }}</span></a></li>
+          {% endfor %}
+        </ul>
+        <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>
+      </div>
+      {% endif %}
+    </section>
     {% else %}
     <div class="box">
       <h2 class="headline headline-lg">{{ t('Nothing on the calendar for {date} yet.', date=label) }}</h2>
       <p>{% set add %}<a class="link" href="/events/new?date={{ today_key }}">{{ t('add an event for {date}', date=label) }}</a>{% endset %}{{ th('Be the first: {link}.', link=add) }}</p>
     </div>
-    {% endif %}
-
-    {% if stories %}
-    <section class="also">
-      <span class="lbl">{{ t('Also today') }}</span>
-      <ul class="briefs mt-2">
-        {% for e in stories[:10] %}
-        <li class="flex gap-2 items-start">{{ event_img(e, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
-        {% endfor %}
-      </ul>
-      <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>
-    </section>
     {% endif %}
   </div>
 

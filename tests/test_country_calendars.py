@@ -239,7 +239,45 @@ def test_of_the_day_cards_step_through_the_day(client):
         services.import_calendar_spec(conn, spec)
     page = client.get("/?date=10-01").text
     assert "1 / 3" in page and "feat=animals.1#feat-animals" in page
-    assert page.count("data-cycle-item hidden") == 2
+    assert page.split('id="feat-animals"')[1].count("data-cycle-item hidden") == 2
     assert "2 / 3" in client.get("/?date=10-01&feat=animals.1").text
     assert "1 / 3" in client.get("/?date=10-01&feat=animals.9").text  # out of range: first
     assert 'class="masthead-title"><a href="/">' in page
+
+
+def test_todays_stories_step_in_place(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        for name in ("Tea Day", "Owl Day", "Hat Day"):
+            services.create_event(conn, None, _ev(name, 10, 1, "WW"), status="public")
+        services.create_event(conn, None, _ev("Scone Day", 10, 1, "GB"), status="public")
+        services.fill_site_calendars(conn)
+
+    def lead(query):
+        page = client.get("/?date=10-01" + query).text
+        return page.split('id="lead"')[1].split("</section>")[0]
+
+    first = lead("")
+    assert "1 / 3" in first and first.count("data-cycle-item hidden") == 2
+    assert "Scone Day" not in first  # another calendar's: it has the row below
+    assert "International Days</span>" in first
+    assert first.count("data-cycle-pick=") == 3 and first.count('aria-current="true"') == 1
+    # the links work without JavaScript and keep the day
+    assert "?date=10-01&amp;story=1#lead" in first and "?date=10-01&amp;story=2#lead" in first
+    second = lead("&story=1")
+    assert "2 / 3" in second
+    assert second.split('aria-current="true"')[0].count("data-cycle-pick=") == 2
+    for bad in ("9", "-1", "x", "²", "9" * 5000):
+        assert "1 / 3" in lead(f"&story={bad}")
+
+
+def test_a_single_story_has_no_arrows_or_list(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        services.create_event(conn, None, _ev("Tea Day", 10, 1, "WW"), status="public")
+        services.fill_site_calendars(conn)
+    lead = client.get("/?date=10-01").text.split('id="lead"')[1].split("</section>")[0]
+    assert "Tea Day" in lead
+    assert "data-cycle-step" not in lead and "data-cycle-pick" not in lead
