@@ -30,7 +30,7 @@ def drawn(tmp_path, monkeypatch):
 
 def test_event_shows_its_drawing(drawn):
     html = str(art.img(CANARY, "press", alt="Atlantic canary, its key emoji"))
-    assert 'src="/static/art/press/animals/atlantic-canary.webp"' in html
+    assert 'src="/static/art/press/animals/atlantic-canary.webp?v=' in html
     assert 'alt="Atlantic canary"' in html and 'class="emoji-press ' in html
     assert 'alt=""' in str(art.img(CANARY, "flat"))
 

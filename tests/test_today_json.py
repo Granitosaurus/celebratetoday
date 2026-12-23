@@ -41,7 +41,6 @@ def test_defaults_to_official_and_shape(client):
     r = client.get("/today.json?date=2027-07-20")
     assert r.status_code == 200
     assert r.headers["access-control-allow-origin"] == "*"
-    assert "public" in r.headers["cache-control"]
     data = r.json()
     assert data["v"] == 1 and data["date"] == "2027-07-20" and data["label"] == "July 20"
     assert data["url"] == "http://testserver/07-20"

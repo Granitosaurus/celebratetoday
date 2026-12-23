@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
 
@@ -125,16 +124,6 @@ def _shown_message(entry: dict, lang: str) -> dict:
     return {**entry, "message": text}
 
 
-def _asset_version() -> str:
-    """Release version plus the newest static file's mtime, so edited CSS/JS isn't served stale."""
-    static = Path(__file__).parent / "static"
-    try:
-        newest = max(f.stat().st_mtime_ns for f in static.iterdir() if f.is_file())
-    except (OSError, ValueError):
-        return settings.version
-    return f"{settings.version}-{newest // 10**9:x}"
-
-
 LANG_CACHE_SECONDS = 300
 _lang_cache: dict[str, tuple[float, set[str]]] = {}
 
@@ -248,7 +237,13 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
     return Template(
         template,
         status_code=status_code,
-        headers=headers or None,
+        # Every page holds the visitor's CSRF token and login, so only their browser may keep it,
+        # and it must ask again. An error may be gone a minute later (Cloudflare keeps 404s of
+        # image paths unless told not to).
+        headers={
+            "cache-control": "no-store" if status_code >= 400 else "private, no-cache",
+            **headers,
+        },
         context={
             "site_name": SITE_NAME,
             "repo_url": REPO_URL,
@@ -264,7 +259,7 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             # `share_path` is for a page whose link differs from its canonical URL.
             "card_url": cards.url("site", cards.site()),
             "og_locale": OG_LOCALES.get(context["content_lang"], context["content_lang"]),
-            "version": _asset_version(),
+            "version": settings.version,
             "flashes": flashes,
             "is_admin": services.is_admin(context.get("user")),
             "path": request.url.path,

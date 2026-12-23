@@ -108,6 +108,14 @@ def calendar_unlike(user: NamedDependency[dict | None], calendar_id: FromPath[in
     return _like_calendar(user, calendar_id, False)
 
 
+def _anonymous_cache(request: Request) -> str:
+    """Cache policy for JSON anyone may see. Only an answer whose language is in the URL may sit
+    in a shared cache: otherwise it depends on Accept-Language or a cookie, and Cloudflare
+    ignores `Vary` for those."""
+    scope = "public" if i18n.explicit_lang(request) else "private"
+    return f"{scope}, max-age=300"
+
+
 @get("/api/calendars/{calendar_id:int}/export.json", sync_to_thread=True)
 def calendar_export(
     request: Request,
@@ -142,7 +150,7 @@ def calendar_export(
     shared = bool(c["is_public"]) and not c["hidden"] and not (user and user.get("link_id"))
     headers = {
         "etag": etag,
-        "cache-control": "public, max-age=300" if shared else "private, no-store",
+        "cache-control": _anonymous_cache(request) if shared else "private, no-store",
         "access-control-allow-origin": "*" if shared else "null",
     }
     if i18n.explicit_lang(request) is None:
@@ -228,7 +236,10 @@ def _today_response(
     if user:
         headers |= {"cache-control": "private, no-store", "access-control-allow-origin": "null"}
     else:
-        headers |= {"cache-control": "public, max-age=300", "access-control-allow-origin": "*"}
+        headers |= {
+            "cache-control": _anonymous_cache(request),
+            "access-control-allow-origin": "*",
+        }
     if i18n.explicit_lang(request) is None:
         headers["vary"] = "Accept-Language, Cookie"  # the language came from the request
     if request.headers.get("if-none-match") == etag:

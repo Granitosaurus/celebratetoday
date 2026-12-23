@@ -78,17 +78,14 @@ def _pictures(rows: Iterable[dict]) -> tuple[str, ...]:
 
 def _event_picture(e: dict) -> str | None:
     name = art.find(e)
-    return f"art/press/{name}.webp" if name else _emoji_picture(e.get("shown_emoji") or e["emoji"])
-
-
-def _emoji_picture(char: str | None) -> str | None:
-    url = emoji.image_url(char)
-    return url.removeprefix("/static/") if url else None
+    if name:
+        return f"art/press/{name}.webp"
+    return emoji.image_name(e.get("shown_emoji") or e["emoji"])
 
 
 def site() -> Card:
     """Any page without a card of its own."""
-    found = [p for p in map(_emoji_picture, SITE_EMOJI) if p]
+    found = [p for p in map(emoji.image_name, SITE_EMOJI) if p]
     return Card(title=MOTTO, pictures=tuple(found) if len(found) == 4 else tuple(found[:1]))
 
 
@@ -128,7 +125,7 @@ def for_calendar(c: dict, lang: str = SOURCE_LANG) -> Card:
     lang = ui.page_lang(lang)
     n = c["event_count"]
     count = ui.trn(lang, "{n} event", "{n} events", n, n=format_decimal(n, locale=ui.locale(lang)))
-    picture = _emoji_picture(c["emoji"])
+    picture = emoji.image_name(c["emoji"])
     return Card(
         title=c["title"],
         kicker=f"{ui.tr(lang, 'calendar')} · {count}",
