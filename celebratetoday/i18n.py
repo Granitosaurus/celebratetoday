@@ -158,6 +158,7 @@ def _strip_prefix(path: str) -> tuple[str, str | None]:
 
 def _url_prefix_middleware(app):
     async def wrapped(scope, receive, send):
+        outer = scope
         if scope["type"] == "http":
             path, code = _strip_prefix(scope["path"])
             if code:
@@ -167,7 +168,13 @@ def _url_prefix_middleware(app):
                 if raw:
                     scope["raw_path"] = b"/" + raw[1:].partition(b"/")[2]
                 scope[URL_LANG] = code
-        await app(scope, receive, send)
+        try:
+            await app(scope, receive, send)
+        finally:
+            # The router writes the matched route on our copy; webstats, outside this
+            # wrapper, reads it from the original.
+            if scope is not outer and "path_template" in scope:
+                outer["path_template"] = scope["path_template"]
 
     return wrapped
 
