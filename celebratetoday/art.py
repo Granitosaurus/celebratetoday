@@ -37,6 +37,12 @@ def _printed(kind: str) -> frozenset[str]:
     )
 
 
+@functools.cache
+def _by_slug() -> dict[str, list[str]]:
+    """The manifest without the day, for events that fall on another one each year."""
+    return {key.split("/", 1)[1]: entry for key, entry in _manifest().items()}
+
+
 def find(event: dict, kind: str = "press") -> str | None:
     """The name of the drawing to show for an event, or None to show its emoji. Site events
     only, and only while the emoji the page would show is the one the drawing stands in for: a
@@ -46,9 +52,10 @@ def find(event: dict, kind: str = "press") -> str | None:
     day = dates.key(event["month"], event["day"])
     slug = event["slug"]
     # slugs.unique_slug adds -2, -3 when another event already has the name
-    entry = _manifest().get(f"{day}/{slug}") or _manifest().get(
-        f"{day}/{re.sub(r'-[0-9]+$', '', slug)}"
-    )
+    bare = re.sub(r"-[0-9]+$", "", slug)
+    entry = _manifest().get(f"{day}/{slug}") or _manifest().get(f"{day}/{bare}")
+    if not entry and event.get("moves"):
+        entry = _by_slug().get(slug) or _by_slug().get(bare)
     if not entry:
         return None
     name, stands_for = entry

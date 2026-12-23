@@ -17,6 +17,7 @@
       <label class="floating-label"><span>{{ t('Day') }}</span>
         <input name="day" type="number" min="1" max="31" class="input w-full" required value="{{ form.day or '' }}" /></label>
     </div>
+    {% if form.moves %}<p class="text-xs text-base-content/60 -mt-2">{{ t('This day falls on another date each year, so its date can’t be changed here.') }}</p>{% endif %}
     <details class="text-sm" {{ 'open' if form.year }}>
       <summary class="cursor-pointer text-base-content/70">{{ t('Only for one specific year? (floating days)') }}</summary>
       <label class="floating-label mt-2 w-40"><span>{{ t('Year') }}</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>

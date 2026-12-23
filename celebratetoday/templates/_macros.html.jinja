@@ -39,7 +39,7 @@
       {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}{% if cal %}<a class="event-cal" href="{{ calendar_url(cal) }}" title="{{ cal.title }}"{{ lang_attrs(cal, 'title') }}>{{ cal.title }}</a>{% endif %}
       {% if show_date %}<a class="link lbl" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% endif %}
       <span class="badge badge-ghost badge-sm" title="{{ country_name(e.scope, countries[e.scope] if countries else '') }}">{{ e.scope }}</span>
-      {% if e.year %}<span class="badge badge-ghost badge-sm">{{ t('{year} only', year=e.year) }}</span>{% endif %}
+      {% if e.year and not e.moves %}<span class="badge badge-ghost badge-sm">{{ t('{year} only', year=e.year) }}</span>{% endif %}
       {{ status_badge(e) }}
       {% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}">{{ tag_name(tag) }}</a>{% endfor %}
     </div>

@@ -502,7 +502,7 @@ def event_page(
 ) -> Template:
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
-        e = _event_or_404(conn, slug, user)
+        e = services.next_date(conn, _event_or_404(conn, slug, user))
         # "Also on this day": the day's other stories, like a related-articles column.
         _, also = services.site_calendar_day(
             conn, services.INTERNATIONAL_SLUG, e["month"], e["day"], e["year"] or dates.today().year
@@ -794,9 +794,12 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
     return Redirect(services.calendar_url(c) + "/edit")
 
 
-def _browse(conn, user, c: dict, events: list[dict], story: str, lang: str) -> dict:
+def _browse(
+    conn, user, c: dict, events: list[dict], story: str, lang: str, this_year: bool
+) -> dict:
     """Context of a calendar page's carousel: a window of its events around the one on show,
-    `story` (its place in the calendar) or else the first from today on. Name-day calendars
+    `story` (its place in the calendar's year) or else the first from today on, or the year's
+    first when the page is on another year. Name-day calendars
     have thousands of events, too many to send as stories."""
     # An event taken down since, or made private by someone else, keeps its line but no story.
     events = [
@@ -806,7 +809,8 @@ def _browse(conn, user, c: dict, events: list[dict], story: str, lang: str) -> d
         and (e["status"] == "public" or e["owner_id"] == c["owner_id"])
     ]
     today, total = dates.today(), len(events)
-    coming = (i for i, e in enumerate(events) if (e["month"], e["day"]) >= (today.month, today.day))
+    since = (today.month, today.day) if this_year else (1, 1)
+    coming = (i for i, e in enumerate(events) if (e["month"], e["day"]) >= since)
     at = int(story) if story.isdecimal() and len(story) < 6 else next(coming, 0)
     at = at if at < total else 0
     if total > 2 * BROWSE_EACH_WAY + 1:
@@ -830,20 +834,34 @@ def _browse(conn, user, c: dict, events: list[dict], story: str, lang: str) -> d
 
 
 def _calendar_page(
-    request, user, acct: str | None, slug: str, template: str, story: str | None = None, **extra
-) -> Template:
-    """`story` is None for a page without the carousel (the edit page)."""
+    request,
+    user,
+    acct: str | None,
+    slug: str,
+    template: str,
+    story: str | None = None,
+    y: int | None = None,
+    **extra,
+) -> Template | Redirect:
+    """The calendar as it falls in the year `y` (this year without it). `story` is None for
+    the edit page, which has no carousel and lists everything in the calendar once."""
     lang = i18n.request_lang(request, user)
+    today, year = dates.today(), _year(y)
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
         if not services.can_view_calendar(c, user):
             raise NotFoundException()
+        if acct is None and c["slug"] != slug:  # renamed or merged into another
+            suffix = "/edit" if story is None else ""
+            return Redirect(services.calendar_url(c) + suffix, status_code=301)
         services.translate_calendars(conn, [c], lang)
-        events = services.translate_events(conn, services.calendar_events(conn, c["id"]), lang)
+        years = services.calendar_years(conn, c["id"])
+        events = services.calendar_events(conn, c["id"], None if story is None else (year,))
+        services.translate_events(conn, events, lang)
         liked = services.liked_calendar_ids(conn, user, [c["id"]])
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
         if story is not None:
-            extra |= _browse(conn, user, c, events, story, lang)
+            extra |= _browse(conn, user, c, events, story, lang, year == today.year)
         subscribed = bool(user) and c["id"] in {
             f["id"] for f in services.subscribed_calendars(conn, user)
         }
@@ -853,7 +871,11 @@ def _calendar_page(
     return render(
         request, template, user=user, c=c, events=events, by_month=by_month,
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
-        month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c) or bool(story),
+        month_names=dates.MONTH_NAMES,
+        noindex=not services.is_listed(c) or bool(story) or year != today.year,
+        year=year, this_year=today.year, dated=bool(years),
+        prev_year=year - 1 if years and years[0] < year else None,
+        next_year=year + 1 if years and years[-1] > year else None,
         unreviewed=unrev, subscribed=subscribed,
         can_subscribe=services.can_subscribe_calendar(c, user), content_lang=lang,
         card_url=cards.url(services.calendar_url(c).lstrip("/"), cards.for_calendar(c, lang), lang),
@@ -867,8 +889,9 @@ def official_page(
     user: NamedDependency[dict | None],
     slug: FromPath[str],
     story: FromQuery[str] = "",
-) -> Template:
-    return _calendar_page(request, user, None, slug, "calendar.html.jinja", story)
+    y: FromQuery[int | None] = None,
+) -> Template | Redirect:
+    return _calendar_page(request, user, None, slug, "calendar.html.jinja", story, y)
 
 
 @get("/user/{acct:str}/calendar/{slug:str}", sync_to_thread=True)
@@ -878,11 +901,12 @@ def calendar_page(
     acct: FromPath[str],
     slug: FromPath[str],
     story: FromQuery[str] = "",
-) -> Template:
-    return _calendar_page(request, user, acct, slug, "calendar.html.jinja", story)
+    y: FromQuery[int | None] = None,
+) -> Template | Redirect:
+    return _calendar_page(request, user, acct, slug, "calendar.html.jinja", story, y)
 
 
-def _edit_page(request, user, acct, slug) -> Template:
+def _edit_page(request, user, acct, slug) -> Template | Redirect:
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
         if not services.can_edit_calendar(c, user):
@@ -895,14 +919,14 @@ def _edit_page(request, user, acct, slug) -> Template:
 @get("/calendar/{slug:str}/edit", guards=[require_login], sync_to_thread=True)
 def official_edit(
     request: Request, user: NamedDependency[dict | None], slug: FromPath[str]
-) -> Template:
+) -> Template | Redirect:
     return _edit_page(request, user, None, slug)
 
 
 @get("/user/{acct:str}/calendar/{slug:str}/edit", guards=[require_login], sync_to_thread=True)
 def calendar_edit(
     request: Request, user: NamedDependency[dict | None], acct: FromPath[str], slug: FromPath[str]
-) -> Template:
+) -> Template | Redirect:
     return _edit_page(request, user, acct, slug)
 
 

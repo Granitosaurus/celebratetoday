@@ -43,8 +43,17 @@
   </aside>
 </div>
 
+{# A calendar with dated events (moving days, eclipses) is one year's: arrows step to the next. #}
+{% if dated %}
+<nav class="cal-year mt-8" aria-label="{{ t('Year') }}">
+  {% if prev_year %}<a class="names-arrow" rel="nofollow" href="?y={{ prev_year }}" aria-label="{{ prev_year }}" title="{{ prev_year }}">‹</a>{% endif %}
+  <span class="section-title">{{ year }}</span>
+  {% if next_year %}<a class="names-arrow" rel="nofollow" href="?y={{ next_year }}" aria-label="{{ next_year }}" title="{{ next_year }}">›</a>{% endif %}
+</nav>
+{% endif %}
 {# Its events one at a time, from today on; the first month's line closes it. #}
-{{ browse_cycle(browse, browse_at, browse_first, browse_total, '?story=%d' % browse_prev, '?story=%d' % browse_next, liked_events, my_calendars, in_calendar, user, show_cal=false, cls='ruled') }}
+{% set story_url = '?story=%d' if year == this_year else '?y=' ~ year ~ '&story=%d' %}
+{{ browse_cycle(browse, browse_at, browse_first, browse_total, story_url % browse_prev, story_url % browse_next, liked_events, my_calendars, in_calendar, user, show_cal=false, cls='ruled') }}
 {% for m, items in by_month.items() %}
 <section class="mt-8">
   <header class="section-head"><h2 class="section-title"><a class="hl" href="/month/{{ m }}">{{ month_title(m) }}</a></h2></header>

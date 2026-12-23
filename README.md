@@ -27,6 +27,7 @@ The front page needs the calendars too. Without International Days it shows the 
 This fills them in (2-3 minutes) and is safe to run again, e.g. after pulling new seed data:
 
 ```sh
+uv run ct moving import seed/moving.json
 uv run ct curate
 for f in seed/calendars/*.json; do uv run ct calendar import "$f"; done
 uv run ct wikidata import seed/wikidata/observances.json
@@ -86,6 +87,7 @@ ct translate load                       # save seed/translations/machine/ as mac
 ct translate stats [--langs tier1]      # what is left to translate, per deck
 ct translate export todo/ [--langs lt] [--deck official] [--fields name]   # chunks for a translator
 ct translate import todo/                # check and store the filled chunks (GUIDE.md in seed/translations/machine/)
+ct moving import seed/moving.json       # date the days that move (Easter, Labor Day) for each year
 ct ui stats | export todo/ --langs lt | import todo/ | check   # interface text, seed/translations/ui/
 ```
 
