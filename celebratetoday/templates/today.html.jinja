@@ -1,6 +1,7 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import event_card with context %}
 {% block title %}{{ t('Today') }} · {{ label }} · {{ site_name }}{% endblock %}
+{% block description %}{% if events %}{{ events | map(attribute='name') | join(', ') | truncate(160) }}{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block body_attrs %}{% if nudge %} data-nudge-day="{{ now_key }}"{% endif %}{% endblock %}
 {% block content %}
 <header class="mb-4">

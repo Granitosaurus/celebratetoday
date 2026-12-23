@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="460"><stop offset="0" stop-color="#465a3a"/><stop offset=".5" stop-color="#2f3e2a"/><stop offset="1" stop-color="#27321f"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="460"><stop offset="0" stop-color="#fdf29a"/><stop offset="1" stop-color="#efd860"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#929d62"/><stop offset="1" stop-color="#5a6540"/></linearGradient>
+</defs>
+<g id="shadow"><ellipse cx="349" cy="106" rx="18" ry="17" fill="#1c2418" opacity=".35"/></g>
+<g id="tail"><path d="M364.2 386.7C295 404 205 376 80 450C228 414 295 453 375.8 433.3Z" fill="url(#bd)" stroke="url(#bd)" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="body-base"><path fill="url(#bd)" stroke="url(#bd)" stroke-width="10" stroke-linejoin="round" d="M356.5 82.1C296 60 228 55 157.6 77.2C92 98 59 137 58.6 178.2C58 222 94 263 153 278.1C238 300 295 263 361.6 282.8C395 293 417 312 417 334C417 355 398 378 364.2 386.7L375.8 433.3C437 418 473 384 473 334C473 285 440 246 378.4 227.2C305 206 243 241 167 221.9C128 212 112 196 112.6 179.3C113 153 138 134 172.4 122.8C232 104 284 98 343.5 117.9Z"/></g>
+<g id="belly-edge" fill="none" stroke="#b9c084" stroke-width="3.5" stroke-linecap="round">
+<path d="M71 225C86 249 115 270 153 280C238 302 295 265 361.6 284"/>
+<path d="M475 350C469 392 436 421 376 435C310 452 250 426 170 434"/>
+</g>
+<g id="checker-spots" fill="#0d100b">
+<g transform="translate(300 89) rotate(3)"><circle cx="0" cy="-12" r="5"/></g>
+<g transform="translate(236 89) rotate(-6)"><circle cx="0" cy="-13" r="6"/><circle cx="-28" cy="-13" r="6"/></g>
+<g transform="translate(184 96) rotate(-17)"><circle cx="0" cy="-13" r="6"/></g>
+<g transform="translate(108 130) rotate(-52)"><circle cx="0" cy="-13" r="6"/></g>
+<g transform="translate(86 190) rotate(83)"><circle cx="16" cy="-13" r="6"/></g>
+<g transform="translate(202 255) rotate(5)"><circle cx="24" cy="-13" r="6"/></g>
+<g transform="translate(274 250) rotate(-8)"><circle cx="25" cy="-13" r="6"/></g>
+<g transform="translate(343 249) rotate(8)"><circle cx="23" cy="-13" r="6"/></g>
+<g transform="translate(423 289) rotate(50)"><circle cx="0" cy="-13" r="6"/></g>
+<g transform="translate(435 375) rotate(130)"><circle cx="0" cy="-13" r="6"/></g>
+<g transform="translate(325 415) rotate(172)"><circle cx="0" cy="-12" r="5"/></g>
+</g>
+<g id="side-stripe" fill="none" stroke="url(#st)" stroke-linecap="round">
+<!-- far flank, partly hidden by the angle -->
+<path stroke-width="5" d="M352 89C293 68 229 64 160 86C98 105 68 141 67.6 178.4C67 217 99 254 155.5 269C239 290 296 254 363.5 273.5C400 285 422 309 422 334C422 357 402 382 365 391C294 409 215 383 160 413"/>
+<!-- near flank -->
+<path stroke-width="12" d="M345 112C286 92 232 97 170 116C130 129 105 152 104.5 179C104 199 122 220 164.5 230C242 250 304 215 376 235C434 253 465 290 465 334C465 379 432 412 374 426"/>
+<path stroke="none" fill="url(#st)" d="M374 420C294 440 226 403 108 440C226 414 294 453 374 432Z"/>
+</g>
+<g id="back-stripe">
+<path fill="none" stroke="url(#st)" stroke-width="14" stroke-linecap="round" d="M350 100C290 78 230 80 165 100C112.5 117.5 86.25 148.75 85.6 178.75C85 208.75 110 237.5 160 250C240 270 300 235 370 255C420 270 445 302.5 445 334C445 366 420 397.5 370 410"/>
+<path fill="url(#st)" d="M370 403C290 423 220 386 115 436C220 397 290 437 370 417Z"/>
+</g>
+<g id="tongue" transform="translate(350 100) rotate(10)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#e23a2e" stroke-width="13" d="M70 6C86 13 100 13 111 8"/>
+<path stroke="#e23a2e" stroke-width="10" d="M109 9L127 -5M109 9L128 20"/>
+<path stroke="#3a1210" stroke-width="10" d="M125 -4L133 -10M126 19L135 23"/>
+</g>
+<g id="head" transform="translate(350 100) rotate(10)"><path fill="url(#hd)" d="M-14 -20C2 -21 15 -31 38 -29C59 -27 81 -15 83 -1C84 10 73 18 56 21C34 26 10 23 -14 21C-22 9 -22 -9 -14 -20Z"/></g>
+<g id="lips-chin" transform="translate(350 100) rotate(10)">
+<path fill="#eef2b6" d="M-4 6C15 2 50 3 82 0C82 11 72 18 56 21C34 26 10 23 -8 21Z"/>
+<path fill="none" stroke="#222a1a" stroke-width="3" stroke-linecap="round" d="M81 3C60 9 40 9 24 10"/>
+</g>
+<g id="eye" transform="translate(350 100) rotate(10)">
+<circle cx="47" cy="-10" r="15" fill="#f0bc48" stroke="#1d2416" stroke-width="3"/>
+<circle cx="48" cy="-10" r="9" fill="#0e0e0e"/>
+<circle cx="44" cy="-14" r="3.5" fill="#f4f4ea"/>
+</g>
+</svg>

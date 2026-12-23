@@ -1,5 +1,6 @@
 {% extends "base.html.jinja" %}
 {% block title %}{{ month_title(month) }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
+{% block description %}{% if by_day %}{{ by_day.values() | map('first') | map(attribute='name') | join(', ') | truncate(160) }}{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} day', '{n} days', days | length) }}</span>
 <span>{{ tn('{n} celebration', '{n} celebrations', by_day.values() | map('length') | sum, n=num(by_day.values() | map('length') | sum)) }}</span>
@@ -20,7 +21,7 @@
   <a class="{{ 'today' if d == today_day }}" href="/{{ key(month, d) }}"{% if d == today_day %} aria-current="date"{% endif %}>
     <small>{{ d }}</small>
     {% if items %}
-    <span class="wall-marks" aria-hidden="true">{% for e in items[:4] %}{{ emoji_img(e.shown_emoji or e.emoji, 'flat') }}{% endfor %}</span>
+    <span class="wall-marks" aria-hidden="true">{% for e in items[:4] %}{{ event_img(e, 'flat') }}{% endfor %}</span>
     <span class="wall-names">{% for e in items[:2] %}<span{{ lang_attrs(e, 'name') }}>{{ e.name }}</span>{% endfor %}{% if items | length > 2 %}<span class="muted">{{ t('+{n} more', n=items | length - 2) }}</span>{% endif %}</span>
     {% endif %}
   </a>

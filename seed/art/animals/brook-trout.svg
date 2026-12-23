@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="sil" d="M20,250C34,232 62,220 92,212C120,205 150,203 180,203C240,203 290,212 330,220C352,224 366,227 384,225C412,222 440,206 482,194C490,192 493,197 490,204C483,222 481,232 481,247C481,262 485,278 491,291C494,298 490,303 482,301C446,292 414,274 384,271C360,269 340,283 312,291C270,303 225,308 180,308C130,308 80,298 50,285C32,277 21,266 20,250Z"/>
+<clipPath id="cAll"><use href="#sil"/></clipPath>
+<clipPath id="cTail"><rect x="370" y="150" width="140" height="200"/></clipPath>
+<clipPath id="cBody"><rect x="0" y="150" width="380" height="200"/></clipPath>
+<path id="pecP" d="M114,288C132,313 156,333 190,340C188,318 166,290 140,278C126,273 112,279 114,288Z"/>
+<path id="pelP" d="M222,296C232,315 250,331 277,338C277,322 271,306 260,292Z"/>
+<path id="anaP" d="M302,282C311,298 326,308 351,312C354,299 354,286 351,270Z"/>
+<clipPath id="cPec"><use href="#pecP"/></clipPath>
+<clipPath id="cPel"><use href="#pelP"/></clipPath>
+<clipPath id="cAna"><use href="#anaP"/></clipPath>
+<path id="dorP" d="M186,212C191,196 198,182 208,173C212,169 217,169 222,172L250,190C254,193 253,196 250,198C244,202 241,208 241,214Z"/>
+<clipPath id="cDor"><use href="#dorP"/></clipPath>
+<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="0" y1="203" x2="0" y2="290">
+<stop offset="0" stop-color="#55632F"/><stop offset=".35" stop-color="#4A5630"/><stop offset=".45" stop-color="#C0B459"/><stop offset="1" stop-color="#D8CC70"/></linearGradient>
+<linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="380" y1="0" x2="490" y2="0">
+<stop offset="0" stop-color="#D2B860" stop-opacity="0"/><stop offset=".65" stop-color="#E3B45C"/><stop offset="1" stop-color="#F3A755"/></linearGradient>
+<linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="274" x2="0" y2="310">
+<stop offset="0" stop-color="#F57A30"/><stop offset="1" stop-color="#FF8A3C"/></linearGradient>
+<linearGradient id="gFin" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F0702E"/><stop offset="1" stop-color="#E8692C"/></linearGradient>
+<linearGradient id="gDor" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#6C7638"/><stop offset="1" stop-color="#4F5B30"/></linearGradient>
+<linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="50" y1="212" x2="62" y2="290">
+<stop offset="0" stop-color="#56642F"/><stop offset=".22" stop-color="#5C6834"/><stop offset=".44" stop-color="#C6BA60"/><stop offset="1" stop-color="#D8C870"/></linearGradient>
+<linearGradient id="gGill" gradientUnits="userSpaceOnUse" x1="84" y1="222" x2="106" y2="290">
+<stop offset="0" stop-color="#7F8442"/><stop offset=".4" stop-color="#DDD07A"/><stop offset="1" stop-color="#F2B25C"/></linearGradient>
+<radialGradient id="gEye" cx=".4" cy=".35" r=".7">
+<stop offset="0" stop-color="#FFF0B0"/><stop offset="1" stop-color="#F0C050"/></radialGradient>
+</defs>
+<g id="tail-fin">
+<g clip-path="url(#cTail)"><use href="#sil" fill="url(#gBody)"/></g>
+<g clip-path="url(#cAll)">
+<rect x="380" y="180" width="118" height="130" fill="url(#gTail)"/>
+<path d="M422,236Q446,225 474,212M426,247H473M422,259Q446,269 474,282" fill="none" stroke="#7A713A" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+</g>
+<g id="adipose-fin"><path d="M326,226C332,216 342,209 353,209C359,210 356,217 353,230Z" fill="#B98F3C"/></g>
+<g id="dorsal-fin">
+<use href="#dorP" fill="url(#gDor)"/>
+<g clip-path="url(#cDor)" fill="none">
+<path d="M200,206L213,174M214,206L229,179M228,208L243,189" stroke="#3B4626" stroke-width="4"/>
+<path d="M190,187q9,-7 18,-1t18,2t30,8M182,204q10,-7 19,-1t19,1t28,5" stroke="#F0EC9C" stroke-width="8.5"/>
+</g>
+</g>
+<g id="anal-fin">
+<use href="#anaP" fill="url(#gFin)"/>
+<g clip-path="url(#cAna)" fill="none"><path d="M302,282C311,298 326,308 351,312L363,314" stroke="#1E1F1A" stroke-width="22"/><path d="M302,282C311,298 326,308 351,312L363,314" stroke="#FFF" stroke-width="13"/><path d="M302,282C311,298 326,308 351,312" stroke="#A9B2B8" stroke-width="3.5"/></g>
+</g>
+<g id="pelvic-fin">
+<use href="#pelP" fill="url(#gFin)"/>
+<g clip-path="url(#cPel)" fill="none"><path d="M222,296C232,315 250,331 277,338L289,341" stroke="#1E1F1A" stroke-width="22"/><path d="M222,296C232,315 250,331 277,338L289,341" stroke="#FFF" stroke-width="13"/><path d="M222,296C232,315 250,331 277,338" stroke="#A9B2B8" stroke-width="3.5"/></g>
+</g>
+<g id="body"><g clip-path="url(#cBody)"><use href="#sil" fill="url(#gBody)"/></g></g>
+<g id="belly"><path clip-path="url(#cAll)" d="M90,284C130,281 200,283 250,280C300,277 340,270 376,269L376,320H90Z" fill="url(#gBelly)"/></g>
+<g id="back-markings" fill="none" stroke="#F0EC9C" stroke-width="10" stroke-linecap="round">
+<path d="M127,217c5,-7 11,-6 13,1s8,9 14,3"/>
+<path d="M168,216c5,-7 11,-5 13,2s8,9 14,3"/>
+<path d="M209,226c5,5 11,4 13,-3s9,-8 14,-1"/>
+<path d="M250,220c5,-6 11,-5 13,2s8,8 14,3"/>
+<path d="M291,224c5,-5 11,-4 13,2s8,7 14,2"/>
+<path d="M332,231c5,-4 10,-3 13,1s8,4 13,1"/>
+</g>
+<g id="pale-spots" fill="#FFFBC4"><circle cx="165" cy="269" r="6"/><circle cx="206" cy="249" r="6"/><circle cx="244" cy="267" r="6"/><circle cx="284" cy="248" r="5.5"/><circle cx="323" cy="258" r="5.5"/></g>
+<g id="red-spots">
+<g fill="#5C9FE0"><circle cx="142" cy="256" r="11.5"/><circle cx="184" cy="251" r="11"/><circle cx="222" cy="264" r="11.5"/><circle cx="260" cy="250" r="11"/><circle cx="300" cy="262" r="11"/><circle cx="348" cy="254" r="10.5"/></g>
+<g fill="#D92B2B"><circle cx="142" cy="256" r="6.8"/><circle cx="184" cy="251" r="6.5"/><circle cx="222" cy="264" r="6.8"/><circle cx="260" cy="250" r="6.5"/><circle cx="300" cy="262" r="6.5"/><circle cx="348" cy="254" r="6.2"/></g>
+</g>
+<g id="head"><g clip-path="url(#cAll)">
+<path d="M0,190H92C112,214 122,240 118,262C115,280 106,294 92,310H0Z" fill="url(#gHead)"/>
+<path d="M14,254C40,259 62,264 86,273L100,310H14Z" fill="#FA8A3E"/>
+<path d="M14,254C40,259 64,263 86,271" fill="none" stroke="#2A2D1C" stroke-width="5" stroke-linecap="round"/>
+</g></g>
+<g id="gill-cover">
+<path d="M94,222C114,232 121,248 117,264C114,279 107,290 96,295C104,276 106,250 94,222Z" fill="#4A5630"/>
+<path d="M88,224C107,234 113,250 110,264C107,278 101,287 92,292C86,284 88,274 90,264C92,250 90,236 88,224Z" fill="url(#gGill)"/>
+</g>
+<g id="eye"><circle cx="61" cy="241" r="13" fill="url(#gEye)"/><circle cx="60" cy="241" r="8.5" fill="#17180F"/><circle cx="57" cy="238" r="2.8" fill="#FFF"/></g>
+<g id="pectoral-fin">
+<use href="#pecP" fill="url(#gFin)"/>
+<g clip-path="url(#cPec)" fill="none"><path d="M114,288C132,313 156,333 190,340L202,342" stroke="#1E1F1A" stroke-width="23"/><path d="M114,288C132,313 156,333 190,340L202,342" stroke="#FFF" stroke-width="14"/><path d="M114,288C132,313 156,333 190,340" stroke="#A9B2B8" stroke-width="3.5"/>
+<path d="M146,293L174,317" stroke="#B8471A" stroke-width="3.5" stroke-linecap="round"/></g>
+</g>
+</svg>

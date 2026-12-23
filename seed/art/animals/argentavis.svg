@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gFlight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0.4" stop-color="#383031"/><stop offset="1" stop-color="#211D1E"/>
+    </linearGradient>
+    <linearGradient id="gCovert" gradientUnits="userSpaceOnUse" x1="340" y1="225" x2="350" y2="268">
+      <stop offset="0" stop-color="#8a6c58"/><stop offset="1" stop-color="#4a3b33"/>
+    </linearGradient>
+    <linearGradient id="gBlade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b4243"/><stop offset="0.6" stop-color="#262122"/>
+    </linearGradient>
+    <linearGradient id="gBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9dcc6"/><stop offset="1" stop-color="#cfbea4"/>
+    </linearGradient>
+    <linearGradient id="gBody" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#5a463b"/><stop offset="0.5" stop-color="#7d6250"/><stop offset="1" stop-color="#3f332d"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#211D1E"/><stop offset="1" stop-color="#40373a"/>
+    </linearGradient>
+    <linearGradient id="gFoot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6bbb0"/><stop offset="1" stop-color="#9b9087"/>
+    </linearGradient>
+    <linearGradient id="gRuff" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#cdb795"/><stop offset="0.45" stop-color="#fbf5e9"/><stop offset="1" stop-color="#e0d2ba"/>
+    </linearGradient>
+    <radialGradient id="gHead" cx="0.35" cy="0.25" r="0.85">
+      <stop offset="0" stop-color="#eda08e"/><stop offset="1" stop-color="#c4655a"/>
+    </radialGradient>
+    <linearGradient id="gBill" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0" stop-color="#e2a640"/><stop offset="1" stop-color="#b97828"/>
+    </linearGradient>
+    <path id="blade" d="M-18,1 C-10,-8 6,-9 24,-8.500 C40,-8 53,-5 60,-2 Q62,0 59,1 C46,5 22,9 0,8 C-8,7 -14,5 -18,1Z"/>
+    <path id="flight" d="M256,253 C285,249 308,253 338,244 C380,234 410,222 432,204 C442,222 442,248 430,267 C424,276 412,279 404,279 C396,287 384,291 374,291 C365,297 352,300 342,299 C332,304 320,306 310,305 C300,310 288,311 276,309 L256,300Z"/>
+    <path id="covert" d="M256,253 C285,249 308,253 338,244 C380,234 410,222 432,204 C437,212 436,220 431,226 C412,242 380,255 342,264 C312,271 290,274 256,280Z"/>
+    <path id="band" d="M296,274 C322,270 348,264 372,256 C392,249 408,241 422,231 C416,248 398,263 374,271 C348,280 318,285 298,284 Q290,279 296,274Z"/>
+    <g id="fan" fill="url(#gBlade)">
+      <use href="#blade" transform="translate(424 263) rotate(18)"/>
+      <use href="#blade" transform="translate(431 251) rotate(3)"/>
+      <use href="#blade" transform="translate(433.500 238) rotate(-12)"/>
+      <use href="#blade" transform="translate(433 225) rotate(-27)"/>
+      <use href="#blade" transform="translate(429 213) rotate(-42)"/>
+    </g>
+  </defs>
+
+  <g id="tail">
+    <path fill="url(#gTail)" d="M240,282 L227,312 Q230,319 238,317 Q241,323 249,320 Q256,325 263,320 Q271,323 274,317 Q282,319 285,312 L272,282Z"/>
+  </g>
+  <g id="far-wing" transform="translate(512 0) scale(-1 1)">
+    <use href="#flight" fill="url(#gFlight)"/>
+    <use href="#covert" fill="url(#gCovert)"/>
+  </g>
+  <g id="far-wing-fingers" transform="translate(512 0) scale(-1 1)">
+    <use href="#fan"/>
+  </g>
+  <g id="near-wing">
+    <use href="#flight" fill="url(#gFlight)"/>
+    <use href="#covert" fill="url(#gCovert)"/>
+  </g>
+  <g id="near-wing-fingers">
+    <use href="#fan"/>
+  </g>
+  <g id="wing-bands" fill="url(#gBand)">
+    <use href="#band" transform="translate(512 0) scale(-1 1)"/>
+    <use href="#band"/>
+  </g>
+  <g id="body">
+    <path fill="url(#gBody)" d="M256,240 C276,240 286,252 285,268 C284,287 272,303 256,304 C240,303 228,287 227,268 C226,252 236,240 256,240Z"/>
+  </g>
+  <g id="feet" fill="url(#gFoot)">
+    <path d="M243,288 Q248,285 251,290 L252,305 Q251,310 248,307 Q246,312 243,307 Q239,309 239,304Z"/>
+    <path d="M269,288 Q264,285 261,290 L260,305 Q261,310 264,307 Q266,312 269,307 Q273,309 273,304Z"/>
+  </g>
+  <g id="neck">
+    <path fill="#b9594f" d="M239,216 C242,228 240,238 237,247 L275,247 C271,238 270,230 272,222Z"/>
+  </g>
+  <g id="neck-ruff">
+    <path fill="url(#gRuff)" d="M227,246 C233,237 244,241 256,241 C268,241 279,237 285,246 C290,254 285,262 277,262 C274,270 266,271 262,268 C258,272 254,272 250,268 C246,271 238,270 235,262 C227,262 222,254 227,246Z"/>
+  </g>
+  <g id="head">
+    <path fill="url(#gHead)" d="M233,217 C233,207 243,202 254,202 C265,202 272,206 279,208 L279,226 C272,229 265,233 254,233 C242,233 233,227 233,217Z"/>
+  </g>
+  <g id="bill">
+    <path fill="url(#gBill)" d="M274,206 C288,206 305,209 314,216 C321,222 321,232 316,240 C314,231 309,224 301,222.500 C292,222 284,226 274,227 Q270,216 274,206Z"/>
+    <path fill="#57321a" d="M274,206 C288,206 305,209 314,216 C321,222 321,232 316,240 C314,231 309,224 302,222.500 C298,216 288,212 273,210.500Z"/>
+  </g>
+  <g id="eye">
+    <circle cx="260" cy="214" r="5.500" fill="#1d1718"/>
+    <circle cx="258.200" cy="212.200" r="1.800" fill="#fff"/>
+  </g>
+</svg>

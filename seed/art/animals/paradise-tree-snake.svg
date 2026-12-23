@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="440" y2="420">
+  <stop offset="0" stop-color="#4a5e52"/><stop offset=".45" stop-color="#31413a"/><stop offset="1" stop-color="#232e29"/>
+ </linearGradient>
+ <path id="body" d="M43 182C62 149 92 115 135 115C230 115 220 317 258 317C295 317 280 152 375 152C466 152 440 312 489 373C410 338 415 198 375 198C340 198 355 363 258 363C160 363 170 161 135 161C105 161 81 170 66 194Z"/>
+ <clipPath id="cut"><use href="#body"/></clipPath>
+ <g id="flower" fill="#F4592F"><circle cy="-6.8" r="6.5"/><circle cx="6.8" r="6.5"/><circle cy="6.8" r="6.5"/><circle cx="-6.8" r="6.5"/><circle r="4.5" fill="#FF9a52"/></g>
+</defs>
+<g id="body-base" transform="translate(5 0)"><use href="#body" fill="url(#skin)"/></g>
+<g id="belly-edge" transform="translate(5 0)">
+ <path clip-path="url(#cut)" fill="none" stroke="#D9E48A" stroke-width="15" d="M66 194C81 170 105 161 135 161C170 161 160 363 258 363C355 363 340 198 375 198C415 198 410 338 489 373"/>
+</g>
+<g id="green-spots" transform="translate(5 0)" fill="none" stroke="#97D443" stroke-width="10.5" stroke-linecap="round">
+ <path d="M46 184C61 149 95 122 135 122C221 122 212 324 258 324C303 324 288 159 375 159C454 159 436 305 475 355" stroke-dasharray="0.1 25"/>
+ <path d="M63 192C79 161 103 153 135 153C177 153 168 355 258 355C345 355 332 191 375 191C420 191 414 325 465 357" stroke-dasharray="0.1 25" stroke-dashoffset="-10"/>
+ <g fill="#97D443" stroke="none"><circle cx="472" cy="355" r="3.5"/><circle cx="480" cy="364" r="2.8"/></g>
+</g>
+<g id="back-marks" transform="translate(5 0)">
+ <use href="#flower" transform="translate(88 138.5) rotate(-30)"/>
+ <use href="#flower" transform="translate(147.6 141) rotate(20)"/>
+ <use href="#flower" transform="translate(176.3 179) rotate(62)"/>
+ <use href="#flower" transform="translate(195.4 239) rotate(75)"/>
+ <use href="#flower" transform="translate(214.7 299) rotate(60)"/>
+ <use href="#flower" transform="translate(245 337) rotate(12)"/>
+ <use href="#flower" transform="translate(287 326) rotate(-40)"/>
+ <use href="#flower" transform="translate(309.4 282) rotate(-68)"/>
+ <use href="#flower" transform="translate(325 233) rotate(-68)"/>
+ <use href="#flower" transform="translate(346 190) rotate(-55)"/>
+ <use href="#flower" transform="translate(392 179) rotate(20) scale(.95)"/>
+ <use href="#flower" transform="translate(418 214) rotate(60) scale(.85)"/>
+ <use href="#flower" transform="translate(432 263) rotate(76) scale(.68)"/>
+</g>
+<g id="head" transform="translate(59 188) rotate(132) scale(1.12 1.18)">
+ <path fill="#2b362f" d="M-12-12C0-13 12-22 30-22C49-22 64-13 64 0C64 13 49 22 30 22C12 22 0 13-12 12Z"/>
+ <path fill="#46564c" d="M2 14C16 19 40 21 55 11C50 20 38 22 28 21C17 21 10 18 2 14Z"/>
+</g>
+<g id="head-crossbars" transform="translate(59 188) rotate(132) scale(1.12 1.18)" fill="none" stroke="#F7AA42" stroke-width="9" stroke-linecap="round">
+ <path d="M3-9Q9 3 3 13"/>
+ <path d="M19-7Q25 5 19 16"/>
+ <path d="M51-4Q56 3 51 11"/>
+</g>
+<g id="chin" transform="translate(59 188) rotate(132) scale(1.12 1.18)">
+ <path fill="#D9E48A" d="M-10-12.5C2-14 13-22 30-22C47-22 60-15 63-5C52-9 44-7 32-8C18-9 6-7-10-7Z"/>
+</g>
+<g id="eye" transform="translate(59 188) rotate(132) scale(1.12 1.18)">
+ <circle cx="36" cy="-10" r="13.5" fill="#FFC45C"/>
+ <circle cx="37" cy="-10" r="9" fill="#0B0D0C"/>
+</g>
+<g id="eye-highlight" transform="translate(59 188) rotate(132) scale(1.12 1.18)">
+ <circle cx="36" cy="-6" r="3.8" fill="#FFFFFF"/>
+</g>
+</svg>

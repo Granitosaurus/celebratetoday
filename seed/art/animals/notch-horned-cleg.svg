@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ac957b"/><stop offset="1" stop-color="#7b6654"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dac9ae"/><stop offset="1" stop-color="#b7a187"/></linearGradient>
+<radialGradient id="eye" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#d4fac4"/><stop offset="0.6" stop-color="#86e09c"/><stop offset="1" stop-color="#55bd80"/></radialGradient>
+<clipPath id="wl"><path id="wp" d="M236 220C198 226 164 278 158 345C153 410 163 468 188 491C204 502 217 486 222 466C232 420 251 352 258 292C263 248 258 221 236 220Z"/></clipPath>
+<clipPath id="el"><ellipse cx="221" cy="118" rx="29" ry="36" transform="rotate(12 221 118)"/></clipPath>
+</defs>
+<g id="legs" fill="none" stroke="#3A2F28" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M222 172L160 142L135 92L112 72M290 172L352 142L377 92L400 72"/>
+<path d="M216 213L135 217L85 260L55 270M296 213L377 217L427 260L457 270"/>
+<path d="M220 240L140 298L112 392L84 425M292 240L372 298L400 392L428 425"/>
+<g stroke="#ddd0b6" stroke-linecap="butt">
+<path d="M152 126L144 110M360 126L368 110M118 231L104 243M394 231L408 243M130 330L125 348M382 330L387 348"/>
+</g>
+</g>
+<g id="abdomen">
+<path d="M256 240C302 240 320 285 316 345C312 410 284 466 256 468C228 466 200 410 196 345C192 285 210 240 256 240Z" fill="url(#body)"/>
+</g>
+<g id="abdomen-spots" fill="#d5c8ae">
+<ellipse cx="256" cy="353" rx="7" ry="15"/>
+<ellipse cx="243" cy="398" rx="9" ry="10"/><ellipse cx="269" cy="398" rx="9" ry="10"/>
+<ellipse cx="245" cy="433" rx="9" ry="10"/><ellipse cx="267" cy="433" rx="9" ry="10"/>
+</g>
+<g id="thorax">
+<path d="M256 140C295 140 312 164 312 201C312 243 288 268 256 268C224 268 200 243 200 201C200 164 217 140 256 140Z" fill="url(#body)"/>
+</g>
+<g id="thorax-stripes" fill="none" stroke="#e0d4bb" stroke-width="12" stroke-linecap="round">
+<path d="M256 157V248M231 158Q225 190 231 222M281 158Q287 190 281 222"/>
+</g>
+<g id="wings" stroke-linejoin="round">
+<use href="#wp" fill="url(#wing)"/>
+<use href="#wp" fill="url(#wing)" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-mottling">
+<g id="mot" clip-path="url(#wl)">
+<g fill="#fffcf4">
+<circle cx="231" cy="240" r="10"/><circle cx="201" cy="262" r="11"/><circle cx="247" cy="278" r="9"/>
+<circle cx="174" cy="316" r="10"/><circle cx="240" cy="324" r="11"/><circle cx="207" cy="348" r="8"/>
+<circle cx="168" cy="386" r="11"/><circle cx="231" cy="380" r="10"/><circle cx="194" cy="420" r="8"/>
+<circle cx="220" cy="438" r="10"/><circle cx="170" cy="438" r="9"/><circle cx="208" cy="478" r="11"/>
+</g>
+<g fill="none" stroke="#fffcf4" stroke-width="12" stroke-linecap="round">
+<path d="M213 290Q228 285 232 300M217 312Q203 313 201 300"/>
+<path d="M180 345Q191 335 200 325M186 366Q201 374 214 368"/>
+<path d="M198 388Q208 395 210 405M176 414Q174 402 184 396"/>
+<path d="M190 450Q204 447 206 460M189 469Q178 465 178 456"/>
+<path d="M189 283Q180 289 178 297"/>
+</g>
+</g>
+<use href="#mot" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="head">
+<path d="M256 84C292 82 323 94 322 118C321 142 292 155 256 154C220 155 191 142 190 118C189 94 220 82 256 84Z" fill="#c4baaa"/>
+</g>
+<g id="eyes">
+<ellipse cx="221" cy="118" rx="29" ry="36" transform="rotate(12 221 118)" fill="url(#eye)"/>
+<ellipse cx="291" cy="118" rx="29" ry="36" transform="rotate(-12 291 118)" fill="url(#eye)"/>
+</g>
+<g id="eye-bands">
+<g id="bands" clip-path="url(#el)" fill="none" stroke="#8A3B52" stroke-width="10" stroke-linejoin="round">
+<path d="M185 99Q196 89 207 99T229 99T251 99T273 99"/>
+<path d="M185 120Q196 110 207 120T229 120T251 120T273 120"/>
+<path d="M185 141Q196 131 207 141T229 141T251 141T273 141"/>
+</g>
+<use href="#bands" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="antennae" fill="#3A2F28" stroke="#3A2F28" stroke-linejoin="round">
+<g id="ant" transform="translate(243 90) rotate(-28)">
+<path d="M-6 3C-8 -10 -10 -20 -10 -27Q-1 -29 -5 -35L-8 -40Q-4 -45 2 -44Q10 -41 10 -30C10 -18 8 -6 6 3Q0 7 -6 3Z" stroke="none"/>
+<path d="M1 -40L-1 -68" fill="none" stroke-width="11" stroke-linecap="round"/>
+</g>
+<use href="#ant" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+</svg>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="70" y1="225" x2="330" y2="290">
+      <stop offset="0" stop-color="#76879A"/>
+      <stop offset=".45" stop-color="#57687C"/>
+      <stop offset="1" stop-color="#46566A"/>
+    </linearGradient>
+    <linearGradient id="gBack" gradientUnits="userSpaceOnUse" x1="200" y1="212" x2="196" y2="246">
+      <stop offset="0" stop-color="#344252"/>
+      <stop offset=".45" stop-color="#344252" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#344252" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="310" y1="0" x2="420" y2="0">
+      <stop offset="0" stop-color="#344252" stop-opacity="0"/>
+      <stop offset="1" stop-color="#344252"/>
+    </linearGradient>
+    <linearGradient id="gFluke" gradientUnits="userSpaceOnUse" x1="438" y1="262" x2="478" y2="306">
+      <stop offset="0" stop-color="#344252"/>
+      <stop offset="1" stop-color="#4A5A6D"/>
+    </linearGradient>
+    <linearGradient id="gFin" gradientUnits="userSpaceOnUse" x1="328" y1="208" x2="358" y2="232">
+      <stop offset="0" stop-color="#435265"/>
+      <stop offset="1" stop-color="#344252"/>
+    </linearGradient>
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="262" x2="0" y2="291">
+      <stop offset="0" stop-color="#E3E8EA"/>
+      <stop offset="1" stop-color="#C6CFD5"/>
+    </linearGradient>
+    <linearGradient id="gFlip" gradientUnits="userSpaceOnUse" x1="148" y1="260" x2="182" y2="296">
+      <stop offset="0" stop-color="#4A5B6E"/>
+      <stop offset="1" stop-color="#344252"/>
+    </linearGradient>
+    <clipPath id="cBody">
+      <path d="M20 268C26 258 46 250 66 244C86 238 100 231 122 225C150 217.500 185 214 215 214C265 214 300 220 330 228C370 238 405 251 436 255L436 271C395 272 350 279 300 284C265 287.500 230 289 200 289C140 289 75 292 40 281C28 277 19 273 20 268Z"/>
+    </clipPath>
+  </defs>
+  <g id="flukes">
+    <path fill="#344252" d="M418 252.600C437 256.500 452 247 466 243C475 240.500 484 240 492 241C490 251 484 259 474 262.500L450 268L420 266Z"/>
+    <path fill="url(#gFluke)" d="M418 271.300C431 271 437 278 444 286C453 296 466 303 484 306C481 294 487 274 474 262.500C458 257 440 257 420 258Z"/>
+  </g>
+  <g id="dorsal-fin">
+    <path fill="url(#gFin)" d="M314 234L323 226C334 219 338 208 350 203C357 200.500 365 202 371 207C359 209 354 221 364 244Z"/>
+  </g>
+  <g id="body">
+    <path fill="url(#gBody)" d="M20 268C26 258 46 250 66 244C86 238 100 231 122 225C150 217.500 185 214 215 214C265 214 300 220 330 228C370 238 405 251 436 255L436 271C395 272 350 279 300 284C265 287.500 230 289 200 289C140 289 75 292 40 281C28 277 19 273 20 268Z"/>
+  </g>
+  <g id="back-shading" clip-path="url(#cBody)">
+    <path fill="url(#gBack)" d="M100 236C140 208 200 206 250 210C310 214 370 232 440 250L440 275L330 262C260 242 160 236 100 236Z"/>
+    <path fill="url(#gTail)" d="M310 205H440V295H310Z"/>
+  </g>
+  <g id="belly" clip-path="url(#cBody)">
+    <path fill="url(#gBelly)" d="M16 271C45 272 80 270 112 267C135 265 155 262 180 262C230 262 270 270 320 273C350 275 370 275 392 275L392 300H16Z"/>
+  </g>
+  <g id="throat-grooves" fill="none" stroke="#93A1AD" stroke-width="2.800" stroke-linecap="round">
+    <path d="M50 278.500C90 284 140 284 200 284"/>
+    <path d="M62 274.800C95 279 140 278.500 210 278.300"/>
+    <path d="M88 272.500C110 273.500 150 273 218 272.600"/>
+    <path d="M124 268.500C150 267.500 175 267.500 212 267.200"/>
+  </g>
+  <g id="scars" fill="#8494A3">
+    <ellipse cx="196" cy="246" rx="4.500" ry="2.800" transform="rotate(-14 196 246)"/>
+    <ellipse cx="228" cy="237" rx="3.600" ry="2.400" transform="rotate(20 228 237)"/>
+    <ellipse cx="243" cy="256" rx="5.200" ry="3" transform="rotate(8 243 256)"/>
+    <ellipse cx="281" cy="246" rx="4.200" ry="2.600" transform="rotate(-10 281 246)"/>
+    <ellipse cx="297" cy="262" rx="3.400" ry="2.300" transform="rotate(16 297 262)"/>
+    <ellipse cx="336" cy="253" rx="4.800" ry="2.700" transform="rotate(12 336 253)"/>
+  </g>
+  <g id="flipper">
+    <path fill="url(#gFlip)" d="M146 264C147 257 157 256 162 262C171 273 179 284 184 298C168 293 152 281 146 264Z"/>
+  </g>
+  <g id="mouth-line">
+    <path fill="#18202A" d="M20 267C46 260 78 257.500 113 259.300C115.500 259.500 115.500 262.500 113 262.300C78 260.700 47 263 20.500 269Z"/>
+  </g>
+  <g id="eye">
+    <circle cx="112" cy="246" r="5" fill="#18202A"/>
+    <circle cx="110.400" cy="244.200" r="1.500" fill="#D5DCE0"/>
+  </g>
+</svg>

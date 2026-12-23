@@ -68,6 +68,7 @@
               pkgs.uv
               pkgs.tailwindcss_4
               pkgs.sqlite
+              pkgs.librsvg # rsvg-convert, for scripts/draw_events.py
               pkgs.ruff
               build-css
               press-emoji

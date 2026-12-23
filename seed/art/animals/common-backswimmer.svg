@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCBE2"/><stop offset="1" stop-color="#559FBE"/></linearGradient>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="150" y1="-20" x2="215" y2="66"><stop offset="0" stop-color="#F6D699"/><stop offset=".55" stop-color="#EBBD72"/><stop offset="1" stop-color="#C6964F"/></linearGradient>
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="150" y1="-55" x2="170" y2="0"><stop offset="0" stop-color="#4B3C35"/><stop offset="1" stop-color="#32271F"/></linearGradient>
+    <linearGradient id="gAir" gradientUnits="userSpaceOnUse" x1="150" y1="0" x2="345" y2="0"><stop offset="0" stop-color="#EDF6FA"/><stop offset="1" stop-color="#CFE3EC"/></linearGradient>
+    <linearGradient id="gThorax" gradientUnits="userSpaceOnUse" x1="80" y1="-45" x2="120" y2="60"><stop offset="0" stop-color="#E3CB88"/><stop offset=".5" stop-color="#D3B871"/><stop offset="1" stop-color="#B4924F"/></linearGradient>
+    <radialGradient id="gHead" gradientUnits="userSpaceOnUse" cx="30" cy="-18" r="66"><stop offset="0" stop-color="#F8EDC6"/><stop offset=".6" stop-color="#EBDAA6"/><stop offset="1" stop-color="#C4A968"/></radialGradient>
+    <radialGradient id="gEye" cx=".42" cy=".3" r=".75"><stop offset="0" stop-color="#A9493A"/><stop offset=".5" stop-color="#7A2E22"/><stop offset="1" stop-color="#4F1A14"/></radialGradient>
+    <linearGradient id="gOar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="215" y2="0"><stop offset="0" stop-color="#8A6B32"/><stop offset="1" stop-color="#9A7B3C"/></linearGradient>
+    <path id="oar" d="M0,-9 C60,-9 100,-6 211,-4 Q216,0 211,4 C100,6 60,9 0,9 Q-9,0 0,-9Z"/>
+    <path id="hairs" d="M40.0,-2Q55.0,-9 65.0,-20Q62.0,-8 51.0,-2Z M40.0,2Q55.0,9 65.0,20Q62.0,8 51.0,2Z M53.5,-2Q68.5,-11 78.5,-24Q75.5,-10 64.5,-2Z M53.5,2Q68.5,11 78.5,24Q75.5,10 64.5,2Z M67.0,-2Q82.0,-12 92.0,-27Q89.0,-11 78.0,-2Z M67.0,2Q82.0,12 92.0,27Q89.0,11 78.0,2Z M80.5,-2Q95.5,-13 105.5,-28Q102.5,-11 91.5,-2Z M80.5,2Q95.5,13 105.5,28Q102.5,11 91.5,2Z M94.0,-2Q109.0,-13 119.0,-28Q116.0,-11 105.0,-2Z M94.0,2Q109.0,13 119.0,28Q116.0,11 105.0,2Z M107.5,-2Q122.5,-13 132.5,-28Q129.5,-11 118.5,-2Z M107.5,2Q122.5,13 132.5,28Q129.5,11 118.5,2Z M121.0,-2Q136.0,-12 146.0,-27Q143.0,-11 132.0,-2Z M121.0,2Q136.0,12 146.0,27Q143.0,11 132.0,2Z M134.5,-2Q149.5,-12 159.5,-26Q156.5,-10 145.5,-2Z M134.5,2Q149.5,12 159.5,26Q156.5,10 145.5,2Z M148.0,-2Q163.0,-11 173.0,-25Q170.0,-10 159.0,-2Z M148.0,2Q163.0,11 173.0,25Q170.0,10 159.0,2Z M161.5,-2Q176.5,-10 186.5,-23Q183.5,-9 172.5,-2Z M161.5,2Q176.5,10 186.5,23Q183.5,9 172.5,2Z M175.0,-2Q190.0,-9 200.0,-20Q197.0,-8 186.0,-2Z M175.0,2Q190.0,9 200.0,20Q197.0,8 186.0,2Z M188.5,-2Q203.5,-7 213.5,-16Q210.5,-6 199.5,-2Z M188.5,2Q203.5,7 213.5,16Q210.5,6 199.5,2Z"/>
+  </defs>
+
+  <g id="water-surface">
+    <path fill="url(#gWater)" d="M28,29 C110,24 180,33 260,29 S410,25 484,29 Q492,36 484,43 C410,40 340,46 260,43 S110,39 28,43 Q20,36 28,29Z"/>
+  </g>
+
+  <g id="far-hind-leg">
+    <path fill="none" stroke="#8A6B32" stroke-width="17" stroke-linecap="round" d="M294,128 C287,84 254,64 190,66"/>
+    <use href="#oar" fill="url(#gOar)" transform="translate(190 66) rotate(137.2)"/>
+  </g>
+
+  <g id="far-short-legs" fill="none" stroke="#7D602C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240,170 L208,135 Q190,131 168,138"/>
+    <path d="M274,140 L262,107 Q254,99 241,99"/>
+  </g>
+
+  <g id="wing-cases" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gWing)" d="M100,-20 L352,-16 Q364,-8 356,0 C310,32 240,66 168,66 C130,66 104,60 92,52Z"/>
+    <path fill="#B98542" d="M150,25 C220,28 290,12 346,-8 C296,22 224,41 150,33Z"/>
+  </g>
+
+  <g id="belly" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gBelly)" d="M120,-52 C190,-62 280,-42 354,-16 Q364,-8 354,-4 C290,-4 210,2 120,2Z"/>
+  </g>
+
+  <g id="air-film" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gAir)" d="M146,-43 C206,-48 276,-34 338,-13 C276,-17 206,-22 146,-22Z"/>
+  </g>
+
+  <g id="thorax" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gThorax)" d="M58,-37 C90,-50 130,-55 168,-55 C160,-20 138,30 122,63 C96,60 74,52 56,42Z"/>
+  </g>
+
+  <g id="head" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gHead)" d="M66,-40 C78,-16 78,18 64,45 C28,46 0,30 0,2 C0,-26 28,-42 66,-40Z"/>
+  </g>
+
+  <g id="beak" transform="translate(186 256) rotate(-35)">
+    <path fill="#8A6236" d="M8,-19 C9,-36 14,-50 23,-61 Q28,-63 29,-57 C30,-48 32,-40 34,-32 C26,-28 16,-23 8,-19Z"/>
+  </g>
+
+  <g id="eye" transform="translate(186 256) rotate(-35)">
+    <path fill="url(#gEye)" d="M40,-24 C56,-25 63,-12 62,1 C61,15 54,23 42,21 C29,19 24,9 25,-3 C26,-15 31,-23 40,-24Z"/>
+  </g>
+
+  <g id="near-short-legs" fill="none" stroke="#9A7B3C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M227,186 L188,161 Q170,161 150,173"/>
+    <path d="M260,156 L232,121 Q216,115 196,118"/>
+  </g>
+
+  <g id="near-hind-leg">
+    <path fill="#8A6B32" d="M286,134 C288,120 306,118 311,132 C322,176 328,220 327,262 Q318,274 309,264 C306,220 296,176 286,134Z"/>
+    <use href="#oar" fill="url(#gOar)" transform="translate(318 262) rotate(64.2)"/>
+  </g>
+
+  <g id="hind-leg-fringe" fill="#8A6B32">
+    <use href="#hairs" transform="translate(190 66) rotate(137.2)"/>
+    <use href="#hairs" transform="translate(318 262) rotate(64.2)"/>
+  </g>
+</svg>

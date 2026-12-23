@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBody" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="#C48C54"/><stop offset="0.5" stop-color="#CC9660"/><stop offset="1" stop-color="#B58049"/></linearGradient>
+<linearGradient id="gHead" x1="0.1" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F0C893"/><stop offset="1" stop-color="#D3A06A"/></linearGradient>
+<linearGradient id="gBack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94683F"/><stop offset="1" stop-color="#7C5634"/></linearGradient>
+<linearGradient id="gStalk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8844E"/><stop offset="1" stop-color="#94643B"/></linearGradient>
+<linearGradient id="gFan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A4E3A"/><stop offset="1" stop-color="#4A382C"/></linearGradient>
+<linearGradient id="gFar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2AC7E"/><stop offset="1" stop-color="#BD9464"/></linearGradient>
+<radialGradient id="gEye" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FAFCD2"/><stop offset="1" stop-color="#E3EA98"/></radialGradient>
+<path id="fan" d="M-14 38C-22 50-30 64-30 80C-30 99-16 110 0 110C16 110 30 99 30 80C30 64 22 50 14 38Z"/>
+<path id="rays" d="M-11 64L-18 92M0 67V100M11 64L18 92" stroke="#B48C64" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path id="stalk" d="M-20-6C-19 12-17 28-16 42C-14 61 14 61 16 42C17 28 19 12 20-6C12-16-12-16-20-6Z"/>
+<path id="f1" d="M-11-3C-8-10 3-9 10-6C15-1 9 8 2 8C-6 11-15 4-11-3Z"/>
+<path id="f2" d="M-8-8C-1-12 7-7 9-1C12 7 5 11-2 9C-9 8-13-1-8-8Z"/>
+</defs>
+<g id="tail-fin">
+<path d="M364 226C376 200 394 158 420 152C442 149 451 174 447 200C444 222 437 236 424 252Z" fill="url(#gFan)"/>
+<path d="M364 288C376 314 394 356 420 362C442 365 451 340 447 314C444 292 437 278 424 262Z" fill="url(#gFan)"/>
+<path d="M390 216L412 176M412 220L431 184M390 298L412 338M412 294L431 330" stroke="#B48C64" stroke-width="6" stroke-linecap="round" fill="none"/>
+</g>
+<g id="tail-middle-lobe">
+<path d="M428 242C450 238 470 228 484 238C495 246 495 268 484 276C470 286 450 276 428 272Z" fill="url(#gFan)"/>
+<path d="M460 252L479 248M460 262L479 266" stroke="#B48C64" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="second-dorsal-fin" transform="translate(312 220) rotate(24) scale(.9 -.98)"><use href="#fan" fill="url(#gFan)"/><use href="#rays"/><use href="#stalk" fill="url(#gStalk)"/></g>
+<g id="first-dorsal-fin">
+<path d="M170 214C166 184 170 148 186 132C196 123 208 128 216 132C234 136 250 148 254 164C255 182 242 200 232 218Z" fill="url(#gFan)"/>
+<path d="M186 194L193 148M203 195L218 150M219 197L238 164" stroke="#B48C64" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="anal-fin" transform="translate(327 286) rotate(-25) scale(.82 .95)"><use href="#fan" fill="url(#gFan)"/><use href="#rays"/><use href="#stalk" fill="url(#gStalk)"/></g>
+<g id="far-pelvic-fin" transform="translate(234 300) rotate(-8) scale(.6 .66)"><use href="#fan" fill="url(#gFar)"/><use href="#stalk" fill="#D2A36E"/></g>
+<g id="far-pectoral-fin" transform="translate(150 298) rotate(-10) scale(.66 .74)"><use href="#fan" fill="url(#gFar)"/><use href="#stalk" fill="#D2A36E"/></g>
+<g id="body">
+<path d="M20 256C24 234 52 213 92 206C130 200 180 202 220 204C280 207 330 214 374 221C402 226 426 234 440 241Q448 257 440 273C426 280 402 288 374 293C330 300 270 306 215 308C160 311 90 309 58 299C34 291 18 276 20 256Z" fill="url(#gBody)"/>
+</g>
+<g id="back-shading">
+<path d="M92 206C130 200 180 202 220 204C280 207 330 214 374 221C402 226 426 234 440 241L442 246C420 241 390 237 360 233C310 226 250 220 205 218C160 216 125 216 92 206Z" fill="url(#gBack)"/>
+</g>
+<g id="pale-flecks" fill="#FFF8E6">
+<use href="#f1" transform="translate(168 236) rotate(-12)"/>
+<use href="#f2" transform="translate(196 262) scale(1.1)"/>
+<use href="#f1" transform="translate(214 235) scale(1.2)"/>
+<use href="#f2" transform="translate(218 284) scale(.95)"/>
+<use href="#f1" transform="translate(238 262) rotate(35)"/>
+<use href="#f2" transform="translate(264 239) scale(.9)"/>
+<use href="#f1" transform="translate(280 272) rotate(-20) scale(1.2)"/>
+<use href="#f2" transform="translate(303 247) scale(1.1)"/>
+<use href="#f1" transform="translate(337 258) rotate(20) scale(1.1)"/>
+<use href="#f2" transform="translate(362 278) scale(.85)"/>
+<use href="#f1" transform="translate(371 248) scale(.95)"/>
+<use href="#f2" transform="translate(405 261) scale(1.05)"/>
+</g>
+<g id="head">
+<path d="M20 256C24 234 52 213 92 206C104 204 114 203 122 203C142 226 146 270 124 308C98 307 76 305 58 299C34 291 18 276 20 256Z" fill="url(#gHead)"/>
+<path d="M116 203C124 202 128 203 131 203C153 230 153 278 132 308L118 308C139 278 139 230 116 203Z" fill="#7C5634"/>
+<path d="M21 267C44 275 68 275 92 272C101 273 101 284 93 286C68 290 42 288 26 281Z" fill="#3A2A20"/>
+</g>
+<g id="near-pelvic-fin" transform="translate(248 288) rotate(-32) scale(.9 1.08)"><use href="#fan" fill="url(#gFan)"/><use href="#rays"/><use href="#stalk" fill="url(#gStalk)"/></g>
+<g id="near-pectoral-fin" transform="translate(168 284) rotate(-32) scale(.9 1.08)"><use href="#fan" fill="url(#gFan)"/><use href="#rays"/><use href="#stalk" fill="url(#gStalk)"/></g>
+<g id="eye">
+<circle cx="74" cy="239" r="25" fill="#4A382C"/><circle cx="74" cy="239" r="21" fill="url(#gEye)"/><circle cx="72" cy="239" r="10" fill="#1E1A17"/>
+</g>
+</svg>

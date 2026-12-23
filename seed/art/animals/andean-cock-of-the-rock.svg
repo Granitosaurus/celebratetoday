@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gRed" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="380" y2="400">
+      <stop offset="0" stop-color="#FF5A2B"/><stop offset=".55" stop-color="#F84B21"/><stop offset="1" stop-color="#EA3D18"/>
+    </linearGradient>
+    <linearGradient id="gRedBody" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="380" y2="400" gradientTransform="rotate(-45 262 262)">
+      <stop offset="0" stop-color="#FF5A2B"/><stop offset=".55" stop-color="#F84B21"/><stop offset="1" stop-color="#EA3D18"/>
+    </linearGradient>
+    <radialGradient id="gBreast">
+      <stop offset="0" stop-color="#FF8A4C"/><stop offset=".45" stop-color="#FF7A3E" stop-opacity=".75"/><stop offset="1" stop-color="#FF7033" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gCrest" gradientUnits="userSpaceOnUse" x1="90" y1="45" x2="225" y2="165">
+      <stop offset="0" stop-color="#FF7A3C"/><stop offset="1" stop-color="#FB5426"/>
+    </linearGradient>
+    <radialGradient id="gCrestHi">
+      <stop offset="0" stop-color="#FFA468"/><stop offset=".5" stop-color="#FF8D4E" stop-opacity=".7"/><stop offset="1" stop-color="#FF7033" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="-70" y1="0" x2="200" y2="0">
+      <stop offset="0" stop-color="#37353E"/><stop offset="1" stop-color="#1B1A1F"/>
+    </linearGradient>
+    <linearGradient id="gGrey" gradientUnits="userSpaceOnUse" x1="-15" y1="0" x2="138" y2="0">
+      <stop offset="0" stop-color="#E3E7EC"/><stop offset="1" stop-color="#BEC4CC"/>
+    </linearGradient>
+    <linearGradient id="gBill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD257"/><stop offset="1" stop-color="#F2B02E"/>
+    </linearGradient>
+    <linearGradient id="gBranch" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#BC9468"/><stop offset="1" stop-color="#846544"/>
+    </linearGradient>
+  </defs>
+
+  <g id="branch">
+    <path d="M34 446C90 434 140 442 200 440C260 437 310 442 362 436C376 436 378 472 363 474C310 480 260 476 200 479C140 482 90 476 36 480C20 478 20 450 34 446Z" fill="url(#gBranch)"/>
+    <path d="M52 443C66 432 84 436 96 436C112 428 134 432 146 437C164 432 186 434 200 441C194 454 178 449 168 453C156 462 142 450 130 453C116 462 104 451 92 454C76 460 56 456 52 443Z" fill="#B3C55C"/>
+  </g>
+
+  <g id="tail" transform="rotate(45 262 262) translate(262 262)">
+    <path d="M110 -50L272 -42Q283 -41 283 -30L283 22Q283 33 272 33L110 38Z" fill="url(#gWing)"/>
+  </g>
+
+  <g id="body" transform="rotate(45 262 262) translate(262 262)">
+    <path transform="translate(-262 -262)" d="M84 262C84 205 162 149 267 149C362 149 432 202 432 262C432 322 362 375 267 375C156 379 82 328 84 262Z" fill="url(#gRedBody)"/>
+  </g>
+
+  <g id="breast-highlight">
+    <ellipse cx="180" cy="284" rx="40" ry="66" transform="rotate(-35 180 284)" fill="url(#gBreast)"/>
+  </g>
+
+  <g id="wing" transform="rotate(45 262 262) translate(262 262)">
+    <path d="M-72 -52C-76 4 0 42 80 36C130 32 178 16 208 -8C184 -52 132 -94 62 -115C0 -124 -66 -108 -72 -52Z" fill="url(#gWing)"/>
+  </g>
+
+  <g id="wing-grey-patch" transform="rotate(45 262 262) translate(262 262)">
+    <path d="M-22 -66C-22 -94 22 -103 58 -98C100 -87 128 -62 140 -38C110 -24 60 -22 25 -30C-4 -36 -22 -48 -22 -66Z" fill="url(#gGrey)"/>
+  </g>
+
+  <g id="legs">
+    <g fill="none" stroke="#F2B02E" stroke-linecap="round" stroke-linejoin="round" stroke-width="14">
+      <path d="M264 388L258 440M258 438Q240 434 233 454M258 438L257 460M258 438Q274 434 281 454"/>
+      <path d="M322 398L320 438M320 436Q302 432 295 452M320 436L319 458M320 436Q336 432 343 452"/>
+    </g>
+    <path d="M236 374C240 398 252 407 264 407C276 407 284 404 290 396C296 408 308 415 322 414C338 412 344 402 346 384Z" fill="#EF431C"/>
+  </g>
+
+  <g id="head">
+    <circle cx="154" cy="130" r="88" fill="url(#gRed)"/>
+  </g>
+
+  <g id="bill">
+    <path d="M92 154L70 156C50 158 41 169 47 182C56 191 78 191 90 182C98 174 98 160 92 154Z" fill="url(#gBill)"/>
+  </g>
+
+  <g id="crest">
+    <path d="M66 172C54 160 54 142 56 122C60 70 100 31 150 31C200 31 236 66 243 110C246 124 248 138 243 148C212 104 146 98 110 124C94 136 94 162 84 171C78 176 71 177 66 172Z" fill="url(#gCrest)"/>
+    <path d="M82 172C92 162 92 134 110 120C148 92 214 98 243 143C243 148 240 151 236 149C208 112 150 108 118 131C100 144 100 166 82 172Z" fill="#DB3C14"/>
+  </g>
+
+  <g id="crest-highlight">
+    <ellipse cx="122" cy="76" rx="60" ry="32" transform="rotate(-35 122 76)" fill="url(#gCrestHi)"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="136" cy="156" r="18" fill="#FBE7A6"/>
+    <circle cx="135" cy="156" r="8.5" fill="#1B1A1F"/>
+  </g>
+</svg>

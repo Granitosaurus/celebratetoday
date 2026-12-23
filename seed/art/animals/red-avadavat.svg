@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- one red light field shared by head and body, so they read as a single area -->
+    <radialGradient id="red" gradientUnits="userSpaceOnUse" cx="118" cy="96" r="300">
+      <stop offset="0" stop-color="#FF6E56"/>
+      <stop offset=".35" stop-color="#F0402F"/>
+      <stop offset=".75" stop-color="#DC2C25"/>
+      <stop offset="1" stop-color="#C8201F"/>
+    </radialGradient>
+    <radialGradient id="redBody" gradientUnits="userSpaceOnUse" cx="118" cy="96" r="300" gradientTransform="rotate(-40) translate(-140 -130)">
+      <stop offset="0" stop-color="#FF6E56"/>
+      <stop offset=".35" stop-color="#F0402F"/>
+      <stop offset=".75" stop-color="#DC2C25"/>
+      <stop offset="1" stop-color="#C8201F"/>
+    </radialGradient>
+    <linearGradient id="wingG" gradientUnits="userSpaceOnUse" x1="110" y1="-70" x2="220" y2="40">
+      <stop offset="0" stop-color="#C48E6A"/>
+      <stop offset=".55" stop-color="#A0694C"/>
+      <stop offset="1" stop-color="#80503A"/>
+    </linearGradient>
+    <linearGradient id="tailG" gradientUnits="userSpaceOnUse" x1="340" y1="-26" x2="340" y2="26">
+      <stop offset="0" stop-color="#4A3C3E"/>
+      <stop offset=".45" stop-color="#2A2021"/>
+      <stop offset="1" stop-color="#1C1415"/>
+    </linearGradient>
+    <linearGradient id="bellyG" gradientUnits="userSpaceOnUse" x1="205" y1="60" x2="280" y2="10">
+      <stop offset="0" stop-color="#382A2B"/>
+      <stop offset="1" stop-color="#231A1A"/>
+    </linearGradient>
+    <linearGradient id="billG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF7E58"/>
+      <stop offset=".5" stop-color="#EE4A2E"/>
+      <stop offset="1" stop-color="#C42C1C"/>
+    </linearGradient>
+    <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C6D67C"/>
+      <stop offset="1" stop-color="#9FB254"/>
+    </linearGradient>
+  </defs>
+
+  <g id="grass-stem">
+    <path d="M25 340 Q240 388 487 460 Q495 474 482 480 Q238 410 23 354 Q17 345 25 340Z" fill="url(#stemG)"/>
+  </g>
+
+  <g id="tail" transform="translate(140 130) rotate(40)">
+    <path d="M240 -24 C300 -20 360 -24 408 -25 C424 -25 431 -13 431 0 C431 14 423 25 408 25 C360 24 300 22 240 26Z" fill="url(#tailG)"/>
+  </g>
+
+  <g id="body" transform="translate(140 130) rotate(40)">
+    <path d="M-12 -66 C40 -80 90 -86 140 -76 C195 -62 240 -34 275 -14 L275 20 C245 50 215 84 170 98 C120 113 60 108 20 88 C-10 74 -50 60 -60 20Z" fill="url(#redBody)"/>
+  </g>
+
+  <g id="belly" transform="translate(140 130) rotate(40)">
+    <path d="M286 -10 L286 21 C254 47 234 72 199 88 C202 62 212 36 236 8Z" fill="url(#bellyG)"/>
+  </g>
+
+  <g id="flank-spots" transform="translate(140 130) rotate(40)" fill="#FFFFFF">
+    <circle cx="82" cy="38" r="9.5"/>
+    <circle cx="118" cy="48" r="9.5"/>
+    <circle cx="156" cy="50" r="9.5"/>
+    <circle cx="191" cy="45" r="8.5"/>
+    <circle cx="40" cy="82" r="8.5"/>
+    <circle cx="62" cy="64" r="9.5"/>
+    <circle cx="100" cy="70" r="9.5"/>
+    <circle cx="138" cy="74" r="9.5"/>
+    <circle cx="173" cy="72" r="9.5"/>
+    <circle cx="78" cy="92" r="9.5"/>
+    <circle cx="119" cy="95" r="9.5"/>
+  </g>
+
+  <g id="wing" transform="translate(140 130) rotate(40)">
+    <path d="M84 -22 C82 -62 118 -86 165 -78 C215 -68 262 -38 285 -4 C289 6 282 13 270 14 C225 24 180 38 136 33 C102 28 85 8 84 -22Z" fill="url(#wingG)"/>
+  </g>
+
+  <g id="wing-spots" transform="translate(140 130) rotate(40)" fill="#FFFFFF">
+    <circle cx="111" cy="-29" r="9.5"/>
+    <circle cx="145" cy="-51" r="9.5"/>
+    <circle cx="143" cy="-7" r="9.5"/>
+    <circle cx="180" cy="-34" r="9.5"/>
+    <circle cx="178" cy="8" r="9"/>
+    <circle cx="215" cy="-13" r="9"/>
+  </g>
+
+  <g id="legs">
+    <g fill="none" stroke="#E2A28C" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M182 310 Q190 345 184 378" stroke-width="15"/>
+      <path d="M226 318 Q238 356 233 390" stroke-width="15"/>
+      <path d="M184 380 Q168 374 165 387 M184 380 V393 M184 380 Q201 380 202 396" stroke-width="11"/>
+      <path d="M233 392 Q217 386 214 399 M233 392 V406 M233 392 Q250 392 251 410" stroke-width="11"/>
+    </g>
+    <!-- belly plumage over the leg tops -->
+    <path d="M166 291 C172 298 174 323 185 325 C194 325 200 318 204 313 C210 326 219 332 228 331 C236 330 240 324 241 317 L214 304 Q190 306 166 291Z" fill="url(#red)"/>
+  </g>
+
+  <g id="head">
+    <circle cx="140" cy="130" r="68" fill="url(#red)"/>
+  </g>
+
+  <g id="lores">
+    <path d="M74 112 C87 102 100 106 104 119 C104 134 94 147 76 152Z" fill="#231A1A"/>
+  </g>
+
+  <g id="bill">
+    <path d="M80 113 C60 116 42 128 32 142 C43 152 58 159 81 158 C75 144 75 127 80 113Z" fill="url(#billG)"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="127" cy="117" r="19" fill="#FF8A6E"/>
+    <circle cx="127" cy="117" r="14" fill="#231A1A"/>
+    <circle cx="122" cy="112" r="4.8" fill="#FFFFFF"/>
+  </g>
+</svg>

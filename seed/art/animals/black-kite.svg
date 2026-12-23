@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <path id="wing" d="M250 198C286 196 322 174 350 161C368 153 386 157 402 162C418 167 428 176 430 187C434 206 428 228 413 243C380 236 330 246 284 268L250 268Z"/>
+    <path id="lining" d="M250 198C286 196 322 174 350 161C368 153 386 157 402 162C414 165 422 169 428 176C408 174 396 181 384 191C374 199 364 202 354 205C328 212 304 222 284 243L250 248Z"/>
+    <path id="streak" d="M-116 0C-106 -7 -92 -8 -76 -7.500C-60 -7 -46 -4 -34 0C-46 4 -60 6.500 -76 7C-92 7.500 -106 6 -116 0Z"/>
+    <g id="patch">
+      <use href="#streak" transform="translate(456 273) rotate(38)"/>
+      <use href="#streak" transform="translate(480 253) rotate(26)"/>
+      <use href="#streak" transform="translate(491 228) rotate(18)"/>
+      <use href="#streak" transform="translate(488 202) rotate(11)"/>
+    </g>
+    <path id="finger" d="M0 0C0 -5 -6 -7 -16 -7.500C-34 -8 -48 -8 -60 -10L-90 -11L-90 9L-60 9C-48 7 -34 7 -16 6.500C-6 6 0 5 0 0Z"/>
+    <g id="fingers">
+      <use href="#finger" transform="translate(456 273) rotate(38)"/>
+      <use href="#finger" transform="translate(480 253) rotate(26)"/>
+      <use href="#finger" transform="translate(491 228) rotate(18)"/>
+      <use href="#finger" transform="translate(488 202) rotate(11)"/>
+      <use href="#finger" transform="translate(468 175) rotate(4)"/>
+    </g>
+    <g id="secondaries" fill="none" stroke="#8a6a4c" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M306 232Q309 242 308 250"/><path d="M328 220Q333 231 333 241"/><path d="M350 212Q356 223 357 234"/><path d="M371 206Q379 218 381 231"/>
+    </g>
+    <clipPath id="tailclip"><path id="tailshape" d="M237 260C236 290 227 325 217 351C234 350 248 346 256 337C264 346 278 350 295 351C285 325 276 290 275 260Z"/></clipPath>
+    <linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="226" y1="275" x2="290" y2="350"><stop offset="0" stop-color="#c49c76"/><stop offset="1" stop-color="#a67b56"/></linearGradient>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="340" y1="170" x2="360" y2="250"><stop offset="0" stop-color="#57402f"/><stop offset="1" stop-color="#35261c"/></linearGradient>
+    <linearGradient id="gFinger" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4433"/><stop offset=".45" stop-color="#3d2c20"/><stop offset="1" stop-color="#2c1f17"/></linearGradient>
+    <linearGradient id="gLinL" gradientUnits="userSpaceOnUse" x1="350" y1="155" x2="340" y2="215"><stop offset="0" stop-color="#bb956e"/><stop offset="1" stop-color="#946e4c"/></linearGradient>
+    <linearGradient id="gLinR" gradientUnits="userSpaceOnUse" x1="350" y1="155" x2="340" y2="215"><stop offset="0" stop-color="#b28c66"/><stop offset="1" stop-color="#8b6645"/></linearGradient>
+    <linearGradient id="gPatch" gradientUnits="userSpaceOnUse" x1="-116" y1="0" x2="-36" y2="0"><stop offset="0" stop-color="#b79b78" stop-opacity="0"/><stop offset=".3" stop-color="#cbb08c" stop-opacity=".95"/><stop offset=".62" stop-color="#cbb08c" stop-opacity=".95"/><stop offset="1" stop-color="#b79b78" stop-opacity="0"/></linearGradient>
+    <radialGradient id="gBody" gradientUnits="userSpaceOnUse" cx="243" cy="212" r="66"><stop offset="0" stop-color="#c5a17b"/><stop offset=".55" stop-color="#a37c57"/><stop offset="1" stop-color="#6b4629"/></radialGradient>
+    <linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="242" y1="164" x2="266" y2="208"><stop offset="0" stop-color="#cdbda7"/><stop offset=".6" stop-color="#b09f8a"/><stop offset="1" stop-color="#a08f7c"/></linearGradient>
+    <linearGradient id="gYellow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6cf55"/><stop offset="1" stop-color="#e0a920"/></linearGradient>
+  </defs>
+  <g id="tail"><use href="#tailshape" fill="url(#gTail)"/></g>
+  <g id="tail-bars" clip-path="url(#tailclip)" fill="none" stroke="#5f3e27" stroke-width="7" opacity=".6">
+    <path d="M225 301Q256 308 287 301"/><path d="M215 321Q256 329 297 321"/>
+  </g>
+  <g id="wing-left" transform="matrix(-1 0 0 1 512 0)"><use href="#wing" fill="url(#gWing)"/><use href="#secondaries"/></g>
+  <g id="wing-right"><use href="#wing" fill="url(#gWing)"/><use href="#secondaries"/></g>
+  <g id="wing-fingers" fill="url(#gFinger)">
+    <use href="#fingers" transform="matrix(-1 0 0 1 512 0)"/>
+    <use href="#fingers"/>
+  </g>
+  <g id="wing-patches" fill="url(#gPatch)">
+    <use href="#patch" transform="matrix(-1 0 0 1 512 0)"/>
+    <use href="#patch"/>
+  </g>
+  <g id="wing-linings">
+    <use href="#lining" fill="url(#gLinL)" transform="matrix(-1 0 0 1 512 0)"/>
+    <use href="#lining" fill="url(#gLinR)"/>
+  </g>
+  <g id="body"><path d="M256 186C279 187 291 205 290 225C289 248 279 266 270 282Q256 288 242 282C233 266 223 248 222 225C221 205 233 187 256 186Z" fill="url(#gBody)"/></g>
+  <g id="breast-streaks" fill="#5a3a24" opacity=".7">
+    <path d="M241 211q5 9 0 19q-5-10 0-19Z"/><path d="M257 216q5 10 0 21q-5-11 0-21Z"/><path d="M273 211q5 9 0 19q-5-10 0-19Z"/>
+    <path d="M248 238q5 9 0 19q-5-10 0-19Z"/><path d="M266 238q5 9 0 19q-5-10 0-19Z"/>
+  </g>
+  <g id="feet" fill="url(#gYellow)" transform="translate(256 276) scale(.8) translate(-256 -276)">
+    <path id="foot" d="M243 265C248 264 251 268 251 273L252 285C252 289 248 289 247 286C246 290 241 290 241 286C239 288 236 286 237 282L239 270Q240 266 243 265Z"/>
+    <use href="#foot" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="head">
+    <path d="M236 180C236 167 245 159 257 159C269 159 276 168 276 178C276 187 274 193 276 202C270 211 262 206 256 213C250 206 242 211 236 202C238 194 236 188 236 180Z" fill="url(#gHead)"/>
+  </g>
+  <g id="eye-patch" transform="translate(256 179) rotate(-20)">
+    <path d="M-7 -1C-3 -9 8 -11 13 -5C12 3 3 5 -7 -1Z" fill="#1f1a17"/><circle cx="4.500" cy="-5" r="1.800" fill="#efe6d8"/>
+  </g>
+  <g id="bill" transform="translate(256 179) rotate(-20)">
+    <path d="M18 -8C27 -9 34 -4 33 8C29 4 25 4 18 5Z" fill="#1f1a17"/>
+  </g>
+  <g id="cere" transform="translate(256 179) rotate(-20)">
+    <path d="M16 -9Q21 -10 23 -8Q21 -2 23 4.500Q19 7 15 6Q18 -2 16 -9Z" fill="url(#gYellow)"/>
+  </g>
+</svg>

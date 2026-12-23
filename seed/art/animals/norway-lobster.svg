@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#FFC09C"/><stop offset="0.5" stop-color="#FA9E73"/><stop offset="1" stop-color="#EE855A"/>
+  </linearGradient>
+  <linearGradient id="claw" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FCA67C"/><stop offset="1" stop-color="#E9774C"/>
+  </linearGradient>
+  <path id="pincer" d="M-8 2C-13 -12 -15 -30 -14 -52C-13 -80 -12 -108 -8 -126Q-5 -139 1 -139Q5 -138 3 -128L1 -116L4 -126Q9 -134 11 -124C14 -104 14 -80 14 -54C15 -30 13 -10 8 2Q0 8 -8 2Z"/>
+  <clipPath id="pc"><use href="#pincer"/></clipPath>
+</defs>
+
+<g id="antennae" fill="none" stroke="#E0704A" stroke-width="12" stroke-linecap="round">
+  <path d="M244 222C214 176 150 152 100 176C48 202 32 270 38 330C42 380 58 424 84 458"/>
+  <path d="M268 222C298 176 362 152 412 176C464 202 480 270 474 330C470 380 454 424 428 458"/>
+</g>
+
+<g id="walking-legs" fill="none" stroke="#F49C74" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M236 262L188 254L146 222"/>
+  <path d="M236 280L180 286L126 272"/>
+  <path d="M236 296L184 316L134 330"/>
+  <path d="M238 310L198 346L164 384"/>
+  <path d="M276 262L324 254L366 222"/>
+  <path d="M276 280L332 286L386 272"/>
+  <path d="M276 296L328 316L378 330"/>
+  <path d="M274 310L314 346L348 384"/>
+</g>
+
+<g id="tail-fan">
+  <path d="M244 428C226 434 208 450 206 470Q212 484 228 478C236 462 245 446 252 434Z" fill="#D9623B"/>
+  <path d="M268 428C286 434 304 450 306 470Q300 484 284 478C276 462 267 446 260 434Z" fill="#C9552F"/>
+  <path d="M248 430C236 444 222 466 224 484Q236 496 250 488C254 470 256 448 258 432Z" fill="#FFC4A4"/>
+  <path d="M264 430C276 444 290 466 288 484Q276 496 262 488C258 470 256 448 254 432Z" fill="#F9B08C"/>
+  <path d="M243 428L269 428C268 452 268 474 265 488Q256 498 247 488C244 474 244 452 243 428Z" fill="#E8774B"/>
+</g>
+
+<g id="abdomen">
+  <path d="M229 388Q256 378 283 388L279 416Q279 432 268 434L244 434Q233 432 233 416Z" fill="url(#body)"/>
+  <path d="M228 370Q256 360 284 370L281 395Q256 408 231 395Z" fill="url(#body)"/>
+  <path d="M227 350Q256 340 285 350L283 376Q256 389 229 376Z" fill="url(#body)"/>
+  <path d="M229 434Q256 420 283 434" fill="none"/>
+</g>
+
+<g id="abdomen-bands">
+  <!-- six segments, drawn rear to front so each overlaps the next -->
+  <g fill="url(#body)">
+    <path d="M234 408Q256 402 278 408L275 429Q256 440 237 429Z"/>
+  </g>
+  <path d="M236 423Q256 434 276 423L275 429Q256 440 237 429Z" fill="#D9623B"/>
+  <g>
+    <path d="M231 389Q256 382 281 389L279 409Q256 422 233 409Z" fill="url(#body)"/>
+    <path d="M232 402Q256 415 280 402L279 410Q256 424 233 410Z" fill="#D9623B"/>
+    <path d="M233 410Q256 424 279 410L279 414Q256 429 233 414Z" fill="#FFDCC8"/>
+    <path d="M229 370Q256 362 283 370L281 390Q256 403 231 390Z" fill="url(#body)"/>
+    <path d="M230 382Q256 395 282 382L281 391Q256 405 231 391Z" fill="#D9623B"/>
+    <path d="M231 391Q256 405 281 391L281 395Q256 410 231 395Z" fill="#FFDCC8"/>
+    <path d="M228 351Q256 343 284 351L283 371Q256 384 229 371Z" fill="url(#body)"/>
+    <path d="M228 363Q256 376 284 363L283 372Q256 386 229 372Z" fill="#D9623B"/>
+    <path d="M229 372Q256 386 283 372L283 376Q256 391 229 376Z" fill="#FFDCC8"/>
+    <path d="M227 332Q256 324 285 332L284 352Q256 365 228 352Z" fill="url(#body)"/>
+    <path d="M227 344Q256 357 285 344L284 353Q256 367 228 353Z" fill="#D9623B"/>
+    <path d="M228 353Q256 367 284 353L284 357Q256 372 228 357Z" fill="#FFDCC8"/>
+    <path d="M228 308L284 308L285 333Q256 346 227 333Z" fill="url(#body)"/>
+    <path d="M227 325Q256 338 285 325L285 334Q256 348 227 334Z" fill="#D9623B"/>
+    <path d="M227 334Q256 348 285 334L285 338Q256 353 227 338Z" fill="#FFDCC8"/>
+  </g>
+</g>
+
+<g id="claw-arms" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M236 254L213 208" stroke="#EE845A" stroke-width="17"/>
+  <path d="M213 208L201 158" stroke="#F8996F" stroke-width="21"/>
+  <path d="M276 254L299 208" stroke="#E5764B" stroke-width="17"/>
+  <path d="M299 208L311 158" stroke="#EE845A" stroke-width="21"/>
+</g>
+
+<g id="pincers">
+  <g transform="translate(201 161) rotate(-6)">
+    <use href="#pincer" fill="url(#claw)"/>
+    <g clip-path="url(#pc)">
+      <path d="M-20 -88H20V-68H-20Z" fill="#D9623B"/>
+      <path d="M-20 -108H20V-88H-20Z" fill="#FFF1E6"/>
+      <path d="M-20 -145H20V-108H-20Z" fill="#FFD0B5"/>
+      <use href="#pincer" fill="none" stroke="#F09A72" stroke-width="6"/>
+    </g>
+  </g>
+  <g transform="translate(311 161) rotate(6) scale(-1 1)">
+    <use href="#pincer" fill="url(#claw)"/>
+    <g clip-path="url(#pc)">
+      <path d="M-20 -88H20V-68H-20Z" fill="#D9623B"/>
+      <path d="M-20 -108H20V-88H-20Z" fill="#FFF1E6"/>
+      <path d="M-20 -145H20V-108H-20Z" fill="#FFD0B5"/>
+      <use href="#pincer" fill="none" stroke="#F09A72" stroke-width="6"/>
+    </g>
+  </g>
+</g>
+
+<g id="claw-ridges" fill="#D9623B">
+  <g transform="translate(201 161) rotate(-6)">
+    <path d="M-6 -4Q-12 -40 -6 -76Q0 -44 1 -4Q-2 0 -6 -4Z"/>
+    <path d="M1 -74L4 -126L4 -74Z" stroke="#D9623B" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(311 161) rotate(6) scale(-1 1)">
+    <path d="M-6 -4Q-12 -40 -6 -76Q0 -44 1 -4Q-2 0 -6 -4Z"/>
+    <path d="M1 -74L4 -126L4 -74Z" stroke="#D9623B" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+</g>
+
+<g id="carapace">
+  <path d="M256 210C272 210 282 222 284 240C288 268 288 296 285 320Q272 331 256 328Q240 331 227 320C224 296 224 268 228 240C230 222 240 210 256 210Z" fill="url(#body)"/>
+</g>
+
+<g id="carapace-markings">
+  <path d="M229 270Q242 274 256 292Q270 274 283 270L284 281Q270 286 256 304Q242 286 228 281Z" fill="#D9623B"/>
+  <path d="M256 242Q262 262 256 284Q250 262 256 242Z" fill="#FFDCC8"/>
+  <path d="M228 312Q256 326 284 312L285 320Q272 331 256 328Q240 331 227 320Z" fill="#F2956B"/>
+  <ellipse cx="240" cy="253" rx="7" ry="13" fill="#FFD0B5" opacity="0.8"/>
+</g>
+
+<g id="rostrum">
+  <path d="M256 182C260 200 264 220 265 240Q256 252 247 240C248 220 252 200 256 182Z" fill="#D9623B"/>
+</g>
+
+<g id="eyes">
+  <path id="eyeL" d="M237 214C247 217 248 227 244 232C242 236 244 240 241 244C233 251 219 244 219 231C219 219 228 211 237 214Z" fill="#1E1719"/>
+  <path d="M275 214C265 217 264 227 268 232C270 236 268 240 271 244C279 251 293 244 293 231C293 219 284 211 275 214Z" fill="#1E1719"/>
+  <circle cx="228" cy="224" r="4.5" fill="#FFF1E6"/>
+  <circle cx="279" cy="224" r="4.5" fill="#FFF1E6"/>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="470" y2="480">
+      <stop offset="0" stop-color="#232C41"/>
+      <stop offset="1" stop-color="#1B2230"/>
+    </linearGradient>
+    <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="470" y2="480">
+      <stop offset="0" stop-color="#F6F5EF"/>
+      <stop offset="1" stop-color="#EBE9DE"/>
+    </linearGradient>
+    <radialGradient id="sheenFade" gradientUnits="userSpaceOnUse" cx="490" cy="417" r="170">
+      <stop offset="0.5" stop-color="#4A5D7E" stop-opacity="0"/>
+      <stop offset="0.95" stop-color="#4A5D7E"/>
+    </radialGradient>
+    <radialGradient id="headGlow" gradientUnits="userSpaceOnUse" cx="78" cy="86" r="34" gradientTransform="translate(0 47) scale(1 .45)">
+      <stop offset="0" stop-color="#4A5D7E" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#4A5D7E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="edgeFade" gradientUnits="userSpaceOnUse" cx="100" cy="120" r="125">
+      <stop offset="0.2" stop-color="#10151F" stop-opacity="0"/>
+      <stop offset="1" stop-color="#10151F"/>
+    </radialGradient>
+    <path id="spine" fill="none" d="M104.6,107 A150,150 0 0 0 168,93 A310,310 0 0 1 379.2,74.5 A94,94 0 0 1 445.7,189.6 A94,94 0 0 1 330.5,256.1 A360,360 0 0 0 114.2,265.5 A94,94 0 0 0 170.7,444.6 A310,310 0 0 1 291.9,436.8"/>
+    <path id="tailShape" d="M280.8,466.6 L289,405.2 L296,406.1 C320,409.3 344,418.6 365.6,429.2 C383.6,438 405.5,442.5 425.5,440.5 C448,437.5 471,429.5 490,417.1 C481,440 456,463 433,471.5 C414.4,478.5 367.8,481 348.4,476.2 C325,470.4 311.6,470.7 287.8,467.5 Z"/>
+    <g id="bandMarks">
+      <use href="#spine" stroke-width="47" stroke-dasharray="0 190 14 42 14 69 14 42 14 69 14 42 14 69 14 42 14 69 14 42 14 69 14 42 14 69 14 42 14 69 14 2000"/>
+      <path stroke="none" d="M308.2,415.6 L322.8,419.5 L313.1,463.3 L300.2,461.8 Z M385.9,445 L398,447.5 L398,472.5 L382.7,473.5 Z M437,445 L449.4,441.6 L455.2,452.4 L442.3,460 Z"/>
+    </g>
+    <mask id="underBands" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#fff"/>
+      <use href="#bandMarks" stroke="#000" fill="#000"/>
+    </mask>
+    <mask id="underside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <use href="#spine" stroke="#fff" stroke-width="62"/>
+      <use href="#tailShape" fill="#fff"/>
+      <g transform="translate(-3 -6)">
+        <use href="#spine" stroke="#000" stroke-width="62"/>
+        <use href="#tailShape" fill="#000"/>
+      </g>
+    </mask>
+  </defs>
+
+  <g id="shadow"/>
+  <g id="tail">
+    <use href="#tailShape" fill="url(#skin)"/>
+  </g>
+  <g id="body">
+    <use href="#spine" stroke="url(#skin)" stroke-width="62"/>
+  </g>
+  <g id="belly-edge">
+    <rect width="512" height="512" fill="url(#edgeFade)" mask="url(#underside)"/>
+  </g>
+  <g id="bands">
+    <use href="#bandMarks" stroke="url(#white)" fill="url(#white)"/>
+  </g>
+  <!-- the mask lets the sheen pass beneath the bands -->
+  <g id="body-sheen" mask="url(#underBands)">
+    <path transform="translate(-7 -11)" fill="none" stroke="url(#sheenFade)" stroke-width="7.7" stroke-linecap="round" d="M130.6,104.7 A150,150 0 0 0 168,93 A310,310 0 0 1 379.2,74.5 A94,94 0 0 1 445.7,189.6 A94,94 0 0 1 330.5,256.1 A360,360 0 0 0 114.2,265.5 A94,94 0 0 0 170.7,444.6 A310,310 0 0 1 357,452.7 A120,120 0 0 0 429.1,455.8"/>
+  </g>
+  <g id="head">
+    <path fill="url(#skin)" d="M116,76 C96,73 78,73 62,77 C38,83 23,94 23,109 C23,126 40,137 62,139.5 C80,141 98,140 116,138 Z"/>
+    <ellipse cx="78" cy="86" rx="34" ry="12" fill="url(#headGlow)"/>
+  </g>
+  <g id="lip">
+    <path fill="#E6E1D0" d="M31,118 C39,126 51,130.5 65,132 C76,133 88,133 98,132 C104,131 104,123.5 98,122.8 C88,123.2 77,123 67,122 C55,120.8 45,117 37,111 C32,109 28,113.5 31,118 Z"/>
+  </g>
+  <g id="eye">
+    <circle cx="66" cy="97" r="12" fill="#E6E1D0"/>
+    <circle cx="66" cy="97" r="9" fill="#05070A"/>
+  </g>
+  <g id="eye-glint">
+    <circle cx="63" cy="93.5" r="3.2" fill="#FFFFFF"/>
+  </g>
+</svg>

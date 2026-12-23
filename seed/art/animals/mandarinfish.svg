@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="150" y1="195" x2="175" y2="320"><stop offset="0" stop-color="#FFB45C"/><stop offset=".55" stop-color="#FB9234"/><stop offset="1" stop-color="#F27A1A"/></linearGradient>
+<linearGradient id="gHead" gradientUnits="userSpaceOnUse" x1="50" y1="200" x2="110" y2="310"><stop offset="0" stop-color="#FFC274"/><stop offset="1" stop-color="#FF9A3C"/></linearGradient>
+<linearGradient id="gFin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB050"/><stop offset="1" stop-color="#F27A1A"/></linearGradient>
+<linearGradient id="gFar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE8A34"/><stop offset="1" stop-color="#D9641A"/></linearGradient>
+<linearGradient id="gCheek" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EE74"/><stop offset="1" stop-color="#C9D63A"/></linearGradient>
+<linearGradient id="gEdge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C9EFF"/><stop offset="1" stop-color="#2380F5"/></linearGradient>
+<linearGradient id="gFade" gradientUnits="userSpaceOnUse" x1="368" y1="0" x2="400" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="mBody" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#gFade)"/></mask>
+<path id="pTail" d="M356 240C388 240 412 212 446 208C476 206 492 232 492 262C492 292 476 318 446 316C412 312 388 284 356 284Z"/>
+<path id="pD2" d="M232 222C232 184 244 158 270 156C308 154 354 176 374 204C382 218 372 234 352 246Z"/>
+<path id="pD1" d="M104 214C108 172 128 126 170 107C196 96 224 103 221 122C217 142 198 158 199 180C200 196 208 205 222 210L200 226Z"/>
+<path id="pAnal" d="M248 296C258 328 288 346 324 340C350 336 370 318 364 300L354 278Z"/>
+<path id="pFar" d="M80 290C62 312 30 326 28 350C28 374 64 388 100 376L124 296Z"/>
+<path id="pBody" d="M22 268C22 238 50 212 92 204C130 198 165 199 200 205C270 216 330 238 388 240C404 246 404 278 388 284C330 286 270 304 200 312C150 317 90 317 60 306C36 298 22 288 22 268Z"/>
+<path id="pHead" d="M0 180H112C138 220 142 280 116 330H0Z"/>
+<path id="pPel" d="M102 294C88 324 62 350 70 378C82 404 130 414 168 400C206 386 224 354 212 336C196 320 164 314 148 294C134 284 112 284 102 294Z"/>
+<path id="pPec" d="M118 264C138 254 154 236 172 238C192 246 194 282 174 294C156 298 138 284 118 276Z"/>
+<path id="pBands" d="M150 190C144 214 172 220 170 244C168 268 148 284 158 322M200 194C190 214 217 226 213 248C209 268 192 270 198 286M262 202C270 222 246 230 256 250C266 270 238 282 246 318M314 212C322 228 296 236 302 254C308 274 292 286 298 310M341 252C350 242 360 272 380 262"/>
+<clipPath id="cTail"><use href="#pTail"/></clipPath>
+<clipPath id="cD2"><use href="#pD2"/></clipPath>
+<clipPath id="cD1"><use href="#pD1"/></clipPath>
+<clipPath id="cAnal"><use href="#pAnal"/></clipPath>
+<clipPath id="cFar"><use href="#pFar"/></clipPath>
+<clipPath id="cBody"><use href="#pBody"/></clipPath>
+<clipPath id="cPel"><use href="#pPel"/></clipPath>
+<clipPath id="cPec"><use href="#pPec"/></clipPath>
+</defs>
+<g id="tail-fin" clip-path="url(#cTail)" fill="none" stroke-linecap="round">
+<use href="#pTail" fill="#F07A20"/>
+<path d="M380 254Q420 244 458 218M384 260Q430 256 490 247M384 266Q430 270 490 279M380 272Q420 282 458 308" stroke="#FFC070" stroke-width="12"/>
+<path d="M392 236C412 222 424 210 446 208C476 206 492 232 492 262C492 292 476 318 446 316C424 314 412 302 392 288" stroke="url(#gEdge)" stroke-width="28"/>
+</g>
+<g id="second-dorsal-fin" clip-path="url(#cD2)" fill="none">
+<use href="#pD2" fill="url(#gFin)"/>
+<path d="M262 216L276 160M292 222L314 166M322 232L350 184" stroke="#FFD08C" stroke-width="12"/>
+<path d="M232 222C232 184 244 158 270 156C308 154 354 176 374 204C382 218 372 234 352 246" stroke="url(#gEdge)" stroke-width="26"/>
+</g>
+<g id="first-dorsal-fin" clip-path="url(#cD1)" fill="none">
+<use href="#pD1" fill="url(#gFin)"/>
+<path d="M134 212Q142 158 178 118M164 214Q164 160 204 122" stroke="#FFD08C" stroke-width="11"/>
+<path d="M112 170C130 154 142 178 158 164C172 152 182 166 204 158" stroke="#1467D8" stroke-width="14"/>
+<path d="M104 214C108 172 128 126 170 107C196 96 224 103 221 122C217 142 198 158 199 180C200 196 208 205 222 210" stroke="url(#gEdge)" stroke-width="25"/>
+</g>
+<g id="anal-fin" clip-path="url(#cAnal)" fill="none">
+<use href="#pAnal" fill="url(#gFin)"/>
+<path d="M248 296C258 328 288 346 324 340C350 336 370 318 364 300L354 278" stroke="url(#gEdge)" stroke-width="28"/>
+</g>
+<g id="far-pelvic-fin" clip-path="url(#cFar)" fill="none">
+<use href="#pFar" fill="url(#gFar)"/>
+<path d="M92 300L52 346M104 304L80 366" stroke="#F9A850" stroke-width="10"/>
+<path d="M80 290C62 312 30 326 28 350C28 374 64 388 100 376" stroke="#2273DC" stroke-width="26"/>
+</g>
+<g id="body"><use href="#pBody" fill="url(#gBody)" mask="url(#mBody)"/></g>
+<g id="body-bands" clip-path="url(#cBody)" fill="none" stroke-linecap="round">
+<use href="#pBands" stroke="#0D2A6B" stroke-width="23"/>
+<use href="#pBands" stroke="#1467D8" stroke-width="17"/>
+<use href="#pBands" stroke="#12A594" stroke-width="8"/>
+</g>
+<g id="head" clip-path="url(#cBody)"><use href="#pHead" fill="url(#gHead)"/></g>
+<g id="face-markings" clip-path="url(#cBody)" fill="none" stroke-linecap="round">
+<path d="M10 276C44 270 80 250 132 252C138 280 130 306 114 330H10Z" fill="url(#gCheek)"/>
+<path d="M60 268C70 261 82 273 96 263M60 294C72 287 84 300 100 291" stroke="#1467D8" stroke-width="13"/>
+</g>
+<g id="mouth"><path d="M27 283C33 281 40 282 46 287" fill="none" stroke="#0D2A6B" stroke-width="7" stroke-linecap="round"/></g>
+<g id="eye"><circle cx="79" cy="216" r="21.5" fill="#E2461F"/><circle cx="79" cy="216" r="17" fill="#FFF0C4"/><circle cx="79" cy="216" r="12.5" fill="#0B1838"/><circle cx="74" cy="211" r="3" fill="#FFF6DC"/></g>
+<g id="pectoral-fin" transform="translate(2 40) scale(.85)" clip-path="url(#cPec)" fill="none">
+<use href="#pPec" fill="#FFC87C"/>
+<path d="M122 270L190 266" stroke="#F27A1A" stroke-width="8"/>
+<path d="M118 264C138 254 154 236 172 238C192 246 194 282 174 294C156 298 138 284 118 276" stroke="url(#gEdge)" stroke-width="18"/>
+</g>
+<g id="near-pelvic-fin" clip-path="url(#cPel)" fill="none">
+<use href="#pPel" fill="url(#gFin)"/>
+<path d="M118 304L94 384M126 306L138 396M136 304L184 376" stroke="#FFC67C" stroke-width="12"/>
+<path d="M88 346C104 332 112 354 130 344C146 334 154 346 172 326" stroke="#1467D8" stroke-width="15"/>
+<path d="M100 298C88 324 62 350 70 378C82 404 130 414 168 400C206 386 224 354 212 336C200 324 178 318 162 308" stroke="url(#gEdge)" stroke-width="28"/>
+</g>
+</svg>

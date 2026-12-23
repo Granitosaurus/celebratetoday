@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="rk" cx=".3" cy=".25" r=".85"><stop offset="0" stop-color="#8d899a"/><stop offset=".55" stop-color="#66636f"/><stop offset="1" stop-color="#4a4852"/></radialGradient>
+ <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="450" y2="450"><stop offset="0" stop-color="#ffac68"/><stop offset=".5" stop-color="#ff8a48"/><stop offset="1" stop-color="#f26a34"/></linearGradient>
+ <radialGradient id="cp" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#f4603a"/><stop offset=".55" stop-color="#d9381e"/><stop offset="1" stop-color="#ae2618"/></radialGradient>
+ <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2f0fc"/><stop offset="1" stop-color="#62c0e4"/></linearGradient>
+ <radialGradient id="cl" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#ff7a78"/><stop offset="1" stop-color="#cc2f42"/></radialGradient>
+</defs>
+<g id="lava-rock">
+ <path fill="url(#rk)" d="M150 150C180 122 215 140 255 128C300 115 345 130 370 165C405 185 392 225 412 265C432 310 398 345 402 390C405 440 360 448 335 470C300 496 268 470 230 480C185 492 165 455 130 440C95 420 118 380 100 345C80 305 108 275 105 235C102 190 125 170 150 150Z"/>
+</g>
+<g id="legs-back" fill="url(#lg)">
+ <g id="bk">
+  <path d="M288 198C310 150 340 103 370 94C394 90 408 112 399 130C381 163 348 202 316 224Z"/>
+  <path d="M368 96C396 82 411 58 418 26C432 62 428 102 398 132Z"/>
+  <path d="M306 214C332 178 378 149 408 150C434 153 440 182 421 195C391 215 357 235 325 248Z"/>
+  <path d="M404 151C442 145 469 128 491 101C486 144 464 180 420 196Z"/>
+ </g>
+ <use href="#bk" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="legs-front" fill="url(#lg)">
+ <g id="fr">
+  <path d="M316 233C350 222 396 229 427 238C453 249 448 283 421 284C386 283 350 279 314 275Z"/>
+  <path d="M424 238C468 248 490 286 491 342C473 308 450 290 418 283Z"/>
+  <path d="M322 260C356 278 391 308 408 336C419 363 392 383 373 368C349 347 320 318 294 296Z"/>
+  <path d="M407 334C429 370 430 416 409 466C408 422 395 392 373 367Z"/>
+ </g>
+ <use href="#fr" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="leg-spots" fill="#ffe4b4">
+ <g id="ls">
+  <path d="M342 163L362 134" stroke="#ffe4b4" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="383" cy="115" r="10"/>
+  <path d="M365 196L388 182" stroke="#ffe4b4" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="413" cy="172" r="11"/>
+  <circle cx="374" cy="253" r="11"/>
+  <path d="M400 259L421 263" stroke="#ffe4b4" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <path d="M349 299L368 316" stroke="#ffe4b4" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <circle cx="389" cy="347" r="11"/>
+ </g>
+ <use href="#ls" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="underside-blue">
+ <path fill="url(#bl)" d="M180 260C180 240 332 240 332 260C336 302 314 345 256 347C198 345 176 302 180 260Z"/>
+</g>
+<g id="carapace" transform="translate(256 0) scale(.89 1) translate(-256 0)">
+<path fill="#7c1c18" d="M256 159C314 159 355 192 353 234C351 272 328 307 302 313C285 318 272 304 256 304C240 304 227 318 210 313C184 307 161 272 159 234C157 192 198 159 256 159Z"/>
+ <path fill="url(#cp)" d="M256 167C309 167 345 196 343 232C341 265 322 297 300 303C285 308 272 295 256 295C240 295 227 308 212 303C190 297 171 265 169 232C167 196 203 167 256 167Z"/>
+</g>
+<g id="carapace-spots" transform="translate(256 0) scale(.89 1) translate(-256 0)" fill="#ffe4b4" stroke="#ffe4b4" stroke-linecap="round">
+ <path fill="none" stroke-width="14" d="M218 192L234 183M282 186L295 196M189 239L197 255M322 236L315 253M240 218L250 236M279 262L294 265"/>
+ <g stroke="none"><circle cx="260" cy="185" r="9"/><circle cx="199" cy="213" r="11"/><circle cx="314" cy="212" r="10"/><circle cx="276" cy="220" r="9"/><circle cx="221" cy="262" r="10"/><circle cx="257" cy="272" r="8"/></g>
+</g>
+<g id="face">
+ <path fill="url(#bl)" d="M220 291C238 282 248 291 256 291C264 291 274 282 292 291C302 314 286 342 256 342C226 342 210 314 220 291Z"/>
+</g>
+<g id="claws">
+ <g id="cw">
+  <path fill="none" stroke="#d93c45" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" d="M205 299L191 344L212 366"/>
+  <g transform="translate(225 366) scale(.85) translate(-225 -366)">
+   <path fill="url(#cl)" d="M197 362C198 342 225 339 240 350C254 358 257 370 250 374L232 370L248 381C242 392 215 392 204 383C198 378 196 371 197 362Z"/>
+   <path fill="#ffe4b4" d="M240 350C254 358 257 370 250 374L235 370ZM238 374L248 381C245 386 240 388 234 389Z"/>
+  </g>
+ </g>
+ <use href="#cw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="eyes">
+ <g id="ey">
+  <path stroke="#d9381e" stroke-width="18" stroke-linecap="round" d="M219 292L215 307"/>
+  <ellipse cx="214" cy="310" rx="17" ry="16" fill="#3a1830"/>
+  <circle cx="209" cy="304" r="5" fill="#fff"/>
+ </g>
+ <use href="#ey" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+</svg>

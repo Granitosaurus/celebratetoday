@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gLog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B58E68"/><stop offset=".5" stop-color="#A9835D"/><stop offset="1" stop-color="#80603F"/></linearGradient>
+<linearGradient id="gSnow" gradientUnits="userSpaceOnUse" x1="0" y1="354" x2="0" y2="412"><stop offset="0" stop-color="#EAF2F8"/><stop offset=".45" stop-color="#DCE8F1"/><stop offset="1" stop-color="#B4C8D8"/></linearGradient>
+<linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="425" y1="225" x2="400" y2="305"><stop offset="0" stop-color="#4A3022"/><stop offset=".45" stop-color="#2F1E16"/><stop offset="1" stop-color="#21140F"/></linearGradient>
+<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="215" y1="185" x2="240" y2="308"><stop offset="0" stop-color="#84583B"/><stop offset=".5" stop-color="#62402B"/><stop offset="1" stop-color="#4A2F20"/></linearGradient>
+<linearGradient id="gLeg" gradientUnits="userSpaceOnUse" x1="0" y1="236" x2="0" y2="366"><stop offset="0" stop-color="#2B1B14" stop-opacity="0"/><stop offset=".25" stop-color="#2B1B14" stop-opacity=".3"/><stop offset=".55" stop-color="#2B1B14"/><stop offset="1" stop-color="#2B1B14"/></linearGradient>
+<radialGradient id="gThroat"><stop offset="0" stop-color="#F0D3AE"/><stop offset=".5" stop-color="#E8C69D" stop-opacity=".97"/><stop offset=".75" stop-color="#D9B48A" stop-opacity=".55"/><stop offset="1" stop-color="#D9B48A" stop-opacity="0"/></radialGradient>
+<radialGradient id="gHead" gradientUnits="userSpaceOnUse" cx="64" cy="166" r="78"><stop offset="0" stop-color="#D0A87C"/><stop offset=".3" stop-color="#C39A6F"/><stop offset=".52" stop-color="#A67E58"/><stop offset=".68" stop-color="#906A4A" stop-opacity=".9"/><stop offset="1" stop-color="#7A5A42" stop-opacity="0"/></radialGradient>
+<linearGradient id="gEar" gradientUnits="userSpaceOnUse" x1="0" y1="120" x2="0" y2="154"><stop offset="0" stop-color="#4A2F20"/><stop offset=".5" stop-color="#5F402C"/><stop offset="1" stop-color="#A67E58"/></linearGradient>
+<linearGradient id="gRim" gradientUnits="userSpaceOnUse" x1="0" y1="112" x2="0" y2="152"><stop offset="0" stop-color="#EBCBA4"/><stop offset=".6" stop-color="#D9B48A"/><stop offset="1" stop-color="#B08A62" stop-opacity="0"/></linearGradient>
+<clipPath id="cBody"><path d="M84 142L160 160L190 199V290H124L118 264C112 244 100 226 88 206Z"/></clipPath>
+</defs>
+<g id="log">
+<path d="M66 374H446C468 374 480 390 480 409S468 444 446 444H66Z" fill="url(#gLog)"/>
+<ellipse cx="66" cy="409" rx="26" ry="35" fill="#D6B58D"/>
+<ellipse cx="66" cy="411" rx="13" ry="19" fill="#94704F"/>
+</g>
+<g id="snow">
+<path d="M38 384C36 364 56 356 82 357C150 352 200 358 256 356S390 353 440 357C468 358 484 370 481 386C478 400 458 400 446 394C430 386 418 392 408 402C396 413 376 411 366 400C354 388 332 390 314 395C290 401 272 390 250 392C230 394 226 413 204 412C184 411 182 394 162 392C138 390 124 402 104 399C92 397 86 390 74 392C58 398 40 398 38 384Z" fill="url(#gSnow)"/>
+</g>
+<g id="tail">
+<path d="M335 214C376 213 422 226 455 246Q466 248 472 256Q483 261 485 270Q493 278 488 287Q487 298 476 299Q467 307 455 302Q445 305 434 299C402 291 368 278 338 266Z" fill="url(#gTail)"/>
+</g>
+<g id="far-legs" fill="#2B1B14">
+<path d="M122 240C119 275 126 300 124 336C116 341 103 346 103 356C103 364 112 366 122 366H140C149 366 152 360 151 350C151 325 160 305 172 280L170 240Z"/>
+<path d="M264 262C260 292 270 312 266 336C256 341 243 346 243 356C243 364 252 366 262 366H284C293 366 296 360 296 350C298 328 314 312 324 290L320 258Z"/>
+</g>
+<g id="body">
+<path d="M84 142C102 128 128 138 146 160C158 176 170 193 194 197C216 197 238 191 266 191C312 191 350 208 366 238C380 262 381 296 356 302C330 306 300 294 262 295C230 296 206 304 176 304C146 304 124 290 118 264C112 244 100 226 88 206Z" fill="url(#gBody)"/>
+</g>
+<g id="near-legs">
+<path d="M176 236C168 262 188 296 187 336C179 341 168 346 168 356C168 364 176 366 185 366H210C219 366 222 360 221 350C220 322 234 292 236 262C236 236 196 220 176 236Z" fill="url(#gLeg)"/>
+<path d="M304 240C290 268 314 296 332 312C340 320 340 328 338 336C329 341 316 346 316 356C316 364 325 366 335 366H362C371 366 374 360 373 350C371 336 370 324 372 308C376 288 376 262 364 240C350 220 316 220 304 240Z" fill="url(#gLeg)"/>
+</g>
+<g id="throat-patch">
+<g clip-path="url(#cBody)"><ellipse cx="119" cy="219" rx="27" ry="36" transform="rotate(-24 119 219)" fill="url(#gThroat)"/></g>
+</g>
+<g id="head">
+<path d="M22 184C23 175 32 171 41 166C52 150 66 134 88 134C112 130 132 143 144 166C152 190 138 210 118 212C98 215 84 211 70 208C56 208 42 209 33 204C25 200 21 193 22 184Z" fill="url(#gHead)"/>
+</g>
+<g id="ears">
+<path d="M50 151C46 128 53 112 67 112C82 112 89 127 87 149C78 155 60 156 50 151Z" fill="url(#gRim)"/>
+<path d="M60 153C57 134 60 122 68 122C76 122 80 134 79 152C73 156 65 156 60 153Z" fill="url(#gEar)"/>
+<path d="M93 151C90 127 97 111 113 111C130 111 138 127 135 153C124 158 104 158 93 151Z" fill="url(#gRim)"/>
+<path d="M102 154C99 134 104 121 114 121C124 121 129 135 126 154C119 158 109 158 102 154Z" fill="url(#gEar)"/>
+</g>
+<g id="eye">
+<circle cx="66" cy="173" r="12" fill="#120D0B"/>
+<circle cx="62.500" cy="170" r="3.300" fill="#F3E9DC"/>
+</g>
+<g id="nose">
+<path d="M21 184C20 175 29 170 37 172C43 175 40 186 33 190C27 193 22 190 21 184Z" fill="#120D0B"/>
+</g>
+</svg>

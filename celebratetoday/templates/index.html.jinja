@@ -2,6 +2,9 @@
 {% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name, cta_card with context %}
 {% set front = true %}
 {% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
+{# A shared `?date=` link previews as that day; the plain front page changes daily, so its preview doesn't name one. #}
+{% block og_title %}{% if scoped_key %}{{ label }} · {{ t('special days') }}{% else %}{{ t('Something worth celebrating, every day of the year') }}{% endif %}{% endblock %}
+{% block description %}{% if scoped_key and lead %}{{ ([lead] + stories) | map(attribute='name') | join(', ') | truncate(160) }}{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block main_class %}pb-6{% endblock %}
 
 {% block ears %}
@@ -33,7 +36,7 @@
       <span class="lbl">{{ t('Also today') }}</span>
       <ul class="briefs mt-2">
         {% for e in stories[:10] %}
-        <li class="flex gap-2 items-start">{{ emoji_img(e.shown_emoji or e.emoji, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
+        <li class="flex gap-2 items-start">{{ event_img(e, 'flat', 'emoji-flat mt-1') }}<a class="hl font-display text-lg leading-tight" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>
         {% endfor %}
       </ul>
       <a class="more lbl" rel="nofollow" href="/events?view=day&amp;day={{ today_key }}">{{ t('Everything on {date} →', date=label) }}</a>

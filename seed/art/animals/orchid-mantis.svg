@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gStem" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86B869"/><stop offset="1" stop-color="#5E8F4A"/>
+    </linearGradient>
+    <radialGradient id="gLobe" cx=".55" cy=".5" r=".58">
+      <stop offset="0" stop-color="#FBCBDB"/><stop offset=".55" stop-color="#F6B3CB"/><stop offset="1" stop-color="#E27FA6"/>
+    </radialGradient>
+    <radialGradient id="gLobeFar" cx=".55" cy=".5" r=".6">
+      <stop offset="0" stop-color="#F3A6C1"/><stop offset=".55" stop-color="#EB94B3"/><stop offset="1" stop-color="#D0628F"/>
+    </radialGradient>
+    <radialGradient id="gAbd" gradientUnits="userSpaceOnUse" cx="385" cy="190" r="106">
+      <stop offset="0" stop-color="#FEF6F8"/><stop offset=".5" stop-color="#FBEFF3"/><stop offset="1" stop-color="#EDA3BE"/>
+    </radialGradient>
+    <linearGradient id="gThorax" gradientUnits="userSpaceOnUse" x1="270" y1="150" x2="238" y2="250">
+      <stop offset="0" stop-color="#FBEFF3"/><stop offset=".45" stop-color="#F8DCE6"/><stop offset="1" stop-color="#E592B1"/>
+    </linearGradient>
+    <linearGradient id="gBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8BA858"/><stop offset="1" stop-color="#62803A"/>
+    </linearGradient>
+    <radialGradient id="gHead" gradientUnits="userSpaceOnUse" cx="178" cy="112" r="68">
+      <stop offset="0" stop-color="#FEF6F8"/><stop offset=".5" stop-color="#FBEAF0"/><stop offset="1" stop-color="#EB9DBA"/>
+    </radialGradient>
+    <linearGradient id="gEye" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8A5A78"/><stop offset="1" stop-color="#583450"/>
+    </linearGradient>
+    <linearGradient id="gArm" gradientUnits="userSpaceOnUse" x1="150" y1="195" x2="165" y2="290">
+      <stop offset="0" stop-color="#FBE6ED"/><stop offset=".5" stop-color="#F7C6D7"/><stop offset="1" stop-color="#E88FB0"/>
+    </linearGradient>
+    <linearGradient id="gArmFar" gradientUnits="userSpaceOnUse" x1="150" y1="195" x2="165" y2="290">
+      <stop offset="0" stop-color="#E88FB0"/><stop offset="1" stop-color="#CC5F8C"/>
+    </linearGradient>
+    <clipPath id="cAbd"><path d="M280 202C305 185 322 150 350 135C372 123 388 104 378 72C434 88 470 158 453 213C437 262 385 275 340 266C318 262 300 262 284 256Z"/></clipPath>
+    <clipPath id="cThorax"><path d="M212 140C232 128 252 138 270 158C284 174 298 190 306 206C314 232 306 258 284 259C262 259 240 240 224 216C212 198 200 178 202 160Z"/></clipPath>
+  </defs>
+
+  <g transform="translate(18 0)">
+  <g id="stem">
+    <path d="M100 456C180 447 330 447 418 454C438 457 438 484 418 487C330 492 180 492 100 487C80 484 80 459 100 456Z" fill="url(#gStem)"/>
+    <ellipse cx="420" cy="470.500" rx="9" ry="14" fill="#B5D398"/>
+  </g>
+
+  <g id="far-walking-legs" fill="none" stroke="#CF6792" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 242L196 323" stroke-width="17"/>
+    <path d="M296 240L368 301" stroke-width="17"/>
+    <path d="M110 371C112 400 126 430 146 458" stroke-width="13"/>
+    <path d="M454 344C450 385 428 425 402 458" stroke-width="13"/>
+  </g>
+  <g id="far-petal-lobes" fill="url(#gLobeFar)">
+    <path transform="translate(195 322) rotate(150)" d="M0 0C12-22 38-36 62-33C84-30 98-14 100 0C98 14 84 30 62 33C38 36 12 22 0 0Z"/>
+    <path transform="translate(365 299) rotate(27)" d="M0 0C12-22 38-36 62-33C84-30 98-14 100 0C98 14 84 30 62 33C38 36 12 22 0 0Z"/>
+  </g>
+
+  <g id="far-foreleg">
+    <path d="M232 204L86 273" fill="none" stroke="#CC5F8C" stroke-width="20" stroke-linecap="round"/>
+    <g transform="translate(-100 6) rotate(14 186 266)">
+      <path d="M124 214L108 227L132 229ZM133 232L118 246L142 247ZM143 250L130 264L154 264Z" fill="#A83E6E"/>
+      <path d="M122 196C88 200 88 234 104 260" fill="none" stroke="#CC5F8C" stroke-width="13" stroke-linecap="round"/>
+      <path d="M190 282C172 290 156 274 146 256C134 236 114 216 115 200C117 185 134 184 146 195C166 211 196 236 200 256C202 268 198 278 190 282Z" fill="url(#gArmFar)"/>
+    </g>
+  </g>
+
+  <g id="abdomen">
+    <path d="M280 202C305 185 322 150 350 135C372 123 388 104 378 72C434 88 470 158 453 213C437 262 385 275 340 266C318 262 300 262 284 256Z" fill="url(#gAbd)"/>
+  </g>
+  <g id="abdomen-stripes" clip-path="url(#cAbd)" fill="none" stroke="#DB6F9A" stroke-width="16">
+    <path d="M310 155Q350 208 334 276"/>
+    <path d="M343 125Q400 168 422 272"/>
+    <path d="M364 114Q424 128 468 192"/>
+    <path d="M376 92Q414 90 452 124"/>
+  </g>
+
+  <g id="thorax">
+    <path d="M212 140C232 128 252 138 270 158C284 174 298 190 306 206C314 232 306 258 284 259C262 259 240 240 224 216C212 198 200 178 202 160Z" fill="url(#gThorax)"/>
+  </g>
+  <g id="thorax-band" clip-path="url(#cThorax)">
+    <path d="M254 130L272 146Q252 186 220 214L200 196Q236 168 254 130Z" fill="url(#gBand)"/>
+  </g>
+
+  <g id="near-walking-legs" fill="none" stroke="#E07FA5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 246L268 312" stroke-width="18"/>
+    <path d="M290 244L313 308" stroke-width="18"/>
+    <path d="M251 406C246 424 244 440 246 460" stroke-width="13"/>
+    <path d="M361 388C362 412 354 438 340 460" stroke-width="13"/>
+  </g>
+  <g id="near-petal-lobes" fill="url(#gLobe)">
+    <path transform="translate(268 308) rotate(100)" d="M0 0C12-22 38-36 62-33C84-30 98-14 100 0C98 14 84 30 62 33C38 36 12 22 0 0Z"/>
+    <path transform="translate(312 304) rotate(60)" d="M0 0C12-22 38-36 62-33C84-30 98-14 100 0C98 14 84 30 62 33C38 36 12 22 0 0Z"/>
+  </g>
+
+  <g id="antennae" fill="none" stroke="#C65584" stroke-width="12" stroke-linecap="round">
+    <path d="M174 98C172 70 160 46 138 32"/>
+    <path d="M196 98C198 70 212 44 236 30"/>
+  </g>
+  <g id="head">
+    <path d="M150 84C170 88 200 88 222 84C242 90 238 118 224 136C210 154 198 175 181 175C164 175 154 154 144 134C132 112 132 90 150 84Z" fill="url(#gHead)"/>
+  </g>
+  <g id="eyes">
+    <path d="M136 72C156 78 166 98 156 122C138 120 126 96 136 72Z" fill="url(#gEye)"/>
+    <path d="M235 70C212 78 202 100 213 125C234 122 247 96 235 70Z" fill="url(#gEye)"/>
+    <ellipse cx="142" cy="89" rx="4.500" ry="7" transform="rotate(-18 142 89)" fill="#E3C3D6"/>
+    <ellipse cx="222" cy="90" rx="5" ry="8" transform="rotate(22 222 90)" fill="#E3C3D6"/>
+  </g>
+
+  <g id="near-foreleg">
+    <path d="M240 216L186 266" fill="none" stroke="#E892B2" stroke-width="26" stroke-linecap="round"/>
+    <g transform="rotate(14 186 266)">
+    <path d="M124 214L108 227L132 229ZM133 232L118 246L142 247ZM143 250L130 264L154 264Z" fill="#B84879"/>
+    <path d="M122 196C88 200 88 234 104 260" fill="none" stroke="#E58BAD" stroke-width="13" stroke-linecap="round"/>
+    <path d="M190 282C172 290 156 274 146 256C134 236 114 216 115 200C117 185 134 184 146 195C166 211 196 236 200 256C202 268 198 278 190 282Z" fill="url(#gArm)"/>
+    </g>
+  </g>
+  </g>
+</svg>

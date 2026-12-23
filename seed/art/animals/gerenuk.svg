@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="150" y1="170" x2="250" y2="320"><stop offset="0" stop-color="#F0BC82"/><stop offset="1" stop-color="#DB9F64"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="245" y1="62" x2="275" y2="104"><stop offset="0" stop-color="#E5A968"/><stop offset="1" stop-color="#C98748"/></linearGradient>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="120" y1="320" x2="175" y2="480"><stop offset="0" stop-color="#EDB67A"/><stop offset="1" stop-color="#D6965A"/></linearGradient>
+<linearGradient id="arm" gradientUnits="userSpaceOnUse" x1="215" y1="215" x2="300" y2="290"><stop offset="0" stop-color="#EBB479"/><stop offset="1" stop-color="#D6965A"/></linearGradient>
+<linearGradient id="far" gradientUnits="userSpaceOnUse" x1="170" y1="200" x2="200" y2="480"><stop offset="0" stop-color="#B97A47"/><stop offset="1" stop-color="#B07040"/></linearGradient>
+<linearGradient id="saddle" gradientUnits="userSpaceOnUse" x1="130" y1="200" x2="180" y2="340"><stop offset="0" stop-color="#A9643A"/><stop offset="1" stop-color="#8F5230"/></linearGradient>
+<linearGradient id="white" gradientUnits="userSpaceOnUse" x1="200" y1="270" x2="232" y2="284"><stop offset="0" stop-color="#FFF9EE"/><stop offset="1" stop-color="#CFB99E"/></linearGradient>
+<linearGradient id="horn" gradientUnits="userSpaceOnUse" x1="215" y1="20" x2="275" y2="70"><stop offset="0" stop-color="#4E4038"/><stop offset="1" stop-color="#352A25"/></linearGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="390" y1="90" x2="370" y2="130"><stop offset="0" stop-color="#A67E58"/><stop offset="1" stop-color="#80603F"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BBDD7C"/><stop offset="1" stop-color="#93C05A"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#98C75F"/><stop offset="1" stop-color="#78A84A"/></linearGradient>
+<clipPath id="body"><path d="M206 188C188 206 160 222 152 250C144 276 126 300 122 328C119 350 134 364 156 362C180 361 192 346 198 322C206 298 232 280 236 252C239 232 230 212 227 190Z"/></clipPath>
+<g id="spray"><path d="M0 0H62" stroke="#5F7F38" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="22" cy="-13" rx="14" ry="7" transform="rotate(-55 22 -13)"/><ellipse cx="22" cy="13" rx="14" ry="7" transform="rotate(55 22 13)"/>
+<ellipse cx="42" cy="-12" rx="14" ry="7" transform="rotate(-50 42 -12)"/><ellipse cx="42" cy="12" rx="14" ry="7" transform="rotate(50 42 12)"/>
+<ellipse cx="62" cy="-9" rx="12" ry="6.5" transform="rotate(-38 62 -9)"/><ellipse cx="62" cy="9" rx="12" ry="6.5" transform="rotate(38 62 9)"/></g>
+</defs>
+<g id="branch">
+<path d="M490 206C452 186 432 132 396 104C372 86 350 78 322 75C320 80 320 82 322 84C346 88 366 97 386 114C418 142 436 200 482 222C490 222 494 212 490 206Z" fill="url(#wood)"/>
+</g>
+<g id="leaves-back" fill="url(#lb)">
+<use xlink:href="#spray" href="#spray" transform="translate(362 90) rotate(-72) scale(.85)"/>
+<use xlink:href="#spray" href="#spray" transform="translate(402 112) rotate(-52)"/>
+<use xlink:href="#spray" href="#spray" transform="translate(430 150) rotate(-38) scale(.9)"/>
+<use xlink:href="#spray" href="#spray" transform="translate(436 170) rotate(105)"/>
+</g>
+<g id="tail">
+<path d="M134 316C110 324 101 350 102 392" fill="none" stroke="#A9643A" stroke-width="8" stroke-linecap="round"/>
+<path d="M98 380C92 394 93 408 101 420C110 409 112 394 106 380Z" fill="#231A17"/>
+</g>
+<g id="far-hind-leg">
+<path d="M156 340C162 372 176 394 178 412C179 424 176 430 177 438L186 476H198L190 436C190 412 200 376 199 322Z" fill="url(#far)"/>
+<path d="M185 473H199L208 490H185Z" fill="#231A17"/>
+</g>
+<g id="far-foreleg">
+<path d="M222 236C250 236 276 222 304 212C312 210 316 214 317 220L326 256L315 259L304 226C284 236 262 252 232 258Z" fill="url(#far)"/>
+<path d="M314 256L327 253L334 270L318 273Z" fill="#231A17"/>
+</g>
+<g id="torso">
+<path d="M206 188C188 206 160 222 152 250C144 276 126 300 122 328C119 350 134 364 156 362C180 361 192 346 198 322C206 298 232 280 236 252C239 232 230 212 227 190Z" fill="url(#coat)"/>
+</g>
+<g id="back-saddle" clip-path="url(#body)">
+<path d="M208 184C198 212 184 230 178 256C171 286 158 304 150 324C142 344 130 352 110 350L100 300L140 210Z" fill="url(#saddle)"/>
+</g>
+<g id="belly" clip-path="url(#body)">
+<path d="M244 240C222 256 214 268 202 282C188 298 184 320 176 344L190 366L250 300Z" fill="url(#white)"/>
+</g>
+<g id="near-hind-leg">
+<path d="M138 326C122 338 130 374 137 398C140 412 134 422 136 434L142 476H154L149 434C150 412 160 392 168 372C176 350 172 330 160 322C152 318 144 320 138 326Z" fill="url(#leg)"/>
+<path d="M141 473H155L164 490H141Z" fill="#231A17"/>
+</g>
+<g id="near-foreleg">
+<path d="M204 222C196 240 206 264 226 268C246 268 264 260 284 252L292 290L304 288L297 246C296 238 290 235 282 237C264 242 250 246 238 244C234 228 214 210 204 222Z" fill="url(#arm)"/>
+<path d="M291 287L305 285L312 302L294 305Z" fill="#231A17"/>
+</g>
+<g id="neck">
+<path d="M237 84C228 116 216 158 205 189C204 200 212 212 230 206C228 198 226 196 228 188C238 160 250 126 261 96Z" fill="url(#coat)"/>
+</g>
+<g id="head" transform="matrix(.82 0 0 .82 44.64 15.84)">
+<path d="M244 80C232 68 214 70 204 82C214 94 232 96 245 90Z" fill="#B97A47"/>
+<path d="M236 88C234 74 242 63 256 62C270 61 284 67 295 72C303 76 304 86 296 89C284 93 274 101 262 104C248 106 238 100 236 88Z" fill="url(#face)"/>
+<path d="M301 82C301 87 299 88 296 89C284 93 274 101 262 104C268 98 284 91 301 84Z" fill="#EBDAC2"/>
+<ellipse cx="265" cy="79" rx="13.5" ry="12" fill="#FFF8EC"/>
+<circle cx="265.500" cy="79" r="6.800" fill="#231A17"/><circle cx="263" cy="76.500" r="1.900" fill="#fff"/>
+<ellipse cx="298" cy="77" rx="4" ry="3" fill="#3F332D"/>
+</g>
+<g id="horns">
+<path d="M258 70C254 58 238 54 233 41C230 30 238 22 252 19C245 27 243 33 247 39C252 48 266 54 269 69Z" fill="url(#horn)"/>
+<path d="M234 74C230 61 212 55 207 41C204 30 212 22 226 19C219 27 217 33 221 39C226 48 241 55 244 70Z" fill="url(#horn)"/>
+<path d="M251 60.500L261 55M240 50.500L251 45.500M226 62L236 57M214 50.500L225 45.500" stroke="#A08A78" stroke-width="3.200" fill="none"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use xlink:href="#spray" href="#spray" transform="translate(345 83) rotate(178) scale(.78)"/>
+<use xlink:href="#spray" href="#spray" transform="translate(376 102) rotate(98) scale(.95)"/>
+</g>
+</svg>

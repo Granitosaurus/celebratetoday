@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c6da7c"/><stop offset="1" stop-color="#9cb45c"/></linearGradient>
+    <linearGradient id="gLeaf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9c264"/><stop offset="1" stop-color="#8fa653"/></linearGradient>
+    <linearGradient id="gStem" gradientUnits="userSpaceOnUse" x1="239" y1="0" x2="261" y2="0"><stop offset="0" stop-color="#cbdf86"/><stop offset="1" stop-color="#9cb45c"/></linearGradient>
+    <linearGradient id="gPlumeA" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6344"/><stop offset="1" stop-color="#b58a62"/></linearGradient>
+    <linearGradient id="gPlumeB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ad825b"/><stop offset="1" stop-color="#d9b187"/></linearGradient>
+    <linearGradient id="gTail" gradientUnits="userSpaceOnUse" x1="90" y1="395" x2="125" y2="430"><stop offset="0" stop-color="#93704b"/><stop offset="1" stop-color="#6b5138"/></linearGradient>
+    <linearGradient id="gBack" gradientUnits="userSpaceOnUse" x1="220" y1="215" x2="295" y2="290"><stop offset="0" stop-color="#e3bc88"/><stop offset="1" stop-color="#c99b66"/></linearGradient>
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="265" y1="265" x2="325" y2="325"><stop offset="0" stop-color="#f6e6c4"/><stop offset="1" stop-color="#e2c48f"/></linearGradient>
+    <linearGradient id="gRump" gradientUnits="userSpaceOnUse" x1="150" y1="300" x2="190" y2="350"><stop offset="0" stop-color="#e5a664"/><stop offset="1" stop-color="#d0914f"/></linearGradient>
+    <linearGradient id="gWing" gradientUnits="userSpaceOnUse" x1="235" y1="215" x2="290" y2="290"><stop offset="0" stop-color="#c29468"/><stop offset="1" stop-color="#a27a50"/></linearGradient>
+    <linearGradient id="gFlight" gradientUnits="userSpaceOnUse" x1="200" y1="290" x2="230" y2="335"><stop offset="0" stop-color="#7a5c3f"/><stop offset="1" stop-color="#5a432d"/></linearGradient>
+    <linearGradient id="gThroat" gradientUnits="userSpaceOnUse" x1="365" y1="180" x2="406" y2="200"><stop offset="0" stop-color="#fffdf7"/><stop offset="0.5" stop-color="#faf5e9"/><stop offset="1" stop-color="#cdbfa8"/></linearGradient>
+    <linearGradient id="gBill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a5647"/><stop offset="1" stop-color="#4c3c30"/></linearGradient>
+    <path id="strand" d="M0 0C12 -10 25 -12 34 -8C43 -13 53 -11 59 -6C67 -8 76 -5 80 0C75 6 65 8 58 6C50 12 41 12 33 9C22 13 8 9 0 0Z"/>
+  </defs>
+  <g id="reed-leaves">
+    <path d="M248 490C290 462 350 446 440 468C380 468 310 484 256 492Z" fill="url(#gLeaf2)"/>
+    <path d="M246 482C275 425 365 362 482 392C395 398 315 432 258 490Z" fill="url(#gLeaf)"/>
+  </g>
+  <g id="reed-stem">
+    <path d="M239 484V150C240 115 243 88 232 68C224 54 208 50 190 52L188 45C212 38 232 44 243 60C258 82 261 115 261 150V484Q261 492 250 492Q239 492 239 484Z" fill="url(#gStem)"/>
+  </g>
+  <g id="reed-plume">
+    <g fill="url(#gPlumeA)">
+      <use href="#strand" transform="translate(234 54) rotate(131) scale(.9 .85)"/>
+      <use href="#strand" transform="translate(222 46) rotate(177) scale(.95 .85)"/>
+      <use href="#strand" transform="translate(196 48) rotate(123) scale(1.12 1)"/>
+      <use href="#strand" transform="translate(172 58) rotate(114) scale(1.12 .95)"/>
+      <use href="#strand" transform="translate(178 50) rotate(143) scale(1.2 1)"/>
+    </g>
+    <g fill="url(#gPlumeB)">
+      <use href="#strand" transform="translate(218 47) rotate(130) scale(1.05 .85)"/>
+      <use href="#strand" transform="translate(202 45) rotate(163) scale(1.1 .95)"/>
+      <use href="#strand" transform="translate(184 50) rotate(127) scale(1.32 1.1)"/>
+      <use href="#strand" transform="translate(172 56) rotate(133) scale(1.45 1.3)"/>
+    </g>
+  </g>
+  <g id="tail">
+    <path d="M168 318C136 362 84 408 47 444C32 460 38 480 54 486C68 491 82 485 93 474C130 437 168 408 200 370Z" fill="url(#gTail)"/>
+  </g>
+  <g id="body">
+    <path d="M330 104C300 122 272 166 238 207C205 246 172 290 148 342C146 362 160 382 182 381C222 366 280 330 310 290C340 250 372 210 392 150Z" fill="url(#gBack)"/>
+  </g>
+  <g id="belly">
+    <path d="M409 152C410 200 372 276 306 331C264 366 214 390 158 390C172 366 200 345 230 318C270 282 300 215 345 180Z" fill="url(#gBelly)"/>
+  </g>
+  <g id="rump">
+    <path d="M200 253C178 283 160 314 147 344C146 360 160 372 176 368C196 340 222 300 232 268C226 258 214 251 200 253Z" fill="url(#gRump)"/>
+  </g>
+  <g id="wing">
+    <path d="M318 178C346 200 330 252 290 290C250 327 196 356 146 378C160 344 186 304 216 266C246 228 284 180 318 178Z" fill="url(#gWing)"/>
+    <path d="M300 280C256 324 198 355 146 378C156 354 172 328 190 302C222 304 262 298 300 280Z" fill="url(#gFlight)"/>
+  </g>
+  <g id="head">
+    <path d="M412 133C392 126 374 99 344 99C314 100 292 134 262 177C290 196 334 204 366 184C386 172 404 162 412 150Z" fill="url(#gBack)"/>
+    <path d="M386 137C394 130 404 131 411 136C408 143 396 148 386 145Z" fill="#f3e0bb"/>
+  </g>
+  <g id="throat">
+    <path d="M412 146C396 150 376 160 360 178C350 194 356 218 378 238C398 212 411 182 412 146Z" fill="url(#gThroat)"/>
+  </g>
+  <g id="bill">
+    <path d="M407 132C424 132 444 134 463 138C446 144 426 149 407 148C404 143 404 137 407 132Z" fill="url(#gBill)"/>
+  </g>
+  <g id="eye">
+    <circle cx="376" cy="138" r="12.500" fill="#261d17"/>
+    <circle cx="372" cy="133.500" r="4" fill="#fffaf0"/>
+  </g>
+  <g id="legs">
+    <g fill="none" stroke="#6a5647" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M312 318C312 356 292 408 258 446" stroke-width="12"/>
+      <path d="M276 342C276 362 270 382 258 396" stroke-width="12"/>
+      <path d="M258 390Q250 382 244 386M259 398Q250 394 244 398M258 405Q250 407 244 411" stroke-width="9"/>
+      <path d="M258 440Q250 432 244 436M259 448Q250 444 244 448M258 455Q250 457 244 461" stroke-width="9"/>
+    </g>
+    <path d="M304 296L340 284C338 306 329 330 312 343C305 341 296 340 288 344C284 356 276 364 268 367C258 366 244 368 228 372L248 342Z" fill="url(#gBelly)"/>
+  </g>
+</svg>

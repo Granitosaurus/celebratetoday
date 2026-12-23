@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#EFA560"/><stop offset=".55" stop-color="#DB8244"/><stop offset="1" stop-color="#C46A32"/></linearGradient>
+<radialGradient id="hd" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#F4B06A"/><stop offset=".6" stop-color="#D97E40"/><stop offset="1" stop-color="#B55C29"/></radialGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A04A20"/><stop offset="1" stop-color="#7A3315"/></linearGradient>
+<clipPath id="ab"><path d="M222,108C255,78 290,68 327,72C412,82 476,142 478,209C479,262 446,298 402,313C352,333 280,344 222,322Z"/></clipPath>
+<clipPath id="th"><path d="M135,150C165,125 200,110 240,96L252,95V326C215,322 175,310 140,292Z"/></clipPath>
+</defs>
+<g id="far-legs" fill="none" stroke="#5A2510" stroke-linecap="round" stroke-linejoin="round">
+<path d="M172,278L122,340L135,373" stroke-width="30"/><path d="M135,373L70,428L36,466" stroke-width="20"/>
+<path d="M260,300L300,353L342,388" stroke-width="32"/><path d="M342,388L312,440L290,470" stroke-width="20"/>
+<path d="M340,285L364,345" stroke-width="36"/><path d="M364,345L466,322" stroke-width="42"/><path d="M466,322L482,410L450,462" stroke-width="21"/>
+</g>
+<g id="abdomen"><path fill="url(#body)" d="M222,108C255,78 290,68 327,72C412,82 476,142 478,209C479,262 446,298 402,313C352,333 280,344 222,322Z"/></g>
+<g id="belly" clip-path="url(#ab)"><path fill="#EBB377" d="M222,285C290,310 380,300 470,245L490,350H222Z"/></g>
+<g id="abdomen-plates" clip-path="url(#ab)" fill="none" stroke-linecap="round">
+<g stroke="#8C3D18" stroke-width="14"><path d="M267,55C303,140 303,255 268,355"/><path d="M325,55C365,140 363,250 326,355"/><path d="M383,70C423,140 420,245 382,345"/><path d="M438,105C466,160 465,230 438,300"/></g>
+<g stroke="#F6BC7A" stroke-width="9" opacity=".75"><path d="M281,85C312,150 312,240 289,305"/><path d="M340,85C373,150 372,235 347,300"/><path d="M398,100C429,160 428,230 402,295"/></g>
+</g>
+<g id="thorax"><path fill="url(#body)" d="M135,150C165,125 200,110 240,96L252,95V326C215,322 175,310 140,292Z"/></g>
+<g id="thorax-plates" clip-path="url(#th)" fill="none" stroke-linecap="round">
+<g stroke="#8C3D18" stroke-width="14"><path d="M180,90C205,160 205,250 180,340"/><path d="M215,80C242,155 242,255 215,345"/></g>
+<path d="M249,75C276,155 276,255 249,345" stroke="#8C3D18" stroke-width="16"/>
+<g stroke="#F6BC7A" stroke-width="8" opacity=".75"><path d="M194,135C210,180 210,240 196,285"/><path d="M229,125C246,175 246,245 231,295"/></g>
+</g>
+<g id="back-highlight" fill="none" stroke="#FFD096" stroke-linecap="round" stroke-width="13" opacity=".85">
+<path d="M167,143Q188,130 208,122"/><path d="M235,112Q247,103 260,98"/><path d="M295,91Q315,86 335,90"/><path d="M360,100Q377,108 390,118"/><path d="M414,139Q426,150 434,161"/>
+</g>
+<g id="mouthparts" fill="none" stroke="#6E2C10" stroke-linecap="round">
+<path d="M101,270Q88,330 86,402" stroke-width="17"/>
+</g>
+<g id="head"><path fill="url(#hd)" d="M165,137C108,137 66,180 64,232C63,265 80,286 108,291C130,296 154,300 168,295C188,250 190,180 165,137Z"/>
+<path d="M165,139C187,185 189,250 168,293" fill="none" stroke="#8C3D18" stroke-width="12" stroke-linecap="round"/></g>
+<g id="eye"><circle cx="112" cy="205" r="22" fill="#1E100A"/><circle cx="105" cy="197" r="7" fill="#F7DCC0"/></g>
+<g id="front-leg" fill="none" stroke="url(#leg)" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#8A3D1a"><path d="M180,276L160,344" stroke-width="38"/><path d="M160,344L203,385" stroke-width="30"/><path d="M203,385L162,446L126,481" stroke-width="20"/></g>
+<path d="M175,284L162,330" stroke="#B9622F" stroke-width="10"/>
+</g>
+<g id="middle-leg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#8A3D1a"><path d="M234,298L235,358" stroke-width="40"/><path d="M235,358L277,402" stroke-width="31"/><path d="M277,402L242,452L209,482" stroke-width="20"/></g>
+<path d="M230,306L231,346" stroke="#B9622F" stroke-width="10"/>
+</g>
+<g id="hind-leg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M302,268L298,355" stroke="#FFD39C" stroke-width="66"/>
+<path d="M283,345C325,325 370,250 431,239C473,240 464,283 432,300C385,325 350,387 297,386C263,383 263,356 283,345Z" fill="#A24A1C" stroke="#FFD39C" stroke-width="16"/>
+<path d="M302,268L298,355" stroke="#A24A1C" stroke-width="48"/>
+<path d="M443,260L466,404L405,481" stroke="#A24A1C" stroke-width="25"/>
+<g stroke="#D57A3D" stroke-width="18"><path d="M303,354C350,330 380,270 431,263"/></g>
+</g>
+<g id="bristles" stroke="#6E2C10" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M462,160L486,151"/><path d="M475,195L495,193"/><path d="M448,292L466,305"/></g>
+</svg>

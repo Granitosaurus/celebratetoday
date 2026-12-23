@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#F0D398"/><stop offset="1" stop-color="#CFA768"/></linearGradient>
+<linearGradient id="neckG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3AC6C"/><stop offset="1" stop-color="#AD844C"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E6A3A"/><stop offset="1" stop-color="#B38A50"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#694529"/><stop offset="1" stop-color="#4E311C"/></linearGradient>
+<linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C07A"/><stop offset="1" stop-color="#CC9E57"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6C078"/><stop offset="1" stop-color="#D6AC60"/></linearGradient>
+<clipPath id="shellClip"><path id="sh" d="M148 240C152 214 184 178 226 176L398 176C440 178 468 214 472 240C474 254 442 261 402 261L218 261C176 261 146 254 148 240Z"/></clipPath>
+<g id="claws" fill="#2B2019"><path d="M0 -3Q7 -9 14 -3L6 10Q0 12 0 6Z"/><path d="M15 -2Q22 -8 29 -2L21 11Q15 13 15 7Z"/><path d="M30 -2Q37 -8 44 -2L36 11Q30 13 30 7Z"/></g>
+</defs>
+<g id="rock"/>
+<g id="far-legs">
+<path fill="url(#far)" d="M240 240C240 270 246 290 247 306C247 320 252 324 264 324L276 324C288 324 292 318 290 306C287 288 288 266 288 240Z"/>
+<path fill="url(#far)" d="M340 240C344 266 346 284 341 304C338 318 342 324 354 324L368 324C380 324 384 318 385 306C386 288 392 270 392 240Z"/>
+<use xlink:href="#claws" href="#claws" x="246" y="319"/><use xlink:href="#claws" href="#claws" x="338" y="319"/>
+</g>
+<g id="tail"><path fill="url(#neckG)" d="M450 230C474 232 487 246 492 264C493 270 488 271 484 268C474 261 464 260 450 258Z"/></g>
+<g id="neck"><path fill="url(#neckG)" d="M70 191C100 190 130 200 180 204L180 248C132 248 106 238 70 231Z"/></g>
+<g id="head"><path fill="url(#skin)" d="M21 212C18 191 33 177 54 177C76 177 88 189 88 206C88 224 75 233 56 233C46 233 38 232 32 231C25 231 24 225 22 220Z"/><path fill="none" stroke="#8A6236" stroke-width="4.5" stroke-linecap="round" d="M25 219Q40 223 58 218"/></g>
+<g id="eye"><circle cx="46" cy="200" r="11" fill="#2B2019"/><circle cx="42.500" cy="196.500" r="3.200" fill="#F3E6C8"/></g>
+<g id="near-legs">
+<path fill="url(#skin)" d="M188 240C184 266 182 284 174 306C168 324 172 332 188 332L204 332C217 332 220 325 220 314C222 294 238 276 240 240Z"/>
+<path fill="url(#skin)" d="M398 240C399 270 412 286 411 306C409 326 413 332 427 332L442 332C456 332 459 325 456 311C452 290 448 268 446 240Z"/>
+<g fill="#94692F"><path d="M190 268h19q0 16-10 16q-10 0-9-16Z"/><path d="M213 268h17q-4 16-12 16q-7 0-5-16Z"/><path d="M193 290h20q-3 16-12 16q-10 0-8-16Z"/><path d="M405 268h15q1 16-5 16q-6 0-10-16Z"/><path d="M423 268h18q2 16-7 16q-9 0-11-16Z"/><path d="M419 290h20q2 16-9 16q-10 0-11-16Z"/></g>
+<use xlink:href="#claws" href="#claws" x="172" y="327"/><use xlink:href="#claws" href="#claws" x="410" y="327"/>
+</g>
+<g id="shell-base"><use xlink:href="#sh" href="#sh" fill="url(#rimG)"/></g>
+<g id="shell-rim" clip-path="url(#shellClip)"><g fill="url(#dark)"><path d="M182 238L214 239V264H174Z"/><path d="M250 239H286V264H250Z"/><path d="M322 239H358V264H322Z"/><path d="M394 239L432 238L442 264H394Z"/></g></g>
+<g id="shell-plates" clip-path="url(#shellClip)">
+<path fill="url(#dark)" d="M140 170H480V227Q440 232 400 232H220Q180 232 140 227Z"/>
+<g fill="url(#plate)"><path d="M176 219C184 204 204 189 228 188H250Q255 188 255 193V214Q255 219 250 219Z"/><path d="M274 188H346Q351 188 351 193V214Q351 219 346 219H274Q269 219 269 214V193Q269 188 274 188Z"/><path d="M444 219C436 204 416 189 392 188H370Q365 188 365 193V214Q365 219 370 219Z"/></g>
+</g>
+<g id="shell-rays" fill="#FBEBBD" stroke="#FBEBBD" stroke-width="4" stroke-linejoin="round" clip-path="url(#shellClip)">
+<path d="M213 200L192 186L206 174Z"/><path d="M226 199L229 172H244Z"/><path d="M211 208L200 235H184Z"/><path d="M226 208L245 235H229Z"/>
+<path d="M302 199L280 172H296Z"/><path d="M318 199L324 172H340Z"/><path d="M302 208L296 235H280Z"/><path d="M318 208L340 235H324Z"/>
+<path d="M394 199L376 172H391Z"/><path d="M407 200L414 174L428 186Z"/><path d="M394 208L391 235H375Z"/><path d="M409 208L436 235H420Z"/>
+</g>
+</svg>

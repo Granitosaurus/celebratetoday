@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gLeg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="106" y2="20">
+      <stop offset="0" stop-color="#9A5B36"/>
+      <stop offset=".16" stop-color="#BE7E4E"/>
+      <stop offset=".32" stop-color="#BE7E4E"/>
+      <stop offset=".39" stop-color="#A86A3E"/>
+      <stop offset=".47" stop-color="#BE7E4E"/>
+      <stop offset=".62" stop-color="#B9794A"/>
+      <stop offset=".69" stop-color="#A86A3E"/>
+      <stop offset=".77" stop-color="#B9794A"/>
+      <stop offset="1" stop-color="#A5673C"/>
+    </linearGradient>
+    <linearGradient id="gMouth" gradientUnits="userSpaceOnUse" x1="256" y1="28" x2="256" y2="76">
+      <stop offset="0" stop-color="#9A5B36"/>
+      <stop offset="1" stop-color="#7F4727"/>
+    </linearGradient>
+    <radialGradient id="gBody" gradientUnits="userSpaceOnUse" cx="222" cy="165" r="215">
+      <stop offset="0" stop-color="#FDF4E0"/>
+      <stop offset=".6" stop-color="#F6E8CC"/>
+      <stop offset="1" stop-color="#F0DFC0"/>
+    </radialGradient>
+    <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="236" cy="196" r="184">
+      <stop offset=".5" stop-color="#D9BD92" stop-opacity="0"/>
+      <stop offset=".8" stop-color="#D9BD92" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#C39A62"/>
+    </radialGradient>
+    <radialGradient id="gLight">
+      <stop offset="0" stop-color="#FFF6E3"/>
+      <stop offset=".6" stop-color="#FFF6E3" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFF6E3" stop-opacity="0"/>
+    </radialGradient>
+    <path id="leg" d="M-28 -13C-10 -13 8 -15 24 -17C32 -18 36 -15 41 -15C52 -17 62 -14 70 -7C74 -4 77 -5 80 -1C90 4 100 13 106 22C109 27 104 31 99 28C91 20 82 14 73 11C69 10 67 8 63 7C56 6 48 4 41 5C36 6 32 10 26 10C10 12 -10 13 -28 13Z" fill="url(#gLeg)"/>
+    <path id="shape" d="M256 66C318 66 365 160 365 240C365 320 318 371 256 371C194 371 147 320 147 240C147 160 194 66 256 66Z"/>
+    <g id="bristlePair" fill="#7A4A2E">
+      <path d="M276 350L285 350C287 393 295 436 295 472C286 440 278 398 276 350Z"/>
+      <path d="M294 344L303 341C307 383 318 427 328 464C311 431 298 390 294 344Z"/>
+    </g>
+    <g id="backPair">
+      <use href="#leg" transform="translate(363 255) rotate(16)"/>
+      <use href="#leg" transform="translate(348 312) rotate(42)"/>
+    </g>
+    <g id="frontPair">
+      <use href="#leg" transform="translate(320 105) rotate(-38) scale(1 -1)"/>
+      <use href="#leg" transform="translate(348 156) rotate(-14) scale(1 -1)"/>
+    </g>
+    <path id="chelicera" d="M256 92L281 92C280 66 274 43 265 31C262 27 258 29 257.5 34L256 58Z" fill="url(#gMouth)"/>
+  </defs>
+  <g transform="translate(0 16) rotate(8 256 256)">
+    <g id="rear-bristles">
+      <use href="#bristlePair"/>
+      <use href="#bristlePair" transform="translate(512 0) scale(-1 1)"/>
+    </g>
+    <g id="back-legs">
+      <use href="#backPair"/>
+      <use href="#backPair" transform="translate(512 0) scale(-1 1)"/>
+    </g>
+    <g id="front-legs">
+      <use href="#frontPair"/>
+      <use href="#frontPair" transform="translate(512 0) scale(-1 1)"/>
+    </g>
+    <g id="mouthparts">
+      <use href="#chelicera"/>
+      <use href="#chelicera" transform="translate(512 0) scale(-1 1)"/>
+    </g>
+    <g id="body"><use href="#shape" fill="url(#gBody)"/></g>
+    <g id="body-shade"><use href="#shape" fill="url(#gShade)"/></g>
+    <g id="skin-striations" fill="none" stroke="#AC7F48" stroke-width="6.5" stroke-linecap="round">
+      <path d="M178 146A200 200 0 0 1 334 146"/>
+      <path d="M167 182A173 173 0 0 1 345 182"/>
+      <path d="M162 218A146 146 0 0 1 350 218"/>
+      <path d="M162 257A119 119 0 0 1 350 257"/>
+      <path d="M172 293A92 92 0 0 1 340 293"/>
+      <path d="M192 319A65 65 0 0 1 320 319"/>
+    </g>
+    <g id="body-highlight">
+      <ellipse cx="226" cy="101" rx="30" ry="13" transform="rotate(-30 226 101)" fill="url(#gLight)"/>
+    </g>
+    <!-- left empty on purpose: side hairs print as stray specks -->
+    <g id="side-bristles"/>
+  </g>
+</svg>

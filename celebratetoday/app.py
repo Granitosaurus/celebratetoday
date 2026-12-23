@@ -21,9 +21,9 @@ from litestar.static_files import create_static_files_router
 from litestar.template.config import TemplateConfig
 from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import db, emoji, i18n, services, ui, webstats
+from . import art, db, emoji, i18n, services, ui, webstats
 from .config import settings
-from .routes import admin, api, auth, meta, pages, translations
+from .routes import admin, api, auth, cards, meta, pages, translations
 from .web import current_user, render
 
 log = logging.getLogger("celebratetoday")
@@ -127,6 +127,7 @@ def _configure_jinja(engine: JinjaTemplateEngine) -> None:
         event_url=services.event_url,
         lang_attrs=i18n.lang_attrs,
         emoji_img=emoji.img,
+        event_img=art.img,
         **ui.GLOBALS,
         claim_kinds=services.CLAIM_KINDS,
     )
@@ -209,6 +210,7 @@ def create_app() -> Litestar:
             pages.router,
             api.router,
             admin.router,
+            cards.router,
             auth.router,
             meta.oauth_client_metadata,
             meta.assetlinks,
@@ -229,8 +231,9 @@ def create_app() -> Litestar:
             secret=settings.secret_key,
             cookie_secure=settings.base_url.startswith("https://"),
             # The Pebble settings page is bundled in the watchapp and has no session; what
-            # these accept is protected by the link code and token instead.
-            exclude=["^/api/pebble/"],
+            # these accept is protected by the link code and token instead. Share cards are
+            # read-only, and Cloudflare won't cache a response that sets the CSRF cookie.
+            exclude=["^/api/pebble/", "^/card/"],
         ),
         dependencies={"user": Provide(current_user, sync_to_thread=True)},
         exception_handlers={

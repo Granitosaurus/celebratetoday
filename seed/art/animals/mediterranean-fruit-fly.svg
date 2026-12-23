@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gFruit" x1="0.1" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0" stop-color="#FFB04C"/><stop offset="0.5" stop-color="#FFA238"/><stop offset="1" stop-color="#FA9428"/>
+    </linearGradient>
+    <radialGradient id="gAbd" cx="0.36" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#EDB04A"/><stop offset="0.55" stop-color="#D9962E"/><stop offset="1" stop-color="#BE7A1E"/>
+    </radialGradient>
+    <radialGradient id="gThx" cx="0.38" cy="0.32" r="0.8">
+      <stop offset="0" stop-color="#FFF8E0"/><stop offset="0.6" stop-color="#F3E6C0"/><stop offset="1" stop-color="#DCC792"/>
+    </radialGradient>
+    <linearGradient id="gHead" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#FFE68F"/><stop offset="1" stop-color="#F6D06A"/>
+    </linearGradient>
+    <radialGradient id="gEye" cx="0.36" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#D8648C"/><stop offset="0.65" stop-color="#A03559"/><stop offset="1" stop-color="#8E2F4F"/>
+    </radialGradient>
+    <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0" stop-color="#FFFBEC"/><stop offset="1" stop-color="#EAE9DF"/>
+    </linearGradient>
+    <linearGradient id="gBand" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C08030"/><stop offset="1" stop-color="#A96A20"/>
+    </linearGradient>
+    <linearGradient id="gBlk" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#4A4146"/><stop offset="0.45" stop-color="#1F1A1C"/>
+    </linearGradient>
+    <linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#D3D8DE"/>
+    </linearGradient>
+
+    <!-- wing in its own axes: base at 0,0, tip at 225,0, front edge is negative y -->
+    <path id="wingShape" d="M0-9C32-20 62-51 122-51C186-51 225-32 225 0C225 34 192 51 146 51C92 51 46 26 0 10Z"/>
+    <clipPath id="cWing"><use href="#wingShape"/></clipPath>
+    <clipPath id="cAbd"><ellipse cx="256" cy="300" rx="45" ry="47"/></clipPath>
+
+    <g id="legSet" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#4A2610" stroke-width="28">
+        <path d="M284 176Q316 150 328 118L346 60"/>
+        <path d="M290 190Q330 160 366 158L432 174"/>
+        <path d="M282 264Q312 290 324 326L342 424"/>
+      </g>
+      <g stroke="#FFE07C" stroke-width="15">
+        <path d="M284 176Q316 150 328 118L346 60"/>
+        <path d="M290 190Q330 160 366 158L432 174"/>
+        <path d="M282 264Q312 290 324 326L342 424"/>
+      </g>
+    </g>
+    <g id="bandSet">
+      <g clip-path="url(#cWing)">
+        <path d="M78-60L107-60C104-20 110 20 124 60L93 60C80 20 76-20 78-60Z" fill="url(#gBand)"/>
+        <path d="M132-62L242-62L242-4L212-4C200-14 178-20 152-21C137-23 133-44 132-62Z" fill="url(#gBand)"/>
+        <path d="M156 70L178 14" fill="none" stroke="#B0702A" stroke-width="25" stroke-linecap="round"/>
+      </g>
+      <use href="#wingShape" fill="none" stroke="#4A2610" stroke-width="8" stroke-linejoin="round"/>
+    </g>
+    <g id="fleckSet" fill="#33201A">
+      <ellipse cx="30" cy="-6" rx="10" ry="5.500" transform="rotate(-14 30 -6)"/>
+      <ellipse cx="59" cy="-26" rx="11" ry="6" transform="rotate(-28 59 -26)"/>
+      <ellipse cx="59" cy="-3" rx="10" ry="6"/>
+      <ellipse cx="42" cy="12" rx="8" ry="5" transform="rotate(22 42 12)"/>
+      <ellipse cx="69" cy="20" rx="10" ry="6" transform="rotate(24 69 20)"/>
+    </g>
+  </defs>
+
+  <g id="orange-fruit">
+    <path d="M256 20C404 20 492 108 492 256C492 404 404 492 256 492C108 492 20 404 20 256C20 108 108 20 256 20Z" fill="url(#gFruit)"/>
+  </g>
+  <g id="legs">
+    <use href="#legSet"/>
+    <use href="#legSet" transform="matrix(-1 0 0 1 512 0)"/>
+  </g>
+  <g id="ovipositor">
+    <path d="M244 342L268 342C267 356 262 366 256 373C250 366 245 356 244 342Z" fill="#8A4A18" stroke="#4A2610" stroke-width="5" stroke-linejoin="round"/>
+  </g>
+  <g id="abdomen">
+    <ellipse cx="256" cy="300" rx="45" ry="47" fill="url(#gAbd)" stroke="#4A2610" stroke-width="7"/>
+  </g>
+  <g id="abdomen-bands">
+    <g clip-path="url(#cAbd)" fill="none">
+      <path d="M200 278Q256 298 312 278M200 311Q256 331 312 311" stroke="#8F5714" stroke-width="18"/>
+      <path d="M200 276.500Q256 296.500 312 276.500M200 309.500Q256 329.500 312 309.500" stroke="url(#gSilver)" stroke-width="13"/>
+    </g>
+    <ellipse cx="256" cy="300" rx="45" ry="47" fill="none" stroke="#4A2610" stroke-width="7"/>
+  </g>
+  <g id="thorax">
+    <path d="M256 156C288 156 301 176 301 202C301 230 284 252 256 252C228 252 211 230 211 202C211 176 224 156 256 156Z" fill="url(#gThx)" stroke="#4A2610" stroke-width="7"/>
+  </g>
+  <g id="thorax-blotches">
+    <g fill="url(#gBlk)">
+      <ellipse cx="240" cy="180" rx="9" ry="12" transform="rotate(14 240 180)"/><ellipse cx="272" cy="180" rx="9" ry="12" transform="rotate(-14 272 180)"/>
+      <ellipse cx="231" cy="212" rx="10" ry="12"/><ellipse cx="281" cy="212" rx="10" ry="12"/>
+      <path d="M220 231C240 239 272 239 292 231C286 249 272 259 256 259C240 259 226 249 220 231Z"/>
+    </g>
+    <path d="M230 239Q236 249 246 252" fill="none" stroke="#7D7379" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="wings">
+    <use href="#wingShape" transform="translate(302 192) rotate(45)" fill="url(#gWing)"/>
+    <use href="#wingShape" transform="matrix(-1 0 0 1 512 0) translate(302 192) rotate(45)" fill="url(#gWing)"/>
+  </g>
+  <g id="wing-bands">
+    <use href="#bandSet" transform="translate(302 192) rotate(45)"/>
+    <use href="#bandSet" transform="matrix(-1 0 0 1 512 0) translate(302 192) rotate(45)"/>
+  </g>
+  <g id="wing-flecks">
+    <use href="#fleckSet" transform="translate(302 192) rotate(45)"/>
+    <use href="#fleckSet" transform="matrix(-1 0 0 1 512 0) translate(302 192) rotate(45)"/>
+  </g>
+  <g id="head">
+    <path d="M256 109C288 109 302 118 302 133C302 149 286 157 256 157C226 157 210 149 210 133C210 118 224 109 256 109Z" fill="url(#gHead)" stroke="#4A2610" stroke-width="7"/>
+  </g>
+  <g id="eyes">
+    <ellipse cx="223" cy="132" rx="16" ry="22" transform="rotate(10 223 132)" fill="url(#gEye)" stroke="#4A1826" stroke-width="5"/>
+    <ellipse cx="289" cy="132" rx="16" ry="22" transform="rotate(-10 289 132)" fill="url(#gEye)" stroke="#4A1826" stroke-width="5"/>
+    <ellipse cx="218" cy="122" rx="5" ry="7" transform="rotate(20 218 122)" fill="#E7A0B6"/>
+    <ellipse cx="284" cy="122" rx="5" ry="7" transform="rotate(20 284 122)" fill="#E7A0B6"/>
+  </g>
+  <g id="antennae" fill="none" stroke-linecap="round">
+    <path d="M248 106L242 93M264 106L270 93" stroke="#4A2610" stroke-width="16"/>
+    <path d="M249 114L242 93M263 114L270 93" stroke="#FFE07C" stroke-width="8"/>
+  </g>
+</svg>

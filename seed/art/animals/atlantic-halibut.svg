@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gBody" x1="0.3" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#BDB46F"/>
+      <stop offset="0.5" stop-color="#A89E5C"/>
+      <stop offset="1" stop-color="#90874D"/>
+    </linearGradient>
+    <linearGradient id="gShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#403E2B" stop-opacity="0"/>
+      <stop offset="1" stop-color="#403E2B" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="gFin" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#4C4931"/>
+      <stop offset="1" stop-color="#36341F"/>
+    </linearGradient>
+    <linearGradient id="gTail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#504D33"/>
+      <stop offset="0.4" stop-color="#4C4931"/>
+      <stop offset="0.85" stop-color="#A89A58"/>
+    </linearGradient>
+    <radialGradient id="gMot">
+      <stop offset="0" stop-color="#EFE5AE" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#E4D898" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#C9BD78" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gEye" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#FFFBE2"/>
+      <stop offset="1" stop-color="#FFEDA6"/>
+    </radialGradient>
+    <linearGradient id="gPec" x1="1" y1="0" x2="0" y2="0.6">
+      <stop offset="0" stop-color="#5E5A3C"/>
+      <stop offset="1" stop-color="#403E2B"/>
+    </linearGradient>
+  </defs>
+  <g id="tail-fin">
+    <path d="M112 241 C84 240 56 226 21 203 Q67 256 21 309 C56 286 84 272 112 271 Z" fill="url(#gTail)"/>
+  </g>
+  <g id="dorsal-fin">
+    <path d="M450 214 C424 184 334 146 284 142 C270 141 258 143 246 149 C205 170 165 214 122 238 L200 262 L400 262 Z" fill="url(#gFin)"/>
+  </g>
+  <g id="anal-fin">
+    <path d="M392 320 C354 344 318 364 284 370 C270 371 258 369 246 363 C205 342 165 298 122 274 L200 250 L380 250 Z" fill="url(#gFin)"/>
+  </g>
+  <g id="body">
+    <path d="M100 240 C150 236 190 178 270 178 C330 178 396 184 442 208 C468 222 486 244 490 262 Q491 268 487 271 Q493 277 489 285 C478 304 446 317 412 322 C366 329 320 334 270 334 C190 334 150 276 100 272 Z" fill="url(#gBody)"/>
+  </g>
+  <g id="body-shade">
+    <path d="M100 262 C150 264 190 290 270 294 C320 296 350 294 384 290 C392 302 402 314 412 322 C366 329 320 334 270 334 C190 334 150 276 100 272 Z" fill="url(#gShade)"/>
+  </g>
+  <g id="mottling" fill="url(#gMot)">
+    <ellipse cx="262" cy="207" rx="32" ry="19"/>
+    <ellipse cx="200" cy="228" rx="24" ry="15"/>
+    <ellipse cx="236" cy="291" rx="30" ry="18"/>
+    <ellipse cx="308" cy="309" rx="27" ry="15"/>
+    <ellipse cx="174" cy="277" rx="20" ry="11"/>
+  </g>
+  <g id="lateral-line">
+    <path d="M369 236 C358 210 324 206 306 231 C294 249 280 256 256 256 L106 256" fill="none" stroke="#F6EFC6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="gill-cover">
+    <path d="M372 210 C396 238 396 282 366 314 C380 280 382 242 372 210 Z" fill="#6E683F" stroke="#6E683F" stroke-width="3" stroke-linejoin="round"/>
+  </g>
+  <g id="pectoral-fin">
+    <path d="M376 260 C356 246 318 248 292 268 C304 288 350 294 376 280 Z" fill="url(#gPec)"/>
+  </g>
+  <g id="mouth">
+    <path d="M487 271 Q493 277 489 285 C478 304 446 317 412 322 C418 310 426 302 437 297 C456 291 472 282 487 271 Z" fill="#E0D494"/>
+    <path d="M489 266 C472 277 454 288 433 296 Q430 299 434 300 C456 298 474 290 489 278 Q492 271 489 266 Z" fill="#25231A"/>
+  </g>
+  <g id="eye-upper">
+    <circle cx="412" cy="226" r="17" fill="url(#gEye)"/>
+    <circle cx="413" cy="226" r="9" fill="#15161A"/>
+  </g>
+  <g id="eye-lower">
+    <circle cx="438" cy="262" r="17" fill="url(#gEye)"/>
+    <circle cx="439" cy="262" r="9" fill="#15161A"/>
+  </g>
+</svg>

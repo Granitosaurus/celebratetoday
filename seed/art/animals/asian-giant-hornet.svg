@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="hg" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="#FFC04A"/><stop offset="0.6" stop-color="#F7A21F"/><stop offset="1" stop-color="#E5870F"/></radialGradient>
+<radialGradient id="tg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#53352A"/><stop offset="0.55" stop-color="#2E1C14"/><stop offset="1" stop-color="#20120C"/></radialGradient>
+<linearGradient id="og" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFC558"/><stop offset="0.5" stop-color="#F5A62C"/><stop offset="1" stop-color="#DC8716"/></linearGradient>
+<linearGradient id="dg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#63392A"/><stop offset="0.5" stop-color="#432314"/><stop offset="1" stop-color="#2F180D"/></linearGradient>
+<linearGradient id="wg" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D6A571"/><stop offset="1" stop-color="#EDCFA2"/></linearGradient>
+<clipPath id="ab"><path d="M256 266C280 266 298 290 299 326C300 370 278 410 256 430C234 410 212 370 213 326C214 290 232 266 256 266Z"/></clipPath>
+</defs>
+<g id="legs" fill="none" stroke="#5A3220" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path d="M230 200L176 170L154 118L134 102M282 200L336 170L358 118L378 102"/>
+<path d="M228 220L154 190L102 196L72 222M284 220L358 190L410 196L440 222"/>
+<path d="M234 244L196 322L190 420L164 466M278 244L316 322L322 420L348 466"/>
+</g>
+<g id="hindwings" fill="url(#wg)" opacity="0.92">
+<path transform="translate(280 232) rotate(50)" d="M0-8C40-22 110-34 144-20C170-6 158 18 126 24C80 32 30 18 0 8Z"/>
+<path transform="matrix(-1 0 0 1 512 0) translate(280 232) rotate(50)" d="M0-8C40-22 110-34 144-20C170-6 158 18 126 24C80 32 30 18 0 8Z"/>
+</g>
+<g id="forewings">
+<g transform="translate(284 208) rotate(27)">
+<path fill="url(#wg)" d="M0-10C60-30 160-46 212-30C244-16 236 18 204 26C142 40 60 26 0 10Z"/>
+<path fill="none" stroke="#AE7A48" stroke-width="7" stroke-linecap="round" d="M8-9C70-27 150-37 208-26M20 0C80-2 130-6 180 2"/>
+</g>
+<g transform="matrix(-1 0 0 1 512 0) translate(284 208) rotate(27)">
+<path fill="url(#wg)" d="M0-10C60-30 160-46 212-30C244-16 236 18 204 26C142 40 60 26 0 10Z"/>
+<path fill="none" stroke="#AE7A48" stroke-width="7" stroke-linecap="round" d="M8-9C70-27 150-37 208-26M20 0C80-2 130-6 180 2"/>
+</g>
+</g>
+<g id="abdomen">
+<path fill="url(#og)" d="M256 266C280 266 298 290 299 326C300 370 278 410 256 430C234 410 212 370 213 326C214 290 232 266 256 266Z"/>
+</g>
+<g id="abdomen-bands" clip-path="url(#ab)">
+<path fill="url(#dg)" d="M200 255H312V290Q256 302 200 290Z"/>
+<path fill="url(#dg)" d="M200 315Q256 329 312 315V343Q256 357 200 343Z"/>
+<path fill="url(#dg)" d="M200 368Q256 382 312 368V392Q256 406 200 392Z"/>
+</g>
+<g id="waist">
+<path fill="#3A2115" d="M245 246H267C262 257 263 265 271 274H241C249 265 250 257 245 246Z"/>
+</g>
+<g id="thorax">
+<ellipse cx="256" cy="214" rx="50" ry="41" fill="url(#tg)"/>
+</g>
+<g id="antennae" fill="none" stroke="#5A3220" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M240 128L214 74Q192 40 154 34M272 128L298 74Q320 40 358 34"/>
+</g>
+<g id="mandibles">
+<path fill="#C8650F" d="M222 122C208 100 212 80 228 70L244 86C236 91 236 101 249 112Z"/>
+<path fill="#C8650F" d="M290 122C304 100 300 80 284 70L268 86C276 91 276 101 263 112Z"/>
+<path fill="#1C110D" d="M228 70C238 64 249 68 256 82C250 86 247 87 244 86Z"/>
+<path fill="#1C110D" d="M284 70C274 64 263 68 256 82C262 86 265 87 268 86Z"/>
+</g>
+<g id="head">
+<path fill="url(#hg)" d="M256 106C290 106 315 123 315 148C315 171 295 186 275 184Q256 180 237 184C217 186 197 171 197 148C197 123 222 106 256 106Z"/>
+</g>
+<g id="eyes" fill="#1C110D">
+<path d="M217 119C204 125 198 140 200 154C202 170 215 176 222 168C232 155 229 130 217 119Z"/>
+<path d="M295 119C308 125 314 140 312 154C310 170 297 176 290 168C280 155 283 130 295 119Z"/>
+<ellipse cx="210" cy="140" rx="4" ry="7" fill="#8C6A5C"/>
+<ellipse cx="294" cy="140" rx="4" ry="7" fill="#8C6A5C"/>
+</g>
+</svg>

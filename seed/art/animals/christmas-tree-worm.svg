@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="co" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#D3E58C"/><stop offset="1" stop-color="#A3BF58"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB03A"/><stop offset="1" stop-color="#F2821A"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4560F"/><stop offset="1" stop-color="#9E3F0A"/></linearGradient>
+<linearGradient id="fi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="42"><stop offset="0" stop-color="#FFC452"/><stop offset="1" stop-color="#FFE08C"/></linearGradient>
+<path id="t" d="M-82,-11C-44,-36 36,-28 82,11C41,32 -41,18 -82,-11Z"/>
+<path id="b" d="M-84,16C-60,-22 30,-44 84,-14C76,12 20,8 -10,16C-40,24 -70,30 -84,16Z"/>
+<path id="f" d="M-80,-14Q-96,-12 -101,4Q-86,0 -74,-2Q-78,13 -73,25Q-62,16 -54,7Q-56,24 -47,35Q-39,25 -34,14Q-34,32 -24,42Q-17,32 -14,20Q-11,37 1,46Q6,35 6,23Q13,38 26,45Q28,35 27,24Q35,39 49,43Q50,33 48,22Q59,37 74,37Q70,27 67,19Q80,30 94,28Q89,19 82,11Q94,11 103,3Q93,-5 78,-5L82,8C45,24 -40,12 -80,-14Z"/>
+<g id="back">
+<use href="#b" transform="translate(0,-18) scale(.82)"/>
+<use href="#b" transform="translate(0,-68) scale(.8)"/>
+<use href="#b" transform="translate(0,-125) scale(.63)"/>
+<use href="#b" transform="translate(0,-174) scale(.47)"/>
+<use href="#b" transform="translate(0,-215) scale(.31)"/>
+</g>
+<g id="front">
+<use href="#t" transform="translate(0,-36)"/>
+<use href="#t" transform="translate(0,-98) scale(.8)"/>
+<use href="#t" transform="translate(0,-151) scale(.62)"/>
+<use href="#t" transform="translate(0,-196) scale(.45)"/>
+<use href="#t" transform="translate(0,-233) scale(.28)"/>
+<path d="M-12,-236C-11,-250 -8,-262 0,-262C8,-262 10,-249 11,-233Z"/>
+</g>
+<g id="fringe">
+<use href="#f" transform="translate(0,-36)"/>
+<use href="#f" transform="translate(0,-98) scale(.8)"/>
+<use href="#f" transform="translate(0,-151) scale(.62)"/>
+<use href="#f" transform="translate(0,-196) scale(.45)"/>
+<use href="#f" transform="translate(0,-233) scale(.28)"/>
+</g>
+</defs>
+<g id="coral-mound">
+<path fill="url(#co)" d="M22,464C22,398 78,348 145,338C175,316 225,318 256,328C292,316 345,318 372,338C440,350 490,400 490,464C490,486 474,492 446,492H66C38,492 22,486 22,464Z"/>
+</g>
+<g id="coral-polyps" fill="#F4F8CC">
+<circle cx="70" cy="428" r="12"/><circle cx="112" cy="380" r="12"/><circle cx="125" cy="457" r="13"/><circle cx="170" cy="414" r="12"/><circle cx="168" cy="352" r="9"/><circle cx="220" cy="459" r="12"/><circle cx="238" cy="404" r="10"/><circle cx="302" cy="430" r="13"/><circle cx="345" cy="366" r="11"/><circle cx="365" cy="463" r="12"/><circle cx="391" cy="409" r="13"/><circle cx="449" cy="445" r="11"/><circle cx="420" cy="377" r="8"/>
+</g>
+<g id="tube-opening">
+<ellipse cx="256" cy="353" rx="53" ry="24" fill="#B58A98"/>
+<ellipse cx="256" cy="355" rx="42" ry="17" fill="#5A3A4A"/>
+</g>
+<g id="stalk-left" fill="none">
+<path stroke="#F3D3A0" stroke-width="36" d="M242,372C242,328 178,325 155,275"/>
+<path stroke="#FFF1D6" stroke-width="22" d="M155,285L135,70"/>
+</g>
+<g id="stalk-right" fill="none">
+<path stroke="#F3D3A0" stroke-width="36" d="M270,372C270,328 334,325 357,275"/>
+<path stroke="#FFF1D6" stroke-width="22" d="M357,285L377,70"/>
+<path fill="#B58A98" d="M203,353C203,387 309,387 309,353C292,368 220,368 203,353Z"/>
+</g>
+<g id="whorls-back-left" fill="url(#bk)"><use href="#back" transform="translate(153,295) rotate(-5)"/></g>
+<g id="whorls-back-right" fill="url(#bk)"><use href="#back" transform="translate(359,295) rotate(5) scale(-1,1)"/></g>
+<g id="whorls-front-left" fill="url(#fr)"><use href="#front" transform="translate(153,295) rotate(-5)"/></g>
+<g id="whorls-front-right" fill="url(#fr)"><use href="#front" transform="translate(359,295) rotate(5) scale(-1,1)"/></g>
+<g id="filaments-left" fill="url(#fi)"><use href="#fringe" transform="translate(153,295) rotate(-5)"/></g>
+<g id="filaments-right" fill="url(#fi)"><use href="#fringe" transform="translate(359,295) rotate(5) scale(-1,1)"/></g>
+<g id="operculum">
+<path fill="#F3D3A0" d="M293,354L308,333L321,341L307,361Z"/>
+<ellipse cx="316" cy="335" rx="13" ry="9" transform="rotate(32 316 335)" fill="#8A5568"/>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b1c0"/><stop offset="1" stop-color="#747b89"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#ffb34a"/><stop offset="1" stop-color="#e8761c"/></linearGradient>
+<linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="0" y2="36"><stop offset="0" stop-color="#d8c9a4"/><stop offset=".5" stop-color="#EFE6D2"/><stop offset="1" stop-color="#cbb98f"/></linearGradient>
+<radialGradient id="kg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a454f"/><stop offset=".45" stop-color="#1E1C1F"/><stop offset="1" stop-color="#121013"/></radialGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba877"/><stop offset="1" stop-color="#b07a50"/></linearGradient>
+<linearGradient id="ng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5e28a"/><stop offset="1" stop-color="#55a85c"/></linearGradient>
+<path id="hairs" fill="url(#hg)" d="
+M8,4 L-15,16 L14,13Z M18,8 L3,35 L31,13Z M38,8 L24,36 L51,13Z M58,8 L44,36 L71,13Z M78,8 L64,36 L91,13Z M98,8 L85,36 L111,13Z M118,8 L109,35 L130,12Z
+M8,-5 L-16,-15 L14,-13Z M10,3 L-18,1 L10,-7Z M122,-12 L129,-32 L136,-10Z"/>
+<g id="body">
+<g fill="#d5b98c"><ellipse cx="28" cy="18" rx="7" ry="7"/><ellipse cx="50" cy="18" rx="7" ry="7"/><ellipse cx="72" cy="18" rx="7" ry="7"/><ellipse cx="104" cy="18" rx="6" ry="6"/><ellipse cx="122" cy="17" rx="6" ry="6"/></g>
+<path fill="url(#bg)" d="M0,0 C0,-10 8,-16 20,-16 L125,-16 C137,-16 142,-9 142,0 C142,10 136,16 125,16 L20,16 C8,16 0,10 0,0Z"/>
+<path fill="#d5b98c" d="M6,9 C30,6 112,6 140,7 Q136,16 123,16 L22,16 Q11,16 6,9Z"/>
+<path fill="#EFE6D2" d="M27,-5 L9,13 L36,2Z M51,-5 L33,13 L60,2Z M75,-5 L57,13 L84,2Z M99,-5 L81,13 L108,2Z M123,-5 L105,13 L132,2Z"/>
+</g>
+<g id="tufts" fill="url(#tg)">
+<path id="t" d="M10,-12 C7,-26 7,-41 14,-40 C21,-39 26,-25 24,-12 Q17,-9 10,-12Z"/>
+<use href="#t" x="20.5"/><use href="#t" x="41"/><use href="#t" x="61.5"/><use href="#t" x="82"/><use href="#t" x="102.5"/>
+</g>
+<g id="head"><circle r="15" fill="url(#kg)"/></g>
+<path id="needle" fill="url(#ng)" d="M-7,0 C-10,-55 -7,-115 0,-165 C7,-115 10,-55 7,0Z"/>
+</defs>
+
+<g id="needles-back" transform="rotate(-3 256 270)">
+<use href="#needle" transform="translate(112,290) rotate(-32)"/><use href="#needle" transform="translate(112,290) rotate(-7)"/>
+<use href="#needle" transform="translate(354,290) rotate(9)"/><use href="#needle" transform="translate(354,290) rotate(35)"/>
+</g>
+<g id="twig" transform="rotate(-3 256 270)">
+<path fill="url(#wg)" d="M22,286 C130,282 220,288 310,284 C380,282 440,286 490,284 Q497,291 490,298 C430,302 370,297 300,301 C210,304 120,298 22,303 Q15,294 22,286Z"/>
+</g>
+<g id="caterpillar-rear-hairs" transform="rotate(-3 256 270) translate(27,261)"><use href="#hairs"/></g>
+<g id="caterpillar-rear-body" transform="rotate(-3 256 270) translate(27,261)"><use href="#body"/></g>
+<g id="caterpillar-rear-tufts" transform="rotate(-3 256 270) translate(27,261)"><use href="#tufts"/></g>
+<g id="caterpillar-middle-hairs" transform="rotate(-3 256 270) translate(180,261)"><use href="#hairs"/></g>
+<g id="caterpillar-middle-body" transform="rotate(-3 256 270) translate(180,261)"><use href="#body"/></g>
+<g id="caterpillar-middle-tufts" transform="rotate(-3 256 270) translate(180,261)"><use href="#tufts"/></g>
+<g id="caterpillar-front-hairs" transform="rotate(-3 256 270) translate(333,261)"><use href="#hairs"/></g>
+<g id="caterpillar-front-body" transform="rotate(-3 256 270) translate(333,261)"><use href="#body"/></g>
+<g id="caterpillar-front-tufts" transform="rotate(-3 256 270) translate(333,261)"><use href="#tufts"/></g>
+<g id="heads" transform="rotate(-3 256 270)">
+<use href="#head" x="166" y="264"/><use href="#head" x="319" y="264"/><use href="#head" x="472" y="264"/>
+</g>
+<g id="needles-front" transform="rotate(-3 256 270)">
+<use href="#needle" transform="translate(172,297) rotate(196)"/><use href="#needle" transform="translate(172,297) rotate(224)"/>
+<use href="#needle" transform="translate(385,295) rotate(140)"/><use href="#needle" transform="translate(385,295) rotate(167)"/>
+</g>
+</svg>

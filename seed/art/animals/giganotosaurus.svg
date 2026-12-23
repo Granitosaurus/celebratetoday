@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="200" y2="370"><stop offset="0" stop-color="#DDBB6C"/><stop offset=".45" stop-color="#C7A259"/><stop offset="1" stop-color="#AD8A48"/></linearGradient>
+<linearGradient id="far" gradientUnits="userSpaceOnUse" x1="150" y1="200" x2="190" y2="370"><stop offset="0" stop-color="#5C5036"/><stop offset="1" stop-color="#6E5E3C"/></linearGradient>
+<linearGradient id="bel" gradientUnits="userSpaceOnUse" x1="150" y1="180" x2="165" y2="250"><stop offset="0" stop-color="#F0DFB2"/><stop offset="1" stop-color="#D3BA84"/></linearGradient>
+<linearGradient id="jaw" gradientUnits="userSpaceOnUse" x1="26" y1="0" x2="112" y2="0"><stop offset="0" stop-color="#CDA95E"/><stop offset="1" stop-color="#D5B266"/></linearGradient>
+<linearGradient id="claw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3EBD6"/><stop offset="1" stop-color="#B39A66"/></linearGradient>
+<clipPath id="bc"><path id="b" d="M96 147C122 145 140 151 162 155C196 160 226 156 258 160C330 168 420 176 489 167C494 167 494 173 490 174C430 196 350 206 300 222C280 232 262 246 236 246C205 250 178 246 156 240C138 236 126 222 118 204C112 194 104 190 92 187Z"/></clipPath>
+</defs>
+<g id="tail"><path fill="url(#skin)" d="M250 159C330 168 420 176 489 167C494 167 494 173 490 174C430 196 350 206 300 222L250 240Z"/></g>
+<g id="far-leg">
+<path fill="url(#far)" d="M244 210L306 205C306 226 294 236 292 250C304 268 322 280 334 294C336 306 324 322 318 338C314 348 296 348 292 340C294 328 304 314 310 304C294 296 270 284 258 268C250 250 246 230 244 210Z"/>
+<path fill="none" stroke="url(#far)" stroke-width="13" stroke-linecap="round" d="M306 336L273 331M306 338L266 347M306 340L286 360"/>
+<path fill="url(#claw)" d="M273 325Q262 325 257 335Q265 336 272 337ZM265 341Q254 343 250 353Q259 354 267 353ZM282 355Q272 360 271 369Q281 369 290 365Z"/></g>
+<g id="far-arm">
+<path fill="url(#far)" d="M120 196L160 214C162 236 148 247 130 244C120 242 114 236 116 226C122 222 128 222 132 220Z"/>
+<path fill="none" stroke="url(#far)" stroke-width="10" stroke-linecap="round" d="M124 231L101 223M124 233L99 239M126 235L111 253"/>
+<path fill="url(#claw)" d="M102 218Q91 217 87 227Q94 228 100 228ZM97 234Q87 237 85 246Q93 247 101 244ZM107 249Q99 254 101 264Q109 262 115 256Z"/></g>
+<g id="body"><use href="#b" fill="url(#skin)"/></g>
+<g id="belly"><path fill="url(#bel)" d="M84 185C104 189 112 194 118 204C126 222 138 236 156 240C178 246 205 250 236 246C262 246 280 232 300 222C325 214 357 207 391 200C350 196 310 200 280 206C240 216 194 214 168 206C146 199 134 190 120 183C108 178 96 180 84 182Z"/></g>
+<g id="back-stripes" clip-path="url(#bc)" fill="#4A3D2A"><path d="M134 140H152Q152 166 158 180Q138 168 134 140ZM166 145H185Q184 172 191 190Q169 174 166 145ZM200 145H219Q217 170 223 188Q202 174 200 145ZM236 145H255Q254 166 260 180Q239 170 236 145ZM274 150H293Q293 180 302 200Q277 184 274 150ZM313 155H331Q331 180 340 196Q316 184 313 155ZM352 158H369Q369 180 377 192Q355 184 352 158ZM390 160H406Q406 178 413 188Q393 182 390 160ZM427 160H442Q441 176 447 184Q430 178 427 160Z"/></g>
+<g id="near-leg">
+<path fill="url(#skin)" d="M216 196C228 178 266 176 278 200C286 224 266 246 244 264C242 276 248 292 253 306C252 318 240 330 234 342C230 350 212 350 208 342C208 334 222 322 230 310C218 296 200 284 194 268C188 250 204 218 216 196Z"/>
+<path fill="none" stroke="url(#skin)" stroke-width="13" stroke-linecap="round" d="M222 336L189 331M222 338L182 347M222 340L202 360"/>
+<path fill="url(#claw)" d="M189 325Q178 325 173 335Q181 336 188 337ZM181 341Q170 343 166 353Q175 354 183 353ZM198 355Q188 360 187 369Q197 369 206 365Z"/></g>
+<g id="near-arm">
+<path fill="url(#skin)" d="M152 206C160 196 180 200 184 212C190 226 192 236 187 243C182 250 172 256 166 264C160 270 148 266 150 256C154 248 162 242 166 236C158 228 149 218 152 206Z"/>
+<path fill="none" stroke="url(#skin)" stroke-width="11" stroke-linecap="round" d="M158 257L134 254M158 259L138 273M160 260L156 284"/>
+<path fill="url(#claw)" d="M135 249Q123 248 119 258Q126 260 134 260ZM134 269Q125 275 126 285Q135 283 142 277ZM151 284Q147 294 152 301Q159 296 162 286Z"/></g>
+<g id="mouth"><path fill="#B5524A" d="M27 164L100 164L100 182L34 188Z"/></g>
+<g id="lower-jaw"><path fill="url(#jaw)" d="M29 183C52 184 74 180 92 171L116 164L122 184C108 184 98 189 86 191C68 194 50 196 31 198Z"/></g>
+<g id="teeth"><path fill="#F3EBD6" d="M25 165H35L29 178ZM38 165H48L42 178ZM51 165H61L55 177ZM64 165H73L68 175Z"/></g>
+<g id="head"><path fill="url(#skin)" d="M20 163C19 154 24 149 34 149L82 146C98 144 116 147 130 153L126 182C112 184 102 180 92 173C84 169 72 169 60 169L26 170C22 169 20 167 20 163Z"/></g>
+<g id="snout-ridge"><path fill="#B08F4E" d="M24 154Q27 147 33 147L38 145L43 147.500L49 144.500L55 147L61 144L67 146.500L73 144Q80 139 87 140Q94 142 97 149Q87 147 78 151Q68 154 54 154Q38 155 24 154Z"/></g>
+<g id="eye"><circle cx="87" cy="159" r="7.500" fill="#E3A62B"/><circle cx="86" cy="159" r="4.200" fill="#2B2218"/></g>
+</svg>

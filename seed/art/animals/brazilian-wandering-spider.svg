@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="500"><stop offset="0" stop-color="#BC7C40"/><stop offset=".6" stop-color="#CC8E52"/><stop offset="1" stop-color="#B07640"/></linearGradient>
+<radialGradient id="head" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#FFE0AC"/><stop offset=".65" stop-color="#F0BE80"/><stop offset="1" stop-color="#C88C54"/></radialGradient>
+<radialGradient id="abd" cx=".36" cy=".45" r=".7"><stop offset="0" stop-color="#9A6C48"/><stop offset="1" stop-color="#4A3223"/></radialGradient>
+<linearGradient id="jaw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8456"/><stop offset=".5" stop-color="#DC4A2C"/><stop offset="1" stop-color="#B23A24"/></linearGradient>
+<path id="p1" d="M222 375C178 340 148 298 143 252C133 180 143 90 173 19Q178 16 181 21C164 92 158 180 169 248C175 288 200 322 241 353Z"/>
+<path id="p2" d="M226 399C160 395 96 353 66 277C35 204 17 122 26 41Q30 36 34 41C39 118 61 196 92 263C121 328 174 366 233 372Z"/>
+<clipPath id="c1"><use href="#p1"/></clipPath>
+<clipPath id="c2"><use href="#p2"/></clipPath>
+<path id="rear" d="M236 385C192 390 148 383 118 394C92 408 74 446 56 489Q58 495 64 491C88 458 106 430 130 420C160 411 198 421 238 414ZM240 400C214 414 190 418 175 432C161 448 154 468 148 491Q151 497 157 493C169 471 181 453 196 445C212 437 232 437 252 426Z"/>
+<g id="b1" clip-path="url(#c1)" fill="none" stroke-width="60">
+<path d="M160 262C145 188 146 100 179 15" stroke="#F2C56C"/>
+<path d="M160 262C145 188 146 100 179 15" stroke="#2B1D17" stroke-dasharray="33 37" stroke-dashoffset="-22"/>
+</g>
+<g id="b2" clip-path="url(#c2)" fill="none" stroke-width="60">
+<path d="M92 290C48 210 26 130 30 36" stroke="#F2C56C"/>
+<path d="M92 290C48 210 26 130 30 36" stroke="#2B1D17" stroke-dasharray="33 37" stroke-dashoffset="-22"/>
+</g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="rear-legs" fill="url(#leg)"><use href="#rear"/><use href="#rear" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="abdomen"><ellipse cx="256" cy="418" rx="47" ry="65" fill="url(#abd)"/></g>
+<g id="raised-legs-second-pair" fill="url(#leg)" stroke="#A8703E" stroke-width="7" stroke-linejoin="round"><use href="#p2"/><use href="#p2" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="raised-legs-first-pair" fill="url(#leg)" stroke="#A8703E" stroke-width="7" stroke-linejoin="round"><use href="#p1"/><use href="#p1" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leg-bands"><use href="#b2"/><use href="#b2" transform="matrix(-1 0 0 1 512 0)"/><use href="#b1"/><use href="#b1" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="head-part"><ellipse cx="256" cy="366" rx="49" ry="41" fill="url(#head)"/></g>
+<g id="feelers" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M220 385Q196 398 201 434M292 385Q316 398 311 434" stroke="#D9A873" stroke-width="15"/>
+<path d="M200 423L201 436M312 423L311 436" stroke="#2B1D17" stroke-width="16"/>
+</g>
+<g id="jaws" fill="url(#jaw)" stroke="#F6B47E" stroke-width="4">
+<path d="M224 392C225 380 253 379 254 392C256 412 254 428 248 436C241 443 232 439 228 429C224 418 222 405 224 392Z"/>
+<path d="M288 392C287 380 259 379 258 392C256 412 258 428 264 436C271 443 280 439 284 429C288 418 290 405 288 392Z"/>
+</g>
+<g id="fangs" fill="#2B1D17">
+<path d="M231 432Q241 437 251 431Q255 445 254 455Q246 446 234 442Z"/>
+<path d="M281 432Q271 437 261 431Q257 445 258 455Q266 446 278 442Z"/>
+</g>
+<g id="eyes">
+<g fill="#14100E"><circle cx="244" cy="340" r="7"/><circle cx="268" cy="340" r="7"/>
+<circle cx="223" cy="357" r="7.5"/><circle cx="243" cy="358" r="9.5"/><circle cx="269" cy="358" r="9.5"/><circle cx="289" cy="357" r="7.5"/>
+<circle cx="244" cy="376" r="6.5"/><circle cx="268" cy="376" r="6.5"/></g>
+<g fill="#FFFFFF"><circle cx="240" cy="355" r="3.2"/><circle cx="266" cy="355" r="3.2"/></g>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="pg" cx="0.32" cy="0.25" r="0.85"><stop offset="0" stop-color="#CBF2A6"/><stop offset="0.55" stop-color="#9FDB82"/><stop offset="1" stop-color="#72B766"/></radialGradient>
+<radialGradient id="bg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#B8425E"/><stop offset="0.6" stop-color="#8E2942"/><stop offset="1" stop-color="#6A1C31"/></radialGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEFB"/><stop offset="0.6" stop-color="#F6F3EE"/><stop offset="1" stop-color="#D9D3D6"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#B30B27"/><stop offset="0.5" stop-color="#D01230"/><stop offset="1" stop-color="#E82844"/></linearGradient>
+<path id="wax" d="M60 0Q81 19 54 32Q62 61 37 58Q34 91 13 72Q1 95 -13 72Q-37 90 -37 58Q-66 59 -54 32Q-81 20 -60 0Q-76 -22 -54 -32Q-65 -59 -37 -58Q-35 -88 -13 -72Q0 -97 13 -72Q36 -90 37 -58Q64 -61 54 -32Q79 -18 60 0Z"/>
+<path id="waxopen" d="M60 0Q81 19 54 32Q62 62 34 58Q22 56 16 42L-14 44Q-20 58 -37 58Q-66 59 -54 32Q-81 20 -60 0Q-76 -22 -54 -32Q-65 -59 -37 -58Q-35 -88 -13 -72Q0 -97 13 -72Q36 -90 37 -58Q64 -61 54 -32Q79 -18 60 0Z"/>
+<ellipse id="body" rx="47" ry="61" fill="url(#bg)"/>
+<g id="seg" fill="none" stroke-linecap="round">
+<path stroke="#E4899B" stroke-width="9" d="M-29 -37Q0 -23 29 -37M-39 -14Q0 3 39 -14M-39 10Q0 27 39 10M-31 33Q0 48 31 33"/>
+<path stroke="#4E1424" stroke-width="8" d="M-30 -29Q0 -14 30 -29M-41 -6Q0 12 41 -6M-41 18Q0 36 41 18M-29 40Q0 54 29 40"/>
+</g>
+<g id="dust" fill="none" stroke="#F6F3EE" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="10" opacity="0.6" d="M-37 -34l5 -7l3 3l8 -11l5 1l8 -5M32 37l6 -6l-1 -5l6 -8M-45 8l2 8"/>
+<path stroke-width="5" opacity="0.65" d="M-17 -38h.1M-33 -21h.1M24 30h.1M27 -46h.1M35 -38h.1M-20 48h.1"/>
+</g>
+</defs>
+<g id="pad"><path fill="url(#pg)" d="M256 24C358 24 435 100 435 200C435 308 344 414 303 474Q295 488 278 488H234Q217 488 209 474C168 414 77 308 77 200C77 100 154 24 256 24Z"/></g>
+<g id="pad-shading" fill="#3F7644">
+<path opacity="0.55" d="M435 200C435 308 344 414 303 474Q295 488 278 488H250C290 470 296 444 330 404C385 340 432 270 418 155Q435 176 435 200Z"/>
+<g opacity="0.85"><circle cx="256" cy="68" r="14"/><circle cx="360" cy="118" r="14"/><circle cx="111" cy="142" r="14"/><circle cx="108" cy="236" r="14"/><circle cx="402" cy="256" r="14"/><circle cx="146" cy="374" r="14"/><circle cx="354" cy="368" r="14"/><circle cx="246" cy="447" r="14"/></g>
+</g>
+<g id="spines" stroke="#F0E2B0" stroke-width="10" stroke-linecap="round" fill="none">
+<path d="M256 69l-18 -23M256 69v-31M256 69l18 -23"/>
+<path d="M360 119l1 -31M360 119l25 -18"/>
+<path d="M111 143l-28 -12M111 143l-17 -27M111 143l6 -31"/>
+<path d="M108 237l-30 -9M108 237l-21 -25"/>
+<path d="M402 257l29 -12M402 257l26 17M402 257l11 -30"/>
+<path d="M146 375l-31 1M146 375l-22 -23"/>
+<path d="M354 369l31 -6M354 369l25 19M354 369l20 -25"/>
+<path d="M246 448l-23 -20M246 448l2 -31"/>
+</g>
+<g id="carmine-smear" fill="url(#cg)">
+<path d="M290 244C310 232 338 242 340 266C343 293 322 305 327 332C332 356 320 366 312 384C304 404 290 423 276 419C264 415 272 399 271 385C269 368 254 372 258 352C262 334 280 329 279 304C278 282 270 258 290 244Z"/>
+<circle cx="262" cy="405" r="8"/><circle cx="318" cy="412" r="6"/>
+</g>
+<g id="wax-patches" fill="url(#wg)">
+<use href="#wax" transform="translate(204 152) rotate(-35)"/>
+<use href="#wax" transform="translate(181 298) rotate(42) scale(.83)"/>
+<use href="#waxopen" transform="translate(326 206) rotate(20) scale(.83)"/>
+</g>
+<g id="insect-bodies">
+<use href="#body" transform="translate(204 152) rotate(-35)"/>
+<use href="#body" transform="translate(181 298) rotate(42) scale(.83)"/>
+<use href="#body" transform="translate(326 206) rotate(20) scale(.83)"/>
+<path fill="#C60F2D" d="M295 240Q305 243 314 253Q327 253 332 248Q335 265 320 270Q301 275 294 260Z"/>
+</g>
+<g id="insect-segments">
+<use href="#seg" transform="translate(204 152) rotate(-35)"/>
+<use href="#seg" transform="translate(181 298) rotate(42) scale(.83)"/>
+<use href="#seg" transform="translate(326 206) rotate(20) scale(.83)"/>
+</g>
+<g id="wax-dusting">
+<use href="#dust" transform="translate(204 152) rotate(-35)"/>
+<use href="#dust" transform="translate(181 298) rotate(42) scale(.83)"/>
+<use href="#dust" transform="translate(326 206) rotate(20) scale(.83)"/>
+</g>
+</svg>

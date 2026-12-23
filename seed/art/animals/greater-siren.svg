@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gBody" gradientUnits="userSpaceOnUse" x1="40" y1="90" x2="400" y2="400"><stop offset="0" stop-color="#C4C98A"/><stop offset="1" stop-color="#A6AD66"/></linearGradient>
+<linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="60" y1="150" x2="380" y2="390"><stop offset="0" stop-color="#EEEFDA"/><stop offset="1" stop-color="#DDE0BE"/></linearGradient>
+<linearGradient id="gBack" gradientUnits="userSpaceOnUse" x1="160" y1="150" x2="480" y2="330"><stop offset="0" stop-color="#677040"/><stop offset="1" stop-color="#4D5633"/></linearGradient>
+<linearGradient id="gFin" gradientUnits="userSpaceOnUse" x1="330" y1="160" x2="490" y2="340"><stop offset="0" stop-color="#D3D8A8"/><stop offset="1" stop-color="#B4BC82"/></linearGradient>
+<linearGradient id="gNear" gradientUnits="userSpaceOnUse" x1="154" y1="224" x2="128" y2="256"><stop offset="0" stop-color="#B8BE7B"/><stop offset="1" stop-color="#626C3A"/></linearGradient>
+<linearGradient id="gFar" gradientUnits="userSpaceOnUse" x1="115" y1="190" x2="70" y2="245"><stop offset="0" stop-color="#4C5432"/><stop offset="1" stop-color="#5F6840"/></linearGradient>
+<g id="gill">
+<path d="M0-4C10-5 16-8 28-7C38-6 45-3 50 0C45 3 38 6 28 7C16 8 10 5 0 4Z"/>
+<path d="M12 0L20-8M21 0L30-9M30 0L39-8M38 0L46-5M12 0L20 8M21 0L30 9M30 0L39 8M38 0L46 5" fill="none" stroke-width="4" stroke-linecap="round"/>
+</g>
+</defs>
+<g transform="translate(0 10)">
+<g id="far-leg" fill="none" stroke="url(#gFar)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M122 190Q96 199 84 220" stroke-width="17"/>
+<path d="M84 220L96.500 242M84 220L79 244.500M84 220L64 235M84 220L59 217" stroke-width="10"/>
+</g>
+<g id="far-gills" fill="#C47B73" stroke="#C47B73" stroke-width="0">
+<use xlink:href="#gill" href="#gill" transform="translate(127 136) rotate(-20)"/>
+<use xlink:href="#gill" href="#gill" transform="translate(141 144) rotate(2)"/>
+<use xlink:href="#gill" href="#gill" transform="translate(155 158) rotate(20)"/>
+</g>
+<g id="tail-fin">
+<path fill="url(#gFin)" d="M318 221C334 190 356 159 396 159C454 159 482 262 492 346C462 304 428 236 390 235C380 235 372 240 364 252Z"/>
+</g>
+<g id="body">
+<path fill="url(#gBody)" d="M124.700 128.500C174 148 193 199 218 246C232 272 232 316 262 316C286 316 283.400 279 295.400 258C319.400 216 344 174 392 174C442 174 474 270 490 335C462 280 425 226 392 226C375 226 371 263.500 354.600 292C329.600 335.500 312 384 262 384C206 384 184 327 158 278C140.600 245 133.600 205.400 99.300 191.500C85 180 95 125 124.700 128.500Z"/>
+</g>
+<g id="belly">
+<path fill="url(#gBelly)" d="M99.300 191.500C133.600 205.400 140.600 245 158 278C184 327 206 384 262 384C312 384 329.600 335.500 354.600 292C371 263.500 375 226 392 226C368 222 354 257 339.800 283.500C318.500 321 305 367 262 367C213 367 196 313 173 270C154 234 144 191 105.600 175.800Z"/>
+</g>
+<g id="back-shade">
+<path fill="url(#gBack)" d="M156.500 148.400C183.900 173.300 199.300 210.800 218 246C232 272 232 316 262 316C286 316 283.400 279 295.400 258C319.400 216 344 174 392 174C442 174 474 270 490 335C470 285 436 188 392 188C350 188 329 229 308 265.500C293 292 290 331 262 331C228 331 222 285 205 253C192 229 172 170 156.500 148.400Z"/>
+</g>
+<g id="flecks" fill="#F6EE7E">
+<ellipse cx="196" cy="222" rx="8" ry="9"/><ellipse cx="180" cy="250" rx="8" ry="8.500"/><ellipse cx="212" cy="264" rx="8" ry="9"/><ellipse cx="202" cy="299" rx="8" ry="9"/><ellipse cx="231" cy="315" rx="8.500" ry="8"/><ellipse cx="236" cy="349" rx="9" ry="7.500"/><ellipse cx="270" cy="327" rx="9" ry="7.500"/><ellipse cx="289" cy="346" rx="8.500" ry="8"/><ellipse cx="298" cy="286" rx="8" ry="9"/><ellipse cx="327" cy="294" rx="8" ry="9"/><ellipse cx="324" cy="238" rx="8" ry="9"/><ellipse cx="349" cy="246" rx="8" ry="8.500"/><ellipse cx="365" cy="195" rx="9" ry="7.500"/><ellipse cx="389" cy="211" rx="8.500" ry="7"/><ellipse cx="420" cy="197" rx="8" ry="7"/><ellipse cx="437" cy="231" rx="6.500" ry="7.500"/>
+</g>
+<g id="head">
+<path fill="url(#gBody)" d="M125 128.500C106 117 86 107 66 107C38 107 22 121 22 141C22 161 40 173 62 180C78 185 88 187 99.300 191.500L108 178Z"/>
+<path fill="url(#gBelly)" d="M25 153C31 167 46 175 62 180C78 185 88 187 99.300 191.500L105.600 175.800C84 170 50 168 25 153Z"/>
+</g>
+<g id="near-gills" fill="#8A4A48" stroke="#8A4A48" stroke-width="0">
+<use xlink:href="#gill" href="#gill" transform="translate(107 141) rotate(-3)"/>
+<use xlink:href="#gill" href="#gill" transform="translate(105 153) rotate(27)"/>
+<use xlink:href="#gill" href="#gill" transform="translate(100 163) rotate(60)"/>
+</g>
+<g id="near-leg" fill="none" stroke="url(#gNear)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M153 228Q134 236 126 258" stroke-width="17"/>
+<path d="M126 258L143 278M126 258L125 284M126 258L108 277M126 258L100 260" stroke="#626C3A" stroke-width="10"/>
+</g>
+<g id="mouth">
+<path d="M25 151C36 158 50 163 68 166" fill="none" stroke="#4D5633" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="eye">
+<circle cx="54" cy="134" r="8.500" fill="#1C1E1A"/><circle cx="51.500" cy="131" r="2" fill="#E8EAD8"/>
+</g>
+</g>
+</svg>

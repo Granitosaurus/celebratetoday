@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="250" y1="180" x2="270" y2="280">
+      <stop offset="0" stop-color="#86BFD5"/><stop offset=".45" stop-color="#78B4CD"/><stop offset="1" stop-color="#5A9AB6"/>
+    </linearGradient>
+    <linearGradient id="headSkin" gradientUnits="userSpaceOnUse" x1="80" y1="160" x2="28" y2="180">
+      <stop offset="0" stop-color="#86BFD5"/><stop offset="1" stop-color="#6FACC6"/>
+    </linearGradient>
+    <linearGradient id="pale" gradientUnits="userSpaceOnUse" x1="280" y1="235" x2="290" y2="277">
+      <stop offset="0" stop-color="#CFE0D9"/><stop offset=".35" stop-color="#E2EDE7"/><stop offset="1" stop-color="#C6D8D0"/>
+    </linearGradient>
+    <linearGradient id="nearF" x1="0" y1="0" x2=".5" y2="1">
+      <stop offset="0" stop-color="#639FB9"/><stop offset=".4" stop-color="#4C88A3"/><stop offset="1" stop-color="#3D748D"/>
+    </linearGradient>
+    <linearGradient id="farF" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D394A"/><stop offset="1" stop-color="#25465A"/>
+    </linearGradient>
+    <!-- neck, body and tail share this one continuous outline -->
+    <clipPath id="sil">
+      <path d="M58,158 C100,158 150,179 190,191 C213,197 235,197 255,196 C275,195 292,194 311,194 C346,194 371,207 393,221 C416,234 458,235 492,243 C468,256 422,249 396,257 C372,264 347,275 311,275 C275,275 252,262 232,243 C217,229 200,221 180,213 C142,198 100,184 58,182 Z"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(0 27)">
+  <g id="far-hind-flipper">
+    <path transform="translate(351 260) rotate(24) scale(.64)" fill="url(#farF)" d="M-10,-6 C-6,-12 8,-12 11,-4 C13,8 17,20 17,36 C17,56 14,72 8,84 C4,90 -2,86 -6,78 C-14,62 -18,40 -15,20 C-14,10 -13,0 -10,-6 Z"/>
+  </g>
+  <g id="far-front-flipper">
+    <path transform="translate(242 244) rotate(42) scale(.62)" fill="url(#farF)" d="M-10,-6 C-6,-12 8,-12 11,-4 C13,8 17,20 17,36 C17,56 14,72 8,84 C4,90 -2,86 -6,78 C-14,62 -18,40 -15,20 C-14,10 -13,0 -10,-6 Z"/>
+  </g>
+  <g id="tail"><g clip-path="url(#sil)"><rect x="375" y="180" width="125" height="100" fill="url(#skin)"/></g></g>
+  <g id="body"><g clip-path="url(#sil)"><rect x="225" y="180" width="165" height="100" fill="url(#skin)"/></g></g>
+  <g id="neck"><g clip-path="url(#sil)"><rect x="56" y="140" width="185" height="120" fill="url(#skin)"/></g></g>
+  <g id="belly"><g clip-path="url(#sil)">
+    <path fill="url(#pale)" d="M50,174 C105,176 150,196 192,210 C224,221 242,244 311,246 C350,247 385,247 425,252 L425,290 L230,290 L50,200 Z"/>
+  </g></g>
+  <g id="back-mottling" fill="#2F586D" opacity=".55">
+    <path d="M262,212 C270,203 290,204 292,212 C293,222 266,224 262,212 Z"/>
+    <path d="M311,211 C322,204 343,209 341,219 C337,228 310,224 311,211 Z"/>
+    <path d="M358,225 C366,218 383,225 381,233 C376,239 357,236 358,225 Z"/>
+  </g>
+  <g id="head"><g transform="translate(20 172) scale(.9) translate(-20 -172)">
+    <path fill="#C3D6CE" d="M86,184 C72,191 46,197 30,191 C24,188 23,184 27,181 L62,172 L86,173 Z"/>
+    <path fill="url(#headSkin)" d="M100,159 C82,157 62,146 45,153 C35,158 24,163 20,170 C19,174 21,176 25,176 L64,179 C72,180 80,177 88,175 Z"/>
+  </g></g>
+  <g id="mouth-teeth"><g transform="translate(20 172) scale(.9) translate(-20 -172)">
+    <path fill="#15202B" d="M22,173 C36,172 52,174 68,179 C56,184 42,187 26,186 Z"/>
+    <path fill="#FFFFFF" d="M24,173 L34.500,173.500 L29.500,185 Z M34.500,173.500 L45,174 L40,185 Z M45,174 L55,175.500 L50.500,184 Z M55,175.500 L62,177.500 L59,182 Z"/>
+  </g></g>
+  <g id="eye"><g transform="translate(20 172) scale(.9) translate(-20 -172)">
+    <circle cx="56" cy="162" r="8.800" fill="#D5E3DC"/>
+    <circle cx="56" cy="162" r="7.300" fill="#15202B"/>
+    <circle cx="53.800" cy="159.600" r="2" fill="#FFFFFF"/>
+  </g></g>
+  <g id="near-hind-flipper">
+    <path transform="translate(366 251) rotate(-46) scale(.82)" fill="url(#nearF)" d="M-10,-6 C-6,-12 8,-12 11,-4 C13,8 17,20 17,36 C17,56 14,72 8,84 C4,90 -2,86 -6,78 C-14,62 -18,40 -15,20 C-14,10 -13,0 -10,-6 Z"/>
+  </g>
+  <g id="near-front-flipper">
+    <path transform="translate(253 249) rotate(-43) scale(.82)" fill="url(#nearF)" d="M-10,-6 C-6,-12 8,-12 11,-4 C13,8 17,20 17,36 C17,56 14,72 8,84 C4,90 -2,86 -6,78 C-14,62 -18,40 -15,20 C-14,10 -13,0 -10,-6 Z"/>
+  </g>
+  </g>
+</svg>
