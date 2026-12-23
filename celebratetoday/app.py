@@ -23,7 +23,7 @@ from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
 from . import art, assets, db, emoji, i18n, services, ui, webstats
 from .config import settings
-from .routes import admin, api, auth, cards, meta, pages, translations
+from .routes import admin, api, auth, cards, feeds, meta, pages, translations
 from .web import current_user, render
 
 log = logging.getLogger("celebratetoday")
@@ -245,6 +245,7 @@ def create_app() -> Litestar:
             api.router,
             admin.router,
             cards.router,
+            feeds.router,
             auth.router,
             meta.oauth_client_metadata,
             meta.assetlinks,
