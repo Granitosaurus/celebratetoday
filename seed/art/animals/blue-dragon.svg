@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="cg" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6DB6F8"/><stop offset="1" stop-color="#3580E8"/></linearGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3566C8"/><stop offset="1" stop-color="#1B3FA0"/></linearGradient>
+ <linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF6FD"/><stop offset="1" stop-color="#B9D8F0"/></linearGradient>
+ <radialGradient id="arm" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#8CCBF5"/><stop offset="1" stop-color="#4C9BE8"/></radialGradient>
+ <path id="f" fill="url(#cg)" d="M-5 0C-6 22-11 40-10 60C-9 77-3 90 0 100C3 90 9 77 10 60C11 40 6 22 5 0Z"/>
+ <path id="t" fill="#12266B" d="M-9.3 69C-7 82-2.5 92 0 100C2.500 92 7 82 9.300 69Q0 63-9.300 69Z"/>
+ <!-- front: 9 -->
+ <g id="F"><g transform="translate(103 92)">
+  <use href="#f" transform="rotate(112) translate(0 14) scale(1 .9)"/>
+  <use href="#f" transform="rotate(89) translate(0 14) scale(1 1.04)"/>
+  <use href="#f" transform="rotate(66) translate(0 14) scale(1 .98)"/>
+  <use href="#f" transform="rotate(43) translate(0 14) scale(1 1.08)"/>
+  <use href="#f" transform="rotate(20) translate(0 14) scale(1 1.02)"/>
+  <use href="#f" transform="rotate(-3) translate(0 14) scale(1 1.1)"/>
+  <use href="#f" transform="rotate(-26) translate(0 14) scale(1 1.02)"/>
+  <use href="#f" transform="rotate(-49) translate(0 14) scale(1 1.06)"/>
+  <use href="#f" transform="rotate(-72) translate(0 14) scale(1 .94)"/>
+ </g></g>
+ <g id="Ft"><g transform="translate(103 92)">
+  <use href="#t" transform="rotate(112) translate(0 14) scale(1 .9)"/>
+  <use href="#t" transform="rotate(89) translate(0 14) scale(1 1.04)"/>
+  <use href="#t" transform="rotate(66) translate(0 14) scale(1 .98)"/>
+  <use href="#t" transform="rotate(43) translate(0 14) scale(1 1.08)"/>
+  <use href="#t" transform="rotate(20) translate(0 14) scale(1 1.02)"/>
+  <use href="#t" transform="rotate(-3) translate(0 14) scale(1 1.1)"/>
+  <use href="#t" transform="rotate(-26) translate(0 14) scale(1 1.02)"/>
+  <use href="#t" transform="rotate(-49) translate(0 14) scale(1 1.06)"/>
+  <use href="#t" transform="rotate(-72) translate(0 14) scale(1 .94)"/>
+ </g></g>
+ <!-- middle: 6 -->
+ <g id="M"><g transform="translate(264 60)">
+  <use href="#f" transform="rotate(58) translate(0 12) scale(.9 .66)"/>
+  <use href="#f" transform="rotate(30) translate(0 12) scale(.9 .76)"/>
+  <use href="#f" transform="rotate(2) translate(0 12) scale(.9 .78)"/>
+  <use href="#f" transform="rotate(-26) translate(0 12) scale(.9 .78)"/>
+  <use href="#f" transform="rotate(-54) translate(0 12) scale(.9 .76)"/>
+  <use href="#f" transform="rotate(-82) translate(0 12) scale(.9 .66)"/>
+ </g></g>
+ <g id="Mt"><g transform="translate(264 60)">
+  <use href="#t" transform="rotate(58) translate(0 12) scale(.9 .66)"/>
+  <use href="#t" transform="rotate(30) translate(0 12) scale(.9 .76)"/>
+  <use href="#t" transform="rotate(2) translate(0 12) scale(.9 .78)"/>
+  <use href="#t" transform="rotate(-26) translate(0 12) scale(.9 .78)"/>
+  <use href="#t" transform="rotate(-54) translate(0 12) scale(.9 .76)"/>
+  <use href="#t" transform="rotate(-82) translate(0 12) scale(.9 .66)"/>
+ </g></g>
+ <!-- back: 3 -->
+ <g id="B"><g transform="translate(355 30)">
+  <use href="#f" transform="rotate(26) translate(0 7) scale(.8 .42)"/>
+  <use href="#f" transform="rotate(-16) translate(0 7) scale(.8 .48)"/>
+  <use href="#f" transform="rotate(-58) translate(0 7) scale(.8 .44)"/>
+ </g></g>
+ <g id="Bt"><g transform="translate(355 30)">
+  <use href="#t" transform="rotate(26) translate(0 7) scale(.8 .42)"/>
+  <use href="#t" transform="rotate(-16) translate(0 7) scale(.8 .48)"/>
+  <use href="#t" transform="rotate(-58) translate(0 7) scale(.8 .44)"/>
+ </g></g>
+</defs>
+<g id="tail" transform="translate(118 118) rotate(45) scale(.9)"><path fill="url(#bg)" d="M340-28C420-22 475-14 544 17C475 7 420 8 340 30Z"/></g>
+<g id="fans-back" transform="translate(118 118) rotate(45) scale(.9)"><use href="#B"/><use href="#B" transform="scale(1 -1)"/></g>
+<g id="fans-middle" transform="translate(118 118) rotate(45) scale(.9)"><use href="#M"/><use href="#M" transform="translate(0 4) scale(1 -1)"/></g>
+<g id="fans-front" transform="translate(118 118) rotate(45) scale(.9)"><use href="#F"/><use href="#F" transform="scale(1 -1)"/></g>
+<g id="cerata-tips" transform="translate(118 118) rotate(45) scale(.9)"><use href="#Bt"/><use href="#Bt" transform="scale(1 -1)"/><use href="#Mt"/><use href="#Mt" transform="translate(0 4) scale(1 -1)"/><use href="#Ft"/><use href="#Ft" transform="scale(1 -1)"/></g>
+<g id="arm-stalks" transform="translate(118 118) rotate(45) scale(.9)" fill="url(#arm)">
+ <path d="M80 30C94 52 90 72 86 90C80 116 126 116 120 90C118 72 124 55 150 30Z"/>
+ <path d="M80-30C94-52 90-72 86-90C80-116 126-116 120-90C118-72 124-55 150-30Z"/>
+ <path d="M232 24C250 40 252 46 250 60C246 80 282 80 278 60C276 46 276 38 292 24Z"/>
+ <path d="M232-20C250-36 252-42 250-56C246-76 282-76 278-56C276-42 276-34 292-20Z"/>
+ <path d="M335 18Q346 24 345 34C343 48 367 48 365 34Q364 24 375 18Z"/>
+ <path d="M335-18Q346-24 345-34C343-48 367-48 365-34Q364-24 375-18Z"/>
+</g>
+<g id="body" transform="translate(118 118) rotate(45) scale(.9)"><path fill="url(#bg)" d="M20-30C50-52 75-52 105-52C170-50 250-35 345-28C380-25 410-21 430-17L430 11C400 16 375 25 345 30C250 40 170 52 105 52C75 52 50 52 20 30Z"/></g>
+<g id="side-stripes" transform="translate(118 118) rotate(45) scale(.9)" fill="#152F85">
+ <path d="M24-12C35-38 60-38 105-38C200-35 280-18 360-17C430-15 480-4 530 12C470 0 430-4 360-5C280-6 200-18 105-19C60-20 40-16 24-12Z"/>
+ <path d="M24 12C35 38 60 38 105 38C200 35 280 22 360 19C430 14 480 11 530 13C470 6 430 5 360 7C280 10 200 18 105 19C60 20 40 16 24 12Z"/>
+</g>
+<g id="centre-band" transform="translate(118 118) rotate(45) scale(.9)"><path fill="url(#band)" d="M28 0C28-18 55-23 105-23C200-21 280-10 360-9C420-8 465 0 500 8C465 6 420 8 360 11C280 14 200 23 105 23C55 23 28 18 28 0Z"/></g>
+<g id="head" transform="translate(118 118) rotate(45) scale(.9)">
+ <path fill="url(#bg)" d="M-2 0C-2-30 18-45 45-45C62-45 74-42 84-36L84 36C74 42 62 45 45 45C18 45-2 30-2 0Z"/>
+ <path fill="url(#band)" d="M14 0C14-17 35-23 60-23L90-23L90 23L60 23C35 23 14 17 14 0Z"/>
+</g>
+<g id="head-tentacles" transform="translate(118 118) rotate(45) scale(.9)" fill="none" stroke="#2C5CC0" stroke-width="13" stroke-linecap="round"><path d="M13-28L-3-42M13 28L-3 42"/></g>
+<g id="highlights" transform="translate(118 118) rotate(45) scale(.9)" fill="none" stroke="#8CCBF5" stroke-linecap="round">
+ <path stroke-width="7" d="M10-22Q20-34 40-37M95-45Q150-45 210-35"/>
+ <path stroke="#fff" stroke-width="8" opacity=".8" d="M48-9Q120-12 200-7"/>
+</g>
+</svg>

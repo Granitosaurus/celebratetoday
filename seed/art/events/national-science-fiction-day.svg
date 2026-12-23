@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="198" y1="0" x2="314" y2="0"><stop offset="0" stop-color="#BCC6DA"/><stop offset=".3" stop-color="#F1F3F6"/><stop offset=".6" stop-color="#D5DBE7"/><stop offset="1" stop-color="#7F8BA8"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A52"/><stop offset=".5" stop-color="#E2402F"/><stop offset="1" stop-color="#B8271E"/></linearGradient>
+<linearGradient id="cover" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A50B4"/><stop offset="1" stop-color="#262970"/></linearGradient>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF9EA"/><stop offset=".65" stop-color="#FFF0CC"/><stop offset="1" stop-color="#D5B272"/></linearGradient>
+<linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5B272"/><stop offset=".35" stop-color="#FFF0CC"/><stop offset="1" stop-color="#F6E2B4"/></linearGradient>
+<radialGradient id="ball" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#E3CFFF"/><stop offset=".55" stop-color="#AD83E6"/><stop offset="1" stop-color="#8354C4"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A1A"/><stop offset=".6" stop-color="#FF9F1F"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+<radialGradient id="glass" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#C9F1FF"/><stop offset=".45" stop-color="#4CC3E8"/><stop offset="1" stop-color="#2493C4"/></radialGradient>
+</defs>
+<g id="book-cover"><path fill="url(#cover)" d="M34 386Q34 378 42 376L58 372L256 420L454 372L470 376Q478 378 478 386V475Q400 457 322 464Q286 470 272 488Q256 498 240 488Q226 470 190 464Q112 457 34 475Z"/></g>
+<g id="book-pages">
+<path fill="#DDBF85" d="M54 438C115 418 200 420 256 454C312 420 397 418 458 438V458C397 440 312 444 256 476C200 444 115 440 54 458Z"/>
+<path fill="url(#pl)" d="M54 370C115 346 208 352 256 396V464C200 430 115 428 54 448Z"/>
+<path fill="url(#pr)" d="M458 370C397 346 304 352 256 396V464C312 430 397 428 458 448Z"/>
+<path fill="none" stroke="#D9B978" stroke-width="7" stroke-linecap="round" d="M57 373C117 349 208 354 256 397C304 354 395 349 455 373"/>
+</g>
+<g id="page-lines" fill="none" stroke="#C9A66B" stroke-width="9" stroke-linecap="round">
+<path d="M84 390Q135 376 190 391"/><path d="M84 418Q135 404 200 420"/>
+<path d="M428 390Q377 376 322 391"/><path d="M428 418Q377 404 312 420"/>
+</g>
+<g id="planet-ring-back"><path transform="translate(402 112) rotate(-22)" fill="none" stroke="#6A3DAD" stroke-width="15" d="M-90 0A90 27 0 0 1 90 0"/></g>
+<g id="planet-ball"><circle cx="402" cy="112" r="52" fill="url(#ball)"/></g>
+<g id="planet-ring-front"><path transform="translate(402 112) rotate(-22)" fill="none" stroke="#6A3DAD" stroke-width="16" stroke-linecap="round" d="M-90 0A90 27 0 0 0 90 0"/></g>
+<g id="flame-outer"><path fill="url(#flame)" d="M220 298H292C318 334 306 362 280 378Q264 392 256 416Q248 392 232 378C206 362 194 334 220 298Z"/></g>
+<g id="flame-inner"><path fill="#FFE56B" d="M236 300H276C290 334 270 355 256 382C242 355 222 334 236 300Z"/></g>
+<g id="side-fins" fill="url(#red)">
+<path d="M212 214C166 232 140 270 140 316Q141 326 150 320C172 300 192 294 224 294Z"/>
+<path d="M300 214C346 232 372 270 372 316Q371 326 362 320C340 300 320 294 288 294Z"/>
+</g>
+<g id="rocket-body"><path fill="url(#body)" d="M256 22C290 50 314 115 314 185C314 235 306 274 296 306Q256 316 216 306C206 274 198 235 198 185C198 115 222 50 256 22Z"/></g>
+<g id="nose-cone"><path fill="url(#red)" d="M256 22C273 36 288 59 298 89Q256 104 214 89C224 59 239 36 256 22Z"/></g>
+<g id="center-fin"><path fill="url(#red)" d="M256 220C268 244 268 285 266 318Q256 328 246 318C244 285 244 244 256 220Z"/></g>
+<g id="porthole"><circle cx="256" cy="153" r="39" fill="#3D4670"/><circle cx="256" cy="153" r="26" fill="url(#glass)"/><circle cx="247" cy="144" r="7" fill="#EFFBFF"/></g>
+</svg>

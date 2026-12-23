@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M-240,0C-240,-110 -160,-185 -50,-185C40,-185 80,-150 140,-138C205,-124 240,-70 240,-5C240,70 190,132 100,150C40,162 20,185 -60,185C-170,185 -240,105 -240,0Z"/>
+<path id="s" d="M-224,6C-226,-102 -150,-170 -50,-170C36,-170 78,-136 138,-124C196,-112 226,-66 226,-6C226,12 224,24 220,32C180,90 80,130 -30,132C-120,134 -200,96 -224,6Z"/>
+<clipPath id="c"><use href="#s"/></clipPath>
+<linearGradient id="n" gradientUnits="userSpaceOnUse" x1="-220" y1="0" x2="220" y2="0">
+<stop offset="0" stop-color="#C4DDB9"/><stop offset=".25" stop-color="#8ADFD3"/><stop offset=".5" stop-color="#F2BEDB"/><stop offset=".72" stop-color="#8FDDD6"/><stop offset="1" stop-color="#D3E3C4"/>
+</linearGradient>
+<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="-90" cy="-110" r="360">
+<stop offset="0" stop-color="#DD6A50"/><stop offset=".55" stop-color="#C04938"/><stop offset="1" stop-color="#A23A31"/>
+</radialGradient>
+<radialGradient id="p" gradientUnits="userSpaceOnUse" cx="130" cy="-70" r="80">
+<stop offset="0" stop-color="#F6BFA5"/><stop offset="1" stop-color="#DC8068"/>
+</radialGradient>
+<radialGradient id="h">
+<stop offset="0" stop-color="#FFD9C4" stop-opacity=".75"/><stop offset="1" stop-color="#FFD9C4" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="nacre-crescent" transform="translate(256 256) rotate(-20)"><use href="#o" fill="url(#n)"/></g>
+<g id="nacre-sheen" transform="translate(256 256) rotate(-20)" fill="none" stroke-linecap="round">
+<path d="M-168,123Q-125,154 -68,155" stroke="#F4C4E0" stroke-width="15"/>
+<path d="M-34,154Q10,152 48,143" stroke="#EAF6E6" stroke-width="13"/>
+<path d="M90,132Q135,119 168,96" stroke="#F0B6D6" stroke-width="12"/>
+</g>
+<g id="red-rim" transform="translate(256 256) rotate(-20)">
+<path fill="#DF3B2C" fill-rule="evenodd" d="M-240,0C-240,-110 -160,-185 -50,-185C40,-185 80,-150 140,-138C205,-124 240,-70 240,-5C240,70 190,132 100,150C40,162 20,185 -60,185C-170,185 -240,105 -240,0ZM-222,0C-222,92 -156,167 -60,167C16,167 40,145 96,133C176,118 222,62 222,-5C222,-62 192,-108 136,-121C76,-133 38,-167 -50,-167C-148,-167 -222,-100 -222,0Z"/>
+</g>
+<g id="outer-shell" transform="translate(256 256) rotate(-20)"><use href="#s" fill="url(#b)"/></g>
+<g id="growth-bands" transform="translate(256 256) rotate(-20)" fill="none">
+<g clip-path="url(#c)">
+<use href="#o" transform="translate(148 -50) scale(.44) translate(-148 50)" stroke="#E99B7F" stroke-width="38"/>
+<use href="#o" transform="translate(148 -50) scale(.58) translate(-148 50)" stroke="#8A2F2A" stroke-width="30"/>
+<use href="#o" transform="translate(148 -50) scale(.72) translate(-148 50)" stroke="#E58F74" stroke-width="27"/>
+<use href="#o" transform="translate(148 -50) scale(.86) translate(-148 50)" stroke="#8A2F2A" stroke-width="22"/>
+<use href="#o" transform="translate(148 -50) scale(.96) translate(-148 50)" stroke="#E58F74" stroke-width="11" opacity=".8"/>
+</g>
+</g>
+<g id="spire" transform="translate(256 256) rotate(-20)">
+<circle cx="148" cy="-50" r="57" fill="url(#p)"/>
+<path fill="none" stroke="#7C2826" stroke-width="12" stroke-linecap="round" d="M153,-50A5,11 0 0 1 148,-39A17,11 0 0 1 131,-50A17,23 0 0 1 148,-73A29,23 0 0 1 177,-50A29,35 0 0 1 148,-15A41,35 0 0 1 107,-50A41,47 0 0 1 148,-97A53,47 0 0 1 201,-50"/>
+</g>
+<g id="hole-row" transform="translate(256 256) rotate(-20)">
+<g fill="#F0A98C">
+<ellipse cx="52" cy="87" rx="20" ry="16" transform="rotate(-18 52 87)"/>
+<ellipse cx="-12" cy="99" rx="22" ry="18" transform="rotate(-6 -12 99)"/>
+<ellipse cx="-82" cy="97" rx="24" ry="20" transform="rotate(7 -82 97)"/>
+<ellipse cx="-150" cy="75" rx="27" ry="22" transform="rotate(24 -150 75)"/>
+</g>
+<g fill="#3E1A1C">
+<ellipse cx="53" cy="89" rx="13" ry="10" transform="rotate(-18 53 89)"/>
+<ellipse cx="-11" cy="101" rx="15" ry="11.5" transform="rotate(-6 -11 101)"/>
+<ellipse cx="-81" cy="99" rx="17" ry="13" transform="rotate(7 -81 99)"/>
+<ellipse cx="-149" cy="77" rx="19" ry="14.5" transform="rotate(24 -149 77)"/>
+</g>
+</g>
+<g id="shell-highlight" transform="translate(256 256) rotate(-20)">
+<ellipse cx="-90" cy="-92" rx="120" ry="70" fill="url(#h)" transform="rotate(-12 -90 -92)"/>
+</g>
+</svg>

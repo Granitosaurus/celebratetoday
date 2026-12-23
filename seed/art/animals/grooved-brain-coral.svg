@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="dome" d="M65 408C42 394 31 370 31 335C31 200 130 90 256 90C382 90 481 200 481 335C481 370 470 394 447 408Q256 432 65 408Z"/>
+<clipPath id="c"><use href="#dome"/></clipPath>
+<g id="big">
+<path d="M122 190C140 160 175 163 186 188S220 220 241 198S266 166 294 180"/>
+<path d="M82 272C88 232 130 222 143 248C156 277 111 290 126 316C141 340 178 322 180 290"/>
+<path d="M184 250C212 228 224 270 254 260S280 220 312 232"/>
+<path d="M222 309C240 285 270 297 262 322C254 348 208 333 201 361C198 388 243 392 268 372"/>
+<path d="M304 287C335 274 317 330 344 341C374 352 372 305 408 314"/>
+<path d="M329 189C345 168 387 171 390 199C392 230 347 222 346 250C347 278 388 276 412 259"/>
+</g>
+<g id="mid">
+<path d="M177 134C204 107 232 143 263 127S322 110 345 145"/>
+<path d="M76 332C78 362 106 346 126 366S158 397 184 394"/>
+<path d="M305 353C296 382 321 390 344 376S386 388 418 368"/>
+<path d="M219 415C246 394 268 424 299 408S345 398 362 410"/>
+</g>
+<g id="rim">
+<path d="M108 164C90 185 96 207 72 223S55 250 54 259"/>
+<path d="M45 298C60 316 36 340 55 372"/>
+<path d="M392 147C398 160 428 172 424 195S444 225 456 236"/>
+<path d="M446 279C431 298 470 318 451 345S447 380 435 394"/>
+<path d="M212 101Q256 87 300 101"/>
+<path d="M243 159Q266 147 292 154"/>
+<path d="M204 164L219 161"/>
+<path d="M150 214L162 222"/>
+<path d="M66 392Q76 405 94 408"/>
+<path d="M138 149Q146 135 164 128"/>
+<path d="M296 268L312 278"/>
+<path d="M62 309L82 316"/>
+<path d="M351 221Q330 220 314 208"/>
+<path d="M170 354L154 337"/>
+<path d="M430 322Q420 332 423 345"/>
+<path d="M351 122Q368 128 378 138"/>
+</g>
+<radialGradient id="r" gradientUnits="userSpaceOnUse" cx="190" cy="180" r="300"><stop offset="0" stop-color="#F4C45A"/><stop offset=".55" stop-color="#E4AE46"/><stop offset="1" stop-color="#C99234"/></radialGradient>
+<radialGradient id="s" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="300"><stop offset=".5" stop-color="#A8742B" stop-opacity="0"/><stop offset="1" stop-color="#8A5A22" stop-opacity=".4"/></radialGradient>
+<radialGradient id="h" gradientUnits="userSpaceOnUse" cx="175" cy="165" r="190"><stop offset="0" stop-color="#FFE7A6"/><stop offset=".6" stop-color="#FCDD91"/><stop offset="1" stop-color="#F2CD7A" stop-opacity="0"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EFE1BC"/><stop offset="1" stop-color="#D3BD8A"/></linearGradient>
+</defs>
+<g id="seabed"><path fill="url(#b)" d="M22 414C22 396 70 392 120 391H400C455 392 490 398 490 412C490 426 440 432 390 428C330 436 180 436 120 429C60 433 22 428 22 414Z"/></g>
+<g id="dome-base"><use href="#dome" fill="#80552A"/></g>
+<g id="valleys" clip-path="url(#c)"><use href="#dome" fill="#7A4E24"/></g>
+<g id="ridges" clip-path="url(#c)" fill="none" stroke="url(#r)" stroke-linecap="round" stroke-linejoin="round">
+<use href="#big" stroke-width="42"/><use href="#mid" stroke-width="35"/><use href="#rim" stroke-width="26"/>
+</g>
+<g id="ridge-top-grooves" clip-path="url(#c)" fill="none" stroke="#B47F2E" stroke-linecap="round" stroke-linejoin="round">
+<use href="#big" stroke-width="11.5"/><use href="#mid" stroke-width="10"/><use href="#rim" stroke-width="7"/>
+</g>
+<g id="dome-shade"><use href="#dome" fill="url(#s)"/></g>
+<g id="ridge-highlights" clip-path="url(#c)" fill="none" stroke="url(#h)" stroke-linecap="round">
+<g transform="translate(-4 -12)"><use href="#big" stroke-width="8"/><use href="#mid" stroke-width="7"/></g>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sky" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#4C70B8"/><stop offset="1" stop-color="#2B427A"/></radialGradient>
+<radialGradient id="halo"><stop offset="0.35" stop-color="#FFE59A" stop-opacity="0.85"/><stop offset="1" stop-color="#FFE59A" stop-opacity="0"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#F8DCB4"/><stop offset="0.5" stop-color="#D2A77E"/><stop offset="1" stop-color="#A67E60"/></linearGradient>
+<radialGradient id="glass" cx="0.45" cy="0.55" r="0.65"><stop offset="0" stop-color="#FFF0B0"/><stop offset="0.6" stop-color="#FFD978"/><stop offset="1" stop-color="#F7BE4C"/></radialGradient>
+</defs>
+<g id="night-disc"><circle cx="256" cy="256" r="236" fill="url(#sky)"/></g>
+<g id="small-stars" fill="#E3EBFF"><circle cx="128" cy="134" r="7"/><circle cx="391" cy="167" r="6"/><circle cx="82" cy="285" r="5"/><circle cx="420" cy="319" r="7"/><circle cx="352" cy="83" r="5"/></g>
+<g id="north-star"><path d="M256 30Q261 63 282 70Q261 77 256 110Q251 77 230 70Q251 63 256 30Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/></g>
+<g id="glow-halo"><circle cx="256" cy="340" r="142" fill="url(#halo)"/></g>
+<g id="handle"><path d="M188 292C164 200 192 123 256 123S348 200 324 292" fill="none" stroke="#F0D0A6" stroke-width="16" stroke-linecap="round"/></g>
+<g id="base">
+<path d="M211 401H301Q309 401 310 411L313 424H199L202 411Q203 401 211 401Z" fill="url(#metal)"/>
+<path d="M199 421H313C322 434 326 446 327 456H185C186 446 190 434 199 421Z" fill="#BE987A"/>
+<rect x="181" y="449" width="150" height="27" rx="12" fill="url(#metal)"/>
+</g>
+<g id="glass-globe"><path d="M222 270H290C292 290 316 304 316 342C316 374 300 388 294 404H218C212 388 196 374 196 342C196 304 220 290 222 270Z" fill="url(#glass)"/></g>
+<g id="flame-outer"><path d="M256 291C262 316 288 335 288 362C288 382 274 395 256 395S224 382 224 362C224 335 250 316 256 291Z" fill="#F58A1F"/></g>
+<g id="flame-core"><path d="M256 334C260 348 272 358 272 372C272 383 265 389 256 389S240 383 240 372C240 358 252 348 256 334Z" fill="#FFF4C2"/></g>
+<g id="guard-wires" fill="none" stroke="#F0D0A6" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"><path d="M215 262Q187 270 187 296V408L207 416"/><path d="M297 262Q325 270 325 296V408L305 416"/></g>
+<g id="cap">
+<rect x="237" y="206" width="38" height="24" rx="9" fill="url(#metal)"/>
+<path d="M215 258C215 232 232 222 256 222S297 232 297 258Z" fill="url(#metal)"/>
+<rect x="211" y="252" width="90" height="23" rx="10" fill="#B89274"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path d="M214 339C215 320 224 309 231 299" stroke="#FFFBE8" stroke-width="10"/>
+<path d="M227 248Q233 234 247 231" stroke="#FFF4E2" stroke-width="7"/>
+<path d="M193 461H236" stroke="#FFF4E2" stroke-width="7"/>
+</g>
+</svg>

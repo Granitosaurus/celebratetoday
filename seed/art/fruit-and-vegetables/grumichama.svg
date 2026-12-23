@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#72285c"/><stop offset=".45" stop-color="#3A1230"/><stop offset="1" stop-color="#210A1E"/></radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94da74"/><stop offset="1" stop-color="#4a9e4c"/></linearGradient>
+<linearGradient id="sep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86ac3e"/><stop offset="1" stop-color="#b9da5c"/></linearGradient>
+<path id="blade" d="M12,0 C45,-58 135,-78 195,-42 C215,-29 225,-12 232,0 C225,12 215,29 195,42 C135,78 45,58 12,0Z"/>
+<path id="lobe" d="M-9,0 L-15,46 C-17,69 17,69 15,46 L9,0Z"/>
+</defs>
+<g id="twig"><path d="M214,56 C235,70 262,80 300,66" fill="none" stroke="#7A5A3C" stroke-width="22" stroke-linecap="round"/></g>
+<g id="leaf-left"><use href="#blade" transform="translate(242,82) rotate(164) scale(1.06)" fill="url(#lf)"/></g>
+<g id="leaf-right"><use href="#blade" transform="translate(270,80) rotate(12) scale(1.06)" fill="url(#lf)"/></g>
+<g id="leaf-midribs" fill="none" stroke="#e6f6c0" stroke-width="13" stroke-linecap="round"><path transform="translate(242,82) rotate(164) scale(1.06)" d="M4,0 Q105,-10 198,0"/><path transform="translate(270,80) rotate(12) scale(1.06)" d="M4,0 Q105,-10 198,0"/></g>
+<g id="stalks" fill="none" stroke="#8d6a46" stroke-width="15" stroke-linecap="round"><path d="M244,76 C200,127 172,205 162,300"/><path d="M266,77 C312,122 340,190 350,280"/></g>
+<g id="fruit-back"><g transform="translate(150,360) rotate(12)"><ellipse rx="78" ry="74" fill="url(#skin)"/><path d="M63,-16 C70,8 62,30 50,42" fill="none" stroke="#8A3A64" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="sepals-back"><g transform="translate(150,360) rotate(12) translate(0,60)" fill="url(#sep)"><use href="#lobe" transform="rotate(-70)"/><use href="#lobe" transform="rotate(-24)"/><use href="#lobe" transform="rotate(24)"/><use href="#lobe" transform="rotate(70)"/><circle r="10" fill="#a9cc52"/></g></g>
+<g id="fruit-front"><g transform="translate(362,342) rotate(-14)"><ellipse rx="78" ry="74" fill="url(#skin)"/><path d="M63,-16 C70,8 62,30 50,42" fill="none" stroke="#8A3A64" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="sepals-front"><g transform="translate(362,342) rotate(-14) translate(0,60)" fill="url(#sep)"><use href="#lobe" transform="rotate(-70)"/><use href="#lobe" transform="rotate(-24)"/><use href="#lobe" transform="rotate(24)"/><use href="#lobe" transform="rotate(70)"/><circle r="10" fill="#a9cc52"/></g></g>
+<g id="fruit-highlights" fill="#f8e2f0"><ellipse cx="116" cy="330" rx="25" ry="17" transform="rotate(-40 116 330)"/><ellipse cx="328" cy="312" rx="25" ry="17" transform="rotate(-40 328 312)"/></g>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="ball" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#FFE25A"/><stop offset="0.6" stop-color="#FFD02E"/><stop offset="1" stop-color="#F7B81A"/>
+  </radialGradient>
+  <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B2E298"/><stop offset="1" stop-color="#80C272"/>
+  </linearGradient>
+  <linearGradient id="rib" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C285EA"/><stop offset="1" stop-color="#9A52C6"/>
+  </linearGradient>
+  <!-- one blossom: dotted rim makes the fuzzy edge -->
+  <g id="puff">
+    <circle r="18.5" fill="url(#ball)"/>
+    <circle r="19" fill="none" stroke="#F4B316" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="0 9.95"/>
+    <g fill="#EFA50F"><circle cx="9" cy="8" r="3.6"/><circle cx="-1" cy="12" r="3"/><circle cx="12" cy="-3" r="3"/></g>
+  </g>
+  <g id="fluff" fill="#FFEB85">
+    <circle cx="-7" cy="-8" r="4.5"/><circle cx="3" cy="-11" r="3"/><circle cx="-11" cy="2" r="3"/><circle cx="1" cy="-1" r="2.8"/>
+  </g>
+  <!-- feathery leaf along +x, 236 long, 9 pairs -->
+  <g id="leaf">
+    <path d="M0 0 L222 0" fill="none" stroke="#6F9A50" stroke-width="10" stroke-linecap="round"/>
+    <g stroke-width="13.5" stroke-linecap="round" fill="none">
+      <path d="M22 -3l17 -25 M45 -3l20 -32 M68 -3l23 -36 M91 -3l23 -37 M114 -3l23 -36 M137 -3l22 -34 M160 -3l21 -30 M183 -3l19 -25 M205 -3l17 -18"/>
+      <path d="M22 3l17 25 M45 3l20 32 M68 3l23 36 M91 3l23 37 M114 3l23 36 M137 3l22 34 M160 3l21 30 M183 3l19 25 M205 3l17 18"/>
+      <path d="M218 0h17"/>
+    </g>
+  </g>
+</defs>
+
+<g id="leaves-back">
+  <g transform="translate(254 338) rotate(-25)" stroke="#8CCB7C"><use href="#leaf"/></g>
+</g>
+
+<g id="main-stem" fill="none" stroke="#7A9E4C" stroke-linecap="round">
+  <path d="M222 488 Q240 370 264 290" stroke-width="15"/>
+  <path d="M264 290 C286 218 280 130 300 50" stroke-width="13"/>
+</g>
+
+<g id="side-branches" fill="none" stroke="#7A9E4C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M269 272 C240 222 205 188 154 172 M200 190 Q172 200 150 226"/>
+  <path d="M278 220 C262 170 238 148 176 124 M230 145 Q214 125 214 92"/>
+  <path d="M263 294 Q232 262 196 266 M225 265 Q236 248 240 222"/>
+  <path d="M272 256 C300 212 345 190 408 214 M346 196 Q376 190 388 166"/>
+  <path d="M263 296 Q290 272 318 272 Q350 272 376 258"/>
+  <path d="M282 180 L282 178 M283 162 L283 124 M289 112 L262 76 M294 95 L326 90 M283 160 Q305 140 340 138"/>
+</g>
+
+<g id="leaves-front">
+  <g transform="translate(248 346) rotate(-147)" stroke="url(#leafA)" style=""><use href="#leaf"/></g>
+</g>
+
+<g id="blossoms-back">
+  <use href="#puff" x="262" y="76"/><use href="#puff" x="283" y="122"/><use href="#puff" x="222" y="142"/>
+  <use href="#puff" x="198" y="190"/><use href="#puff" x="240" y="222"/><use href="#puff" x="344" y="196"/>
+  <use href="#puff" x="282" y="178"/>
+</g>
+
+<g id="blossoms-front">
+  <use href="#puff" x="300" y="44"/><use href="#puff" x="326" y="91"/><use href="#puff" x="214" y="92"/>
+  <use href="#puff" x="174" y="124"/><use href="#puff" x="340" y="139"/><use href="#puff" x="152" y="172"/>
+  <use href="#puff" x="150" y="228"/><use href="#puff" x="196" y="267"/><use href="#puff" x="389" y="163"/>
+  <use href="#puff" x="410" y="216"/><use href="#puff" x="377" y="258"/><use href="#puff" x="319" y="272"/>
+</g>
+
+<g id="blossom-highlights">
+  <use href="#fluff" x="262" y="76"/><use href="#fluff" x="283" y="122"/><use href="#fluff" x="222" y="142"/>
+  <use href="#fluff" x="198" y="190"/><use href="#fluff" x="240" y="222"/><use href="#fluff" x="344" y="196"/>
+  <use href="#fluff" x="282" y="178"/>
+  <use href="#fluff" x="300" y="44"/><use href="#fluff" x="326" y="91"/><use href="#fluff" x="214" y="92"/>
+  <use href="#fluff" x="174" y="124"/><use href="#fluff" x="340" y="139"/><use href="#fluff" x="152" y="172"/>
+  <use href="#fluff" x="150" y="228"/><use href="#fluff" x="196" y="267"/><use href="#fluff" x="389" y="163"/>
+  <use href="#fluff" x="410" y="216"/><use href="#fluff" x="377" y="258"/><use href="#fluff" x="319" y="272"/>
+</g>
+
+<g id="ribbon-tails" fill="#8443AE">
+  <path d="M232 380 C220 410 200 430 178 448 L200 452 L204 474 C226 448 244 420 252 386 Z"/>
+  <path d="M236 384 C248 418 266 440 288 456 L292 434 L314 430 C286 416 266 398 254 376 Z"/>
+</g>
+
+<g id="ribbon-loops">
+  <path d="M240 374 C214 344 172 328 164 354 C156 382 172 410 196 406 C214 402 230 388 240 378 Z" fill="url(#rib)"/>
+  <path d="M244 374 C266 340 312 322 322 348 C332 376 316 404 292 402 C272 400 254 386 244 378 Z" fill="url(#rib)"/>
+  <path d="M230 374 C212 366 190 360 184 370 C190 384 212 382 230 374 Z M254 373 C272 362 296 354 302 364 C296 380 272 382 254 373 Z" fill="#7B3FA0"/>
+</g>
+
+<g id="ribbon-knot">
+  <rect x="224" y="357" width="36" height="36" rx="13" fill="url(#rib)" transform="rotate(10 242 375)"/>
+</g>
+</svg>

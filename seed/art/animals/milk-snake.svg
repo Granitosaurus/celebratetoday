@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <path id="c" pathLength="1000" d="M125 100C200 60 300 50 380 80C470 115 470 215 370 235C290 250 210 220 130 255C40 295 50 400 150 420C181.5 426.3 209.3 423.9 235.2 418.1C283.2 407.4 324.5 385 370 385C425 385 450 420 482 452"/>
+  <path id="m" d="M125 100C200 60 300 50 380 80C470 115 470 215 370 235C290 250 210 220 130 255C40 295 50 400 150 420C181.5 426.3 209.3 423.9 235.2 418.1"/>
+  <path id="t" d="M227.4 383.9C275 373 320 364 370 365C435 366 462 414 482 452C445 428 420 405 370 405C330 405 295 442 242.8 452Z"/>
+  <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="470" y2="470">
+    <stop offset="0" stop-color="#F0503F"/><stop offset="1" stop-color="#D0342C"/>
+  </linearGradient>
+  <linearGradient id="h" gradientUnits="userSpaceOnUse" x1="50" y1="80" x2="100" y2="170">
+    <stop offset="0" stop-color="#453e41"/><stop offset=".5" stop-color="#1E1B1C"/>
+  </linearGradient>
+  <mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <use xlink:href="#m" fill="none" stroke="#fff" stroke-width="70"/>
+    <use xlink:href="#t" fill="#fff"/>
+  </mask>
+</defs>
+<g id="tail"><use xlink:href="#t" fill="url(#r)"/></g>
+<g id="body-red"><use xlink:href="#m" fill="none" stroke="url(#r)" stroke-width="70"/></g>
+<g id="black-rings" mask="url(#k)">
+  <use xlink:href="#c" fill="none" stroke="#1E1B1C" stroke-width="86" stroke-dasharray="48 63 64 63 64 63 64 63 64 63 64 63 64 63 64 63 64 63 64 2000"/>
+</g>
+<g id="yellow-rings" mask="url(#k)">
+  <use xlink:href="#c" fill="none" stroke="#FADB62" stroke-width="86" stroke-dasharray="0 132 22 105 22 105 22 105 22 105 22 105 22 105 22 105 22 105 22 2000"/>
+</g>
+<g id="body-shading" mask="url(#k)" fill="none">
+  <use xlink:href="#c" y="29" stroke="#8F1F1D" stroke-width="24" opacity=".35"/>
+  <use xlink:href="#c" x="-3" y="-17" stroke="#fff" stroke-width="13" opacity=".2" stroke-linecap="round"/>
+</g>
+<g id="head" transform="translate(125 100) rotate(152)">
+  <path d="M0 -35C18 -35 30 -39 52 -38C84 -36 108 -23 108 0C108 23 84 36 52 38C30 39 18 35 0 35Z" fill="url(#h)"/>
+</g>
+<g id="collar" mask="url(#k)">
+  <use xlink:href="#c" fill="none" stroke="#1E1B1C" stroke-width="86" stroke-dasharray="56 2000"/>
+  <use xlink:href="#c" fill="none" stroke="#FADB62" stroke-width="86" stroke-dasharray="30 2000"/>
+</g>
+<g id="eyes">
+  <g fill="#5A2A1E" stroke="#B98A78" stroke-width="4">
+    <circle cx="55.5" cy="109" r="11"/>
+    <circle cx="77.5" cy="150" r="11"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="52.5" cy="105.5" r="4.2"/>
+    <circle cx="74.5" cy="146.5" r="4.2"/>
+  </g>
+</g>
+<g id="tongue">
+  <path d="M32 149L22 156L13 156M22 156L20 167" fill="none" stroke="#4a1f26" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

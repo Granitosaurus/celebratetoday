@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="120" y1="220" x2="240" y2="470"><stop offset="0" stop-color="#E5A765"/><stop offset="1" stop-color="#C2814A"/></linearGradient>
+ <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5A36"/><stop offset="1" stop-color="#7C4F2F"/></linearGradient>
+ <linearGradient id="white" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F1DEBF"/></linearGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94DA88"/><stop offset="1" stop-color="#5DB066"/></linearGradient>
+ <linearGradient id="leafd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62B06A"/><stop offset="1" stop-color="#48935A"/></linearGradient>
+ <linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BBA07C"/><stop offset="1" stop-color="#82684B"/></linearGradient>
+ <path id="fan" d="M0,8 L-34,-12 C-100,-42 -84,-82 -36,-38 C-76,-88 -46,-108 -19,-49 C-36,-108 -5,-116 0,-53 C5,-116 36,-108 19,-49 C46,-108 76,-88 36,-38 C84,-82 100,-42 34,-12 Z"/>
+</defs>
+<g id="ground"><path d="M22,486 C60,470 140,474 220,477 C320,472 440,466 490,484 C480,498 370,496 260,494 C150,498 40,500 22,486Z" fill="#EBD9AE"/></g>
+<g id="palm-trunk"><path d="M384,140 L408,140 C406,250 412,380 422,482 Q400,492 378,482 C388,380 390,250 384,140Z" fill="url(#trunk)"/></g>
+<g id="palm-fronds">
+ <path d="M396,166 L394,100 M396,166 L350,128 M396,166 L440,128 M396,166 L354,190 M396,166 L438,190" fill="none" stroke="#5E9E52" stroke-width="13" stroke-linecap="round"/>
+ <use xlink:href="#fan" fill="url(#leafd)" transform="translate(357,188) rotate(-108) scale(.7,.8)"/>
+ <use xlink:href="#fan" fill="url(#leafd)" transform="translate(432,188) rotate(108) scale(.7,.62)"/>
+ <use xlink:href="#fan" fill="url(#leaf)" transform="translate(355,134) rotate(-52) scale(.76,.86)"/>
+ <use xlink:href="#fan" fill="url(#leaf)" transform="translate(434,132) rotate(50) scale(.66,.76)"/>
+ <use xlink:href="#fan" fill="url(#leaf)" transform="translate(394,110) scale(.76,.84)"/>
+ <circle cx="396" cy="164" r="14" fill="#6FA85A"/>
+</g>
+<g id="far-legs" fill="url(#far)">
+ <path d="M193,360 L225,360 L220,430 L219,468 L223,482 L197,482 L200,466 L198,428Z"/>
+ <path d="M248,350 L292,345 C290,385 270,405 270,428 L268,468 L271,482 L245,482 L249,466 L248,420 C255,400 250,380 248,350Z"/>
+ <path d="M197,471 L220,471 L224,484 L196,484Z M246,471 L269,471 L272,484 L244,484Z" fill="#33261F"/>
+</g>
+<g id="tail">
+ <path d="M305,290 C335,286 356,305 358,338 C359,350 347,353 338,346 C322,335 310,325 300,315Z" fill="url(#white)"/>
+ <path d="M302,286 C332,280 358,300 359,336 C345,318 325,308 302,310Z" fill="#9A623A"/>
+</g>
+<g id="body"><path d="M145,310 C160,282 195,283 230,287 C260,286 290,276 312,290 C335,308 334,355 315,378 C295,395 260,385 230,388 C200,392 165,394 148,376 C132,358 134,330 145,310Z" fill="url(#coat)"/></g>
+<g id="belly-patch"><path d="M160,366 C195,367 250,366 303,355 C310,368 305,381 295,383 C270,390 250,386 230,389 C205,392 175,393 160,384Z" fill="url(#white)"/></g>
+<g id="near-legs">
+ <path d="M140,340 C150,325 185,330 188,355 C186,385 176,400 176,425 L176,466 L181,482 L151,482 L154,465 L152,420 C150,395 136,370 140,340Z" fill="url(#coat)"/>
+ <path d="M270,320 C300,300 332,325 325,355 C320,385 302,400 306,425 L311,466 L317,482 L287,482 L288,466 L282,425 C274,400 262,370 270,320Z" fill="url(#coat)"/>
+ <path d="M153,469 L177,469 L182,486 L150,486Z M288,469 L312,469 L318,486 L286,486Z" fill="#33261F"/>
+</g>
+<g id="neck"><path d="M98,262 L148,230 C158,265 180,285 215,295 C215,330 190,370 150,370 C136,350 135,325 126,300 C120,285 108,275 98,262Z" fill="url(#coat)"/></g>
+<g id="throat-patch"><path d="M97,266 C115,275 140,273 152,266 C145,286 146,315 153,342 C140,336 133,318 126,301 C120,287 108,277 97,266Z" fill="url(#white)"/></g>
+<g id="far-antler" fill="none" stroke="#A8875E" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M135,222 C142,188 125,170 90,176" stroke-width="14"/>
+ <path d="M130,188 L136,158 M108,174 L107,150" stroke-width="12"/>
+</g>
+<g id="head">
+ <path d="M42,268 C42,256 55,251 70,246 C82,238 87,214 118,212 C146,212 163,232 160,250 C157,272 135,282 112,281 C92,281 75,287 56,287 C45,286 42,278 42,268Z" fill="url(#coat)"/>
+ <path d="M58,251 L76,244 C84,256 87,272 83,283 L63,287 C68,275 67,262 58,251Z" fill="url(#white)"/>
+ <path d="M42,268 C42,258 50,254 60,251 C69,262 70,276 64,286 L56,287 C46,287 42,279 42,268Z" fill="#33261F"/>
+ <path d="M50,277 Q68,276 80,272" fill="none" stroke="#8A5A36" stroke-width="3" stroke-linecap="round"/>
+ <ellipse cx="111" cy="240" rx="21" ry="18" fill="#FFF4E2" transform="rotate(-10 111 240)"/>
+ <ellipse cx="110" cy="241" rx="11.5" ry="11" fill="#33261F"/>
+ <circle cx="106" cy="237" r="3.5" fill="#FFF4E2"/>
+</g>
+<g id="ears">
+ <path d="M142,226 C143,200 156,178 174,170 C180,190 172,215 158,232Z" fill="#8A5A36"/>
+ <path d="M141,235 C154,208 178,194 204,196 C198,220 176,242 148,250Z" fill="url(#coat)"/>
+ <path d="M152,235 C163,217 177,207 192,204 C184,220 171,232 155,239Z" fill="#8A5A36"/>
+</g>
+<g id="near-antler" fill="none" stroke="#D9BE94" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M121,219 C123,190 100,178 62,192 M108,189 L109,153 M83,185 L78,156" stroke="#A88558" stroke-width="18"/>
+ <path d="M121,219 C123,190 100,178 62,192" stroke-width="15"/>
+ <path d="M108,189 L109,153 M83,185 L78,156" stroke-width="13"/>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="tan" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#EDBD7E"/><stop offset="1" stop-color="#CC9150"/>
+    </linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#948F8A"/><stop offset="1" stop-color="#7B7773"/>
+    </linearGradient>
+    <linearGradient id="tailg" gradientUnits="userSpaceOnUse" x1="440" y1="215" x2="455" y2="365">
+      <stop offset="0" stop-color="#C8C0B4"/><stop offset="0.5" stop-color="#B3ABA0"/><stop offset="1" stop-color="#8A837A"/>
+    </linearGradient>
+    <linearGradient id="cheek" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF7EF"/><stop offset="0.6" stop-color="#F3ECDF"/><stop offset="1" stop-color="#C4B7A3"/>
+    </linearGradient>
+    <radialGradient id="tip" cx="0.42" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#FCF8F0"/><stop offset="0.5" stop-color="#F3ECDF"/><stop offset="1" stop-color="#BFB3A1"/>
+    </radialGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF7EF"/><stop offset="0.55" stop-color="#F3ECDF"/><stop offset="1" stop-color="#CFC3B1"/>
+    </linearGradient>
+    <linearGradient id="chest" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDE2CF"/><stop offset="0.42" stop-color="#E2D6C2"/><stop offset="0.64" stop-color="#A09178"/><stop offset="1" stop-color="#F3ECDF"/>
+    </linearGradient>
+    <linearGradient id="leg" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0" stop-color="#D79A59"/><stop offset="1" stop-color="#B5773F"/>
+    </linearGradient>
+    <linearGradient id="hind" gradientUnits="userSpaceOnUse" x1="385" y1="240" x2="395" y2="425">
+      <stop offset="0" stop-color="#A8A39C"/><stop offset="0.4" stop-color="#918D87"/><stop offset="0.58" stop-color="#C98C4E"/><stop offset="1" stop-color="#BF8147"/>
+    </linearGradient>
+  </defs>
+  <g id="ground"/>
+  <g id="tail">
+    <path fill="url(#tailg)" d="M392 212 C442 206 480 244 488 298 C495 350 486 396 462 418 C440 404 429 378 434 345 C438 310 428 276 392 262Z"/>
+  </g>
+  <g id="tail-tip">
+    <path fill="url(#tip)" d="M432 352 Q442 366 448 350 Q459 366 467 349 Q478 363 491 345 C491 380 482 402 462 420 C440 405 430 380 432 352Z"/>
+  </g>
+  <g id="far-legs">
+    <path fill="#A56C39" d="M166 290 L202 290 C200 330 198 370 199 408 Q201 420 195 425 L157 425 Q153 413 169 407 C171 370 168 330 166 290Z"/>
+    <path fill="#A56C39" d="M312 290 L366 290 C362 325 348 345 346 370 L347 408 Q349 420 343 425 L304 425 Q301 413 316 407 C320 370 318 330 312 290Z"/>
+  </g>
+  <g id="body">
+    <path fill="url(#tan)" d="M190 150 C236 162 256 194 304 199 C350 198 396 196 418 230 C432 252 430 290 416 308 C380 316 250 322 190 316 C160 300 150 200 190 150Z"/>
+  </g>
+  <g id="flank-grey">
+    <path fill="url(#grey)" d="M190 242 C250 230 330 244 423 238 C432 262 428 290 416 304 C350 296 260 300 190 300Z"/>
+  </g>
+  <g id="belly">
+    <path fill="url(#white)" d="M200 284 C260 278 320 278 376 288 L376 311 C320 317 260 319 200 316Z"/>
+  </g>
+  <g id="near-legs">
+    <path fill="url(#leg)" d="M208 262 C222 250 246 254 252 272 C258 300 247 330 246 365 L247 408 Q249 420 243 425 L203 425 Q199 413 215 407 C217 365 206 310 208 262Z"/>
+    <path fill="url(#hind)" d="M350 270 C345 294 354 318 368 336 C376 350 374 376 371 407 Q356 413 359 425 L402 425 Q407 418 404 404 C404 372 412 358 422 336 C436 300 430 252 402 244 C376 240 355 250 350 270Z"/>
+  </g>
+  <g id="neck-chest">
+    <path fill="url(#chest)" d="M154 240 C148 285 158 318 180 340 Q188 330 194 336 Q204 318 212 318 C236 304 260 282 263 250 Q264 224 238 206 L200 206Z"/>
+  </g>
+  <g id="ears">
+    <path fill="#B5773F" d="M46 134 C44 104 50 76 62 66 Q68 61 75 67 C86 80 91 100 90 126Z"/>
+    <path fill="#B5773F" d="M166 126 C165 100 170 80 182 67 Q189 61 195 66 C207 76 213 104 211 134Z"/>
+    <path fill="#EBD3B0" d="M58 126 C57 106 61 90 68 83 C77 92 81 106 81 122Z"/>
+    <path fill="#EBD3B0" d="M175 122 C175 106 180 92 189 83 C196 90 200 106 199 126Z"/>
+  </g>
+  <g id="head">
+    <path fill="url(#tan)" d="M132 108 C176 106 206 110 222 127 C237 143 240 170 240 200 C240 232 240 250 226 266 C208 284 170 288 130 288 C90 288 56 284 38 266 C24 250 24 232 24 200 C24 170 27 143 42 127 C58 110 88 106 132 108Z"/>
+  </g>
+  <g id="cheek-ruffs">
+    <path fill="url(#cheek)" d="M48 212 C66 206 84 206 112 212 C146 206 176 202 206 208 C214 240 210 268 196 281 C150 291 90 290 58 279 C46 262 44 236 48 212Z"/>
+    <path fill="#98938D" d="M34 138 C25 154 24 180 24 202 C24 234 23 250 36 265 Q46 276 62 281 Q56 266 64 262 Q52 250 58 238 Q48 226 52 212 C50 184 46 158 34 138Z"/>
+    <path fill="url(#grey)" d="M229 136 C238 154 240 180 240 202 C240 234 241 250 228 265 Q216 277 194 282 Q198 268 186 264 Q200 252 190 240 Q202 228 196 210 C196 184 208 156 229 136Z"/>
+  </g>
+  <g id="muzzle">
+    <path fill="#F8F2E7" d="M112 206 C146 206 160 226 156 246 C152 268 134 276 110 276 C86 276 70 268 68 246 C66 226 80 206 112 206Z"/>
+    <path fill="#C98C4C" d="M94 160 C104 154 124 154 134 160 C132 184 142 208 138 228 C126 238 96 238 84 228 C82 208 96 184 94 160Z"/>
+    <path fill="#2B2320" d="M90 222 C98 215 124 215 132 222 C135 234 122 244 111 244 C100 244 87 234 90 222Z"/>
+    <path fill="none" stroke="#2B2320" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M111 242 L111 256 M86 258 Q100 262 111 256 Q124 262 138 257"/>
+  </g>
+  <g id="eyes">
+    <path fill="#94602F" d="M54 168 Q72 163 91 170 L91 181 L55 181Z"/>
+    <path fill="#94602F" d="M137 170 Q156 163 175 168 L174 181 L137 181Z"/>
+    <path fill="#2B2320" d="M59 177 L86 177 C85 184 79 187 73 187 C66 187 60 184 59 177Z"/>
+    <path fill="#2B2320" d="M142 177 L169 177 C168 184 162 187 155 187 C149 187 143 184 142 177Z"/>
+  </g>
+</svg>

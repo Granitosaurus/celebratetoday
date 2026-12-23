@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="440"><stop offset="0" stop-color="#F6C488"/><stop offset="1" stop-color="#E29C64"/></linearGradient>
+<linearGradient id="claw" gradientUnits="userSpaceOnUse" x1="150" y1="125" x2="200" y2="200"><stop offset="0" stop-color="#E39A72"/><stop offset="1" stop-color="#B96855"/></linearGradient>
+<linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="180" y1="190" x2="320" y2="345"><stop offset="0" stop-color="#C98768"/><stop offset=".55" stop-color="#A96652"/><stop offset="1" stop-color="#86505A"/></linearGradient>
+</defs>
+<g id="back-legs" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="bl" fill="url(#leg)"><path d="M200 314 Q160 339 120 374 Q108 386 109 402 L110 450 Q123 424 137 400 Q175 369 226 340Z"/></g>
+<use href="#bl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="middle-legs" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="ml" fill="url(#leg)">
+<path d="M180 257 Q110 252 58 252 Q38 253 27 266 L-22 344 Q22 307 60 282 Q115 284 180 294Z"/>
+<path d="M185 292 Q125 308 74 319 Q58 323 50 338 L20 418 Q52 378 84 349 Q135 343 200 325Z"/>
+</g>
+<use href="#ml" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="front-legs" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="fl" fill="url(#leg)"><path d="M186 232 Q135 209 89 193 Q72 189 59 199 L4 262 Q44 236 80 221 Q125 242 172 265Z"/></g>
+<use href="#fl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claw-arms" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="ca" fill="#C47860"><path d="M188 222 Q150 217 130 191 Q116 168 140 153 Q155 141 176 150 L181 176 Q165 176 164 181 Q175 193 211 201Z"/></g>
+<use href="#ca" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claw-hands" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="ch"><path fill="url(#claw)" transform="translate(160 155) scale(.92) translate(-160 -155)" d="M148 154 C148 130 176 120 202 125 C220 128 232 134 240 146 L213 151 L237 158 C228 170 210 176 190 176 C165 177 148 171 148 154Z"/></g>
+<use href="#ch" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claw-tips" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="ct" fill="#FFF3E0"><g transform="translate(160 155) scale(.92) translate(-160 -155)"><path d="M204 125 C229 127 244 138 249 161 Q235 146 208 151Z"/><path d="M207 152 L239 157 Q232 171 206 176Z"/></g></g>
+<use href="#ct" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="carapace" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<path fill="url(#shell)" d="M256 194 C278 191 304 192 322 202 C340 215 356 245 354 275 C354 300 330 318 297 336 Q256 344 215 336 C182 318 158 300 158 275 C156 245 172 215 190 202 C208 192 234 191 256 194Z"/>
+</g>
+<g id="carapace-teeth" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g id="te" fill="#EFC696"><path d="M238 193 L227 183 L225 193 L216 184 L214 196 L203 187 L204 200 L190 193 L194 206 L178 200 L185 213 L168 209 L177 221 L158 220 L169 230 L150 231 L162 240 L143 244 L157 251 L132 268 L162 280 Q158 262 167 248 Q190 211 238 202Z"/></g>
+<use href="#te" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="carapace-shading" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<path fill="#7D4A48" opacity=".75" d="M162 288 Q192 314 256 318 Q320 314 350 288 Q338 314 297 336 Q256 344 215 336 Q174 314 162 288Z"/>
+<path fill="none" stroke="#7D4A48" stroke-width="9" stroke-linecap="round" opacity=".4" d="M224 232 Q208 260 226 290 M288 232 Q304 260 286 290"/>
+</g>
+<g id="carapace-speckles" transform="translate(256 256) scale(.85) translate(-256 -288)" fill="#E9C095">
+<circle cx="197" cy="231" r="7"/><circle cx="183" cy="258" r="5"/><circle cx="222" cy="215" r="5"/><circle cx="256" cy="256" r="6"/><circle cx="317" cy="233" r="6"/><circle cx="329" cy="265" r="5"/><circle cx="288" cy="213" r="4"/><circle cx="244" cy="301" r="4"/><circle cx="197" cy="284" r="4"/><circle cx="311" cy="290" r="5"/>
+</g>
+<g id="eyes" transform="translate(256 256) scale(.85) translate(-256 -288)">
+<g fill="#2A1C1E"><circle cx="241" cy="191" r="6"/><circle cx="271" cy="191" r="6"/></g>
+<g fill="#FFF3E0"><circle cx="239" cy="189" r="1.8"/><circle cx="269" cy="189" r="1.8"/></g>
+</g>
+</svg>

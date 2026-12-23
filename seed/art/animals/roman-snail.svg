@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sh" gradientUnits="userSpaceOnUse" cx="185" cy="200" r="240"><stop offset="0" stop-color="#FFF0C8"/><stop offset=".6" stop-color="#F8D590"/><stop offset="1" stop-color="#E2B066"/></radialGradient>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="0" y1="280" x2="0" y2="450"><stop offset="0" stop-color="#E4D6B6"/><stop offset=".65" stop-color="#E6DABD"/><stop offset="1" stop-color="#CBB78D"/></linearGradient>
+<clipPath id="fc"><path d="M22 440C60 428 95 390 165 372L345 355C372 335 378 286 416 277C452 270 483 298 484 332C486 362 468 383 466 402C482 422 478 447 444 448L90 449C50 449 22 448 22 440Z"/></clipPath>
+<clipPath id="sc"><path id="so" d="M140 176C150 156 172 147 193 151C232 140 278 148 310 170C357 200 378 252 376 309C374 364 340 394 288 394C232 398 168 390 130 356C95 323 92 252 112 214C118 198 128 184 140 176Z"/></clipPath>
+</defs>
+<g transform="translate(0 -46)">
+<g id="ground-shadow"></g>
+<g id="far-tentacles" fill="none" stroke="#C2AE86" stroke-linecap="round">
+<path d="M416 296Q410 232 420 184" stroke-width="18"/><path d="M468 343Q486 334 498 339" stroke-width="14"/>
+</g>
+<g id="foot"><path fill="url(#bd)" d="M22 440C60 428 95 390 165 372L345 355C372 335 378 286 416 277C452 270 483 298 484 332C486 362 468 383 466 402C482 422 478 447 444 448L90 449C50 449 22 448 22 440Z"/></g>
+<g id="body-wrinkles" clip-path="url(#fc)" fill="none" stroke="#C6B187" stroke-width="10" stroke-linecap="round">
+<path d="M88 446Q120 428 135 386M135 448Q170 425 182 388M188 448Q224 428 234 388M242 448Q276 428 286 390M296 448Q330 428 340 388M350 448Q382 428 392 385M404 448Q436 422 440 385M388 345Q425 355 468 398M398 290Q435 298 482 335"/>
+<path d="M95 400Q118 420 138 448M135 384Q170 410 186 448M188 388Q218 410 238 448M242 390Q272 410 292 448M296 390Q324 410 346 448M350 385Q378 410 400 448M380 345Q392 395 454 448M428 285Q405 335 425 375M466 300Q440 340 455 395"/>
+</g>
+<g id="head"><path fill="#F6EEDA" opacity=".6" d="M394 290C420 270 466 284 476 318C450 298 420 296 394 312Z"/></g>
+<g id="near-tentacles" fill="none" stroke-linecap="round">
+<path d="M444 300Q456 244 487 200" stroke="#D6C49C" stroke-width="21"/><path d="M462 358Q482 362 496 383" stroke="#C9B48A" stroke-width="17"/>
+<path d="M450 387Q459 391 467 387" stroke="#A8936A" stroke-width="7"/>
+</g>
+<g id="eye-tips" fill="#3B322B"><circle cx="421" cy="181" r="12"/><circle cx="488" cy="199" r="14"/></g>
+<g id="shell-base">
+<path fill="#B8A275" opacity=".6" d="M112 340C160 420 320 420 368 350L355 394C300 414 180 410 130 374Z" clip-path="url(#fc)"/>
+<use href="#so" fill="url(#sh)"/>
+</g>
+<g id="shell-bands" clip-path="url(#sc)" fill="none" stroke="#C68A4C" stroke-linecap="round">
+<path d="M362 288C350 210 290 162 215 163C175 163 145 180 128 205" stroke-width="15" opacity=".7"/>
+<path d="M382 330C335 270 285 300 215 292C160 285 122 250 125 200" stroke-width="24" opacity=".75"/>
+<path d="M365 378C310 330 250 355 180 338C130 325 100 290 95 245" stroke-width="24" opacity=".75"/>
+<path d="M330 405C280 380 210 395 150 370" stroke-width="16" opacity=".65"/>
+</g>
+<g id="shell-growth-lines" clip-path="url(#sc)" fill="none" stroke="#FFF8E2" stroke-width="12" stroke-linecap="round" opacity=".85">
+<path d="M285 196Q310 180 316 164M320 234Q352 225 372 210M314 268Q345 310 340 385M265 262Q290 320 272 396M215 258Q220 325 188 388M168 253Q152 310 112 340M140 232Q118 250 92 254M196 172Q198 158 194 142"/>
+</g>
+<g id="shell-spiral" fill="none" stroke="#B9824A" stroke-linecap="round">
+<path d="M180 215A10 10 0 0 1 200 215A19 19 0 0 1 162 215A30 30 0 0 1 222 215" stroke-width="8"/>
+<path d="M222 215A44 42 0 0 1 134 215" stroke-width="9"/>
+<path d="M134 215C142 170 205 166 250 178C305 192 340 225 348 265" stroke-width="10"/>
+</g>
+<g id="shell-lip" fill="none" stroke-linecap="round">
+<path d="M345 268C356 310 350 362 290 386" stroke="#BC8448" stroke-width="28" opacity=".75"/>
+<path d="M347 263C381 295 382 372 290 390" stroke="#F8E3CB" stroke-width="20"/>
+</g>
+<g id="shell-highlight"><ellipse cx="248" cy="230" rx="40" ry="21" transform="rotate(30 248 230)" fill="#FFF9E8" opacity=".75"/></g>
+</g>
+</svg>

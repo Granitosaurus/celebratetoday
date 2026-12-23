@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="fw" d="M0,-12C35,-36 115,-49 180,-47C220,-46 237,-24 236,0C234,29 205,47 160,46C100,45 40,30 0,14Z"/>
+<path id="hw" d="M0,-18C40,-50 125,-66 162,-34C196,-3 180,60 132,75C82,90 25,60 0,22Z"/>
+<clipPath id="fc"><use xlink:href="#fw"/></clipPath>
+<clipPath id="hc"><use xlink:href="#hw"/></clipPath>
+<clipPath id="ac"><path d="M256,212C292,212 297,246 295,285C293,335 274,376 256,376C238,376 219,335 217,285C215,246 220,212 256,212Z"/></clipPath>
+<linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e6d2"/><stop offset="1" stop-color="#e3c9b0"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="60" y2="80"><stop offset="0" stop-color="#ee454a"/><stop offset="1" stop-color="#c91f29"/></linearGradient>
+<radialGradient id="ab" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#ffdc62"/><stop offset="1" stop-color="#e5ac28"/></radialGradient>
+<radialGradient id="th" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c3ae9c"/><stop offset="1" stop-color="#8c7b6e"/></radialGradient>
+<radialGradient id="hd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4a4244"/><stop offset="1" stop-color="#231f20"/></radialGradient>
+</defs>
+<g id="legs" fill="none" stroke="#231f20" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M235,192L188,157L151,147M277,192L324,157L361,147"/>
+<path d="M232,208L170,215L135,240M280,208L342,215L377,240"/>
+<path d="M236,300L207,350L199,405M276,300L305,350L313,405"/>
+</g>
+<g id="hindwing-left" transform="translate(244,231) scale(-1,1) rotate(21)"><use xlink:href="#hw" fill="url(#red)"/></g>
+<g id="hindwing-right" transform="translate(268,231) rotate(21)"><use xlink:href="#hw" fill="url(#red)"/></g>
+<g id="hindwing-markings">
+<g transform="translate(244,231) scale(-1,1) rotate(21)">
+<g clip-path="url(#hc)"><path fill="#231f20" d="M118,-90C143,-35 140,35 100,100H220V-90Z"/><path fill="#f8f3ea" d="M88,-90C115,-35 112,35 70,100H100C140,35 143,-35 118,-90Z"/></g>
+<g fill="#231f20"><circle cx="50" cy="12" r="10"/><circle cx="80" cy="-4" r="9"/><circle cx="73" cy="34" r="10"/><circle cx="43" cy="41" r="9"/><circle cx="84" cy="-33" r="8"/></g>
+</g>
+<g transform="translate(268,231) rotate(21)">
+<g clip-path="url(#hc)"><path fill="#231f20" d="M118,-90C143,-35 140,35 100,100H220V-90Z"/><path fill="#f8f3ea" d="M88,-90C115,-35 112,35 70,100H100C140,35 143,-35 118,-90Z"/></g>
+<g fill="#231f20"><circle cx="50" cy="12" r="10"/><circle cx="80" cy="-4" r="9"/><circle cx="73" cy="34" r="10"/><circle cx="43" cy="41" r="9"/><circle cx="84" cy="-33" r="8"/></g>
+</g>
+</g>
+<g id="abdomen"><path fill="url(#ab)" d="M256,212C292,212 297,246 295,285C293,335 274,376 256,376C238,376 219,335 217,285C215,246 220,212 256,212Z"/></g>
+<g id="abdomen-bands" clip-path="url(#ac)" fill="none" stroke="#231f20" stroke-width="13">
+<path d="M205,234Q256,246 307,234M205,261Q256,273 307,261M205,288Q256,300 307,288M205,315Q256,327 307,315M205,342Q256,354 307,342"/>
+</g>
+<g id="forewing-left" transform="translate(248,202) scale(-1,1) rotate(-18)"><use xlink:href="#fw" fill="url(#fg)"/><path clip-path="url(#fc)" fill="#d0bfbc" d="M164,-60C176,-20 174,20 156,60H250V-60Z"/></g>
+<g id="forewing-right" transform="translate(264,202) rotate(-18)"><use xlink:href="#fw" fill="url(#fg)"/><path clip-path="url(#fc)" fill="#c6b4b2" d="M164,-60C176,-20 174,20 156,60H250V-60Z"/></g>
+<g id="forewing-spots" fill="#231f20">
+<g transform="translate(248,202) scale(-1,1) rotate(-18)"><circle cx="39" cy="-13" r="10"/><circle cx="43" cy="15" r="9"/><circle cx="69" cy="-27" r="9"/><circle cx="72" cy="2" r="11"/><circle cx="84" cy="27" r="9"/><circle cx="101" cy="-18" r="11"/><circle cx="114" cy="13" r="11"/><circle cx="131" cy="-32" r="10"/><circle cx="142" cy="-6" r="10"/><circle cx="141" cy="30" r="10"/></g>
+<g transform="translate(264,202) rotate(-18)"><circle cx="39" cy="-13" r="10"/><circle cx="43" cy="15" r="9"/><circle cx="69" cy="-27" r="9"/><circle cx="72" cy="2" r="11"/><circle cx="84" cy="27" r="9"/><circle cx="101" cy="-18" r="11"/><circle cx="114" cy="13" r="11"/><circle cx="131" cy="-32" r="10"/><circle cx="142" cy="-6" r="10"/><circle cx="141" cy="30" r="10"/></g>
+</g>
+<g id="forewing-tip-net" fill="#231f20">
+<g transform="translate(248,202) scale(-1,1) rotate(-18)"><path id="net" d="M172,-39h13v9h-13zM194,-39h13v9h-13zM215,-32h12v9h-12zM182,-22h13v9h-13zM204,-20h13v9h-13zM222,-12h9v9h-9zM172,-5h13v9h-13zM194,-3h13v9h-13zM216,4h13v9h-13zM182,13h13v9h-13zM204,15h13v9h-13zM170,29h13v9h-13zM192,30h13v9h-13z"/></g>
+<g transform="translate(264,202) rotate(-18)"><use xlink:href="#net"/></g>
+</g>
+<g id="thorax"><path fill="url(#th)" d="M230,168Q256,160 282,168L297,196Q290,218 256,230Q222,218 215,196Z"/></g>
+<g id="head"><path fill="url(#hd)" d="M256,134C270,134 286,148 287,163C288,174 274,178 256,178C238,178 224,174 225,163C226,148 242,134 256,134Z"/></g>
+<g id="eyes">
+<circle cx="230" cy="158" r="12" fill="#8a4b3c"/><circle cx="282" cy="158" r="12" fill="#8a4b3c"/>
+<circle cx="227" cy="154" r="4" fill="#f4efe6"/><circle cx="279" cy="154" r="4" fill="#f4efe6"/>
+</g>
+<g id="antennae">
+<path d="M207,170L190,162M305,170L322,162" stroke="#231f20" stroke-width="8" stroke-linecap="round"/>
+<circle cx="213" cy="172" r="12" fill="#ff9a1f"/><circle cx="299" cy="172" r="12" fill="#ff9a1f"/>
+</g>
+</svg>

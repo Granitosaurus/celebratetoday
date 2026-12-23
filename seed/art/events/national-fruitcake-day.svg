@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#d0803f"/><stop offset="1" stop-color="#ae6330"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#f4b56c"/><stop offset="1" stop-color="#dd9149"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b56b33"/><stop offset="1" stop-color="#93501f"/></linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbca84"/><stop offset="1" stop-color="#eaa862"/></linearGradient>
+<path id="face" d="M10,0 Q0,0 0,-10 L0,-128 C-4,-168 40,-182 90,-182 C140,-182 184,-168 180,-128 L180,-10 Q180,0 170,0 Z"/>
+<path id="inner" d="M18,-12 Q12,-12 12,-18 L12,-128 C9,-159 46,-170 90,-170 C134,-170 171,-159 168,-128 L168,-18 Q168,-12 162,-12 Z"/>
+<path id="r" d="M-17,-4 C-16,-16 2,-19 12,-12 C21,-5 19,11 6,15 C-8,19 -19,9 -17,-4Z"/>
+<path id="g" d="M-15,-10 C-5,-19 15,-14 17,-1 C19,12 5,18 -7,14 C-18,10 -21,-3 -15,-10Z"/>
+<path id="y" d="M-16,-9 L7,-16 Q14,-16 16,-9 L18,7 Q17,13 11,14 L-9,16 Q-15,15 -16,9Z"/>
+<path id="n" d="M-19,2 C-17,-11 3,-17 16,-9 C22,-4 18,7 8,9 C-3,9 -12,15 -19,2Z"/>
+<path id="d" d="M-13,-6 C-6,-15 10,-12 14,-3 C17,8 6,14 -4,11 C-14,9 -18,1 -13,-6Z"/>
+</defs>
+<g id="shadow"/>
+<g id="loaf-crust">
+<path fill="url(#side)" d="M196,202 L473,116 L473,234 Q473,246 461,250 L208,336 L196,328Z"/>
+<use href="#face" fill="url(#rim)" transform="matrix(.944 .311 0 1 38 280)"/>
+</g>
+<g id="loaf-top">
+<path fill="url(#top)" d="M38,154 C36,130 52,118 76,114 L341,25 C356,22 374,30 388,35 C440,52 477,79 473,120 L208,210 C212,169 170,142 123,127 C85,114 40,116 38,154Z"/>
+</g>
+<g id="loaf-cut-face">
+<use href="#inner" fill="url(#crumb)" transform="matrix(.944 .311 0 1 38 280)"/>
+</g>
+<g id="loaf-fruit" transform="matrix(.944 .311 0 1 38 280)">
+<use href="#r" fill="#de2432" x="50" y="-139"/>
+<use href="#y" fill="#ffc23f" x="102" y="-148"/>
+<use href="#g" fill="#43a84b" x="142" y="-119"/>
+<use href="#d" fill="#3A1D1A" x="80" y="-108"/>
+<use href="#y" fill="#ffc23f" x="34" y="-90"/>
+<use href="#r" fill="#de2432" x="122" y="-80"/>
+<use href="#g" fill="#43a84b" x="73" y="-63"/>
+<use href="#d" fill="#3A1D1A" x="148" y="-44"/>
+<use href="#r" fill="#de2432" x="38" y="-36"/>
+<use href="#y" fill="#ffc23f" x="106" y="-34"/>
+</g>
+<g id="loaf-nuts" transform="matrix(.944 .311 0 1 38 280)">
+<use href="#n" fill="#ffe7b8" transform="translate(116 -115) rotate(35)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(45 -63) rotate(-30)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(143 -82) rotate(75)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(72 -28) rotate(15)"/>
+<use href="#d" fill="#3A1D1A" x="35" y="-118"/>
+</g>
+<g id="top-nuts">
+<g fill="#ffdc9f">
+<path id="pec" transform="translate(192 114) rotate(48)" d="M-23,0 C-23,-13 -9,-17 0,-13 C10,-17 24,-12 23,0 C24,12 10,17 0,13 C-10,17 -23,13 -23,0Z"/>
+<use href="#pec" transform="translate(64 -22)"/>
+<use href="#pec" transform="translate(128 -44)"/>
+</g>
+<g stroke="#a5652f" stroke-width="5" stroke-linecap="round" fill="none">
+<path d="M180,101 L204,127"/><path d="M244,79 L268,105"/><path d="M308,57 L332,83"/>
+</g>
+</g>
+<g id="top-cherries">
+<g fill="#8a4a20" opacity=".55"><ellipse cx="162" cy="134" rx="28" ry="19"/><ellipse cx="226" cy="112" rx="28" ry="19"/><ellipse cx="290" cy="90" rx="28" ry="19"/><ellipse cx="354" cy="68" rx="28" ry="19"/></g>
+<ellipse cx="160" cy="125" rx="27" ry="23" fill="#de2432"/>
+<ellipse cx="224" cy="103" rx="27" ry="23" fill="#55bd58"/>
+<ellipse cx="288" cy="81" rx="27" ry="23" fill="#de2432"/>
+<ellipse cx="352" cy="59" rx="27" ry="23" fill="#55bd58"/>
+</g>
+<g id="slice-crust" fill="#8f4d24">
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 448)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 445)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 442)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 439)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 436)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 433)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 430)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 427)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 424)"/>
+<use href="#face" transform="matrix(.944 .222 -.444 .556 150 421)"/>
+<use href="#face" fill="#bd7136" transform="matrix(.944 .222 -.444 .556 150 418)"/>
+</g>
+<g id="slice-crumb">
+<use href="#inner" fill="url(#crumb)" transform="matrix(.944 .222 -.444 .556 150 418)"/>
+</g>
+<g id="slice-fruit" transform="matrix(.944 .222 -.444 .556 150 418)">
+<use href="#g" fill="#43a84b" x="48" y="-140"/>
+<use href="#r" fill="#de2432" x="106" y="-143"/>
+<use href="#y" fill="#ffc23f" x="145" y="-115"/>
+<use href="#d" fill="#3A1D1A" x="83" y="-112"/>
+<use href="#r" fill="#de2432" x="37" y="-91"/>
+<use href="#g" fill="#43a84b" x="111" y="-79"/>
+<use href="#y" fill="#ffc23f" x="68" y="-60"/>
+<use href="#r" fill="#de2432" x="143" y="-48"/>
+<use href="#d" fill="#3A1D1A" x="33" y="-39"/>
+<use href="#g" fill="#43a84b" x="100" y="-35"/>
+</g>
+<g id="slice-nuts" transform="matrix(.944 .222 -.444 .556 150 418)">
+<use href="#n" fill="#ffe7b8" transform="translate(42 -119) rotate(-25)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(115 -113) rotate(30)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(77 -87) rotate(70)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(143 -81) rotate(-15)"/>
+<use href="#n" fill="#ffe7b8" transform="translate(65 -30) rotate(10)"/>
+<use href="#d" fill="#3A1D1A" x="138" y="-22"/>
+</g>
+<g id="highlights" fill="#fff">
+<g opacity=".6"><ellipse cx="150" cy="117" rx="8" ry="5"/><ellipse cx="214" cy="95" rx="8" ry="5"/><ellipse cx="278" cy="73" rx="8" ry="5"/><ellipse cx="342" cy="51" rx="8" ry="5"/></g>
+<path opacity=".14" d="M218,216 L464,136 Q472,152 456,158 L226,234 Q214,228 218,216Z"/>
+</g>
+</svg>

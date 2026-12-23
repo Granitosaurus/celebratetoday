@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEBC2"/><stop offset=".6" stop-color="#F3DFB0"/><stop offset="1" stop-color="#E6C988"/></linearGradient>
+<linearGradient id="roll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6DA9C"/><stop offset=".35" stop-color="#E6BC70"/><stop offset="1" stop-color="#CFA050"/></linearGradient>
+<linearGradient id="fea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#C9D8EA"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF6E0"/><stop offset=".5" stop-color="#FFF6E0"/><stop offset="1" stop-color="#D5B272"/></linearGradient>
+<linearGradient id="hold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4904A"/><stop offset=".5" stop-color="#A9742C"/><stop offset="1" stop-color="#7E531B"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F26A0A"/><stop offset=".6" stop-color="#FF9A1E"/><stop offset="1" stop-color="#FFAA2B"/></linearGradient>
+<radialGradient id="shade"><stop offset="0" stop-color="#C8994F"/><stop offset=".6" stop-color="#CFA565" stop-opacity=".85"/><stop offset="1" stop-color="#CFA565" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="scroll-sheet">
+<path d="M118 70H422Q414 160 420 250Q428 350 422 440H118Q126 350 118 260Q112 160 118 70Z" fill="url(#sheet)"/>
+<path d="M118 96H422L421 120Q270 108 117 120Z" fill="#CFA565" opacity=".6"/>
+<ellipse cx="128" cy="392" rx="76" ry="96" fill="url(#shade)" clip-path="url(#c)"/>
+<clipPath id="c"><path d="M118 70H422Q414 160 420 250Q428 350 422 440H118Q126 350 118 260Q112 160 118 70Z"/></clipPath>
+</g>
+<g id="scroll-roll-bottom">
+<rect x="96" y="410" width="348" height="54" rx="25" fill="url(#roll)"/>
+<ellipse cx="420" cy="437" rx="20" ry="25" fill="#F6DA9C"/><ellipse cx="421" cy="438" rx="9" ry="12" fill="#A9742C"/>
+</g>
+<g id="scroll-roll-top">
+<rect x="96" y="44" width="348" height="54" rx="25" fill="url(#roll)"/>
+<ellipse cx="420" cy="71" rx="20" ry="25" fill="#F6DA9C"/><ellipse cx="421" cy="72" rx="9" ry="12" fill="#A9742C"/>
+<ellipse cx="120" cy="71" rx="17" ry="25" fill="#D8AC62"/>
+</g>
+<g id="quill-feather" transform="translate(237 312) rotate(-48) scale(1 .78)">
+<path d="M66 0C90-34 150-50 215-44C260-40 292-22 302-4C290 20 260 36 222 39L200 40L206 5L170 39L144 37L150 2L112 26C98 23 80 13 66 0Z" fill="#4F6D8F" stroke="#4F6D8F" stroke-width="10" stroke-linejoin="round"/>
+<path d="M78-1C100-28 154-42 213-37C250-33 278-20 290-5C278 13 255 28 222 31L207 31L221-9L167 31L153 30L165-12L110 16C102 15 89 8 78-1Z" fill="url(#fea)"/>
+</g>
+<g id="quill-shaft" transform="translate(237 312) rotate(-48)">
+<path d="M0 0L30-10L44-7Q160-12 270-7Q278-4 270-1Q160 3 44 7L30 10Z" fill="#4F6D8F"/>
+</g>
+<g id="candle-holder">
+<path d="M30 448Q34 494 112 494Q190 494 194 448Z" fill="url(#hold)"/>
+<ellipse cx="112" cy="448" rx="82" ry="18" fill="#C8944B"/>
+<ellipse cx="112" cy="449" rx="60" ry="10" fill="#7E531B"/>
+</g>
+<g id="candle-body">
+<path d="M89 336Q89 327 112 327Q135 327 135 336V448Q135 456 112 456Q89 456 89 448Z" fill="url(#wax)" stroke="#A9742C" stroke-width="5"/>
+<ellipse cx="112" cy="336" rx="20" ry="7" fill="#E6C98F"/>
+</g>
+<g id="candle-wick">
+<rect x="106" y="316" width="12" height="24" rx="6" fill="#5A3A1C"/>
+</g>
+<g id="flame-outer">
+<path d="M112 230C119 255 137 270 137 293C137 310 126 321 112 321C98 321 87 310 87 293C87 270 105 255 112 230Z" fill="url(#fl)" stroke="#DC5A08" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g id="flame-core">
+<path d="M112 267C116 281 126 288 126 300C126 310 120 315 112 315C104 315 98 310 98 300C98 288 108 281 112 267Z" fill="#FFF0A6"/>
+</g>
+</svg>

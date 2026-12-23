@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDF5E"/><stop offset=".55" stop-color="#F8C62C"/><stop offset="1" stop-color="#E5A81C"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4E362C"/><stop offset=".45" stop-color="#2E1F1A"/><stop offset="1" stop-color="#1F1410"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3ECDA" stop-opacity=".5"/><stop offset="1" stop-color="#E6DCC4" stop-opacity=".7"/></linearGradient>
+<clipPath id="ab"><path id="abp" d="M222,258C216,300 217,364 228,398C236,434 276,434 284,398C295,364 296,300 290,258Z"/></clipPath>
+</defs>
+<g id="legs" fill="none" stroke="#E08C30" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M236,214L202,188L197,150M234,264L207,329L213,414"/>
+<path d="M276,214L310,188L315,150M278,264L305,329L299,414"/>
+</g>
+<g id="hindwings">
+<g id="hw" transform="translate(238,250) rotate(-58)">
+<path d="M0,-11C-40,-25 -108,-37 -148,-30C-180,-23 -182,8 -160,23C-124,45 -56,32 0,12Z" fill="url(#m)" stroke="#B4713A" stroke-width="10" stroke-linejoin="round"/>
+</g>
+<use href="#hw" transform="matrix(-1,0,0,1,512,0)"/>
+</g>
+<g id="forewings">
+<g id="fw" transform="translate(236,224) rotate(-34)">
+<path d="M0,-12C-60,-24 -170,-35 -232,-33C-264,-31 -268,-8 -250,10C-224,35 -170,36 -112,29C-60,23 -20,15 0,11Z" fill="url(#m)" stroke="#A9662F" stroke-width="11" stroke-linejoin="round"/>
+</g>
+<use href="#fw" transform="matrix(-1,0,0,1,512,0)"/>
+</g>
+<g id="wing-veins">
+<g id="v" fill="none" stroke="#AD6A33" stroke-linecap="round">
+<g transform="translate(236,224) rotate(-34)">
+<path d="M-6,-5C-60,-11 -110,-11 -158,-9M-6,4C-60,9 -110,13 -160,26" stroke-width="7"/>
+<path d="M-158,-24L-154,13" stroke-width="13"/>
+<path d="M-157,-9C-190,-14 -215,-18 -244,-20M-155,2C-190,6 -215,10 -240,16" stroke-width="6"/>
+</g>
+<g transform="translate(238,250) rotate(-58)">
+<path d="M-6,0C-50,-7 -90,-8 -166,-10M-102,-8C-128,3 -142,14 -154,22" stroke-width="6"/>
+<path d="M-101,-24L-100,-6" stroke-width="10"/>
+</g>
+</g>
+<use href="#v" transform="matrix(-1,0,0,1,512,0)"/>
+</g>
+<g id="abdomen">
+<use href="#abp" fill="url(#y)"/>
+</g>
+<g id="abdomen-bands" clip-path="url(#ab)">
+<path d="M200,250H312V283Q256,295 200,283ZM200,310Q256,322 312,310V331Q256,343 200,331ZM200,358Q256,370 312,358V377Q256,389 200,377ZM200,404Q256,416 312,404V440H200Z" fill="url(#d)"/>
+<path d="M270,250H312V440H270C290,380 290,310 270,250Z" fill="#1F1410" opacity=".12"/>
+</g>
+<g id="thorax">
+<path d="M256,194C286,194 298,214 297,237C296,264 280,277 256,277C232,277 216,264 215,237C214,214 226,194 256,194Z" fill="url(#d)"/>
+</g>
+<g id="shoulder-patches" fill="url(#y)">
+<ellipse cx="233" cy="229" rx="15.5" ry="24" transform="rotate(22 233 229)"/>
+<ellipse cx="279" cy="229" rx="15.5" ry="24" transform="rotate(-22 279 229)"/>
+</g>
+<g id="antennae" fill="none" stroke="#4A2C1C" stroke-linecap="round">
+<path d="M244,172C236,142 220,116 200,103M268,172C276,142 292,116 312,103" stroke-width="10"/>
+<path d="M219,120C208,107 196,99 181,94M293,120C304,107 316,99 331,94" stroke-width="15"/>
+</g>
+<g id="head">
+<ellipse cx="256" cy="184" rx="25" ry="23" fill="url(#y)"/>
+</g>
+<g id="eyes" fill="#17110F">
+<ellipse cx="233" cy="182" rx="8" ry="12" transform="rotate(18 233 182)"/>
+<ellipse cx="279" cy="182" rx="8" ry="12" transform="rotate(-18 279 182)"/>
+</g>
+</svg>

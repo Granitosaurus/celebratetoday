@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="wg" cx="0.34" cy="0.28" r="0.8">
+    <stop offset="0" stop-color="#FFF1B0"/><stop offset="0.55" stop-color="#FADF78"/><stop offset="1" stop-color="#E9C452"/>
+  </radialGradient>
+  <radialGradient id="pg" cx="0.32" cy="0.25" r="0.85">
+    <stop offset="0" stop-color="#FAA847"/><stop offset="0.55" stop-color="#E8892B"/><stop offset="1" stop-color="#C96A1E"/>
+  </radialGradient>
+  <radialGradient id="hl" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFFBE0" stop-opacity="0.75"/><stop offset="1" stop-color="#FFF1B0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="legs" fill="none" stroke="#C96A1E" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M190 164 L114 142 L90 101"/><path d="M322 164 L398 142 L422 101"/>
+  <path d="M150 260 L78 258 L54 303"/><path d="M362 260 L434 258 L458 303"/>
+  <path d="M160 360 L96 386 L83 436"/><path d="M352 360 L416 386 L429 436"/>
+</g>
+<g id="feet" fill="none" stroke="#3A2418" stroke-width="17" stroke-linecap="round">
+  <path d="M90 101 L71 82"/><path d="M422 101 L441 82"/>
+  <path d="M54 303 L41 329"/><path d="M458 303 L471 329"/>
+  <path d="M83 436 L70 462"/><path d="M429 436 L442 462"/>
+</g>
+<g id="antennae" fill="none" stroke-linecap="round">
+  <path d="M232 70 C212 34 170 24 137 43 M280 70 C300 34 342 24 375 43" stroke="#C96A1E" stroke-width="13"/>
+  <path d="M155 35 C139 39 126 49 115 64 M357 35 C373 39 386 49 397 64" stroke="#3A2418" stroke-width="20"/>
+</g>
+<g id="head">
+  <ellipse cx="256" cy="91" rx="53" ry="39" fill="url(#pg)"/>
+</g>
+<g id="eyes" fill="#1F1A17">
+  <ellipse cx="210" cy="88" rx="12" ry="18" transform="rotate(22 210 88)"/>
+  <ellipse cx="302" cy="88" rx="12" ry="18" transform="rotate(-22 302 88)"/>
+  <circle cx="207" cy="81" r="4" fill="#FFF1B0"/><circle cx="299" cy="81" r="4" fill="#FFF1B0"/>
+</g>
+<g id="head-spot">
+  <path d="M243 75 Q256 80 269 75 Q266 90 256 101 Q246 90 243 75Z" fill="#1F1A17"/>
+</g>
+<g id="pronotum">
+  <path d="M256 106 C300 104 332 109 348 121 C362 134 364 152 357 167 C346 185 310 184 256 184 C202 184 166 185 155 167 C148 152 150 134 164 121 C180 109 212 104 256 106Z" fill="url(#pg)"/>
+</g>
+<g id="pronotum-spots" fill="#1F1A17">
+  <g id="ps">
+    <path d="M261 167 C262 154 270 137 280 123 C287 116 296 122 292 130 C283 140 278 154 275 168 C272 177 261 176 261 167Z"/>
+    <path d="M305 128 Q314 123 318 132 Q316 141 307 138 Q302 134 305 128Z"/>
+    <path d="M327 146 Q339 142 342 153 Q338 163 328 159 Q322 152 327 146Z"/>
+    <ellipse cx="306" cy="163" rx="8" ry="7"/>
+    <ellipse cx="339" cy="128" rx="6" ry="5"/>
+  </g>
+  <use href="#ps" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-cases">
+  <path d="M256 176 C310 173 366 179 382 200 C394 232 397 268 397 304 C397 402 330 482 256 482 C182 482 115 402 115 304 C115 268 118 232 130 200 C146 179 202 173 256 176Z" fill="url(#wg)"/>
+</g>
+<g id="wing-stripes" fill="#1F1A17">
+  <g id="st">
+    <path d="M275 188 Q282 182 290 188 C294 260 294 360 270 451 C267 458 263 455 264 449 C274 370 278 280 275 188Z"/>
+    <path d="M299 189 Q307 183 315 191 C323 260 321 345 287 434 C283 441 279 438 281 432 C302 360 307 275 299 189Z"/>
+    <path d="M323 192 Q332 186 339 195 C350 260 346 335 309 415 C305 422 301 419 303 413 C328 345 334 275 323 192Z"/>
+    <path d="M347 196 Q356 192 363 202 C375 260 371 325 335 391 C331 398 327 395 329 389 C353 330 360 275 347 196Z"/>
+    <path transform="translate(2 0)" d="M371 214Q378 211 382 222 C392 270 388 317 362 362 C358 368 354 365 356 359 C374 315 380 270 371 214Z"/>
+  </g>
+  <use href="#st" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-seam">
+  <path d="M249 177 Q256 180 263 177 L261 440 L256 481 L251 440Z" fill="#1F1A17"/>
+</g>
+<g id="highlight">
+  <ellipse cx="185" cy="246" rx="55" ry="78" transform="rotate(25 185 246)" fill="url(#hl)" opacity="0.6"/>
+</g>
+</svg>

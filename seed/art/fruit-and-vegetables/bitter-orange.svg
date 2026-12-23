@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="peel" gradientUnits="userSpaceOnUse" cx="120" cy="280" r="220">
+    <stop offset="0" stop-color="#ffa93e"/><stop offset=".55" stop-color="#f27f1c"/><stop offset="1" stop-color="#d4620f"/>
+  </radialGradient>
+  <linearGradient id="leafA" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6fbb52"/><stop offset="1" stop-color="#43913f"/>
+  </linearGradient>
+  <linearGradient id="leafB" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8bd05c"/><stop offset="1" stop-color="#4da344"/>
+  </linearGradient>
+  <linearGradient id="rind" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f58a24"/><stop offset="1" stop-color="#BF5410"/>
+  </linearGradient>
+  <linearGradient id="pith" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff8e6"/><stop offset="1" stop-color="#ffe9bd"/>
+  </linearGradient>
+</defs>
+
+<g id="stem">
+  <path d="M174 222 C176 210 180 200 184 194 L199 198 C194 205 191 213 191 222 Z" fill="#6B7A3A"/>
+</g>
+
+<g id="leaf-back" transform="translate(190 204) rotate(-134)">
+  <path d="M57 0 C75 -50 120 -66 165 -56 C205 -47 228 -14 256 0 C228 14 205 47 165 56 C120 66 75 50 57 0 Z" fill="url(#leafA)"/>
+  <path d="M60 0 Q140 -5 222 0 Q140 7 60 0 Z" fill="#8cc46c" stroke="#8cc46c" stroke-width="3" stroke-linejoin="round"/>
+</g>
+
+<g id="leaf-front" transform="translate(190 204) rotate(-22)">
+  <path d="M57 0 C75 -50 120 -66 165 -56 C205 -47 228 -14 256 0 C228 14 205 47 165 56 C120 66 75 50 57 0 Z" fill="url(#leafB)"/>
+  <path d="M60 0 Q140 -7 222 0 Q140 5 60 0 Z" fill="#a5d47c" stroke="#a5d47c" stroke-width="3" stroke-linejoin="round"/>
+</g>
+
+<g id="leaf-wings" fill="#55a044">
+  <g transform="translate(190 204) rotate(-134)">
+    <path d="M0 -4 L62 -4 L62 4 L0 4 Z"/>
+    <path d="M3 0 C16 -5 28 -20 43 -19 C56 -18 58 -7 51 0 C58 7 56 18 43 19 C28 20 16 5 3 0 Z"/>
+  </g>
+  <g transform="translate(190 204) rotate(-22)">
+    <path d="M0 -4 L62 -4 L62 4 L0 4 Z"/>
+    <path d="M3 0 C16 -5 28 -20 43 -19 C56 -18 58 -7 51 0 C58 7 56 18 43 19 C28 20 16 5 3 0 Z"/>
+  </g>
+</g>
+
+<g id="whole-fruit">
+  <path fill="url(#peel)" d="M312 341 Q317 359 307 374 Q307 393 293 406 Q288 423 271 432 Q261 448 242 453 Q228 466 208 466 Q191 475 172 470 Q153 475 136 466 Q116 466 102 453 Q83 448 73 432 Q56 423 51 406 Q37 393 37 374 Q27 359 32 341 Q27 323 37 308 Q37 289 51 276 Q56 259 73 250 Q83 234 102 229 Q116 216 136 216 Q153 207 172 212 Q191 207 208 216 Q228 216 242 229 Q261 234 271 250 Q288 259 293 276 Q307 289 307 308 Q317 323 312 341 Z"/>
+  <ellipse cx="183" cy="221" rx="20" ry="8" fill="#BF5410"/>
+  <path d="M173 222 Q176 211 182 205 L195 207 Q191 213 192 222 Q183 228 173 222 Z" fill="#6B7A3A"/>
+</g>
+
+<g id="peel-shadow">
+  <path d="M43 385 C62 440 112 470 172 470 C220 470 262 448 288 414 C250 440 210 450 165 447 C112 443 72 422 43 385 Z" fill="#BF5410" opacity=".75"/>
+  <circle cx="359" cy="375" r="118" fill="#a94a0c" opacity=".55" clip-path="url(#fc)"/>
+  <clipPath id="fc"><ellipse cx="172" cy="341" rx="141" ry="130"/></clipPath>
+</g>
+
+<g id="peel-dimples" fill="#a3430a">
+  <circle cx="139" cy="243" r="6"/><circle cx="212" cy="245" r="6"/><circle cx="249" cy="267" r="5.5"/>
+  <circle cx="175" cy="272" r="6.5"/><circle cx="62" cy="322" r="6"/><circle cx="117" cy="317" r="5.5"/>
+  <circle cx="221" cy="304" r="6.5"/><circle cx="160" cy="345" r="6"/><circle cx="86" cy="367" r="6.5"/>
+  <circle cx="220" cy="363" r="5.5"/><circle cx="131" cy="393" r="6.5"/><circle cx="200" cy="412" r="6.5"/>
+  <circle cx="93" cy="420" r="5.5"/><circle cx="241" cy="431" r="5.5"/><circle cx="159" cy="438" r="5.5"/>
+  <circle cx="55" cy="367" r="5"/><circle cx="237" cy="336" r="5"/>
+</g>
+
+<g id="highlight">
+  <ellipse cx="96" cy="276" rx="34" ry="21" transform="rotate(-40 96 276)" fill="#ffd488" opacity=".75"/>
+</g>
+
+<g id="half-rind">
+  <circle cx="368" cy="378" r="112" fill="url(#rind)"/>
+</g>
+
+<g id="half-pith">
+  <circle cx="368" cy="378" r="102" fill="url(#pith)"/>
+</g>
+
+<g id="half-segments" fill="#fa9d2a" stroke="#fa9d2a" stroke-width="3" stroke-linejoin="round">
+  <g transform="translate(368 378)">
+    <path d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(36)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(72)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(108)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(144)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(180)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(216)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(252)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(288)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+    <path transform="rotate(324)" d="M22 -4 L77 -18 Q84 0 77 18 L22 4 Z"/>
+  </g>
+</g>
+
+<g id="half-centre">
+  <circle cx="368" cy="378" r="15" fill="#ffedc4"/>
+</g>
+
+<g id="half-seeds" fill="#fff0bd" stroke="#c46a14" stroke-width="2.5">
+  <g transform="translate(368 378)">
+    <path transform="rotate(-92) translate(19 1) rotate(9)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(-48) translate(28 0) rotate(-14)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(-6) translate(17 0) rotate(10)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(40) translate(27 0) rotate(18)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(84) translate(16 0) rotate(-8)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(133) translate(27 0) rotate(-18)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(179) translate(17 0) rotate(7)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+    <path transform="rotate(225) translate(29 0) rotate(20)" d="M0 0 C8 -4 12 -12 23 -12 C31 -12 35 -6 35 0 C35 6 31 12 23 12 C12 12 8 4 0 0 Z"/>
+  </g>
+</g>
+</svg>

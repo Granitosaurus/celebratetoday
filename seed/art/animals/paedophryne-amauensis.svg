@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDD3D9"/><stop offset="1" stop-color="#9AA2AA"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF0F2"/><stop offset="1" stop-color="#C3C9CF"/></linearGradient>
+<radialGradient id="body" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#B46F49"/><stop offset="1" stop-color="#7F472E"/></radialGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#80492F"/><stop offset="1" stop-color="#623825"/></linearGradient>
+</defs>
+<g id="coin-rim"><circle cx="256" cy="256" r="236" fill="url(#rim)"/></g>
+<g id="coin-face"><circle cx="256" cy="256" r="208" fill="url(#face)"/></g>
+<g id="frog-shadow"><g transform="translate(271 275) rotate(-45) scale(.9)" fill="#6F7780" opacity="0.35"><ellipse cx="0" cy="20" rx="72" ry="90"/><ellipse cx="0" cy="-58" rx="56" ry="48"/></g></g>
+<g id="hind-legs"><g transform="translate(262 264) rotate(-45) scale(.9)">
+<g id="hl">
+<path d="M-30 50 C-62 44 -112 2 -118 24 C-128 46 -92 90 -50 100 C-24 104 -10 66 -30 50Z" fill="url(#leg)"/>
+<path d="M-112 26 C-128 48 -100 90 -62 112 C-46 122 -32 104 -46 92 C-68 76 -88 52 -90 34Z" fill="#6A3D29"/>
+<g stroke="#6A3D29" stroke-width="14" stroke-linecap="round" fill="none"><path d="M-52 108 L-98 112"/><path d="M-54 110 L-88 134"/><path d="M-50 112 L-64 144"/></g>
+<path d="M-108 26 C-90 28 -68 58 -46 68" stroke="#C08058" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+<use href="#hl" transform="scale(-1 1)"/>
+</g></g>
+<g id="body"><g transform="translate(262 264) rotate(-45) scale(.9)"><path d="M0 -52 C48 -52 66 -12 64 30 C62 80 36 112 0 112 C-36 112 -62 80 -64 30 C-66 -12 -48 -52 0 -52Z" fill="url(#body)"/></g></g>
+<g id="head"><g transform="translate(262 264) rotate(-45) scale(.9)"><path d="M-58 -24 C-62 -62 -42 -102 -16 -114 Q0 -121 16 -114 C42 -102 62 -62 58 -24 C40 -6 -40 -6 -58 -24Z" fill="url(#body)"/></g></g>
+<g id="front-legs"><g transform="translate(262 264) rotate(-45) scale(.9)">
+<g id="fl">
+<path d="M-48 -14 Q-94 -6 -96 -22 L-92 -54" stroke="#6A3D29" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<g stroke="#6A3D29" stroke-width="13" stroke-linecap="round" fill="none"><path d="M-92 -54 L-116 -66"/><path d="M-92 -54 L-100 -82"/><path d="M-92 -54 L-78 -78"/></g>
+</g>
+<use href="#fl" transform="scale(-1 1)"/>
+</g></g>
+<g id="back-mottling"><g transform="translate(262 264) rotate(-45) scale(.9)" fill="#EBAA68">
+<path d="M-30 -34 C-10 -48 6 -28 24 -36 C42 -32 34 -12 14 -10 C0 4 -18 -4 -26 -12 C-42 -16 -40 -28 -30 -34Z"/>
+<path d="M8 18 C30 8 46 26 36 42 C24 48 22 66 6 60 C-8 48 -4 28 8 18Z"/>
+<path d="M-34 36 C-20 28 -10 44 -18 56 C-26 68 -44 62 -42 50Z"/>
+<ellipse cx="-4" cy="86" rx="20" ry="11"/>
+<ellipse cx="0" cy="-86" rx="14" ry="9"/>
+</g></g>
+<g id="pale-speckles"><g transform="translate(262 264) rotate(-45) scale(.9)" fill="#D3E2EE">
+<circle cx="-50" cy="12" r="9.5"/><circle cx="-48" cy="70" r="8.5"/><circle cx="51" cy="22" r="9.5"/><circle cx="43" cy="68" r="8.5"/>
+<circle cx="-92" cy="56" r="9.5"/><circle cx="92" cy="60" r="9.5"/><circle cx="-68" cy="90" r="8"/><circle cx="94" cy="-24" r="8"/>
+</g></g>
+<g id="eyes"><g transform="translate(262 264) rotate(-45) scale(.9)" fill="#17110E"><ellipse cx="-44" cy="-62" rx="21" ry="23"/><ellipse cx="44" cy="-62" rx="21" ry="23"/></g></g>
+<g id="eye-highlights" fill="#fff">
+<circle cx="189" cy="249" r="7.5"/><circle cx="245" cy="193" r="7.5"/>
+</g>
+</svg>

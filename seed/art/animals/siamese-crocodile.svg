@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="0" y1="215" x2="0" y2="320"><stop offset="0" stop-color="#b4bf5c"/><stop offset=".5" stop-color="#bdc566"/><stop offset="1" stop-color="#d2d07c"/></linearGradient>
+<linearGradient id="belly" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="322"><stop offset="0" stop-color="#fbf4cc"/><stop offset="1" stop-color="#eee3a4"/></linearGradient>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="0" y1="285" x2="0" y2="335"><stop offset="0" stop-color="#98a53f"/><stop offset="1" stop-color="#7c8a30"/></linearGradient>
+<clipPath id="tc"><path d="M258 268C315 272 378 294 428 291C458 289 478 272 494 246C494 280 468 312 428 315C370 320 310 317 258 317Z"/></clipPath>
+</defs>
+<g id="far-legs" fill="#636f2a">
+<path d="M150 292Q136 303 130 318L116 323Q112 331 122 331L146 330Q148 318 170 308Z"/>
+<path d="M258 292Q288 296 284 312L292 322Q306 323 304 331L274 331Q266 316 250 312Z"/>
+</g>
+<g id="tail">
+<path fill="url(#back)" d="M258 268C315 272 378 294 428 291C458 289 478 272 494 246C494 280 468 312 428 315C370 320 310 317 258 317Z"/>
+</g>
+<g id="tail-scutes" fill="#7a8638" stroke="#7a8638" stroke-width="3" stroke-linejoin="round">
+<path d="M270 273L285 248L294 275ZM297 276L313 253L321 281ZM325 282L342 260L348 287ZM353 288L371 267L376 293ZM381 293L400 272L405 294ZM409 294L429 271L432 293ZM437 292L456 265L458 287ZM462 283L476 254L479 270Z"/>
+</g>
+<g id="body">
+<path fill="url(#back)" d="M118 236C138 244 148 266 188 265C222 262 250 264 276 272L282 315C250 321 200 321 170 317C148 312 140 290 118 286Z"/>
+</g>
+<g id="belly">
+<path fill="url(#belly)" d="M118 275C142 278 152 300 185 301C220 303 250 300 280 302C330 306 390 309 440 306C420 316 390 316 360 317C320 318 300 319 270 318C240 321 200 321 170 317C148 312 140 290 118 286Z"/>
+</g>
+<g id="bands" fill="#3f4429" clip-path="url(#tc)">
+<path d="M293 260H309L303 303Q296 308 292 302ZM323 260H339L333 305Q326 310 322 304ZM353 270H369L363 306Q356 311 352 305ZM383 270H399L393 306Q386 311 382 305ZM413 270H428L424 304Q418 310 413 303ZM441 260H455L461 299Q453 307 448 301Z"/>
+</g>
+<g id="back-scutes">
+<path fill="#7a8638" d="M188 268L200 256L209 265L222 252L231 266L244 255L253 269L264 260L273 275Q230 262 188 268Z"/>
+<g fill="#6d7832"><ellipse cx="203" cy="281" rx="10" ry="7"/><ellipse cx="231" cy="284" rx="11" ry="8"/><ellipse cx="257" cy="283" rx="8" ry="6"/></g>
+</g>
+<g id="near-legs">
+<path fill="url(#leg)" stroke="#e8e29a" stroke-width="3" d="M160 286C174 279 190 286 194 298Q199 309 187 314Q175 317 166 320L168 328Q170 335 160 334L132 334Q130 327 142 325L139 320Q146 315 153 316L172 306C162 302 154 295 160 286Z"/>
+<path fill="url(#leg)" stroke="#e8e29a" stroke-width="3" d="M268 281C250 275 232 288 221 300Q214 309 223 314L238 320L232 326Q224 327 226 334L259 334Q266 333 262 326L254 314L243 307C258 310 279 301 268 281Z"/>
+</g>
+<g id="neck-scutes" fill="#59642a" stroke="#59642a" stroke-width="4" stroke-linejoin="round">
+<path d="M134 245Q136 221 147 219Q156 224 155 254ZM156 255Q159 228 170 227Q179 234 176 263Z"/>
+</g>
+<g id="lower-jaw">
+<path fill="url(#belly)" d="M25 263C45 263 55 269 70 266C92 263 106 270 118 262L142 258Q148 280 134 289C110 293 70 287 40 281Q26 277 25 263Z"/>
+</g>
+<g id="teeth" fill="#fffbea" stroke="#59642a" stroke-width="2.5" stroke-linejoin="round">
+<path d="M60 263L74 264L67 278ZM77 263L89 264L83 276ZM92 265L103 265L97 275Z"/>
+</g>
+<g id="head">
+<path fill="url(#back)" d="M21 260C19 251 23 244 31 243Q39 241 45 248C58 249 68 244 78 239Q85 229 95 231L122 232L140 243Q146 257 138 266C128 270 120 265 112 265C100 269 86 261 72 264C62 266 54 265 49 260Q44 256 39 261Q30 265 21 260Z"/>
+<circle cx="31" cy="249" r="3.5" fill="#3f4429"/>
+<path fill="none" stroke="#59642a" stroke-width="3.5" stroke-linecap="round" d="M23 260Q30 265 39 261Q44 256 49 260C54 265 62 266 72 264C86 261 100 269 112 265C120 265 128 270 137 265"/>
+<path fill="#fffbea" stroke="#3f4429" stroke-width="2.5" stroke-linejoin="round" d="M37 270L45 249Q47 245 49 249L57 270Q47 275 37 270Z"/>
+</g>
+<g id="eye-crest">
+<path fill="#8f9c43" d="M97 236Q101 232 104 215Q106 208 114 209Q126 210 128 224Q130 236 139 244Q118 240 97 236Z"/>
+</g>
+<g id="eye">
+<ellipse cx="89" cy="240" rx="11" ry="9.5" fill="#3f4429"/>
+<ellipse cx="89" cy="240.5" rx="8" ry="7" fill="#e5b92f"/>
+<ellipse cx="89" cy="240.5" rx="2.6" ry="6.5" fill="#1f2214"/>
+<circle cx="86" cy="237.5" r="2" fill="#fff8d8"/>
+</g>
+</svg>

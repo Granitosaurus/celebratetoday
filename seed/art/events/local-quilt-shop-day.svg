@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C8BD6"/><stop offset="1" stop-color="#63529C"/></linearGradient>
+<linearGradient id="ub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ADCE0"/><stop offset="1" stop-color="#3AA7B4"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8C08A"/><stop offset="1" stop-color="#B9854F"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="90" y1="50" x2="420" y2="380"><stop offset="0" stop-color="#EC5C72"/><stop offset="1" stop-color="#BC2F4A"/></linearGradient>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="112" y1="72" x2="400" y2="358"><stop offset="0" stop-color="#FFFAEB"/><stop offset="1" stop-color="#FBE8C4"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AEEAEA"/><stop offset="1" stop-color="#6CCBD3"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDA75"/><stop offset="1" stop-color="#F6B53E"/></linearGradient>
+</defs>
+<g id="bolt-lower">
+<rect x="58" y="436" width="396" height="58" rx="14" fill="url(#lb)"/>
+<path d="M76 465H436" stroke="#B9ACE6" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="bolt-upper">
+<rect x="58" y="378" width="396" height="58" rx="14" fill="url(#ub)"/>
+<path d="M76 407H436" stroke="#C4F2F3" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="bolt-cores">
+<rect x="440" y="389" width="38" height="36" rx="5" fill="url(#core)"/>
+<rect x="34" y="447" width="38" height="36" rx="5" fill="url(#core)"/>
+<path d="M448 400h24M448 414h24M40 458h24M40 472h24" stroke="#8E623C" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g id="quilt-folds">
+<rect x="108" y="18" width="296" height="70" rx="22" fill="url(#red)"/>
+<rect x="99" y="32" width="314" height="60" rx="20" fill="#7A4A3A"/>
+<rect x="99" y="31" width="314" height="50" rx="19" fill="#FBE3BA"/>
+</g>
+<g id="quilt-binding">
+<rect x="91" y="47" width="330" height="336" rx="26" fill="#7A4A3A"/>
+<rect x="91" y="50" width="330" height="330" rx="24" fill="url(#red)"/>
+</g>
+<g id="quilt-panel">
+<rect x="113" y="72" width="286" height="286" rx="7" fill="url(#bg)"/>
+</g>
+<g id="corner-patches" fill="url(#teal)">
+<rect x="132" y="91" width="58" height="58" rx="3"/>
+<rect x="322" y="91" width="58" height="58" rx="3"/>
+<rect x="132" y="281" width="58" height="58" rx="3"/>
+<rect x="322" y="281" width="58" height="58" rx="3"/>
+</g>
+<g id="star-points" fill="url(#red)">
+<path d="M194 153V91L256 153Z"/><path d="M318 153V91L256 153Z"/>
+<path d="M194 277V339L256 277Z"/><path d="M318 277V339L256 277Z"/>
+<path d="M194 153H132L194 215Z"/><path d="M194 277H132L194 215Z"/>
+<path d="M318 153H380L318 215Z"/><path d="M318 277H380L318 215Z"/>
+</g>
+<g id="star-centre">
+<rect x="194" y="153" width="124" height="124" fill="url(#gold)"/>
+</g>
+<g id="quilting-stitches" fill="none" stroke="#7A4A3A">
+<!-- centre: running stitch, dashes meet at the corners -->
+<path stroke-width="9" stroke-dasharray="15 8" stroke-dashoffset="7.5" d="M210 169H302M302 169V261M302 261H210M210 261V169"/>
+<!-- corner patches: 38-unit squares, three stitches a side -->
+<g stroke-width="8" stroke-dasharray="9 5.5">
+<path d="M142 101h38M180 101v38M180 139h-38M142 139v-38"/>
+<path d="M332 101h38M370 101v38M370 139h-38M332 139v-38"/>
+<path d="M142 291h38M180 291v38M180 329h-38M142 329v-38"/>
+<path d="M332 291h38M370 291v38M370 329h-38M332 329v-38"/>
+</g>
+</g>
+</svg>

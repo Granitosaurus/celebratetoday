@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D29A5E"/><stop offset="1" stop-color="#A87039"/></linearGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62DDD3"/><stop offset="1" stop-color="#38BDB5"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A948D"/><stop offset="1" stop-color="#1F7772"/></linearGradient>
+<linearGradient id="pil" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFD2A8"/><stop offset="1" stop-color="#FF9F5A"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C0E89E"/><stop offset="1" stop-color="#98CC75"/></linearGradient>
+<clipPath id="front"><path d="M112 158 Q256 288 400 158 L404 192 Q256 362 108 192 Z"/></clipPath>
+</defs>
+<g id="ground"><rect x="20" y="418" width="472" height="32" rx="16" fill="url(#grass)"/></g>
+<g id="post-left"><rect x="24" y="58" width="36" height="376" rx="12" fill="url(#wood)"/></g>
+<g id="post-right"><rect x="452" y="58" width="36" height="376" rx="12" fill="url(#wood)"/></g>
+<g id="cloth-back"><path d="M120 122 Q256 244 392 122 L404 192 Q256 362 108 192 Z" fill="url(#back)"/></g>
+<g id="pillow"><g transform="translate(170 167) rotate(28) scale(0.82 0.72)"><path d="M-44 -22 Q-45 -32 -32 -28 Q0 -22 32 -28 Q45 -32 44 -22 Q37 0 44 22 Q45 32 32 28 Q0 22 -32 28 Q-45 32 -44 22 Q-37 0 -44 -22 Z" fill="url(#pil)"/></g></g>
+<g id="cloth-front"><path d="M112 158 Q256 288 400 158 L404 192 Q256 362 108 192 Z" fill="url(#teal)"/></g>
+<g id="cloth-stripes" clip-path="url(#front)" stroke="#FFF1D0" stroke-width="27" fill="none">
+<path d="M158 160 L136 250"/><path d="M208 185 L198 300"/><path d="M256 190 L256 320"/><path d="M304 185 L314 300"/><path d="M354 160 L376 250"/>
+</g>
+<g id="ropes-left" stroke="#C9A063" stroke-width="12" stroke-linecap="round" fill="none"><path d="M56 100 L119 127"/><path d="M56 100 L113 157"/><path d="M56 100 L109 187"/></g>
+<g id="ropes-right" stroke="#C9A063" stroke-width="12" stroke-linecap="round" fill="none"><path d="M456 100 L393 127"/><path d="M456 100 L399 157"/><path d="M456 100 L403 187"/></g>
+<g id="post-knots" fill="#D5AE72"><rect x="20" y="86" width="44" height="28" rx="12"/><rect x="448" y="86" width="44" height="28" rx="12"/></g>
+</svg>

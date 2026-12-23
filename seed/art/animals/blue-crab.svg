@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="150" y1="220" x2="340" y2="370"><stop offset="0" stop-color="#C3D88C"/><stop offset=".55" stop-color="#98B364"/><stop offset="1" stop-color="#748F50"/></linearGradient>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="260" x2="0" y2="470"><stop offset="0" stop-color="#8ACDF5"/><stop offset="1" stop-color="#52AAE6"/></linearGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55ACEE"/><stop offset="1" stop-color="#2674C2"/></linearGradient>
+<g id="pad" fill="none">
+<path d="M224 345L190 385L181 418" stroke="url(#lg)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="160" cy="447" rx="51" ry="27" transform="rotate(-50 160 447)" fill="url(#lg)"/>
+<path d="M175 431L148 461" stroke="#DCEBF2" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="walk" fill="url(#lg)" stroke="url(#lg)" stroke-linejoin="round" stroke-linecap="round">
+<path d="M188 310L92 302L58 323" fill="none" stroke-width="20"/><path d="M51 315L66 331L30 357Z" stroke-width="3"/>
+<path d="M196 328L106 337L74 364" fill="none" stroke-width="20"/><path d="M66 357L82 372L44 403Z" stroke-width="3"/>
+<path d="M208 340L132 366L105 395" fill="none" stroke-width="20"/><path d="M97 388L113 403L77 437Z" stroke-width="3"/>
+</g>
+<g id="arm" fill="none" stroke-linecap="round">
+<path d="M208 255L150 217L76 177" stroke="#2A78C4" stroke-width="35" stroke-linejoin="round"/>
+<path d="M141 204L92 177" stroke="#7DC0F0" stroke-width="10"/>
+</g>
+<g id="pincer" transform="translate(73 177) rotate(-52)">
+<path d="M-12 0C-10-24 30-32 78-30C125-28 165-19 184 3Q185 7 180 6C160-3 135-5 108-3Q101 2 108 8C135 8 158 8 174 11Q179 12 175 16C158 28 130 31 95 30C45 30-10 24-12 0Z" fill="url(#cl)"/>
+</g>
+<g id="tip" transform="translate(73 177) rotate(-52)" fill="#E5683A">
+<path d="M160-12Q178-5 184 3Q185 7 180 6Q170 1 158-2Z"/><path d="M157 9L174 11Q179 12 175 16L162 23Z"/>
+<path d="M12-12Q50-23 100-17" fill="none" stroke="#DCEBF2" stroke-width="12" stroke-linecap="round"/>
+</g>
+<path id="spine" d="M158 250Q128 270 86 278Q128 285 156 302Z" fill="#9CB866"/>
+<path id="spinetip" d="M112 271L86 278L113 283Q119 277 112 271Z" fill="#D9643A"/>
+<path id="teeth" d="M224 238L206 219L205 233L190 220L189 236L174 223L175 240L158 229L163 246L145 237L153 255L134 248L144 266L170 280L224 255Z" fill="#C3D98C"/>
+</defs>
+<g id="paddles"><use href="#pad"/><use href="#pad" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="walking-legs"><use href="#walk"/><use href="#walk" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="claw-arms"><use href="#arm"/><use href="#arm" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="claws"><use href="#pincer"/><use href="#pincer" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="claw-tips"><use href="#tip"/><use href="#tip" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="side-spines"><use href="#spine"/><use href="#spinetip"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#spine"/><use href="#spinetip"/></g></g>
+<g id="shell"><path d="M256 233Q240 227 222 232Q168 232 144 264L146 290C172 302 186 320 196 344Q206 362 226 362L286 362Q306 362 316 344C326 320 340 302 366 290L368 264Q344 232 290 232Q272 227 256 233Z" fill="url(#sh)"/></g>
+<g id="shell-teeth"><use href="#teeth"/><use href="#teeth" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="shell-shading">
+<path d="M146 290C172 302 186 320 196 344Q206 362 226 362L286 362Q306 362 316 344C326 320 340 302 366 290C330 298 318 342 256 344C194 342 182 298 146 290Z" fill="#5F7350" opacity=".6"/>
+<path d="M164 279Q200 268 232 284M348 279Q312 268 280 284" fill="none" stroke="#5F7350" stroke-width="9" stroke-linecap="round" opacity=".45"/>
+</g>
+<g id="eyes"><g fill="#1E2426"><circle cx="224" cy="226" r="12"/><circle cx="288" cy="226" r="12"/></g><g fill="#DCEBF2"><circle cx="220" cy="222" r="3.5"/><circle cx="284" cy="222" r="3.5"/></g></g>
+</svg>

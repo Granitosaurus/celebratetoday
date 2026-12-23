@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EC72"/><stop offset=".5" stop-color="#7DCB4E"/><stop offset="1" stop-color="#3E9A3C"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="180" y1="0" x2="350" y2="0"><stop offset="0" stop-color="#D33F70"/><stop offset="1" stop-color="#A3214F"/></linearGradient>
+<radialGradient id="be" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#6E3585"/><stop offset=".6" stop-color="#3B1746"/><stop offset="1" stop-color="#280E32"/></radialGradient>
+<linearGradient id="bu" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FBD3E0"/><stop offset=".55" stop-color="#F3A6C2"/><stop offset="1" stop-color="#D05A88"/></linearGradient>
+<path id="leaf" d="M0 0C14 18 42 20 62 7C82-7 88-28 86-52C83-103 42-133 17-161C9-170 5-179 0-188C-5-179-9-170-17-161C-42-133-83-103-86-52C-88-28-82-7-62 7C-42 20-14 18 0 0Z"/>
+<path id="veins" d="M-5 2C-5-50-3-110 0-158C3-110 5-50 5 2ZM0-30C20-38 40-52 57-76C45-46 25-28 2-18ZM0-30C-20-38-40-52-57-76C-45-46-25-28-2-18ZM0-82C14-90 25-101 35-118C29-94 17-80 2-70ZM0-82C-14-90-25-101-35-118C-29-94-17-80-2-70Z"/>
+</defs>
+<g id="stem" fill="none" stroke="url(#st)" stroke-linecap="round">
+<path d="M270 489C325 430 312 372 266 320C216 262 200 200 232 142" stroke-width="23"/>
+<path d="M232 142C245 112 260 82 282 61" stroke-width="20"/>
+<path d="M282 61C303 40 335 40 342 64C348 85 330 98 317 88" stroke-width="15"/>
+</g>
+<g id="leaf-stalks" fill="none" stroke="#A3214F" stroke-width="15" stroke-linecap="round">
+<path d="M301 403Q312 383 336 379"/>
+<path d="M263 317Q251 292 219 294"/>
+<path d="M222 247Q240 227 266 227"/>
+<path d="M233 140Q226 123 205 120"/>
+</g>
+<g id="leaf-back" transform="translate(334 379) rotate(101) scale(.77)"><use href="#leaf" fill="url(#lg)"/></g>
+<g id="leaf-left" transform="translate(219 294) rotate(-80) scale(1)"><use href="#leaf" fill="url(#lg)"/></g>
+<g id="leaf-right" transform="translate(266 227) rotate(79) scale(.87)"><use href="#leaf" fill="url(#lg)"/></g>
+<g id="leaf-top" transform="translate(205 120) rotate(-52) scale(.54)"><use href="#leaf" fill="url(#lg)"/></g>
+<g id="leaf-veins" fill="#B8476B">
+<use href="#veins" transform="translate(334 379) rotate(101) scale(.77)"/>
+<use href="#veins" transform="translate(219 294) rotate(-80)"/>
+<use href="#veins" transform="translate(266 227) rotate(79) scale(.87)"/>
+<use href="#veins" transform="translate(205 120) rotate(-52) scale(.54)"/>
+</g>
+<g id="leaf-highlights" fill="#EEFACF" stroke="#EEFACF" stroke-width="6" stroke-linejoin="round">
+<path d="M74 252C90 224 125 213 165 226C172 230 168 238 159 237C128 232 103 240 87 260C79 268 70 262 74 252Z"/>
+<path d="M298 187C323 163 362 161 392 178C398 184 392 190 385 187C357 176 329 179 310 196C300 204 291 196 298 187Z"/>
+<path d="M361 358C385 350 418 357 438 376C443 383 436 388 430 383C409 369 387 366 367 373C355 376 350 362 361 358Z"/>
+<path d="M169 85C174 74 189 76 201 87C206 94 200 98 194 94C186 87 180 87 176 91C170 95 166 91 169 85Z"/>
+</g>
+<g id="flower-spike" fill="none" stroke="#A3214F" stroke-width="14" stroke-linecap="round">
+<path d="M229 160C285 178 366 180 394 146C404 130 402 100 402 58"/>
+</g>
+<g id="flower-buds" fill="url(#bu)" stroke="#B8476B" stroke-width="4">
+<path d="M402 22C422 36 422 62 402 68C382 62 382 36 402 22Z"/>
+<path d="M366 56C390 56 404 76 396 92C380 101 364 84 366 56Z"/>
+<path d="M440 64C442 92 426 109 410 100C402 84 416 64 440 64Z"/>
+<path d="M364 100C388 99 403 119 396 135C380 145 363 128 364 100Z"/>
+<path d="M441 108C442 136 425 153 409 143C402 127 417 108 441 108Z"/>
+</g>
+<g id="berry-spike" fill="none" stroke="#A3214F" stroke-width="15" stroke-linecap="round">
+<path d="M303 419C264 385 205 385 172 424L140 468M165 432L150 400M172 424L190 422M158 444L179 460M150 455L104 461M155 450L139 436"/>
+</g>
+<g id="berries" fill="url(#be)">
+<circle cx="150" cy="396" r="17"/>
+<circle cx="191" cy="421" r="17"/>
+<circle cx="138" cy="435" r="17"/>
+<circle cx="179" cy="462" r="17"/>
+<circle cx="102" cy="462" r="17"/>
+<circle cx="140" cy="476" r="17"/>
+</g>
+<g id="berry-highlights" fill="#E6CCF2">
+<circle cx="144" cy="390" r="7"/><circle cx="185" cy="415" r="7"/><circle cx="132" cy="429" r="7"/><circle cx="173" cy="456" r="7"/><circle cx="96" cy="456" r="7"/><circle cx="134" cy="470" r="7"/>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0BF84"/><stop offset="1" stop-color="#D59C62"/></linearGradient>
+<linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8F6238"/><stop offset="1" stop-color="#6A4626"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6A06C"/><stop offset="1" stop-color="#B9834F"/></linearGradient>
+<radialGradient id="fur" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F4BC7C"/><stop offset="1" stop-color="#D09054"/></radialGradient>
+<radialGradient id="muz" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF0CF"/><stop offset="1" stop-color="#EFD29E"/></radialGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#DDA62E"/></linearGradient>
+<radialGradient id="mouth" cx="0.6" cy="0.6" r="0.7"><stop offset="0" stop-color="#9A6A18"/><stop offset="1" stop-color="#D9A030"/></radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4EAE2"/><stop offset="1" stop-color="#6BB8B2"/></linearGradient>
+</defs>
+<g id="box-inside"><path d="M94 290 L118 258 H394 L418 290 Z" fill="url(#inside)"/></g>
+<g id="lamp-stem"><path d="M108 171 L136 164 L167 290 L137 296 Z" fill="#A8854C"/></g>
+<g id="lamp-shade">
+<path d="M67 62 L152 40 L200 178 L32 222 Z" fill="url(#shade)" stroke="url(#shade)" stroke-width="12" stroke-linejoin="round"/>
+<path d="M32 222 L200 178" stroke="#3F8581" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="horn-neck"><path d="M346 290 C346 232 362 186 396 145 L420 165 C396 198 380 236 380 290 Z" fill="url(#brass)"/></g>
+<g id="horn-bell">
+<path d="M397 149 C394 113 381 91 361 66 L475 156 C448 150 429 154 418 165 Z" fill="url(#brass)"/>
+<ellipse cx="418" cy="111" rx="73" ry="36" transform="rotate(38.2 418 111)" fill="#FFE27A"/>
+<ellipse cx="418" cy="111" rx="53" ry="21" transform="rotate(38.2 418 111)" fill="url(#mouth)"/>
+</g>
+<g id="teddy-ears">
+<circle cx="207" cy="143" r="24" fill="url(#fur)"/><circle cx="305" cy="143" r="24" fill="url(#fur)"/>
+<circle cx="208" cy="144" r="12" fill="#F6DDAE"/><circle cx="304" cy="144" r="12" fill="#F6DDAE"/>
+</g>
+<g id="teddy-head">
+<path d="M216 248 C192 262 188 286 188 310 H324 C324 286 320 262 296 248 Z" fill="#CB8C52"/>
+<ellipse cx="256" cy="198" rx="66" ry="64" fill="url(#fur)"/>
+</g>
+<g id="teddy-muzzle"><ellipse cx="256" cy="229" rx="34" ry="27" fill="url(#muz)"/></g>
+<g id="teddy-face" fill="#3A2A20">
+<circle cx="229" cy="198" r="11"/><circle cx="283" cy="198" r="11"/>
+<circle cx="226" cy="194" r="3.5" fill="#FFF3DC"/><circle cx="280" cy="194" r="3.5" fill="#FFF3DC"/>
+<path d="M242 217 Q256 209 270 217 Q267 229 256 232 Q245 229 242 217Z"/>
+<path d="M256 229 V240 M243 239 Q249 247 256 240 Q263 247 269 239" fill="none" stroke="#3A2A20" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="teddy-patch">
+<path d="M262 141 L308 151 L299 182 L253 172 Z" fill="#FBE7BC" stroke="#FBE7BC" stroke-width="5" stroke-linejoin="round"/>
+<path d="M287 135 L283 153 M316 171 L298 167 M266 186 L270 169" stroke="#3A2A20" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="box-front">
+<path d="M94 284 H418 V484 Q418 492 410 492 H102 Q94 492 94 484 Z" fill="url(#front)"/>
+<path d="M94 284 H418 V298 H94 Z" fill="#FAD7A4"/>
+</g>
+<g id="box-flaps">
+<path d="M96 284 L28 320 L42 372 L96 340 Z" fill="url(#flap)" stroke="url(#flap)" stroke-width="8" stroke-linejoin="round"/>
+<path d="M416 284 L484 320 L470 372 L416 340 Z" fill="url(#flap)" stroke="url(#flap)" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="teddy-paw">
+<path d="M180 290 C180 258 232 258 232 290 V308 C232 342 180 342 180 308 Z" fill="url(#fur)" stroke="#A06A3A" stroke-width="4"/>
+<ellipse cx="206" cy="314" rx="17" ry="15" fill="#F9E2B4"/>
+</g>
+</svg>

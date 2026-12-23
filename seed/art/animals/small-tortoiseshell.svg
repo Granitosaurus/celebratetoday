@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="or" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="300" y2="420">
+<stop offset="0" stop-color="#FF8A2E"/><stop offset="1" stop-color="#EC6418"/></linearGradient>
+<radialGradient id="hb" gradientUnits="userSpaceOnUse" cx="256" cy="290" r="125">
+<stop offset="0" stop-color="#6B4428"/><stop offset=".45" stop-color="#3A261C"/><stop offset="1" stop-color="#2A1D18"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D29A62"/><stop offset="1" stop-color="#8A5A34"/></linearGradient>
+<!-- left wings; right side mirrored -->
+<path id="fw" d="M250 220 C205 165 130 90 46 68 C28 64 20 76 24 92 C30 112 44 120 42 140 C40 158 56 164 58 180 C54 202 62 228 80 250 C130 266 200 268 250 265 Z"/>
+<path id="hw" d="M250 250 C200 244 130 248 100 272 C78 300 86 350 108 380 C116 398 128 396 136 408 C150 432 180 446 202 430 C232 408 248 350 254 290 Z"/>
+<clipPath id="fc"><use xlink:href="#fw"/></clipPath>
+<clipPath id="hc"><use xlink:href="#hw"/></clipPath>
+</defs>
+
+<g id="antennae" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g fill="none" stroke="#4A3024" stroke-width="8" stroke-linecap="round">
+<path d="M248 170 Q218 90 170 40"/><path d="M264 170 Q294 90 342 40"/></g>
+<g fill="#2A1D18"><ellipse cx="170" cy="40" rx="11" ry="18" transform="rotate(-42 170 40)"/><ellipse cx="342" cy="40" rx="11" ry="18" transform="rotate(42 342 40)"/></g>
+<g fill="#F6C64A"><circle cx="165" cy="33" r="5"/><circle cx="347" cy="33" r="5"/></g>
+</g>
+
+<g id="hindwings" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="hwl"><use xlink:href="#hw" fill="url(#or)"/>
+<g clip-path="url(#hc)"><use xlink:href="#hw" fill="none" stroke="#4A3024" stroke-width="66"/></g></g>
+<use xlink:href="#hwl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="hindwing-dark-bases" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<path id="db" clip-path="url(#hc)" fill="url(#hb)" d="M258 252 L150 254 C160 270 150 290 165 305 C160 325 180 335 178 355 C188 375 205 385 225 388 L262 370 Z"/>
+<use xlink:href="#db" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="hindwing-blue-crescents" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="hbc" fill="none" stroke="#80CCFF" stroke-width="14" stroke-linecap="round">
+<path d="M110 290 Q101 299 108 309"/><path d="M108 325 Q103 336 113 344"/><path d="M119 359 Q118 371 130 376"/><path d="M140 388 Q143 399 155 399"/><path d="M169 411 Q177 419 188 412"/><path d="M203 399 Q213 399 216 389"/>
+</g>
+<use xlink:href="#hbc" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewings" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<use xlink:href="#fw" fill="url(#or)"/><use xlink:href="#fw" fill="url(#or)" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-margins" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="fm" clip-path="url(#fc)">
+<path fill="#4A3024" d="M0 40 L60 40 C54 60 52 80 66 96 C84 112 72 134 78 150 C94 164 86 184 88 196 C86 220 92 236 108 256 L125 290 L0 290 Z"/>
+</g>
+<use xlink:href="#fm" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-yellow-patches" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="fy" clip-path="url(#fc)" fill="#FFD04F">
+<path d="M84 50 L240 130 L260 225 L220 215 L178 178 L140 160 L100 145 L76 100 Z"/>
+</g>
+<use xlink:href="#fy" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-black-bars" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="fb" clip-path="url(#fc)" fill="#2A1D18">
+<path d="M97 60 L135 75 L128 148 Q111 160 101 142 Z"/>
+<path d="M157 88 L187 107 L170 172 Q151 183 142 163 Z"/>
+<path d="M207 123 L252 162 L252 230 L224 208 Q202 214 194 194 Z"/>
+</g>
+<use xlink:href="#fb" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-black-spots" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="fs" fill="#2A1D18">
+<circle cx="139" cy="196" r="12"/><circle cx="160" cy="220" r="12"/><ellipse cx="136" cy="243" rx="27" ry="18"/>
+</g>
+<use xlink:href="#fs" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-white-tips" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<path id="wt" fill="#FFF8EA" stroke="#2A1D18" stroke-width="9" d="M65 77 Q82 73 93 86 Q96 104 88 120 Q73 118 66 103 Q60 89 65 77 Z"/>
+<use xlink:href="#wt" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="forewing-blue-crescents" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<g id="fbc" fill="none" stroke="#80CCFF" stroke-width="14" stroke-linecap="round">
+<path d="M45 93 Q48 103 57 108"/><path d="M62 130 Q56 139 61 147"/><path d="M70 164 Q69 173 75 179"/><path d="M73 193 Q68 202 73 210"/><path d="M77 219 Q75 227 81 233"/><path d="M87 243 Q91 248 98 249"/>
+</g>
+<use xlink:href="#fbc" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="body" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<path fill="url(#bd)" d="M256 188 C271 188 277 215 276 240 C275 260 270 268 269 275 C272 310 266 358 256 372 C246 358 240 310 243 275 C242 268 237 260 236 240 C235 215 241 188 256 188Z"/>
+<g fill="none" stroke="#3A261C" stroke-width="5" stroke-linecap="round"><path d="M247 302 Q256 308 265 302"/><path d="M248 326 Q256 332 264 326"/><path d="M248 349 Q256 354 264 349"/></g>
+</g>
+
+<g id="head" transform="matrix(1.02 0 0 .87 -5.12 48)">
+<circle cx="256" cy="178" r="22" fill="url(#bd)"/>
+<g fill="#2A1D18"><ellipse cx="237" cy="173" rx="9" ry="12"/><ellipse cx="275" cy="173" rx="9" ry="12"/></g>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="ab" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8e6050"/><stop offset=".6" stop-color="#70473b"/><stop offset="1" stop-color="#57362d"/></radialGradient>
+<radialGradient id="ca" cx=".38" cy=".33" r=".72"><stop offset="0" stop-color="#f6bea6"/><stop offset=".6" stop-color="#e0907b"/><stop offset="1" stop-color="#c0705f"/></radialGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#ffd8c6"/><stop offset="1" stop-color="#ffd8c6" stop-opacity="0"/></radialGradient>
+<path id="l1" d="M272 176C352 156 382 104 388 36"/>
+<path id="l2" d="M290 188C366 166 434 178 476 112"/>
+<path id="l3" d="M290 204C370 216 436 240 468 326"/>
+<path id="l4" d="M284 218C370 250 400 360 396 462"/>
+<mask id="outside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<rect width="512" height="512" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="31" stroke-linecap="round">
+<use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/>
+<g transform="matrix(-1 0 0 1 512 0)"><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/></g>
+</g>
+</mask>
+</defs>
+<g id="legs-back" fill="none" stroke-linecap="round">
+<g stroke="#946758" stroke-width="33"><use href="#l3"/><use href="#l4"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l3"/><use href="#l4"/></g></g>
+<g stroke="#b48373" stroke-width="16"><use href="#l3" x="-3" y="-4"/><use href="#l4" x="-3" y="-4"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l3" x="3" y="-4"/><use href="#l4" x="3" y="-4"/></g></g>
+</g>
+<g id="legs-front" fill="none" stroke-linecap="round">
+<g stroke="#946758" stroke-width="33"><use href="#l1"/><use href="#l2"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l1"/><use href="#l2"/></g></g>
+<g stroke="#b48373" stroke-width="16"><use href="#l1" x="-3" y="-4"/><use href="#l2" x="-3" y="-4"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l1" x="3" y="-4"/><use href="#l2" x="3" y="-4"/></g></g>
+</g>
+<g id="leg-hairs" mask="url(#outside)" fill="none" stroke="#d99c8a">
+<g stroke-width="50" stroke-dasharray="12 12" stroke-dashoffset="-2"><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/></g></g>
+<g stroke-width="60" stroke-dasharray="6 18" stroke-dashoffset="-5"><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#l1"/><use href="#l2"/><use href="#l3"/><use href="#l4"/></g></g>
+</g>
+<g id="pedipalps" fill="none">
+<g stroke="#d99c8a" stroke-width="42" stroke-dasharray="10 12" stroke-dashoffset="-40"><path d="M272 140C300 112 300 80 284 44"/><path d="M240 140C212 112 212 80 228 44"/></g>
+<g stroke="#9c6e5e" stroke-width="27" stroke-linecap="round"><path d="M272 140C300 112 300 80 284 44"/><path d="M240 140C212 112 212 80 228 44"/></g>
+<g stroke="#c29080" stroke-width="11" stroke-linecap="round"><path d="M270 137C298 109 298 77 282 41"/><path d="M238 137C210 109 210 77 226 41"/></g>
+</g>
+<g id="spinnerets" stroke="#946758" stroke-width="17" stroke-linecap="round"><path d="M240 432L231 463M272 432L281 463"/></g>
+<g id="abdomen"><path d="M239 240H273V280H239Z" fill="#57362d"/><ellipse cx="256" cy="355" rx="70" ry="84" fill="url(#ab)"/></g>
+<g id="abdomen-hairs" fill="none" stroke="#d99c8a">
+<path d="M310.4 302.2A71 85 0 1 1 201.6 302.2" stroke-width="24" stroke-dasharray="11 12"/>
+<path d="M314 298A76 90 0 1 1 198 298" stroke-width="26" stroke-dasharray="6 17" stroke-dashoffset="-3"/>
+<path d="M226 326l-5 14M286 326l5 14M256 348v16M222 372l-5 14M290 372l5 14M242 398l-2 15M270 398l2 15M256 305v14" stroke="#c48d7c" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="chelicerae" fill="#b06c5d"><ellipse cx="239" cy="123" rx="18" ry="23"/><ellipse cx="273" cy="123" rx="18" ry="23"/></g>
+<g id="carapace"><ellipse cx="256" cy="188" rx="63" ry="69" fill="url(#ca)"/></g>
+<g id="carapace-highlight"><ellipse cx="236" cy="168" rx="32" ry="30" fill="url(#hl)"/></g>
+<g id="fovea"><ellipse cx="256" cy="198" rx="11" ry="8" fill="#2e211e"/></g>
+<g id="eyes" fill="#2e211e"><ellipse cx="256" cy="139" rx="17" ry="11"/><circle cx="251" cy="136" r="3.5" fill="#f3d5ca"/></g>
+</svg>

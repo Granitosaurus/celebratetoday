@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD96B"/><stop offset=".5" stop-color="#E0A526"/><stop offset="1" stop-color="#A86F0C"/></linearGradient>
+<radialGradient id="face" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#43599F"/><stop offset="1" stop-color="#263570"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0F8FD"/><stop offset=".45" stop-color="#DCEBF5"/><stop offset="1" stop-color="#8DB4D4"/></linearGradient>
+<linearGradient id="glass-r" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#F0F8FD"/><stop offset=".45" stop-color="#DCEBF5"/><stop offset="1" stop-color="#8DB4D4"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FAAD0"/><stop offset="1" stop-color="#3D6690"/></linearGradient>
+<linearGradient id="wine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE788"/><stop offset=".5" stop-color="#FBD762"/><stop offset="1" stop-color="#EDB02E"/></linearGradient>
+</defs>
+<g id="clock-rim"><circle cx="256" cy="200" r="180" fill="url(#rim)"/></g>
+<g id="clock-face"><circle cx="256" cy="200" r="144" fill="url(#face)"/></g>
+<g id="clock-ticks" fill="#FFF4D6">
+<rect x="244" y="60" width="24" height="42" rx="8"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(30 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(60 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(90 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(120 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(150 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(180 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(210 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(240 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(270 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(300 256 200)"/>
+<rect x="248" y="58" width="16" height="22" rx="5" transform="rotate(330 256 200)"/>
+</g>
+<g id="hour-hand"><path d="M256 200V131" transform="rotate(-4 256 200)" stroke="#FFF4D6" stroke-width="28" stroke-linecap="round"/></g>
+<g id="minute-hand"><path d="M256 200V97" transform="rotate(-30 256 200)" stroke="#FFF4D6" stroke-width="16" stroke-linecap="round"/></g>
+<g id="clock-hub"><circle cx="256" cy="200" r="19" fill="url(#rim)"/></g>
+<g id="flute-left-glass" transform="translate(234 270) rotate(15)">
+<rect x="-9.5" y="118" width="19" height="90" fill="url(#stem)"/>
+<ellipse cx="0" cy="209" rx="40" ry="14" fill="url(#stem)"/>
+<ellipse cx="-3" cy="205" rx="26" ry="5" fill="#B5D3EA"/>
+<path d="M-23 0C-25 45-25 80-19 105C-15 121-8 128 0 128C8 128 15 121 19 105C25 80 25 45 23 0Z" fill="url(#glass)"/>
+</g>
+<g id="flute-left-champagne" transform="translate(234 270) rotate(15)">
+<path d="M-17 32Q0 37 17 32C18 55 18 80 13.5 101C10 115 5 120 0 120C-5 120-10 115-13.5 101C-18 80-18 55-17 32Z" fill="url(#wine)"/>
+</g>
+<g id="flute-right-glass" transform="matrix(-1 0 0 1 512 0) translate(234 270) rotate(15)">
+<rect x="-9.5" y="118" width="19" height="90" fill="url(#stem)"/>
+<ellipse cx="0" cy="209" rx="40" ry="14" fill="url(#stem)"/>
+<ellipse cx="3" cy="205" rx="26" ry="5" fill="#B5D3EA"/>
+<path d="M-23 0C-25 45-25 80-19 105C-15 121-8 128 0 128C8 128 15 121 19 105C25 80 25 45 23 0Z" fill="url(#glass-r)"/>
+</g>
+<g id="flute-right-champagne" transform="matrix(-1 0 0 1 512 0) translate(234 270) rotate(15)">
+<path d="M-17 32Q0 37 17 32C18 55 18 80 13.5 101C10 115 5 120 0 120C-5 120-10 115-13.5 101C-18 80-18 55-17 32Z" fill="url(#wine)"/>
+</g>
+<g id="bubbles" fill="#FFFFFF">
+<g transform="translate(234 270) rotate(15)"><circle cx="-6" cy="50" r="6.5"/><circle cx="6" cy="68" r="6"/><circle cx="-4" cy="86" r="5.5"/><circle cx="3" cy="104" r="5"/></g>
+<g transform="matrix(-1 0 0 1 512 0) translate(234 270) rotate(15)"><circle cx="-6" cy="50" r="6.5"/><circle cx="6" cy="68" r="6"/><circle cx="-4" cy="86" r="5.5"/><circle cx="3" cy="104" r="5"/></g>
+</g>
+<g id="clink-sparkles" fill="#FFFFFF">
+<path d="M256 221Q261 241 276 246Q261 251 256 270Q251 251 236 246Q251 241 256 221Z"/>
+<path d="M214 217Q218 231 230 235Q218 239 214 253Q210 239 198 235Q210 231 214 217Z"/>
+<path d="M298 217Q302 231 314 235Q302 239 298 253Q294 239 282 235Q294 231 298 217Z"/>
+</g>
+</svg>

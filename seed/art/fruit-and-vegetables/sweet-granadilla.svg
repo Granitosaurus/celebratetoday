@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sh" cx="0.34" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFD066"/><stop offset="0.6" stop-color="#FFB238"/><stop offset="1" stop-color="#F59A2A"/></radialGradient>
+<linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F29A2E"/><stop offset="1" stop-color="#C4681A"/></linearGradient>
+<linearGradient id="pi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF1"/><stop offset="1" stop-color="#F1E5CC"/></linearGradient>
+<radialGradient id="pu" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#DCE7E1"/><stop offset="1" stop-color="#BDCAC3"/></radialGradient>
+<clipPath id="wc"><path d="M175 125C262 125 320 205 320 300C320 394 258 459 175 459C92 459 30 394 30 300C30 205 88 125 175 125Z"/></clipPath>
+</defs>
+<g id="whole-stalk">
+<path d="M175 138C173 100 176 62 194 32" fill="none" stroke="#A1904A" stroke-width="24" stroke-linecap="round"/>
+<path d="M169 126C168 94 173 62 189 33" fill="none" stroke="#CDBC72" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="whole-shell">
+<path d="M175 125C262 125 320 205 320 300C320 394 258 459 175 459C92 459 30 394 30 300C30 205 88 125 175 125Z" fill="url(#sh)"/>
+</g>
+<g id="whole-shade">
+<g clip-path="url(#wc)">
+<path d="M32 330C50 410 110 446 180 446C240 446 290 418 318 350L330 470L30 470Z" fill="#CF7420" opacity="0.65"/>
+<ellipse cx="352" cy="358" rx="132" ry="137" fill="#A9560F" opacity="0.7"/>
+</g>
+<ellipse cx="176" cy="135" rx="24" ry="8" fill="#CF7420"/>
+</g>
+<g id="whole-speckles" fill="#FFF0C8">
+<circle cx="164" cy="172" r="10"/>
+<circle cx="221" cy="181" r="8"/>
+<circle cx="264" cy="220" r="10"/>
+<circle cx="195" cy="221" r="7"/>
+<circle cx="134" cy="247" r="9"/>
+<circle cx="66" cy="272" r="10"/>
+<circle cx="222" cy="263" r="9"/>
+<circle cx="171" cy="297" r="8"/>
+<circle cx="102" cy="319" r="10"/>
+<circle cx="60" cy="347" r="7"/>
+<circle cx="194" cy="359" r="9"/>
+<circle cx="132" cy="384" r="10"/>
+<circle cx="184" cy="423" r="8"/>
+</g>
+<g id="whole-highlight">
+<ellipse cx="103" cy="207" rx="23" ry="44" transform="rotate(36 103 207)" fill="#FFE3AE" opacity="0.75"/>
+</g>
+<g id="half-shell">
+<ellipse cx="362" cy="362" rx="124" ry="129" fill="url(#hs)"/>
+</g>
+<g id="half-pith">
+<ellipse cx="362" cy="362" rx="113" ry="118" fill="url(#pi)"/>
+</g>
+<g id="half-pulp">
+<ellipse cx="362" cy="362" rx="90" ry="95" fill="url(#pu)"/>
+</g>
+<g id="seed-halos" fill="#EEF4F0">
+<ellipse cx="357" cy="356" rx="14" ry="18" transform="rotate(35 357 356)"/>
+<ellipse cx="398" cy="355" rx="14" ry="18" transform="rotate(-70 398 355)"/>
+<ellipse cx="384" cy="394" rx="14" ry="18" transform="rotate(-25 384 394)"/>
+<ellipse cx="340" cy="390" rx="14" ry="18" transform="rotate(65 340 390)"/>
+<ellipse cx="319" cy="352" rx="14" ry="18" transform="rotate(10 319 352)"/>
+<ellipse cx="346" cy="319" rx="14" ry="18" transform="rotate(115 346 319)"/>
+<ellipse cx="383" cy="320" rx="14" ry="18" transform="rotate(215 383 320)"/>
+<ellipse cx="429" cy="380" rx="14" ry="18" transform="rotate(-20 429 380)"/>
+<ellipse cx="406" cy="419" rx="14" ry="18" transform="rotate(-60 406 419)"/>
+<ellipse cx="363" cy="432" rx="14" ry="18" transform="rotate(75 363 432)"/>
+<ellipse cx="320" cy="416" rx="14" ry="18" transform="rotate(10 320 416)"/>
+<ellipse cx="298" cy="379" rx="14" ry="18" transform="rotate(130 298 379)"/>
+<ellipse cx="299" cy="334" rx="14" ry="18" transform="rotate(50 299 334)"/>
+<ellipse cx="319" cy="303" rx="14" ry="18" transform="rotate(175 319 303)"/>
+<ellipse cx="365" cy="290" rx="14" ry="18" transform="rotate(100 365 290)"/>
+<ellipse cx="408" cy="298" rx="14" ry="18" transform="rotate(220 408 298)"/>
+<ellipse cx="431" cy="338" rx="14" ry="18" transform="rotate(175 431 338)"/>
+</g>
+<g id="half-seeds" fill="#2B2726">
+<defs><path id="s" d="M0-14C3-10 9-4 9 3C9 10 5 13 0 13C-5 13-9 10-9 3C-9-4-3-10 0-14Z"/></defs>
+<use href="#s" transform="translate(357 356) rotate(35)"/>
+<use href="#s" transform="translate(398 355) rotate(-70)"/>
+<use href="#s" transform="translate(384 394) rotate(-25)"/>
+<use href="#s" transform="translate(340 390) rotate(65)"/>
+<use href="#s" transform="translate(319 352) rotate(10)"/>
+<use href="#s" transform="translate(346 319) rotate(115)"/>
+<use href="#s" transform="translate(383 320) rotate(215)"/>
+<use href="#s" transform="translate(429 380) rotate(-20)"/>
+<use href="#s" transform="translate(406 419) rotate(-60)"/>
+<use href="#s" transform="translate(363 432) rotate(75)"/>
+<use href="#s" transform="translate(320 416) rotate(10)"/>
+<use href="#s" transform="translate(298 379) rotate(130)"/>
+<use href="#s" transform="translate(299 334) rotate(50)"/>
+<use href="#s" transform="translate(319 303) rotate(175)"/>
+<use href="#s" transform="translate(365 290) rotate(100)"/>
+<use href="#s" transform="translate(408 298) rotate(220)"/>
+<use href="#s" transform="translate(431 338) rotate(175)"/>
+</g>
+<g id="pulp-highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round" opacity="0.8">
+<path d="M290 326Q297 308 309 297" stroke-width="8"/>
+<path d="M379 278Q389 281 397 286" stroke-width="6"/>
+</g>
+</svg>

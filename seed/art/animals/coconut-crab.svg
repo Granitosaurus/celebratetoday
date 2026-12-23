@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bcc8fa"/><stop offset="1" stop-color="#7686cc"/></radialGradient>
+<radialGradient id="ab" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4dcf8"/><stop offset="1" stop-color="#be96ce"/></radialGradient>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="40" y1="40" x2="470" y2="420"><stop offset="0" stop-color="#a3b3f2"/><stop offset="1" stop-color="#7282c8"/></linearGradient>
+<radialGradient id="cl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a9b7f6"/><stop offset="1" stop-color="#5f6eb6"/></radialGradient>
+<radialGradient id="co" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffdca6"/><stop offset="1" stop-color="#d09050"/></radialGradient>
+</defs>
+<g id="abdomen"><ellipse cx="256" cy="128" rx="82" ry="72" fill="url(#ab)"/></g>
+<g id="abdomen-bands" fill="none" stroke="#6a4a80" stroke-width="12" stroke-linecap="round">
+<path d="M205 83Q256 62 307 83"/><path d="M183 116Q256 90 329 116"/><path d="M180 150Q256 124 332 150"/>
+</g>
+<g id="legs-third-pair">
+<g id="l3"><path d="M208 196L156 126" stroke="url(#lg)" stroke-width="27" stroke-linecap="round" fill="none"/><path d="M143 122Q140 85 118 55Q165 79 171 119Z" fill="url(#lg)"/><path d="M145 134L167 118" stroke="#f08348" stroke-width="12" stroke-linecap="round"/></g>
+<use href="#l3" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="legs-second-pair">
+<g id="l2"><path d="M208 218L148 190L92 152" stroke="url(#lg)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M78 140Q28 165 24 253Q52 191 105 167Z" fill="url(#lg)"/><path d="M85 166L104 139" stroke="#f08348" stroke-width="13" stroke-linecap="round"/></g>
+<use href="#l2" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="legs-first-pair">
+<g id="l1"><path d="M210 251L140 247L80 268" stroke="url(#lg)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M63 260Q22 295 36 392Q52 318 100 286Z" fill="url(#lg)"/><path d="M75 254L86 285" stroke="#f08348" stroke-width="13" stroke-linecap="round"/></g>
+<use href="#l1" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="carapace"><path d="M256 168C293 168 310 185 330 197C347 218 338 262 312 277Q291 286 282 307Q256 321 230 307Q221 286 200 277C174 262 165 218 182 197C202 185 219 168 256 168Z" fill="url(#sh)"/></g>
+<g id="carapace-markings" fill="none" stroke="#6271b4" stroke-width="12" stroke-linecap="round">
+<path d="M256 190V264"/><path d="M216 213Q204 236 214 257"/><path d="M296 213Q308 236 298 257"/>
+</g>
+<g id="antennae" fill="none" stroke="#f0743a" stroke-width="14" stroke-linecap="round">
+<path d="M236 307C205 350 122 315 104 366S96 425 68 452"/><path d="M276 307C307 350 390 315 408 366S416 425 444 452"/>
+</g>
+<g id="eyes">
+<circle cx="238" cy="301" r="13" fill="#c4271c"/><circle cx="274" cy="301" r="13" fill="#c4271c"/>
+<circle cx="234" cy="297" r="4" fill="#ffd9cc"/><circle cx="270" cy="297" r="4" fill="#ffd9cc"/>
+</g>
+<g id="coconut">
+<ellipse cx="256" cy="391" rx="55" ry="62" fill="url(#co)"/>
+<g fill="none" stroke="#a86c34" stroke-width="7" stroke-linecap="round"><path d="M237 345Q219 380 229 422"/><path d="M262 339Q249 385 259 440"/><path d="M286 355Q299 385 286 422"/></g>
+</g>
+<g id="claw-right">
+<path d="M213 274L170 317L170 362" fill="none" stroke="#7585cc" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M159 309L183 332" stroke="#f08348" stroke-width="14" stroke-linecap="round"/>
+<g id="pin">
+<path d="M175 344C139 349 132 399 151 431C169 461 200 479 243 470L237 455Q214 453 202 437Q217 429 239 437L241 422Q229 407 211 405C218 374 207 341 175 344Z" fill="url(#cl)"/>
+<path d="M243 470Q220 479 197 468L209 449Q219 455 237 455ZM239 437Q225 431 213 433L212 405Q232 409 241 422Z" fill="#2c3052"/>
+<path d="M160 373Q153 401 170 427" fill="none" stroke="#f79a63" stroke-width="13" stroke-linecap="round"/>
+</g>
+</g>
+<g id="claw-left">
+<path d="M299 274L349 310L357 353" fill="none" stroke="#7585cc" stroke-width="41" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 301L339 326" stroke="#f08348" stroke-width="17" stroke-linecap="round"/>
+<use href="#pin" transform="translate(350 385) scale(-1.28 1.28) translate(-175 -385)"/>
+</g>
+</svg>

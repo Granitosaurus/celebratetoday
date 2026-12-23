@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8CB98"/><stop offset=".5" stop-color="#E5A570"/><stop offset="1" stop-color="#C07F54"/></linearGradient>
+<linearGradient id="claw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4B47C"/><stop offset=".5" stop-color="#DF8D5A"/><stop offset="1" stop-color="#B96A43"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAD3A4"/><stop offset=".5" stop-color="#E3A26E"/><stop offset="1" stop-color="#B3754E"/></linearGradient>
+<linearGradient id="fanA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8CB98"/><stop offset="1" stop-color="#D99A68"/></linearGradient>
+<linearGradient id="fanB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CF8A5C"/><stop offset="1" stop-color="#A96A47"/></linearGradient>
+<linearGradient id="patch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FFFD"/><stop offset=".5" stop-color="#CDEBE6"/><stop offset="1" stop-color="#8FD0C8"/></linearGradient>
+<path id="leg" d="M224 236Q172 236 130 282M224 260Q166 262 128 324M224 283Q170 290 138 364M228 302Q190 318 169 394"/>
+<path id="plate" d="M-11 0C-18 18-23 44-16 55Q0 68 16 55C23 44 18 18 11 0Z" stroke="#7A4A30" stroke-width="5"/>
+<path id="arm1" d="M229 217Q188 244 151 232" fill="none" stroke="#B97750" stroke-width="27" stroke-linecap="round"/>
+<path id="arm2" d="M155 233Q126 222 126 188" fill="none" stroke="#D98C5C" stroke-width="34" stroke-linecap="round"/>
+<path id="hand" transform="scale(1.1 1)" d="M-13 2C-31-10-38-38-36-66C-35-95-27-122-8-139Q-2-142-2-134C-10-112-9-90 4-76C12-88 17-108 14-129Q15-137 22-132C36-112 40-84 37-58C35-30 27-8 13 2Q0 8-13 2Z"/>
+</defs>
+<g id="antennae" fill="none" stroke="#C08A64" stroke-width="12" stroke-linecap="round">
+<path d="M243 160C229 128 205 92 212 54C216 28 196 19 166 26C151 30 140 37 133 49"/>
+<path d="M269 160C283 128 307 92 300 54C296 28 316 19 346 26C361 30 372 37 379 49"/>
+</g>
+<g id="walking-legs" fill="none" stroke="#D2996E" stroke-width="12.5" stroke-linecap="round">
+<use href="#leg"/><use href="#leg" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="tail-fan" transform="translate(25.6 0) scale(.9 1)">
+<use href="#plate" transform="translate(248 427) rotate(55)" fill="url(#fanA)"/>
+<use href="#plate" transform="translate(264 427) rotate(-55)" fill="url(#fanA)"/>
+<use href="#plate" transform="translate(252 427) rotate(28)" fill="url(#fanB)"/>
+<use href="#plate" transform="translate(260 427) rotate(-28)" fill="url(#fanB)"/>
+<use href="#plate" transform="translate(256 427)" fill="url(#fanA)"/>
+</g>
+<g id="abdomen"><path d="M217 305H295C299 345 295 390 289 434Q256 448 223 434C217 390 213 345 217 305Z" fill="url(#shell)"/></g>
+<g id="abdomen-segments">
+<g fill="url(#band)">
+<path d="M215 312Q256 321 297 312L296 331Q256 342 216 331Z"/>
+<path d="M216.6 332.5Q256 341.5 295.4 332.5L294.4 351.5Q256 362.5 217.6 351.5Z"/>
+<path d="M218.2 353Q256 362 293.8 353L292.8 372Q256 383 219.2 372Z"/>
+<path d="M219.8 373.5Q256 382.5 292.2 373.5L291.2 392.5Q256 403.5 220.8 392.5Z"/>
+<path d="M221.4 394Q256 403 290.6 394L289.6 413Q256 424 222.4 413Z"/>
+<path d="M223 414.5Q256 423.5 289 414.5L288 433.5Q256 444.5 224 433.5Z"/>
+</g>
+<path d="M216 331Q256 342 296 331M217.6 351.5Q256 362.5 294.4 351.5M219.2 372Q256 383 292.8 372M220.8 392.5Q256 403.5 291.2 392.5M222.4 413Q256 424 289.6 413M224 433.5Q256 444.5 288 433.5" fill="none" stroke="#6B402A" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="claw-arms">
+<use href="#arm1"/><use href="#arm2"/>
+<g transform="matrix(-1 0 0 1 512 0)"><use href="#arm1"/><use href="#arm2"/></g>
+</g>
+<g id="claws">
+<use href="#hand" transform="translate(128 196) rotate(-19)" fill="url(#claw)"/>
+<use href="#hand" transform="matrix(-1 0 0 1 512 0) translate(128 196) rotate(-19)" fill="url(#claw)"/>
+</g>
+<g id="claw-red-edges">
+<g id="red" transform="translate(128 196) rotate(-19)">
+<path transform="scale(1.1 1)" d="M-17-3C-31-15-35-40-33-66C-32-93-25-117-9-134" fill="none" stroke="#B63A26" stroke-width="8" stroke-linecap="round"/>
+<path transform="scale(1.1 1)" d="M-22-122Q-16-133-8-139Q-2-142-2-134L-7-119Q-13-125-22-122ZM14-117L14-129Q15-137 22-132Q28-124 31-115Q22-121 14-117Z" fill="#B63A26"/>
+</g>
+<use href="#red" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="signal-patches">
+<ellipse transform="translate(128 196) rotate(-19) translate(13 -63) rotate(20)" rx="18" ry="23" fill="url(#patch)"/>
+<ellipse transform="matrix(-1 0 0 1 512 0) translate(128 196) rotate(-19) translate(13 -63) rotate(20)" rx="18" ry="23" fill="url(#patch)"/>
+</g>
+<g id="carapace"><path d="M256 137C260 156 266 166 277 173C293 186 299 209 298 233C303 262 303 294 293 316Q256 334 219 316C209 294 209 262 214 233C213 209 219 186 235 173C246 166 252 156 256 137Z" fill="url(#shell)"/></g>
+<g id="carapace-groove" fill="none" stroke="#5C3A2A" stroke-linecap="round">
+<path d="M219 231Q232 250 249 255M293 231Q280 250 263 255" stroke-width="6"/>
+<path d="M245 267Q241 290 244 311M267 267Q271 290 268 311" stroke-width="4" opacity=".6"/>
+</g>
+<g id="eyes">
+<circle cx="232" cy="167" r="10.5" fill="#17130F"/><circle cx="280" cy="167" r="10.5" fill="#17130F"/>
+<circle cx="229" cy="164" r="3" fill="#E8DCCF"/><circle cx="277" cy="164" r="3" fill="#E8DCCF"/>
+</g>
+</svg>

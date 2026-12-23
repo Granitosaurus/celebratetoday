@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="p" d="M0 0C-30-48-108-98-108-150C-110-192-72-218-28-212C-10-209 6-214 34-213C82-209 112-180 106-142C98-92 34-46 0 0Z"/>
+<path id="lf" d="M0-50C-32-96-84-140-75-188Q-55-189-66-218C-58-255-22-278 0-300C22-278 58-255 66-218Q55-189 75-188C84-140 32-96 0-50Z"/>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="-30" cy="-180" r="210">
+<stop offset="0" stop-color="#E5CCFA"/><stop offset=".55" stop-color="#CFA8F0"/><stop offset="1" stop-color="#B98CE0"/>
+</radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#94CC78"/><stop offset="1" stop-color="#6BA85C"/></linearGradient>
+<radialGradient id="cg" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#4A1855"/><stop offset=".7" stop-color="#5A2466"/><stop offset="1" stop-color="#6E3485"/></radialGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6D2"/><stop offset="1" stop-color="#EBD591"/></linearGradient>
+<clipPath id="wLL"><path transform="translate(256 260) rotate(216)" d="M0 0V-300L299-20Z"/></clipPath>
+<clipPath id="wUL"><path transform="translate(256 260) rotate(288)" d="M0 0V-300L299-20Z"/></clipPath>
+<clipPath id="cTop"><use href="#p" transform="translate(256 260)"/></clipPath>
+<clipPath id="cUR"><use href="#p" transform="translate(256 260) rotate(72)"/></clipPath>
+<clipPath id="cLR"><use href="#p" transform="translate(256 260) rotate(144)"/></clipPath>
+<clipPath id="cLL"><use href="#p" transform="translate(256 260) rotate(216)"/></clipPath>
+<clipPath id="cUL"><use href="#p" transform="translate(256 260) rotate(288)"/></clipPath>
+<path id="sh" d="M0 0C34-46 98-92 106-142C112-180 82-209 34-213L56-225C106-215 141-182 133-138C121-84 60-34 0 0Z"/>
+<g id="v" fill="none" stroke="#8D5BBB" stroke-width="11" stroke-linecap="round">
+<path d="M0-62V-172"/><path d="M-13-60Q-30-105-58-148"/><path d="M13-60Q30-105 58-148"/>
+</g>
+</defs>
+<g id="leaf-left"><g transform="translate(256 260) rotate(235)"><use href="#lf" fill="url(#lg)"/><path d="M0-90V-272M0-200L-38-232M0-200L38-232" fill="none" stroke="#CDEBB0" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="leaf-right"><g transform="translate(256 260) rotate(125)"><use href="#lf" fill="url(#lg)"/><path d="M0-90V-272M0-200L-38-232M0-200L38-232" fill="none" stroke="#CDEBB0" stroke-width="12" stroke-linecap="round"/></g></g>
+<g id="petal-lower-left"><use href="#p" transform="translate(256 260) rotate(216)" fill="url(#pg)"/></g>
+<g id="petal-lower-right"><use href="#p" transform="translate(256 260) rotate(144)" fill="url(#pg)"/></g>
+<g id="petal-upper-left"><use href="#p" transform="translate(256 260) rotate(288)" fill="url(#pg)"/></g>
+<g id="petal-upper-right"><use href="#p" transform="translate(256 260) rotate(72)" fill="url(#pg)"/></g>
+<g id="petal-top"><use href="#p" transform="translate(256 260)" fill="url(#pg)"/></g>
+<g id="petal-shading">
+<!-- close the pinwheel: lower-left over upper-left, upper-left over top -->
+<g clip-path="url(#wLL)"><use href="#p" transform="translate(256 260) rotate(216)" fill="url(#pg)"/></g>
+<g clip-path="url(#wUL)"><use href="#p" transform="translate(256 260) rotate(288)" fill="url(#pg)"/></g>
+<g fill="#9C6CC8">
+<g clip-path="url(#cUR)"><use href="#sh" transform="translate(256 260)"/></g>
+<g clip-path="url(#cLR)"><use href="#sh" transform="translate(256 260) rotate(72)"/></g>
+<g clip-path="url(#cLL)"><use href="#sh" transform="translate(256 260) rotate(144)"/></g>
+<g clip-path="url(#cUL)"><use href="#sh" transform="translate(256 260) rotate(216)"/></g>
+<g clip-path="url(#cTop)"><use href="#sh" transform="translate(256 260) rotate(288)"/></g>
+</g>
+</g>
+<g id="petal-veins">
+<use href="#v" transform="translate(256 260)"/>
+<use href="#v" transform="translate(256 260) rotate(72)"/>
+<use href="#v" transform="translate(256 260) rotate(144)"/>
+<use href="#v" transform="translate(256 260) rotate(216)"/>
+<use href="#v" transform="translate(256 260) rotate(288)"/>
+</g>
+<g id="flower-centre"><path transform="translate(256 260)" fill="url(#cg)" d="M0-60Q16-44 34-44Q52-34 57-18Q50 2 54 22Q46 44 35 49Q14 48 0 56Q-14 48-35 49Q-46 44-54 22Q-50 2-57-18Q-52-34-34-44Q-16-44 0-60Z"/></g>
+<g id="stamen-column"><path d="M256 260L298 188" fill="none" stroke="url(#sg)" stroke-width="23" stroke-linecap="round"/><path d="M256 260L298 188" fill="none" stroke="#F6E7B4" stroke-width="15" stroke-linecap="round"/></g>
+<g id="pollen-tips" fill="#E9BC45">
+<circle cx="260" cy="220" r="12"/><circle cx="296" cy="240" r="12"/>
+<circle cx="268" cy="193" r="12"/><circle cx="315" cy="214" r="12"/>
+<circle cx="285" cy="168" r="12"/><circle cx="324" cy="188" r="12"/>
+<circle cx="311" cy="167" r="13"/><circle cx="297" cy="190" r="10"/>
+</g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sand" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F1DBA8"/><stop offset="1" stop-color="#D4B377"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86B9B2"/><stop offset="1" stop-color="#67998F"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FCBCB"/><stop offset="1" stop-color="#78A9AD"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3E3E0"/><stop offset="1" stop-color="#92C0C0"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#A5C99C"/><stop offset="1" stop-color="#72997C"/></linearGradient>
+<radialGradient id="petal" cx="0.4" cy="0.35" r="0.7"><stop offset="0.5" stop-color="#FFFDF5"/><stop offset="1" stop-color="#E6E6DA"/></radialGradient>
+<radialGradient id="purple"><stop offset="0" stop-color="#8A5C90" stop-opacity="0.75"/><stop offset="1" stop-color="#8A5C90" stop-opacity="0"/></radialGradient>
+<radialGradient id="stone" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#CFCBC2"/><stop offset="1" stop-color="#77746F"/></radialGradient>
+<radialGradient id="stone2" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#E8D3BC"/><stop offset="1" stop-color="#96745C"/></radialGradient>
+
+<!-- leaf: base at 0,0, pointing up. stalk 57, blade 170 x 124 -->
+<path id="leafA" d="M-10,0 L-10,-58 Q-44,-52 -40,-78 Q-72,-82 -55,-107 Q-77,-126 -58,-141 Q-72,-168 -46,-174 Q-52,-204 -28,-200 Q-24,-230 -4,-220 Q14,-240 24,-212 Q48,-216 42,-190 Q70,-182 54,-160 Q76,-140 59,-124 Q74,-98 52,-92 Q60,-66 34,-70 Q30,-50 10,-58 L10,0 Z"/>
+<path id="leafB" d="M-10,0 L-10,-58 Q-36,-48 -36,-72 Q-66,-68 -55,-96 Q-80,-108 -60,-128 Q-78,-154 -54,-161 Q-62,-192 -36,-190 Q-38,-222 -14,-212 Q0,-240 16,-218 Q40,-228 36,-202 Q64,-200 51,-176 Q76,-162 58,-143 Q78,-118 58,-108 Q70,-80 45,-81 Q44,-54 10,-59 L10,0 Z"/>
+<path id="rib" d="M-10,0 L-6,-188 Q0,-198 6,-188 L10,0 Z"/>
+<g id="veins" fill="none" stroke="#DCE6D3" stroke-width="10" stroke-linecap="round">
+<path d="M-2,-82 Q-20,-92 -38,-106"/><path d="M3,-106 Q22,-116 40,-134"/><path d="M-2,-132 Q-18,-144 -34,-166"/><path d="M2,-154 Q14,-164 24,-187"/>
+</g>
+</defs>
+
+<g id="sand-mound">
+<path d="M14,482 C40,448 100,414 180,404 C230,397 290,397 344,406 C420,418 476,450 498,482 Q504,492 488,492 L24,492 Q8,492 14,482 Z" fill="url(#sand)"/>
+</g>
+
+<g id="back-leaves">
+<g transform="translate(256,420) rotate(-30) scale(1.02)"><use href="#leafB" fill="url(#back)"/><use href="#rib" fill="#C3D6C4"/></g>
+<g transform="translate(256,420) rotate(29)"><use href="#leafA" fill="url(#back)"/><use href="#rib" fill="#C3D6C4"/></g>
+</g>
+
+<g id="flower-stems" fill="none" stroke="#A5C095" stroke-width="15" stroke-linecap="round">
+<path d="M254,414 Q248,290 256,150"/>
+<path d="M246,414 Q214,270 138,188"/>
+<path d="M266,414 Q300,270 374,188"/>
+</g>
+
+<g id="flower-heads" fill="url(#dome)">
+<path d="M180,160 C176,108 214,72 256,72 C298,72 336,108 332,160 Q322,184 298,174 Q280,194 256,180 Q232,194 214,174 Q190,184 180,160 Z"/>
+<path d="M70,200 C66,154 100,118 140,118 C180,118 212,150 210,198 Q198,218 178,208 Q160,228 140,214 Q118,228 102,208 Q80,218 70,200 Z"/>
+<path d="M302,198 C300,150 332,118 372,118 C412,118 446,154 442,200 Q432,218 410,208 Q394,228 372,214 Q352,228 334,208 Q314,218 302,198 Z"/>
+</g>
+
+<g id="flower-details">
+<defs>
+<g id="fl">
+<g fill="url(#petal)">
+<ellipse cx="0" cy="-13" rx="10.5" ry="13"/><ellipse cx="13" cy="0" rx="13" ry="10.5"/><ellipse cx="0" cy="13" rx="10.5" ry="13"/><ellipse cx="-13" cy="0" rx="13" ry="10.5"/>
+</g>
+<circle r="7.5" fill="#D9B833"/>
+</g>
+</defs>
+<use href="#fl" transform="translate(256,93) rotate(12)"/>
+<use href="#fl" transform="translate(219,118) rotate(-24)"/>
+<use href="#fl" transform="translate(293,117) rotate(36)"/>
+<use href="#fl" transform="translate(255,134) rotate(-8) scale(1.08)"/>
+<use href="#fl" transform="translate(203,157) rotate(20)"/>
+<use href="#fl" transform="translate(309,156) rotate(-30)"/>
+<use href="#fl" transform="translate(258,171) rotate(40) scale(0.9)"/>
+
+<use href="#fl" transform="translate(139,139) rotate(-15)"/>
+<use href="#fl" transform="translate(102,165) rotate(30)"/>
+<use href="#fl" transform="translate(175,161) rotate(8)"/>
+<use href="#fl" transform="translate(137,185) rotate(-35) scale(1.05)"/>
+<use href="#fl" transform="translate(92,199) rotate(5) scale(0.85)"/>
+<use href="#fl" transform="translate(184,200) rotate(40) scale(0.85)"/>
+
+<use href="#fl" transform="translate(373,139) rotate(18)"/>
+<use href="#fl" transform="translate(337,162) rotate(-10)"/>
+<use href="#fl" transform="translate(410,165) rotate(33)"/>
+<use href="#fl" transform="translate(375,185) rotate(-22) scale(1.05)"/>
+<use href="#fl" transform="translate(328,200) rotate(25) scale(0.85)"/>
+<use href="#fl" transform="translate(420,200) rotate(-5) scale(0.85)"/>
+</g>
+
+<g id="side-leaves">
+<g transform="translate(250,420) rotate(-76) scale(1.03)"><use href="#leafA" fill="url(#side)"/><use href="#rib" fill="#DCE6D3"/></g>
+<g transform="translate(262,420) rotate(76) scale(1.03)"><use href="#leafB" fill="url(#side)"/><use href="#rib" fill="#DCE6D3"/></g>
+</g>
+
+<g id="front-leaves">
+<g transform="translate(250,426) rotate(-48) scale(0.89)"><use href="#leafB" fill="url(#front)" /></g>
+<g transform="translate(262,426) rotate(48) scale(0.89)"><use href="#leafA" fill="url(#front)"/></g>
+<g transform="translate(256,434) rotate(-3) scale(0.75)"><path d="M-16,0 L-16,-58 Q-50,-52 -46,-80 Q-78,-84 -62,-108 Q-84,-128 -64,-142 Q-78,-170 -51,-176 Q-56,-208 -30,-203 Q-26,-234 -5,-224 Q15,-244 26,-216 Q52,-220 46,-193 Q75,-186 59,-163 Q82,-142 64,-126 Q80,-99 57,-93 Q66,-66 39,-70 Q34,-48 16,-58 L16,0 Z" fill="#5F857F"/><use href="#leafA" fill="url(#front)"/></g>
+</g>
+
+<g id="leaf-veins">
+<g transform="translate(250,426) rotate(-48) scale(0.89)"><use href="#rib" fill="#E6EEDC"/><use href="#veins"/></g>
+<g transform="translate(262,426) rotate(48) scale(0.89)"><use href="#rib" fill="#E6EEDC"/><use href="#veins"/></g>
+<g transform="translate(256,434) rotate(-3) scale(0.75)"><use href="#rib" fill="#E6EEDC" transform="scale(1.25,1)"/><g transform="scale(1.04,1)"><g fill="none" stroke="#E6EEDC" stroke-width="12" stroke-linecap="round"><path d="M-2,-82 Q-20,-92 -38,-106"/><path d="M3,-106 Q22,-116 40,-134"/><path d="M-2,-132 Q-18,-144 -34,-166"/><path d="M2,-154 Q14,-164 24,-187"/></g></g></g>
+</g>
+
+<g id="purple-tints" fill="url(#purple)">
+<ellipse cx="256" cy="410" rx="50" ry="30" opacity="0.8"/>
+<ellipse cx="160" cy="245" rx="36" ry="40" opacity="0.6"/>
+<ellipse cx="353" cy="245" rx="36" ry="40" opacity="0.6"/>
+<ellipse cx="60" cy="373" rx="40" ry="28" opacity="0.45"/>
+<ellipse cx="452" cy="373" rx="40" ry="28" opacity="0.45"/>
+</g>
+
+<g id="pebbles">
+<ellipse cx="92" cy="465" rx="32" ry="20" fill="url(#stone)"/>
+<ellipse cx="168" cy="455" rx="23" ry="17" fill="url(#stone2)"/>
+<ellipse cx="300" cy="466" rx="28" ry="19" fill="url(#stone)"/>
+<ellipse cx="390" cy="456" rx="22" ry="16" fill="url(#stone2)"/>
+<ellipse cx="438" cy="473" rx="25" ry="15" fill="url(#stone)"/>
+</g>
+</svg>

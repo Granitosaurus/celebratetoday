@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B89066"/><stop offset="1" stop-color="#7A5A3A"/></linearGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E4A45"/><stop offset="1" stop-color="#3A2C29"/></linearGradient>
+<radialGradient id="bd" cx="0.38" cy="0.35" r="0.75"><stop offset="0" stop-color="#FFE692"/><stop offset="0.6" stop-color="#F0CB5E"/><stop offset="1" stop-color="#D3A73F"/></radialGradient>
+<linearGradient id="co" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7A52C"/><stop offset="1" stop-color="#D9761A"/></linearGradient>
+<radialGradient id="hd" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#DCB572"/><stop offset="1" stop-color="#A57F45"/></radialGradient>
+</defs>
+<g id="branch">
+<path d="M28 58 Q130 36 256 46 Q380 56 484 34" fill="none" stroke="url(#br)" stroke-width="36" stroke-linecap="round"/>
+</g>
+<g id="wing-left">
+<path d="M222 124 Q190 140 162 100 Q138 148 80 128 Q84 190 24 220 Q58 270 30 330 Q22 385 44 438 Q56 452 72 428 Q112 360 210 318 Z" fill="url(#wg)"/>
+</g>
+<g id="wing-right">
+<path d="M290 124 Q322 140 350 100 Q374 148 432 128 Q428 190 488 220 Q454 270 482 330 Q490 385 468 438 Q456 452 440 428 Q400 360 302 318 Z" fill="url(#wg)"/>
+</g>
+<g id="wing-bones" fill="none" stroke="#C29E8C" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M206 300 L122 278 L50 386"/>
+<path d="M50 386 Q28 310 34 228"/>
+<path d="M50 386 Q58 250 88 140"/>
+<path d="M50 386 Q92 230 160 112"/>
+<path d="M306 300 L390 278 L462 386"/>
+<path d="M462 386 Q484 310 478 228"/>
+<path d="M462 386 Q454 250 424 140"/>
+<path d="M462 386 Q420 230 352 112"/>
+<path d="M50 386 l-22 -8 M462 386 l22 -8" stroke-width="12"/>
+</g>
+<g id="feet" fill="none" stroke-linecap="round">
+<path d="M228 140 Q208 110 208 62 M284 140 Q304 110 304 62" stroke="#B48C3C" stroke-width="24"/>
+<path d="M192 74 Q180 32 206 28 M210 72 Q204 28 228 30 M302 72 Q308 28 284 30 M320 74 Q332 32 306 28" stroke="#3A2A22" stroke-width="13"/>
+</g>
+<g id="body">
+<path d="M256 100 C300 100 320 150 330 210 C346 270 340 340 304 364 Q256 390 208 364 C172 340 166 270 182 210 C192 150 212 100 256 100Z" fill="url(#bd)"/>
+</g>
+<g id="collar">
+<path d="M177 276 Q196 292 212 284 Q232 302 256 292 Q280 302 300 284 Q316 292 335 276 C346 320 334 352 304 368 Q256 394 208 368 C178 352 166 320 177 276Z" fill="url(#co)"/>
+</g>
+<g id="ears" transform="translate(262 372) scale(1.08) translate(-262 -374)">
+<path d="M278 354 C286 322 310 290 334 296 C356 306 342 344 316 374Z" fill="#2A1C17" stroke="#D9B470" stroke-width="7"/>
+<path d="M310 378 C338 368 378 368 382 394 C382 420 342 422 308 412Z" fill="#2A1C17" stroke="#D9B470" stroke-width="7"/>
+</g>
+<g id="head" transform="translate(262 372) scale(1.08) translate(-262 -374)">
+<path d="M214 370 C222 336 258 324 292 338 C326 354 336 392 320 422 C302 454 262 462 234 446 C206 428 208 394 214 370Z" fill="url(#hd)"/>
+</g>
+<g id="muzzle" transform="translate(262 372) scale(1.08) translate(-262 -374)">
+<path d="M224 372 C244 376 270 408 266 434 C246 448 214 466 192 480 C170 490 142 462 156 444 C176 424 196 388 224 372Z" fill="#BD9555"/>
+<path d="M224 376 C204 392 184 432 164 450 C172 446 200 438 214 420 C228 404 232 388 224 376Z" fill="#D9B678"/>
+<path d="M174 470 Q208 450 238 434" fill="none" stroke="#5A3F28" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="eyes" transform="translate(262 372) scale(1.08) translate(-262 -374)">
+<circle cx="218" cy="373" r="17" fill="#2A1C17" stroke="#FBE3AC" stroke-width="5"/>
+<circle cx="277" cy="405" r="21" fill="#2A1C17" stroke="#FBE3AC" stroke-width="6"/>
+<circle cx="212" cy="368" r="5.5" fill="#F4EEE0"/>
+<circle cx="270" cy="398" r="7" fill="#F4EEE0"/>
+</g>
+<g id="nose" transform="translate(262 372) scale(1.08) translate(-262 -374)">
+<path d="M154 452 C164 440 184 450 192 464 C196 478 182 486 170 481 C156 475 148 462 154 452Z" fill="#2A1C17"/>
+<ellipse cx="164" cy="456" rx="5" ry="3.5" transform="rotate(35 164 456)" fill="#8A6A5A"/>
+</g>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#85D2CF"/><stop offset="1" stop-color="#66B7B7"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5AA3A4"/><stop offset="1" stop-color="#417C7E"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CD3D0"/><stop offset="1" stop-color="#5EAAAA"/></linearGradient>
+<linearGradient id="seat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#D5F4EF"/><stop offset="1" stop-color="#ACE3DE"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B87E50"/><stop offset="1" stop-color="#855530"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF4E0"/><stop offset="1" stop-color="#DDBC85"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="chair-legs" fill="url(#wood)">
+<path d="M46 440H92L80 482Q78 488 70 488H62Q55 488 54 482Z"/>
+<path d="M248 440H294L286 482Q285 488 278 488H270Q262 488 260 482Z"/>
+</g>
+<g id="chair-back">
+<path fill="url(#up)" d="M70 360V190C70 146 108 128 170 128S270 146 270 190V360Z"/>
+</g>
+<g id="chair-wings" fill="url(#dk)">
+<path d="M94 152C62 140 34 156 34 196C34 232 46 248 48 270V330H94Z"/>
+<path d="M246 152C278 140 306 156 306 196C306 232 294 248 292 270V330H246Z"/>
+</g>
+<g id="seat-cushion">
+<rect x="60" y="370" width="220" height="86" rx="16" fill="url(#dk)"/>
+<rect x="70" y="344" width="200" height="58" rx="26" fill="url(#seat)"/>
+</g>
+<g id="chair-arms">
+<path fill="url(#arm)" d="M20 340C20 320 34 308 50 308S80 320 80 340V444Q80 460 64 460H36Q20 460 20 444Z"/>
+<path fill="url(#arm)" d="M260 340C260 320 274 308 290 308S320 320 320 340V444Q320 460 304 460H276Q260 460 260 444Z"/>
+<rect x="80" y="406" width="180" height="54" fill="url(#dk)"/>
+<circle cx="50" cy="339" r="19" fill="#C2EDE9"/>
+<circle cx="290" cy="339" r="19" fill="#C2EDE9"/>
+</g>
+<g id="table-pedestal" fill="url(#wood)">
+<path d="M400 318H430L426 392Q440 420 428 448Q426 462 448 470Q468 474 470 488H360Q362 474 382 470Q404 462 402 448Q390 420 404 392Z"/>
+</g>
+<g id="table-top">
+<ellipse cx="415" cy="316" rx="83" ry="15" fill="#855530"/>
+<ellipse cx="415" cy="309" rx="83" ry="13" fill="#CC955F"/>
+</g>
+<g id="cup-left">
+<path d="M346 272C322 268 324 300 353 296" fill="none" stroke="#B98A50" stroke-width="13" stroke-linecap="round"/>
+<path fill="url(#cup)" stroke="#A8773F" stroke-width="6" d="M345 258H405V284Q405 312 375 312T345 284Z"/>
+</g>
+<g id="cup-right">
+<path d="M484 272C508 268 506 300 477 296" fill="none" stroke="#B98A50" stroke-width="13" stroke-linecap="round"/>
+<path fill="url(#cup)" stroke="#A8773F" stroke-width="6" d="M425 258H485V284Q485 312 455 312T425 284Z"/>
+</g>
+<g id="tea" fill="#B5651D" stroke="#A8773F" stroke-width="5">
+<ellipse cx="375" cy="259" rx="29" ry="9"/>
+<ellipse cx="455" cy="259" rx="29" ry="9"/>
+</g>
+<g id="steam" fill="none" stroke="#B4C3CB" stroke-width="15" stroke-linecap="round">
+<path d="M375 236C353 214 397 196 375 172S365 142 379 130"/>
+<path d="M455 236C433 214 477 196 455 172S445 142 459 130"/>
+</g>
+</svg>

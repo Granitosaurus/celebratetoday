@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E09F66"/><stop offset="1" stop-color="#B47143"/></linearGradient>
+<radialGradient id="bel" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F6D09C"/><stop offset="1" stop-color="#DCA36C"/></radialGradient>
+<linearGradient id="wl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#886A5F"/><stop offset="1" stop-color="#664D46"/></linearGradient>
+<linearGradient id="wr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7F6258"/><stop offset="1" stop-color="#5F4841"/></linearGradient>
+</defs>
+<g id="tail-membrane"><path d="M232 262Q220 295 212 324Q238 336 256 368Q274 336 300 324Q292 295 280 262Z" fill="url(#wl)"/></g>
+<g id="tail"><path d="M256 274V361" stroke="#D5AC91" stroke-width="10" stroke-linecap="round" fill="none"/></g>
+<g id="wing-left" transform="translate(0 40) scale(1 .82)"><path transform="translate(512 0) scale(-1 1)" d="M272 218Q330 208 370 154Q442 150 493 192Q461 214 456 272Q421 249 399 299Q369 265 335 292Q310 265 274 280Z" fill="url(#wl)"/></g>
+<g id="wing-right" transform="translate(0 40) scale(1 .82)"><path d="M272 218Q330 208 370 154Q442 150 493 192Q461 214 456 272Q421 249 399 299Q369 265 335 292Q310 265 274 280Z" fill="url(#wr)"/></g>
+<g id="wing-bones" fill="none" stroke="#D5AC91" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 40) scale(1 .82)">
+<g id="bones-r">
+<path d="M278 228L324 214L371 160" stroke-width="17"/>
+<path d="M371 160Q440 160 488 191" stroke-width="13"/>
+<path d="M371 160Q432 197 455 267M371 160Q401 215 399 293M371 160Q350 225 336 286" stroke-width="11"/>
+</g>
+<use href="#bones-r" transform="translate(512 0) scale(-1 1)"/>
+</g>
+<g id="thumbs" fill="#D5AC91" transform="translate(0 40) scale(1 .82)">
+<path id="th" d="M362 164Q362 142 376 134Q385 130 388 139Q379 142 380 162Z"/>
+<use href="#th" transform="translate(512 0) scale(-1 1)"/>
+</g>
+<g id="feet" fill="none" stroke="#D5AC91" stroke-linecap="round">
+<g id="ft"><path d="M236 276L214 321" stroke-width="12"/><path d="M214 321L200 327M214 321L205 337M214 321L217 339" stroke-width="8"/></g>
+<use href="#ft" transform="translate(512 0) scale(-1 1)"/>
+</g>
+<g id="body"><path d="M256 208C283 208 294 233 292 253C290 275 274 286 256 286C238 286 222 275 220 253C218 233 229 208 256 208Z" fill="url(#fur)"/></g>
+<g id="belly"><ellipse cx="256" cy="253" rx="25" ry="29" fill="url(#bel)"/></g>
+<g id="ears" fill="#2B211E"><path id="ear" d="M221 196Q214 176 218 167Q222 160 230 164Q242 171 247 182Z"/><use href="#ear" transform="translate(512 0) scale(-1 1)"/></g>
+<g id="head"><path d="M256 174C281 174 294 186 294 201C294 215 278 225 256 225C234 225 218 215 218 201C218 186 231 174 256 174Z" fill="url(#fur)"/></g>
+<g id="face-mask"><path d="M256 197C262 191 280 189 282 200C283 208 273 209 270 214C267 224 245 224 242 214C239 209 229 208 230 200C232 189 250 191 256 197Z" fill="#2B211E"/></g>
+<g id="eyes"><circle cx="242" cy="201" r="5.8" fill="#0D0A0A"/><circle cx="270" cy="201" r="5.8" fill="#0D0A0A"/><circle cx="240" cy="199" r="2.8" fill="#FFFFFF"/><circle cx="268" cy="199" r="2.8" fill="#FFFFFF"/></g>
+<g id="nose-mouth"><ellipse cx="256" cy="211" rx="6" ry="3.8" fill="#806053"/><path d="M250 218Q256 220 262 218" stroke="#806053" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+</svg>

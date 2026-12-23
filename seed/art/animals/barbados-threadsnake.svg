@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420"><stop offset="0" stop-color="#B4BBC3"/><stop offset="1" stop-color="#7D848D"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="110" y1="90" x2="400" y2="430"><stop offset="0" stop-color="#EEF0F2"/><stop offset="1" stop-color="#C3C9D0"/></linearGradient>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420"><stop offset="0" stop-color="#5A3B30"/><stop offset="1" stop-color="#38251F"/></linearGradient>
+</defs>
+<g id="coin-rim"><circle cx="256" cy="256" r="236" fill="url(#rim)"/></g>
+<g id="coin-face"><circle cx="256" cy="256" r="215" fill="url(#face)"/></g>
+<g id="snake-shadow" fill="none" stroke="#6F767F" stroke-opacity=".35" stroke-width="46" transform="translate(6 9)">
+<path stroke-linecap="round" d="M100 346C89 322 86 300 86 270A170 170 0 0 1 426 270A138 138 0 0 1 150 270A106 106 0 0 1 362 270C362 290 358 306 351 320"/></g>
+<g id="body" fill="none" stroke="url(#skin)" stroke-width="46"><path d="M86 271V270A170 170 0 0 1 426 270A138 138 0 0 1 150 270A106 106 0 0 1 362 270V271"/></g>
+<g id="back-stripes" fill="none" stroke="#C4956A" stroke-width="7.5" stroke-linecap="round">
+<path d="M77 270A179 179 0 0 1 435 270A147 147 0 0 1 141 270A115 115 0 0 1 371 270"/>
+<path d="M95 270A161 161 0 0 1 417 270A129 129 0 0 1 159 270A97 97 0 0 1 353 270"/>
+</g>
+<g id="body-highlight" fill="none" stroke="#A48576" stroke-width="4" stroke-linecap="round">
+<path d="M68 250A189 189 0 0 1 220 84"/>
+<path d="M134 242A125 125 0 0 1 232 147"/>
+</g>
+<g id="tail-tip">
+<path fill="url(#skin)" d="M339 270H385C385 296 375 319 362 332C355 339 345 332 348 323C343 306 339 290 339 270Z"/>
+<path fill="none" stroke="#C4956A" stroke-width="6.5" stroke-linecap="round" d="M371 270C371 286 367 300 360 312M353 270C353 282 353 292 352 300"/>
+</g>
+<g id="head">
+<path fill="none" stroke="url(#skin)" stroke-width="46" d="M86 269C86 300 89 322 100 346"/>
+<circle cx="100" cy="346" r="23" fill="url(#skin)"/>
+<path fill="none" stroke="#C4956A" stroke-width="7.5" stroke-linecap="round" d="M77 270Q77 290 81 309M95 270Q95 289 99 305"/>
+<path fill="none" stroke="#A48576" stroke-width="5" stroke-linecap="round" d="M82 318Q84 334 89 342"/>
+</g>
+<g id="snout-spot"><ellipse cx="108" cy="361" rx="7" ry="5" fill="#E6D8C0" transform="rotate(-25 108 361)"/></g>
+<g id="eyes">
+<g fill="#CDAE98"><circle cx="90" cy="351" r="8"/><circle cx="115" cy="340" r="8"/></g>
+<g fill="#0F0B0A"><circle cx="90" cy="351" r="4.6"/><circle cx="115" cy="340" r="4.6"/></g>
+</g>
+</svg>

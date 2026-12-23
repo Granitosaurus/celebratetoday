@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420"><stop offset="0" stop-color="#bcc3cc"/><stop offset="1" stop-color="#7d8692"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="410" y2="410"><stop offset="0" stop-color="#f1f3f6"/><stop offset="1" stop-color="#c6ccd4"/></linearGradient>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="0" y2="34"><stop offset="0" stop-color="#b57a4d"/><stop offset="1" stop-color="#7d4d2f"/></linearGradient>
+<linearGradient id="tl" gradientUnits="userSpaceOnUse" x1="290" y1="280" x2="330" y2="450"><stop offset="0" stop-color="#9c653e"/><stop offset="1" stop-color="#8a5634"/></linearGradient>
+<radialGradient id="hd" gradientUnits="userSpaceOnUse" cx="34" cy="-10" r="65"><stop offset="0" stop-color="#c58d60"/><stop offset="1" stop-color="#94603c"/></radialGradient>
+</defs>
+<g id="coin-rim"><circle cx="256" cy="256" r="236" fill="url(#rim)"/></g>
+<g id="coin-face"><circle cx="256" cy="256" r="212" fill="url(#face)"/></g>
+<g id="gecko-shadow" fill="#565e6b" stroke="#565e6b" opacity=".25" transform="translate(10 12)">
+<path stroke="none" d="M302,278C325,300 345,315 362,334C385,355 402,370 397,390C394,415 385,428 367,434C350,445 325,446 309,441C294,438 278,432 263,420C282,425 296,430 311,428C335,430 348,426 357,418C370,410 376,402 375,392C372,378 358,368 342,356L278,302Z"/>
+<g transform="translate(118 118) rotate(45)">
+<path stroke="none" d="M0,0C0,-14 16,-25 34,-32C50,-37 66,-30 80,-25C110,-35 140,-33 175,-32C215,-31 235,-22 262,-16V16C235,22 215,31 175,32C140,33 110,35 80,25C66,30 50,37 34,32C16,25 0,14 0,0Z"/>
+<path fill="none" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M98,-20L80,-62L56,-80M98,20L80,62L56,80M232,-18L253,-62L276,-78M232,18L251,60L272,76"/>
+</g></g>
+<g id="tail"><path fill="url(#tl)" d="M302,278C325,300 345,315 362,334C385,355 402,370 397,390C394,415 385,428 367,434C350,445 325,446 309,441C294,438 278,432 265,423Q260,417 269,418C282,425 296,430 311,428C335,430 348,426 357,418C370,410 376,402 375,392C372,378 358,368 342,356L278,302Z"/>
+<path fill="none" stroke="#c08c62" stroke-width="8" stroke-linecap="round" d="M305,298C335,325 383,360 385,388"/></g>
+<g id="hind-legs" transform="translate(118 118) rotate(45)" fill="none" stroke="#8c5836" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="19" d="M232,-16L253,-62L276,-78M232,16L251,60L272,76"/>
+<path stroke-width="10.5" d="M276,-78l-2,-26M276,-78l14,-23M276,-78l25,-10M276,-78l26,7M276,-78l17,21M272,76l-2,26M272,76l14,23M272,76l25,10M272,76l26,-7M272,76l17,-21"/>
+</g>
+<g id="front-legs" transform="translate(118 118) rotate(45)" fill="none" stroke="#8c5836" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="18" d="M100,-18L80,-62L56,-78M100,18L80,62L56,78"/>
+<path stroke-width="10.5" d="M56,-78l5,-26M56,-78l-12,-24M56,-78l-24,-13M56,-78l-27,4M56,-78l-19,19M56,78l5,26M56,78l-12,24M56,78l-24,13M56,78l-27,-4M56,78l-19,-19"/>
+</g>
+<g id="body" transform="translate(118 118) rotate(45)"><path fill="url(#skin)" d="M66,-25C90,-27 105,-33 140,-33C185,-33 215,-31 240,-23C252,-19 262,-18 270,-15L270,15C262,18 252,19 240,23C215,31 185,33 140,33C105,33 90,27 66,25Z"/></g>
+<g id="back-speckles" transform="translate(118 118) rotate(45)" fill="#3F2A1E">
+<path opacity=".4" d="M80,0C110,-17 170,-18 215,-12C245,-8 265,-4 290,0C265,4 245,8 215,12C170,18 110,17 80,0Z"/>
+<g opacity=".85"><circle cx="112" cy="-15" r="6"/><circle cx="133" cy="7" r="7"/><circle cx="158" cy="-9" r="5.5"/><circle cx="175" cy="18" r="6"/><circle cx="194" cy="-18" r="6.5"/><circle cx="210" cy="3" r="5.5"/><circle cx="235" cy="-9" r="5"/><circle cx="108" cy="17" r="4.5"/></g>
+</g>
+<g id="head" transform="translate(118 118) rotate(45)"><path fill="url(#hd)" d="M0,0C0,-13 14,-22 30,-29C46,-37 64,-32 76,-27C89,-20 89,20 76,27C64,32 46,37 30,29C14,22 0,13 0,0Z"/></g>
+<g id="eyes" transform="translate(118 118) rotate(45)" fill="#17110E"><circle cx="43" cy="-24" r="13.5"/><circle cx="43" cy="24" r="13.5"/></g>
+<g id="eye-glints" transform="translate(118 118) rotate(45)" fill="#FFFFFF"><circle cx="39" cy="-28" r="4.8"/><circle cx="38" cy="21" r="4.8"/></g>
+</svg>

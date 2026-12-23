@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fur" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#d29a6a"/><stop offset="1" stop-color="#875a41"/></linearGradient>
+<linearGradient id="tailfur" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#bd855c"/><stop offset="1" stop-color="#6e4833"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#e6bd98"/><stop offset="1" stop-color="#a27a62"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b644f"/><stop offset="1" stop-color="#5e4336"/></linearGradient>
+<linearGradient id="shaft" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="70" y2="0"><stop offset="0" stop-color="#d3b578"/><stop offset=".45" stop-color="#f8ecc4"/><stop offset="1" stop-color="#e6cd8e"/></linearGradient>
+<g id="q"><path d="M0-10Q40-11 68-7L68 7Q40 11 0 10Z" fill="url(#shaft)"/><path d="M66-7.5Q84-6 101 0Q84 6 66 7.5Z" fill="#2A211E" stroke="#2A211E" stroke-width="2" stroke-linejoin="round"/></g>
+</defs>
+<g transform="translate(0 -18)">
+<g id="far-legs" fill="#4a352c">
+<path d="M184 340h46l-4 70q8 8 4 18h-44q-6-14 4-24z"/>
+<path d="M350 335h46l-8 72q8 8 4 20h-44q-6-14 4-24z"/>
+<path d="M188 420q-16 2-18 20q10-10 26-8zM350 420q-16 2-18 20q10-10 26-8z" fill="#15110F"/>
+</g>
+<g id="tail"><path d="M352 300C410 312 448 332 486 362C506 380 496 410 468 410C432 408 390 388 345 374Z" fill="url(#tailfur)"/></g>
+<g id="tail-quills">
+<use href="#q" transform="translate(382 326) rotate(-18) scale(.8)"/>
+<use href="#q" transform="translate(412 342) rotate(-6) scale(.8)"/>
+<use href="#q" transform="translate(424 366) rotate(7) scale(.78)"/>
+<use href="#q" transform="translate(385 364) rotate(12) scale(.68)"/>
+<use href="#q" transform="translate(430 390) rotate(9) scale(.6)"/>
+</g>
+<g id="back-quills">
+<path d="M112 270L118 215L148 228L154 176L188 196L200 141L236 172L266 124L294 164L342 130L348 178L406 165L390 214L447 232L405 256L456 291L402 306L428 350L370 340Z" fill="#a9744f"/>
+<use href="#q" transform="translate(140 264) rotate(-55) scale(.7)"/>
+<use href="#q" transform="translate(164 240) rotate(-52) scale(.8)"/>
+<use href="#q" transform="translate(190 222) rotate(-48) scale(.9)"/>
+<use href="#q" transform="translate(220 208) rotate(-46) scale(.95)"/>
+<use href="#q" transform="translate(252 204) rotate(-43)"/>
+<use href="#q" transform="translate(285 200) rotate(-40)"/>
+<use href="#q" transform="translate(315 208) rotate(-33)"/>
+<use href="#q" transform="translate(338 225) rotate(-25)"/>
+<use href="#q" transform="translate(353 250) rotate(-15)"/>
+<use href="#q" transform="translate(360 280) rotate(-4)"/>
+<use href="#q" transform="translate(353 306) rotate(4) scale(.82)"/>
+</g>
+<g id="body"><path d="M100 295C112 235 190 170 280 168C360 166 405 230 405 295C405 340 380 368 340 370L160 370C118 368 98 335 100 295Z" fill="url(#fur)"/></g>
+<g id="guard-hairs" fill="#d2ad6c">
+<path d="M180 342Q228 340 272 374Q218 366 180 342ZM235 336Q288 340 326 378Q272 364 235 336ZM300 322Q354 330 388 366Q332 352 300 322Z"/>
+</g>
+<g id="side-quills">
+<use href="#q" transform="translate(222 190) rotate(-37) scale(.66)"/>
+<use href="#q" transform="translate(290 194) rotate(-30) scale(.68)"/>
+<use href="#q" transform="translate(167 278) rotate(-42) scale(.65)"/>
+<use href="#q" transform="translate(204 254) rotate(-36) scale(.75)"/>
+<use href="#q" transform="translate(246 240) rotate(-32) scale(.82)"/>
+<use href="#q" transform="translate(292 242) rotate(-26) scale(.85)"/>
+<use href="#q" transform="translate(208 302) rotate(-26) scale(.7)"/>
+<use href="#q" transform="translate(255 290) rotate(-20) scale(.8)"/>
+<use href="#q" transform="translate(305 286) rotate(-12) scale(.82)"/>
+</g>
+<g id="near-legs" fill="url(#leg)">
+<path d="M138 325C165 318 190 335 186 360L178 405Q188 415 182 432H128Q122 414 142 404Z"/>
+<path d="M290 325C325 305 365 330 355 360L338 405Q348 416 340 432H285Q280 414 300 404Q300 370 290 325Z"/>
+</g>
+<g id="claws" fill="#15110F">
+<path d="M138 418Q108 418 106 450Q120 432 144 434ZM158 422Q134 426 134 452Q144 437 164 436ZM295 418Q265 418 263 450Q277 432 301 434ZM315 422Q291 426 291 452Q301 437 321 436Z"/>
+</g>
+<g id="head"><path d="M32 320C30 298 48 288 70 283C92 260 125 250 152 260C185 274 192 325 172 350C150 374 105 370 72 358C45 352 33 340 32 320Z" fill="url(#face)"/></g>
+<g id="ear"><circle cx="146" cy="278" r="19" fill="#4E3D35"/><circle cx="144" cy="279" r="9" fill="#c4987a"/><path d="M122 291Q146 279 174 288L170 308Q148 292 122 291Z" fill="#ae8568"/></g>
+<g id="muzzle"><path d="M32 320C31 300 45 292 60 292C77 294 82 312 78 330C74 347 62 353 50 349C38 344 32 334 32 320Z" fill="#6b4e41"/><path d="M32 317C32 301 43 295 54 297C62 303 58 320 47 325C38 328 32 325 32 317Z" fill="#15110F"/><path d="M46 339Q62 346 84 340" fill="none" stroke="#2A211E" stroke-width="5" stroke-linecap="round"/></g>
+<g id="eye"><circle cx="100" cy="302" r="11.5" fill="#15110F"/><circle cx="96.5" cy="298" r="4" fill="#FFFFFF"/></g>
+</g>
+</svg>

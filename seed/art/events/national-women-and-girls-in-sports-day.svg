@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9450BC"/><stop offset="1" stop-color="#6E3492"/></linearGradient>
+<linearGradient id="rr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8544AC"/><stop offset="1" stop-color="#642E86"/></linearGradient>
+<linearGradient id="rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#F0B02C"/><stop offset="0.5" stop-color="#D9961A"/><stop offset="1" stop-color="#B57408"/></linearGradient>
+<radialGradient id="face" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE68A"/><stop offset="0.55" stop-color="#FFCF4A"/><stop offset="1" stop-color="#F7BC2E"/></radialGradient>
+<radialGradient id="ball" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFA35C"/><stop offset="0.55" stop-color="#EE7A2E"/><stop offset="1" stop-color="#CC5A18"/></radialGradient>
+<clipPath id="bc"><circle cx="384" cy="424" r="59"/></clipPath>
+</defs>
+<g id="ribbon-left"><path d="M94 20H184L286 184L230 204Z" fill="url(#rl)"/></g>
+<g id="ribbon-right"><path d="M418 20H328L226 184L282 204Z" fill="url(#rr)"/></g>
+<g id="ribbon-stripes" stroke="#F3E9FA" stroke-width="22" fill="none"><path d="M139 20L255 190"/><path d="M373 20L257 190"/></g>
+<g id="medal-loop"><rect x="222" y="175" width="68" height="34" rx="16" fill="none" stroke="#C4820E" stroke-width="15"/></g>
+<g id="medal-rim"><circle cx="256" cy="342" r="150" fill="url(#rim)"/></g>
+<g id="medal-face"><circle cx="256" cy="342" r="123" fill="url(#face)"/></g>
+<g id="medal-shine" fill="none" stroke="#FFF4C4" stroke-width="12" stroke-linecap="round"><path d="M152 313A108 108 0 0 1 225 238"/></g>
+<g id="venus-symbol" fill="none" stroke-linecap="round">
+<g stroke="#FFF0AE" stroke-width="29" transform="translate(-5 -5)"><circle cx="256" cy="301" r="42"/><path d="M256 345V426M219 398H293"/></g>
+<g stroke="#7A3E8E" stroke-width="29"><circle cx="256" cy="301" r="42"/><path d="M256 345V426M219 398H293"/></g>
+</g>
+<g id="basketball"><circle cx="384" cy="424" r="63" fill="#9A4310"/><circle cx="384" cy="424" r="59" fill="url(#ball)"/></g>
+<g id="basketball-seams" fill="none" stroke="#4A2412" stroke-width="12" clip-path="url(#bc)">
+<path d="M384 360V488M320 424H448"/>
+<path d="M342 378Q382 424 342 470M426 378Q386 424 426 470"/>
+</g>
+</svg>

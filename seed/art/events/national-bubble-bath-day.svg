@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="tub" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FBF9F5"/><stop offset="0.5" stop-color="#F4F1EC"/><stop offset="1" stop-color="#C9D3DC"/></linearGradient>
+ <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DC" stop-opacity="0"/><stop offset="1" stop-color="#8FA3B8"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F1EC"/><stop offset="0.5" stop-color="#D8DFE5"/><stop offset="1" stop-color="#97A9BC"/></linearGradient>
+ <radialGradient id="foam" cx="0.38" cy="0.32" r="0.68"><stop offset="0" stop-color="#FAFDFF"/><stop offset="0.6" stop-color="#DDF1FB"/><stop offset="1" stop-color="#8CC8E6"/></radialGradient>
+ <radialGradient id="back" cx="0.38" cy="0.32" r="0.68"><stop offset="0" stop-color="#C4E6F7"/><stop offset="1" stop-color="#62AED6"/></radialGradient>
+ <linearGradient id="drip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDF1FB"/><stop offset="0.35" stop-color="#B5DEF3"/><stop offset="1" stop-color="#6CB6DD"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2CB62"/><stop offset="0.5" stop-color="#D4A23A"/><stop offset="1" stop-color="#9C701C"/></linearGradient>
+ <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3B3C4"/><stop offset="0.5" stop-color="#E58FA8"/><stop offset="1" stop-color="#BC5C7B"/></linearGradient>
+ <linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A1E"/><stop offset="1" stop-color="#FFB52E"/></linearGradient>
+ <radialGradient id="bub" cx="0.4" cy="0.35" r="0.65"><stop offset="0" stop-color="#EAF7FD"/><stop offset="0.65" stop-color="#CBE9F8"/><stop offset="1" stop-color="#8CC8E6"/></radialGradient>
+</defs>
+<g id="floor-shadow"/>
+<g id="foam-back" fill="url(#back)">
+ <circle cx="74" cy="236" r="36"/><circle cx="128" cy="204" r="48"/><circle cx="218" cy="200" r="52"/><circle cx="300" cy="206" r="46"/><circle cx="352" cy="234" r="38"/>
+</g>
+<g id="tub-feet" fill="url(#gold)">
+ <path d="M80 406 L136 424 C128 436 110 440 106 452 C118 456 120 468 114 477 L66 477 C58 466 62 452 76 448 C86 438 76 424 80 406Z"/>
+ <path d="M344 406 L288 424 C296 436 314 440 318 452 C306 456 304 468 310 477 L358 477 C366 466 362 452 348 448 C338 438 348 424 344 406Z"/>
+</g>
+<g id="tub-body">
+ <path fill="url(#tub)" d="M32 256 L392 256 C390 338 380 394 348 421 C332 435 310 437 290 437 L134 437 C114 437 92 435 76 421 C44 394 34 338 32 256Z"/>
+</g>
+<g id="tub-shading">
+ <path fill="url(#shade)" d="M42 340 C50 378 60 408 76 421 C92 435 114 437 134 437 L290 437 C310 437 332 435 348 421 C364 408 374 378 382 340 C340 414 84 414 42 340Z"/>
+ <path fill="#B4C2CF" d="M392 256 C390 338 380 394 348 421 C358 380 364 320 362 256Z" opacity="0.75"/>
+</g>
+<g id="tub-rim">
+ <rect x="20" y="244" width="384" height="32" rx="16" fill="url(#rim)"/>
+</g>
+<g id="foam-front" fill="url(#foam)">
+ <circle cx="72" cy="232" r="28"/><circle cx="116" cy="228" r="38"/><circle cx="174" cy="206" r="46"/><circle cx="216" cy="237" r="28"/><circle cx="258" cy="212" r="48"/><circle cx="313" cy="232" r="35"/><circle cx="355" cy="237" r="26"/>
+</g>
+<g id="foam-drip">
+ <path fill="url(#drip)" d="M118 238 C122 214 168 212 176 236 C182 252 168 256 168 272 L169 298 C178 328 129 332 135 300 C138 282 140 268 132 259 C126 253 116 252 118 238Z"/>
+ <ellipse cx="143" cy="305" rx="6" ry="10" fill="#FAFDFF"/>
+</g>
+<g id="candle-body">
+ <rect x="434" y="420" width="47" height="57" rx="9" fill="url(#wax)"/>
+ <ellipse cx="457.5" cy="424" rx="22" ry="6" fill="#F6C2D0"/>
+ <rect x="453" y="411" width="9" height="14" rx="3" fill="#4A3330"/>
+</g>
+<g id="candle-flame">
+ <path fill="url(#flame)" d="M457.5 372 C464 388 477 394 476 404 C475 413 468 418 457.5 418 C447 418 440 413 439 404 C438 394 451 388 457.5 372Z"/>
+ <ellipse cx="457.5" cy="406" rx="7" ry="9" fill="#FFE680"/>
+</g>
+<g id="floating-bubbles" fill="url(#bub)" stroke="#5FAAD5" stroke-width="9">
+ <circle cx="78" cy="122" r="31"/><circle cx="176" cy="66" r="26"/><circle cx="293" cy="95" r="39"/><circle cx="391" cy="163" r="23"/>
+</g>
+<g id="bubble-highlights" fill="#FFFFFF">
+ <circle cx="68" cy="111" r="9"/><circle cx="168" cy="57" r="8"/><circle cx="280" cy="81" r="12"/><circle cx="384" cy="156" r="7"/>
+</g>
+</svg>

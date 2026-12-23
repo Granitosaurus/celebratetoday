@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="halo"><stop offset="0" stop-color="#E4F53C"/><stop offset=".55" stop-color="#ECFA60" stop-opacity=".85"/><stop offset="1" stop-color="#F4FF9A" stop-opacity="0"/></radialGradient>
+<radialGradient id="lan" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FDFFC4"/><stop offset=".45" stop-color="#E4F53C"/><stop offset="1" stop-color="#D5EE2C"/></radialGradient>
+<linearGradient id="ab" x1="0" x2="1"><stop offset="0" stop-color="#E8BC94"/><stop offset="1" stop-color="#C48E6A"/></linearGradient>
+<linearGradient id="wc" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#66504A"/><stop offset=".5" stop-color="#3A2C28"/><stop offset="1" stop-color="#2C211F"/></linearGradient>
+<radialGradient id="sh" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#FBE9AE"/><stop offset=".6" stop-color="#F0D48A"/><stop offset="1" stop-color="#CFA546"/></radialGradient>
+</defs>
+<g id="glow-halo"><ellipse cx="256" cy="420" rx="135" ry="90" fill="url(#halo)"/></g>
+<g id="legs" fill="none" stroke="#1F1817" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M205 180L160 168L141 134"/><path d="M307 180L352 168L371 134"/>
+<path d="M200 248L150 257L127 292"/><path d="M312 248L362 257L385 292"/>
+<path d="M205 312L151 348L133 410"/><path d="M307 312L361 348L379 410"/>
+</g>
+<g id="antennae" fill="none" stroke="#1F1817" stroke-width="13" stroke-linecap="round">
+<path d="M237 118C224 48 170 14 88 58"/><path d="M275 118C288 48 342 14 424 58"/>
+</g>
+<g id="hindwings" fill="#A89080" opacity=".45">
+<path d="M225 190C185 260 160 360 172 420C200 415 230 320 245 210Z"/><path d="M287 190C327 260 352 360 340 420C312 415 282 320 267 210Z"/>
+</g>
+<g id="abdomen"><path d="M198 170H314C322 260 318 330 309 385H203C194 330 190 260 198 170Z" fill="url(#ab)"/></g>
+<g id="lantern">
+<path d="M204 362Q256 376 308 362C312 425 295 480 256 482C217 480 200 425 204 362Z" fill="url(#lan)"/>
+<path d="M210 405Q256 418 302 405M220 443Q256 455 292 443" fill="none" stroke="#C3DC22" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="wing-cases" fill="url(#wc)">
+<path id="L" d="M252 164C215 158 184 166 182 192L182 404C182 428 196 442 213 442C233 442 247 424 249 400L256 180Z" transform="rotate(6.5 225 170)"/>
+<path d="M260 164C297 158 328 166 330 192L330 404C330 428 316 442 299 442C279 442 265 424 263 400L256 180Z" transform="rotate(-6.5 287 170)"/>
+</g>
+<g id="wing-case-edges" fill="none" stroke="#EFD884" stroke-width="14" stroke-linecap="round">
+<g transform="rotate(6.5 225 170)"><path d="M188 186V404Q189 426 203 434"/><path d="M250 180L244 398Q242 418 232 429"/></g>
+<g transform="rotate(-6.5 287 170)"><path d="M324 186V404Q323 426 309 434"/><path d="M262 180L268 398Q270 418 280 429"/></g>
+</g>
+<g id="head-shield" transform="matrix(1 0 0 .86 0 25.34)"><path d="M256 86C310 86 339 124 339 161Q339 181 318 180Q287 174 256 180Q225 174 194 180Q173 181 173 161C173 124 202 86 256 86Z" fill="url(#sh)"/></g>
+<g id="shield-pink-patches" fill="#E58A7B" transform="matrix(1 0 0 .86 0 25.34)"><ellipse cx="220" cy="142" rx="21" ry="28" transform="rotate(18 220 142)"/><ellipse cx="292" cy="142" rx="21" ry="28" transform="rotate(-18 292 142)"/></g>
+<g id="shield-spot" transform="matrix(1 0 0 .86 0 25.34)"><path d="M256 110C270 110 277 130 274 148C272 165 265 172 256 172C247 172 240 165 238 148C235 130 242 110 256 110Z" fill="#1F1817"/></g>
+</svg>

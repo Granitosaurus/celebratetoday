@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4574A"/><stop offset=".5" stop-color="#D52C2C"/><stop offset="1" stop-color="#AE1C22"/></linearGradient>
+<linearGradient id="seg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A72"/><stop offset=".5" stop-color="#E5433A"/><stop offset="1" stop-color="#8A141C"/></linearGradient>
+<linearGradient id="fan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF705C"/><stop offset="1" stop-color="#D52C2C"/></linearGradient>
+<path id="pincer" d="M-12 2C-24-14-28-40-27-66C-27-100-21-126-8-146C-3-132-9-118-8-102C-8-90-4-80 1-76C7-82 9-92 9-104C9-118 6-126 8-139C20-124 26-102 26-76C26-44 22-18 12 2Z"/>
+<g id="bumps"><g fill="#FFC09A"><circle cx="-9" cy="-17" r="10.5"/><circle cx="12" cy="-37" r="11"/><circle cx="-12" cy="-49" r="11.5"/><circle cx="11" cy="-67" r="11"/><circle cx="-15" cy="-79" r="10"/><circle cx="-18" cy="-104" r="7.5"/><circle cx="18" cy="-93" r="7.5"/></g></g>
+</defs>
+<g id="antennae" fill="none" stroke="#C83A32" stroke-width="8" stroke-linecap="round">
+<path d="M244 154C239 70 204 14 128 24"/>
+<path d="M268 154C273 70 308 14 384 24"/>
+</g>
+<g id="walking-legs" fill="none" stroke="#E2584A" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M222 228L150 249L108 231"/><path d="M222 253L142 283L103 283"/><path d="M222 277L148 322L118 351"/><path d="M226 300L170 360L157 405"/>
+<path d="M290 228L362 249L404 231"/><path d="M290 253L370 283L409 283"/><path d="M290 277L364 322L394 351"/><path d="M286 300L342 360L355 405"/>
+</g>
+<g id="tail-fan" fill="url(#fan)">
+<path d="M242 428C206 430 176 446 170 470C194 484 228 468 250 438Z"/>
+<path d="M270 428C306 430 336 446 342 470C318 484 284 468 262 438Z" fill="#E5433A"/>
+<path d="M245 432C222 448 204 472 212 489C232 496 248 472 254 440Z" fill="#FF8A72"/>
+<path d="M267 432C290 448 308 472 300 489C280 496 264 472 258 440Z" fill="#FF705C"/>
+<path d="M238 426H274C278 450 282 482 270 491Q256 497 242 491C230 482 234 450 238 426Z" fill="#D52C2C"/>
+</g>
+<g id="tail-segments" fill="url(#seg)">
+<path d="M229 409Q256 401 283 409L281 431Q256 446 231 431Z"/>
+<path d="M224 390Q256 380 288 390L284 415Q256 430 228 415Z"/>
+<path d="M219 370Q256 360 293 370L288 396Q256 411 224 396Z"/>
+<path d="M214 350Q256 338 298 350L292 376Q256 392 220 376Z"/>
+<path d="M210 328Q256 314 302 328L297 355Q256 372 215 355Z"/>
+<path d="M208 300Q256 288 304 300L301 332Q256 350 211 332Z"/>
+</g>
+<g id="tail-stripe" fill="#3A1216"><path d="M236 310Q256 302 276 310L260 442Q256 449 252 442Z"/></g>
+<g id="claw-arms" fill="none" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+<path d="M225 210L164 209L136 183" stroke="#D52C2C"/>
+<path d="M287 210L348 209L376 183" stroke="#C02327"/>
+</g>
+<g id="claws" fill="url(#shell)">
+<use href="#pincer" transform="translate(136 181) rotate(-25)"/>
+<use href="#pincer" transform="translate(376 181) scale(-1 1) rotate(-25)"/>
+</g>
+<g id="claw-bumps">
+<use href="#bumps" transform="translate(136 181) rotate(-25)"/>
+<use href="#bumps" transform="translate(376 181) scale(-1 1) rotate(-25)"/>
+</g>
+<g id="carapace"><path fill="url(#shell)" d="M256 130C263 137 265 151 275 160C295 176 304 194 304 220C304 236 298 244 302 258C308 280 305 300 296 310Q256 334 216 310C207 300 204 280 210 258C214 244 208 236 208 220C208 194 217 176 237 160C247 151 249 137 256 130Z"/></g>
+<g id="carapace-grooves" fill="none" stroke="#3A1216" stroke-width="7" stroke-linecap="round">
+<path d="M213 208C232 216 243 232 256 242C269 232 280 216 299 208"/>
+<path d="M246 254L244 306M266 254L268 306" stroke-width="5"/>
+<g stroke="none" fill="#FF9A78"><circle cx="227" cy="236" r="7"/><circle cx="224" cy="262" r="7"/><circle cx="228" cy="288" r="6"/><circle cx="285" cy="236" r="7"/><circle cx="288" cy="262" r="7"/><circle cx="284" cy="288" r="6"/><circle cx="256" cy="194" r="6"/></g>
+</g>
+<g id="eyes">
+<g fill="#140C0E"><circle cx="229" cy="162" r="12"/><circle cx="283" cy="162" r="12"/></g>
+<g fill="#F3D8D4"><circle cx="225" cy="158" r="3.5"/><circle cx="279" cy="158" r="3.5"/></g>
+</g>
+</svg>

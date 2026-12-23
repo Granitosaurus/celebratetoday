@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="180" y1="-90" x2="220" y2="90">
+<stop offset="0" stop-color="#E4AC68"/><stop offset=".5" stop-color="#CF8E4C"/><stop offset="1" stop-color="#B0743C"/>
+</linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FBF6E6"/><stop offset=".55" stop-color="#F5ECD2"/><stop offset="1" stop-color="#E3D5B0"/>
+</linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#75492A"/><stop offset="1" stop-color="#4A2F1A"/>
+</linearGradient>
+<clipPath id="body"><path d="M392-88C330-93 250-82 176-86C112-92 72-88 40-74C10-60-3-32 0 4C3 52 34 83 92 85C160 90 232 79 300 85C342 90 370 88 392 88Z"/></clipPath>
+</defs>
+<g id="shadow"/>
+<g id="rootlets" transform="translate(41 90) scale(1.07) rotate(25)" fill="none" stroke="#4A2F1A" stroke-width="13" stroke-linecap="round">
+<path d="M62-78Q54-100 35-108"/>
+<path d="M203-80Q211-106 233-113"/>
+<path d="M7-24Q-12-27-22-44"/>
+<path d="M28 62Q9 73 7 95"/>
+<path d="M133 80Q134 105 115 117"/>
+</g>
+<g id="tuber-body" transform="translate(41 90) scale(1.07) rotate(25)">
+<path fill="url(#skin)" d="M392-88C330-93 250-82 176-86C112-92 72-88 40-74C10-60-3-32 0 4C3 52 34 83 92 85C160 90 232 79 300 85C342 90 370 88 392 88Z"/>
+</g>
+<g id="tuber-shading" transform="translate(41 90) scale(1.07) rotate(25)">
+<g clip-path="url(#body)">
+<path fill="#8E5A2E" opacity=".7" d="M-10 20C20 58 80 58 160 55C240 52 310 64 400 56V100H-10Z"/>
+</g>
+</g>
+<g id="tuber-highlight" transform="translate(41 90) scale(1.07) rotate(25)">
+<path fill="none" stroke="#F3C688" stroke-width="22" stroke-linecap="round" opacity=".75" d="M38-46C70-66 120-64 170-60C230-57 290-66 350-62"/>
+</g>
+<g id="bark-marks" transform="translate(41 90) scale(1.07) rotate(25)" fill="none" stroke="#3E2817" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M48-37l10 14-3 17"/>
+<path d="M112-34l34 5"/>
+<path d="M205-52l8 17 13 7"/>
+<path d="M286-35l35-4"/>
+<path d="M91 23l29 10 12-3"/>
+<path d="M184 10l7 23"/>
+<path d="M258 28l31 3"/>
+<path d="M332 18l13 14 2 14"/>
+<path d="M36 26l13 16"/>
+</g>
+<g id="cut-rim" transform="translate(41 90) scale(1.07) rotate(25)">
+<ellipse cx="392" cy="0" rx="45" ry="88.5" fill="#5C3A20"/>
+</g>
+<g id="cut-flesh" transform="translate(41 90) scale(1.07) rotate(25)">
+<ellipse cx="392" cy="0" rx="34" ry="76" fill="url(#flesh)"/>
+</g>
+<g id="slice-edge">
+<path fill="url(#edge)" d="M235 278C278 270 320 312 320 372C320 426 288 468 247 466L219 462V280Z"/>
+</g>
+<g id="slice-rim">
+<ellipse cx="219" cy="371" rx="80" ry="93" transform="rotate(-8 219 371)" fill="#66401F"/>
+</g>
+<g id="slice-flesh">
+<ellipse cx="219" cy="371" rx="67" ry="80" transform="rotate(-8 219 371)" fill="url(#flesh)"/>
+</g>
+</svg>

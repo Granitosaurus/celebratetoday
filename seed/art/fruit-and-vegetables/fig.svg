@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="-55" cy="200" r="240">
+    <stop offset="0" stop-color="#C47FD0"/>
+    <stop offset="0.55" stop-color="#A453B0"/>
+    <stop offset="1" stop-color="#70327C"/>
+  </radialGradient>
+  <linearGradient id="neck" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="175">
+    <stop offset="0" stop-color="#C3DC72"/>
+    <stop offset="0.35" stop-color="#B8D06C"/>
+    <stop offset="1" stop-color="#B8D06C" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="halfskin" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="390">
+    <stop offset="0" stop-color="#C3DC72"/>
+    <stop offset="0.16" stop-color="#B8D06C"/>
+    <stop offset="0.42" stop-color="#B066BA"/>
+    <stop offset="1" stop-color="#813C8A"/>
+  </linearGradient>
+  <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#CBE07E"/>
+    <stop offset="1" stop-color="#89A145"/>
+  </linearGradient>
+  <linearGradient id="rind" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FCF2D4"/>
+    <stop offset="1" stop-color="#EBD7A6"/>
+  </linearGradient>
+  <radialGradient id="flesh" gradientUnits="userSpaceOnUse" cx="-10" cy="250" r="130">
+    <stop offset="0" stop-color="#E4526E"/>
+    <stop offset="0.6" stop-color="#F26A80"/>
+    <stop offset="1" stop-color="#FA8F9C"/>
+  </radialGradient>
+  <radialGradient id="shine">
+    <stop offset="0" stop-color="#EBC4F0" stop-opacity="0.95"/>
+    <stop offset="1" stop-color="#EBC4F0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-fig-stem" transform="translate(156 34)">
+  <path d="M-20 62 C-19 40 -18 26 -23 12 C-24 2 -12 -1 0 1 C14 3 23 6 21 15 C17 30 19 44 21 62 Z" fill="url(#stem)"/>
+</g>
+<g id="whole-fig-body" transform="translate(156 34)">
+  <path d="M-27 52 C-29 43 29 43 27 52 C32 95 50 112 80 140 C115 172 135 215 135 262 C135 340 82 390 0 390 C-82 390 -135 340 -135 262 C-135 215 -115 172 -80 140 C-50 112 -32 95 -27 52 Z" fill="url(#skin)"/>
+</g>
+<g id="whole-fig-neck-tint" transform="translate(156 34)">
+  <path d="M-27 52 C-29 43 29 43 27 52 C32 95 50 112 80 140 C92 151 102 163 110 175 L-110 175 C-102 163 -92 151 -80 140 C-50 112 -32 95 -27 52 Z" fill="url(#neck)"/>
+</g>
+<g id="whole-fig-ribs" transform="translate(156 34)" fill="#54245F">
+  <path d="M-19 112 C-62 162 -115 200 -109 290 C-108 310 -101 326 -92 338 C-97 310 -98 297 -97 280 C-95 210 -54 170 -19 112 Z"/>
+  <path d="M-10 116 C-32 172 -77 217 -73 300 C-72 330 -62 355 -48 370 C-57 340 -60 320 -60 295 C-60 222 -22 180 -10 116 Z"/>
+  <path d="M0 118 C-4 182 -38 232 -30 320 C-28 345 -20 368 -8 383 C-14 355 -17 335 -17 310 C-20 235 8 190 0 118 Z"/>
+  <path d="M9 118 C17 178 5 225 12 290 C15 330 22 355 32 372 C31 345 27 320 26 290 C22 230 33 180 9 118 Z"/>
+  <path d="M18 114 C36 155 66 182 73 230 C76 250 75 268 73 282 C83 265 88 245 85 225 C77 175 41 155 18 114 Z"/>
+</g>
+<g id="whole-fig-highlight" transform="translate(156 34)">
+  <ellipse cx="-77" cy="212" rx="34" ry="62" transform="rotate(34 -77 212)" fill="url(#shine)"/>
+</g>
+<g id="half-fig-stem" transform="translate(356 86)">
+  <path d="M-20 62 C-19 40 -18 26 -23 12 C-24 2 -12 -1 0 1 C14 3 23 6 21 15 C17 30 19 44 21 62 Z" fill="url(#stem)"/>
+</g>
+<g id="half-fig-skin" transform="translate(356 86)">
+  <path d="M-27 52 C-29 43 29 43 27 52 C32 95 50 112 80 140 C115 172 135 215 135 262 C135 340 82 390 0 390 C-82 390 -135 340 -135 262 C-135 215 -115 172 -80 140 C-50 112 -32 95 -27 52 Z" fill="url(#halfskin)"/>
+</g>
+<g id="half-fig-rind" transform="translate(356 86)">
+  <path d="M0 68 C13 68 16 74 18 85 C24 110 46 125 73 149 C106 180 123 218 123 262 C123 332 75 377 0 377 C-75 377 -123 332 -123 262 C-123 218 -106 180 -73 149 C-46 125 -24 110 -18 85 C-16 74 -13 68 0 68 Z" fill="url(#rind)"/>
+</g>
+<g id="half-fig-flesh" transform="translate(356 86)">
+  <path d="M0 122 C24 138 40 153 56 169 C82 195 96 226 96 263 C96 317 58 350 0 350 C-58 350 -96 317 -96 263 C-96 226 -82 195 -56 169 C-40 153 -24 138 0 122 Z" fill="url(#flesh)"/>
+</g>
+<g id="half-fig-hollow" transform="translate(356 86)">
+  <path d="M1 210 C13 228 14 243 10 262 C7 279 10 293 0 307 C-10 293 -8 280 -11 263 C-15 242 -9 227 1 210 Z" fill="#9C2845"/>
+</g>
+<g id="half-fig-seeds" transform="translate(356 86)" fill="#FFE6A4">
+  <ellipse cx="-2" cy="151" rx="7" ry="10"/>
+  <ellipse cx="-23" cy="173" rx="7" ry="10" transform="rotate(35 -23 173)"/>
+  <ellipse cx="20" cy="175" rx="7" ry="10" transform="rotate(-30 20 175)"/>
+  <ellipse cx="0" cy="193" rx="7" ry="10" transform="rotate(8 0 193)"/>
+  <ellipse cx="-45" cy="196" rx="7" ry="10" transform="rotate(48 -45 196)"/>
+  <ellipse cx="44" cy="199" rx="7" ry="10" transform="rotate(-45 44 199)"/>
+  <ellipse cx="-25" cy="217" rx="7" ry="10" transform="rotate(30 -25 217)"/>
+  <ellipse cx="28" cy="221" rx="7" ry="10" transform="rotate(-25 28 221)"/>
+  <ellipse cx="-66" cy="229" rx="7" ry="10" transform="rotate(60 -66 229)"/>
+  <ellipse cx="65" cy="233" rx="7" ry="10" transform="rotate(-62 65 233)"/>
+  <ellipse cx="-41" cy="247" rx="7" ry="10" transform="rotate(68 -41 247)"/>
+  <ellipse cx="40" cy="254" rx="7" ry="10" transform="rotate(-72 40 254)"/>
+  <ellipse cx="-74" cy="267" rx="7" ry="10" transform="rotate(85 -74 267)"/>
+  <ellipse cx="72" cy="270" rx="7" ry="10" transform="rotate(-88 72 270)"/>
+  <ellipse cx="-35" cy="280" rx="7" ry="10" transform="rotate(105 -35 280)"/>
+  <ellipse cx="33" cy="287" rx="7" ry="10" transform="rotate(-108 33 287)"/>
+  <ellipse cx="-62" cy="301" rx="7" ry="10" transform="rotate(115 -62 301)"/>
+  <ellipse cx="62" cy="304" rx="7" ry="10" transform="rotate(-118 62 304)"/>
+  <ellipse cx="-23" cy="310" rx="7" ry="10" transform="rotate(140 -23 310)"/>
+  <ellipse cx="22" cy="315" rx="7" ry="10" transform="rotate(-142 22 315)"/>
+  <ellipse cx="-45" cy="327" rx="7" ry="10" transform="rotate(135 -45 327)"/>
+  <ellipse cx="44" cy="329" rx="7" ry="10" transform="rotate(-135 44 329)"/>
+  <ellipse cx="0" cy="332" rx="7" ry="10" transform="rotate(180 0 332)"/>
+</g>
+</svg>

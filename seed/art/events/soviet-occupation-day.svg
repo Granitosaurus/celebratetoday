@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFC94D" stop-opacity=".35"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FBF0D4"/><stop offset=".45" stop-color="#F3E6C8"/><stop offset="1" stop-color="#D9C39A"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#98A1AB"/><stop offset="1" stop-color="#5B626B"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96203F"/><stop offset="1" stop-color="#601025"/></linearGradient>
+<g id="ring"><ellipse rx="21" ry="12" fill="none" stroke="url(#iron)" stroke-width="12"/></g>
+<g id="bar"><rect x="-20" y="-7.5" width="40" height="15" rx="7.5" fill="#98A1AB" stroke="#5B626B" stroke-width="3"/></g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="flame-glow"><circle cx="256" cy="68" r="66" fill="url(#glow)"/></g>
+<g id="chain-back">
+<use href="#ring" transform="translate(242 377)"/>
+<use href="#bar" transform="translate(212 381) rotate(-8)"/>
+<use href="#bar" transform="translate(300 381) rotate(8)"/>
+<use href="#ring" transform="translate(183 385) rotate(-13)"/>
+<use href="#ring" transform="translate(329 385) rotate(13)"/>
+<use href="#bar" transform="translate(154 394) rotate(-27)"/>
+<use href="#bar" transform="translate(358 394) rotate(27)"/>
+<use href="#ring" transform="translate(134 410) rotate(-66)"/>
+<use href="#ring" transform="translate(378 410) rotate(66)"/>
+</g>
+<g id="candle-body"><path d="M218 118C218 102 294 102 294 118V412C294 426 218 426 218 412Z" fill="url(#wax)"/>
+<ellipse cx="256" cy="117" rx="38" ry="11" fill="#E4CC98"/><ellipse cx="256" cy="118" rx="27" ry="6" fill="#F8E3A8"/></g>
+<g id="candle-shade"><path d="M275 127Q288 125 294 119V412Q290 419 275 421Z" fill="#C7A66C" opacity=".75"/>
+<path d="M218 120V412Q220 416 225 418V126Z" fill="#D9C39A" opacity=".8"/></g>
+<g id="ribbon-band"><path d="M216 268Q256 282 296 268V306Q256 320 216 306Z" fill="url(#rib)"/></g>
+<g id="ribbon-tails">
+<path d="M243 298L217 374L232 368L241 382L262 302Z" fill="#6B122A"/>
+<path d="M255 300L272 380L282 367L297 372L273 296Z" fill="url(#rib)"/>
+<path d="M254 294C232 270 211 276 217 294C222 311 241 306 254 294ZM262 294C284 270 305 276 299 294C294 311 275 306 262 294Z" fill="#7A1730" stroke="#8E2340" stroke-width="4"/>
+<rect x="245" y="282" width="26" height="26" rx="9" fill="#5C0F23"/>
+</g>
+<g id="wick"><path d="M256 119Q254 105 257 90" fill="none" stroke="#35251C" stroke-width="9" stroke-linecap="round"/></g>
+<g id="flame-outer"><path d="M258 22C264 44 280 56 279 75C278 91 268 99 256 99C244 99 234 90 234 76C234 56 253 47 258 22Z" fill="#F5941E"/></g>
+<g id="flame-core"><path d="M257 53C261 66 269 71 268 81C267 90 262 94 256 94C250 94 245 89 245 81C245 72 254 66 257 53Z" fill="#FFF1B8"/></g>
+<g id="chain-front">
+<use href="#ring" transform="translate(137 429) rotate(56)"/>
+<use href="#ring" transform="translate(375 429) rotate(-56)"/>
+<use href="#bar" transform="translate(156 443) rotate(26)"/>
+<use href="#bar" transform="translate(356 443) rotate(-26)"/>
+<use href="#ring" transform="translate(183 452) rotate(12)"/>
+<use href="#ring" transform="translate(329 452) rotate(-12)"/>
+<use href="#bar" transform="translate(210 457) rotate(5)"/>
+<use href="#bar" transform="translate(302 457) rotate(-5)"/>
+</g>
+<g id="broken-link" fill="none" stroke="url(#iron)" stroke-width="13" stroke-linecap="round">
+<path d="M238 481L232 481C217 481 210 472 210 461C210 450 219 441 234 441H278C293 441 302 450 302 461C302 472 295 481 280 481L274 481" stroke="#5B626B"/>
+</g>
+<g id="chain-highlights" fill="none" stroke="#C9D0D8" stroke-width="4" stroke-linecap="round">
+<path d="M217 455Q221 443 240 441H272"/>
+<path d="M165 449Q170 441 184 440M312 447Q320 439 334 440M166 383Q172 374 184 373M312 373Q324 370 340 376"/>
+</g>
+</svg>

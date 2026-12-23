@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3B275"/><stop offset=".55" stop-color="#C08A4C"/><stop offset="1" stop-color="#9C6C3A"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6239"/><stop offset="1" stop-color="#6E4B29"/></linearGradient>
+<linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0D3B8"/><stop offset="1" stop-color="#CFA584"/></linearGradient>
+<g id="s"><path fill="#5A3D22" d="M-20,-19C4,-23 24,-13 35,3C24,17 4,25 -20,21Z"/><path fill="url(#sg)" d="M-22,-17C-2,-20 16,-12 26,0C16,12 -2,18 -22,16Z"/><path fill="#EAC38C" opacity=".8" d="M-6,-11C6,-11 14,-6 18,-2C8,-4 -2,-5 -8,-4Z"/></g>
+<path id="bodyshape" d="M72,270C100,205 135,170 186,170C245,170 292,200 312,235C308,285 275,322 230,322L135,322C110,320 90,312 75,305Z"/>
+<path id="tailshape" d="M262,196C340,205 385,295 442,324C462,334 494,332 494,345C494,358 472,360 452,357C395,352 340,318 262,308Z"/>
+<clipPath id="bc"><path d="M72,270C100,205 135,170 186,170C245,170 292,200 312,235C310,265 300,285 285,294C230,306 140,296 74,298Z"/></clipPath>
+<clipPath id="tc"><use href="#tailshape"/></clipPath>
+<clipPath id="hc"><path d="M40,294C52,280 70,267 92,263L118,262L112,308L94,306C88,288 66,286 40,294Z"/></clipPath>
+<path id="leg" d="M-26,286C-30,315 -22,335 -22,352C-22,368 -12,372 4,372C20,372 27,366 25,352C24,335 34,312 28,286Z"/>
+<clipPath id="lc"><path d="M-29,280H33V348C20,358 -10,358 -29,346Z"/></clipPath>
+<g id="cl" fill="#E8D9BC" stroke="#5A3D22" stroke-width="3.5" stroke-linejoin="round">
+<path d="M17,354C4,354 -2,366 -2,381C6,372 13,368 22,367Z"/><path d="M1,354C-12,354 -19,366 -19,381C-11,372 -4,368 6,367Z"/><path d="M-15,352C-28,352 -36,363 -36,378C-28,370 -20,366 -10,365Z"/></g>
+</defs>
+<g transform="translate(0,-16)">
+<g id="ground-shadow"></g>
+<g id="far-legs">
+<g transform="translate(102,0)"><use href="#leg" fill="#6E4B29"/></g>
+<g transform="translate(222,0)"><use href="#leg" fill="#6E4B29"/></g>
+</g>
+<g id="tail"><use href="#tailshape" fill="url(#bg)"/></g>
+<g id="tail-scales">
+<g>
+<use href="#s" transform="translate(468,346) rotate(5) scale(.62,.55)"/>
+<use href="#s" transform="translate(448,344) rotate(22) scale(.68,.62)"/>
+</g>
+<g clip-path="url(#tc)">
+<use href="#s" transform="translate(432,330) rotate(28) scale(.7)"/><use href="#s" transform="translate(426,351) rotate(20) scale(.7)"/>
+<use href="#s" transform="translate(408,333) rotate(30) scale(.8)"/>
+<use href="#s" transform="translate(392,309) rotate(33) scale(.82)"/><use href="#s" transform="translate(384,340) rotate(24) scale(.82)"/>
+<use href="#s" transform="translate(368,305) rotate(33) scale(.9)"/><use href="#s" transform="translate(360,329) rotate(24) scale(.88)"/>
+<use href="#s" transform="translate(352,272) rotate(38) scale(.95)"/><use href="#s" transform="translate(341,300) rotate(30) scale(.95)"/><use href="#s" transform="translate(334,328) rotate(20) scale(.92)"/>
+<use href="#s" transform="translate(326,250) rotate(38)"/><use href="#s" transform="translate(315,280) rotate(28)"/><use href="#s" transform="translate(308,310) rotate(16)"/>
+<use href="#s" transform="translate(300,225) rotate(32)"/><use href="#s" transform="translate(290,257) rotate(24)"/><use href="#s" transform="translate(283,291) rotate(14)"/>
+</g>
+<use href="#s" transform="translate(402,304) rotate(34) scale(.6,.55)"/>
+<use href="#s" transform="translate(368,271) rotate(44) scale(.68,.6)"/>
+<use href="#s" transform="translate(334,235) rotate(44) scale(.72,.65)"/>
+</g>
+<g id="body"><use href="#bodyshape" fill="url(#bg)"/></g>
+<g id="belly"><path fill="url(#sk)" d="M74,288C140,286 230,300 296,280C285,308 262,322 230,322L135,322C110,320 90,312 75,305Z"/></g>
+<g id="body-scales">
+<use href="#s" transform="translate(286,213) rotate(36) scale(.85)"/>
+<use href="#s" transform="translate(252,188) rotate(24) scale(.85)"/>
+<use href="#s" transform="translate(215,175) rotate(10) scale(.85)"/>
+<use href="#s" transform="translate(176,175) rotate(-6) scale(.85)"/>
+<use href="#s" transform="translate(140,190) rotate(-30) scale(.82)"/>
+<use href="#s" transform="translate(113,216) rotate(-44) scale(.78)"/>
+<g clip-path="url(#bc)">
+<g transform="rotate(20 292 250)"><use href="#s" x="292" y="222"/><use href="#s" x="292" y="256"/><use href="#s" x="292" y="290"/></g>
+<g transform="rotate(16 262 250)"><use href="#s" x="262" y="205"/><use href="#s" x="262" y="239"/><use href="#s" x="262" y="273"/><use href="#s" x="262" y="307"/></g>
+<g transform="rotate(8 232 250)"><use href="#s" x="232" y="190"/><use href="#s" x="232" y="224"/><use href="#s" x="232" y="258"/><use href="#s" x="232" y="292"/></g>
+<use href="#s" x="202" y="178"/><use href="#s" x="202" y="212"/><use href="#s" x="202" y="246"/><use href="#s" x="202" y="280"/>
+<g transform="rotate(-6 172 240)"><use href="#s" x="172" y="191"/><use href="#s" x="172" y="225"/><use href="#s" x="172" y="259"/><use href="#s" x="172" y="293"/></g>
+<g transform="rotate(-16 142 245)"><use href="#s" x="142" y="179"/><use href="#s" x="142" y="213"/><use href="#s" x="142" y="247"/><use href="#s" x="142" y="281"/></g>
+<g transform="rotate(-24 113 255)"><use href="#s" x="113" y="221"/><use href="#s" x="113" y="255"/><use href="#s" x="113" y="289"/></g>
+<g transform="rotate(-24 88 270)"><use href="#s" x="88" y="248"/><use href="#s" x="88" y="282"/></g>
+</g>
+</g>
+<g id="near-legs">
+<g transform="translate(163,0)"><use href="#leg" fill="url(#sk)"/></g>
+<g transform="translate(270,0)"><use href="#leg" fill="url(#sk)"/></g>
+</g>
+<g id="leg-scales">
+<g transform="translate(163,0)"><g clip-path="url(#lc)"><use href="#leg" fill="url(#bg)"/><use href="#s" transform="translate(12,336) rotate(80) scale(.75)"/><use href="#s" transform="translate(-13,332) rotate(90) scale(.75)"/><use href="#s" transform="translate(2,313) rotate(75) scale(.85)"/><use href="#s" transform="translate(18,296) rotate(60) scale(.8)"/><use href="#s" transform="translate(-16,298) rotate(70) scale(.8)"/></g></g>
+<g transform="translate(270,0)"><g clip-path="url(#lc)"><use href="#leg" fill="url(#bg)"/><use href="#s" transform="translate(12,336) rotate(85) scale(.75)"/><use href="#s" transform="translate(-13,332) rotate(90) scale(.75)"/><use href="#s" transform="translate(2,312) rotate(65) scale(.85)"/><use href="#s" transform="translate(18,292) rotate(50) scale(.85)"/><use href="#s" transform="translate(-14,293) rotate(55) scale(.85)"/></g></g>
+</g>
+<g id="claws" transform="translate(0,-7)">
+<use href="#cl" x="102"/><use href="#cl" x="163"/>
+<g fill="#E8D9BC" stroke="#5A3D22" stroke-width="3.5"><path d="M208,362C200,363 197,369 197,376C203,372 208,371 214,371Z"/><path d="M256,362C248,363 245,369 245,376C251,372 256,371 262,371Z"/></g>
+</g>
+<g id="head" transform="translate(10 73.75) scale(.9 .75)"><path fill="url(#sk)" d="M22,317C32,300 58,270 92,263C110,262 120,275 116,292C112,310 92,318 70,323C52,328 36,331 27,329C19,327 19,322 22,317Z"/></g>
+<g id="head-scales" transform="translate(10 73.75) scale(.9 .75)">
+<g clip-path="url(#hc)"><path fill="#8A6239" d="M30,250H130V320H30Z"/></g>
+<use href="#s" transform="translate(101,295) rotate(20) scale(.6)"/>
+<use href="#s" transform="translate(104,275) rotate(5) scale(.62)"/>
+<use href="#s" transform="translate(82,271) rotate(-18) scale(.58)"/>
+<use href="#s" transform="translate(63,282) rotate(-32) scale(.48)"/>
+</g>
+<g id="ear" transform="translate(10 73.75) scale(.9 .75)"><ellipse cx="86" cy="300" rx="7" ry="10" transform="rotate(25 86 300)" fill="#A9775A"/></g>
+<g id="eye-and-nose" transform="translate(10 73.75) scale(.9 .75)"><ellipse cx="60" cy="300" rx="8.5" ry="10" fill="#2A1D16"/><circle cx="57.5" cy="297" r="2.6" fill="#fff"/><ellipse cx="25" cy="322" rx="6" ry="6.5" fill="#2A1D16"/></g>
+</g>
+</svg>

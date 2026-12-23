@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#EBCB87"/><stop offset="0.6" stop-color="#D2AA64"/><stop offset="1" stop-color="#9C7740"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FBE3A6"/><stop offset="1" stop-color="#DDB56C"/></linearGradient>
+<path id="pb" d="M98,278C98,232 160,203 256,203C350,203 424,232 424,280C424,330 350,345 256,345C170,345 98,325 98,278Z"/>
+<path id="pm" d="M54,350C54,305 130,278 254,278C384,278 464,305 464,350C464,400 380,425 256,425C140,425 54,400 54,350Z"/>
+<path id="pf" d="M34,388C34,345 78,340 132,354C210,374 300,374 376,354C432,339 472,348 470,390C468,438 410,462 340,473C280,481 210,481 150,471C76,457 34,430 34,388Z"/>
+<path id="pn" d="M250,82C340,70 400,118 396,184C394,222 388,250 384,268Q372,294 322,296Q290,294 262,282C310,258 340,218 339,184C338,152 310,136 250,138Z"/>
+<clipPath id="cf"><use href="#pf"/></clipPath>
+<clipPath id="cm"><path d="M54,350C54,305 130,278 254,278C384,278 464,305 464,350L464,340C440,328 410,333 376,342C300,362 210,362 132,342C100,334 70,331 54,346Z"/></clipPath>
+<clipPath id="cb"><path d="M98,278C98,232 160,203 256,203C350,203 424,232 424,280L424,292C380,272 320,265 254,265C190,265 135,273 98,290Z"/></clipPath>
+<clipPath id="cn"><use href="#pn"/></clipPath>
+<path id="dia" d="M-44,0L0,-30L44,0L0,30Z"/>
+<g id="tile"><use href="#dia" fill="#C6BBA0"/></g>
+<g id="au"><path d="M-46,15L0,46L46,15M-46,-15L0,-45L46,-15" fill="none" stroke="#EDB320" stroke-width="11" stroke-linejoin="round"/></g>
+<g id="net"><use href="#dia" fill="none" stroke="#2A211C" stroke-width="13" stroke-linejoin="round"/><path d="M0,-30L0,-66" stroke="#2A211C" stroke-width="12"/><path d="M-27,17Q0,24 27,17L18,54Q0,68 -18,54Z" fill="#2A211C"/></g>
+<circle id="dot" cy="43" r="10" fill="#FBF3DC"/>
+</defs>
+
+<g id="shadow"><path d="M70,360C90,290 160,240 260,240C360,240 440,300 450,380C420,440 340,455 250,455C150,455 80,425 70,360Z" fill="#6B4D2A"/></g>
+
+<g id="coil-back"><use href="#pb" fill="url(#b)"/></g>
+
+<g id="coil-middle"><use href="#pm" y="-12" fill="#4A321A"/><use href="#pm" fill="url(#b)"/></g>
+
+<g id="tail"><path d="M340,430C390,446 440,450 494,428C484,466 440,492 370,491C350,491 330,480 320,470Z" fill="url(#b)"/></g>
+
+<g id="coil-front"><use href="#pf" y="-12" fill="#4A321A"/><use href="#pf" fill="url(#b)"/></g>
+
+<g id="belly-edge"><path d="M52,426C80,450 110,462 150,471C210,481 280,481 340,473C385,466 425,453 448,432C420,445 385,454 340,460C280,468 210,468 150,458C110,450 76,440 52,426Z" fill="#F4E3AE"/><path d="M370,491C425,490 470,470 492,436C464,466 420,480 365,476Z" fill="#F4E3AE"/></g>
+
+<g id="net-gold">
+<g clip-path="url(#cb)"><use href="#au" transform="translate(150,249) rotate(-16) scale(.82,.68)"/><use href="#au" transform="translate(218,233) rotate(-6) scale(.82,.68)"/><use href="#au" transform="translate(290,233) rotate(5) scale(.82,.68)"/><use href="#au" transform="translate(360,248) rotate(16) scale(.82,.68)"/></g>
+<g clip-path="url(#cm)"><use href="#au" transform="translate(95,332) rotate(-18) scale(.92,.78)"/><use href="#au" transform="translate(173,313) rotate(-9) scale(.92,.78)"/><use href="#au" transform="translate(255,308) scale(.92,.78)"/><use href="#au" transform="translate(337,313) rotate(8) scale(.92,.78)"/><use href="#au" transform="translate(416,330) rotate(18) scale(.92,.78)"/></g>
+<g clip-path="url(#cf)"><use href="#au" transform="translate(79,387) rotate(17)"/><use href="#au" transform="translate(165,407) rotate(7)"/><use href="#au" transform="translate(253,412)"/><use href="#au" transform="translate(341,406) rotate(-8)"/><use href="#au" transform="translate(425,387) rotate(-18)"/></g>
+</g>
+
+<g id="net-black">
+<g clip-path="url(#cb)"><g transform="translate(150,249) rotate(-16) scale(.82,.68)"><use href="#tile"/><use href="#net"/></g><g transform="translate(218,233) rotate(-6) scale(.82,.68)"><use href="#tile"/><use href="#net"/></g><g transform="translate(290,233) rotate(5) scale(.82,.68)"><use href="#tile"/><use href="#net"/></g><g transform="translate(360,248) rotate(16) scale(.82,.68)"><use href="#tile"/><use href="#net"/></g></g>
+<g clip-path="url(#cm)"><g transform="translate(95,332) rotate(-18) scale(.92,.78)"><use href="#tile"/><use href="#net"/></g><g transform="translate(173,313) rotate(-9) scale(.92,.78)"><use href="#tile"/><use href="#net"/></g><g transform="translate(255,308) scale(.92,.78)"><use href="#tile"/><use href="#net"/></g><g transform="translate(337,313) rotate(8) scale(.92,.78)"><use href="#tile"/><use href="#net"/></g><g transform="translate(416,330) rotate(18) scale(.92,.78)"><use href="#tile"/><use href="#net"/></g></g>
+<g clip-path="url(#cf)"><g transform="translate(79,387) rotate(17)"><use href="#tile"/><use href="#net"/></g><g transform="translate(165,407) rotate(7)"><use href="#tile"/><use href="#net"/></g><g transform="translate(253,412)"><use href="#tile"/><use href="#net"/></g><g transform="translate(341,406) rotate(-8)"><use href="#tile"/><use href="#net"/></g><g transform="translate(425,387) rotate(-18)"><use href="#tile"/><use href="#net"/></g></g>
+<path d="M382,462L408,477L436,456" fill="none" stroke="#2A211C" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+
+<g id="side-spots">
+<g clip-path="url(#cb)"><use href="#dot" transform="translate(150,249) rotate(-16) scale(.82,.68)"/><use href="#dot" transform="translate(218,233) rotate(-6) scale(.82,.68)"/><use href="#dot" transform="translate(290,233) rotate(5) scale(.82,.68)"/><use href="#dot" transform="translate(360,248) rotate(16) scale(.82,.68)"/></g>
+<g clip-path="url(#cm)"><use href="#dot" transform="translate(95,332) rotate(-18) scale(.92,.78)"/><use href="#dot" transform="translate(173,313) rotate(-9) scale(.92,.78)"/><use href="#dot" transform="translate(255,308) scale(.92,.78)"/><use href="#dot" transform="translate(337,313) rotate(8) scale(.92,.78)"/><use href="#dot" transform="translate(416,330) rotate(18) scale(.92,.78)"/></g>
+<g clip-path="url(#cf)"><use href="#dot" transform="translate(79,387) rotate(17)"/><use href="#dot" transform="translate(165,407) rotate(7)"/><use href="#dot" transform="translate(253,412)"/><use href="#dot" transform="translate(341,406) rotate(-8)"/><use href="#dot" transform="translate(425,387) rotate(-18)"/></g>
+</g>
+
+<g id="neck"><use href="#pn" fill="url(#h)"/>
+<g clip-path="url(#cn)">
+<g transform="translate(333,100) rotate(27) scale(.68)"><use href="#au"/><use href="#tile"/><use href="#net"/><use href="#dot"/></g>
+<g transform="translate(375,152) rotate(70) scale(.68)"><use href="#au"/><use href="#tile"/><use href="#net"/><use href="#dot"/></g>
+<g transform="translate(373,218) rotate(105) scale(.72)"><use href="#au"/><use href="#tile"/><use href="#net"/><use href="#dot"/></g>
+<g transform="translate(346,266) rotate(140) scale(.66)"><use href="#au"/><use href="#tile"/><use href="#net"/><use href="#dot"/></g>
+</g></g>
+
+<g id="head"><path d="M128,108C128,93 140,88 160,83C192,75 214,62 247,66C274,69 292,86 290,109C288,132 268,144 242,143C212,142 178,136 150,132C134,130 128,121 128,108Z" fill="url(#h)"/></g>
+
+<g id="eye-line"><path d="M206,99Q235,108 266,122" fill="none" stroke="#2A211C" stroke-width="12" stroke-linecap="round"/></g>
+
+<g id="eye"><circle cx="191" cy="95" r="25" fill="#FBEBC0"/><circle cx="191" cy="95" r="19" fill="#5A3A18"/><circle cx="191" cy="95" r="16.5" fill="#F5861F"/><ellipse cx="191" cy="95" rx="5.5" ry="15" fill="#171210"/><circle cx="184" cy="88" r="4" fill="#FFF3DC"/></g>
+
+<g id="mouth-line"><path d="M132,116C160,121 200,122 230,124Q252,126 265,122" fill="none" stroke="#8C6832" stroke-width="5" stroke-linecap="round"/></g>
+</svg>

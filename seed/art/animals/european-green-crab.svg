@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leg" x1="0" y1="220" x2="0" y2="492" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c6d865"/><stop offset="1" stop-color="#9fb540"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="130" x2="0" y2="250" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c2d65c"/><stop offset="1" stop-color="#a3b943"/></linearGradient>
+<linearGradient id="claw" x1="-30" y1="-90" x2="35" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d4e46c"/><stop offset="1" stop-color="#9fb63e"/></linearGradient>
+<radialGradient id="shell" cx="205" cy="190" r="200" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#abc953"/><stop offset=".55" stop-color="#8baa3d"/><stop offset="1" stop-color="#6c8932"/></radialGradient>
+</defs>
+<g id="back-legs" fill="url(#leg)">
+<path id="l4" d="M318,303 Q342,343 357,375 L370,424 Q374,452 337,492 Q347,456 344,440 L332,394 Q311,357 284,330 Z"/>
+<use href="#l4" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="middle-legs" fill="url(#leg)">
+<g id="mid">
+<path d="M330,261 Q390,265 434,277 Q445,280 451,289 L478,323 Q490,350 478,397 Q470,362 455,344 L424,306 Q380,295 325,290 Z"/>
+<path d="M330,281 Q376,302 409,327 Q419,334 423,343 L442,381 Q450,407 432,455 Q431,417 418,399 L392,355 Q355,329 308,311 Z"/>
+</g>
+<use href="#mid" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="front-legs" fill="url(#leg)">
+<path id="l1" d="M325,242 Q385,228 430,226 Q445,227 455,238 L482,267 Q496,290 492,330 Q481,301 465,285 L427,253 Q385,255 332,271 Z"/>
+<use href="#l1" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claw-arms" fill="url(#arm)">
+<path id="a" d="M330,230 Q374,226 392,200 Q397,176 378,153 L409,130 Q436,165 431,196 Q427,220 401,232 Q372,248 335,258 Z"/>
+<use href="#a" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claws" fill="url(#claw)">
+<g id="h" transform="translate(394 154) rotate(-38)">
+<path d="M-15,6 C-34,-10 -37,-42 -28,-64 C-22,-84 -15,-102 -3,-119 C3,-108 2,-90 -4,-68 L3,-65 C7,-84 8,-100 6,-117 C24,-102 34,-68 32,-42 C31,-18 24,-2 14,7 Q0,14 -15,6 Z"/>
+</g>
+<use href="#h" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="claw-tips" fill="#f5d27e">
+<g id="t">
+<g transform="translate(394 154) rotate(-38)">
+<path d="M-21,-85 Q-14,-103 -3,-119 Q3,-107 1,-90 Q-9,-94 -21,-85 Z M6,-117 Q19,-106 26,-88 Q16,-95 6,-88 Q8,-102 6,-117 Z"/>
+<ellipse cx="0" cy="2" rx="17" ry="8"/>
+</g>
+<ellipse cx="433" cy="241" rx="7" ry="12" transform="rotate(-47 433 241)"/>
+<ellipse cx="433" cy="293" rx="7" ry="13" transform="rotate(-45 433 293)"/>
+<ellipse cx="405" cy="343" rx="7" ry="13" transform="rotate(-52 405 343)"/>
+<ellipse cx="350" cy="390" rx="12" ry="6" transform="rotate(-15 350 390)"/>
+</g>
+<use href="#t" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="eyes">
+<path d="M286,187 L293,162 L309,166 L307,187 Z M226,187 L219,162 L203,166 L205,187 Z" fill="#c2d65c"/>
+<circle cx="302" cy="158" r="14" fill="#1c1d17"/>
+<circle cx="210" cy="158" r="14" fill="#1c1d17"/>
+<circle cx="297" cy="153" r="4.5" fill="#eef2d4"/>
+<circle cx="205" cy="153" r="4.5" fill="#eef2d4"/>
+</g>
+<g id="shell">
+<path fill="url(#shell)" d="M228,172 C229,155 244,156 245,166 C246,150 266,150 267,166 C268,156 283,155 284,172 Q296,180 308,174 Q340,183 355,228 C356,262 338,292 320,325 Q313,340 296,340 Q256,348 216,340 Q199,340 192,325 C174,292 156,262 157,228 Q172,183 204,174 Q216,180 228,172 Z"/>
+<path fill="none" stroke="#d3e678" stroke-width="7" stroke-linecap="round" d="M233,169 Q236,161 241,166 M249,162 Q256,155 263,162 M271,166 Q276,161 279,169"/>
+</g>
+<g id="shell-teeth" fill="#93b142">
+<path id="teeth" d="M298,176 L322,159 L320,176 L344,168 L337,186 L362,183 L350,200 L374,201 L356,216 L377,229 L353,241 L322,215 Z"/>
+<use href="#teeth" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="shell-mottling" fill="#465c22">
+<path d="M202,196 Q221,185 235,198 Q237,213 219,213 Q211,227 196,220 Q188,206 202,196 Z"/>
+<path d="M283,190 Q303,188 314,202 Q322,217 305,219 Q295,208 282,209 Q272,198 283,190 Z"/>
+<path d="M246,222 Q261,214 269,229 Q279,240 265,248 Q254,242 244,246 Q235,234 246,222 Z"/>
+<path d="M176,235 Q191,234 196,249 Q210,260 199,269 Q184,269 179,254 Z"/>
+<path d="M318,242 Q332,232 339,245 Q335,263 323,273 Q309,276 310,263 Q320,256 318,242 Z"/>
+<path d="M216,287 Q233,279 240,295 Q254,305 240,315 Q231,308 219,312 Q206,299 216,287 Z"/>
+<path d="M281,292 Q297,288 300,302 Q298,317 283,317 Q273,307 281,292 Z"/>
+</g>
+<g id="shell-grooves" fill="none" stroke="#c2da69" stroke-width="7" stroke-linecap="round" opacity=".75">
+<path d="M224,228 Q236,262 221,271 M288,228 Q276,262 291,271 M231,270 Q256,260 281,270"/>
+</g>
+<g id="shell-speckles" fill="#f7f3ac">
+<circle cx="241" cy="187" r="8"/><circle cx="268" cy="200" r="6.5"/><circle cx="336" cy="218" r="7"/><circle cx="183" cy="219" r="7"/><circle cx="217" cy="241" r="8.5"/><circle cx="299" cy="236" r="8"/><circle cx="198" cy="286" r="7.5"/><circle cx="260" cy="287" r="7"/><circle cx="314" cy="293" r="7"/><circle cx="264" cy="322" r="8"/><circle cx="222" cy="329" r="6"/>
+</g>
+</svg>

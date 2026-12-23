@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="-25" y1="0" x2="25" y2="0"><stop offset="0" stop-color="#E4D0D0"/><stop offset=".3" stop-color="#FFF8F0"/><stop offset=".65" stop-color="#F3E5E2"/><stop offset="1" stop-color="#B89AA2"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="-25" y1="0" x2="25" y2="0"><stop offset="0" stop-color="#E0313A"/><stop offset=".3" stop-color="#EE4A50"/><stop offset="1" stop-color="#A81E2C"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FAB6C8"/><stop offset=".35" stop-color="#F7A8BC"/><stop offset="1" stop-color="#E67F9C"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F4FA"/><stop offset="1" stop-color="#B4D7E6"/></linearGradient>
+<clipPath id="cu"><path d="M-25,-195 H25 V14 Q0,26 -25,14Z"/></clipPath>
+<clipPath id="ct"><rect x="-25" y="-66" width="50" height="66"/></clipPath>
+</defs>
+<g id="glass-back">
+<path d="M131,304 L162,478 A94,16 0 0 0 350,478 L381,304 A125,20 0 0 0 131,304Z" fill="url(#g)"/>
+<ellipse cx="256" cy="304" rx="125" ry="20" fill="#CFE8F2" stroke="#7FAFC4" stroke-width="10"/>
+</g>
+<g id="milkshake">
+<path d="M134,317 L161,462 C168,484 344,484 351,462 L378,317Z" fill="url(#m)"/>
+</g>
+<g id="straw-lower" opacity=".35">
+<path d="M244,318 L229,462" stroke="#FFF8F0" stroke-width="48" stroke-linecap="round" fill="none"/>
+<path d="M243,346 L239,378 M235,410 L231,442" stroke="#E0313A" stroke-width="44" fill="none"/>
+</g>
+<g id="milkshake-foam">
+<ellipse cx="256" cy="317" rx="121" ry="17" fill="#FFDDE5"/>
+<g fill="#FFDDE5"><circle cx="188" cy="312" r="11"/><circle cx="208" cy="315" r="14"/><circle cx="298" cy="314" r="13"/><circle cx="320" cy="317" r="9"/></g>
+</g>
+<g id="straw-upright" transform="translate(245.7 304) rotate(6.9)">
+<path d="M-25,-194 H25 V14 Q0,26 -25,14Z" fill="url(#w)"/>
+</g>
+<g id="straw-stripes" transform="translate(245.7 304) rotate(6.9)">
+<g clip-path="url(#cu)" fill="url(#r)">
+<path d="M-25,2 L25,-22 V-41 L-25,-17Z"/>
+<path d="M-25,-36 L25,-60 V-79 L-25,-55Z"/>
+<path d="M-25,-74 L25,-98 V-117 L-25,-93Z"/>
+<path d="M-25,-112 L25,-136 V-155 L-25,-131Z"/>
+<path d="M-25,-150 L25,-174 V-193 L-25,-169Z"/>
+</g>
+</g>
+<g id="straw-bend">
+<path d="M269,113 L269.5,108 Q276,50 328,66" fill="none" stroke="#A8707D" stroke-width="47"/>
+<g fill="url(#w)">
+<rect x="-30" y="-7" width="60" height="14" rx="7" transform="translate(270.7 101.2) rotate(12)"/>
+<rect x="-30" y="-7" width="60" height="14" rx="7" transform="translate(278.2 80.1) rotate(30)"/>
+<rect x="-30" y="-7" width="60" height="14" rx="7" transform="translate(295.3 65.0) rotate(69)"/>
+<rect x="-30" y="-7" width="60" height="14" rx="7" transform="translate(317.6 63.5) rotate(99)"/>
+</g>
+</g>
+<g id="straw-tip" transform="translate(327 65.7) rotate(104)">
+<rect x="-25" y="-67" width="50" height="68" fill="url(#w)"/>
+<g clip-path="url(#ct)" fill="url(#r)">
+<path d="M-25,-10 L25,-30 V-52 L-25,-32Z"/>
+<path d="M-25,-46 L25,-66 V-88 L-25,-68Z"/>
+</g>
+</g>
+<g id="straw-opening" transform="translate(327 65.7) rotate(104)">
+<ellipse cx="0" cy="-67" rx="25" ry="15" fill="#D9BEC1"/>
+<ellipse cx="0" cy="-67" rx="19" ry="10.5" fill="#8E1B25"/>
+</g>
+<g id="glass-front">
+<path d="M131,304 L162,478 A94,16 0 0 0 350,478 L381,304" fill="none" stroke="#7FAFC4" stroke-width="11" stroke-linejoin="round"/>
+<path d="M160,465 C185,486 327,486 352,465 L350,478 A94,16 0 0 1 162,478Z" fill="#A9D0E0"/>
+<path d="M131,304 A125,20 0 0 0 381,304" fill="none" stroke="#7FAFC4" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="glass-highlight">
+<path d="M157,344 L174,446" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="100" y1="140" x2="420" y2="390"><stop offset="0" stop-color="#e9ab9a"/><stop offset="1" stop-color="#d29283"/></linearGradient>
+<path id="s1" d="M224,310C212,262 250,187 293,175"/>
+<path id="s3" d="M331,250C300,286 224,286 193,250"/>
+<path id="s5" d="M231,175C274,187 312,262 300,310"/>
+<path id="all" d="M66,233C130,232 125,345 182,349C215,353 236,350 224,310C212,262 250,187 293,175C336,163 362,214 331,250C300,286 224,286 193,250C162,214 188,163 231,175C274,187 312,262 300,310C288,358 330,362 365,345C400,328 415,305 456,304"/>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="223" cy="272" r="38"/><circle cx="262" cy="194" r="40"/><circle cx="304" cy="272" r="38"/></mask>
+<clipPath id="cA"><circle cx="223" cy="272" r="43"/></clipPath>
+<clipPath id="cB"><circle cx="262" cy="194" r="46"/></clipPath>
+<clipPath id="cC"><circle cx="304" cy="272" r="43"/></clipPath>
+<clipPath id="sA"><circle cx="223" cy="272" r="38"/></clipPath>
+<clipPath id="sB"><circle cx="262" cy="194" r="41"/></clipPath>
+<clipPath id="sC"><circle cx="304" cy="272" r="38"/></clipPath>
+</defs>
+<g id="slime-back" fill="#a9d0cb" opacity=".85"><path d="M300,180C335,145 372,170 355,200C345,205 320,200 300,180Z"/></g>
+<g id="tail-fin"><path d="M385,318C412,292 432,271 460,272C485,273 497,288 496,304C495,326 478,337 455,338C425,339 405,343 380,352Z" fill="#b0746b"/></g>
+<g id="body-under" fill="none" stroke-linecap="round">
+<use href="#all" stroke="url(#b)" stroke-width="46"/>
+</g>
+<g id="body-over" fill="none">
+<g clip-path="url(#sA)"><use href="#s3" stroke="#7a4744" stroke-width="64"/></g>
+<g clip-path="url(#sB)"><use href="#s1" stroke="#7a4744" stroke-width="64"/></g>
+<g clip-path="url(#sC)"><use href="#s5" stroke="#7a4744" stroke-width="64"/></g>
+<g clip-path="url(#cA)"><use href="#s3" stroke="url(#b)" stroke-width="46"/></g>
+<g clip-path="url(#cB)"><use href="#s1" stroke="url(#b)" stroke-width="46"/></g>
+<g clip-path="url(#cC)"><use href="#s5" stroke="url(#b)" stroke-width="46"/></g>
+</g>
+<g id="belly" fill="none" stroke="#F2D3C3" stroke-width="14" stroke-linecap="round">
+<g mask="url(#m)"><path d="M108,251C122,270 128,361 182,361C205,363 220,362 228,352"/>
+<path d="M308,353C325,364 345,365 370,354C400,340 420,317 455,316"/>
+<path d="M346,228C342,250 320,275 285,285C260,292 225,288 205,272"/></g>
+<g clip-path="url(#cA)"><use href="#s3" y="12"/></g>
+<g clip-path="url(#cC)"><use href="#s5" x="-11" y="5"/></g>
+</g>
+<g id="back-shading" fill="none" stroke="#b5756d" stroke-width="13" stroke-linecap="round">
+<g mask="url(#m)"><path d="M108,219C140,235 135,337 183,337"/>
+<path d="M372,332C398,318 415,292 456,292"/>
+<path d="M185,176C195,158 225,153 244,166M283,166C305,152 328,160 338,178"/></g>
+<g clip-path="url(#cB)"><use href="#s1" x="-7" y="-10"/></g>
+</g>
+<g id="slime-pores" fill="#fbeae0"><circle cx="129" cy="300" r="5"/><circle cx="146" cy="329" r="5"/><circle cx="170" cy="351" r="5"/><circle cx="201" cy="355" r="5"/><circle cx="337" cy="352" r="5"/><circle cx="366" cy="344" r="5"/><circle cx="394" cy="328" r="5"/><circle cx="420" cy="313" r="5"/></g>
+<g id="gill-opening"><ellipse cx="119" cy="277" rx="7" ry="10" transform="rotate(-30 119 277)" fill="#5A2F35"/></g>
+<g id="head"><path d="M104,234L66,232" fill="none" stroke="#e9ab9a" stroke-width="54" stroke-linecap="round"/><path d="M52,248C70,256 88,251 108,251" fill="none" stroke="#F2D3C3" stroke-width="13" stroke-linecap="round"/><path d="M62,214Q85,210 108,219" fill="none" stroke="#b5756d" stroke-width="13" stroke-linecap="round"/><ellipse cx="70" cy="228" rx="8" ry="6" fill="#f6dbcd"/></g>
+<g id="mouth"><ellipse cx="47" cy="245" rx="9" ry="5" fill="#5A2F35"/></g>
+<g id="barbels" fill="none" stroke="#dc9486" stroke-width="12" stroke-linecap="round"><path d="M48,214Q36,208 34,196"/><path d="M41,227Q28,226 21,216"/><path d="M41,242Q28,243 21,253"/><path d="M52,255Q41,261 39,273"/></g>
+<g id="slime-front" fill="#b5d9d4" opacity=".92">
+<path d="M190,285C205,283 222,296 236,292C240,302 231,309 228,316C227,330 236,342 229,351C223,359 210,354 211,343C212,333 216,322 213,310C206,302 192,298 190,285Z"/>
+<path d="M290,292C305,296 325,290 338,278C343,292 327,303 318,309C312,325 314,355 315,378C326,393 320,408 308,408C296,408 292,393 302,378C303,350 303,325 300,310C294,305 289,300 290,292Z"/>
+</g>
+<g id="slime-highlights" fill="none" stroke="#F4FBF9" stroke-width="7" stroke-linecap="round"><path d="M202,291Q212,297 220,300M221,325L224,343M309,315L309,355M306,395L307,397"/></g>
+</svg>

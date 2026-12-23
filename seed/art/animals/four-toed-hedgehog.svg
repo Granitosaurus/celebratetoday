@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="coat" cx="0.38" cy="0.28" r="0.8"><stop offset="0" stop-color="#DDBE9C"/><stop offset="1" stop-color="#B09078"/></radialGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="0.6" stop-color="#F8F1E6"/><stop offset="1" stop-color="#CDBDAD"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F6C3B2"/><stop offset="1" stop-color="#DE9687"/></linearGradient>
+<linearGradient id="mask" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#80604F"/><stop offset="0.7" stop-color="#A07C66"/><stop offset="1" stop-color="#BC9D87"/></linearGradient>
+<g id="s"><path d="M-8,-17 Q28,-14 60,0 Q28,14 -8,17 Z" fill="#755C4C"/><path d="M25,-12.5 Q45,-10 63,0 Q45,10 25,12.5 Q34,0 25,-12.5 Z" fill="#F3E8D3"/></g>
+</defs>
+<g id="far-legs" fill="#A8736A">
+<path d="M222,335 L262,335 L258,392 Q262,408 244,408 L212,408 Q202,400 214,392 L226,386 Z"/>
+<path d="M422,320 L462,315 L454,390 Q456,406 438,406 L420,406 Q410,398 420,390 L428,384 Z"/>
+</g>
+<g id="spine-coat">
+<path d="M140,188 C170,128 235,108 310,108 C410,110 476,180 478,258 C480,310 450,342 405,345 L250,330 C200,300 165,240 140,188 Z" fill="url(#coat)"/>
+</g>
+<g id="spine-rows">
+<!-- outer rim -->
+<use href="#s" transform="translate(166,162) rotate(-70) scale(0.9)"/>
+<use href="#s" transform="translate(196,142) rotate(-64)"/>
+<use href="#s" transform="translate(232,131) rotate(-54)"/>
+<use href="#s" transform="translate(272,126) rotate(-48)"/>
+<use href="#s" transform="translate(314,126) rotate(-42)"/>
+<use href="#s" transform="translate(354,135) rotate(-33)"/>
+<use href="#s" transform="translate(391,153) rotate(-24)"/>
+<use href="#s" transform="translate(420,180) rotate(-14)"/>
+<use href="#s" transform="translate(437,213) rotate(-3)"/>
+<use href="#s" transform="translate(440,248) rotate(8)"/>
+<use href="#s" transform="translate(435,281) rotate(20)"/>
+<use href="#s" transform="translate(419,309) rotate(36)"/>
+<!-- second row -->
+<use href="#s" transform="translate(194,190) rotate(-45)"/>
+<use href="#s" transform="translate(231,174) rotate(-37)"/>
+<use href="#s" transform="translate(272,168) rotate(-31)"/>
+<use href="#s" transform="translate(314,172) rotate(-25)"/>
+<use href="#s" transform="translate(353,188) rotate(-15)"/>
+<use href="#s" transform="translate(381,218) rotate(-4)"/>
+<use href="#s" transform="translate(391,255) rotate(9)"/>
+<use href="#s" transform="translate(381,291) rotate(25)"/>
+<!-- third row -->
+<use href="#s" transform="translate(216,224) rotate(-27)"/>
+<use href="#s" transform="translate(257,215) rotate(-20)"/>
+<use href="#s" transform="translate(299,220) rotate(-10)"/>
+<use href="#s" transform="translate(334,243) rotate(2)"/>
+<use href="#s" transform="translate(343,281) rotate(17)"/>
+<!-- fourth row -->
+<use href="#s" transform="translate(230,268) rotate(-8)"/>
+<use href="#s" transform="translate(276,266) rotate(3)"/>
+<use href="#s" transform="translate(295,298) rotate(14)"/>
+</g>
+<g id="belly">
+<path d="M130,290 C185,270 215,285 260,298 C320,314 400,308 462,294 C464,332 434,362 380,364 C310,372 220,372 180,354 C150,342 135,320 130,290 Z" fill="url(#fur)"/>
+</g>
+<g id="near-hind-leg">
+<path d="M365,340 C385,322 436,330 436,354 L426,394 Q420,408 398,406 L328,406 Q316,394 340,378 L372,368 Z" fill="url(#skin)"/>
+<path d="M364,340 C385,325 436,330 436,354 L432,366 Q402,354 366,368 Z" fill="#E6D8C8"/>
+</g>
+<g id="hind-toes" fill="url(#skin)">
+<ellipse cx="320" cy="401" rx="11" ry="21" transform="rotate(52 320 401)"/>
+<ellipse cx="350" cy="410" rx="11" ry="21" transform="rotate(32 350 410)"/>
+<ellipse cx="383" cy="412" rx="11" ry="21" transform="rotate(16 383 412)"/>
+<ellipse cx="416" cy="409" rx="11" ry="20" transform="rotate(2 416 409)"/>
+</g>
+<g id="near-front-leg">
+<path d="M164,335 L214,340 L204,382 Q212,396 202,409 Q196,421 187,410 Q180,422 171,410 Q161,421 154,409 Q139,416 141,402 Q145,390 170,383 Z" fill="url(#skin)"/>
+<path d="M160,330 L218,335 L210,364 Q190,354 167,364 Z" fill="#E6D8C8"/>
+</g>
+<g id="head">
+<path d="M30,267 C58,250 82,203 124,181 C152,167 188,172 208,198 C232,232 232,300 208,330 C188,352 148,348 118,330 C88,312 58,300 36,291 C24,286 22,273 30,267 Z" fill="url(#fur)"/>
+<path d="M36,291 C58,300 88,312 118,330 C148,348 188,352 208,330 C190,336 158,334 128,318 C98,302 68,295 36,291 Z" fill="#C6B4A4"/>
+</g>
+<g id="muzzle-mask">
+<path d="M34,265 C60,248 78,222 108,213 C130,208 139,226 130,243 C112,270 70,290 36,290 C28,285 27,272 34,265 Z" fill="url(#mask)"/>
+</g>
+<g id="ear">
+<ellipse cx="181" cy="191" rx="24" ry="29" transform="rotate(25 181 191)" fill="url(#skin)"/>
+<ellipse cx="180" cy="193" rx="12" ry="17" transform="rotate(25 180 193)" fill="#B87268"/>
+</g>
+<g id="eye">
+<circle cx="135" cy="224" r="28" fill="#FFFDF8"/>
+<circle cx="135" cy="224" r="21" fill="#231C1A"/>
+<circle cx="129" cy="217" r="5" fill="#FFFFFF"/>
+</g>
+<g id="nose">
+<ellipse cx="35" cy="275" rx="15" ry="16" fill="#231C1A"/>
+<circle cx="31" cy="270" r="4" fill="#8d817c"/>
+</g>
+</svg>

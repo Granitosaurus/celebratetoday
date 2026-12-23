@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBDAA9"/><stop offset=".55" stop-color="#EBB578"/><stop offset="1" stop-color="#D29558"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B87D47"/><stop offset="1" stop-color="#895426"/></linearGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C6FD3"/><stop offset=".5" stop-color="#7B4BB3"/><stop offset="1" stop-color="#4F2B7D"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8EDF2"/><stop offset=".45" stop-color="#AEB8C3"/><stop offset="1" stop-color="#65707D"/></linearGradient>
+<linearGradient id="hair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A6248"/><stop offset="1" stop-color="#4A2E20"/></linearGradient>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path fill="#fff" d="M0 0H512V512H0Z"/><path fill="#000" d="M128 290C128 270 144 259 165 262C188 265 204 283 202 303C200 323 183 333 163 329C142 325 128 309 128 290Z"/></mask>
+</defs>
+<g id="palette-edge" mask="url(#cut)">
+<path fill="url(#edge)" d="M256 134C282 70 322 42 377 42C449 42 494 100 494 174C494 303 370 391 272 484Q256 498 240 484C142 391 18 303 18 174C18 100 63 42 135 42C190 42 230 76 256 134Z"/>
+</g>
+<g id="palette-wood" mask="url(#cut)">
+<path fill="url(#wood)" d="M256 137C281 76 322 45 376 45C444 45 484 100 484 171C484 291 367 375 268 466Q256 476 244 466C145 375 28 291 28 171C28 100 68 45 136 45C190 45 231 82 256 137Z"/>
+</g>
+<g id="thumb-hole">
+<path fill="none" stroke="#8F592A" stroke-width="10" d="M128 290C128 270 144 259 165 262C188 265 204 283 202 303C200 323 183 333 163 329C142 325 128 309 128 290Z"/>
+</g>
+<g id="paint-red" transform="translate(-8 20)">
+<path fill="#E5383B" d="M70 191C64 167 83 153 100 157C112 146 141 153 141 174C156 188 150 219 128 222C118 239 88 236 82 219C62 219 57 199 70 191Z"/>
+</g>
+<g id="paint-yellow" transform="translate(-32 14)" stroke="#A86F3C" stroke-width="7">
+<path fill="#FFC93C" d="M108 90C117 70 141 72 151 78C172 70 191 91 184 108C195 128 178 148 158 144C142 159 116 151 114 134C94 129 94 99 108 90Z"/>
+</g>
+<g id="paint-green" transform="translate(-37 -50)">
+<path fill="#3FA66B" d="M222 164C236 148 258 160 266 159C289 156 302 181 291 197C298 220 275 237 257 229C241 243 213 234 214 214C197 204 201 172 222 164Z"/>
+</g>
+<g id="paint-blue" transform="translate(-30 2)">
+<path fill="#2F7FD1" d="M327 93C330 72 354 68 368 76C386 66 414 80 410 101C428 114 421 143 400 146C391 163 362 162 353 147C332 152 313 134 321 117C315 108 317 97 327 93Z"/>
+</g>
+<g id="paint-purple" transform="translate(-2 -50)">
+<path fill="#7B4BB3" d="M397 182C408 163 431 169 439 171C462 169 476 193 464 209C471 231 451 249 433 242C418 258 390 249 390 229C373 217 377 188 397 182Z"/>
+</g>
+<g id="paint-highlights" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".65">
+<path d="M83 188Q87 173 102 170" transform="translate(-8 20)"/><path d="M116 104Q121 89 137 88" transform="translate(-32 14)"/><path d="M222 190Q225 176 240 173" transform="translate(-37 -50)"/><path d="M335 105Q340 89 356 88" transform="translate(-30 2)"/><path d="M399 201Q402 188 416 185" transform="translate(-2 -50)"/>
+</g>
+<!-- brush: local axis along x, length 350 -->
+<g id="brush-handle" transform="translate(216 450) rotate(-45) scale(.911 1)">
+<path fill="url(#handle)" d="M0 0C0-10 9-14 22-14C75-15 165-21 260-14V14C165 21 75 15 22 14C9 14 0 10 0 0Z"/>
+</g>
+<g id="brush-ferrule" transform="translate(216 450) rotate(-45) scale(.911 1) translate(60.6 0) scale(.842 1)">
+<path fill="url(#metal)" d="M232-17L290-22V22L232 17Z"/>
+<path fill="#5D6875" d="M242-18h12v36h-12z"/>
+</g>
+<g id="brush-bristles" transform="translate(216 450) rotate(-45) scale(.911 1) translate(60.6 0) scale(.842 1)">
+<path fill="url(#hair)" d="M288-22C312-36 340-30 358-12Q368-2 384 0Q362 10 346 24C326 34 305 29 288 22Z"/>
+</g>
+<g id="brush-paint-tip" transform="translate(216 450) rotate(-45) scale(.911 1) translate(60.6 0) scale(.842 1)">
+<path fill="#E5383B" d="M325-30C342-29 350-21 358-12Q368-2 384 0Q362 10 346 24C340 28 333 30 325 30C334 18 318 11 329 1C337-9 319-17 325-30Z"/>
+</g>
+</svg>

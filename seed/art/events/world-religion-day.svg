@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".65" stop-color="#FFE9A8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#F7F1E1"/><stop offset=".45" stop-color="#E6D9B8"/><stop offset="1" stop-color="#9C8658"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#EDB445"/><stop offset="1" stop-color="#BC8526"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5E8EC"/><stop offset=".5" stop-color="#5CC2CD"/><stop offset="1" stop-color="#3A9EAC"/></linearGradient>
+<linearGradient id="clay" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFA670"/><stop offset=".5" stop-color="#E0723F"/><stop offset="1" stop-color="#B24E27"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4580F"/><stop offset=".55" stop-color="#F27A12"/><stop offset="1" stop-color="#F79A1E"/></linearGradient>
+</defs>
+<g id="shared-glow"><circle cx="256" cy="256" r="254" fill="url(#glow)"/></g>
+<g id="ground-shadow"/>
+<g id="candle-body">
+<rect x="24" y="234" width="64" height="216" rx="10" fill="url(#wax)"/>
+<ellipse cx="56" cy="240" rx="32" ry="9" fill="#CDBB8E"/>
+</g>
+<g id="candle-wick"><rect x="50" y="218" width="12" height="24" rx="5" fill="#4A3A2C"/></g>
+<g id="candle-flame">
+<path transform="translate(56 226)" d="M0-70C5-52 23-40 23-21C23-8 13 0 0 0S-23-8-23-21C-23-40-5-52 0-70Z" fill="url(#flame)"/>
+<path transform="translate(56 221)" d="M0-38C2-28 11-21 11-11C11-4 6 0 0 0S-11-4-11-11C-11-21-2-28 0-38Z" fill="#FFF3B0"/>
+</g>
+<g id="lantern-base">
+<path d="M118 384H266L276 420H108Z" fill="url(#brass)"/>
+<rect x="96" y="416" width="192" height="34" rx="12" fill="url(#brass)"/>
+</g>
+<g id="lantern-glass"><rect x="116" y="200" width="152" height="188" fill="url(#glass)"/></g>
+<g id="lantern-flame">
+<path transform="translate(192 352)" d="M0-70C5-52 23-40 23-21C23-8 13 0 0 0S-23-8-23-21C-23-40-5-52 0-70Z" fill="url(#flame)"/>
+<path transform="translate(192 347)" d="M0-38C2-28 11-21 11-11C11-4 6 0 0 0S-11-4-11-11C-11-21-2-28 0-38Z" fill="#FFF3B0"/>
+</g>
+<g id="lantern-frame" fill="url(#brass)">
+<rect x="106" y="196" width="18" height="194"/>
+<rect x="148" y="196" width="14" height="194"/>
+<rect x="222" y="196" width="14" height="194"/>
+<rect x="260" y="196" width="18" height="194"/>
+<rect x="104" y="374" width="176" height="20" rx="6"/>
+</g>
+<g id="lantern-dome">
+<path d="M192 104C196 122 214 128 236 138C260 149 272 162 266 176C262 185 254 190 248 194H136C130 190 122 185 118 176C112 162 124 149 148 138C170 128 188 122 192 104Z" fill="url(#brass)"/>
+<rect x="96" y="188" width="192" height="24" rx="10" fill="url(#brass)"/>
+<path d="M134 172C134 158 148 148 166 142" fill="none" stroke="#FFEDB5" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="lantern-ring"><circle cx="192" cy="88" r="18" fill="none" stroke="#D69C30" stroke-width="13"/></g>
+<g id="diya-bowl"><path d="M292 400C310 386 350 384 390 388C430 392 458 384 492 376C484 392 474 404 462 418C444 444 418 456 382 456C330 456 298 434 292 400Z" fill="url(#clay)"/></g>
+<g id="diya-oil">
+<path d="M304 401C322 391 354 392 390 395C424 398 450 391 476 383C460 402 426 414 384 414C344 414 314 410 304 401Z" fill="#9A431F"/>
+<path d="M300 405C318 420 350 423 386 423C426 423 456 409 478 390" fill="none" stroke="#FFC59C" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="diya-flame">
+<path transform="translate(464 388)" d="M0-70C5-52 23-40 23-21C23-8 13 0 0 0S-23-8-23-21C-23-40-5-52 0-70Z" fill="url(#flame)"/>
+<path transform="translate(464 383)" d="M0-38C2-28 11-21 11-11C11-4 6 0 0 0S-11-4-11-11C-11-21-2-28 0-38Z" fill="#FFF3B0"/>
+</g>
+</svg>

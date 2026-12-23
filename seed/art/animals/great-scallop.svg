@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE9F72"/><stop offset=".55" stop-color="#DB855D"/><stop offset="1" stop-color="#BF6746"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E9D4"/><stop offset="1" stop-color="#CBA884"/></linearGradient>
+<linearGradient id="man" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD9A0"/><stop offset="1" stop-color="#EDB672"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF1DC" stop-opacity=".5"/><stop offset="1" stop-color="#FFF1DC" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="back-shell">
+<path fill="url(#rim)" d="M256 450L96 366Q58 358 40 338C12 300 12 214 40 152C86 68 166 20 256 20C346 20 426 68 472 152C500 214 500 300 472 338Q454 358 416 366Z"/>
+</g>
+<g id="mantle">
+<path fill="url(#man)" d="M256 440L90 342Q60 340 44 320C22 285 24 218 52 163C96 82 170 36 256 36C342 36 416 82 460 163C488 218 490 285 468 320Q452 340 422 342Z"/>
+</g>
+<g id="tentacles" fill="none" stroke="#FFF6E6" stroke-width="12" stroke-linecap="round">
+<path d="M231 54Q227 42 232 30M281 54Q285 42 280 30M180 65Q172 55 173 42M332 65Q340 55 339 42M132 87Q121 80 119 68M380 87Q391 80 393 68M91 121Q79 117 74 106M421 121Q433 117 438 106M59 165Q46 164 39 155M453 165Q466 164 473 155M40 218Q28 220 20 214M472 218Q484 220 492 214M37 278Q27 282 21 279M475 278Q485 282 491 279"/>
+</g>
+<g id="eyes" fill="#1F3A5F">
+<circle cx="256" cy="60" r="12.5"/><circle cx="206" cy="66" r="12.5"/><circle cx="306" cy="66" r="12.5"/><circle cx="156" cy="82" r="12.5"/><circle cx="356" cy="82" r="12.5"/><circle cx="112" cy="110" r="12.5"/><circle cx="400" cy="110" r="12.5"/><circle cx="76" cy="148" r="12.5"/><circle cx="436" cy="148" r="12.5"/><circle cx="50" cy="194" r="12.5"/><circle cx="462" cy="194" r="12.5"/><circle cx="39" cy="248" r="12"/><circle cx="473" cy="248" r="12"/>
+</g>
+<g id="ears">
+<path fill="#B4644A" d="M256 472H136Q128 472 130 463L140 387Q142 376 154 379L256 420L358 379Q370 376 372 387L382 463Q384 472 376 472Z"/>
+<path fill="none" stroke="#F3CDB0" stroke-width="13" stroke-linecap="round" d="M149 453L213 456M153 420L207 444M363 453L299 456M359 420L305 444"/>
+</g>
+<g id="front-shell">
+<path fill="url(#shell)" d="M76 313Q37 298 70 273Q36 249 75 232Q48 202 91 194Q72 158 116 160Q107 121 150 133Q153 93 189 114Q202 76 233 104Q256 70 279 104Q310 76 323 114Q359 93 362 133Q405 121 396 160Q440 158 421 194Q464 202 437 232Q477 249 442 273Q476 298 436 313C412 350 350 370 300 430Q278 466 256 466Q234 466 212 430C162 370 100 350 76 313Z"/>
+</g>
+<g id="ribs">
+<path fill="#A85A42" d="M256 450L69 270L71 281ZM256 450L71 228L79 241ZM256 450L86 189L98 200ZM256 450L110 154L123 165ZM256 450L142 128L158 137ZM256 450L181 109L198 115ZM256 450L225 102L242 104ZM256 450L270 104L287 102ZM256 450L314 115L331 109ZM256 450L354 137L370 128ZM256 450L389 165L402 154ZM256 450L414 200L426 189ZM256 450L433 241L441 228ZM256 450L441 281L443 270Z"/>
+<path fill="#F6D4B8" d="M256 446L62 309Q52 290 74 293ZM256 446L60 266Q52 243 76 250ZM256 446L69 228Q65 204 87 214ZM256 446L87 189Q86 163 109 175ZM256 446L115 154Q117 127 141 144ZM256 446L154 128Q157 100 180 120ZM256 446L194 111Q204 82 224 107ZM256 446L241 103Q256 72 271 103ZM256 446L288 107Q308 82 318 111ZM256 446L332 120Q355 100 358 128ZM256 446L371 144Q395 127 397 154ZM256 446L403 175Q426 163 425 189ZM256 446L425 214Q447 204 443 228ZM256 446L436 250Q460 243 452 266ZM256 446L438 293Q460 290 450 309Z"/>
+</g>
+<g id="growth-bands" fill="none" stroke="#A85A42" stroke-width="15" stroke-linecap="round" opacity=".9">
+<path d="M112 325C112 250 175 184 256 184C337 184 400 250 400 325"/>
+<path d="M170 372C173 318 208 278 256 278C304 278 339 318 342 372"/>
+</g>
+<g id="highlights">
+<ellipse cx="170" cy="200" rx="100" ry="95" fill="url(#glow)"/>
+<g fill="#fff"><circle cx="252" cy="56" r="4"/><circle cx="202" cy="62" r="4"/><circle cx="302" cy="62" r="4"/><circle cx="152" cy="78" r="4"/><circle cx="352" cy="78" r="4"/><circle cx="108" cy="106" r="4"/><circle cx="396" cy="106" r="4"/><circle cx="72" cy="144" r="4"/><circle cx="432" cy="144" r="4"/><circle cx="46" cy="190" r="4"/><circle cx="458" cy="190" r="4"/><circle cx="35" cy="244" r="4"/><circle cx="469" cy="244" r="4"/></g>
+</g>
+</svg>

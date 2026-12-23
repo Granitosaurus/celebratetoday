@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB445"/><stop offset=".5" stop-color="#D99A2B"/><stop offset="1" stop-color="#B57A1C"/></linearGradient>
+<linearGradient id="pan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD877"/><stop offset=".55" stop-color="#F2BE4A"/><stop offset="1" stop-color="#C98D25"/></linearGradient>
+<linearGradient id="bread" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#F4B46C"/><stop offset=".55" stop-color="#DE8D46"/><stop offset="1" stop-color="#B8672B"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ADC3D4"/><stop offset=".5" stop-color="#849DB2"/><stop offset="1" stop-color="#647D93"/></linearGradient>
+</defs>
+<g id="base" fill="url(#gold)">
+<rect x="212" y="442" width="88" height="30" rx="10"/>
+<rect x="182" y="464" width="148" height="28" rx="11"/>
+<rect x="218" y="462" width="76" height="8" fill="#9C6516"/>
+</g>
+<g id="post">
+<path d="M241 90H271L275 448H237Z" fill="url(#gold)"/>
+<path d="M259 90H271L275 448H261Z" fill="#9C6516" opacity=".5"/>
+</g>
+<g id="hangers-left" stroke="#9C6516" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M96 104L26 332M96 104L166 332"/>
+</g>
+<g id="hangers-right" stroke="#9C6516" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M416 104L346 332M416 104L486 332"/>
+</g>
+<g id="beam">
+<rect x="76" y="90" width="360" height="30" rx="15" fill="url(#gold)"/>
+<circle cx="96" cy="105" r="10" fill="#9C6516"/><circle cx="416" cy="105" r="10" fill="#9C6516"/>
+</g>
+<g id="pivot-knob">
+<circle cx="256" cy="105" r="31" fill="url(#gold)"/>
+<circle cx="256" cy="62" r="22" fill="url(#pan)"/>
+<circle cx="256" cy="105" r="12" fill="#9C6516"/>
+</g>
+<g id="loaf">
+<path d="M32 346C28 304 56 278 96 278S164 304 160 346C144 364 48 364 32 346Z" fill="url(#bread)"/>
+</g>
+<g id="loaf-scores" stroke="#FBE6B8" stroke-width="14" stroke-linecap="round" fill="none">
+<path d="M57 324Q59 307 73 297M87 322Q91 303 107 292M121 326Q125 312 138 305"/>
+</g>
+<g id="wrench">
+<path transform="translate(415 292) rotate(45) scale(.8)" fill="url(#steel)" d="M-24 -48C-39 -57 -48 -76 -46 -96C-44 -116 -32 -130 -16 -136V-98Q-16 -84 0 -84T16 -98V-136C32 -130 44 -116 46 -96C48 -76 39 -57 24 -48V36C32 42 36 54 34 66C31 85 18 96 0 96S-31 85 -34 66C-36 54 -32 42 -24 36Z"/>
+</g>
+<g id="wrench-highlight" transform="translate(415 292) rotate(45) scale(.8)" stroke="#E3ECF3" stroke-width="10" stroke-linecap="round" fill="none">
+<path d="M-11 -38V22M-32 -96Q-32 -110 -26 -117"/>
+<circle cx="0" cy="64" r="11" fill="#566B7E" stroke="none"/>
+</g>
+<g id="pan-left">
+<path d="M16 334Q96 354 176 334C170 376 138 396 96 396S22 376 16 334Z" fill="url(#pan)"/>
+<path d="M18 335Q96 357 174 335" stroke="#FFE39A" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+<g id="pan-right">
+<path d="M336 334Q416 354 496 334C490 376 458 396 416 396S342 376 336 334Z" fill="url(#pan)"/>
+<path d="M338 335Q416 357 494 335" stroke="#FFE39A" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+</svg>
