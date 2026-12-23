@@ -52,9 +52,10 @@
 {%- endmacro %}
 
 {# A front-page story: kicker, headline, text, and the clip action. `size` is xl (the lead),
-   lg (the row under the fold) or md (the side column). #}
-{% macro story(e, liked, my_calendars, in_calendar, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true) -%}
-<article class="story {{ _clipped(e, my_calendars, in_calendar) }}{{ ' lead' if size == 'xl' }}" id="event-{{ e.id }}">
+   lg (the row under the fold) or md (the side column). `anchor=false` leaves out the id, for a
+   page that also has the event's card. #}
+{% macro story(e, liked, my_calendars, in_calendar, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true, anchor=true) -%}
+<article class="story {{ _clipped(e, my_calendars, in_calendar) }}{{ ' lead' if size == 'xl' }}"{% if anchor %} id="event-{{ e.id }}"{% endif %}>
   {# Over a photo the kicker reads first: section, picture, headline. The lead keeps it with its text. #}
   {% set kicker_on_top = photo and size != 'xl' %}
   {% if kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
@@ -76,6 +77,28 @@
     {% if caller is defined %}{{ caller() }}{% endif %}
   </div>
 </article>
+{%- endmacro %}
+
+{# A carousel over a list of events, one story at a time as on the front page: arrows or a swipe
+   step through them (`prev_url` and `next_url`, with ?story=<n>, without JS). `events` may be a
+   window of the `total`: `first` is the place in the whole list of its first event, `at` the
+   index in the window of the one on show. Past the window's ends app.js follows ?story=<n>. #}
+{% macro browse_cycle(events, at, first, total, prev_url, next_url, liked, my_calendars, in_calendar, user, show_date=true, show_cal=true, cls='') -%}
+{% if total > 1 %}
+<section class="lead-cycle browse-cycle {{ cls }}" id="browse" data-cycle data-cycle-first="{{ first }}" data-cycle-total="{{ total }}" aria-label="{{ t('Events') }}">
+  <nav class="cycle-nav" aria-label="{{ t('Events') }}">
+    <a class="names-arrow" rel="nofollow" href="{{ prev_url }}#browse" data-cycle-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">‹</a>
+    <span class="lbl kicker" data-cycle-count aria-live="polite">{{ (first + at) % total + 1 }} / {{ total }}</span>
+    <a class="names-arrow" rel="nofollow" href="{{ next_url }}#browse" data-cycle-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">›</a>
+  </nav>
+  {% for e in events %}
+  {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}
+  <div data-cycle-item{% if loop.index0 != at %} hidden{% endif %}>
+    {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=cal.title if cal else kicker_for(e), kicker_url=calendar_url(cal) if cal else '', deck=date_label(e.month, e.day) if show_date else '', dropcap=true, anchor=false) }}
+  </div>
+  {% endfor %}
+</section>
+{% endif %}
 {%- endmacro %}
 
 {# A muted story-shaped invitation to add an event, for gaps in a row of stories. #}

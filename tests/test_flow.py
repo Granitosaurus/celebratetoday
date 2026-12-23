@@ -1,10 +1,13 @@
 """End-to-end flows: days, events, calendars, listing review, export."""
 
 import json
+import re
+from datetime import date
 
 from conftest import csrf, login_as, logout, make_user
 
 from celebratetoday import db, services
+from celebratetoday.routes import pages
 
 EVENT = {"name": "International Chess Day", "emoji": "♟", "month": 7, "day": 20, "tags": ["games"]}
 
@@ -292,6 +295,59 @@ def test_by_day_sort_orders_events(client):
     page = client.get("/events?view=day&day=05-01&sort=name").text
     assert page.index("Alpha Day") < page.index("Zed Day")
     assert "Alpha Day" in client.get("/events?view=day&day=05-01&sort=date").text  # falls back
+
+
+def test_events_page_has_a_carousel_over_the_listed_events(client):
+    make_event(name="Alpha Day", emoji="🌙", month=5, day=1, tags=["space"])
+    lone = client.get("/events?view=day&day=05-01").text
+    assert "data-cycle" not in lone  # one event: nothing to step through
+    e = make_event(name="Zed Day", emoji="🚀", month=5, day=1)
+
+    def shown(url):
+        items = client.get(url).text.split("</section>")[0].split("<div data-cycle-item")[1:]
+        assert len(items) == 2
+        return ["Alpha Day" if "Alpha Day" in i else "Zed Day" for i in items if i[0] == ">"]
+
+    url = "/events?view=day&day=05-01&sort=name"
+    assert shown(url) == ["Alpha Day"]
+    assert shown(url + "&story=1") == ["Zed Day"]
+    assert shown(url + "&story=99") == shown(url + "&story=x") == ["Alpha Day"]
+    assert shown("/events?sort=name") == ["Alpha Day"]
+    page = client.get(url).text
+    assert "sort=name&amp;view=day&amp;day=05-01&amp;page=1&amp;story=1#browse" in page
+    assert page.count(f'id="event-{e["id"]}"') == 1  # the card keeps the anchor
+    assert "data-cycle" not in client.get("/events?tag=space").text
+
+
+def test_calendar_page_has_a_carousel_from_today_on(client, monkeypatch):
+    monkeypatch.setattr(pages.dates, "today", lambda: date(2026, 6, 15))
+    monkeypatch.setattr(pages, "BROWSE_EACH_WAY", 1)
+    alice = make_user()
+    events = [make_event(name=f"Fest {m}", emoji="🚀", month=m, day=1) for m in range(1, 13)]
+    with db.connect() as conn:
+        c = services.create_calendar(conn, alice, "Fests", "", "🎲", "unlisted")
+        services.add_calendar_events(conn, alice, c["id"], [events[0]["id"]])
+    url = services.calendar_url(c)
+    assert "data-cycle" not in client.get(url).text  # one event: nothing to step through
+    with db.connect() as conn:
+        services.add_calendar_events(conn, alice, c["id"], [e["id"] for e in events])
+
+    def stories(query=""):
+        part = client.get(url + query).text.split('id="browse"')[1].split("</section>")[0]
+        items = part.split("<div data-cycle-item")[1:]
+        names = [re.search(r"Fest \d+", i)[0] for i in items]
+        return names, next(n for n, i in zip(names, items, strict=True) if i[0] == ">"), part
+
+    names, shown, part = stories()
+    assert (names, shown) == (["Fest 6", "Fest 7", "Fest 8"], "Fest 7")
+    assert "7 / 12" in part and 'href="?story=5#browse"' in part and "?story=7#browse" in part
+    names, shown, part = stories("?story=0")  # wraps round the year
+    assert (names, shown) == (["Fest 12", "Fest 1", "Fest 2"], "Fest 1")
+    assert "1 / 12" in part and 'data-cycle-first="11"' in part
+    assert stories("?story=999")[1] == "Fest 1" and stories("?story=x")[1] == "Fest 7"
+    with db.connect() as conn:  # taken down: no story
+        conn.execute("UPDATE events SET hidden = 1 WHERE id = ?", (events[6]["id"],))
+    assert stories()[1] == "Fest 8"
 
 
 def test_by_day_arrows_skip_empty_days(client):

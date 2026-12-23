@@ -550,6 +550,13 @@ lighting effect.
   description. Each other section is a named site calendar, themed, never picked dynamically:
   `FRONT_FEATURES` ("Of the day"), `FRONT_SKY` (sky box, plus the moon from `dates.moon`),
   `FRONT_NAME_DAYS` by interface language. A missing calendar leaves its section out.
+- **Carousel on /events and calendar pages** (2026-12-23): the front page's `.lead-cycle` over the events listed below
+  it (a day's, or the current page of "All"), in the same order; hidden when there are fewer than
+  two. `?story=<n>` picks one without JavaScript. Pictures are lazy, so hidden stories cost only
+  HTML. Its stories have no `id` (`anchor=false`): the cards own `#event-<id>`.
+  Calendar pages have it too (macro `browse_cycle`), starting from today. Those run to thousands
+  of events, so the page carries a window (`BROWSE_EACH_WAY`) and the arrows load `?story=<n>`
+  past its ends.
 - **Redrawn**: front page, day (`services.group_day`: stories, then a section per calendar,
   name days by country), event (article + side column), calendar (listings), month (wall
   calendar, `services.month_stories`). **Not yet**: /events, /calendars, the forms, the "my"
