@@ -20,8 +20,8 @@ ANDROID_URL = "https://github.com/Granitosaurus/celebratetoday-android"
 # Set when the Android app opens its welcome (/android?app=1); pages read it to tell they are
 # shown inside the app (Chrome shares its cookies with the app).
 ANDROID_APP_COOKIE = "android_welcomed"
-# The Pebble watch app. Becomes the Rebble store listing once it is there.
-PEBBLE_URL = "https://github.com/Granitosaurus/celebratetoday-pebble"
+# The Pebble watch app in the store (its code: github.com/Granitosaurus/celebratetoday-pebble).
+PEBBLE_URL = "https://apps.repebble.com/de8042cf61c9484abf9c1bc3"
 # The official account. Linked with rel="me" so Mastodon can verify the site on its profile.
 SOCIAL_HANDLE = ""
 SOCIAL_URL = ""
