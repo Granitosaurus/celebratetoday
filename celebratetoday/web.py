@@ -14,7 +14,7 @@ from litestar.handlers.base import BaseRouteHandler
 from litestar.middleware.rate_limit import RateLimitConfig
 from litestar.response import Template
 
-from . import dates, db, i18n, services, ui
+from . import cards, dates, db, i18n, services, ui
 from .config import (
     ANDROID_APP_COOKIE,
     ANDROID_URL,
@@ -27,6 +27,8 @@ from .config import (
     SOURCE_LANG,
     settings,
 )
+
+OG_LOCALES = {"en": "en_US", "lt": "lt_LT", "th": "th_TH"}  # og:locale wants a territory
 
 
 def client_ip(request: Request) -> str:
@@ -258,6 +260,10 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
             "social_handle": SOCIAL_HANDLE,
             "social_url": SOCIAL_URL,
             "base_url": settings.base_url,
+            # Link previews (base.html.jinja). A page with a card of its own passes `card_url`;
+            # `share_path` is for a page whose link differs from its canonical URL.
+            "card_url": cards.url("site", cards.site()),
+            "og_locale": OG_LOCALES.get(context["content_lang"], context["content_lang"]),
             "version": _asset_version(),
             "flashes": flashes,
             "is_admin": services.is_admin(context.get("user")),

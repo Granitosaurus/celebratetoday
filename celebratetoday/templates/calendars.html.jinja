@@ -1,6 +1,7 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import calendar_card with context %}
 {% block title %}{{ t('Calendars') }} · {{ site_name }}{% endblock %}
+{% block description %}{{ t('A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.') }}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} calendar', '{n} calendars', site_counts.calendars, n=num(site_counts.calendars)) }}</span>
 <span>{{ t('Copy one and make it yours') }}</span>

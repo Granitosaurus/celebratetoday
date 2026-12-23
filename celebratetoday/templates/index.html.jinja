@@ -2,6 +2,9 @@
 {% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name, cta_card with context %}
 {% set front = true %}
 {% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
+{# A shared `?date=` link previews as that day; the plain front page changes daily, so its preview doesn't name one. #}
+{% block og_title %}{% if scoped_key %}{{ label }} · {{ t('special days') }}{% else %}{{ t('Something worth celebrating, every day of the year') }}{% endif %}{% endblock %}
+{% block description %}{% if scoped_key and lead %}{{ ([lead] + stories) | map(attribute='name') | join(', ') | truncate(160) }}{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block main_class %}pb-6{% endblock %}
 
 {% block ears %}

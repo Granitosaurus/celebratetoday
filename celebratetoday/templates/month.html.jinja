@@ -1,5 +1,6 @@
 {% extends "base.html.jinja" %}
 {% block title %}{{ month_title(month) }} · {{ t('special days') }} · {{ site_name }}{% endblock %}
+{% block description %}{% if by_day %}{{ by_day.values() | map('first') | map(attribute='name') | join(', ') | truncate(160) }}{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} day', '{n} days', days | length) }}</span>
 <span>{{ tn('{n} celebration', '{n} celebrations', by_day.values() | map('length') | sum, n=num(by_day.values() | map('length') | sum)) }}</span>

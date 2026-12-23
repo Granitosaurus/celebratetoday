@@ -151,6 +151,25 @@ drawing of the event instead. The watch, exports and API keep the emoji.
 
 Background and the model comparison: `docs/design/emoji-art/README.md`.
 
+## Link previews (2026-12-23)
+
+Every page has Open Graph tags (`base.html.jinja`), and events, days, months and calendars have
+a picture of their own; other pages get the site's card.
+
+- **Drawn** at request time by `cards.py` with Pillow (the one runtime image dependency), from the
+  site's fonts, paper and printed pictures: about 0.1 s and 160 KB each. Kept in a small
+  in-memory cache; `/card/` skips the CSRF middleware because Cloudflare won't cache a response
+  that sets a cookie.
+- **`/card/...jpg`** (`routes/cards.py`) shows only what an anonymous visitor may see, in the
+  language of its URL (`/lt/card/...`), never the cookie's or Accept-Language's.
+- **`?v=`** is a hash of what is on the card, so an edit gives a new URL. The route ignores it.
+  Bump `cards.DESIGN` when the drawing itself changes.
+- **Latin only**, like the fonts: a card with Thai text shows the untranslated text, and a title
+  that can't be drawn at all gets the site's card. The og: text is always translated.
+- The front page's preview names no day (sites keep previews for weeks); a `/?date=` link
+  previews as that day and has its own `og:url`, or sites would follow the canonical to `/`.
+- `og:title` is the page title without the site's name; override the `og_title` block to change it.
+
 ## Export format (`/api/calendars/<id>/export.json`)
 
 ```json

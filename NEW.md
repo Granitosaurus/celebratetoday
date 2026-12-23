@@ -4,3 +4,4 @@ turns everything below this comment into the GitHub release notes for the
 next tag, then empties this file back to just this comment.
 -->
 - Hundreds of animals, and a few other days, now show a drawing of their own instead of a shared emoji.
+- Links shared on social media and in chats now have a preview: a title, a summary and a gazette-style picture for every event, day, month and calendar.

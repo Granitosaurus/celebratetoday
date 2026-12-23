@@ -15,7 +15,7 @@ from litestar.exceptions import NotFoundException
 from litestar.params import Body, FromPath, FromQuery, QueryParameter
 from litestar.response import Redirect, Response, Template
 
-from .. import dates, db, i18n, services, ui
+from .. import cards, dates, db, i18n, services, ui
 from ..config import ANDROID_APP_COOKIE, settings
 from ..web import flash, render, require_login, write_rate_limit
 from .auth import _safe_next
@@ -177,9 +177,23 @@ def index(
         followed=followed,
         countries=services.COUNTRIES,
         content_lang=lang,
+        **_scoped_share(scoped, front, lang),
         **front,
         **ctx,
     )
+
+
+def _scoped_share(scoped: tuple[int, int] | None, front: dict, lang: str) -> dict:
+    """What a shared `/?date=` link previews as: that day, at its own address (sites fetch the
+    og:url they are given, and the canonical `/` would be today's)."""
+    if not scoped:
+        return {}
+    key = dates.key(*scoped)
+    stories = [*([front["lead"]] if front["lead"] else []), *front["stories"]]
+    return {
+        "share_path": f"{i18n.lang_path(lang, '/')}?date={key}",
+        "card_url": cards.url(f"day/{key}", cards.for_day(*scoped, stories, lang), lang),
+    }
 
 
 @get("/today", sync_to_thread=True)
@@ -237,10 +251,13 @@ def day_page(
             conn, services.day_events(conn, user, month, day, year), lang
         )
         ctx = _decorate(conn, user, events, lang)
+    grouped = services.group_day(events, ctx["event_cal"])
+    card = cards.for_day(month, day, grouped["stories"] or events, lang)
     return render(
         request,
         "day.html.jinja",
-        **services.group_day(events, ctx["event_cal"]),
+        **grouped,
+        card_url=cards.url(f"day/{key}", card, lang),
         dateline_day=_shown_date(month, day, year),
         dateline_href=f"/{dates.key(month, day)}",
         user=user,
@@ -291,6 +308,7 @@ def month_page(
         days=range(1, dates.DAYS_IN_MONTH[month - 1] + 1),
         counts=counts,
         by_day=by_day,
+        card_url=cards.url(f"month/{month}", cards.for_month(month, by_day, lang), lang),
         key=dates.key,
     )
 
@@ -498,6 +516,7 @@ def event_page(
         countries=services.COUNTRIES,
         tags=services.TAGS,
         noindex=e["status"] != "public",
+        card_url=cards.url(f"event/{e['slug']}", cards.for_event(e, lang), lang),
         content_lang=lang,
         **ctx,
     )
@@ -784,7 +803,9 @@ def _calendar_page(request, user, acct: str | None, slug: str, template: str, **
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
         month_names=dates.MONTH_NAMES, noindex=not services.is_listed(c),
         unreviewed=unrev, subscribed=subscribed,
-        can_subscribe=services.can_subscribe_calendar(c, user), content_lang=lang, **extra,
+        can_subscribe=services.can_subscribe_calendar(c, user), content_lang=lang,
+        card_url=cards.url(services.calendar_url(c).lstrip("/"), cards.for_calendar(c, lang), lang),
+        **extra,
     )  # fmt: skip
 
 
