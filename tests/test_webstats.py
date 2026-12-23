@@ -91,6 +91,14 @@ def test_middleware_records_route_template_and_unmatched():
     assert after.get("unmatched", 0) == before.get("unmatched", 0) + 1
 
 
+def test_translated_urls_count_under_their_route(client):
+    stats.routes.clear()
+    assert client.get("/lt/calendars").status_code == 200
+    assert client.get("/lt/definitely/not/a/page").status_code == 404
+    counts = {r["route"]: r["req"] for r in stats.snapshot()["routes"]}
+    assert counts == {"/calendars": 1, "unmatched": 1}
+
+
 def test_events_query_runs_on_the_real_schema(client):
     ev = stats_events()
     assert ev["users_total"] == 0 and ev["events_total"] == 0 and ev["claims_24h"] == 0
