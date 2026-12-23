@@ -15,6 +15,7 @@ from dataclasses import dataclass
 
 from litestar import Request, Response, Router, get, post
 from litestar.connection import ASGIConnection
+from litestar.datastructures import ResponseHeader
 from litestar.exceptions import (
     ClientException,
     HTTPException,
@@ -92,7 +93,9 @@ def require_token(connection: ASGIConnection, _: BaseRouteHandler | None = None)
 
 def json_error(request: Request, exc: HTTPException) -> Response:
     """JSON errors here, instead of the app's HTML pages and login redirect."""
-    headers = {"www-authenticate": "Bearer"} if exc.status_code == 401 else None
+    headers = {"cache-control": "no-store"}
+    if exc.status_code == 401:
+        headers["www-authenticate"] = "Bearer"
     return Response({"error": exc.detail}, status_code=exc.status_code, headers=headers)
 
 
@@ -381,4 +384,6 @@ router = Router(
     ],
     guards=[require_token],
     exception_handlers={HTTPException: json_error},
+    # Answers depend on the token, so no cache may keep them (see NOTES.md, Caching).
+    response_headers=[ResponseHeader(name="cache-control", value="no-store")],
 )

@@ -146,6 +146,15 @@ def test_rate_limit_per_token(client):
     assert client.get("/api/v1/me", headers=auth(other)).status_code == 200
 
 
+def test_api_answers_are_never_cached(client):
+    token = new_token(make_user())
+    assert client.get("/api/v1/me", headers=auth(token)).headers["cache-control"] == "no-store"
+    r = client.get("/api/v1/me")
+    assert r.status_code == 401 and r.headers["cache-control"] == "no-store"
+    r = client.get("/api/v1/events/999999", headers=auth(token))
+    assert r.status_code == 404 and r.headers["cache-control"] == "no-store"
+
+
 def test_last_used_is_recorded(client):
     alice = make_user()
     token = new_token(alice)

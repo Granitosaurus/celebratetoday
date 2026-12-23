@@ -213,7 +213,7 @@ nothing under `/static` was cached until now.
 | `/card/...jpg`, robots.txt, sitemap.xml | `public, max-age=3600` |
 | `/today.json`, public export.json | `max-age=300`, `public` only with the language in the URL |
 | pages | `private, no-cache` |
-| HTML error pages, `/mytoday.json`, private exports | `no-store` |
+| HTML error pages, `/mytoday.json`, private exports, `/api/v1/*` | `no-store` |
 
 - **`shared_cache_middleware`** (`app.py`, from sticker.homes) drops Set-Cookie from every
   `public` response. So never mark something `public` that depends on who asks.
