@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a373f"/><stop offset=".45" stop-color="#1B1A1D"/><stop offset="1" stop-color="#121114"/></linearGradient>
+<linearGradient id="o" gradientUnits="userSpaceOnUse" x1="170" y1="100" x2="350" y2="420"><stop offset="0" stop-color="#ff9a3c"/><stop offset="1" stop-color="#fa6a22"/></linearGradient>
+<radialGradient id="p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff9c42"/><stop offset="1" stop-color="#f25c1e"/></radialGradient>
+</defs>
+<g id="legs" fill="none" stroke="#2A272B" stroke-linecap="round" stroke-linejoin="round">
+ <g id="l">
+  <path stroke-width="28" d="M212 182L134 154M200 254L106 270M208 298L128 362"/>
+  <path stroke-width="22" d="M134 154L106 96M106 270L60 312M128 362L108 438"/>
+  <path stroke-width="15" d="M106 96L68 76L54 52M60 312L34 322L24 350M108 438L80 462L74 488"/>
+ </g>
+ <use href="#l" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="abdomen">
+ <path fill="url(#k)" d="M190 400H322C318 440 290 481 256 481S194 440 190 400Z"/>
+ <path fill="none" stroke="#5A5860" stroke-width="7" stroke-linecap="round" d="M210 449Q256 462 302 449"/>
+</g>
+<g id="wing-covers" fill="url(#k)">
+ <path d="M256 208H198C176 210 168 228 168 250C167 300 162 350 164 408Q165 427 184 428L256 430L328 428Q347 427 348 408C350 350 345 300 344 250C344 228 336 210 314 208Z"/>
+</g>
+<g id="wing-bands" fill="url(#o)">
+ <path id="b" d="M169 236Q185 252 199 237Q213 224 226 242Q237 254 251 242V278Q238 292 226 278Q213 265 200 284Q185 298 168 279Z M165 346Q180 362 196 350Q211 337 225 353Q237 364 251 354V392Q239 408 225 395Q211 382 197 400Q182 414 164 395Z"/>
+ <use href="#b" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-seam"><path fill="#0d0c0f" d="M247 214H265L263 430H249Z"/></g>
+<g id="pronotum">
+ <path fill="url(#k)" d="M256 111C304 111 334 130 334 164C334 202 305 219 256 219S178 202 178 164C178 130 208 111 256 111Z"/>
+</g>
+<g id="pronotum-patch">
+ <path fill="url(#p)" d="M256 129C289 129 312 142 312 164C312 189 291 201 270 199Q261 198 256 193Q251 198 242 199C221 201 200 189 200 164C200 142 223 129 256 129Z"/>
+</g>
+<g id="head">
+ <path fill="url(#k)" d="M230 72H282C296 74 304 88 306 100C306 115 290 124 256 124S206 115 206 100C208 88 216 74 230 72Z"/>
+</g>
+<g id="head-patch"><path fill="url(#o)" d="M230 78Q256 71 282 78L277 103Q268 116 256 117Q244 116 235 103Z"/></g>
+<g id="eyes" fill="#1B1A1D">
+ <ellipse cx="210" cy="97" rx="14" ry="19" transform="rotate(20 210 97)"/>
+ <ellipse cx="302" cy="97" rx="14" ry="19" transform="rotate(-20 302 97)"/>
+ <circle cx="207" cy="92" r="4" fill="#8a8792"/><circle cx="299" cy="92" r="4" fill="#8a8792"/>
+</g>
+<g id="jaws" fill="#1B1A1D">
+ <path id="j" d="M232 78C229 63 242 57 257 60V78Z"/>
+ <use href="#j" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="antennae" fill="none" stroke="#2A272B" stroke-width="13" stroke-linecap="round">
+ <path d="M222 80Q196 52 170 49M290 80Q316 52 342 49"/>
+</g>
+<g id="antenna-clubs" fill="#ff962e">
+ <ellipse cx="160" cy="47" rx="27" ry="20" transform="rotate(14 160 47)"/>
+ <ellipse cx="352" cy="47" rx="27" ry="20" transform="rotate(-14 352 47)"/>
+</g>
+<g id="highlights" fill="none" stroke="#6a6773" stroke-width="10" stroke-linecap="round">
+ <path d="M183 302Q181 317 181 330"/>
+ <path d="M196 148Q204 129 228 121" stroke-width="7"/>
+ <path d="M198 221Q184 224 181 233" stroke-width="7"/>
+ <path d="M275 302V328" stroke="#46434d" stroke-width="8"/>
+</g>
+</svg>

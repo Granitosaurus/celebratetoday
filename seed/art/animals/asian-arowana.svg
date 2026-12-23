@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="fin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8503A"/><stop offset="1" stop-color="#B92016"/></linearGradient>
+ <linearGradient id="bd" x1="0" y1="206" x2="0" y2="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D9772B"/><stop offset=".6" stop-color="#EE9C3C"/><stop offset="1" stop-color="#FACB74"/></linearGradient>
+ <radialGradient id="sc" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#FFE09A"/><stop offset="1" stop-color="#F2A845"/></radialGradient>
+ <linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="#E8862F"/></linearGradient>
+ <path id="b" d="M62 206 C66 202 80 204 96 205 L300 208 C340 210 370 222 404 228 L404 262 C370 266 340 286 280 295 C230 302 180 299 140 288 C104 276 76 242 62 206Z"/>
+ <clipPath id="cb"><use href="#b"/></clipPath>
+ <path id="s" d="M-30-10.5H2C14-10.5 20-5 20 0S14 10.500 2 10.500H-30Z" fill="url(#sc)" stroke="#B3261E" stroke-width="10" stroke-linejoin="round"/>
+</defs>
+<g id="tail-fin">
+ <path d="M394 230 C420 214 440 182 466 188 C488 196 494 220 494 246 C494 274 486 300 464 305 C438 310 420 276 394 260Z" fill="url(#fin)"/>
+ <path d="M412 238L466 212M414 246H476M412 254L466 282" stroke="#F4794A" stroke-width="8" stroke-linecap="round" fill="none"/>
+</g>
+<g id="dorsal-fin">
+ <path d="M314 216 C332 184 358 164 384 166 C398 170 394 202 384 228Z" fill="url(#fin)"/>
+ <path d="M340 208L370 180M364 216L382 188" stroke="#F4794A" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="anal-fin">
+ <path d="M293 284 C316 318 346 350 378 347 C398 342 396 290 388 258Z" fill="url(#fin)"/>
+ <path d="M320 297L350 331M349 285L374 326M374 275L383 310" stroke="#F4794A" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="pelvic-fin">
+ <path d="M220 292 C232 312 252 332 276 340 C274 320 262 302 250 290Z" fill="#C4281C"/>
+</g>
+<g id="body"><use href="#b" fill="url(#bd)"/></g>
+<g id="back-shade">
+ <path clip-path="url(#cb)" d="M50 190H420V232C390 232 350 222 300 221L130 220C100 220 80 214 50 206Z" fill="#7A3C20"/>
+</g>
+<g id="scales" clip-path="url(#cb)">
+ <!-- four rows, rear drawn first so each plate overlaps the one behind -->
+ <g><use href="#s" x="372" y="233"/><use href="#s" x="336" y="233"/><use href="#s" x="300" y="233"/><use href="#s" x="264" y="233"/><use href="#s" x="228" y="233"/><use href="#s" x="192" y="233"/><use href="#s" x="156" y="233"/></g>
+ <g><use href="#s" x="390" y="253"/><use href="#s" x="354" y="253"/><use href="#s" x="318" y="253"/><use href="#s" x="282" y="253"/><use href="#s" x="246" y="253"/><use href="#s" x="210" y="253"/><use href="#s" x="174" y="253"/><use href="#s" x="138" y="253"/></g>
+ <g><use href="#s" x="372" y="273"/><use href="#s" x="336" y="273"/><use href="#s" x="300" y="273"/><use href="#s" x="264" y="273"/><use href="#s" x="228" y="273"/><use href="#s" x="192" y="273"/><use href="#s" x="156" y="273"/></g>
+ <g><use href="#s" x="318" y="293"/><use href="#s" x="282" y="293"/><use href="#s" x="246" y="293"/><use href="#s" x="210" y="293"/><use href="#s" x="174" y="293"/></g>
+</g>
+<g id="head">
+ <path d="M62 206 C66 202 80 204 96 205 L142 207 C158 230 158 270 142 289 C106 278 76 244 62 206Z" fill="url(#gc)"/>
+ <path d="M62 206 C66 202 80 204 96 205 L142 207 L146 218 C118 216 90 214 66 209Z" fill="#7A3C20"/>
+</g>
+<g id="gill-cover">
+ <path d="M142 214 C172 226 172 270 140 287 C122 284 108 272 102 260 C130 256 148 238 142 214Z" fill="url(#gc)" stroke="#B3261E" stroke-width="9" stroke-linejoin="round"/>
+</g>
+<g id="mouth">
+ <path d="M62 206 L103 250 C106 262 112 272 122 281 C94 266 72 238 62 206Z" fill="#FFD184"/>
+ <path d="M66 208 L104 249" stroke="#8C2016" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="barbels" fill="none" stroke="#A82A18" stroke-width="12" stroke-linecap="round">
+ <path d="M65 208 C54 194 44 180 28 172"/>
+ <path d="M65 212 C50 216 38 222 24 222"/>
+</g>
+<g id="pectoral-fin">
+ <path d="M139 266 C164 278 190 304 208 336 C180 326 154 308 137 286 C133 276 134 268 139 266Z" fill="url(#fin)" stroke="#F2B65A" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="eye">
+ <circle cx="118" cy="229" r="17" fill="#FFE7A8" stroke="#A82A18" stroke-width="4"/>
+ <circle cx="116" cy="229" r="10.500" fill="#1C1414"/>
+ <circle cx="112" cy="225" r="3.500" fill="#FFF3D8"/>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="dg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFBEA"/><stop offset="0.55" stop-color="#FFEFB0"/><stop offset="1" stop-color="#FFD452"/></radialGradient>
+<linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset="0.5" stop-color="#E3E8EC"/><stop offset="1" stop-color="#CBD4DB"/></linearGradient>
+<linearGradient id="bg" x1="0" x2="1"><stop offset="0" stop-color="#8C98A1"/><stop offset="0.4" stop-color="#6B7780"/><stop offset="1" stop-color="#4C565E"/></linearGradient>
+<linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#E5A030"/><stop offset="1" stop-color="#BD7A16"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#F6B93B"/></linearGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="screw-base">
+<path d="M125 394H225V462Q225 470 214 474L198 480H152L136 474Q125 470 125 462Z" fill="url(#bg)"/>
+<path d="M152 478H198L191 494Q188 499 181 499H169Q162 499 159 494Z" fill="#434B52"/>
+</g>
+<g id="base-threads" fill="url(#bg)">
+<rect x="115" y="407" width="120" height="17" rx="8.5"/>
+<rect x="115" y="432" width="120" height="17" rx="8.5"/>
+<rect x="119" y="457" width="112" height="16" rx="8"/>
+<path d="M124 411H206M124 436H206M128 461H200" stroke="#C5CED5" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="collar">
+<path d="M61 250H289L236 390Q233 400 222 400H128Q117 400 114 390Z" fill="url(#cg)"/>
+</g>
+<g id="collar-fins" stroke="#9AA7B2" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M93 279L131 377M134 279L153 377M175 279V377M216 279L197 377M257 279L219 377"/>
+</g>
+<g id="dome">
+<path d="M61 260C46 232 41 200 41 164C41 80 101 18 175 18S309 80 309 164C309 200 304 232 289 260Q175 278 61 260Z" fill="url(#dg)"/>
+</g>
+<g id="dome-shading">
+<path d="M289 88C304 111 309 137 309 164C309 200 304 232 289 260Q175 278 61 260Q55 251 52 242Q155 268 240 232C290 205 305 145 289 88Z" fill="#FFC93F" opacity="0.65"/>
+</g>
+<g id="dome-highlight">
+<ellipse cx="112" cy="90" rx="44" ry="25" transform="rotate(-42 112 90)" fill="#FFFEF6"/>
+</g>
+<g id="coin-stack" fill="url(#eg)">
+<path d="M284 434v39c0 14 42 26 94 26s94-12 94-26v-39Z"/>
+<path d="M278 395v39c0 14 42 26 94 26s94-12 94-26v-39Z"/>
+<path d="M290 356v39c0 14 42 26 94 26s94-12 94-26v-39Z"/>
+<path d="M282 317v39c0 14 42 26 94 26s94-12 94-26v-39Z"/>
+</g>
+<g id="coin-edges">
+<ellipse cx="378" cy="434" rx="94" ry="26" fill="#FFCB4D"/>
+<ellipse cx="372" cy="395" rx="94" ry="26" fill="#FFCB4D"/>
+<ellipse cx="384" cy="356" rx="94" ry="26" fill="#FFCB4D"/>
+<ellipse cx="376" cy="317" rx="94" ry="26" fill="#FFCB4D"/>
+<path d="M285 434c0 14 41 26 93 26s93-12 93-26M279 395c0 14 41 26 93 26s93-12 93-26M291 356c0 14 41 26 93 26s93-12 93-26" fill="none" stroke="#FFF0B8" stroke-width="10"/>
+</g>
+<g id="coin-top-face">
+<ellipse cx="376" cy="317" rx="94" ry="26" fill="url(#fg)"/>
+<ellipse cx="376" cy="317" rx="60" ry="14" fill="#FFE58F" stroke="#D99422" stroke-width="9"/>
+</g>
+</svg>

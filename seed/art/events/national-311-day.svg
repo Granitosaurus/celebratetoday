@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6CCD6"/><stop offset="1" stop-color="#9AA1AE"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F7"/><stop offset="1" stop-color="#E0E3E7"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1C21"/><stop offset="1" stop-color="#34363D"/></linearGradient>
+<linearGradient id="cone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8F3D"/><stop offset=".45" stop-color="#F26A1B"/><stop offset="1" stop-color="#D4520C"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4661F"/><stop offset="1" stop-color="#B8460A"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1F3F6"/><stop offset="1" stop-color="#C5CBD4"/></linearGradient>
+<linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="-115" y1="-60" x2="80" y2="60"><stop offset="0" stop-color="#6CBAFF"/><stop offset="1" stop-color="#2F86DC"/></linearGradient>
+</defs>
+<g id="road">
+<path fill="#6B7078" d="M26 402C26 360 76 326 150 316C220 306 340 306 400 318C456 330 486 362 486 398V412C486 460 396 494 256 494S26 462 26 416Z"/>
+<path fill="url(#rd)" d="M26 400C26 360 76 324 150 314C220 304 340 304 400 316C456 328 486 362 486 398C486 446 396 478 256 478S26 446 26 400Z"/>
+</g>
+<g id="road-cracks" fill="#30333A">
+<path d="M94 386L75 366L78 353L58 337L71 340L90 351L88 364L106 380Z"/>
+<path d="M181 374L191 353L183 341L194 318L198 320L196 340L205 353L196 378Z"/>
+<path d="M248 388L267 371L265 359L287 343L290 348L279 362L281 376L260 396Z"/>
+<path d="M229 450L251 460L256 474L274 478L246 480L239 468L219 462Z"/>
+</g>
+<g id="pothole-rim" transform="translate(0 53.5) scale(1 .86)">
+<path fill="url(#rim)" d="M40 415L68 394L76 376L118 382L146 364L180 372L220 366L238 385L274 394L262 416L282 436L244 447L228 468L186 461L150 476L114 462L72 463L70 442Z"/>
+</g>
+<g id="pothole-interior" transform="translate(0 53.5) scale(1 .86)">
+<path fill="url(#hole)" d="M57 416L82 402L89 388L121 395L148 378L178 388L214 379L229 396L256 401L246 416L263 431L232 436L219 454L185 447L151 461L121 448L86 450L85 434Z"/>
+</g>
+<g id="loose-chunks">
+<path fill="#C3C7CC" d="M278 455L298 444L316 454L309 470L286 470Z"/>
+<path fill="#50545C" d="M286 470L309 470L316 454L317 464L309 478L288 478Z"/>
+<path fill="#C3C7CC" d="M47 376L62 367L76 376L68 387L52 387Z"/>
+</g>
+<g id="cone-base">
+<path fill="#C94F0E" d="M298 350Q300 345 306 345H458Q464 345 466 350L483 382V398Q483 404 476 404H288Q281 404 281 398V382Z"/>
+<path fill="#FF8A38" d="M298 350Q300 345 306 345H458Q464 345 466 350L483 382Q484 386 477 386H287Q280 386 281 382Z"/>
+</g>
+<g id="cone-body">
+<ellipse cx="382" cy="369" rx="76" ry="13" fill="#A83F08"/>
+<path fill="url(#cone)" d="M368 128C369 118 395 118 396 128L454 364C440 383 324 383 310 364Z"/>
+</g>
+<g id="cone-bands" fill="url(#band)">
+<path d="M354.500 184Q382 193 409.500 184L419.500 225Q382 238 344.500 225Z"/>
+<path d="M336 260Q382 275 428 260L439 305Q382 324 325 305Z"/>
+</g>
+<g id="handset-grip" transform="translate(160 180) rotate(-30)">
+<path fill="none" stroke="url(#blue)" stroke-width="30" stroke-linecap="round" d="M-78 6C-55 -58 55 -58 78 6"/>
+</g>
+<g id="handset-earpiece" transform="translate(160 180) rotate(-30)">
+<path fill="url(#blue)" d="M-115 34C-115 0 -100 -14 -76 -14S-37 0 -37 34Q-37 46 -50 46H-102Q-115 46 -115 34Z"/>
+<ellipse cx="-76" cy="44" rx="37" ry="12" fill="#8CC2F4"/>
+</g>
+<g id="handset-mouthpiece" transform="translate(160 180) rotate(-30)">
+<path fill="url(#blue)" d="M37 34C37 0 52 -14 76 -14S115 0 115 34Q115 46 102 46H50Q37 46 37 34Z"/>
+<ellipse cx="76" cy="44" rx="37" ry="12" fill="#8CC2F4"/>
+</g>
+</svg>

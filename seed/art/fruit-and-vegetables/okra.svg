@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="20"><stop offset="0" stop-color="#C8E07E"/><stop offset="1" stop-color="#93B246"/></linearGradient>
+<linearGradient id="cp" gradientUnits="userSpaceOnUse" x1="0" y1="-52" x2="0" y2="52"><stop offset="0" stop-color="#CDE486"/><stop offset="1" stop-color="#93B246"/></linearGradient>
+<linearGradient id="pd" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="46"><stop offset="0" stop-color="#A6DA55"/><stop offset="1" stop-color="#7FBC3A"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0F8CC"/><stop offset="1" stop-color="#D3E59E"/></linearGradient>
+</defs>
+<g id="stem" transform="translate(105 125) rotate(45) scale(1.12)">
+<path d="M-86,-18 Q-40,-15 14,-20 L14,20 Q-40,15 -86,18 Z" fill="url(#st)"/>
+<ellipse cx="-86" cy="0" rx="8" ry="18" fill="#DCEC9E"/>
+</g>
+<g id="cap" transform="translate(105 125) rotate(45) scale(1.12)">
+<path d="M0,-20 Q8,-25 18,-30 L58,-52 Q66,-54 65,-44 Q62,-32 76,-18 Q62,-9 72,0 Q62,9 76,19 Q62,32 65,44 Q66,54 58,52 L18,30 Q8,25 0,20 Q-5,0 0,-20 Z" fill="url(#cp)"/>
+</g>
+<g id="pod-body" transform="translate(105 125) rotate(45) scale(1.12)">
+<path d="M65,-48 C100,-52 170,-47 250,-42 C340,-37 420,-33 466,-26 C422,-13 345,20 250,30 C170,40 105,50 65,48 L65,44 Q62,32 76,19 Q62,9 72,0 Q62,-9 76,-18 Q62,-32 65,-44 Z" fill="url(#pd)"/>
+</g>
+<g id="pod-shade" transform="translate(105 125) rotate(45) scale(1.12)" fill="#5B9530">
+<path d="M70,9 C120,13 180,8 250,5 C340,0 420,-19 466,-26 C422,-13 345,20 250,30 C170,40 110,47 68,47 Q66,30 76,19 Z"/>
+<path d="M72,-25 C120,-24 180,-22 250,-21 C340,-22 420,-25 466,-26 C420,-23 340,-13 250,-11 C180,-10 120,-8 72,-8 Z" opacity=".6"/>
+</g>
+<g id="pod-ridges" transform="translate(105 125) rotate(45) scale(1.12)" fill="#D3EE88">
+<path d="M70,-43 C120,-43 180,-38 250,-35 C340,-32 420,-29 466,-26 C420,-26 340,-23 250,-23 C180,-24 120,-29 72,-30 Z"/>
+<path d="M73,-7 C120,-8 180,-12 250,-12 C340,-15 420,-24 466,-26 C420,-20 340,-4 250,1 C180,4 120,7 73,6 Z"/>
+<path d="M72,27 C120,31 180,24 250,19 C340,10 420,-15 466,-26 C422,-13 345,20 250,30 C170,40 115,45 72,40 Z"/>
+</g>
+<g id="slice-rim" transform="translate(172 340)">
+<path d="M0,-80 Q9,-80 22,-70 L66,-38 Q79,-28 75,-15 L56,55 Q52,68 37,68 L-37,68 Q-52,68 -56,55 L-75,-15 Q-79,-28 -66,-38 L-22,-70 Q-9,-80 0,-80 Z" fill="#649E36"/>
+</g>
+<g id="slice-flesh" transform="translate(172 340)">
+<path d="M0,-67 Q7,-67 17,-59 L55,-31 Q66,-23 63,-13 L47,46 Q44,57 32,57 L-32,57 Q-44,57 -47,46 L-63,-13 Q-66,-23 -55,-31 L-17,-59 Q-7,-67 0,-67 Z" fill="url(#fl)"/>
+</g>
+<g id="slice-chambers" transform="translate(172 340)" fill="#8CB846">
+<path id="c0" d="M0,-7 C-9,-19 -20,-31 -17,-43 C-14,-56 -7,-61 0,-61 C7,-61 14,-56 17,-43 C20,-31 9,-19 0,-7 Z"/>
+<use href="#c0" transform="rotate(72)"/><use href="#c0" transform="rotate(144)"/><use href="#c0" transform="rotate(216)"/><use href="#c0" transform="rotate(288)"/>
+</g>
+<g id="slice-seeds" transform="translate(172 340)" fill="#FFFBE8">
+<circle cx="0" cy="-41" r="11.5"/><circle cx="39" cy="-12.7" r="11.5"/><circle cx="24.1" cy="33.2" r="11.5"/><circle cx="-24.1" cy="33.2" r="11.5"/><circle cx="-39" cy="-12.7" r="11.5"/>
+</g>
+</svg>

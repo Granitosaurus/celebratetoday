@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="head" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#EDA66A"/><stop offset=".5" stop-color="#CF7A45"/><stop offset="1" stop-color="#9E5129"/>
+  </linearGradient>
+  <linearGradient id="handle" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EBA468"/><stop offset=".5" stop-color="#C87440"/><stop offset="1" stop-color="#934A26"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8C4A2C"/><stop offset="1" stop-color="#5C2F1B"/>
+  </linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#AC6238"/><stop offset="1" stop-color="#7C4024"/>
+  </linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFF0A0"/><stop offset=".45" stop-color="#FAD050"/><stop offset="1" stop-color="#D49E26"/>
+  </linearGradient>
+  <radialGradient id="petal" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFFDF3"/><stop offset=".7" stop-color="#FDFBEF"/><stop offset="1" stop-color="#D8DCC4"/>
+  </radialGradient>
+  <g id="b">
+    <path d="M-20,-7 L-6,-5 L-9,-20 L2,-9 L15,-18 L10,-3 L21,8 L5,9 L1,22 L-7,9 L-21,12 L-11,1Z" fill="#4F8A45"/>
+    <g fill="url(#petal)" stroke="#8FA576" stroke-width="2">
+      <ellipse cy="-9" rx="8" ry="10.5"/>
+      <ellipse cy="-9" rx="8" ry="10.5" transform="rotate(72)"/>
+      <ellipse cy="-9" rx="8" ry="10.5" transform="rotate(144)"/>
+      <ellipse cy="-9" rx="8" ry="10.5" transform="rotate(216)"/>
+      <ellipse cy="-9" rx="8" ry="10.5" transform="rotate(288)"/>
+    </g>
+    <circle r="4.5" fill="#BCC590"/>
+  </g>
+</defs>
+<g id="ground-shadow"/>
+<g id="garland-back">
+  <path d="M285,192 C300,150 370,118 437,124" fill="none" stroke="#3F7638" stroke-width="20"/>
+  <use href="#b" transform="translate(310,161) rotate(10)"/>
+  <use href="#b" transform="translate(348,139) rotate(40)"/>
+  <use href="#b" transform="translate(389,125) rotate(5)"/>
+</g>
+<g id="sound-block">
+  <path d="M31,368 V398 C31,412 85,423 153,423 C221,423 275,412 275,398 V368Z" fill="url(#side)"/>
+  <ellipse cx="153" cy="368" rx="122" ry="23" fill="url(#top)"/>
+  <path d="M36,369 C43,381 90,390 153,390 C216,390 263,381 270,369" fill="none" stroke="#D08A58" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="146" cy="366" rx="60" ry="10" fill="#4A2414" opacity=".55"/>
+</g>
+<g id="gavel-handle">
+  <g transform="translate(114,270) rotate(-25)">
+    <path d="M40,-19 C80,-19 80,-15 110,-15 L355,-14 C368,-14 368,-20 382,-20 C412,-20 412,20 382,20 C368,20 368,14 355,14 L110,15 C80,15 80,19 40,19Z" fill="url(#handle)"/>
+  </g>
+</g>
+<g id="gavel-head">
+  <g transform="translate(114,270) rotate(-25)">
+    <path d="M-45,-86 C-28,-97 28,-97 45,-86 C62,-45 62,45 45,86 C28,99 -28,99 -45,86 C-62,45 -62,-45 -45,-86Z" fill="url(#head)"/>
+    <ellipse cy="-86" rx="45" ry="12" fill="#F2B679"/>
+    <path d="M-50,-63 C-30,-52 30,-52 50,-63 M-50,63 C-30,75 30,75 50,63" fill="none" stroke="#7E3F22" stroke-width="7"/>
+  </g>
+</g>
+<g id="brass-band">
+  <g transform="translate(114,270) rotate(-25)">
+    <path d="M-58,-24 C-35,-13 35,-13 58,-24 Q61,-5 58,18 C35,31 -35,31 -58,18 Q-61,-5 -58,-24Z" fill="url(#brass)"/>
+  </g>
+</g>
+<g id="wood-highlights">
+  <g transform="translate(114,270) rotate(-25)" fill="none" stroke="#FFCB94" stroke-linecap="round">
+    <path d="M-36,-72 Q-41,-55 -42,-35 M-42,37 Q-41,49 -37,63" stroke-width="12"/>
+    <path d="M75,-6 L345,-6" stroke-width="6"/>
+  </g>
+</g>
+<g id="garland-front">
+  <path d="M285,190 C275,290 320,345 362,342 C415,338 448,240 437,122" fill="none" stroke="#3F7638" stroke-width="22" stroke-linecap="round"/>
+  <use href="#b" transform="translate(284,194)"/>
+  <use href="#b" transform="translate(283,223) rotate(35)"/>
+  <use href="#b" transform="translate(288,252) rotate(5)"/>
+  <use href="#b" transform="translate(298,280) rotate(50)"/>
+  <use href="#b" transform="translate(313,306) rotate(15)"/>
+  <use href="#b" transform="translate(334,328) rotate(60)"/>
+  <use href="#b" transform="translate(391,329) rotate(20)"/>
+  <use href="#b" transform="translate(411,307) rotate(55)"/>
+  <use href="#b" transform="translate(425,280) rotate(10)"/>
+  <use href="#b" transform="translate(434,251) rotate(45)"/>
+  <use href="#b" transform="translate(440,221)"/>
+  <use href="#b" transform="translate(442,191) rotate(35)"/>
+  <use href="#b" transform="translate(441,161) rotate(5)"/>
+  <use href="#b" transform="translate(437,130) rotate(40)"/>
+</g>
+<g id="garland-leaves">
+  <path d="M358,352 C332,338 296,358 284,401 C324,413 357,390 358,352Z" fill="#4F8A45"/>
+  <path d="M366,352 C393,338 432,354 446,397 C406,413 368,390 366,352Z" fill="#3F7638"/>
+  <path d="M350,362 L303,392 M374,362 L425,389" fill="none" stroke="#9BCB7C" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="garland-pendant">
+  <use href="#b" transform="translate(339,358) rotate(15) scale(1.4)"/>
+  <use href="#b" transform="translate(385,357) rotate(50) scale(1.4)"/>
+  <use href="#b" transform="translate(362,389) scale(1.55)"/>
+</g>
+</svg>

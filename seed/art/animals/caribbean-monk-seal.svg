@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gCoat" gradientUnits="userSpaceOnUse" x1="170" y1="145" x2="215" y2="305">
+      <stop offset="0" stop-color="#BC8F63"/>
+      <stop offset="0.5" stop-color="#A67850"/>
+      <stop offset="1" stop-color="#946843"/>
+    </linearGradient>
+    <linearGradient id="gBelly" gradientUnits="userSpaceOnUse" x1="0" y1="210" x2="0" y2="328">
+      <stop offset="0" stop-color="#FBEBBD"/>
+      <stop offset="0.75" stop-color="#F8E4AE"/>
+      <stop offset="1" stop-color="#E6C988"/>
+    </linearGradient>
+    <linearGradient id="gMuzzle" gradientUnits="userSpaceOnUse" x1="46" y1="164" x2="42" y2="228">
+      <stop offset="0" stop-color="#B78A5F"/>
+      <stop offset="0.22" stop-color="#C49A6C"/>
+      <stop offset="0.48" stop-color="#F6E2AE"/>
+      <stop offset="0.8" stop-color="#F6E2AE"/>
+      <stop offset="1" stop-color="#DDBD7E"/>
+    </linearGradient>
+    <linearGradient id="gFlip" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#785541"/>
+      <stop offset="1" stop-color="#4A3529"/>
+    </linearGradient>
+    <linearGradient id="gFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4F3A2E"/>
+      <stop offset="1" stop-color="#3F2E25"/>
+    </linearGradient>
+    <linearGradient id="gSand" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0" stop-color="#EBCB86"/>
+      <stop offset="0.55" stop-color="#E3BD74"/>
+      <stop offset="1" stop-color="#C99C55"/>
+    </linearGradient>
+    <clipPath id="cBody">
+      <path d="M130 160C150 187 195 190 245 190C315 191 365 262 418 284L418 318C380 327 310 327 240 326C160 326 108 306 92 252L90 200C95 170 110 155 130 160Z"/>
+    </clipPath>
+    <clipPath id="cHead">
+      <path d="M130 160C110 141 84 140 68 153C56 163 50 169 40 171L40 222C62 230 82 232 92 252C112 262 146 240 146 200C146 184 140 172 130 160Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="sand">
+    <path d="M34 346C40 328 78 318 130 314C230 306 370 304 436 312C468 317 482 328 480 342C476 364 380 374 256 374C130 374 34 368 34 346Z" fill="url(#gSand)"/>
+    <path d="M96 326C160 312 380 308 432 316C440 328 370 340 260 341C170 342 100 340 96 326Z" fill="#B58549"/>
+  </g>
+
+  <g id="far-foreflipper">
+    <path d="M138 288C116 290 92 304 76 322C68 332 74 340 88 339C112 338 138 330 154 318Z" fill="url(#gFar)"/>
+  </g>
+
+  <g id="hind-flippers">
+    <path d="M400 280C424 282 450 272 478 268C490 267 494 277 488 284C482 294 450 306 402 308Z" fill="url(#gFar)"/>
+    <path d="M400 290C426 294 452 294 480 299C492 302 494 313 486 319C470 328 434 326 400 320Z" fill="url(#gFlip)"/>
+  </g>
+
+  <g id="body">
+    <path d="M130 160C150 187 195 190 245 190C315 191 365 262 418 284C423 294 423 309 418 318C380 327 310 327 240 326C160 326 108 306 92 252L90 200C95 170 110 155 130 160Z" fill="url(#gCoat)"/>
+  </g>
+
+  <g id="belly" clip-path="url(#cBody)">
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283C320 286 370 296 424 308L424 340L20 340Z" fill="url(#gBelly)"/>
+    <g fill="none" stroke="#BF9350">
+      <path d="M40 222C62 230 82 232 92 252C108 306 160 326 240 326C310 327 380 327 418 318" stroke-width="28" stroke-opacity="0.3"/>
+      <path d="M40 222C62 230 82 232 92 252C108 306 160 326 240 326C310 327 380 327 418 318" stroke-width="14" stroke-opacity="0.5"/>
+    </g>
+  </g>
+
+  <g id="flank-blend" clip-path="url(#cBody)" fill="none" stroke="#C99D69">
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283C320 286 370 296 424 308" stroke-width="30" stroke-opacity="0.22"/>
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283C320 286 370 296 424 308" stroke-width="22" stroke-opacity="0.35"/>
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283C320 286 370 296 424 308" stroke-width="14" stroke-opacity="0.5"/>
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283C320 286 370 296 424 308" stroke-width="7" stroke-opacity="0.8"/>
+  </g>
+
+  <g id="head" clip-path="url(#cHead)">
+    <rect x="30" y="130" width="130" height="140" fill="url(#gCoat)"/>
+    <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283L250 340L20 340Z" fill="url(#gBelly)"/>
+    <g fill="none" stroke="#BF9350">
+      <path d="M40 222C62 230 82 232 92 252C108 306 160 326 240 326" stroke-width="28" stroke-opacity="0.3"/>
+      <path d="M40 222C62 230 82 232 92 252C108 306 160 326 240 326" stroke-width="14" stroke-opacity="0.5"/>
+    </g>
+    <g fill="none" stroke="#C99D69">
+      <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283" stroke-width="30" stroke-opacity="0.22"/>
+      <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283" stroke-width="22" stroke-opacity="0.35"/>
+      <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283" stroke-width="14" stroke-opacity="0.5"/>
+      <path d="M20 206C62 206 92 208 112 232C140 268 190 280 250 283" stroke-width="7" stroke-opacity="0.8"/>
+    </g>
+  </g>
+
+  <g id="muzzle">
+    <path d="M53 165C46 169 40 168 32 171C22 175 20 187 21 200C23 217 33 226 44 226C54 226 59 214 58 199C58 186 57 174 53 165Z" fill="url(#gMuzzle)"/>
+    <path d="M26 206C33 212 42 213 51 210" fill="none" stroke="#7A563A" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <g id="nose">
+    <path d="M24 176C28 169 42 168 45 174C47 182 38 191 29 191C21 191 20 183 24 176Z" fill="#1E1815"/>
+  </g>
+
+  <g id="eye">
+    <circle cx="82" cy="177" r="11.5" fill="#1E1815"/>
+    <circle cx="78" cy="173" r="3.6" fill="#F4EBD3"/>
+  </g>
+
+  <g id="whiskers" fill="none" stroke="#F4EBD3" stroke-width="4" stroke-linecap="round">
+    <path d="M49 195C64 192 80 194 95 201"/>
+    <path d="M49 201C63 201 77 205 89 214"/>
+  </g>
+
+  <g id="near-foreflipper">
+    <path d="M153 281C166 273 181 279 190 291C197 302 202 313 208 325C213 336 205 342 194 340C173 336 151 317 149 299C148 291 149 284 153 281Z" fill="url(#gFlip)"/>
+  </g>
+</svg>

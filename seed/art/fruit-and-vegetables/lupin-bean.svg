@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="face" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FCE38A"/><stop offset="0.5" stop-color="#F4C430"/><stop offset="1" stop-color="#D99A1C"/>
+</radialGradient>
+<radialGradient id="front" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFF0A8"/><stop offset="0.5" stop-color="#F9D34A"/><stop offset="1" stop-color="#E3A622"/>
+</radialGradient>
+<linearGradient id="dimple" x1="0.2" y1="0.1" x2="0.8" y2="0.95">
+<stop offset="0" stop-color="#D4931A"/><stop offset="0.5" stop-color="#E6AE28"/><stop offset="1" stop-color="#FCE38A"/>
+</linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF4C8"/><stop offset="0.6" stop-color="#F6E3A6"/><stop offset="1" stop-color="#E2C474"/>
+</linearGradient>
+</defs>
+<g id="bean-back-left" transform="translate(1 9) scale(1.05)">
+<path fill="url(#face)" d="M150 44C224 44 261 77 261 145C261 213 224 246 150 246C76 246 39 213 39 145C39 77 76 44 150 44Z"/>
+</g>
+<g id="bean-back-left-dimple" transform="translate(1 9) scale(1.05)">
+<ellipse cx="147" cy="135" rx="45" ry="41" fill="url(#dimple)"/>
+</g>
+<g id="bean-back-left-hilum" transform="translate(1 9) scale(1.05)">
+<ellipse cx="73" cy="80" rx="14" ry="25" transform="rotate(46 73 80)" fill="#8A540F"/>
+</g>
+<g id="bean-back-right" transform="translate(-6.8 -8.6) scale(1.05)">
+<path fill="url(#face)" d="M367 77C441 77 478 110 478 178C478 246 441 279 367 279C293 279 256 246 256 178C256 110 293 77 367 77Z"/>
+</g>
+<g id="bean-back-right-dimple" transform="translate(-6.8 -8.6) scale(1.05)">
+<ellipse cx="371" cy="170" rx="45" ry="41" fill="url(#dimple)"/>
+</g>
+<g id="bean-back-right-hilum" transform="translate(-6.8 -8.6) scale(1.05)">
+<ellipse cx="443" cy="112" rx="14" ry="25" transform="rotate(-46 443 112)" fill="#8A540F"/>
+</g>
+<!-- empty skin, split open and slipping off the lower left -->
+<g id="front-skin" transform="translate(-6.8 -8.6) scale(1.05)">
+<path fill="url(#skin)" stroke="#D3AE55" stroke-width="7" stroke-linejoin="round" d="M146 228C105 238 70 279 66 326L101 340L55 361C56 420 100 468 165 473C213 477 259 456 284 428C230 420 150 380 146 228Z"/>
+<path fill="#CDA247" d="M136 243C106 299 120 373 165 410C199 439 244 446 284 428C262 451 219 461 180 450C121 432 90 377 101 318C106 286 119 260 136 243Z"/>
+</g>
+<g id="bean-front" transform="translate(-6.8 -8.6) scale(1.05)">
+<!-- shaded rim that lifts the front bean off the two behind -->
+<path transform="rotate(20 243 308)" fill="#A86F10" d="M109 308C109 227 154 174 243 174C340 174 390 222 390 308C390 345 380 374 362 396L340 370L243 200Z"/>
+<path transform="rotate(20 243 308)" fill="url(#front)" d="M243 187C332 187 377 227 377 308C377 389 332 429 243 429C154 429 109 389 109 308C109 227 154 187 243 187Z"/>
+</g>
+<g id="bean-front-dimple" transform="translate(-6.8 -8.6) scale(1.05)">
+<ellipse cx="240" cy="302" rx="55" ry="49" transform="rotate(20 240 302)" fill="url(#dimple)"/>
+</g>
+<g id="highlights" transform="translate(-6.8 -8.6) scale(1.05)" fill="#FFF3B8">
+<ellipse cx="124" cy="105" rx="30" ry="16" transform="rotate(-30 124 105)" opacity="0.85"/>
+<ellipse cx="326" cy="121" rx="30" ry="16" transform="rotate(-30 326 121)" opacity="0.85"/>
+<ellipse cx="182" cy="240" rx="37" ry="20" transform="rotate(-30 182 240)"/>
+</g>
+</svg>

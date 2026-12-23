@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="c" d="M65 135C150 90 300 80 340 170C385 270 130 235 120 340C110 450 300 490 456 412"/>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="420" y2="460"><stop offset="0" stop-color="#F8B4B2"/><stop offset="1" stop-color="#EE9C9E"/></linearGradient>
+<radialGradient id="h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FCD0C8"/><stop offset="1" stop-color="#F2A9A8"/></radialGradient>
+<g id="leg">
+<path d="M-17 -12C-15 -30-13 -38-17 -48L17 -48C13 -36 17 -26 19 -12Z" fill="#DF8A90"/>
+<ellipse cx="0" cy="-54" rx="25" ry="20" fill="#E5939A"/>
+</g>
+<g id="toes" fill="none" stroke-linecap="round">
+<path d="M-20 -57L-35 -62M-13 -67L-23 -83M0 -71L0 -91M13 -67L23 -83M20 -57L35 -62" stroke="#C9747C" stroke-width="16"/>
+<path d="M-20 -57L-35 -62M-13 -67L-23 -83M0 -71L0 -91M13 -67L23 -83M20 -57L35 -62" stroke="#F8E9DA" stroke-width="10"/>
+</g>
+</defs>
+<g id="ground-shadow"/>
+<g id="leg-far"><use href="#leg" xlink:href="#leg" transform="translate(212 104) rotate(-20)"/></g>
+<g id="claws-far"><use href="#toes" xlink:href="#toes" transform="translate(212 104) rotate(-20)"/></g>
+<g id="body" fill="none" stroke-linecap="round"><use href="#c" xlink:href="#c" stroke="url(#b)" stroke-width="58"/></g>
+<g id="body-shadow" fill="none" stroke-linecap="round"><use href="#c" xlink:href="#c" transform="translate(4 9)" stroke="#D98388" stroke-width="37"/><use href="#c" xlink:href="#c" transform="translate(0 1)" stroke="url(#b)" stroke-width="33"/></g>
+<g id="belly-highlight" fill="none" stroke-linecap="round"><use href="#c" xlink:href="#c" transform="translate(-3 -9)" stroke="#FBD3CC" stroke-width="17"/></g>
+<g id="ring-grooves" fill="none"><path d="M65 135C150 90 300 80 340 170C385 270 130 235 120 340C110 450 300 490 456 412" stroke="#B9606C" stroke-opacity=".72" stroke-width="58" stroke-dasharray="0 91 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 26 11 200"/></g>
+<g id="leg-near"><use href="#leg" xlink:href="#leg" transform="translate(208 104) rotate(206)"/></g>
+<g id="claws-near"><use href="#toes" xlink:href="#toes" transform="translate(208 104) rotate(206)"/></g>
+<g id="head"><linearGradient id="f" gradientUnits="userSpaceOnUse" x1="-31" y1="0" x2="60" y2="0"><stop offset="0" stop-color="#F5B8B0"/><stop offset=".7" stop-color="#F5B8B0"/><stop offset="1" stop-color="#F5B8B0" stop-opacity="0"/></linearGradient><path transform="translate(65 135) rotate(-28)" d="M-30 0C-30-19-14-30 10-30L60-29L60 28L10 30C-14 30-30 19-30 0Z" fill="url(#f)"/></g>
+<g id="head-scales" transform="translate(65 135) rotate(-28)" fill="none" stroke="#D98388" stroke-width="5" stroke-linecap="round"><path d="M14-27Q23 0 14 27M38-27Q47 0 38 27"/></g>
+<g id="mouth" transform="translate(65 135) rotate(-28)" fill="none" stroke="#B9606C" stroke-width="4" stroke-linecap="round"><path d="M-25 13Q-18 23-6 26"/></g>
+<g id="eyes" transform="translate(65 135) rotate(-27)" fill="#3A2A35"><circle cx="-7" cy="-17" r="5"/><circle cx="-7" cy="17" r="5"/></g>
+</svg>

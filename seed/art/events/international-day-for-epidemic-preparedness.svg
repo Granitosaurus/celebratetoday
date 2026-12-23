@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3286CC"/><stop offset="1" stop-color="#1F5F99"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E2FC"/><stop offset="1" stop-color="#74BDEC"/></linearGradient>
+<radialGradient id="vir" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D4F7A0"/><stop offset="1" stop-color="#96D95A"/></radialGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F4FBFE"/><stop offset="1" stop-color="#C5DFEC"/></linearGradient>
+<linearGradient id="liq" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFCE5C"/><stop offset="1" stop-color="#EBA428"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EC6252"/><stop offset="1" stop-color="#B8342A"/></linearGradient>
+</defs>
+<!-- shield: 360 wide x 440 tall -->
+<g id="shield-rim"><path fill="url(#rim)" d="M218 40C270 72 332 88 398 90V232C398 355 320 440 218 482C116 440 38 355 38 232V90C104 88 166 72 218 40Z"/></g>
+<g id="shield-face"><path fill="url(#face)" d="M218 78C266 103 314 117 364 122V232C364 334 303 406 218 445C133 406 72 334 72 232V122C122 117 170 103 218 78Z"/></g>
+<g id="shield-highlight"><path fill="#E4F5FF" opacity=".8" d="M92 140C133 135 176 122 214 104C220 101 224 110 218 114C182 136 143 150 108 154V226C108 238 92 238 92 226Z"/></g>
+<!-- virus: centre 406,132; ball d=100; spikes 25 -->
+<g id="virus-spikes" fill="#9CDC60" stroke="#9CDC60">
+<path fill="none" stroke-width="14" d="M422 134L480.0 134.0M422 134L463.0 175.0M422 134L422.0 192.0M422 134L381.0 175.0M422 134L364.0 134.0M422 134L381.0 93.0M422 134L422.0 76.0M422 134L463.0 93.0"/>
+<g stroke="none"><circle cx="480.0" cy="134.0" r="11.5"/><circle cx="463.0" cy="175.0" r="11.5"/><circle cx="422.0" cy="192.0" r="11.5"/><circle cx="381.0" cy="175.0" r="11.5"/><circle cx="364.0" cy="134.0" r="11.5"/><circle cx="381.0" cy="93.0" r="11.5"/><circle cx="422.0" cy="76.0" r="11.5"/><circle cx="463.0" cy="93.0" r="11.5"/></g>
+</g>
+<g id="virus-body"><circle cx="422" cy="134" r="46" fill="url(#vir)"/></g>
+<g id="virus-spots" fill="#3F7D27"><circle cx="406" cy="118" r="10"/><circle cx="442" cy="133" r="12"/><circle cx="414" cy="158" r="9"/></g>
+<!-- vial: 116 wide x 232 tall -->
+<g id="vial-body"><rect x="51" y="319" width="106" height="160" rx="24" fill="url(#glass)" stroke="#174B7D" stroke-width="10"/></g>
+<g id="vial-liquid"><path fill="url(#liq)" d="M61 374H147V453Q147 469 131 469H77Q61 469 61 453Z"/></g>
+<g id="vial-neck"><path fill="url(#glass)" stroke="#174B7D" stroke-width="10" stroke-linejoin="round" d="M74 324V284H134V324Z"/><rect x="79" y="310" width="50" height="20" fill="#DDEFF7"/></g>
+<g id="vial-cap"><rect x="65" y="252" width="78" height="40" rx="11" fill="url(#cap)"/></g>
+<g id="vial-highlight"><rect x="70" y="340" width="15" height="114" rx="7.5" fill="#FFFFFF" opacity=".8"/></g>
+</svg>

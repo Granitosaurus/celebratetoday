@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="m" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#E7A46B"/><stop offset="0.55" stop-color="#C47742"/><stop offset="1" stop-color="#8E4A27"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6040"/><stop offset="1" stop-color="#DC3420"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#FAF3E8"/><stop offset="0.5" stop-color="#F0E4D0"/><stop offset="1" stop-color="#CDBBA3"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0EC78"/><stop offset="1" stop-color="#5FBA46"/></linearGradient>
+<path id="ball" d="M91 0Q96.5 22 82 39.5Q77.4 61.7 56.7 71.1Q43 89 20.3 88.7Q0 99 -20.3 88.7Q-43 89 -56.7 71.1Q-77.4 61.7 -82 39.5Q-96.5 22 -91 0Q-96.5 -22 -82 -39.5Q-77.4 -61.7 -56.7 -71.1Q-43 -89 -20.3 -88.7Q0 -99 20.3 -88.7Q43 -89 56.7 -71.1Q77.4 -61.7 82 -39.5Q96.5 -22 91 0Z"/>
+</defs>
+<g id="bowl-back">
+<ellipse cx="256" cy="352" rx="236" ry="58" fill="url(#b)" stroke="#BBA68C" stroke-width="5"/>
+<ellipse cx="256" cy="353" rx="216" ry="47" fill="#CDBBA3"/>
+</g>
+<g id="sauce-pool">
+<ellipse cx="256" cy="357" rx="208" ry="43" fill="url(#s)"/>
+<path d="M62 354Q72 334 112 325" fill="none" stroke="#FFA088" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="meatball-left"><use href="#ball" transform="translate(161 280)" fill="url(#m)"/></g>
+<g id="meatball-right"><use href="#ball" transform="translate(351 280)" fill="url(#m)"/></g>
+<g id="lower-flecks">
+<g fill="#653019">
+<ellipse cx="112" cy="272" rx="13" ry="9" transform="rotate(-30 112 272)"/><ellipse cx="164" cy="318" rx="12" ry="9"/><ellipse cx="108" cy="325" rx="9" ry="7"/>
+<ellipse cx="398" cy="264" rx="12" ry="9" transform="rotate(35 398 264)"/><ellipse cx="343" cy="312" rx="13" ry="9" transform="rotate(-20 343 312)"/><ellipse cx="392" cy="325" rx="9" ry="7"/>
+</g>
+<g fill="#F5C28C">
+<ellipse cx="155" cy="263" rx="11" ry="8" transform="rotate(20 155 263)"/><ellipse cx="201" cy="295" rx="10" ry="8"/>
+<ellipse cx="311" cy="273" rx="11" ry="8" transform="rotate(-25 311 273)"/><ellipse cx="380" cy="296" rx="10" ry="8"/>
+</g>
+</g>
+<g id="meatball-top">
+<use href="#ball" transform="translate(256 147)" fill="#8A4B2A" opacity="0.7"/>
+<use href="#ball" transform="translate(256 139)" fill="url(#m)"/>
+</g>
+<g id="top-flecks">
+<g fill="#653019"><ellipse cx="206" cy="167" rx="12" ry="9" transform="rotate(-30 206 167)"/><ellipse cx="275" cy="195" rx="13" ry="9"/><ellipse cx="316" cy="170" rx="10" ry="8" transform="rotate(30 316 170)"/></g>
+<g fill="#F5C28C"><ellipse cx="232" cy="196" rx="11" ry="8"/><ellipse cx="305" cy="144" rx="8" ry="10"/></g>
+</g>
+<g id="sauce-cap">
+<path d="M170 110C176 70 214 45 256 46C302 45 338 72 343 112C346 130 340 147 328 147C315 147 316 130 311 121C303 110 289 115 284 126C280 137 282 167 265 167C248 167 252 135 243 124C235 115 223 118 218 128C213 139 215 148 201 148C187 148 192 129 185 121C180 115 168 122 170 110Z" fill="url(#s)"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path d="M190 101Q198 81 220 70" stroke="#FFC4B0" stroke-width="13"/>
+<path d="M90 251Q101 222 130 208" stroke="#FFE6C4" stroke-width="13"/>
+<path d="M288 232Q300 217 318 209" stroke="#FFE6C4" stroke-width="13"/>
+</g>
+<g id="basil">
+<path d="M258 72C235 90 185 87 160 48C192 22 238 30 258 72Z" fill="url(#g)"/>
+<path d="M254 72C262 32 305 12 355 29C342 69 297 91 254 72Z" fill="url(#g)"/>
+<path d="M183 49Q224 52 256 72Q283 46 329 36" fill="none" stroke="#E6FACC" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="bowl-front">
+<path d="M20 352C20 384 126 410 256 410S492 384 492 352C488 420 420 468 340 478Q256 488 172 478C92 468 24 420 20 352Z" fill="url(#b)" stroke="#BBA68C" stroke-width="6" stroke-linejoin="round"/>
+<path d="M22 354C28 385 130 408 256 408S484 385 490 354" fill="none" stroke="#FFFAF2" stroke-width="12" stroke-linecap="round"/>
+<path d="M50 410Q130 454 256 456T462 410Q430 462 340 478Q256 488 172 478Q85 465 50 410Z" fill="#CDBBA3" opacity="0.6"/>
+</g>
+</svg>

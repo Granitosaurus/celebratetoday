@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9667C"/><stop offset="1" stop-color="#B8435C"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4506A"/><stop offset="1" stop-color="#A83A53"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#FFF1D2"/></linearGradient>
+<radialGradient id="sun" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE06A"/><stop offset="1" stop-color="#FFC22A"/></radialGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="40" y1="204" x2="472" y2="492"><stop offset="0" stop-color="#FFBCC7"/><stop offset="1" stop-color="#F48FA0"/></linearGradient>
+<linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4495F"/><stop offset="1" stop-color="#CC1F3C"/></linearGradient>
+</defs>
+<g id="envelope-flap"><path fill="url(#flap)" d="M40 206 L238 55 Q256 42 274 55 L472 206 Z"/></g>
+<g id="envelope-inside"><path fill="url(#in)" d="M40 204 H472 V470 Q472 492 450 492 H62 Q40 492 40 470 Z"/></g>
+<g id="card">
+<rect x="86" y="98" width="340" height="320" rx="20" fill="#CFA45F"/>
+<rect x="94" y="106" width="324" height="304" rx="13" fill="url(#card)"/>
+</g>
+<g id="sun-rays" stroke="#F59E1B" stroke-width="22" stroke-linecap="round">
+<path d="M256 133V112M256 259V280M193 196H172M319 196H340M211.500 151.500L196.600 136.600M300.500 151.500L315.400 136.600M211.500 240.500L196.600 255.400M300.500 240.500L315.400 255.400"/>
+</g>
+<g id="sun-disc"><circle cx="256" cy="196" r="50" fill="url(#sun)"/></g>
+<g id="sun-face">
+<circle cx="238" cy="183" r="8.500" fill="#6B3E1E"/><circle cx="274" cy="183" r="8.500" fill="#6B3E1E"/>
+<path d="M231 206 Q256 232 281 206" fill="none" stroke="#6B3E1E" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="envelope-front"><path fill="url(#front)" d="M40 204 L232 311 Q256 325 280 311 L472 204 V470 Q472 492 450 492 H62 Q40 492 40 470 Z"/></g>
+<g id="envelope-folds" fill="none" stroke-linecap="round">
+<path d="M52 480 L218 354 Q256 328 294 354 L460 480" stroke="#D9667C" stroke-width="13"/>
+<path d="M45 208 L232 312 Q256 325 280 312 L467 208" stroke="#FFDCE2" stroke-width="9"/>
+</g>
+<g id="heart"><path fill="url(#heart)" d="M448 102 C431 89 403 70 403 45 C403 30 414 20 427 20 C437 20 444 26 448 34 C452 26 459 20 469 20 C482 20 493 30 493 45 C493 70 465 89 448 102Z"/></g>
+</svg>

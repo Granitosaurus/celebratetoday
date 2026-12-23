@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5e7f0"/><stop offset="1" stop-color="#a9c8d8"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f1f5"/><stop offset=".45" stop-color="#f7fafb"/></linearGradient>
+<linearGradient id="meat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee9a72"/><stop offset="1" stop-color="#c76644"/></linearGradient>
+<linearGradient id="fat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffedd0"/><stop offset="1" stop-color="#efc58e"/></linearGradient>
+<radialGradient id="crown" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9ee372"/><stop offset="1" stop-color="#48a845"/></radialGradient>
+<linearGradient id="stalk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6f7c4"/><stop offset="1" stop-color="#bfe08a"/></linearGradient>
+<radialGradient id="nut" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffd596"/><stop offset="1" stop-color="#e29c50"/></radialGradient>
+<path id="floret" d="M-38 34C-62 36-66 2-46-6C-56-34-26-52-9-39C0-62 38-56 37-33C62-36 70-2 49 8C64 30 38 50 20 36C10 52-18 50-20 36C-25 42-33 40-38 34Z"/>
+<path id="stem" d="M-25 10H25C22 48 22 76 27 98Q0 110-27 98C-21 76-22 48-25 10Z"/>
+<path id="almond" d="M0-48C13-36 29-13 29 14C29 35 16 46 0 46C-16 46-29 35-29 14C-29-13-13-36 0-48Z"/>
+<path id="lines" d="M-5-24Q-15-1-11 27M7-23Q16 0 12 27"/>
+</defs>
+<g id="plate-rim"><circle cx="256" cy="256" r="232" fill="url(#rim)"/></g>
+<g id="plate-centre"><circle cx="256" cy="256" r="186" fill="url(#mid)"/></g>
+<g id="steak-fat"><path fill="url(#fat)" d="M162 139C213 135 248 166 246 210C245 240 232 252 236 290C242 340 218 374 172 373C122 372 82 331 84 262C85 191 111 143 162 139Z"/></g>
+<g id="steak-meat"><path fill="url(#meat)" d="M167 147C211 145 239 171 237 209C236 238 223 253 227 291C232 335 212 363 173 363C138 363 113 332 110 278C107 233 112 196 126 172C136 155 150 148 167 147Z"/></g>
+<g id="grill-marks" fill="none" stroke="#5a2a1c" stroke-width="17" stroke-linecap="round">
+<path d="M134 227L197 176M133 287L212 223M151 334L209 287"/></g>
+<g id="broccoli-stalks" fill="url(#stalk)">
+<use xlink:href="#stem" transform="translate(290 149) rotate(-12)"/>
+<use xlink:href="#stem" transform="translate(375 197) rotate(30)"/>
+</g>
+<g id="broccoli-crowns" fill="url(#crown)">
+<use xlink:href="#floret" transform="translate(288 145) rotate(-12)"/>
+<use xlink:href="#floret" transform="translate(374 202) rotate(30)" stroke="#d3f0a8" stroke-width="7"/>
+</g>
+<g id="almonds" fill="url(#nut)">
+<use xlink:href="#almond" transform="translate(283 320) rotate(-35)"/>
+<use xlink:href="#almond" transform="translate(377 320) rotate(28)"/>
+<use xlink:href="#almond" transform="translate(327 395) rotate(80)"/>
+</g>
+<g id="almond-lines" fill="none" stroke="#99561f" stroke-width="7" stroke-linecap="round">
+<use xlink:href="#lines" transform="translate(283 320) rotate(-35)"/>
+<use xlink:href="#lines" transform="translate(377 320) rotate(28)"/>
+<use xlink:href="#lines" transform="translate(327 395) rotate(80)"/>
+</g>
+</svg>

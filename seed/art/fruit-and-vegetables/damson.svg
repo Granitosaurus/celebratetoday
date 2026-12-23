@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx=".32" cy=".28" r=".8"><stop offset="0" stop-color="#8A80D6"/><stop offset=".5" stop-color="#5749A6"/><stop offset="1" stop-color="#2F2A5A"/></radialGradient>
+<radialGradient id="bloom"><stop offset="0" stop-color="#C6CDEA"/><stop offset=".72" stop-color="#ABB3DC" stop-opacity=".95"/><stop offset="1" stop-color="#8088B8" stop-opacity="0"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9E67C"/><stop offset="1" stop-color="#74B84E"/></linearGradient>
+<radialGradient id="flesh" cx=".42" cy=".4" r=".65"><stop offset="0" stop-color="#F4EC88"/><stop offset=".7" stop-color="#E0D65C"/><stop offset="1" stop-color="#B6BD40"/></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BC8A54"/><stop offset="1" stop-color="#7A4E2A"/></linearGradient>
+<path id="blade" d="M0 0Q8 -16 24 -28L27 -24Q34 -38 54 -45L55 -39Q66 -52 86 -53L86 -47Q99 -56 117 -52L115 -46Q130 -52 146 -43L142 -38Q158 -40 171 -29L167 -25Q187 -18 208 0Q187 18 167 25L171 29Q158 40 142 38L146 43Q130 52 115 46L117 52Q99 56 86 47L86 53Q66 52 55 39L54 45Q34 38 27 24L24 28Q8 16 0 0Z"/>
+</defs>
+<g id="twig" fill="none" stroke="#7C563A" stroke-linecap="round"><path d="M126 126Q200 108 272 130Q340 142 404 92" stroke-width="23"/><path d="M135 119Q200 103 270 123" stroke="#B08A68" stroke-width="7"/></g>
+<g id="leaf-left"><use href="#blade" fill="url(#leaf)" transform="translate(194 115) rotate(201) scale(.94 1)"/></g>
+<g id="leaf-right"><use href="#blade" fill="url(#leaf)" transform="translate(328 122) rotate(29) scale(.97 1)"/></g>
+<g id="leaf-veins" fill="none" stroke="#EBF8C8" stroke-width="9" stroke-linecap="round">
+<path d="M190 114Q118 80 52 61"/><path d="M332 124Q405 156 474 204"/></g>
+<g id="stalks" fill="none" stroke="#8C9C40" stroke-width="16" stroke-linecap="round">
+<path d="M154 121Q133 147 129 184"/><path d="M265 130Q281 165 275 214"/></g>
+<g id="fruit-back"><path transform="translate(126 288)" fill="url(#skin)" d="M0 -110C45 -110 88 -50 88 12C88 72 52 110 0 110C-52 110 -88 72 -88 12C-88 -50 -45 -110 0 -110Z"/></g>
+<g id="fruit-back-groove" fill="none" stroke-linecap="round"><path d="M129 183C92 224 84 325 119 394" stroke="#1C1838" stroke-width="12"/><path d="M142 188C106 229 98 320 131 389" stroke="#B4ACEC" stroke-width="12"/></g>
+<g id="fruit-back-bloom"><path d="M55 262C58 236 76 220 93 228C106 240 89 258 91 280C96 302 90 322 73 320C55 314 50 288 55 262Z" fill="url(#bloom)"/></g>
+<g id="fruit-front"><path transform="translate(275 318)" fill="url(#skin)" stroke="#9A93D4" stroke-width="5" d="M0 -110C45 -110 88 -50 88 12C88 72 52 110 0 110C-52 110 -88 72 -88 12C-88 -50 -45 -110 0 -110Z"/></g>
+<g id="fruit-front-groove" fill="none" stroke-linecap="round"><path d="M276 213C316 250 324 355 282 424" stroke="#1C1838" stroke-width="12"/><path d="M263 218C301 256 309 350 270 419" stroke="#B4ACEC" stroke-width="12"/></g>
+<g id="fruit-front-bloom"><path d="M203 292C204 262 224 242 248 248C264 260 244 282 249 308C256 334 244 358 223 354C202 346 199 320 203 292Z" fill="url(#bloom)"/></g>
+<g id="half-skin"><path transform="translate(391 388)" fill="#2F2A5A" stroke="#B4AEE4" stroke-width="7" d="M0 -102C43 -102 84 -46 84 11C84 67 50 102 0 102C-50 102 -84 67 -84 11C-84 -46 -43 -102 0 -102Z"/></g>
+<g id="half-flesh"><path transform="translate(391 388)" fill="url(#flesh)" d="M0 -88C37 -88 70 -39 70 11C70 60 42 88 0 88C-42 88 -70 60 -70 11C-70 -39 -37 -88 0 -88Z"/></g>
+<g id="half-stone"><path d="M391 338C411 355 418 374 417 392C416 415 403 431 391 442C379 431 366 415 365 392C364 374 371 355 391 338Z" fill="url(#stone)" stroke="#9A962E" stroke-width="6"/><path d="M388 358Q375 383 384 416" fill="none" stroke="#E0B880" stroke-width="7" stroke-linecap="round"/></g>
+</svg>

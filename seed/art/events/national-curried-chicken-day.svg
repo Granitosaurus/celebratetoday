@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E96A6"/><stop offset=".55" stop-color="#616773"/><stop offset="1" stop-color="#474B55"/></linearGradient>
+ <linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCE0E8"/><stop offset="1" stop-color="#959CA9"/></linearGradient>
+ <radialGradient id="sc" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFC22E"/><stop offset="1" stop-color="#EE9A10"/></radialGradient>
+ <radialGradient id="ck" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#F29440"/><stop offset=".6" stop-color="#CC6620"/><stop offset="1" stop-color="#9C4512"/></radialGradient>
+ <linearGradient id="bn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#D9C5A0"/></linearGradient>
+</defs>
+<g id="bowl-back-rim">
+ <ellipse cx="256" cy="275" rx="230" ry="96" fill="url(#rm)"/>
+ <ellipse cx="256" cy="277" rx="214" ry="85" fill="#3A3E47"/>
+</g>
+<g id="curry-sauce">
+ <ellipse cx="256" cy="279" rx="212" ry="83" fill="url(#sc)"/>
+</g>
+<g id="potatoes">
+ <g transform="translate(120 248) rotate(-10)"><rect x="-50" y="-34" width="100" height="70" rx="20" fill="#F0BC48"/><rect x="-46" y="-34" width="88" height="46" rx="18" fill="#FFEC9E"/></g>
+ <g transform="translate(392 281) rotate(14)"><rect x="-50" y="-35" width="100" height="72" rx="20" fill="#F0BC48"/><rect x="-46" y="-35" width="88" height="48" rx="18" fill="#FFEC9E"/></g>
+ <g transform="translate(314 325) rotate(-8)"><rect x="-50" y="-32" width="100" height="66" rx="20" fill="#EAB23E"/><rect x="-46" y="-32" width="88" height="43" rx="17" fill="#FFEC9E"/></g>
+</g>
+<g id="chicken-meat" transform="translate(158 304) rotate(-35)">
+ <path d="M0 0C0-48 32-78 80-76C128-74 150-30 196-23Q214-20 214 0Q214 20 196 23C150 30 128 74 80 76C32 78 0 48 0 0Z" fill="url(#ck)"/>
+</g>
+<g id="chicken-highlight" transform="translate(158 304) rotate(-35)">
+ <path d="M24-28C36-58 76-68 110-54C122-48 118-36 104-39C78-48 54-40 42-22C32-8 18-12 24-28Z" fill="#FFC078" opacity=".9"/>
+</g>
+<g id="bone" transform="translate(158 304) rotate(-35)">
+ <g fill="#A98D63"><rect x="196" y="-21" width="94" height="42" rx="10"/><circle cx="292" cy="-20" r="27"/><circle cx="292" cy="20" r="27"/></g>
+ <g fill="url(#bn)"><rect x="200" y="-17" width="92" height="34" rx="8"/><circle cx="292" cy="-20" r="22"/><circle cx="292" cy="20" r="22"/></g>
+</g>
+<g id="sauce-overlap">
+ <path d="M122 322C140 300 164 310 186 314C212 320 228 300 252 298C276 296 286 280 300 280C316 284 306 308 288 318C268 332 252 350 210 352C168 356 112 344 122 322Z" fill="#F5A516"/>
+ <path d="M148 318C166 312 176 326 198 326C222 326 232 310 254 309" fill="none" stroke="#FFD258" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="herbs">
+ <path d="M140 342Q112 326 100 302" fill="none" stroke="#3C8A33" stroke-width="13" stroke-linecap="round"/>
+ <g fill="#55AC43">
+  <path d="M102 308C74 310 60 290 62 266C90 264 108 282 102 308Z"/>
+  <path d="M106 306C100 278 114 260 140 256C148 282 134 304 106 306Z" fill="#74C654"/>
+  <path d="M120 326C104 350 76 352 58 336C74 314 102 308 120 326Z" fill="#4A9E3C"/>
+ </g>
+</g>
+<g id="bowl-front">
+ <path d="M26 275C26 328 129 371 256 371S486 328 486 275C486 370 414 428 350 444Q310 452 256 452T162 444C98 428 26 370 26 275Z" fill="url(#bw)"/>
+ <path d="M58 354C76 390 112 418 154 430" fill="none" stroke="#9BA3B2" stroke-width="16" stroke-linecap="round" opacity=".75"/>
+</g>
+<g id="bowl-front-rim">
+ <path d="M26 275C26 328 129 371 256 371S486 328 486 275L468 279C468 325 373 362 256 362S44 325 44 279Z" fill="url(#rm)"/>
+</g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="coat" gradientUnits="userSpaceOnUse" x1="180" y1="150" x2="330" y2="380">
+<stop offset="0" stop-color="#a5745a"/><stop offset="0.45" stop-color="#815642"/><stop offset="1" stop-color="#60402f"/>
+</linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="110" y1="160" x2="160" y2="350">
+<stop offset="0" stop-color="#6c483a"/><stop offset="1" stop-color="#432c26"/>
+</linearGradient>
+<linearGradient id="leg" gradientUnits="userSpaceOnUse" x1="170" y1="320" x2="430" y2="460">
+<stop offset="0" stop-color="#835844"/><stop offset="1" stop-color="#57392d"/>
+</linearGradient>
+</defs>
+<g id="far-legs">
+<path fill="#2b1d19" d="M236 320 L238 420 Q236 448 240 464 L278 464 L282 320 Z"/>
+<path fill="#2b1d19" d="M416 290 Q408 350 426 390 L424 464 L460 464 L462 382 Q478 340 472 280 Z"/>
+<path fill="#76675d" d="M236 462 h20 v18 h-24 q-1 -13 4 -18Z M266 462 h12 q10 6 9 18 h-21Z M422 462 h18 v18 h-22 q-1 -13 4 -18Z M450 462 h10 q11 6 10 18 h-20Z"/>
+</g>
+<g id="tail">
+<path fill="#60402f" d="M456 212 Q488 216 491 244 Q492 262 477 263 Q466 250 452 244 Z"/>
+</g>
+<g id="body">
+<path fill="url(#coat)" d="M170 184 Q220 160 280 172 Q350 156 410 172 Q470 190 476 252 Q480 312 436 342 Q400 360 360 344 Q300 366 240 352 Q190 354 168 320 Q140 270 170 184 Z"/>
+</g>
+<g id="wool-texture">
+<path fill="url(#coat)" d="M176 186 Q184 160 208 173 Q224 146 248 167 Q270 142 292 165 Q318 141 340 162 Q368 141 388 167 Q416 150 428 180 Q458 172 459 201 Q488 208 473 236 L430 220 L300 196 Z"/>
+<path fill="#60402f" d="M180 328 Q188 372 214 352 Q228 388 250 356 Q268 390 288 359 Q308 388 328 354 Q348 382 364 345 Q388 376 402 342 L360 320 L220 320 Z"/>
+<g fill="#b4846a">
+<path d="M244 204 q22 -18 44 0 q-12 -2 -18 12 q-10 -13 -26 -12Z"/>
+<path d="M316 194 q23 -18 46 0 q-13 -2 -19 12 q-10 -13 -27 -12Z"/>
+<path d="M390 208 q22 -15 42 6 q-13 -4 -19 10 q-7 -13 -23 -16Z"/>
+<path d="M284 250 q21 -16 42 0 q-12 -2 -17 11 q-9 -12 -25 -11Z"/>
+<path d="M366 258 q21 -16 42 0 q-12 -2 -17 11 q-9 -12 -25 -11Z"/>
+</g>
+</g>
+<g id="near-legs" fill="url(#leg)">
+<path d="M170 290 Q180 350 176 400 L166 466 L226 466 L222 400 Q242 345 240 300 Z"/>
+<path d="M356 270 Q340 320 372 366 Q382 388 368 418 L358 466 L412 466 L416 420 Q430 392 428 368 Q466 330 456 270 Z"/>
+</g>
+<g id="hooves" fill="#b9aa9b">
+<!-- near front: 3 toes plus the raised 4th; gaps 11 wide -->
+<path d="M148 490 q0 -26 16 -32 h10 v32Z"/>
+<path d="M185 458 h20 q3 14 3 32 h-25 q0 -20 2 -32Z"/>
+<path d="M219 458 h9 q14 8 13 32 h-22Z"/>
+<path d="M226 428 q18 0 18 22 q-12 4 -20 -4Z"/>
+<!-- near hind: 3 toes -->
+<path d="M338 490 q0 -26 18 -32 h8 v32Z"/>
+<path d="M375 458 h20 q3 14 3 32 h-25 q0 -20 2 -32Z"/>
+<path d="M409 458 h6 q15 8 14 32 h-20Z"/>
+</g>
+<g id="far-ear" transform="translate(6 20) scale(0.9)">
+<path fill="#3a2621" d="M160 170 Q146 112 172 98 Q198 110 190 168 Z"/>
+<path fill="#e6ddd2" d="M154 126 Q156 104 172 98 Q188 106 192 126 Q182 113 172 113 Q162 114 154 126Z"/>
+</g>
+<g id="head" transform="translate(22 20) scale(0.9)">
+<path fill="url(#face)" d="M214 184 Q180 150 138 170 Q100 190 62 244 Q42 270 48 300 L80 320 Q100 340 132 338 Q166 350 196 326 Q230 290 238 240 Q238 200 214 184 Z"/>
+</g>
+<g id="cheek" transform="translate(22 20) scale(0.9)">
+<path fill="#9a705a" d="M128 278 Q154 252 188 260 Q214 270 214 300 L234 298 L214 314 L226 332 L200 328 L200 352 L178 338 L164 360 L148 338 Q120 342 108 324 Q106 298 128 278Z"/>
+</g>
+<g id="near-ear" transform="translate(22 20) scale(0.9)">
+<path fill="#5b3a2c" d="M182 188 Q178 120 212 108 Q244 128 222 196 Q202 208 182 188Z"/>
+<path fill="#2b1d19" d="M195 178 Q192 142 211 130 Q226 146 214 182Z"/>
+</g>
+<g id="ear-tips" transform="translate(22 20) scale(0.9)">
+<path fill="#f3ece2" stroke="#f3ece2" stroke-width="6" stroke-linejoin="round" d="M185 142 Q192 115 212 108 Q233 120 234 147 Q224 127 211 124 Q198 126 185 142Z"/>
+</g>
+<g id="snout" transform="translate(22 20) scale(0.9)">
+<path fill="url(#face)" d="M140 174 Q94 192 58 236 Q24 272 22 316 Q20 344 36 350 Q54 354 58 334 Q60 312 82 302 L130 270 Z"/>
+<ellipse cx="38" cy="335" rx="7" ry="9" fill="#1d1311"/>
+</g>
+<g id="white-lips" transform="translate(22 20) scale(0.9)">
+<path fill="#f3ece2" stroke="#c9bbae" stroke-width="4" d="M56 322 Q62 294 88 289 Q116 288 142 304 Q152 312 142 322 Q130 342 104 340 Q74 338 56 322Z"/>
+<path fill="none" stroke="#3b2a24" stroke-width="8" stroke-linecap="round" d="M62 319 Q96 308 140 313"/>
+</g>
+<g id="eye" transform="translate(22 20) scale(0.9)">
+<ellipse cx="146" cy="222" rx="20" ry="18" fill="#a9806a"/>
+<circle cx="145" cy="223" r="13" fill="#120d0c"/>
+<circle cx="141" cy="219" r="4.5" fill="#fff"/>
+</g>
+</svg>

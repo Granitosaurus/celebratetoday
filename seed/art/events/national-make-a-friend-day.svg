@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="270" y2="330"><stop offset="0" stop-color="#FFA092"/><stop offset=".5" stop-color="#FF7D6C"/><stop offset="1" stop-color="#F26B5E"/></linearGradient>
+<linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="250" y1="130" x2="450" y2="370"><stop offset="0" stop-color="#2CC4B8"/><stop offset="1" stop-color="#159F97"/></linearGradient>
+<radialGradient id="hg" cx=".3" cy=".25" r=".85"><stop offset="0" stop-color="#FFEC9C"/><stop offset=".55" stop-color="#FFD040"/><stop offset="1" stop-color="#F0B02A"/></radialGradient>
+<path id="chev" d="M-17,-142 H8 L27,-120 L8,-98 H-17 L2,-120Z"/>
+<g id="ring">
+<use href="#chev"/><use href="#chev" transform="rotate(24)"/><use href="#chev" transform="rotate(48)"/><use href="#chev" transform="rotate(72)"/><use href="#chev" transform="rotate(96)"/><use href="#chev" transform="rotate(120)"/><use href="#chev" transform="rotate(144)"/><use href="#chev" transform="rotate(168)"/><use href="#chev" transform="rotate(192)"/><use href="#chev" transform="rotate(216)"/><use href="#chev" transform="rotate(240)"/><use href="#chev" transform="rotate(264)"/><use href="#chev" transform="rotate(288)"/><use href="#chev" transform="rotate(312)"/><use href="#chev" transform="rotate(336)"/>
+</g>
+<path id="heart" d="M0,32 C-10,24 -37,6 -37,-12 C-37,-27 -26,-34 -17,-34 C-9,-34 -3,-29 0,-22 C3,-29 9,-34 17,-34 C26,-34 37,-27 37,-12 C37,6 10,24 0,32Z"/>
+<clipPath id="low"><path d="M348,248 L193.2,400 L173,256Z"/></clipPath>
+<mask id="onteal" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><circle cx="348" cy="248" r="120" fill="none" stroke="#fff" stroke-width="47"/></mask>
+<mask id="oncoral" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><circle cx="164" cy="208" r="120" fill="none" stroke="#fff" stroke-width="47"/></mask>
+</defs>
+<g id="teal-tassel" fill="none" stroke-linecap="round" stroke-width="16">
+<path d="M340,375 Q322,420 301,450" stroke="#1C9D95"/><path d="M349,378 Q354,425 347,466" stroke="#2CC4B8"/><path d="M358,375 Q376,418 397,447" stroke="#159189"/>
+</g>
+<g id="coral-tassel" fill="none" stroke-linecap="round" stroke-width="16">
+<path d="M156,335 Q138,380 117,410" stroke="#F26B5E"/><path d="M165,338 Q170,385 163,426" stroke="#FF8A7A"/><path d="M174,335 Q192,378 213,407" stroke="#EA5D50"/>
+</g>
+<g id="teal-band"><circle cx="348" cy="248" r="120" fill="none" stroke="url(#tg)" stroke-width="48"/></g>
+<g id="teal-stripes" fill="#BDF0E8"><use href="#ring" transform="translate(348 248) rotate(8)"/></g>
+<g id="coral-band">
+<g mask="url(#onteal)"><path d="M248.7,113.8 A120,120 0 0 1 283,200" fill="none" stroke="#063E40" stroke-opacity=".4" stroke-width="68"/></g>
+<circle cx="164" cy="208" r="120" fill="none" stroke="url(#cg)" stroke-width="48"/>
+</g>
+<g id="coral-stripes" fill="#FFD6C9"><use href="#ring" transform="translate(164 208) rotate(12)"/></g>
+<g id="teal-over-crossing">
+<g mask="url(#oncoral)"><path d="M274,342 A120,120 0 0 1 229,238" fill="none" stroke="#7A211C" stroke-opacity=".4" stroke-width="68"/></g>
+<g clip-path="url(#low)">
+<circle cx="348" cy="248" r="120" fill="none" stroke="url(#tg)" stroke-width="48"/>
+<use href="#ring" fill="#BDF0E8" transform="translate(348 248) rotate(8)"/>
+</g>
+</g>
+<g id="teal-knot">
+<ellipse cx="348" cy="370" rx="34" ry="31" fill="#138C85"/>
+<ellipse cx="343" cy="362" rx="23" ry="15" fill="#45CFC2"/>
+<path d="M327,385 Q352,378 367,355" fill="none" stroke="#BDF0E8" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="coral-knot">
+<ellipse cx="164" cy="330" rx="34" ry="31" fill="#E35245"/>
+<ellipse cx="159" cy="322" rx="23" ry="15" fill="#FF9284"/>
+<path d="M143,345 Q168,338 183,315" fill="none" stroke="#FFD6C9" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="teal-heart-bead" transform="translate(348 129)">
+<use href="#heart" fill="url(#hg)" stroke="#E09F1F" stroke-width="5"/><ellipse cx="-18" cy="-18" rx="9" ry="7" fill="#FFF5C8"/>
+</g>
+<g id="coral-heart-bead" transform="translate(164 89)">
+<use href="#heart" fill="url(#hg)" stroke="#E09F1F" stroke-width="5"/><ellipse cx="-18" cy="-18" rx="9" ry="7" fill="#FFF5C8"/>
+</g>
+</svg>

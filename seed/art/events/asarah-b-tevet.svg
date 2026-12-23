@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="250">
+<stop offset="0" stop-color="#4E6BB0"/><stop offset="0.5" stop-color="#7690CC"/><stop offset="1" stop-color="#B698B0"/>
+</linearGradient>
+<linearGradient id="glow" gradientUnits="userSpaceOnUse" x1="0" y1="130" x2="0" y2="250">
+<stop offset="0" stop-color="#EDAA78" stop-opacity="0"/><stop offset="0.65" stop-color="#F6B880"/><stop offset="1" stop-color="#FFD092"/>
+</linearGradient>
+<linearGradient id="tower" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFEDBA"/><stop offset="1" stop-color="#F7D68E"/>
+</linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#EBC274"/><stop offset="1" stop-color="#DBAE60"/>
+</linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#BC7E50"/><stop offset="1" stop-color="#94603E"/>
+</linearGradient>
+</defs>
+<g id="dusk-sky"><path fill="url(#sky)" d="M20 466V140C20 68 68 20 140 20H372C444 20 492 68 492 140V466Z"/></g>
+<g id="horizon-glow"><path fill="url(#glow)" d="M20 130H492V466H20Z"/></g>
+<g id="stars" fill="#FFF3C4">
+<path d="M181 54L189 73L208 81L189 89L181 108L173 89L154 81L173 73Z"/>
+<path d="M256 30L264 49L283 57L264 65L256 84L248 65L229 57L248 49Z"/>
+<path d="M331 54L339 73L358 81L339 89L331 108L323 89L304 81L323 73Z"/>
+</g>
+<g id="side-walls" fill="#CFA25A"><path d="M20 226H52V462H20ZM460 226H492V462H460Z"/></g>
+<g id="centre-wall"><path fill="url(#wall)" d="M172 226H340V462H172Z"/></g>
+<g id="towers" fill="url(#tower)"><rect x="52" y="148" width="120" height="314"/><rect x="340" y="148" width="120" height="314"/></g>
+<g id="battlements">
+<g fill="url(#tower)">
+<rect x="52" y="122" width="24" height="28"/><rect x="100" y="122" width="24" height="28"/><rect x="148" y="122" width="24" height="28"/>
+<rect x="340" y="122" width="24" height="28"/><rect x="388" y="122" width="24" height="28"/><rect x="436" y="122" width="24" height="28"/>
+</g>
+<g fill="#E9BF72"><rect x="196" y="200" width="24" height="28"/><rect x="244" y="200" width="24" height="28"/><rect x="292" y="200" width="24" height="28"/></g>
+<g fill="#CFA25A"><rect x="20" y="200" width="22" height="28"/><rect x="470" y="200" width="22" height="28"/></g>
+</g>
+<g id="stone-blocks">
+<path fill="#A8762E" opacity="0.12" d="M52 148H172V200H52ZM340 148H460V200H340ZM20 252H492V304H20ZM20 356H492V408H20Z"/>
+<path fill="#B98C46" d="M52 196H172V203H52ZM340 196H460V203H340ZM20 249H492V256H20ZM20 301H492V308H20ZM20 353H492V360H20ZM20 405H492V412H20Z"/>
+<path fill="#B98C46" d="M108 148h7v51h-7zM396 148h7v51h-7z
+M82 200h7v52h-7zM134 200h7v52h-7zM371 200h7v52h-7zM423 200h7v52h-7zM207 228h7v24h-7zM298 228h7v24h-7z
+M108 252h7v52h-7zM396 252h7v52h-7zM211 252h7v52h-7zM253 252h7v30h-7zM294 252h7v52h-7z
+M82 304h7v52h-7zM134 304h7v52h-7zM371 304h7v52h-7zM423 304h7v52h-7zM188 304h7v52h-7zM317 304h7v52h-7z
+M108 356h7v52h-7zM396 356h7v52h-7z
+M82 408h7v52h-7zM134 408h7v52h-7zM371 408h7v52h-7zM423 408h7v52h-7zM188 408h7v52h-7zM317 408h7v52h-7z"/>
+<path fill="#FFF5D4" d="M52 148h120v7H52zM340 148h120v7H340z"/>
+<path fill="#9C7234" opacity="0.45" d="M172 228h12v234h-12zM460 228h10v234h-10z"/>
+</g>
+<g id="gate-arch"><path fill="#FFEFC6" d="M194 462V328C194 294 222 266 256 266S318 294 318 328V462Z"/></g>
+<g id="gate-doors">
+<path fill="url(#wood)" d="M214 462V328C214 305 233 286 256 286V462Z"/>
+<path fill="#9E6842" d="M256 286C279 286 298 305 298 328V462H256Z"/>
+</g>
+<g id="gate-iron" fill="#3A3532">
+<path d="M250 286h12v176h-12z"/>
+<path d="M214 336h24l10 8-10 8h-24zM298 336h-24l-10 8 10 8h24zM214 408h24l10 8-10 8h-24zM298 408h-24l-10 8 10 8h24z"/>
+</g>
+<g id="ground"><path fill="#A6845A" d="M20 460H492V470C492 482 482 490 470 490H42C30 490 20 482 20 470Z"/></g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="board" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3BBF2"/><stop offset="1" stop-color="#6F8CD2"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#46609F"/><stop offset=".45" stop-color="#354A85"/><stop offset="1" stop-color="#26345C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4606A"/><stop offset="1" stop-color="#C23844"/></linearGradient>
+<linearGradient id="page" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8E4"/><stop offset="1" stop-color="#E8D6A8"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6CC55"/><stop offset=".55" stop-color="#D9A32E"/><stop offset="1" stop-color="#A87412"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFDC85"/><stop offset=".45" stop-color="#EDB850"/><stop offset="1" stop-color="#C98D2E"/></linearGradient>
+<linearGradient id="fire" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9360B"/><stop offset=".55" stop-color="#F57A0E"/><stop offset="1" stop-color="#FFB81F"/></linearGradient>
+<radialGradient id="glow"><stop offset=".3" stop-color="#FFD34D" stop-opacity=".22"/><stop offset="1" stop-color="#FFD34D" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="book-back-cover" transform="translate(0,-46)">
+<path fill="#A52C38" d="M40 456H354V484H40Q22 484 22 466V456Z"/>
+</g>
+<g id="book-pages" transform="translate(0,-46)">
+<path fill="url(#page)" d="M36 414H346Q338 438 346 462H36Z"/>
+<path fill="none" stroke="#D5BD85" stroke-width="5" stroke-linecap="round" d="M60 432H330M60 447H330"/>
+</g>
+<g id="book-front-cover" transform="translate(0,-46)">
+<path fill="url(#red)" d="M44 386H336L354 402V420H36V466H22V408Q23 392 44 386Z"/>
+<path fill="#EE7A80" d="M44 386H336L354 402H24Q29 391 44 386Z"/>
+</g>
+<g id="cap-band" transform="translate(0,-46)">
+<path fill="url(#band)" d="M98 268H278L282 384Q282 394 270 397Q188 414 106 397Q94 394 94 384Z"/>
+</g>
+<g id="cap-board" transform="translate(0,-46)">
+<path fill="#222F57" d="M22 250L188 317L354 250V265Q354 269 348 271L196 333Q188 336 180 333L28 271Q22 269 22 265Z"/>
+<path fill="url(#board)" d="M180 186Q188 183 196 186L350 248Q356 250 350 253L196 315Q188 318 180 315L26 253Q20 250 26 248Z"/>
+</g>
+<g id="cap-button" transform="translate(0,-46)">
+<ellipse cx="188" cy="248" rx="22" ry="13" fill="url(#gold)"/>
+</g>
+<g id="tassel" transform="translate(0,-46)">
+<path fill="none" stroke="#E5B239" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" d="M188 248Q120 248 72 266Q58 272 58 302"/>
+<path fill="url(#gold)" d="M44 312H72L90 388Q60 402 26 388Z"/>
+<path fill="none" stroke="#A87412" stroke-width="5" stroke-linecap="round" d="M52 336L45 386M64 336L71 387"/>
+<rect x="40" y="297" width="36" height="24" rx="10" fill="#F6CC55"/>
+</g>
+<g id="candle-holder" transform="translate(0,-46)">
+<ellipse cx="430" cy="468" rx="56" ry="18" fill="url(#gold)"/>
+<ellipse cx="430" cy="463" rx="42" ry="10" fill="#A87412"/>
+<path fill="url(#gold)" d="M399 436H461L455 462Q430 472 405 462Z"/>
+<rect x="394" y="430" width="72" height="14" rx="7" fill="#F6CC55"/>
+</g>
+<g id="candle" transform="translate(0,-46)">
+<path fill="url(#wax)" d="M410 196Q410 188 420 188H440Q450 188 450 196V434Q430 440 410 434Z"/>
+<ellipse cx="430" cy="193" rx="17" ry="5" fill="#F8D27C"/>
+</g>
+<g id="wick" transform="translate(0,-46)">
+<path fill="none" stroke="#332318" stroke-width="10" stroke-linecap="round" d="M430 192V166"/>
+</g>
+<g id="flame-glow" transform="translate(0,-46)">
+<ellipse cx="430" cy="126" rx="58" ry="76" fill="url(#glow)"/>
+</g>
+<g id="flame-outer" transform="translate(0,-46)">
+<path fill="url(#fire)" d="M430 68C438 98 460 112 460 142C460 162 447 175 430 175C413 175 400 162 400 142C400 112 422 98 430 68Z"/>
+</g>
+<g id="flame-inner" transform="translate(0,-46)">
+<path fill="#FFF0A6" d="M430 112C434 130 445 138 445 153C445 163 438 169 430 169C422 169 415 163 415 153C415 138 426 130 430 112Z"/>
+</g>
+</svg>

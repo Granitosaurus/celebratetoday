@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F8"/><stop offset="0.5" stop-color="#DFE7EE"/><stop offset="1" stop-color="#CBD5DE"/></linearGradient>
+<linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBFDFE"/><stop offset="0.5" stop-color="#E9F1F6"/><stop offset="1" stop-color="#A3B6C8"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A72"/><stop offset="0.55" stop-color="#F4503C"/><stop offset="1" stop-color="#D93A2A"/></linearGradient>
+<linearGradient id="red2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EC5642"/><stop offset="0.55" stop-color="#D2362A"/><stop offset="1" stop-color="#B02A20"/></linearGradient>
+<radialGradient id="brown" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#E39660"/><stop offset="0.55" stop-color="#BA622F"/><stop offset="1" stop-color="#94461E"/></radialGradient>
+<radialGradient id="white" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.65" stop-color="#FFFBF0"/><stop offset="1" stop-color="#E3D9C4"/></radialGradient>
+<g id="d"><circle r="35" fill="#8797A6"/><circle cx="-1" cy="-1.5" r="31" fill="url(#dome)"/></g>
+<g id="cd"><rect x="-64" y="-33" width="128" height="66" rx="33" fill="#8797A6"/><rect x="-61" y="-30.5" width="120" height="58" rx="29" fill="url(#dome)"/></g>
+<g id="cap">
+<rect x="-52" y="-21" width="104" height="42" rx="21" fill="url(#red)"/>
+<path d="M2 -21H31A21 21 0 0 1 31 21H2Z" fill="url(#red2)"/>
+</g>
+<g id="b"><circle cx="3" cy="4" r="24" fill="#5F7284" opacity="0.5"/><circle r="24" fill="url(#brown)"/></g>
+<g id="w"><circle cx="4" cy="5" r="24" fill="#5F7284" opacity="0.8"/><circle r="24" fill="url(#white)"/></g>
+<g id="h"><ellipse cx="-17" cy="-18" rx="9" ry="5" transform="rotate(-45 -17 -18)" fill="#FFFFFF"/></g>
+</defs>
+<g id="ground-shadow"/>
+<g id="card-edge" transform="translate(226 247) rotate(10)">
+<rect x="-154" y="-198" width="316" height="410" rx="30" fill="#718395"/>
+</g>
+<g id="foil-card" transform="translate(226 247) rotate(10)">
+<rect x="-156" y="-203" width="312" height="406" rx="26" fill="url(#foil)"/>
+<rect x="-132" y="-97" width="264" height="7" rx="3.5" fill="#9AAAB9"/>
+</g>
+<g id="blister-domes" transform="translate(226 247) rotate(10)">
+<use href="#cd" x="-71" y="-148"/><use href="#cd" x="71" y="-148"/>
+<use href="#d" x="-111" y="-45"/><use href="#d" x="-37" y="-45"/><use href="#d" x="37" y="-45"/><use href="#d" x="111" y="-45"/>
+<use href="#d" x="-111" y="40"/><use href="#d" x="-37" y="40"/><use href="#d" x="37" y="40"/><use href="#d" x="111" y="40"/>
+<use href="#d" x="-111" y="125"/><use href="#d" x="-37" y="125"/><use href="#d" x="37" y="125"/><use href="#d" x="111" y="125"/>
+</g>
+<g id="red-capsules" transform="translate(226 247) rotate(10)">
+<use href="#cap" x="-71" y="-148"/><use href="#cap" x="71" y="-148"/>
+</g>
+<g id="brown-softgels" transform="translate(226 247) rotate(10)">
+<use href="#b" x="-111" y="-45"/><use href="#b" x="37" y="-45"/>
+<use href="#b" x="-111" y="40"/><use href="#b" x="37" y="40"/>
+<use href="#b" x="-111" y="125"/><use href="#b" x="37" y="125"/>
+</g>
+<g id="white-tablets" transform="translate(226 247) rotate(10)">
+<use href="#w" x="-37" y="-45"/><use href="#w" x="111" y="-45"/>
+<use href="#w" x="-37" y="40"/><use href="#w" x="111" y="40"/>
+<use href="#w" x="-37" y="125"/><use href="#w" x="111" y="125"/>
+</g>
+<g id="dome-highlights" transform="translate(226 247) rotate(10)">
+<use href="#h" x="-111" y="-45"/><use href="#h" x="-37" y="-45"/><use href="#h" x="37" y="-45"/><use href="#h" x="111" y="-45"/>
+<use href="#h" x="-111" y="40"/><use href="#h" x="-37" y="40"/><use href="#h" x="37" y="40"/><use href="#h" x="111" y="40"/>
+<use href="#h" x="-111" y="125"/><use href="#h" x="-37" y="125"/><use href="#h" x="37" y="125"/><use href="#h" x="111" y="125"/>
+<rect x="-116" y="-164" width="40" height="9" rx="4.5" fill="#FFFFFF" opacity="0.85"/>
+<rect x="26" y="-164" width="40" height="9" rx="4.5" fill="#FFFFFF" opacity="0.85"/>
+</g>
+<g id="loose-tablet">
+<circle cx="447" cy="441" r="39" fill="#526577"/>
+<circle cx="444" cy="436" r="37" fill="url(#white)"/>
+<path d="M426 454L462 418" stroke="#8797A6" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="loose-capsule" transform="translate(339 446) rotate(-10)">
+<rect x="-69" y="-25" width="144" height="60" rx="30" fill="#4F1713" opacity="0.55"/>
+<rect x="-72" y="-29" width="144" height="58" rx="29" fill="url(#red)"/>
+<path d="M2 -29H43A29 29 0 0 1 43 29H2Z" fill="url(#red2)"/>
+<rect x="-53" y="-18" width="44" height="12" rx="6" fill="#FFFFFF" opacity="0.85"/>
+</g>
+</svg>

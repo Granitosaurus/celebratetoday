@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="40" y1="-50" x2="240" y2="60"><stop offset="0" stop-color="#3F6B68"/><stop offset=".5" stop-color="#2A4A50"/><stop offset="1" stop-color="#1F3438"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#649a93"/><stop offset="1" stop-color="#4a7c80"/></linearGradient>
+<radialGradient id="sp" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff5a5c"/><stop offset=".6" stop-color="#f0243a"/><stop offset="1" stop-color="#E0182D"/></radialGradient>
+<linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0505a"/><stop offset="1" stop-color="#D42A3C"/></linearGradient>
+<radialGradient id="bd" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#414c5e"/><stop offset=".55" stop-color="#1f252f"/><stop offset="1" stop-color="#14181F"/></radialGradient>
+<linearGradient id="an" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a4350"/><stop offset="1" stop-color="#20262E"/></linearGradient>
+<path id="h" d="M0,-22 C55,-52 145,-64 180,-24 C204,8 180,48 126,52 C80,54 30,34 0,18 Z" fill="url(#hw)"/>
+<path id="hb" d="M110,-48 C142,-49 166,-40 180,-24 C204,8 180,48 126,52 C96,53 70,47 48,38" fill="none" stroke="#1B2230" stroke-width="15" stroke-linecap="round"/>
+<path id="f" d="M0,-15 C55,-24 125,-49 200,-49 C256,-49 284,-28 283,1 C282,31 248,49 200,48 C130,47 55,30 0,17 Z" fill="url(#fw)"/>
+<path id="s" d="M14,-12 C70,-24 130,-45 200,-44 C238,-44 265,-32 274,-14 C240,-28 200,-31 160,-24 C110,-16 60,-5 14,-12 Z" fill="url(#sh)"/>
+</defs>
+<g transform="translate(0,40)">
+<g id="hindwings">
+<use href="#h" transform="translate(264,224) rotate(68)"/>
+<use href="#h" transform="matrix(-1,0,0,1,512,0) translate(264,224) rotate(68)"/>
+</g>
+<g id="hindwing-borders">
+<use href="#hb" transform="translate(264,224) rotate(68)"/>
+<use href="#hb" transform="matrix(-1,0,0,1,512,0) translate(264,224) rotate(68)"/>
+</g>
+<g id="legs" fill="none" stroke="#20262E" stroke-width="13" stroke-linecap="round">
+<path d="M242,192 Q204,184 188,148"/>
+<path d="M270,192 Q308,184 324,148"/>
+</g>
+<g id="forewings">
+<use href="#f" transform="translate(268,198) rotate(37)"/>
+<use href="#f" transform="matrix(-1,0,0,1,512,0) translate(268,198) rotate(37)"/>
+</g>
+<g id="forewing-sheen">
+<use href="#s" transform="translate(268,198) rotate(37)"/>
+<use href="#s" transform="matrix(-1,0,0,1,512,0) translate(268,198) rotate(37)"/>
+</g>
+<g id="spots-base" fill="url(#sp)">
+<g transform="translate(268,198) rotate(37)"><circle cx="66" cy="-12" r="13"/><circle cx="66" cy="18" r="13"/></g>
+<g transform="matrix(-1,0,0,1,512,0) translate(268,198) rotate(37)"><circle cx="66" cy="-12" r="13"/><circle cx="66" cy="18" r="13"/></g>
+</g>
+<g id="spots-middle" fill="url(#sp)">
+<g transform="translate(268,198) rotate(37)"><circle cx="143" cy="-20" r="15.5"/><circle cx="143" cy="21" r="15.5"/></g>
+<g transform="matrix(-1,0,0,1,512,0) translate(268,198) rotate(37)"><circle cx="143" cy="-20" r="15.5"/><circle cx="143" cy="21" r="15.5"/></g>
+</g>
+<g id="spots-tip" fill="url(#sp)">
+<g transform="translate(268,198) rotate(37)"><circle cx="227" cy="-19" r="16"/><circle cx="227" cy="22" r="16"/></g>
+<g transform="matrix(-1,0,0,1,512,0) translate(268,198) rotate(37)"><circle cx="227" cy="-19" r="16"/><circle cx="227" cy="22" r="16"/></g>
+</g>
+<g id="abdomen">
+<path d="M232,226 C228,262 232,318 248,341 Q256,351 264,341 C280,318 284,262 280,226 Z" fill="url(#bd)"/>
+</g>
+<g id="thorax">
+<ellipse cx="256" cy="207" rx="30" ry="39" fill="url(#bd)"/>
+</g>
+<g id="head">
+<ellipse cx="256" cy="157" rx="28" ry="24" fill="url(#bd)"/>
+</g>
+<g id="antennae" fill="url(#an)">
+<path d="M249,142 C238,108 222,79 203,59 C191,43 174,30 154,27 C155,46 165,66 182,76 C192,82 201,81 208,79 C220,97 229,120 237,148 Z"/>
+<path d="M263,142 C274,108 290,79 309,59 C321,43 338,30 358,27 C357,46 347,66 330,76 C320,82 311,81 304,79 C292,97 283,120 275,148 Z"/>
+</g>
+<g id="eyes">
+<circle cx="235" cy="154" r="11" fill="#3b4656"/><circle cx="232" cy="150" r="4" fill="#dce6ee"/>
+<circle cx="277" cy="154" r="11" fill="#3b4656"/><circle cx="274" cy="150" r="4" fill="#dce6ee"/>
+</g>
+</g>
+</svg>

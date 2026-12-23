@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="-200" y1="-200" x2="200" y2="200"><stop offset="0" stop-color="#BFA936"/><stop offset="1" stop-color="#A5902A"/></linearGradient>
+ <linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="-200" y1="-200" x2="200" y2="200"><stop offset="0" stop-color="#FFF8B8"/><stop offset="1" stop-color="#F6E680"/></linearGradient>
+ <linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="-200" y1="-200" x2="200" y2="200"><stop offset="0" stop-color="#F8EA88"/><stop offset="1" stop-color="#EAD45A"/></linearGradient>
+ <linearGradient id="pet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F7FAF5"/><stop offset="1" stop-color="#D5E2DB"/></linearGradient>
+ <g id="flower">
+  <path d="M-6 14C-24 20-38 46-33 71C-18 69-6 50 0 22Z" fill="url(#pet)" stroke="#9DBBAE" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M6 14C24 20 38 46 33 71C18 69 6 50 0 22Z" fill="url(#pet)" stroke="#9DBBAE" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M0 14C-20 30-20 67 0 83C20 67 20 30 0 14Z" fill="url(#pet)" stroke="#9DBBAE" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="0" cy="12" rx="12" ry="13" fill="#6CBC5C"/>
+ </g>
+</defs>
+
+<g id="arm-top" transform="translate(256 256) rotate(10)"><path d="M-75-64V-188H1V-64Z" fill="url(#base)"/></g>
+<g id="arm-right" transform="translate(256 256) rotate(10)"><path d="M64-75H188V1H64Z" fill="url(#base)"/></g>
+<g id="arm-bottom" transform="translate(256 256) rotate(10)"><path d="M75 64V188H-1V64Z" fill="url(#base)"/></g>
+<g id="arm-left" transform="translate(256 256) rotate(10)"><path d="M-64 75H-188V-1H-64Z" fill="url(#base)"/></g>
+
+<g id="arm-strands" transform="translate(256 256) rotate(10)" fill="none" stroke-width="19" stroke-linecap="round">
+ <g stroke="url(#lit)">
+  <path d="M-65-70V-212M-9-70V-216"/>
+  <path d="M70-65H212M70-9H216"/>
+  <path d="M65 70V212M9 70V216"/>
+  <path d="M-70 65H-212M-70 9H-216"/>
+ </g>
+ <g stroke="url(#mid)">
+  <path d="M-37-70V-223M70-37H223M37 70V223M-70 37H-223"/>
+ </g>
+</g>
+
+<g id="arm-ties" transform="translate(256 256) rotate(10)" fill="#9C5C28">
+ <rect x="-82" y="-188" width="90" height="28" rx="11"/>
+ <rect x="160" y="-82" width="28" height="90" rx="11"/>
+ <rect x="-8" y="160" width="90" height="28" rx="11"/>
+ <rect x="-188" y="-8" width="28" height="90" rx="11"/>
+ <path d="M-73-180H-1M180-73V-1M73 180H1M-180 73V1" stroke="#DDA460" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g id="centre-square" transform="translate(256 256) rotate(10)"><rect x="-77" y="-77" width="154" height="154" rx="9" fill="#9A8428"/></g>
+
+<g id="centre-weave" transform="translate(256 256) rotate(10)" stroke-linejoin="round">
+ <!-- top, left (lit), right, bottom (shade): three nested bands -->
+ <g fill="#FFF9C0">
+  <path d="M-71-74H71L57-60H-57ZM-45-49H45L32-36H-32ZM-20-24H20L0-4Z"/>
+ </g>
+ <g fill="#FBEC92">
+  <path d="M-74-71V71L-60 57V-57ZM-49-45V45L-36 32V-32ZM-24-20V20L-4 0Z"/>
+ </g>
+ <g fill="#EFDA66">
+  <path d="M74-71V71L60 57V-57ZM49-45V45L36 32V-32ZM24-20V20L4 0Z"/>
+ </g>
+ <g fill="#DFC84A">
+  <path d="M-71 74H71L57 60H-57ZM-45 49H45L32 36H-32ZM-20 24H20L0 4Z"/>
+ </g>
+</g>
+
+<g id="snowdrop-leaves" fill="#72C25E">
+ <path d="M126 492C92 480 52 456 36 414C74 426 112 448 142 486Z"/>
+ <path d="M134 492C142 450 168 422 212 408C202 450 178 478 148 492Z"/>
+</g>
+<g id="snowdrop-stems" fill="none" stroke="#549E48" stroke-width="13" stroke-linecap="round">
+ <path d="M133 486C131 430 128 355 109 327C97 310 73 318 74 345"/>
+ <path d="M143 486C143 440 142 385 157 362C169 345 188 350 188 372"/>
+</g>
+<g id="snowdrop-petals">
+ <use xlink:href="#flower" transform="translate(74 339) rotate(10) scale(1.1)"/>
+ <use xlink:href="#flower" transform="translate(186 367) rotate(-10)"/>
+</g>
+</svg>

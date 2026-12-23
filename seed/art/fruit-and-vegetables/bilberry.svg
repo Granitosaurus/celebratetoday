@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.34" cy="0.3" r="0.75"><stop offset="0" stop-color="#535C98"/><stop offset="0.5" stop-color="#2F345E"/><stop offset="1" stop-color="#191A36"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#C4EE7C"/><stop offset="1" stop-color="#7CC648"/></linearGradient>
+<radialGradient id="flesh" cx="0.45" cy="0.42" r="0.6"><stop offset="0" stop-color="#D93886"/><stop offset="0.65" stop-color="#BC2870"/><stop offset="1" stop-color="#961C5A"/></radialGradient>
+<!-- leaf 150 x 94, base at origin, pointing right -->
+<path id="blade" d="M0 0 L17 -10 L18 -23 L35 -28 L39 -41 L57 -40 L66 -50 L82 -43 L95 -47 L104 -36 L118 -35 L122 -22 L135 -18 L136 -8 L156 0 L136 8 L135 18 L122 22 L118 35 L104 36 L95 47 L82 43 L66 50 L57 40 L39 41 L35 28 L18 23 L17 10 Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#7FAE45" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 80 L120 100 L212 108 L290 136 L350 138 L398 170"/>
+</g>
+<g id="leaves-back">
+<g transform="translate(208 106) rotate(-27)"><use href="#blade" fill="url(#leaf)"/><path d="M0 0 Q65 -7 124 0" fill="none" stroke="#4F9230" stroke-width="8" stroke-linecap="round"/></g>
+<g transform="translate(392 167) rotate(8) scale(0.74 0.82)"><use href="#blade" fill="url(#leaf)"/><path d="M0 0 Q65 -7 124 0" fill="none" stroke="#4F9230" stroke-width="10" stroke-linecap="round"/></g>
+</g>
+<g id="berry-stalks" fill="none" stroke="#7FAE45" stroke-width="14" stroke-linecap="round">
+<path d="M122 101 Q104 132 112 188"/>
+<path d="M322 138 Q346 160 338 202"/>
+</g>
+<g id="berry-left">
+<ellipse cx="110" cy="262" rx="90" ry="86" fill="url(#skin)"/>
+</g>
+<g id="berry-right">
+<ellipse cx="336" cy="272" rx="86" ry="83" fill="url(#skin)"/>
+</g>
+<g id="berry-tips" fill="#161732" stroke="#A3ADD6" stroke-width="13">
+<ellipse cx="117" cy="312" rx="31" ry="21"/>
+<ellipse cx="331" cy="319" rx="30" ry="20"/>
+</g>
+<g id="bloom-highlights" fill="#8591C2">
+<ellipse cx="72" cy="227" rx="37" ry="23" transform="rotate(-40 72 227)"/>
+<ellipse cx="299" cy="238" rx="35" ry="22" transform="rotate(-40 299 238)"/>
+</g>
+<g id="leaves-front">
+<g transform="translate(212 110) rotate(75) scale(0.94)"><use href="#blade" fill="url(#leaf)"/><path d="M0 0 Q65 -7 124 0" fill="none" stroke="#4F9230" stroke-width="8" stroke-linecap="round"/></g>
+<g transform="translate(350 138) rotate(-60) scale(0.86)"><use href="#blade" fill="url(#leaf)"/><path d="M0 0 Q65 -7 124 0" fill="none" stroke="#4F9230" stroke-width="9" stroke-linecap="round"/></g>
+</g>
+<g id="berry-half-skin">
+<circle cx="405" cy="409" r="83" fill="url(#skin)"/>
+</g>
+<g id="berry-half-flesh">
+<circle cx="403" cy="407" r="71" fill="url(#flesh)"/>
+</g>
+<g id="berry-half-seeds" fill="#E0AE85">
+<ellipse cx="382" cy="397" rx="6" ry="9" transform="rotate(-50 382 397)"/>
+<ellipse cx="409" cy="385" rx="6" ry="9" transform="rotate(25 409 385)"/>
+<ellipse cx="432" cy="405" rx="6" ry="9" transform="rotate(-15 432 405)"/>
+<ellipse cx="413" cy="436" rx="6" ry="9" transform="rotate(70 413 436)"/>
+<ellipse cx="384" cy="422" rx="5" ry="8" transform="rotate(20 384 422)"/>
+<ellipse cx="398" cy="406" rx="5" ry="7" transform="rotate(-60 398 406)"/>
+</g>
+</svg>

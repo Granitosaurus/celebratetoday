@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a160f"/><stop offset="1" stop-color="#170b07"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#553023"/><stop offset="1" stop-color="#3a1f15"/></linearGradient>
+<linearGradient id="bean" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#ffdcaa"/><stop offset="0.55" stop-color="#f7b374"/><stop offset="1" stop-color="#da8c50"/></linearGradient>
+</defs>
+<g id="bar-base" transform="translate(225 240) rotate(15)">
+<path fill="url(#base)" d="M-127-190H53L57-168L50-146L58-118L53-93L74-85L95-94L118-86L139-93V178Q139 190 127 190H-127Q-139 190-139 178V-178Q-139-190-127-190Z"/>
+</g>
+<g id="bar-squares" transform="translate(225 240) rotate(15)" fill="url(#face)">
+<rect x="-130.5" y="-181.5" width="81" height="84" rx="7"/><rect x="-40.5" y="-181.5" width="81" height="84" rx="7"/>
+<rect x="-130.5" y="-88.5" width="81" height="84" rx="7"/><rect x="-40.5" y="-88.5" width="81" height="84" rx="7"/><rect x="49.5" y="-73" width="81" height="68.5" rx="7"/>
+<rect x="-130.5" y="4.5" width="81" height="84" rx="7"/><rect x="-40.5" y="4.5" width="81" height="84" rx="7"/><rect x="49.5" y="4.5" width="81" height="84" rx="7"/>
+<rect x="-130.5" y="97.5" width="81" height="84" rx="7"/><rect x="-40.5" y="97.5" width="81" height="84" rx="7"/><rect x="49.5" y="97.5" width="81" height="84" rx="7"/>
+</g>
+<g id="bar-highlights" transform="translate(225 240) rotate(15)" fill="#cd9778">
+<path d="M-130.5-99.5V-181.5H-51.5L-66-167H-116V-114Z"/>
+<path d="M-40.5-99.5V-181.5H38.5L24-167H-26V-114Z"/>
+<path d="M-130.5-6.5V-88.5H-51.5L-66-74H-116V-21Z"/>
+<path d="M-40.5-6.5V-88.5H38.5L24-74H-26V-21Z"/>
+<path d="M49.5-6.5V-73H128.5L114-58.5H64V-21Z"/>
+<path d="M-130.5 86.5V4.5H-51.5L-66 19H-116V72Z"/>
+<path d="M-40.5 86.5V4.5H38.5L24 19H-26V72Z"/>
+<path d="M49.5 86.5V4.5H128.5L114 19H64V72Z"/>
+<path d="M-130.5 179.5V97.5H-51.5L-66 112H-116V165Z"/>
+<path d="M-40.5 179.5V97.5H38.5L24 112H-26V165Z"/>
+<path d="M49.5 179.5V97.5H128.5L114 112H64V165Z"/>
+</g>
+<g id="snapped-edge" transform="translate(225 240) rotate(15)">
+<path fill="#8c5138" d="M53-190L57-168L50-146L58-118L53-93L74-85L95-94L118-86L139-93V-80L118-73L96-80L74-71L42-82L45-118L38-146L44-168L40-190Z"/>
+</g>
+<g id="loose-square" transform="translate(422 404) rotate(-9)">
+<path fill="url(#base)" d="M-44-47H37Q46-47 46-38V44L26 49L6 41L-18 50L-44 43L-39 20L-48-4L-40-26Z"/>
+<path fill="#8c5138" d="M-44-47L-40-26L-48-4L-39 20L-44 43L-18 50L6 41L26 49L46 44L43 32L26 36L7 28L-17 37L-31 33L-27 19L-35-4L-28-27L-31-47Z"/>
+<rect x="-31" y="-42" width="72" height="72" rx="7" fill="url(#face)"/>
+</g>
+<g id="loose-square-highlight" transform="translate(422 404) rotate(-9)">
+<path fill="#cd9778" d="M-31 30V-42H41L26-27H-16V15Z"/>
+</g>
+<g id="bean-back" transform="translate(78 385) rotate(-58)">
+<path fill="url(#bean)" d="M-58 0C-48-28-14-37 18-33C42-29 58-15 58 0C58 15 42 30 16 33C-20 37-48 26-58 0Z"/>
+</g>
+<g id="bean-front" transform="translate(150 438) rotate(12)">
+<path fill="url(#bean)" d="M-59 0C-49-29-14-38 18-34C43-30 59-16 59 0C59 16 43 31 16 34C-20 38-49 27-59 0Z"/>
+</g>
+<g id="bean-ridges" fill="none" stroke="#8a4520" stroke-width="10" stroke-linecap="round">
+<g transform="translate(78 385) rotate(-58)"><path d="M-40-8C-16-16 18-15 39-9M-39 11C-15 16 16 15 38 10"/></g>
+<g transform="translate(150 438) rotate(12)"><path d="M-41-8C-16-17 18-16 40-9M-40 11C-15 17 16 16 39 10"/></g>
+</g>
+</svg>

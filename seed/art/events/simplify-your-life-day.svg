@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D69C60"/><stop offset="1" stop-color="#B57C45"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4CC94"/><stop offset="1" stop-color="#DDAC6E"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0C58A"/><stop offset="1" stop-color="#D9A566"/></linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9C9"/><stop offset=".3" stop-color="#FFF1D9"/><stop offset="1" stop-color="#FFF6E6"/></linearGradient>
+<radialGradient id="knobg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#A8744A"/><stop offset="1" stop-color="#65401F"/></radialGradient>
+</defs>
+<!-- cabinet: x 36..476 (440), y 88..426 (338) -->
+<g id="feet" fill="#7A4E2B">
+<path d="M64 390H132L124 418Q122 426 112 426H84Q74 426 72 418Z"/>
+<path d="M380 390H448L440 418Q438 426 428 426H400Q390 426 388 418Z"/>
+</g>
+<g id="cabinet-body">
+<rect x="44" y="120" width="424" height="280" rx="18" fill="url(#body)"/>
+</g>
+<g id="cabinet-top">
+<path d="M70 88H442Q454 88 459 98L476 128Q480 144 464 144H48Q32 144 36 128L53 98Q58 88 70 88Z" fill="url(#top)"/>
+</g>
+<g id="drawer-opening">
+<rect x="62" y="158" width="388" height="132" rx="10" fill="#8F5D33"/>
+</g>
+<g id="drawer-interior">
+<!-- rim then pale floor: front 420 wide, back 357 -->
+<path d="M72 172H440Q449 172 451 181L479 304V324H33V304L61 181Q63 172 72 172Z" fill="#C48A50"/>
+<path d="M82 185H430L461 306H51Z" fill="url(#inner)"/>
+</g>
+<g id="folded-cloth" transform="translate(133 0) scale(.9 1) translate(-141.5 0)">
+<path d="M100 220Q101 210 111 210H174Q184 210 185 220L192 280Q193 292 181 292H101Q89 292 91 280Z" fill="#2F7F84"/>
+<path d="M101 215Q102 208 110 208H175Q183 208 184 215L188 252Q189 260 180 260H105Q96 260 97 252Z" fill="#6CC4C4"/>
+<path d="M96 268H189L190 277H95Z" fill="#8AD3D1"/>
+</g>
+<g id="key" fill="#D99A14">
+<path fill-rule="evenodd" d="M255 196a33 33 0 1 1 0 66a33 33 0 1 1 0-66ZM255 216a13 13 0 1 0 0 26a13 13 0 1 0 0-26Z"/>
+<path d="M244 254H266V262H287V275H266V280H287V293H253Q244 293 244 284Z"/>
+</g>
+<g id="pencil" transform="translate(9 0)">
+<path d="M343 222H387V270H343Z" fill="#E4572E"/>
+<path d="M343 222H357V270H343Z" fill="#F4764C"/>
+<path d="M343 222V209Q343 196 356 196H374Q387 196 387 209V222Z" fill="#E57F86"/>
+<rect x="343" y="214" width="44" height="13" fill="#8E969C"/>
+<path d="M343 268H387L370 297Q365 304 360 297Z" fill="#EDBE80"/>
+<path d="M355 289H375L369 299Q365 304 361 299Z" fill="#3D3532"/>
+</g>
+<g id="drawer-front">
+<rect x="31" y="304" width="450" height="112" rx="18" fill="url(#front)"/>
+<rect x="47" y="304" width="418" height="10" rx="5" fill="#F9DCAE"/>
+</g>
+<g id="knob">
+<circle cx="256" cy="362" r="29" fill="url(#knobg)"/>
+<circle cx="247" cy="353" r="7" fill="#C39468"/>
+</g>
+</svg>

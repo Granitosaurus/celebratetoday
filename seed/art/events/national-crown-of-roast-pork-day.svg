@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="meat" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#F7A961"/><stop offset="0.5" stop-color="#E5843F"/><stop offset="1" stop-color="#BC622D"/>
+  </linearGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#F8EBCB"/><stop offset="0.5" stop-color="#F3E0B6"/><stop offset="1" stop-color="#B28F5C"/>
+  </linearGradient>
+  <radialGradient id="stuff" cx="0.35" cy="0.25" r="0.85">
+    <stop offset="0" stop-color="#FBD98C"/><stop offset="0.6" stop-color="#E8B45C"/><stop offset="1" stop-color="#C48A3E"/>
+  </radialGradient>
+  <linearGradient id="plate" x1="0" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#F4F7FA"/><stop offset="1" stop-color="#C3CDD9"/>
+  </linearGradient>
+  <path id="fb" d="M-12.5 0 L-12.5 -88 C-18 -97 -14 -109 0 -109 C14 -109 18 -97 12.5 -88 L12.5 0 Z"/>
+</defs>
+
+<g id="platter">
+  <ellipse cx="256" cy="377" rx="229" ry="42" fill="#8796AA"/>
+  <ellipse cx="256" cy="367" rx="229" ry="40" fill="url(#plate)"/>
+  <ellipse cx="256" cy="366" rx="196" ry="29" fill="#BAC6D4"/>
+</g>
+
+<g id="herbs-back" fill="#5A9C42">
+  <path d="M92 364 C62 370 36 352 32 320 C63 318 89 335 92 364Z"/>
+  <path d="M98 355 C74 340 70 312 85 291 C106 306 112 334 98 355Z"/>
+  <path d="M420 364 C450 370 476 352 480 320 C449 318 423 335 420 364Z"/>
+  <path d="M414 355 C438 340 442 312 427 291 C406 306 400 334 414 355Z"/>
+</g>
+
+<g id="bones-back" fill="url(#bone)">
+  <use xlink:href="#fb" transform="translate(143 238) rotate(-11)"/>
+  <use xlink:href="#fb" transform="translate(197 226) rotate(-6)"/>
+  <use xlink:href="#fb" transform="translate(256 222)"/>
+  <use xlink:href="#fb" transform="translate(315 226) rotate(6)"/>
+  <use xlink:href="#fb" transform="translate(369 238) rotate(11)"/>
+</g>
+
+<g id="ring-back">
+  <path d="M81 248 C81 222 159 200 256 200 C353 200 431 222 431 248 C431 275 353 292 256 292 C159 292 81 275 81 248Z" fill="#A85528"/>
+</g>
+
+<g id="stuffing">
+  <path d="M128 252 C122 232 140 214 162 214 C164 190 190 176 213 181 C225 154 284 151 299 180 C325 173 350 190 350 213 C374 212 391 232 384 252 C370 278 320 290 256 290 C192 290 142 278 128 252Z" fill="url(#stuff)"/>
+  <g fill="#8A5A24">
+    <circle cx="219" cy="199" r="8"/><circle cx="292" cy="212" r="7"/><circle cx="168" cy="237" r="7"/><circle cx="346" cy="238" r="8"/><circle cx="254" cy="243" r="7"/>
+  </g>
+  <g fill="#66AC48">
+    <circle cx="262" cy="183" r="7"/><circle cx="197" cy="229" r="7"/><circle cx="317" cy="243" r="6"/>
+  </g>
+</g>
+
+<g id="bones-front">
+  <g fill="#7A3B1C" opacity="0.55">
+    <use xlink:href="#fb" transform="translate(117 276) rotate(-14)"/>
+    <use xlink:href="#fb" transform="translate(172 290) rotate(-9)"/>
+    <use xlink:href="#fb" transform="translate(231 295) rotate(-3)"/>
+    <use xlink:href="#fb" transform="translate(291 295) rotate(3)"/>
+    <use xlink:href="#fb" transform="translate(350 290) rotate(9)"/>
+    <use xlink:href="#fb" transform="translate(405 276) rotate(14)"/>
+  </g>
+  <g fill="url(#bone)">
+    <use xlink:href="#fb" transform="translate(112 274) rotate(-14)"/>
+    <use xlink:href="#fb" transform="translate(167 288) rotate(-9)"/>
+    <use xlink:href="#fb" transform="translate(226 293) rotate(-3)"/>
+    <use xlink:href="#fb" transform="translate(286 293) rotate(3)"/>
+    <use xlink:href="#fb" transform="translate(345 288) rotate(9)"/>
+    <use xlink:href="#fb" transform="translate(400 274) rotate(14)"/>
+  </g>
+</g>
+
+<g id="meat-ring">
+  <path id="wall" d="M81 248
+    C83 238 90 244 97 247 C98 233 128 236 139 260
+    C146 254 150 259 154 256 C153 245 184 251 197 274
+    C206 270 207 275 213 271 C212 259 240 261 256 279
+    C272 261 300 259 299 271 C305 275 306 270 315 274
+    C328 251 359 245 358 256 C362 259 366 254 373 260
+    C384 236 414 233 415 247 C422 244 429 238 431 248
+    L431 322
+    C431 340 406 355 373 358 C360 372 335 374 315 372 C298 385 272 383 256 380 C240 383 214 385 197 372 C177 374 152 372 139 358 C106 355 81 340 81 322 Z" fill="url(#meat)"/>
+</g>
+
+<g id="rib-grooves" fill="none" stroke="#7A3B1C" stroke-width="12" stroke-linecap="round">
+  <path d="M139 265 Q134 312 139 353"/>
+  <path d="M197 278 Q194 325 197 368"/>
+  <path d="M256 283 L256 375"/>
+  <path d="M315 278 Q318 325 315 368"/>
+  <path d="M373 265 Q378 312 373 353"/>
+</g>
+
+<g id="glaze-highlights" fill="#FFD090">
+  <path d="M94 270 C99 258 112 260 118 270 C110 280 106 296 107 320 C94 314 91 290 94 270Z"/>
+  <path d="M152 284 C158 272 174 275 181 286 C171 293 167 308 167 332 C153 327 149 301 152 284Z"/>
+  <path d="M211 295 C218 284 233 285 240 295 C231 302 227 316 227 339 C213 335 208 312 211 295Z" opacity="0.9"/>
+  <path d="M272 298 C278 289 291 289 298 297 C290 303 286 314 286 330 C275 327 270 312 272 298Z" opacity="0.65"/>
+  <path d="M331 292 C337 284 348 283 355 288 C347 295 344 305 344 320 C334 317 329 304 331 292Z" opacity="0.5"/>
+</g>
+
+<g id="herbs-front">
+  <g fill="#66AC48">
+    <path d="M100 385 C75 410 40 403 22 376 C50 359 83 361 100 385Z"/>
+    <path d="M94 385 C90 355 107 334 134 329 C142 357 126 381 94 385Z"/>
+    <path d="M412 385 C437 410 472 403 490 376 C462 359 429 361 412 385Z"/>
+    <path d="M418 385 C422 355 405 334 378 329 C370 357 386 381 418 385Z"/>
+  </g>
+  <g fill="#94CC68">
+    <path d="M97 385 C98 410 123 420 149 407 C141 385 119 376 97 385Z"/>
+    <path d="M415 385 C414 410 389 420 363 407 C371 385 393 376 415 385Z"/>
+  </g>
+</g>
+</svg>

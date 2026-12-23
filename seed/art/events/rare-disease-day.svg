@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="80" y1="30" x2="330" y2="480"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FAFAF7"/><stop offset="1" stop-color="#DDE0E7"/></linearGradient>
+<linearGradient id="k" gradientUnits="userSpaceOnUse" x1="80" y1="30" x2="330" y2="480"><stop offset="0" stop-color="#34343C"/><stop offset=".5" stop-color="#1F1F24"/><stop offset="1" stop-color="#17171B"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="240" y1="200" x2="80" y2="480"><stop offset="0" stop-color="#BDC1CD"/><stop offset=".55" stop-color="#E6E8EC"/><stop offset="1" stop-color="#D5D8E0"/></linearGradient>
+<path id="back" d="M292,205L288,212C275,238 254,263 237,290L121,490L59,460L162,282C176,258 197.500,235 213.500,211L212,205Z"/>
+<path id="loop" d="M112,212C103,195 98,178 97,160C95,143 97,126 102,110C116,52 154,20 200,20C246,20 284,52 298,110C303,126 305,143 303,160C302,178 297,195 288,212L213.500,211C224,195 232.400,178 234,160C236,125 226,89 200,89C174,89 164,125 166,160C167.600,178 176,195 186.500,211L183,215L115,216Z"/>
+<path id="front" d="M112,212C125,238 146,263 163,290L279,490L341,460L238,282C224,258 202.500,235 186.500,211Z"/>
+<clipPath id="cb"><use href="#back"/></clipPath>
+<clipPath id="cl"><use href="#loop"/></clipPath>
+<clipPath id="cf"><use href="#front"/></clipPath>
+<path id="s" d="M-46,-19C-26,-21 -9,-9 8,-12C21,-15 33,-10 46,-8L46,7C33,5 22,8 10,11C-9,16 -25,11 -46,18Z"/>
+</defs>
+<g id="ribbon-tail-back"><use href="#back" fill="url(#b)"/></g>
+<g id="stripes-tail-back">
+<g clip-path="url(#cb)" fill="url(#k)">
+<use href="#s" transform="translate(236 232) rotate(30) scale(-1 1)"/>
+<use href="#s" transform="translate(165 346) rotate(30) scale(-1 1.05)"/>
+<use href="#s" transform="translate(132 402) rotate(30) scale(-1 1.05)"/>
+<use href="#s" transform="translate(99 458) rotate(30) scale(-1 1)"/>
+</g>
+<path d="M288,212C275,238 254,263 237,290L121,490L59,460L162,282C176,258 197.500,235 213.500,211" fill="none" stroke="#3A3A42" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="ribbon-loop"><use href="#loop" fill="url(#w)"/></g>
+<g id="loop-inner-shade">
+<path d="M166,160C164,125 174,89 200,89C226,89 236,125 234,160C236,140 252,122 247,96C238,62 162,62 153,96C148,122 164,140 166,160Z" fill="#CFD2DA"/>
+</g>
+<g id="stripes-loop">
+<g clip-path="url(#cl)" fill="url(#k)">
+<use href="#s" transform="translate(132 176) rotate(-4) scale(1 .9)"/>
+<use href="#s" transform="translate(135 123) rotate(20) scale(1 .85)"/>
+<use href="#s" transform="translate(158 76) rotate(52) scale(1 .85)"/>
+<use href="#s" transform="translate(202 55) rotate(91) scale(1 .85)"/>
+<use href="#s" transform="translate(245 77) rotate(130) scale(1 .85)"/>
+<use href="#s" transform="translate(266 123) rotate(161) scale(1 .85)"/>
+<use href="#s" transform="translate(268 176) rotate(184) scale(1 .9)"/>
+</g>
+<g fill="none" stroke="#3A3A42" stroke-width="8" stroke-linecap="round">
+<path d="M112,212C103,195 98,178 97,160C95,143 97,126 102,110C116,52 154,20 200,20C246,20 284,52 298,110C303,126 305,143 303,160C302,178 297,195 288,212"/>
+<path d="M213.500,211C224,195 232.400,178 234,160C236,125 226,89 200,89C174,89 164,125 166,160C167.600,178 176,195 186.500,211"/>
+</g>
+</g>
+<g id="crossing-shadow">
+<g clip-path="url(#cb)"><path d="M134,240L213,376L172,372C160,335 138,285 116,250Z" fill="#3A3A42" opacity=".5"/></g>
+</g>
+<g id="ribbon-tail-front"><use href="#front" fill="url(#w)"/></g>
+<g id="stripes-tail-front">
+<g clip-path="url(#cf)" fill="url(#k)">
+<use href="#s" transform="translate(169 236) rotate(-30)"/>
+<use href="#s" transform="translate(203 292) rotate(-30) scale(1 1.05)"/>
+<use href="#s" transform="translate(236 348) rotate(-30) scale(1 1.05)"/>
+<use href="#s" transform="translate(268 403) rotate(-30) scale(1 1.05)"/>
+<use href="#s" transform="translate(301 459) rotate(-30)"/>
+</g>
+<path d="M112,212C125,238 146,263 163,290L279,490L341,460L238,282C224,258 202.500,235 186.500,211" fill="none" stroke="#3A3A42" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<g id="heart-base">
+<path transform="translate(392 344)" d="M0,60C-22,43 -62,16 -62,-20C-62,-45 -46,-59 -29,-59C-15,-59 -4,-50 0,-39C4,-50 15,-59 29,-59C46,-59 62,-45 62,-20C62,16 22,43 0,60Z" fill="#FF6AB2"/>
+</g>
+<g id="heart-color-areas">
+<g transform="translate(392 344)">
+<path d="M0,-39C4,-50 15,-59 29,-59C46,-59 62,-45 62,-20C62,-10 59,-2 55,6C35,-4 18,0 0,8C-7,-9 7,-23 0,-39Z" fill="#66CCF7"/>
+<path d="M-55,6C-36,-5 -18,0 0,8C18,0 35,-4 55,6C43,28 18,46 0,60C-18,46 -43,28 -55,6Z" fill="#ADE666"/>
+<ellipse cx="-34" cy="-34" rx="14" ry="10" transform="rotate(-35 -34 -34)" fill="#fff" opacity=".35"/>
+</g>
+</g>
+</svg>

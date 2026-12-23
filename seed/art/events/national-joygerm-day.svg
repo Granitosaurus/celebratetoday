@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="y" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFEC8A"/><stop offset=".6" stop-color="#FFD23F"/><stop offset="1" stop-color="#FFC52E"/></radialGradient>
+<radialGradient id="p" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE8EF"/><stop offset="1" stop-color="#FFB3C9"/></radialGradient>
+<radialGradient id="m" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E8FCF5"/><stop offset="1" stop-color="#9BE5CE"/></radialGradient>
+<path id="stub" d="M130-9H176V9H130Z"/>
+<g id="knob"><use href="#stub"/><circle cx="176" r="18"/></g>
+<g id="tiny"><path d="M28-6H54V6H28Z"/><circle cx="54" r="11.5"/></g>
+<clipPath id="mc"><path d="M128 312Q200 328 272 312C270 357 240 386 200 386S130 357 128 312Z"/></clipPath>
+<clipPath id="bc"><circle cx="200" cy="298" r="142"/></clipPath>
+</defs>
+<g id="baby-germ-top-stubs" fill="#FF8FB0" transform="translate(429 91)">
+<use href="#tiny"/><use href="#tiny" transform="rotate(60)"/><use href="#tiny" transform="rotate(120)"/><use href="#tiny" transform="rotate(180)"/><use href="#tiny" transform="rotate(240)"/><use href="#tiny" transform="rotate(300)"/>
+</g>
+<g id="baby-germ-top-body"><circle cx="429" cy="91" r="38" fill="url(#p)"/></g>
+<g id="baby-germ-top-face" fill="#4A2C2A"><circle cx="414" cy="80" r="7"/><circle cx="444" cy="80" r="7"/><path d="M412 100Q429 119 446 100" fill="none" stroke="#4A2C2A" stroke-width="11" stroke-linecap="round"/></g>
+<g id="baby-germ-bottom-stubs" fill="#63CDAE" transform="translate(433 433)">
+<use href="#tiny"/><use href="#tiny" transform="rotate(60)"/><use href="#tiny" transform="rotate(120)"/><use href="#tiny" transform="rotate(180)"/><use href="#tiny" transform="rotate(240)"/><use href="#tiny" transform="rotate(300)"/>
+</g>
+<g id="baby-germ-bottom-body"><circle cx="433" cy="433" r="38" fill="url(#m)"/></g>
+<g id="baby-germ-bottom-face" fill="#4A2C2A"><circle cx="418" cy="422" r="7"/><circle cx="448" cy="422" r="7"/><path d="M416 442Q433 461 450 442" fill="none" stroke="#4A2C2A" stroke-width="11" stroke-linecap="round"/></g>
+<g id="main-stubs" fill="#F5A623" transform="translate(200 298)">
+<use href="#knob" transform="rotate(22.5)"/><use href="#knob" transform="rotate(67.5)"/><use href="#knob" transform="rotate(112.5)"/><use href="#knob" transform="rotate(157.5)"/><use href="#knob" transform="rotate(202.5)"/><use href="#knob" transform="rotate(247.5)"/><use href="#knob" transform="rotate(292.5)"/><use href="#knob" transform="rotate(337.5)"/>
+</g>
+<g id="main-body"><circle cx="200" cy="298" r="142" fill="url(#y)"/></g>
+<g id="main-shading" clip-path="url(#bc)"><path d="M322 225C352 285 342 365 290 405C245 440 175 449 123 417C160 453 235 452 285 422C345 385 364 295 322 225Z" fill="#F5A623" opacity=".65"/><ellipse cx="128" cy="204" rx="34" ry="19" transform="rotate(-42 128 204)" fill="#FFF6BD" opacity=".8"/></g>
+<g id="main-cheeks" fill="#FF8A7A"><circle cx="107" cy="292" r="25"/><circle cx="293" cy="292" r="25"/></g>
+<g id="main-eyes"><g fill="#4A2C2A"><ellipse cx="154" cy="250" rx="22" ry="32"/><ellipse cx="246" cy="250" rx="22" ry="32"/></g><g fill="#fff"><circle cx="147" cy="237" r="10"/><circle cx="239" cy="237" r="10"/></g></g>
+<g id="main-mouth"><path d="M128 312Q200 328 272 312C270 357 240 386 200 386S130 357 128 312Z" fill="#4A2C2A"/></g>
+<g id="main-tongue"><g clip-path="url(#mc)"><ellipse cx="200" cy="386" rx="48" ry="33" fill="#F2617A"/></g></g>
+</svg>

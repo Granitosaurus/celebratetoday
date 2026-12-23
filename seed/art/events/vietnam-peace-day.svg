@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="dome" cx="0.32" cy="0.22" r="0.9"><stop offset="0" stop-color="#E1E89C"/><stop offset="0.55" stop-color="#B5C06A"/><stop offset="1" stop-color="#919C50"/></radialGradient>
+<linearGradient id="brim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3CD78"/><stop offset="1" stop-color="#8C964C"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F7B4CA"/><stop offset="0.6" stop-color="#F19CB7"/><stop offset="1" stop-color="#D95C8A"/></linearGradient>
+<linearGradient id="front" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFD3E0"/><stop offset="0.6" stop-color="#F6AAC3"/><stop offset="1" stop-color="#D95C8A"/></linearGradient>
+<radialGradient id="shine" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F6F8CC" stop-opacity="0.7"/><stop offset="1" stop-color="#F6F8CC" stop-opacity="0"/></radialGradient>
+<clipPath id="clip"><path d="M55 366C55 200 125 75 266 75S475 200 475 366Q265 380 55 366Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="helmet-inside-shadow"><path d="M40 378Q256 366 488 378Q470 402 420 404Q256 414 100 404Q55 400 40 378Z" fill="#46512F"/></g>
+<g id="helmet-dome"><path d="M55 366C55 200 125 75 266 75S475 200 475 366Q265 380 55 366Z" fill="url(#dome)"/></g>
+<g id="camouflage-dark" fill="#56633A" clip-path="url(#clip)">
+<path d="M122 162Q160 108 232 105Q220 138 198 147Q210 163 180 171Q150 172 122 162Z"/>
+<path d="M320 100Q377 118 398 178Q368 175 355 163Q346 184 332 164Q314 138 320 100Z"/>
+<path d="M370 262Q426 240 470 280Q442 286 434 300Q452 314 426 322Q390 312 370 262Z"/>
+<path d="M58 270Q100 220 160 232Q142 258 122 262Q134 288 106 292Q74 296 58 270Z"/>
+</g>
+<g id="camouflage-light" fill="#F1EDB0" clip-path="url(#clip)">
+<path d="M236 88Q292 88 320 140Q292 138 282 130Q276 154 260 136Q238 120 236 88Z"/>
+<path d="M76 220Q84 172 132 154Q134 184 120 196Q140 206 120 220Q100 232 76 220Z"/>
+<path d="M370 224Q394 184 448 192Q436 214 418 219Q430 242 405 243Q382 243 370 224Z"/>
+<path d="M300 195Q344 184 374 218Q350 220 344 232Q354 252 330 250Q307 234 300 195Z"/>
+</g>
+<g id="helmet-brim"><path d="M20 377Q30 362 62 354Q260 368 462 354Q482 362 492 377Q490 386 476 386Q260 396 40 388Q21 388 20 377Z" fill="url(#brim)"/></g>
+<g id="dome-highlight"><ellipse cx="178" cy="150" rx="85" ry="55" transform="rotate(-38 178 150)" fill="url(#shine)"/></g>
+<g id="elastic-band"><path d="M59 272Q265 290 471 272L474 305Q265 325 56 305Z" fill="#2F3626"/></g>
+<g id="lotus-back-petals" fill="url(#petal)" stroke="#C94F7E" stroke-width="4" stroke-linejoin="round">
+<g transform="translate(232 307) scale(0.77) translate(-223 -340)">
+<path d="M222 320C150 315 108 270 100 205C155 208 205 250 232 310Z"/>
+<path d="M232 320C290 315 338 270 346 205C291 208 243 250 214 310Z"/>
+<path d="M215 315C160 280 140 220 154 160C200 185 235 245 235 310Z"/>
+<path d="M231 315C286 280 306 220 292 160C246 185 211 245 211 310Z"/>
+<path d="M223 310C180 250 180 190 223 120C266 190 266 250 223 310Z"/>
+</g></g>
+<g id="lotus-centre"><g transform="translate(232 307) scale(0.77) translate(-223 -340)"><ellipse cx="223" cy="264" rx="48" ry="33" fill="#F2C230"/><g fill="#C98F12"><circle cx="202" cy="258" r="7"/><circle cx="223" cy="248" r="7"/><circle cx="244" cy="258" r="7"/></g></g></g>
+<g id="lotus-front-petals" fill="url(#front)" stroke="#C94F7E" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(232 307) scale(0.77) translate(-223 -340)">
+<path d="M220 340C160 348 112 318 92 265C142 255 199 285 220 340Z"/>
+<path d="M226 340C286 348 334 318 354 265C304 255 247 285 226 340Z"/>
+<path d="M224 345C180 340 150 300 152 240C198 255 228 295 224 345Z"/>
+<path d="M222 345C266 340 296 300 294 240C248 255 218 295 222 345Z"/>
+</g></g>
+<g id="band-front-overlap"><path d="M150 279.4Q232 282.6 314 280.6L314 313.8Q232 317.3 150 312.7Z" fill="#2F3626"/></g>
+</svg>

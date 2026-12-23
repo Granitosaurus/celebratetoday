@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0" stop-color="#a96d3f"/><stop offset="1" stop-color="#7d4a29"/></linearGradient>
+<radialGradient id="cg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#cc9260"/><stop offset="1" stop-color="#94592f"/></radialGradient>
+<radialGradient id="ag" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#8a5231"/><stop offset="1" stop-color="#52301c"/></radialGradient>
+<radialGradient id="jg"><stop offset="0" stop-color="#c98d58" stop-opacity=".8"/><stop offset="1" stop-color="#c98d58" stop-opacity="0"/></radialGradient>
+<mask id="outside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/>
+<g fill="none" stroke="#000" stroke-width="25" stroke-linecap="round" stroke-linejoin="round">
+<path id="mL" d="M236 182L140 166Q126 162 122 146L128 92L88 62L79 32M230 198L124 204Q110 202 104 192L74 132L42 118L32 82M230 218L128 244Q114 248 108 260L80 318L44 336L34 376M236 234L170 292Q161 300 159 312L147 385L116 429L110 470"/>
+<use xlink:href="#mL" transform="matrix(-1 0 0 1 512 0)"/></g></mask>
+</defs>
+<g id="back-legs" fill="none" stroke="url(#lg)" stroke-linecap="round" stroke-linejoin="round">
+<g id="bl">
+<path stroke-width="27" d="M230 218L128 244Q114 248 108 260L80 318M236 234L170 292Q161 300 159 312L147 385"/>
+<path stroke-width="23" d="M80 318L44 336M147 385L116 429"/>
+<path stroke-width="21" d="M44 336L34 376M116 429L110 470"/>
+</g>
+<use xlink:href="#bl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="front-legs" fill="none" stroke="url(#lg)" stroke-linecap="round" stroke-linejoin="round">
+<g id="fl">
+<path stroke-width="27" d="M236 182L140 166Q126 162 122 146L128 92M230 198L124 204Q110 202 104 192L74 132"/>
+<path stroke-width="23" d="M128 92L88 62M74 132L42 118"/>
+<path stroke-width="21" d="M88 62L79 32M42 118L32 82"/>
+</g>
+<use xlink:href="#fl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="leg-joints" fill="url(#jg)">
+<g id="jt"><circle cx="128" cy="157" r="15"/><circle cx="111" cy="197" r="15"/><circle cx="112" cy="254" r="15"/><circle cx="163" cy="299" r="15"/></g>
+<use xlink:href="#jt" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="leg-hairs" mask="url(#outside)" fill="none" stroke="#a8713f" stroke-linejoin="round">
+<g id="hl"><path stroke-width="43" stroke-dasharray="9 6" d="M210 178L140 166Q126 162 122 146L128 92L88 62L80 35M200 200L124 204Q110 202 104 192L74 132L42 118L33 85M201 225L128 244Q114 248 108 260L80 318L44 336L35 373M214 253L170 292Q161 300 159 312L147 385L116 429L111 467"/></g>
+<use xlink:href="#hl" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="pedipalps" fill="none" stroke-linejoin="round">
+<g id="pp"><path stroke="#a8713f" stroke-width="31" stroke-dasharray="7 6" d="M224 158L206 132L204 96L217 72"/><path stroke="#94592f" stroke-width="20" stroke-linecap="round" d="M238 180L206 132L204 96L217 72"/></g>
+<use xlink:href="#pp" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="spinnerets" fill="#6b3f25">
+<ellipse cx="244" cy="358" rx="7" ry="13" transform="rotate(18 244 358)"/><ellipse cx="268" cy="358" rx="7" ry="13" transform="rotate(-18 268 358)"/>
+</g>
+<g id="abdomen"><ellipse cx="256" cy="302" rx="45" ry="54" fill="url(#ag)"/></g>
+<g id="abdomen-hairs" fill="none" stroke="#a8713f">
+<ellipse cx="256" cy="302" rx="48" ry="57" stroke-width="15" stroke-dasharray="9 6"/>
+</g>
+<g id="chelicerae" fill="#3e2417">
+<ellipse cx="241" cy="157" rx="14" ry="25" transform="rotate(6 241 157)"/><ellipse cx="271" cy="157" rx="14" ry="25" transform="rotate(-6 271 157)"/>
+</g>
+<g id="carapace"><path fill="url(#cg)" d="M256 165C279 165 297 185 297 211C297 239 279 255 256 255C233 255 215 239 215 211C215 185 233 165 256 165Z"/></g>
+<g id="fovea"><path stroke="#1e120c" stroke-width="7" stroke-linecap="round" d="M249 221H263"/></g>
+<g id="eyes" fill="#1e120c"><ellipse cx="256" cy="179" rx="9" ry="6"/></g>
+</svg>

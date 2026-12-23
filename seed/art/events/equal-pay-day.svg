@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F23E4C"/><stop offset=".5" stop-color="#E42A39"/><stop offset="1" stop-color="#D3202F"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA6A6"/><stop offset=".55" stop-color="#FF7178"/><stop offset="1" stop-color="#F2525C"/></linearGradient>
+<linearGradient id="handle" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8202F"/><stop offset="1" stop-color="#85101C"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4BE"/><stop offset=".5" stop-color="#F6D36B"/><stop offset="1" stop-color="#E0AA3C"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEC9A"/><stop offset=".55" stop-color="#FFD64E"/><stop offset="1" stop-color="#EDB134"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C0"/><stop offset=".6" stop-color="#FFE16E"/><stop offset="1" stop-color="#F9C93C"/></linearGradient>
+<g id="coin"><path d="M0 0V26A48 12 0 0 0 96 26V0Z" fill="url(#edge)"/><path d="M0 17A48 12 0 0 0 96 17V26A48 12 0 0 1 0 26Z" fill="#96560A"/></g>
+</defs>
+<g id="ground-shadow"><ellipse cx="270" cy="478" rx="214" ry="12" fill="#7A2A20" opacity=".16"/></g>
+<g id="bag-handle"><path d="M174 196V132C174 8 338 8 338 132V196" fill="none" stroke="url(#handle)" stroke-width="34" stroke-linecap="round"/><path d="M169 128C170 68 201 37 241 35" fill="none" stroke="#D84450" stroke-width="9" stroke-linecap="round"/></g>
+<g id="bag-body"><path d="M106 170H406Q424 170 427 190L455 432Q459 466 424 466H88Q53 466 57 432L85 190Q88 170 106 170Z" fill="url(#body)"/></g>
+<g id="bag-shading">
+<path d="M58 424Q57 466 92 466H420Q456 466 454 424Q444 444 412 444H100Q68 444 58 424Z" fill="#9E1523"/>
+<path d="M82 214L78 284C100 322 150 327 200 327H312C362 327 412 322 434 284L430 214Z" fill="#9E1523"/>
+</g>
+<g id="bag-flap">
+<path d="M106 170H406Q424 170 427 190L435 260Q440 307 376 307H136Q72 307 77 260L85 190Q88 170 106 170Z" fill="url(#flap)"/>
+<path d="M112 184H139M208 184H300" stroke="#FFB0B0" stroke-width="10" stroke-linecap="round" fill="none"/>
+<g fill="#9E1523"><rect x="155" y="171" width="38" height="34" rx="10"/><rect x="319" y="171" width="38" height="34" rx="10"/></g>
+<g fill="url(#gold)"><circle cx="174" cy="192" r="10"/><circle cx="338" cy="192" r="10"/></g>
+</g>
+<g id="bag-clasp"><rect x="227" y="278" width="58" height="58" rx="19" fill="#8F101D"/><rect x="232" y="282" width="48" height="49" rx="15" fill="url(#gold)"/><rect x="246" y="295" width="20" height="23" rx="9" fill="#A96B17"/></g>
+<g id="coin-stack-tall">
+<use href="#coin" x="291" y="450"/><use href="#coin" x="291" y="424"/><use href="#coin" x="291" y="398"/><use href="#coin" x="291" y="372"/><use href="#coin" x="291" y="346"/><use href="#coin" x="291" y="320"/>
+<ellipse cx="339" cy="320" rx="48" ry="12" fill="url(#face)"/>
+</g>
+<g id="coin-stack-short">
+<use href="#coin" x="395" y="450"/><use href="#coin" x="395" y="424"/><use href="#coin" x="395" y="398"/><use href="#coin" x="395" y="372"/><use href="#coin" x="395" y="346"/>
+<ellipse cx="443" cy="346" rx="48" ry="12" fill="url(#face)"/>
+</g>
+<g id="coin-highlights" fill="none" stroke="#FFFBE0" stroke-width="5" stroke-linecap="round"><path d="M307 319Q317 311 343 312"/><path d="M411 345Q421 337 447 338"/></g>
+</svg>

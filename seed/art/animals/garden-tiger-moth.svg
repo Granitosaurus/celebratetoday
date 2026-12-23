@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8713F"/><stop offset="1" stop-color="#8E4E2A"/></linearGradient>
+<linearGradient id="hw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A42"/><stop offset="1" stop-color="#F8682A"/></linearGradient>
+<linearGradient id="ab2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8E48"/><stop offset="1" stop-color="#DC5022"/></linearGradient>
+<radialGradient id="th" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#5C3420"/><stop offset="1" stop-color="#2E170D"/></radialGradient>
+<clipPath id="fc"><path id="fwp" d="M240 178C205 135 120 80 52 74C24 72 18 92 28 118C45 165 75 230 112 253C145 270 205 250 244 226Z"/></clipPath>
+</defs>
+<g id="hindwings">
+<path id="hwp" d="M244 244C200 233 122 240 92 280C64 322 80 390 126 418C170 440 218 412 234 374C248 340 252 288 244 244Z" fill="url(#hw)"/>
+<use xlink:href="#hwp" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="hindwing-spots" fill="#1B2547">
+<g id="sp"><ellipse cx="127" cy="307" rx="22" ry="20"/><ellipse cx="128" cy="374" rx="28" ry="25" transform="rotate(30 128 374)"/><ellipse cx="191" cy="395" rx="21" ry="19"/><ellipse cx="189" cy="324" rx="24" ry="26" transform="rotate(25 189 324)"/></g>
+<use xlink:href="#sp" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewings" transform="translate(0 17)">
+<use xlink:href="#fwp" fill="url(#fw)"/>
+<use xlink:href="#fwp" fill="url(#fw)" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewing-bands" transform="translate(0 17)">
+<g id="bd"><g clip-path="url(#fc)" fill="none" stroke="#FCF1D8" stroke-linejoin="round" stroke-linecap="round">
+<path stroke-width="17" d="M30 72C55 110 90 112 105 140C118 170 90 195 80 215"/>
+<path stroke-width="18" d="M105 140C140 145 150 185 185 195C210 202 225 195 250 190"/>
+<path stroke-width="17" d="M140 90C135 115 118 125 105 140"/>
+<path stroke-width="19" d="M185 195C165 215 150 235 150 270"/>
+<path stroke-width="16" d="M185 195C190 170 180 150 200 125"/>
+<path stroke-width="15" d="M20 140C45 140 65 165 90 195C110 225 140 220 165 218"/>
+</g></g>
+<use xlink:href="#bd" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="abdomen">
+<path d="M223 250C219 300 222 360 238 394Q256 424 274 394C290 360 293 300 289 250Z" fill="url(#ab2)"/>
+</g>
+<g id="abdomen-bars" stroke="#2A1A28" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M239 299Q256 304 273 299M239 324Q256 329 273 324M241 349Q256 354 271 349M245 374Q256 378 267 374"/>
+</g>
+<g id="antennae" fill="#F6DCA8" stroke="#8C5E34" stroke-width="4" stroke-linejoin="round">
+<path id="an" d="M238 162C222 122 190 88 140 70C182 68 236 104 257 154Z"/>
+<use xlink:href="#an" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="head">
+<ellipse cx="256" cy="170" rx="29" ry="26" fill="url(#th)"/>
+<circle cx="231" cy="167" r="11" fill="#1c100c"/><circle cx="281" cy="167" r="11" fill="#1c100c"/>
+<circle cx="228" cy="163" r="3.5" fill="#fff"/><circle cx="278" cy="163" r="3.5" fill="#fff"/>
+</g>
+<g id="thorax">
+<path d="M256 185C278 182 298 195 302 212L296 221L304 231L296 242L298 253L286 262L283 273L271 273L264 283L256 278L248 283L241 273L229 273L226 262L214 253L216 242L208 231L216 221L210 212C214 195 234 182 256 185Z" fill="url(#th)" stroke="url(#th)" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="collar">
+<path d="M226 196Q256 181 286 196" fill="none" stroke="#FF5648" stroke-width="16" stroke-linecap="round"/>
+</g>
+</svg>

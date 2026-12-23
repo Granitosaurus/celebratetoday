@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#86CBFA"/><stop offset="0.5" stop-color="#55A8E8"/><stop offset="1" stop-color="#3A86C8"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6ECFA"/><stop offset="1" stop-color="#9CCBEF"/></linearGradient>
+<radialGradient id="milkfill" cx="0.42" cy="0.45" r="0.6"><stop offset="0.6" stop-color="#FFFDF5"/><stop offset="1" stop-color="#EEE8D8"/></radialGradient>
+<radialGradient id="gold" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE08C"/><stop offset="0.6" stop-color="#F6BC4C"/><stop offset="1" stop-color="#E29E36"/></radialGradient>
+<radialGradient id="red" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F5606A"/><stop offset="1" stop-color="#C4202F"/></radialGradient>
+<radialGradient id="blue" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#5A6BBC"/><stop offset="1" stop-color="#2B3672"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3CCD8"/><stop offset="1" stop-color="#69778A"/></linearGradient>
+<g id="o">
+<ellipse cy="8" rx="34" ry="25" fill="#9C5C14"/>
+<ellipse rx="34" ry="25" fill="url(#gold)"/>
+<ellipse rx="13" ry="10" fill="#9C5C14"/>
+<ellipse cy="3" rx="11" ry="7.5" fill="#FFFDF5"/>
+</g>
+<g id="berry">
+<circle r="23" fill="url(#blue)"/>
+<circle cx="-8" cy="-9" r="6" fill="#A9B8EC"/>
+</g>
+<g id="half">
+<path d="M0 46C-14 44-37 10-36-12C-35-32-18-36 0-34C18-36 35-32 36-12C37 10 14 44 0 46Z" fill="url(#red)"/>
+<path d="M0 32C-8 29-23 7-22-9C-21-21-10-23 0-22C10-23 21-21 22-9C23 7 8 29 0 32Z" fill="#F89AA0"/>
+<ellipse cy="-1" rx="8" ry="16" fill="#FFE4DF"/>
+<path d="M0-27L-24-33L-12-39L-15-50L-2-43L5-53L9-41L24-42L15-33Z" fill="#4E9A3A" stroke="#4E9A3A" stroke-width="4" stroke-linejoin="round"/>
+</g>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-foot"><path d="M154 394H318L322 418C300 436 172 436 150 418Z" fill="#347BBB"/></g>
+<g id="bowl-body"><path d="M26 272C30 350 82 406 160 414C200 422 272 422 312 414C390 406 442 350 446 272Z" fill="url(#body)"/></g>
+<g id="bowl-highlight"><path d="M52 334C66 362 94 386 130 397" fill="none" stroke="#A8DAFF" stroke-width="16" stroke-linecap="round"/></g>
+<g id="bowl-rim"><ellipse cx="236" cy="272" rx="210" ry="72" fill="url(#rim)"/><ellipse cx="236" cy="273" rx="191" ry="60" fill="#73ACDA"/></g>
+<g id="milk"><ellipse cx="236" cy="278" rx="188" ry="55" fill="url(#milkfill)"/></g>
+<g id="spoon">
+<ellipse cx="368" cy="281" rx="37" ry="12" fill="#D5D8D6"/>
+<path d="M346 279C340 262 357 246 372 232L464 90C475 73 501 83 496 104C495 109 492 113 489 118L396 252C391 270 385 283 368 285C358 287 349 285 346 279Z" fill="url(#metal)"/>
+<path d="M380 236L473 97" fill="none" stroke="#EDF1F6" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="cereal-back">
+<use xlink:href="#o" transform="translate(124 248) rotate(-14)"/>
+<use xlink:href="#o" transform="translate(184 213) rotate(10)"/>
+<use xlink:href="#o" transform="translate(252 193) rotate(-8)"/>
+<use xlink:href="#o" transform="translate(315 228) rotate(16)"/>
+</g>
+<g id="cereal-front">
+<use xlink:href="#o" transform="translate(90 284) rotate(12)"/>
+<use xlink:href="#o" transform="translate(158 292) rotate(-10)"/>
+<use xlink:href="#o" transform="translate(228 251) rotate(8)"/>
+<use xlink:href="#o" transform="translate(228 309) rotate(-6)"/>
+<use xlink:href="#o" transform="translate(297 293) rotate(14)"/>
+<use xlink:href="#o" transform="translate(366 309) rotate(-16)"/>
+</g>
+<g id="strawberries">
+<use xlink:href="#half" transform="translate(167 244) rotate(-24)"/>
+<use xlink:href="#half" transform="translate(278 232) rotate(20)"/>
+</g>
+<g id="blueberries">
+<use xlink:href="#berry" transform="translate(222 204)"/>
+<use xlink:href="#berry" transform="translate(116 280)"/>
+<use xlink:href="#berry" transform="translate(339 267)"/>
+</g>
+</svg>

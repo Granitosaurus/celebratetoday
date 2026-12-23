@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F0E7D4"/><stop offset=".5" stop-color="#E3D8C3"/><stop offset="1" stop-color="#D3C4A6"/>
+  </linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FCF8EE"/><stop offset="1" stop-color="#F0E7D5"/>
+  </linearGradient>
+  <linearGradient id="brick" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8845C"/><stop offset="1" stop-color="#CC6042"/>
+  </linearGradient>
+  <linearGradient id="mortar" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E2DFDA"/><stop offset="1" stop-color="#CBC7C0"/>
+  </linearGradient>
+  <linearGradient id="blade" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C0D9EA"/><stop offset="1" stop-color="#87A3B8"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C98446"/><stop offset=".5" stop-color="#A06232"/><stop offset="1" stop-color="#7A4A28"/>
+  </linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="bricks">
+  <rect x="44" y="356" width="424" height="84" fill="#DEDBD5"/>
+  <g fill="url(#brick)">
+    <rect x="40" y="358" width="136" height="37" rx="5"/>
+    <rect x="188" y="358" width="136" height="37" rx="5"/>
+    <rect x="336" y="358" width="136" height="37" rx="5"/>
+    <rect x="40" y="408" width="62" height="37" rx="5"/>
+    <rect x="114" y="408" width="136" height="37" rx="5"/>
+    <rect x="262" y="408" width="136" height="37" rx="5"/>
+    <rect x="410" y="408" width="62" height="37" rx="5"/>
+  </g>
+</g>
+<g id="mortar">
+  <path fill="url(#mortar)" d="M66 332 C110 326 150 336 200 331 S300 327 350 333 S420 327 446 333 C460 338 462 352 450 358 C438 361 432 358 420 361 C408 364 408 374 397 373 C387 372 390 361 376 360 C340 357 320 366 284 362 S230 358 200 362 C186 364 184 377 172 376 C161 375 165 362 150 361 C120 358 100 366 72 361 C54 358 50 337 66 332 Z"/>
+  <path fill="#B3ADA3" d="M76 334 H436 V343 C380 347 330 340 270 344 S150 341 76 345 Z"/>
+</g>
+<g id="stone-front">
+  <rect x="76" y="96" width="360" height="240" rx="5" fill="url(#front)"/>
+</g>
+<g id="stone-top">
+  <path fill="url(#top)" d="M91 68 H421 Q425 68 427 71 L436 93 Q437 97 432 97 H80 Q75 97 76 93 L85 71 Q87 68 91 68 Z"/>
+</g>
+<g id="carved-wreath">
+  <defs>
+    <g id="branch">
+      <path fill="none" stroke-width="10" stroke-linecap="round" d="M222 265 L216 266 A50 50 0 0 1 191 173"/>
+      <g stroke="none">
+        <path transform="rotate(24 216 216)" d="M220 265 Q209 293 180 282 Q191 255 220 265 Z"/>
+        <path transform="rotate(70 216 216)" d="M220 265 Q209 293 180 282 Q191 255 220 265 Z"/>
+        <path transform="rotate(116 216 216)" d="M220 265 Q209 293 180 282 Q191 255 220 265 Z"/>
+        <path transform="rotate(46 216 216)" d="M220 267 Q196 265 190 237 Q218 239 220 267 Z"/>
+        <path transform="rotate(92 216 216)" d="M220 267 Q196 265 190 237 Q218 239 220 267 Z"/>
+        <path transform="rotate(128 216 216)" d="M222 266 Q203 283 181 266 Q202 249 222 266 Z"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(3 4)" fill="#FBF6EA" stroke="#FBF6EA">
+    <use href="#branch"/><use href="#branch" transform="matrix(-1 0 0 1 432 0)"/>
+  </g>
+  <g fill="#A8977A" stroke="#A8977A">
+    <use href="#branch"/><use href="#branch" transform="matrix(-1 0 0 1 432 0)"/>
+  </g>
+</g>
+<g id="trowel-blade">
+  <g transform="translate(318 392) rotate(-50)">
+    <path fill="url(#blade)" d="M0 0 L112 -41 Q121 -43 121 -34 V34 Q121 43 112 41 Z"/>
+    <path fill="#E2EFF7" d="M16 -2 L109 -35 V-4 Z"/>
+  </g>
+</g>
+<g id="trowel-neck">
+  <g transform="translate(318 392) rotate(-50)" fill="none" stroke="#647C8E" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="18" d="M88 0 H124 Q134 0 137 -10 L139 -17 Q142 -26 153 -26 H162"/>
+  </g>
+</g>
+<g id="trowel-handle">
+  <g transform="translate(318 392) rotate(-50)">
+    <rect x="154" y="-46" width="88" height="40" rx="18" fill="url(#wood)"/>
+    <rect x="154" y="-44" width="15" height="36" rx="5" fill="#647C8E"/>
+  </g>
+</g>
+</svg>

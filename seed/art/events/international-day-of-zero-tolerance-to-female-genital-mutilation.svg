@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DAEA"/><stop offset="1" stop-color="#A9BED4"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F8"/><stop offset="1" stop-color="#D5DFE7"/></linearGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="172" y1="82" x2="340" y2="422"><stop offset="0" stop-color="#C27AEA"/><stop offset="1" stop-color="#A24FD6"/></linearGradient>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="0" y1="170" x2="0" y2="330"><stop offset="0" stop-color="#B566E2"/><stop offset="1" stop-color="#6E3098"/></linearGradient>
+</defs>
+<g id="blade-left" transform="translate(128 256) rotate(8)">
+<path d="M-70,-104 L100,-104 L87,-68 L107,-44 L94,-19 L106,19 L90,48 L110,74 L98,104 L-70,104 L-70,74 L-100,74 L-100,-74 L-70,-74 Z" fill="url(#steel)" stroke="#5C6975" stroke-width="9" stroke-linejoin="round"/>
+</g>
+<g id="blade-left-edges" transform="translate(128 256) rotate(8)" fill="url(#edge)">
+<path d="M-66,-100 L96,-100 L87,-72 L-66,-72 Z"/>
+<path d="M-66,72 L106,72 L96,100 L-66,100 Z"/>
+</g>
+<g id="blade-left-slot" transform="translate(128 256) rotate(8)">
+<path d="M94,-21 L107,21 L-52,21 C-80,21 -80,-21 -52,-21 Z" fill="#4C5864"/>
+</g>
+<g id="blade-right" transform="translate(384 256) rotate(-8)">
+<path d="M70,-104 L-100,-104 L-113,-68 L-93,-44 L-106,-19 L-94,19 L-110,48 L-90,74 L-102,104 L70,104 L70,74 L100,74 L100,-74 L70,-74 Z" fill="url(#steel)" stroke="#5C6975" stroke-width="9" stroke-linejoin="round"/>
+</g>
+<g id="blade-right-edges" transform="translate(384 256) rotate(-8)" fill="url(#edge)">
+<path d="M66,-100 L-99,-100 L-108,-72 L66,-72 Z"/>
+<path d="M66,72 L-91,72 L-99,100 L66,100 Z"/>
+</g>
+<g id="blade-right-slot" transform="translate(384 256) rotate(-8)">
+<path d="M-107,-21 L-94,21 L52,21 C80,21 80,-21 52,-21 Z" fill="#4C5864"/>
+</g>
+<g id="break-lines" fill="none" stroke="#4C5864" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+<path transform="translate(128 256) rotate(8)" d="M100,-104 L87,-68 L107,-44 L94,-19 M106,19 L90,48 L110,74 L98,104"/>
+<path transform="translate(384 256) rotate(-8)" d="M-100,-104 L-113,-68 L-93,-44 L-106,-19 M-94,19 L-110,48 L-90,74 L-102,104"/>
+</g>
+<g id="ribbon-back" fill="url(#back)" transform="translate(256 252) scale(0.96) translate(-256 -252)">
+<path d="M340,170 C340,232 304,278 272,318 L214,422 L200,396 L174,396 L240,292 C270,250 300,215 300,170 Z"/>
+</g>
+<g id="ribbon-front" fill="url(#front)" transform="translate(256 252) scale(0.96) translate(-256 -252)">
+<path d="M172,173 C172,118 208,82 256,82 C304,82 340,118 340,173 L300,173 C300,142 282,122 256,122 C230,122 212,142 212,173 Z"/>
+<path d="M172,170 C172,232 208,278 240,318 L298,422 L312,396 L338,396 L272,292 C242,250 212,215 212,170 Z"/>
+</g>
+<g id="ribbon-highlight" transform="translate(256 252) scale(0.96) translate(-256 -252)" fill="none" stroke="#E0BCF5" stroke-width="12" stroke-linecap="round">
+<path d="M187,166 C189,126 217,99 254,97"/>
+<path d="M188,192 C196,230 222,262 247,294"/>
+</g>
+</svg>

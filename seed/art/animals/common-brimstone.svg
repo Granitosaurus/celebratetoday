@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="fw" gradientUnits="userSpaceOnUse" x1="170" y1="60" x2="330" y2="220">
+      <stop offset="0" stop-color="#FBF27A"/>
+      <stop offset="0.5" stop-color="#EDE045"/>
+      <stop offset="1" stop-color="#CDBB2A"/>
+    </linearGradient>
+    <linearGradient id="hw" gradientUnits="userSpaceOnUse" x1="250" y1="160" x2="420" y2="390">
+      <stop offset="0" stop-color="#F3F5A6"/>
+      <stop offset="0.55" stop-color="#E6E985"/>
+      <stop offset="1" stop-color="#D3D865"/>
+    </linearGradient>
+    <linearGradient id="fur" gradientUnits="userSpaceOnUse" x1="140" y1="300" x2="160" y2="375">
+      <stop offset="0" stop-color="#E3DFBC"/>
+      <stop offset="0.5" stop-color="#C2BA8A"/>
+      <stop offset="1" stop-color="#8F8757"/>
+    </linearGradient>
+    <linearGradient id="abd" gradientUnits="userSpaceOnUse" x1="222" y1="332" x2="208" y2="380">
+      <stop offset="0" stop-color="#B9B07C"/>
+      <stop offset="1" stop-color="#837B4C"/>
+    </linearGradient>
+    <linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="260" y1="400" x2="330" y2="492">
+      <stop offset="0" stop-color="#62A855"/>
+      <stop offset="1" stop-color="#34713A"/>
+    </linearGradient>
+    <linearGradient id="leaf2" gradientUnits="userSpaceOnUse" x1="50" y1="420" x2="110" y2="492">
+      <stop offset="0" stop-color="#62A855"/>
+      <stop offset="1" stop-color="#34713A"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#C8743A"/>
+      <stop offset="1" stop-color="#9C4C1C"/>
+    </radialGradient>
+  </defs>
+
+  <g id="stem">
+    <path d="M30 404C110 412 210 425 300 482" fill="none" stroke="#3F7D3A" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  <g id="leaves">
+    <path d="M222 440C270 396 390 392 470 436C410 496 290 506 222 440Z" fill="url(#leaf)"/>
+    <path d="M234 441C300 436 370 434 440 437" fill="none" stroke="#93CB7C" stroke-width="8" stroke-linecap="round"/>
+    <path d="M134 418C90 416 40 440 28 488C80 498 128 470 134 418Z" fill="url(#leaf2)"/>
+    <path d="M122 428C98 446 74 462 50 474" fill="none" stroke="#93CB7C" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <g id="forewing">
+    <path d="M150 335C128 255 138 165 208 92C258 42 338 6 406 54C382 58 366 72 366 94C367 130 388 160 404 200L300 300Z" fill="url(#fw)"/>
+  </g>
+  <g id="forewing-veins" fill="none" stroke="#B0AC32" stroke-width="12" stroke-linecap="round">
+    <path d="M162 300C150 195 205 100 345 56"/>
+    <path d="M164 290C182 230 240 150 350 116"/>
+  </g>
+  <g id="forewing-spot">
+    <circle cx="252" cy="135" r="14" fill="url(#spot)"/>
+  </g>
+
+  <g id="hindwing">
+    <path d="M156 332C184 236 272 150 358 148C418 148 446 190 454 236C458 260 468 278 490 291C468 297 456 308 446 326C428 366 388 390 338 388C276 388 206 372 156 332Z" fill="url(#hw)"/>
+  </g>
+  <g id="hindwing-veins" fill="none" stroke="#AEB647" stroke-width="12" stroke-linecap="round">
+    <path d="M178 322C230 262 310 205 406 182"/>
+    <path d="M178 322C270 298 370 290 468 291"/>
+    <path d="M352 292C388 280 418 258 438 230"/>
+    <path d="M236 309C300 318 350 336 404 356"/>
+  </g>
+  <g id="hindwing-spot">
+    <circle cx="326" cy="254" r="15" fill="url(#spot)"/>
+  </g>
+
+  <g id="legs" fill="none" stroke="#B5566A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M130 350L104 380L98 409"/>
+    <path d="M148 355L138 386L146 417"/>
+    <path d="M168 352L184 390L194 430"/>
+  </g>
+  <g id="abdomen">
+    <path d="M150 312C196 322 244 344 266 368C270 376 264 381 254 381C214 382 172 374 146 360Z" fill="url(#abd)"/>
+  </g>
+  <g id="thorax">
+    <ellipse cx="148" cy="333" rx="39" ry="32" transform="rotate(14 148 333)" fill="url(#fur)"/>
+  </g>
+  <g id="head">
+    <circle cx="105" cy="321" r="26" fill="url(#fur)"/>
+  </g>
+  <g id="eye">
+    <circle cx="98" cy="319" r="13" fill="#33331F"/>
+    <circle cx="94" cy="314" r="4" fill="#F1F0D8"/>
+  </g>
+  <g id="antennae" fill="#B5566A">
+    <path d="M97 303C95 282 90 262 84 246C79 232 60 236 64 251C71 268 79 286 86 306Z"/>
+    <path d="M88 303C72 290 54 281 38 276C24 273 19 291 32 295C50 299 66 306 80 315Z"/>
+  </g>
+</svg>

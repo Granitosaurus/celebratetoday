@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF3"/><stop offset="1" stop-color="#F8EDD4"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9CDB4"/><stop offset="1" stop-color="#B5A483"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC5258"/><stop offset="1" stop-color="#C62F36"/></linearGradient>
+<linearGradient id="sn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC94A"/><stop offset="1" stop-color="#FB9E14"/></linearGradient>
+<linearGradient id="ht" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4C90E0"/><stop offset="1" stop-color="#2258A6"/></linearGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4DC"/><stop offset=".35" stop-color="#E4D8BE"/><stop offset="1" stop-color="#AD9A75"/></linearGradient>
+<radialGradient id="pm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFEC9A"/><stop offset="1" stop-color="#F5BE24"/></radialGradient>
+<clipPath id="cone"><path d="M-55 0 L0 -143 L55 0 Q0 24 -55 0Z"/></clipPath>
+</defs>
+<g id="calendar-back-pages">
+<rect x="142" y="192" width="276" height="300" rx="22" fill="url(#bk)"/>
+</g>
+<g id="calendar-page">
+<path d="M134 204 Q134 182 156 182 H384 Q406 182 406 204 V408 L334 480 H156 Q134 480 134 458 Z" fill="url(#pg)"/>
+</g>
+<g id="sun-rays" stroke="url(#sn)" stroke-width="20" stroke-linecap="round">
+<g stroke="#FFA91F" fill="none">
+<path d="M270 306V276"/><path d="M225 319L209 293"/><path d="M315 319L331 293"/><path d="M194 355L167 342"/><path d="M346 355L373 342"/>
+</g>
+</g>
+<g id="sun">
+<path d="M202 390 A68 68 0 0 1 338 390 Z" fill="url(#sn)"/>
+</g>
+<g id="horizon">
+<rect x="160" y="388" width="220" height="17" rx="8.5" fill="#C87A1C"/>
+</g>
+<g id="page-curl">
+<path d="M334 480 C366 468 396 440 406 408 V458 Q406 480 384 480 Z" fill="#8F7D5C"/>
+<path d="M334 480 C350 462 350 436 340 414 C362 424 386 422 406 408 C402 442 374 476 334 480Z" fill="url(#cl)" stroke="#9C8760" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g id="header-band">
+<path d="M134 244 V204 Q134 182 156 182 H384 Q406 182 406 204 V244 Z" fill="url(#hd)"/>
+</g>
+<g id="binding-rings">
+<g fill="#8E2026"><ellipse cx="270" cy="208" rx="17" ry="10"/><ellipse cx="358" cy="208" rx="17" ry="10"/></g>
+<g fill="none" stroke="#5B6475" stroke-width="17" stroke-linecap="round">
+<path d="M259 208V170a11 11 0 0 1 22 0V192"/><path d="M347 208V170a11 11 0 0 1 22 0V192"/>
+</g>
+</g>
+<g id="hat-cone" transform="translate(174 190) rotate(-20)">
+<path d="M-55 0 L0 -143 L55 0 Q0 24 -55 0Z" fill="url(#ht)"/>
+</g>
+<g id="hat-stripes" transform="translate(174 190) rotate(-20)">
+<g clip-path="url(#cone)" stroke="#FFD95A" stroke-width="17" fill="none">
+<path d="M-70 -2 L60 -50"/><path d="M-60 -46 L50 -87"/><path d="M-40 -90 L40 -120"/>
+</g>
+</g>
+<g id="hat-pompom">
+<circle cx="124" cy="53" r="28" fill="url(#pm)"/>
+</g>
+</svg>

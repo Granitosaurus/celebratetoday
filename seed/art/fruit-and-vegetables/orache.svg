@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5E266"/><stop offset="1" stop-color="#8AC443"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9D474"/><stop offset="1" stop-color="#7E9F42"/></linearGradient>
+<linearGradient id="yg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8EDAA"/><stop offset="1" stop-color="#AFD277"/></linearGradient>
+<path id="blade" d="M24 0C14-16 8-40 4-60Q0-92 18-87C32-78 33-60 52-59C100-53 152-32 193-12Q210 0 193 12C152 32 100 53 52 59C33 60 32 78 18 87Q0 92 4 60C8 40 14 16 24 0Z"/>
+<path id="half" d="M24 0C80 5 150 3 203 1Q203 8 193 12C152 32 100 53 52 59C33 60 32 78 18 87Q0 92 4 60C8 40 14 16 24 0Z"/>
+</defs>
+<g id="stem">
+<path d="M246 494C245 380 249 230 251 105Q256 96 261 105C263 230 267 380 266 494Q256 499 246 494Z" fill="url(#st)"/>
+</g>
+<g id="leaf-stalks" fill="none" stroke="#9DBB62" stroke-linecap="round">
+<path d="M256 436Q284 398 326 393M256 436Q228 398 186 393" stroke-width="15"/>
+<path d="M256 294Q275 262 309 262M256 294Q237 262 203 262" stroke-width="12"/>
+<path d="M256 186Q266 164 289 161M256 186Q246 164 223 161" stroke-width="9"/>
+</g>
+<g id="lower-leaves" fill="url(#lf)">
+<use xlink:href="#blade" transform="translate(302 402) rotate(-22) scale(.98)"/>
+<use xlink:href="#blade" transform="translate(210 402) scale(-1 1) rotate(-22) scale(.98)"/>
+</g>
+<g id="middle-leaves" fill="url(#lf)">
+<use xlink:href="#blade" transform="translate(295 270) rotate(-30) scale(.69)"/>
+<use xlink:href="#blade" transform="translate(217 270) scale(-1 1) rotate(-30) scale(.69)"/>
+</g>
+<g id="upper-leaves" fill="url(#lf)">
+<use xlink:href="#blade" transform="translate(280 167) rotate(-38) scale(.36)"/>
+<use xlink:href="#blade" transform="translate(232 167) scale(-1 1) rotate(-38) scale(.36)"/>
+</g>
+<g id="leaf-shading" fill="#5C8A3A" opacity=".42">
+<use xlink:href="#half" transform="translate(302 402) rotate(-22) scale(.98)"/>
+<use xlink:href="#half" transform="translate(210 402) scale(-1 1) rotate(-22) scale(.98)"/>
+<use xlink:href="#half" transform="translate(295 270) rotate(-30) scale(.69)"/>
+<use xlink:href="#half" transform="translate(217 270) scale(-1 1) rotate(-30) scale(.69)"/>
+<use xlink:href="#half" transform="translate(280 167) rotate(-38) scale(.36)"/>
+<use xlink:href="#half" transform="translate(232 167) scale(-1 1) rotate(-38) scale(.36)"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#F0F7CF" stroke-linecap="round">
+<g transform="translate(302 402) rotate(-22) scale(.98)"><path d="M24 0H172" stroke-width="13"/><path d="M48 0Q62-20 74-37M48 0Q62 20 74 37M100 0Q114-13 128-22M100 0Q114 13 128 22" stroke-width="11"/></g>
+<g transform="translate(210 402) scale(-1 1) rotate(-22) scale(.98)"><path d="M24 0H172" stroke-width="13"/><path d="M48 0Q62-20 74-37M48 0Q62 20 74 37M100 0Q114-13 128-22M100 0Q114 13 128 22" stroke-width="11"/></g>
+<g transform="translate(295 270) rotate(-30)"><path d="M16 0H118" stroke-width="10"/><path d="M33 0Q43-14 51-25M33 0Q43 14 51 25M69 0Q79-9 89-15M69 0Q79 9 89 15" stroke-width="8"/></g>
+<g transform="translate(217 270) scale(-1 1) rotate(-30)"><path d="M16 0H118" stroke-width="10"/><path d="M33 0Q43-14 51-25M33 0Q43 14 51 25M69 0Q79-9 89-15M69 0Q79 9 89 15" stroke-width="8"/></g>
+<g transform="translate(280 167) rotate(-38)" stroke-width="5"><path d="M8 0H60" stroke-width="7"/><path d="M19 0L28-12M19 0L28 12M37 0L47-7M37 0L47 7"/></g>
+<g transform="translate(232 167) scale(-1 1) rotate(-38)" stroke-width="5"><path d="M8 0H60" stroke-width="7"/><path d="M19 0L28-12M19 0L28 12M37 0L47-7M37 0L47 7"/></g>
+</g>
+<g id="tip-cluster" fill="url(#yg)" stroke="#7FA552" stroke-width="4" stroke-linejoin="round">
+<path d="M254 123C226 121 207 102 203 74C231 75 252 94 254 123Z"/>
+<path d="M258 123C286 121 305 102 309 74C281 75 260 94 258 123Z"/>
+<path d="M256 121C231 95 235 60 256 30C277 60 281 95 256 121Z"/>
+</g>
+<g id="mealy-bloom" fill="#F1F5E6">
+<circle cx="256" cy="55" r="8"/><circle cx="248" cy="78" r="7"/><circle cx="263" cy="92" r="8"/><circle cx="222" cy="86" r="8"/><circle cx="237" cy="102" r="6"/><circle cx="290" cy="86" r="8"/><circle cx="275" cy="102" r="6"/>
+</g>
+</svg>

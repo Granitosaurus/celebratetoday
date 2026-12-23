@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sea" gradientUnits="userSpaceOnUse" x1="100" y1="90" x2="420" y2="430"><stop offset="0" stop-color="#55A6E4"/><stop offset="1" stop-color="#3079BA"/></linearGradient>
+<linearGradient id="lav" gradientUnits="userSpaceOnUse" x1="150" y1="30" x2="370" y2="490"><stop offset="0" stop-color="#DABFF8"/><stop offset=".5" stop-color="#C6A2EE"/><stop offset="1" stop-color="#B38CE0"/></linearGradient>
+<clipPath id="globe"><circle cx="256" cy="256" r="214"/></clipPath>
+<clipPath id="cutL"><path d="M0 0H512V512H206L0 353Z"/></clipPath>
+<clipPath id="cutR"><path d="M0 0H512V353L306 512H0Z"/></clipPath>
+<path id="loop" d="M256 303C216 246 178 192 178 130C178 80 212 44 256 44C300 44 334 80 334 130C334 192 296 246 256 303"/>
+<path id="under" d="M256 303C220 354 184 415 140 510"/>
+<path id="over" d="M256 303C292 354 328 415 372 510"/>
+</defs>
+<g id="globe-ocean"><circle cx="256" cy="256" r="214" fill="url(#sea)"/></g>
+<g id="globe-shade" clip-path="url(#globe)">
+<path d="M420 119C450 160 470 206 470 256C470 374 374 470 256 470C206 470 160 453 123 424C155 440 192 448 230 448C355 448 448 350 448 232C448 191 438 152 420 119Z" fill="#2B6CA8"/>
+<g fill="none" stroke="#1F5C96" stroke-width="66" stroke-linejoin="round" opacity=".75" transform="translate(5 7)"><use xlink:href="#loop"/><g clip-path="url(#cutL)"><use xlink:href="#under"/></g><g clip-path="url(#cutR)"><use xlink:href="#over"/></g></g>
+</g>
+<g id="globe-land" fill="#83D477" clip-path="url(#globe)">
+<path d="M70 135C95 100 130 85 157 92C170 105 150 122 153 143C156 165 132 170 130 190C128 212 155 222 145 248C135 272 108 260 102 290C95 318 70 320 50 300C35 260 40 180 70 135Z"/>
+<path d="M365 105C395 100 430 130 452 170C465 195 480 250 465 290C445 300 436 275 418 280C412 305 420 345 392 370C368 375 358 345 362 320C366 295 345 285 350 260C356 235 385 245 388 220C391 198 360 195 355 170C350 145 345 112 365 105Z"/>
+<path d="M226 120C248 105 280 112 290 132C296 150 275 155 280 175C285 197 268 215 254 205C240 195 250 175 232 165C214 155 210 132 226 120Z"/>
+</g>
+<g id="ribbon-loop-inner" fill="none">
+<use xlink:href="#loop" stroke="url(#lav)" stroke-width="50" stroke-linejoin="round"/>
+<path d="M256 272C224 225 195 180 195 132C195 90 222 61 256 61C290 61 317 90 317 132C317 180 288 225 256 272" stroke="#8A63BF" stroke-width="20" stroke-linejoin="round"/>
+</g>
+<g id="ribbon-tail-under" clip-path="url(#cutL)" fill="none"><use xlink:href="#under" stroke="url(#lav)" stroke-width="50"/></g>
+<g id="ribbon-tail-over" fill="none">
+<path d="M225 301L260 351L244 361L213 317Z" fill="#8A63BF"/>
+<g clip-path="url(#cutR)"><use xlink:href="#over" stroke="url(#lav)" stroke-width="50"/></g>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#EBDDFC" stroke-width="12" stroke-linecap="round">
+<path d="M165 133C164 92 188 56 225 42"/>
+<path d="M281 317C308 355 335 402 362 458"/>
+</g>
+</svg>

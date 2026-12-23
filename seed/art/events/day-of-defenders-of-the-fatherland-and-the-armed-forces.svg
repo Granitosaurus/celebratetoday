@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="d" cx="0.33" cy="0.25" r="0.85"><stop offset="0" stop-color="#D5E294"/><stop offset="0.55" stop-color="#A9BC66"/><stop offset="1" stop-color="#849548"/></radialGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5A6732"/><stop offset="1" stop-color="#3F4826"/></linearGradient>
+<radialGradient id="p" cx="0.3" cy="0.3" r="0.8"><stop offset="0" stop-color="#FF6A6C"/><stop offset="1" stop-color="#E02D39"/></radialGradient>
+<path id="b" d="M32,13 L25,43 L10,38 L0,53 L-11,40 L-28,47 L-30,29 L-47,27 L-40,11 L-55,0 L-40,-11 L-47,-27 L-30,-29 L-28,-47 L-11,-40 L0,-53 L10,-38 L25,-43 L32,-13 Z"/>
+<path id="f" d="M34,0 Q8,28 -12,34 L-10,22 L-23,24 Q4,8 34,0 Z M34,0 L-30,7 L-21,0 L-32,-9 Z M34,0 Q8,-10 -9,-22 L-3,-27 L-9,-37 Q18,-24 34,0 Z"/>
+<path id="c" d="M24,-17 L40,-9 L36,-19 L50,-14 C62,-12 74,-9 84,-7 L84,7 C74,9 62,12 50,14 L36,19 L40,9 L24,17 Q34,0 24,-17 Z"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="helmet-dome"><path fill="url(#d)" d="M83,279 C80,132 145,32 262,32 C375,32 434,137 430,279 Q257,294 83,279 Z"/></g>
+<g id="helmet-highlight"><path fill="#EDF4C4" opacity="0.85" d="M126,177 C133,112 175,65 236,56 C255,54 262,69 244,76 C195,93 163,129 149,180 C142,201 124,197 126,177 Z"/></g>
+<g id="helmet-rim"><path fill="url(#r)" d="M84,268 Q257,284 429,268 C436,283 442,290 450,295 Q455,304 444,306 Q257,324 70,306 Q59,304 64,295 C72,290 78,283 84,268 Z"/><path fill="none" stroke="#C3D184" stroke-width="7" d="M86,270 Q257,286 427,270"/></g>
+<g id="helmet-rivets" fill="#2F361C"><circle cx="190" cy="236" r="15"/><circle cx="270" cy="239" r="15"/><circle cx="350" cy="236" r="15"/></g>
+<g id="carnation-stems" fill="none" stroke="#7FCB7C" stroke-width="12.5" stroke-linecap="round">
+<path d="M215,336 Q340,352 480,382"/><path d="M297,406 Q390,425 490,458"/><path d="M171,442 Q300,462 440,480"/>
+</g>
+<g id="carnation-leaves" fill="#5DAA5F">
+<path d="M325,350 Q367,378 427,380 Q391,349 325,350 Z"/><path d="M357,418 Q383,392 437,389 Q407,423 357,418 Z"/><path d="M282,461 Q315,435 370,439 Q338,471 282,461 Z"/>
+</g>
+<g id="carnation-calyxes" fill="#5DAA5F">
+<use href="#c" transform="translate(150,326) rotate(9)"/><use href="#c" transform="translate(232,392) rotate(13)"/><use href="#c" transform="translate(105,430) rotate(9)"/>
+</g>
+<g id="carnation-blooms" fill="url(#p)">
+<use href="#b" transform="translate(150,326) rotate(9) scale(0.95)"/><use href="#b" transform="translate(232,392) rotate(13) scale(0.95)"/><use href="#b" transform="translate(105,430) rotate(9) scale(0.95)"/>
+</g>
+<g id="carnation-petal-folds" fill="#AD1824">
+<use href="#f" transform="translate(150,326) rotate(9) scale(0.95)"/><use href="#f" transform="translate(232,392) rotate(13) scale(0.95)"/><use href="#f" transform="translate(105,430) rotate(9) scale(0.95)"/>
+</g>
+</svg>

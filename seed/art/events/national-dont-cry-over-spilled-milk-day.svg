@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="milk" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFDF5"/><stop offset="0.6" stop-color="#FFFDF5"/><stop offset="1" stop-color="#E6EAF0"/></linearGradient>
+ <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2E5F7"/><stop offset="1" stop-color="#85C4E5"/></linearGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9D8EE" stop-opacity="0.45"/><stop offset="0.45" stop-color="#EAF8FF" stop-opacity="0.05"/><stop offset="1" stop-color="#7FC2E4" stop-opacity="0.4"/></linearGradient>
+</defs>
+<g id="puddle-edge" transform="matrix(1.05 0 0 .95 -16 19)">
+ <path fill="#8FA6BF" stroke="#8FA6BF" stroke-width="18" stroke-linejoin="round" d="M250 310C292 304 320 326 348 323C380 300 440 308 444 340C490 342 500 388 460 397C440 404 414 394 394 400C386 434 318 438 298 409C276 396 252 402 230 408C200 432 144 424 144 396C96 394 94 350 138 344C168 342 182 334 196 322C210 311 228 312 250 310Z"/>
+</g>
+<g id="puddle" transform="matrix(1.05 0 0 .95 -16 19)">
+ <path fill="url(#milk)" d="M250 310C292 304 320 326 348 323C380 300 440 308 444 340C490 342 500 388 460 397C440 404 414 394 394 400C386 434 318 438 298 409C276 396 252 402 230 408C200 432 144 424 144 396C96 394 94 350 138 344C168 342 182 334 196 322C210 311 228 312 250 310Z"/>
+</g>
+<g id="puddle-shade" transform="matrix(1.05 0 0 .95 -16 19)" fill="#D5DEEA">
+ <path d="M150 393C170 408 200 404 226 394C252 385 278 385 303 398C324 420 372 420 387 390C412 382 440 392 468 380C466 394 446 399 394 397C386 434 318 438 298 409C276 396 252 402 230 408C200 430 148 424 150 393Z"/>
+</g>
+<g id="glass-back" transform="translate(52 180) rotate(12)">
+ <path fill="url(#back)" d="M0-64L260-86A30 86 0 0 1 260 86L0 64A20 64 0 0 1 0-64Z"/>
+ <ellipse cx="260" cy="0" rx="30" ry="86" fill="#8CC6E3"/>
+</g>
+<g id="milk-inside" transform="translate(52 180) rotate(12)">
+ <path fill="url(#milk)" d="M-14 20C60 17 180 27 236 29C250 24 275 26 286 36C285 66 274 86 260 86L0 64C-9 62 -15 44 -14 20Z"/>
+ <path fill="none" stroke="#D5DEEA" stroke-width="7" d="M-12 22C60 19 180 28 236 30"/>
+ <path fill="#D5DEEA" d="M-12 45C70 54 180 66 250 68L260 86L0 64C-6 62 -10 55 -12 45Z"/>
+</g>
+<g id="milk-stream">
+ <path fill="#FFFDF5" d="M270 280C292 265 320 265 332 279C349 296 345 318 372 340L260 362C272 340 276 320 270 280Z"/>
+ <path fill="none" stroke="#8FA6BF" stroke-width="12" stroke-linecap="round" d="M328 276C349 294 345 314 370 328"/>
+</g>
+<g id="glass-body" transform="translate(52 180) rotate(12)">
+ <path fill="url(#body)" d="M0-64L260-86C236-70 230-30 230 0C230 45 242 80 260 86L0 64A20 64 0 0 1 0-64Z"/>
+ <path fill="none" stroke="#4A8DB0" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M260-86L0-64C-27-60-27 60 0 64L260 86"/>
+</g>
+<g id="glass-base" transform="translate(52 180) rotate(12)">
+ <ellipse cx="0" cy="0" rx="19" ry="62" fill="#6FB4D8" fill-opacity="0.55"/>
+ <path fill="none" stroke="#4A8DB0" stroke-width="10" stroke-linecap="round" d="M2-60C26-48 28 40 6 60"/>
+</g>
+<g id="glass-rim" transform="translate(52 180) rotate(12)" fill="none" stroke-linecap="round">
+ <path stroke="#4A8DB0" stroke-width="15" d="M249 80C238 66 230 36 230 0C230-48 243-86 260-86C277-86 290-48 290 0C290 12 289 23 287 33"/>
+ <path stroke="#EAF8FF" stroke-width="5" d="M239-30C242-58 250-76 260-78"/>
+ <path fill="#FFFDF5" stroke="none" d="M222 45C245 34 272 32 287 36C290 62 296 80 314 94L270 108C268 90 254 72 222 45Z"/>
+</g>
+<g id="glass-highlight" transform="translate(52 180) rotate(12)" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+ <path stroke-width="18" d="M36-42L188-55"/>
+ <path stroke-width="10" d="M40-15L88-18"/>
+</g>
+<g id="droplets" fill="url(#milk)" stroke="#8FA6BF" stroke-width="10">
+ <ellipse cx="457" cy="283" rx="17" ry="21" transform="rotate(40 457 283)"/>
+ <circle cx="412" cy="255" r="12"/>
+ <ellipse cx="58" cy="410" rx="20" ry="15"/>
+</g>
+</svg>

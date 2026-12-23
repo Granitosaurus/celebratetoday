@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rk" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#F4F6F8"/><stop offset=".5" stop-color="#DADFE3"/><stop offset="1" stop-color="#ADB3B9"/></linearGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#FF7A62"/><stop offset=".55" stop-color="#F0483C"/><stop offset="1" stop-color="#BC262A"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F1016" stop-opacity="0"/><stop offset="1" stop-color="#6F1016" stop-opacity=".4"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFB4A4"/><stop offset="1" stop-color="#FFB4A4" stop-opacity="0"/></radialGradient>
+<linearGradient id="tb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#C42C2C"/><stop offset="1" stop-color="#F25A4C"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#EE5248"/><stop offset="1" stop-color="#FFA08C"/></linearGradient>
+<radialGradient id="od" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#A8242A"/><stop offset="1" stop-color="#8C171C"/></radialGradient>
+<radialGradient id="bd" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#9AD8FF"/><stop offset="1" stop-color="#45A8F5"/></radialGradient>
+<path id="t" d="M-16 0C-15-45-11-100-10-133C-9-149 9-149 10-133C11-100 15-45 16 0C16 21-16 21-16 0Z"/>
+</defs>
+<g id="rock">
+<path fill="url(#rk)" d="M31 456C36 420 58 414 76 388C100 360 150 372 256 372C362 366 418 360 446 394C462 418 480 424 481 456C484 482 454 492 406 490C330 496 230 488 140 492C80 494 28 488 31 456Z"/>
+</g>
+<g id="base">
+<path fill="#A81E22" d="M108 366C106 388 88 394 92 406C112 442 400 442 420 406C424 394 406 388 404 366Z"/>
+</g>
+<g id="column">
+<path fill="url(#col)" d="M108 250C108 210 160 190 256 190S404 210 404 250C414 300 420 356 414 390C390 432 122 432 98 390C92 356 98 300 108 250Z"/>
+</g>
+<g id="column-shade">
+<path fill="url(#sh)" d="M101 328C160 360 352 360 411 328C415 350 417 372 414 390C390 432 122 432 98 390C95 372 97 350 101 328Z"/>
+</g>
+<g id="column-highlight">
+<ellipse cx="166" cy="338" rx="48" ry="62" fill="url(#hl)"/>
+</g>
+<g id="tentacles-back">
+<g fill="url(#tb)">
+<use href="#t" transform="translate(150 222) rotate(-84) scale(1 .82)"/>
+<use href="#t" transform="translate(152 200) rotate(-62) scale(1 .91)"/>
+<use href="#t" transform="translate(171 185) rotate(-43)"/>
+<use href="#t" transform="translate(198 176) rotate(-26)"/>
+<use href="#t" transform="translate(227 170) rotate(-9)"/>
+<use href="#t" transform="translate(262 168) rotate(6)"/>
+<use href="#t" transform="translate(295 172) rotate(21)"/>
+<use href="#t" transform="translate(322 180) rotate(37)"/>
+<use href="#t" transform="translate(344 191) rotate(53)"/>
+<use href="#t" transform="translate(360 205) rotate(68) scale(1 .9)"/>
+<use href="#t" transform="translate(362 224) rotate(85) scale(1 .82)"/>
+</g>
+<g fill="url(#tf)">
+<use href="#t" transform="translate(166 212) rotate(-72) scale(.9 .68)"/>
+<use href="#t" transform="translate(184 196) rotate(-49) scale(.9 .72)"/>
+<use href="#t" transform="translate(213 186) rotate(-22) scale(.9 .72)"/>
+<use href="#t" transform="translate(249 182) rotate(-2) scale(.9 .74)"/>
+<use href="#t" transform="translate(286 185) rotate(17) scale(.9 .72)"/>
+<use href="#t" transform="translate(320 195) rotate(45) scale(.9 .72)"/>
+<use href="#t" transform="translate(344 212) rotate(72) scale(.9 .68)"/>
+</g>
+</g>
+<g id="oral-disc">
+<ellipse cx="256" cy="223" rx="122" ry="48" fill="url(#od)"/>
+</g>
+<g id="mouth">
+<ellipse cx="256" cy="219" rx="40" ry="18" fill="#FF9C8C"/>
+<path fill="#3F070B" d="M226 219Q256 201 286 219Q256 237 226 219Z"/>
+</g>
+<g id="beads" fill="url(#bd)">
+<circle cx="124" cy="266" r="15.5"/><circle cx="151" cy="283" r="15.5"/><circle cx="184" cy="294" r="15.5"/><circle cx="219" cy="301" r="15.5"/><circle cx="256" cy="303" r="15.5"/><circle cx="293" cy="301" r="15.5"/><circle cx="328" cy="294" r="15.5"/><circle cx="361" cy="283" r="15.5"/><circle cx="388" cy="266" r="15.5"/>
+</g>
+<g id="tentacles-front" fill="url(#tf)">
+<use href="#t" transform="translate(153 234) rotate(-83) scale(1 .76)"/>
+<use href="#t" transform="translate(178 251) rotate(-60) scale(1 .7)"/>
+<use href="#t" transform="translate(216 261) rotate(-34) scale(1 .65)"/>
+<use href="#t" transform="translate(296 261) rotate(34) scale(1 .65)"/>
+<use href="#t" transform="translate(334 251) rotate(60) scale(1 .7)"/>
+<use href="#t" transform="translate(359 234) rotate(83) scale(1 .76)"/>
+</g>
+</svg>

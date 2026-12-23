@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.32" cy="0.25" r="0.85">
+<stop offset="0" stop-color="#F0BC85"/><stop offset="0.55" stop-color="#C98A58"/><stop offset="1" stop-color="#8A5A3A"/>
+</radialGradient>
+<radialGradient id="knob" cx="0.35" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#FFD9A8"/><stop offset="0.6" stop-color="#D89C68"/><stop offset="1" stop-color="#7A4C32"/>
+</radialGradient>
+<linearGradient id="hollow" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#35231A"/><stop offset="1" stop-color="#6B4A35"/>
+</linearGradient>
+<linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE0DC"/><stop offset="1" stop-color="#F29A9C"/>
+</linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFD0A0"/><stop offset="0.6" stop-color="#FFAE72"/><stop offset="1" stop-color="#F29255"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="corm-body">
+<path d="M28 273C28 184 120 126 252 126C384 126 480 184 480 273C480 354 424 414 360 424C310 431 200 431 144 424C80 414 28 354 28 273Z" fill="url(#skin)"/>
+</g>
+<g id="corm-shade">
+<path d="M478 262C486 350 424 418 344 425C274 431 194 431 137 421C106 414 80 399 60 378C128 406 230 412 320 398C420 380 470 328 478 262Z" fill="#6B4A35" opacity="0.6"/>
+</g>
+<g id="corm-highlight">
+<ellipse cx="118" cy="210" rx="60" ry="32" transform="rotate(-31 118 210)" fill="#FFDCB0" opacity="0.55"/>
+</g>
+<g id="ring-lines" fill="none" stroke="#5A3825" stroke-width="14" stroke-linecap="round">
+<path d="M80 195C120 227 185 240 254 240C325 240 392 225 432 195"/>
+<path d="M44 278C92 312 170 326 254 326C340 326 420 308 466 272"/>
+<path d="M70 360C115 386 180 394 254 392C290 391 320 388 346 383"/>
+</g>
+<g id="side-knobs" fill="url(#knob)">
+<ellipse cx="47" cy="248" rx="30" ry="26"/>
+<ellipse cx="66" cy="349" rx="31" ry="27"/>
+<ellipse cx="465" cy="232" rx="30" ry="27"/>
+<ellipse cx="164" cy="283" rx="33" ry="26"/>
+<ellipse cx="311" cy="283" rx="28" ry="23"/>
+</g>
+<g id="root-stubs" fill="none" stroke="#35231A" stroke-width="14" stroke-linecap="round">
+<path d="M113 415l-12 15M173 427l-5 18M235 430l3 17"/>
+</g>
+<g id="top-hollow">
+<ellipse cx="252" cy="168" rx="108" ry="31" fill="#F2C28E"/>
+<ellipse cx="252" cy="169" rx="96" ry="24" fill="url(#hollow)"/>
+</g>
+<g id="bud">
+<path d="M224 174C222 159 238 154 244 141C248 132 251 125 254 121C260 132 264 140 271 148C280 160 287 167 280 177C269 190 234 189 224 174Z" fill="url(#bud)"/>
+<path d="M254 128C252 148 256 165 268 184C281 180 287 167 271 148C264 140 259 134 254 128Z" fill="#E88E90"/>
+</g>
+<g id="wedge-skin">
+<path d="M352 278C362 268 378 269 390 275C458 297 498 357 496 414C494 458 448 478 386 478C344 478 303 468 288 453C280 445 281 436 285 426L338 293C341 286 345 281 352 278Z" fill="#452E22"/>
+</g>
+<g id="wedge-flesh">
+<path d="M355 289C432 303 484 359 483 414C482 447 446 465 388 465C348 465 312 455 297 440Z" fill="url(#flesh)"/>
+<path d="M355 289C420 318 456 366 457 414C458 440 440 458 412 464C456 462 482 446 483 414C484 359 432 303 355 289Z" fill="#D98450"/>
+</g>
+<g id="flesh-texture" fill="#E58A50">
+<path d="M357 345q15 24 39 34M341 391q21 17 47 20M386 434q18 5 34-3" fill="none" stroke="#E58A50" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>

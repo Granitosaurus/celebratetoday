@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="150" y1="200" x2="260" y2="420"><stop offset="0" stop-color="#A6C862"/><stop offset="1" stop-color="#789A45"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFAE52"/><stop offset="1" stop-color="#E0702A"/></linearGradient>
+<linearGradient id="farplate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A84E22"/><stop offset="1" stop-color="#863812"/></linearGradient>
+<linearGradient id="spike" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF0D2"/><stop offset="1" stop-color="#D8C490"/></linearGradient>
+<path id="k" d="M-14,14 C-20,0 -32,-18 -29,-32 L-6,-68 Q0,-77 6,-68 L29,-32 C32,-18 20,0 14,14 Z"/>
+</defs>
+<g id="far-plates" transform="translate(-10,-24)" fill="url(#farplate)">
+<use href="#k" transform="translate(119,293) rotate(-42) scale(.45)"/>
+<use href="#k" transform="translate(151,265) rotate(-40) scale(.63)"/>
+<use href="#k" transform="translate(192,232) rotate(-30) scale(.84)"/>
+<use href="#k" transform="translate(242,209) rotate(-13) scale(1.01)"/>
+<use href="#k" transform="translate(299,208) rotate(11) scale(1.03)"/>
+<use href="#k" transform="translate(340,228) rotate(26) scale(.8)"/>
+<use href="#k" transform="translate(366,249) rotate(31) scale(.5)"/>
+</g>
+<g id="far-legs" transform="translate(-10,-24)" fill="#56713A">
+<path d="M178,330 C204,325 216,340 212,360 C208,385 208,400 214,412 Q218,425 205,425 L180,425 Q170,425 174,412 C178,395 172,380 168,360 Z"/>
+<path d="M290,300 C325,285 354,305 346,340 C340,365 332,380 336,398 L342,414 Q345,425 332,425 L302,425 Q292,425 296,412 C300,390 290,370 280,350 Z"/>
+</g>
+<g id="far-spikes" transform="translate(-10,-24)" fill="#BCA674">
+<path d="M430,296 Q434,262 445,230 Q448,224 450,231 Q451,262 447,297 Z"/>
+<path d="M462,291 Q477,269 497,251 Q502,249 500,255 Q491,275 476,297 Z"/>
+</g>
+<g id="tail" transform="translate(-10,-24)">
+<path fill="url(#skin)" d="M290,212 C350,218 385,280 450,286 C470,288 485,287 492,290 Q497,294 490,297 C460,305 430,305 400,314 C365,325 340,340 290,348 Z"/>
+</g>
+<g id="body" transform="translate(-10,-24)">
+<path fill="url(#skin)" d="M118,306 C160,283 195,209 268,208 C315,208 348,235 348,275 C348,320 310,350 260,357 C205,365 160,363 130,350 C112,340 108,318 118,306 Z"/>
+</g>
+<g id="belly" transform="translate(-10,-24)">
+<path fill="#DCE29C" d="M122,343 C165,343 250,350 345,305 C335,340 300,354 260,359 C205,367 155,364 122,343 Z"/>
+</g>
+<g id="near-plates" transform="translate(-10,-24)" fill="url(#plate)">
+<use href="#k" transform="translate(103,309) rotate(-44) scale(.4)"/>
+<use href="#k" transform="translate(133,291) rotate(-40) scale(.52)"/>
+<use href="#k" transform="translate(170,257) rotate(-37) scale(.71)"/>
+<use href="#k" transform="translate(215,224) rotate(-23) scale(.91)"/>
+<use href="#k" transform="translate(270,213) rotate(-1) scale(1.1)"/>
+<use href="#k" transform="translate(320,223) rotate(20) scale(.9)"/>
+<use href="#k" transform="translate(354,242) rotate(30) scale(.62)"/>
+<use href="#k" transform="translate(377,265) rotate(28) scale(.4)"/>
+</g>
+<g id="near-legs" transform="translate(-10,-24)">
+<path fill="url(#skin)" stroke="#67863B" stroke-width="4" d="M252,268 C292,252 326,280 316,322 C310,350 296,368 298,398 L306,422 Q309,434 295,434 L258,434 Q247,434 252,422 C258,398 252,375 240,352 C224,318 224,282 252,268 Z"/>
+<path fill="url(#skin)" stroke="#67863B" stroke-width="4" d="M137,332 C158,317 182,330 177,354 C172,378 170,402 176,422 Q180,434 167,434 L138,434 Q128,434 132,422 C138,402 135,382 128,365 C122,350 125,340 137,332 Z"/>
+<g fill="#E4E2B0"><circle cx="262" cy="429" r="5"/><circle cx="276" cy="429" r="5"/><circle cx="141" cy="429" r="5"/><circle cx="154" cy="429" r="5"/></g>
+</g>
+<g id="near-spikes" transform="translate(-10,-24)" fill="url(#spike)">
+<path d="M415,299 Q411,267 410,236 Q412,229 416,235 Q425,265 430,295 Z"/>
+<path d="M449,293 Q461,264 480,235 Q485,231 486,237 Q478,265 464,297 Z"/>
+</g>
+<g id="neck" transform="translate(-10,-24)">
+<path fill="url(#skin)" d="M72,334 C94,330 105,308 128,299 C150,295 165,325 155,350 C130,354 112,368 74,362 Z"/>
+</g>
+<g id="head" transform="translate(-10,-24)">
+<path transform="translate(85,348) scale(.7) translate(-85,-348)" fill="url(#skin)" d="M38,350 C42,333 57,325 72,327 C87,329 94,340 92,352 C90,366 80,370 68,369 L40,366 Z"/>
+</g>
+<g id="beak" transform="translate(-10,-24)">
+<path transform="translate(85,348) scale(.7) translate(-85,-348)" fill="#EFE3C2" d="M45,339 C31,343 23,353 22,362 Q22,370 29,367 Q34,365 45,367 C49,357 49,347 45,339 Z"/>
+</g>
+<g id="eye" transform="translate(-10,-24)">
+<circle cx="70" cy="344" r="6.5" fill="#2B2A22"/>
+<circle cx="68" cy="342" r="2" fill="#fff"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="120" y1="20" x2="400" y2="490"><stop offset="0" stop-color="#F23D49"/><stop offset=".5" stop-color="#E62532"/><stop offset="1" stop-color="#D81E2C"/></linearGradient>
+<linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="215"><stop offset="0" stop-color="#9E1220" stop-opacity="0"/><stop offset=".35" stop-color="#9E1220" stop-opacity=".9"/><stop offset="1" stop-color="#9E1220" stop-opacity="0"/></linearGradient>
+<radialGradient id="pink" gradientUnits="userSpaceOnUse" cx="235" cy="228" r="100"><stop offset="0" stop-color="#FFD3E4"/><stop offset="1" stop-color="#F9ACCA"/></radialGradient>
+<path id="petal" d="M0 0C-12 -10 -33 -28 -33 -46C-33 -76 33 -76 33 -46C33 -28 12 -10 0 0Z"/>
+</defs>
+<g id="ribbon-tail-back"><path fill="url(#red)" d="M390 138C390 205 332 230 289 275C250 318 227 390 204 455L108 490C137 390 172 285 223 215C244 190 302 180 302 138Z"/></g>
+<g id="ribbon-loop-back"><path fill="url(#red)" d="M122 142C122 70 180 18 256 18C332 18 390 70 390 142L302 142C302 119 282 103 256 103C230 103 210 119 210 142Z"/></g>
+<g id="ribbon-tail-front"><path fill="url(#red)" d="M122 138C122 205 180 230 223 275C262 318 285 390 308 455L404 490C375 390 340 285 289 215C268 190 210 180 210 138Z"/></g>
+<g id="ribbon-fold-shade">
+<path fill="#9E1220" d="M223 275C236 289 248 304 258 322C248 339 239 358 232 380C225 342 210 310 185 286C194 270 212 263 223 275Z"/>
+<path fill="url(#fold)" d="M122 138C122 160 128 178 140 194C150 170 180 150 210 142L210 138C180 128 145 128 122 138ZM390 138C390 160 384 178 372 194C362 170 332 150 302 142L302 138C332 128 367 128 390 138Z"/>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#F0525C" stroke-width="18" stroke-linecap="round">
+<path d="M148 120C154 76 188 48 232 41"/>
+<path d="M313 353C327 385 339 415 350 446"/>
+</g>
+<g id="flower-petals" fill="url(#pink)" stroke="#E57FA8" stroke-width="5" transform="translate(256 254)">
+<use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+</g>
+<g id="flower-petal-shading" fill="#E57FA8" transform="translate(256 254)">
+<path id="vein" d="M0 -8C-14 -22 -13 -40 0 -50C13 -40 14 -22 0 -8Z"/>
+<use href="#vein" transform="rotate(72)"/><use href="#vein" transform="rotate(144)"/><use href="#vein" transform="rotate(216)"/><use href="#vein" transform="rotate(288)"/>
+</g>
+<g id="flower-centre"><circle cx="256" cy="254" r="23" fill="#F6C445"/><circle cx="250" cy="248" r="8" fill="#FFE08A"/></g>
+</svg>

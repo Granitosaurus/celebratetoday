@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3CFA8"/><stop offset="1" stop-color="#C9A86C"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAEC"/><stop offset=".6" stop-color="#FFF4DC"/><stop offset="1" stop-color="#F6E3B8"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C7A568"/><stop offset="1" stop-color="#E9D6AE"/></linearGradient>
+<linearGradient id="box" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC4A3"/><stop offset="1" stop-color="#F6916A"/></linearGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C8374A"/><stop offset="1" stop-color="#94192F"/></linearGradient>
+<linearGradient id="pen" gradientUnits="userSpaceOnUse" x1="0" y1="-17" x2="0" y2="17"><stop offset="0" stop-color="#43A4AC"/><stop offset=".45" stop-color="#1F6F78"/><stop offset="1" stop-color="#124D55"/></linearGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="-17" x2="0" y2="17"><stop offset="0" stop-color="#FFD26A"/><stop offset=".5" stop-color="#E0A93B"/><stop offset="1" stop-color="#A9721A"/></linearGradient>
+</defs>
+<g id="card-back"><path d="M120 54 L444 62 Q456 63 456 75 L456 410 Q456 422 444 423 L120 432 Z" fill="url(#back)"/></g>
+<g id="card-front"><path d="M120 54 L408 36 Q420 36 420 48 L420 436 Q420 448 408 447 L120 432 Z" fill="url(#front)"/>
+<path d="M120 54 L408 36 Q420 36 420 48 L420 52 Q418 46 408 46 L120 64 Z M120 422 L420 437 Q420 448 408 447 L120 432 Z" fill="#E3CFA8"/></g>
+<g id="card-fold"><path d="M120 54 L142 52.6 L142 433 L120 432 Q112 430 112 420 L112 66 Q112 56 120 54 Z" fill="url(#fold)"/></g>
+<g id="ink-strokes" fill="none" stroke="#2F4B7C" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+<path d="M175 119 C190 91 208 91 222 111 S252 133 270 109 S302 89 318 107 S354 127 378 97"/>
+<path d="M175 201 C192 175 206 175 222 194 S254 215 272 190 S304 171 320 190 S356 208 378 180"/>
+<path d="M175 284 C190 260 205 260 219 278 S247 298 260 280 Q272 266 289 288"/>
+</g>
+<g id="gift-box"><rect x="34" y="370" width="128" height="116" rx="10" fill="url(#box)"/><rect x="34" y="384" width="128" height="12" fill="#D9653F" opacity=".35"/></g>
+<g id="gift-lid"><rect x="26" y="350" width="144" height="36" rx="9" fill="url(#box)"/><rect x="34" y="353" width="128" height="8" rx="4" fill="#FFC2A6"/></g>
+<g id="gift-ribbon"><path d="M84 350 H112 V486 H84 Z" fill="url(#rib)"/></g>
+<g id="gift-bow" fill="url(#rib)">
+<path fill-rule="evenodd" d="M98 350 C82 318 54 298 55 326 C56 353 76 358 98 350 Z M84 342 C76 343 69 339 68 331 C68 323 76 329 84 342 Z"/>
+<path fill-rule="evenodd" d="M98 350 C114 318 142 298 141 326 C140 353 120 358 98 350 Z M112 342 C120 343 127 339 128 331 C128 323 120 329 112 342 Z"/>
+<rect x="85" y="336" width="26" height="22" rx="8" fill="#B52C41"/>
+</g>
+<g transform="translate(289 288) rotate(45) scale(1 0.92)">
+<g id="pen-body"><path d="M66 -17 H250 Q270 -17 270 0 Q270 17 250 17 H66 Z" fill="url(#pen)"/><rect x="128" y="-10" width="108" height="6" rx="3" fill="#7CCBD0"/></g>
+<g id="pen-band"><rect x="52" y="-18" width="22" height="36" rx="4" fill="url(#gold)"/><rect x="100" y="-18" width="14" height="36" rx="3" fill="url(#gold)"/></g>
+<g id="pen-nib"><path d="M0 0 C18 -5 32 -16 42 -16 L54 -13 V13 L42 16 C32 16 18 5 0 0 Z" fill="url(#gold)" stroke="#94610F" stroke-width="3" stroke-linejoin="round"/><path d="M4 0 H32" stroke="#6E4708" stroke-width="3"/><circle cx="35" cy="0" r="5" fill="#6E4708"/></g>
+</g>
+</svg>

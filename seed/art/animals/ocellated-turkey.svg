@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3d9de"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient>
+<linearGradient id="cop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc05a"/><stop offset="1" stop-color="#c9702b"/></linearGradient>
+<radialGradient id="body" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#8aefbb"/><stop offset=".55" stop-color="#35bd89"/><stop offset="1" stop-color="#1f8a68"/></radialGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#b5e4ff"/><stop offset="1" stop-color="#5ab2f0"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8290"/><stop offset="1" stop-color="#e24a62"/></linearGradient>
+<path id="f" d="M-35,-8 C-37,-66 37,-66 35,-8"/>
+<path id="t" d="M-34,-13 C-36,-68 36,-68 34,-13 C20,-37 -20,-37 -34,-13 Z"/>
+</defs>
+<g transform="translate(-6 0)">
+<g id="tail-fan" fill="url(#fan)" stroke="#7d8791" stroke-width="3">
+<path transform="translate(226 215) rotate(-51)" d="M0,134 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(439 335) rotate(108)" d="M0,114 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(251 149) rotate(-28)" d="M0,172 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(441 266) rotate(73)" d="M0,116 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(297 99) rotate(-9)" d="M0,204 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(431 202) rotate(46)" d="M0,141 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(357 96) rotate(8)" d="M0,206 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+<path transform="translate(405 141) rotate(25)" d="M0,176 L-35,-8 C-37,-66 37,-66 35,-8 Z"/>
+</g>
+<g id="tail-eye-spots">
+<g fill="#2f7cf0"><circle cx="226" cy="215" r="21"/><circle cx="251" cy="149" r="21"/><circle cx="297" cy="99" r="21"/><circle cx="357" cy="96" r="21"/><circle cx="405" cy="141" r="21"/><circle cx="431" cy="202" r="21"/><circle cx="441" cy="266" r="21"/><circle cx="439" cy="335" r="21"/></g>
+<g fill="#10286b"><circle cx="227" cy="216" r="9"/><circle cx="252" cy="150" r="9"/><circle cx="298" cy="100" r="9"/><circle cx="357" cy="97" r="9"/><circle cx="404" cy="142" r="9"/><circle cx="430" cy="203" r="9"/><circle cx="440" cy="266" r="9"/><circle cx="438" cy="334" r="9"/></g>
+</g>
+<g id="tail-tips" fill="url(#cop)">
+<use xlink:href="#t" transform="translate(226 215) rotate(-51)"/>
+<use xlink:href="#t" transform="translate(251 149) rotate(-28)"/>
+<use xlink:href="#t" transform="translate(297 99) rotate(-9)"/>
+<use xlink:href="#t" transform="translate(357 96) rotate(8)"/>
+<use xlink:href="#t" transform="translate(405 141) rotate(25)"/>
+<use xlink:href="#t" transform="translate(431 202) rotate(46)"/>
+<use xlink:href="#t" transform="translate(441 266) rotate(73)"/>
+<use xlink:href="#t" transform="translate(439 335) rotate(108)"/>
+</g>
+<g id="far-leg" fill="#bd354d">
+<path d="M253,370 L272,370 L271,462 L278,479 Q278,486 270,483 L258,473 L232,481 Q224,480 229,473 L253,462 Z"/>
+<path d="M268,430 L298,447 L268,450 Z"/>
+</g>
+<g id="near-leg" fill="url(#leg)">
+<path d="M200,368 L221,368 L215,463 L224,481 Q223,489 215,485 L204,475 L174,485 Q165,485 170,477 L197,463 Z"/>
+<path d="M213,428 L248,448 L212,451 Z"/>
+</g>
+<g id="body">
+<path fill="url(#body)" d="M128,283 C128,240 175,216 236,220 C300,224 345,260 374,292 Q382,304 368,314 C352,361 303,392 238,392 C170,392 128,345 128,283 Z"/>
+</g>
+<g id="breast-feathers" fill="#6fd9a6">
+<path d="M130,270 C140,241 170,231 197,240 Q198,263 181,267 Q183,287 164,290 Q162,310 145,307 Q128,292 130,270 Z"/>
+<path fill="none" stroke="#b4f5d2" stroke-width="9" stroke-linecap="round" d="M142,320 q12,13 27,3 M153,347 q13,13 28,2 M178,365 q12,10 26,1"/>
+</g>
+<g id="wing-flight-feathers">
+<path fill="#414b55" d="M204,321 C250,313 320,303 376,308 C356,346 309,377 250,372 C225,365 209,346 204,321 Z"/>
+<g stroke="#eef0ee" stroke-width="13" fill="none">
+<path d="M236,335 L246,371"/><path d="M266,335 L279,373"/><path d="M296,330 L311,364"/><path d="M325,324 L339,346"/>
+</g>
+</g>
+<g id="wing-copper-patch">
+<path fill="url(#cop)" d="M187,297 C194,260 242,251 284,265 C325,277 354,295 376,307 C339,319 310,341 261,346 C220,349 188,329 187,297 Z"/>
+<path fill="none" stroke="#ffd184" stroke-width="7" stroke-linecap="round" d="M208,283 Q242,263 286,279"/>
+</g>
+<g id="neck">
+<path fill="url(#skin)" d="M84,125 C106,150 118,180 123,213 C126,240 127,262 134,290 C146,273 168,252 195,240 C174,226 164,205 156,180 C148,151 144,120 123,103 Z"/>
+</g>
+<g id="head">
+<path fill="url(#skin)" d="M62,108 C62,93 72,86 81,85 C74,74 81,64 91,65 C101,66 103,76 101,84 C121,85 134,99 133,117 C132,135 118,144 100,142 C78,141 62,127 62,108 Z"/>
+</g>
+<g id="nodules" fill="#F0652B">
+<circle cx="90" cy="73" r="12"/>
+<circle cx="110" cy="91" r="8.5"/>
+<circle cx="123" cy="112" r="8"/>
+<circle cx="103" cy="134" r="7.5"/>
+<circle cx="132" cy="150" r="8"/>
+<circle cx="134" cy="184" r="8"/>
+<circle cx="146" cy="213" r="8"/>
+</g>
+<g id="beak">
+<path fill="#e7c98c" stroke="#9a7440" stroke-width="3" d="M67,99 C52,100 37,113 34,131 C45,125 56,125 69,122 Q75,110 67,99 Z"/>
+<path fill="none" stroke="#8a6434" stroke-width="3" d="M38,127 Q52,117 70,115"/>
+</g>
+<g id="eye">
+<circle cx="86" cy="108" r="15" fill="#F0652B"/>
+<circle cx="86" cy="108" r="9" fill="#1d1a20"/>
+<circle cx="83" cy="105" r="3.2" fill="#fff"/>
+</g>
+</g>
+</svg>

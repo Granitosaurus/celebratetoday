@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="w" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#FFFDF4"/><stop offset="0.55" stop-color="#F1EFE6"/><stop offset="1" stop-color="#C3D3DC"/>
+  </linearGradient>
+  <linearGradient id="y" gradientUnits="userSpaceOnUse" x1="238" y1="0" x2="292" y2="0">
+    <stop offset="0" stop-color="#F8D33A" stop-opacity="0"/><stop offset="0.7" stop-color="#F8D33A"/><stop offset="1" stop-color="#F6C41F"/>
+  </linearGradient>
+  <linearGradient id="k" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#383A46"/><stop offset="0.45" stop-color="#17171C"/><stop offset="1" stop-color="#101014"/>
+  </linearGradient>
+  <linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFB03A"/><stop offset="1" stop-color="#EE7A16"/>
+  </linearGradient>
+  <!-- one outline for body plus tall fins -->
+  <clipPath id="all">
+    <path d="M104 278 C122 246 140 210 180 190 C202 140 245 98 312 82 Q328 80 326 96 C312 150 322 210 362 268 L376 270 L376 308 L364 306 C326 364 322 416 339 454 Q345 470 328 470 C262 462 214 430 186 394 C150 384 118 362 104 334 Z"/>
+  </clipPath>
+</defs>
+
+<g id="dorsal-filament">
+  <path d="M304 87 C330 24 402 18 443 75 C475 118 488 180 496 282 Q493 292 485 283 C469 200 451 143 419 103 C388 66 352 62 326 104 Z" fill="#86A9C2"/>
+  <path d="M304 87 C330 24 402 18 443 75 C472 114 486 170 494 262 C474 175 455 126 428 91 C392 46 347 48 318 100 Z" fill="#E6ECEC"/>
+</g>
+
+<g id="tail-fin">
+  <path d="M362 270 C385 265 405 248 430 240 Q440 238 437 250 Q426 289 437 328 Q440 340 430 338 C405 330 385 313 362 308 Z" fill="url(#k)"/>
+  <path d="M430 240 Q440 238 437 250 Q426 289 437 328 Q440 340 430 338 L423 335 Q413 289 423 243 Z" fill="#A9D3E6"/>
+</g>
+
+<g id="dorsal-fin">
+  <path d="M180 196 C200 144 245 98 312 82 Q328 80 326 96 C312 150 322 210 362 268 L300 290 Z" fill="url(#w)"/>
+</g>
+<g id="anal-fin">
+  <path d="M180 382 C205 426 262 462 328 470 Q345 470 339 454 C322 416 326 364 364 306 L300 280 Z" fill="url(#w)"/>
+</g>
+<g id="body">
+  <path d="M104 278 C122 246 140 210 172 188 C192 173 212 166 234 168 C292 174 324 232 376 270 L376 308 C335 335 302 412 228 418 C174 420 132 380 104 334 Z" fill="url(#w)"/>
+</g>
+
+<g id="yellow-rear" clip-path="url(#all)">
+  <rect x="238" y="60" width="150" height="430" fill="url(#y)"/>
+  <!-- white dorsal tip, running into the filament -->
+  <path d="M220 60 L340 60 L340 110 C300 120 270 145 244 180 L220 180 Z" fill="#EEF0EA"/>
+</g>
+
+<g id="rear-band" clip-path="url(#all)">
+  <path d="M330 96 C300 110 284 140 302 185 C322 225 326 250 326 280 C326 350 288 420 292 480 L360 480 C335 420 356 370 356 295 C356 220 312 170 330 96 Z" fill="url(#k)"/>
+</g>
+
+<g id="front-band" clip-path="url(#all)">
+  <path d="M192 120 C180 180 132 205 126 250 C122 310 140 370 172 440 L244 440 C216 370 208 320 215 270 C222 215 244 170 250 120 Z" fill="url(#k)"/>
+  <path d="M90 328 C108 328 126 336 142 358 L126 380 L90 345 Z" fill="#17171C"/>
+</g>
+
+<g id="edge-lines" fill="none" stroke="#A9D3E6" stroke-width="7" stroke-linecap="round" clip-path="url(#all)">
+  <path d="M256 140 C244 200 226 235 222 275 C216 325 224 370 250 425"/>
+  <path d="M338 130 C340 180 366 225 366 292 C366 368 342 425 358 480"/>
+</g>
+
+<g id="pelvic-fin">
+  <path d="M176 396 C188 402 202 408 214 412 C213 436 217 454 222 469 Q222 476 214 472 C194 454 180 429 176 396 Z" fill="url(#k)"/>
+</g>
+
+<g id="pectoral-fin">
+  <path d="M226 310 C250 304 278 318 286 344 Q288 354 276 353 C250 350 232 336 226 310 Z" fill="#FFE98A"/>
+  <path d="M226 310 C242 330 260 345 284 350 Q280 355 272 353 C250 349 232 336 226 310 Z" fill="#D99A12"/>
+</g>
+
+<g id="snout">
+  <path d="M134 242 C104 276 68 289 36 291 Q22 293 22 308 Q22 323 36 323 C62 325 90 335 122 356 C142 330 148 280 134 242 Z" fill="url(#w)"/>
+  <path d="M27 319 Q32 324 42 323 C66 325 90 335 122 356 L130 338 C100 320 68 309 27 308 Z" fill="#17171C"/>
+</g>
+
+<g id="snout-saddle">
+  <path d="M52 289 C80 284 104 268 124 248 Q142 270 132 302 C106 312 76 312 61 308 Q50 300 52 289 Z" fill="#17171C"/>
+  <path d="M65 293 C86 288 105 274 121 260 Q130 276 124 293 C106 299 86 301 72 299 Q65 297 65 293 Z" fill="url(#o)"/>
+</g>
+
+<g id="eye">
+  <circle cx="160" cy="248" r="24" fill="#DCEAF0"/>
+  <circle cx="160" cy="248" r="19" fill="#6B4A2E"/>
+  <circle cx="159" cy="248" r="12" fill="#0B0B0E"/>
+  <circle cx="154" cy="242" r="5" fill="#FFFFFF"/>
+</g>
+</svg>

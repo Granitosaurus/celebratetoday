@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#5a535a"/><stop offset=".5" stop-color="#2d292d"/><stop offset="1" stop-color="#1b181b"/></radialGradient>
+ <radialGradient id="t" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#8a808a"/><stop offset=".6" stop-color="#514a51"/><stop offset="1" stop-color="#322d32"/></radialGradient>
+ <linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0a47a"/><stop offset="1" stop-color="#a87d5c"/></linearGradient>
+ <linearGradient id="s" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#fffdf4"/><stop offset=".55" stop-color="#f1ecdf"/><stop offset="1" stop-color="#c4bcae"/></linearGradient>
+ <linearGradient id="j" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a48"/><stop offset=".5" stop-color="#4e302a"/><stop offset="1" stop-color="#32201d"/></linearGradient>
+</defs>
+<g id="legs" fill="none" stroke="#1F1C1F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+ <path id="lg" d="M215 232 L146 222 L112 184 L82 178 M210 262 L128 250 L78 270 L40 262 M220 300 L180 376 L174 442 L144 482"/>
+ <use href="#lg" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="hindwings">
+ <g id="hw" transform="translate(294 280) rotate(58)"><path d="M0 -10 C40 -26 110 -34 148 -20 C172 -8 170 18 146 25 C100 37 40 26 0 10Z" fill="url(#w)" fill-opacity=".88"/></g>
+ <use href="#hw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="forewings">
+ <g id="fw" transform="translate(294 238) rotate(36)"><path d="M0 -12 C55 -30 140 -48 205 -38 C245 -30 262 -4 240 18 C205 50 90 42 0 14Z" fill="url(#w)" fill-opacity=".93"/></g>
+ <use href="#fw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="wing-veins" fill="none" stroke="#4B3628" stroke-linecap="round">
+ <g id="v">
+  <g transform="translate(294 238) rotate(36)"><path d="M4 -10 C60 -28 130 -40 196 -33" stroke-width="10"/><path d="M8 -2 C70 -8 120 -12 176 -30 M70 -9 C110 6 150 8 200 2 M20 5 C70 18 110 24 160 24 M135 -18 L150 7" stroke-width="5.5"/></g>
+  <g transform="translate(294 280) rotate(58)"><path d="M4 -8 C45 -22 85 -26 125 -22" stroke-width="8"/><path d="M8 0 C50 0 90 2 132 6 M55 0 C75 14 90 18 112 20" stroke-width="5"/></g>
+ </g>
+ <use href="#v" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="abdomen"><path d="M256 306 C304 306 327 332 327 376 C327 424 294 470 256 486 C218 470 185 424 185 376 C185 332 208 306 256 306Z" fill="url(#b)"/></g>
+<g id="white-band"><path d="M194 334 Q256 306 318 334 Q325 348 327 366 L320 370 L313 365 Q256 348 199 365 L192 370 L185 366 Q187 348 194 334Z" fill="url(#s)"/></g>
+<g id="abdomen-segments" fill="none" stroke="#645c64" stroke-width="7" stroke-linecap="round"><path d="M198 405 Q256 390 314 405 M212 441 Q256 429 300 441"/></g>
+<g id="thorax">
+ <ellipse cx="256" cy="259" rx="69" ry="65" fill="url(#t)"/>
+ <path d="M222 248 Q230 222 256 217" fill="none" stroke="#857b84" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="antennae" fill="none" stroke="#1F1C1F" stroke-linecap="round" stroke-linejoin="round">
+ <g id="an"><path d="M232 136 L170 114" stroke-width="12"/><path d="M170 114 Q146 90 158 56" stroke-width="15"/></g>
+ <use href="#an" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="jaws">
+ <path id="jw" d="M196 136 C172 92 180 30 244 20 Q251 24 247 34 Q231 40 224 53 L237 60 L222 68 L235 80 Q224 98 234 128Z" fill="url(#j)"/>
+ <use href="#jw" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="head">
+ <path d="M256 110 C296 110 329 126 329 158 C329 188 298 206 256 206 C214 206 183 188 183 158 C183 126 216 110 256 110Z" fill="url(#b)"/>
+ <path d="M220 134 Q236 123 258 123" fill="none" stroke="#716871" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="eyes">
+ <ellipse cx="197" cy="160" rx="14" ry="30" transform="rotate(12 197 160)" fill="#7a574a"/>
+ <ellipse cx="315" cy="160" rx="14" ry="30" transform="rotate(-12 315 160)" fill="#5A4038"/>
+ <ellipse cx="195" cy="149" rx="5" ry="10" fill="#c9a08c"/>
+</g>
+</svg>

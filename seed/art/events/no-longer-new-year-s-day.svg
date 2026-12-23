@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FFE17A"/><stop offset=".55" stop-color="#F3C440"/><stop offset="1" stop-color="#E2AA2C"/></linearGradient>
+ <radialGradient id="pom" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F27F9C"/><stop offset="1" stop-color="#C83C60"/></radialGradient>
+ <linearGradient id="teal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CE6DC"/><stop offset="1" stop-color="#4CBBB2"/></linearGradient>
+ <linearGradient id="mouth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF7EC"/><stop offset="1" stop-color="#C5BCA6"/></linearGradient>
+ <clipPath id="cone"><path d="M170 122 L250 124 Q260 180 278 218 Q276 236 288 250 L330 380 Q210 412 90 380 Z"/></clipPath>
+</defs>
+<g id="ground-shadow"><ellipse cx="256" cy="426" rx="236" ry="48" fill="#E4E6EC"/></g>
+<g id="confetti">
+ <path d="M38 410l20-8 7 13-20 8z" fill="#D94F70"/>
+ <path d="M66 453l22 4-4 14-22-4z" fill="#4A5FB4"/>
+ <path d="M158 458l21-6 5 14-21 6z" fill="#E0A21F"/>
+ <path d="M256 456l22 3-2 15-22-3z" fill="#D94F70"/>
+ <path d="M350 456l19-10 8 13-19 10z" fill="#4A5FB4"/>
+ <path d="M448 428l22-3 3 15-22 3z" fill="#2E948E"/>
+ <path d="M302 464l21-7 7 14-21 7z" fill="#D94F70"/>
+</g>
+<g id="hat-body"><path d="M170 122 L250 124 Q260 180 278 218 Q276 236 288 250 L330 380 Q210 412 90 380 Z" fill="url(#gold)"/></g>
+<g id="hat-stripes" clip-path="url(#cone)" fill="#4A5FB4">
+ <path d="M80 208 L340 118 L340 152 L80 242Z"/>
+ <path d="M80 286 L340 196 L340 232 L80 322Z"/>
+ <path d="M80 366 L340 276 L340 314 L80 404Z"/>
+</g>
+<g id="hat-shade" clip-path="url(#cone)"><path d="M236 115 Q238 260 270 410 L350 410 L330 200 L260 115Z" fill="#B98520" opacity=".38"/></g>
+<g id="hat-tip">
+ <path d="M170 124 L222 76 Q230 71 238 76 L374 186 L342 222 L250 125 Q210 138 170 124Z" fill="url(#gold)"/>
+ <path d="M250 125 L342 222 L358 204 L236 100Z" fill="#C99528"/>
+</g>
+<g id="hat-creases" fill="none" stroke="#8A5F12" stroke-width="12" stroke-linecap="round">
+ <path d="M175 126 Q194 138 214 132"/>
+ <path d="M247 128 Q236 146 219 157"/>
+</g>
+<g id="pom-pom"><path d="M360 182q13-3 19 8q14 2 14 17q10 11 1 22q1 15-14 18q-8 12-21 6q-15 5-21-9q-13-6-9-20q-6-14 7-21q3-15 17-13q3-7 7-8z" fill="url(#pom)"/></g>
+<g id="blower-paper"><path d="M142 400 L398 408 Q414 410 414 426 Q412 442 396 442 L142 440Z" fill="url(#teal)"/></g>
+<g id="blower-curl">
+ <path d="M390 425 C440 434 468 398 450 368 C432 340 388 352 390 382 C392 402 420 406 428 390" fill="none" stroke="#55C2B9" stroke-width="22" stroke-linecap="round"/>
+</g>
+<g id="blower-mouthpiece">
+ <rect x="76" y="404" width="76" height="32" rx="10" fill="url(#mouth)" stroke="#9C937F" stroke-width="5"/>
+ <rect x="142" y="397" width="20" height="46" rx="6" fill="#B98520"/>
+</g>
+</svg>

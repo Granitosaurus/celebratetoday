@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="rind" cx=".34" cy=".3" r=".75"><stop offset="0" stop-color="#E64A58"/><stop offset=".6" stop-color="#C42A42"/><stop offset="1" stop-color="#8E1B2E"/></radialGradient>
+  <linearGradient id="nub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0626C"/><stop offset=".55" stop-color="#C82C44"/><stop offset="1" stop-color="#8E1B2E"/></linearGradient>
+  <radialGradient id="knob" cx=".35" cy=".3" r=".7"><stop offset="0" stop-color="#FFA6A4"/><stop offset=".5" stop-color="#EA5460"/><stop offset="1" stop-color="#B8243C"/></radialGradient>
+  <radialGradient id="flesh" cx=".38" cy=".3" r=".72"><stop offset="0" stop-color="#FCF8EA"/><stop offset=".55" stop-color="#F3EACB"/><stop offset=".85" stop-color="#E2D5AC"/><stop offset="1" stop-color="#BCA56F"/></radialGradient>
+  <g id="k"><ellipse cx="4" cy="5" rx="18" ry="17" fill="#7A1428"/><circle r="16" fill="url(#knob)"/></g>
+  <path id="s" d="M-17 10 C-16 -8 -12 -19 0 -19 C12 -19 16 -8 17 10 Z" fill="url(#nub)"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-stem">
+  <path d="M167 96 L170 38 Q171 28 182 28 L188 29 Q196 31 194 40 L192 96 Z" fill="#9A7040"/>
+  <path d="M183 30 Q196 30 194 42 L192 96 L183 96 Z" fill="#6B4A2B"/>
+  <ellipse cx="182" cy="35" rx="11" ry="6" fill="#C9A06A"/>
+</g>
+<g id="whole-rind"><ellipse cx="180" cy="220" rx="114" ry="136" fill="url(#rind)"/></g>
+<g id="whole-knobs">
+  <use href="#s" transform="translate(214 92) rotate(14)"/>
+  <use href="#s" transform="translate(249 114) rotate(33)"/>
+  <use href="#s" transform="translate(276 151) rotate(55)"/>
+  <use href="#s" transform="translate(291 197) rotate(79)"/>
+  <use href="#s" transform="translate(291 245) rotate(102)"/>
+  <use href="#s" transform="translate(275 291) rotate(126)"/>
+  <use href="#s" transform="translate(247 327) rotate(148)"/>
+  <use href="#s" transform="translate(146 92) rotate(-14)"/>
+  <use href="#s" transform="translate(111 114) rotate(-33)"/>
+  <use href="#s" transform="translate(84 151) rotate(-55)"/>
+  <use href="#s" transform="translate(69 197) rotate(-79)"/>
+  <use href="#s" transform="translate(69 245) rotate(-102)"/>
+  <use href="#s" transform="translate(85 291) rotate(-126)"/>
+  <use href="#s" transform="translate(113 327) rotate(-148)"/>
+  <use href="#s" transform="translate(148 350) rotate(-167)"/>
+  <use href="#s" transform="translate(182 355) rotate(180)"/>
+  <use href="#k" x="142" y="122"/><use href="#k" x="194" y="118"/><use href="#k" x="233" y="141"/>
+  <use href="#k" x="113" y="164"/><use href="#k" x="165" y="158"/><use href="#k" x="210" y="173"/><use href="#k" x="258" y="182"/>
+  <use href="#k" x="95" y="215"/><use href="#k" x="140" y="200"/><use href="#k" x="185" y="212"/><use href="#k" x="234" y="219"/><use href="#k" x="268" y="233"/>
+  <use href="#k" x="112" y="262"/><use href="#k" x="162" y="250"/><use href="#k" x="207" y="260"/><use href="#k" x="252" y="273"/>
+  <use href="#k" x="135" y="305"/><use href="#k" x="184" y="297"/><use href="#k" x="163" y="335"/>
+</g>
+<g id="whole-highlights" fill="#FFE0D8">
+  <circle cx="137" cy="117" r="6"/><circle cx="108" cy="159" r="7"/><circle cx="160" cy="153" r="7"/><circle cx="135" cy="195" r="7"/><circle cx="90" cy="210" r="6"/>
+</g>
+<g id="open-cup-back-edge" transform="translate(0 -8)">
+  <path d="M191 350 A139 50 0 0 1 469 350 Z" fill="#A82038"/>
+  <path d="M199 350 A131 43 0 0 1 461 350 Z" fill="#EFC3B0"/>
+  <ellipse cx="330" cy="346" rx="101" ry="25" fill="#8E3A40"/>
+</g>
+<g id="open-flesh" transform="translate(0 -8)">
+  <path d="M330 244 C386 244 429 286 429 336 C429 360 410 382 380 392 Q330 402 280 392 C250 382 231 360 231 336 C231 286 274 244 330 244 Z" fill="url(#flesh)"/>
+</g>
+<g id="open-flesh-highlight" transform="translate(0 -8)" fill="#FFFFFF">
+  <ellipse cx="288" cy="286" rx="15" ry="26" transform="rotate(44 288 286)"/>
+  <circle cx="262" cy="322" r="8"/>
+</g>
+<g id="open-cup-front" transform="translate(0 -8)">
+  <path d="M195 350 C195 430 255 484 330 484 C405 484 465 430 465 350 A135 44 0 0 1 195 350 Z" fill="url(#rind)"/>
+</g>
+<g id="open-cup-cut-edge" transform="translate(0 -8)">
+  <path d="M195 350 A135 44 0 0 0 465 350 L430 346 A100 22 0 0 1 230 346 Z" fill="#F2C8B4"/>
+  <path d="M231 347 A99 22 0 0 0 429 347" fill="none" stroke="#B8706C" stroke-width="7"/>
+</g>
+<g id="open-cup-knobs" transform="translate(0 -8)">
+  <use href="#s" transform="translate(199 385) rotate(-99)"/>
+  <use href="#s" transform="translate(220 431) rotate(-125)"/>
+  <use href="#s" transform="translate(256 465) rotate(-148)"/>
+  <use href="#s" transform="translate(304 482) rotate(-173)"/>
+  <use href="#s" transform="translate(356 482) rotate(173)"/>
+  <use href="#s" transform="translate(404 465) rotate(148)"/>
+  <use href="#s" transform="translate(440 431) rotate(125)"/>
+  <use href="#s" transform="translate(461 385) rotate(99)"/>
+  <use href="#k" x="223" y="398"/><use href="#k" x="268" y="416"/><use href="#k" x="317" y="422"/><use href="#k" x="366" y="420"/><use href="#k" x="412" y="406"/><use href="#k" x="445" y="388"/>
+  <use href="#k" x="246" y="443"/><use href="#k" x="294" y="456"/><use href="#k" x="345" y="458"/><use href="#k" x="392" y="443"/><use href="#k" x="427" y="420"/>
+</g>
+</svg>

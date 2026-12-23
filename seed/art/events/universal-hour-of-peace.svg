@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C58F60"/><stop offset="1" stop-color="#94613F"/></linearGradient>
+ <linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C08A5C"/><stop offset="1" stop-color="#946240"/></linearGradient>
+ <radialGradient id="head" gradientUnits="userSpaceOnUse" cx="312" cy="66" r="58"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#EEF3F8"/><stop offset="1" stop-color="#A3B6CD"/></radialGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A6D3E8"/><stop offset=".3" stop-color="#E4F4FA"/><stop offset=".7" stop-color="#CFE8F2"/><stop offset="1" stop-color="#8FC0D9"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8CB68"/><stop offset="1" stop-color="#DD9B34"/></linearGradient>
+ <linearGradient id="dove" gradientUnits="userSpaceOnUse" x1="230" y1="50" x2="300" y2="175"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#EDF2F8"/><stop offset="1" stop-color="#A9BBD0"/></linearGradient>
+ <linearGradient id="wing" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBD7E4"/><stop offset="1" stop-color="#8FA5BF"/></linearGradient>
+</defs>
+<g id="posts" fill="url(#post)">
+ <rect x="151" y="200" width="20" height="268"/><rect x="341" y="200" width="20" height="268"/>
+</g>
+<g id="bottom-plate"><rect x="144" y="460" width="224" height="32" rx="12" fill="url(#wood)"/></g>
+<g id="glass">
+ <path fill="url(#glass)" d="M186 209H326C340 225 340 260 325 282C307 308 269 316 266 328Q264 335 266 342C269 354 307 362 325 388C340 410 340 444 326 461H186C172 444 172 410 187 388C205 362 243 354 246 342Q248 335 246 328C243 316 205 308 187 282C172 260 172 225 186 209Z"/>
+</g>
+<g id="sand-lower"><path fill="url(#sand)" d="M182 460C179 446 180 434 184 425C208 422 232 394 248 383Q256 377 264 383C280 394 304 422 328 425C332 434 333 446 330 460Z"/></g>
+<g id="sand-stream"><rect x="250" y="310" width="12" height="74" rx="4" fill="#E6A83F"/></g>
+<g id="sand-upper"><path fill="url(#sand)" d="M180 252H332C331 264 327 273 320 281C302 305 267 312 262 328H250C245 312 210 305 192 281C185 273 181 264 180 252Z"/></g>
+<g id="glass-shine" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round">
+ <path d="M192 224Q186 240 190 254" /><path d="M190 420Q193 402 208 389"/>
+</g>
+<g id="top-plate"><rect x="144" y="177" width="224" height="32" rx="12" fill="url(#wood)"/></g>
+<g id="dove-tail"><path fill="#A9BBD0" d="M235 108C205 118 172 122 134 118Q126 121 132 130L142 134Q136 142 146 146C182 156 220 156 252 148Z"/></g>
+<g id="dove-body"><path fill="url(#dove)" d="M300 62C296 88 272 96 240 104C218 110 198 118 182 130C204 152 232 164 272 164C326 164 362 138 364 104C365 88 358 78 358 66Z"/></g>
+<g id="dove-wing"><path fill="url(#wing)" d="M316 112C308 92 276 94 246 104C214 114 180 122 146 132Q178 146 212 144Q240 156 272 148C298 142 318 130 316 112Z"/></g>
+<g id="dove-feet" stroke="#E8926B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path d="M253 160V176M242 177H269M296 160V176M285 177H312"/>
+</g>
+<g id="olive-sprig">
+ <path d="M368 78Q410 90 458 72" fill="none" stroke="#6FA653" stroke-width="12" stroke-linecap="round"/>
+ <g fill="#7DB55C">
+  <path d="M397 83Q393 49 424 38Q432 68 397 83Z"/>
+  <path d="M404 84Q432 92 436 124Q403 120 404 84Z"/>
+  <path d="M436 80Q443 47 478 46Q475 78 436 80Z"/>
+  <path d="M441 77Q474 77 489 106Q455 114 441 77Z"/>
+ </g>
+</g>
+<g id="dove-head">
+ <path fill="#E8926B" d="M359 58Q380 66 396 78Q378 87 357 84Z"/>
+ <circle cx="325" cy="67" r="43" fill="url(#head)"/>
+ <circle cx="339" cy="59" r="9" fill="#25272D"/><circle cx="336" cy="56" r="3" fill="#fff"/>
+</g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.32" cy="0.27" r="0.8"><stop offset="0" stop-color="#DBF794"/><stop offset="0.55" stop-color="#ACE262"/><stop offset="1" stop-color="#7CC244"/></radialGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF2"/><stop offset="1" stop-color="#EFE8CC"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A57A4A"/><stop offset="1" stop-color="#64431F"/></linearGradient>
+<path id="sp" d="M-3,-8 C10,-8 23,-4 25,12 C18,3 9,5 -3,8 Z" fill="#2F5A20"/>
+<path id="seed" d="M-23,0 C-12,-3 -4,-13 8,-13 C25,-12 25,12 8,13 C-4,13 -12,3 -23,0 Z"/>
+</defs>
+<g id="whole-stem">
+<path d="M153,78 C155,56 154,40 146,26 C155,18 172,17 183,23 C184,42 187,58 190,76 Z" fill="url(#stem)"/>
+</g>
+<g id="whole-body">
+<path d="M170,64 C240,56 306,110 306,188 C306,262 260,330 218,405 C196,446 178,462 150,460 C126,458 120,438 100,408 C68,355 22,292 22,200 C22,118 95,70 170,64 Z" fill="url(#skin)"/>
+</g>
+<g id="whole-shading">
+<path d="M306,188 C306,262 260,330 218,405 C196,446 178,462 150,460 C130,458 122,446 112,428 C145,445 170,425 205,360 C245,295 290,250 306,188 Z" fill="#5E9C3A" opacity="0.7"/>
+</g>
+<g id="whole-spines">
+<!-- on the outline -->
+<use href="#sp" transform="translate(112,76) rotate(-115) scale(1 -1)"/>
+<use href="#sp" transform="translate(58,108) rotate(-140) scale(1 -1)"/>
+<use href="#sp" transform="translate(29,159) rotate(-166) scale(1 -1)"/>
+<use href="#sp" transform="translate(23,218) rotate(176) scale(1 -1)"/>
+<use href="#sp" transform="translate(39,279) rotate(157) scale(1 -1)"/>
+<use href="#sp" transform="translate(69,344) rotate(147) scale(1 -1)"/>
+<use href="#sp" transform="translate(104,414) rotate(147) scale(1 -1)"/>
+<use href="#sp" transform="translate(147,459) rotate(92) scale(1 -1)"/>
+<use href="#sp" transform="translate(236,76) rotate(-59)"/>
+<use href="#sp" transform="translate(289,121) rotate(-33)"/>
+<!-- on the skin -->
+<g transform="translate(120,116) rotate(75)"><use href="#sp"/></g>
+<g transform="translate(184,110) rotate(65)"><use href="#sp"/></g>
+<g transform="translate(248,132) rotate(55)"><use href="#sp"/></g>
+<g transform="translate(73,161) rotate(95)"><use href="#sp"/></g>
+<g transform="translate(145,170) rotate(78)"><use href="#sp"/></g>
+<g transform="translate(214,176) rotate(68)"><use href="#sp"/></g>
+<g transform="translate(276,190) rotate(55)"><use href="#sp"/></g>
+<g transform="translate(95,224) rotate(90)"><use href="#sp"/></g>
+<g transform="translate(176,230) rotate(75)"><use href="#sp"/></g>
+<g transform="translate(58,249) rotate(100)"><use href="#sp"/></g>
+<g transform="translate(135,279) rotate(85)"><use href="#sp"/></g>
+<g transform="translate(212,281) rotate(70)"><use href="#sp"/></g>
+<g transform="translate(97,328) rotate(92)"><use href="#sp"/></g>
+<g transform="translate(177,338) rotate(78)"><use href="#sp"/></g>
+<g transform="translate(135,385) rotate(85)"><use href="#sp"/></g>
+<g transform="translate(196,393) rotate(70)"><use href="#sp"/></g>
+<g transform="translate(159,428) rotate(80)"><use href="#sp"/></g>
+</g>
+<g id="half-rind">
+<path d="M357,162 C359,148 357,138 352,130 C361,123 374,123 383,128 C383,140 385,150 387,162 Z" fill="url(#stem)"/>
+<path d="M370,150 C428,146 488,192 488,258 C488,322 452,380 422,440 C405,475 394,491 372,490 C350,489 342,470 324,437 C296,386 244,342 244,270 C244,198 310,153 370,150 Z" fill="#66AC3A"/>
+</g>
+<g id="half-spines">
+<use href="#sp" transform="translate(299,177) rotate(-130) scale(.8 -.8)"/>
+<use href="#sp" transform="translate(251,237) rotate(-170) scale(.8 -.8)"/>
+<use href="#sp" transform="translate(255,310) rotate(157) scale(.8 -.8)"/>
+<use href="#sp" transform="translate(296,387) rotate(143) scale(.8 -.8)"/>
+<use href="#sp" transform="translate(335,456) rotate(150) scale(.8 -.8)"/>
+<use href="#sp" transform="translate(437,171) rotate(-52) scale(.8)"/>
+<use href="#sp" transform="translate(484,232) rotate(-12) scale(.8)"/>
+<use href="#sp" transform="translate(478,310) rotate(21) scale(.8)"/>
+<use href="#sp" transform="translate(442,399) rotate(30) scale(.8)"/>
+<use href="#sp" transform="translate(408,466) rotate(32) scale(.8)"/>
+</g>
+<g id="half-flesh">
+<path d="M370,163 C422,160 475,200 475,259 C475,319 441,374 411,434 C396,465 388,478 372,477 C356,477 350,461 335,431 C308,380 257,338 257,270 C257,208 315,166 370,163 Z" fill="url(#flesh)"/>
+</g>
+<g id="half-core">
+<path d="M371,168 C381,210 384,260 381,320 C379,370 376,420 372,458 C366,420 358,370 357,320 C355,260 360,210 371,168 Z" fill="#E6DDBD"/>
+</g>
+<g id="half-fibres" fill="none" stroke="#E6DDBD" stroke-width="7" stroke-linecap="round">
+<path d="M364,214 Q325,204 291,216"/><path d="M379,226 Q410,200 434,203"/>
+<path d="M359,270 Q310,258 270,268"/><path d="M382,280 Q430,258 464,260"/>
+<path d="M360,332 Q320,322 288,336"/><path d="M380,344 Q418,328 448,332"/>
+<path d="M362,394 Q342,390 329,400"/><path d="M378,402 Q398,388 415,394"/>
+</g>
+<g id="half-seeds">
+<g fill="#2B1D16">
+<use href="#seed" transform="translate(337,207) rotate(-142)"/>
+<use href="#seed" transform="translate(407,218) rotate(-34)"/>
+<use href="#seed" transform="translate(306,252) rotate(-168)"/>
+<use href="#seed" transform="translate(431,272) rotate(-8)"/>
+<use href="#seed" transform="translate(316,305) rotate(174)"/>
+<use href="#seed" transform="translate(422,329) rotate(9)"/>
+<use href="#seed" transform="translate(321,360) rotate(155)"/>
+<use href="#seed" transform="translate(412,381) rotate(27)"/>
+<use href="#seed" transform="translate(353,417) rotate(114)"/>
+</g>
+</g>
+<g id="highlights" fill="#FFFFFF">
+<path d="M48,160 C58,126 92,98 140,88 C108,104 76,128 62,164 C56,178 44,176 48,160 Z" opacity="0.35"/>
+<g opacity="0.75">
+<circle cx="340" cy="200" r="4"/><circle cx="412" cy="211" r="4"/><circle cx="307" cy="247" r="4"/><circle cx="432" cy="267" r="4"/><circle cx="315" cy="300" r="4"/><circle cx="423" cy="324" r="4"/><circle cx="318" cy="357" r="4"/><circle cx="411" cy="376" r="4"/><circle cx="349" cy="416" r="4"/>
+</g>
+</g>
+</svg>
