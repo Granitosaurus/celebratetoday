@@ -17,7 +17,7 @@ from pathlib import Path
 
 from markupsafe import Markup
 
-from . import dates, emoji
+from . import assets, dates, emoji
 
 HERE = Path(__file__).parent
 MANIFEST = HERE / "event_art.json"
@@ -65,7 +65,9 @@ def img(event: dict, kind: str = "press", cls: str = "", alt: str = "") -> Marku
     if name is None:
         return emoji.img(event.get("shown_emoji") or event.get("emoji"), kind, cls, alt)
     size = emoji.PRINTED_SIZE[kind]
+    file = f"{kind}/{name}.webp"
+    src = assets.url(f"art/{file}", PRINTED_DIR / file)
     return Markup(
-        '<img class="emoji-{} {}" src="/static/art/{}/{}.webp" alt="{}" width="{}" height="{}"'
+        '<img class="emoji-{} {}" src="{}" alt="{}" width="{}" height="{}"'
         ' loading="lazy" decoding="async" />'
-    ).format(kind, cls, kind, name, event["name"] if alt else "", size, size)
+    ).format(kind, cls, src, event["name"] if alt else "", size, size)

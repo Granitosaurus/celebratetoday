@@ -29,7 +29,9 @@ def _picture(card: cards.Card) -> Response[bytes]:
     return Response(
         cards.render(card),
         media_type="image/jpeg",
-        headers={"cache-control": "public, max-age=86400"},
+        # An hour, not longer: a card can show a user's event, and one that is taken down or made
+        # private must leave Cloudflare's cache without a purge.
+        headers={"cache-control": "public, max-age=3600"},
     )
 
 

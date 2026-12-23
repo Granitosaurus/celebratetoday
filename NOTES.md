@@ -159,8 +159,7 @@ a picture of their own; other pages get the site's card.
 
 - **Drawn** at request time by `cards.py` with Pillow (the one runtime image dependency), from the
   site's fonts, paper and printed pictures: about 0.1 s and 160 KB each. Kept in a small
-  in-memory cache; `/card/` skips the CSRF middleware because Cloudflare won't cache a response
-  that sets a cookie.
+  in-memory cache, then by Cloudflare for an hour (see Caching).
 - **`/card/...jpg`** (`routes/cards.py`) shows only what an anonymous visitor may see, in the
   language of its URL (`/lt/card/...`), never the cookie's or Accept-Language's.
 - **`?v=`** is a hash of what is on the card, so an edit gives a new URL. The route ignores it.
@@ -170,6 +169,34 @@ a picture of their own; other pages get the site's card.
 - The front page's preview names no day (sites keep previews for weeks); a `/?date=` link
   previews as that day and has its own `og:url`, or sites would follow the canonical to `/`.
 - `og:title` is the page title without the site's name; override the `og_title` block to change it.
+
+## Caching (2026-12-23)
+
+The site is only reachable through the Cloudflare Tunnel, so Cloudflare sits in front of every
+request. It caches by file extension (images, css, js, fonts; not HTML or JSON) and never a
+response that sets a cookie. The CSRF middleware sets one on any first visit, which is why
+nothing under `/static` was cached until now.
+
+| What | `Cache-Control` |
+|---|---|
+| `/static/...?v=<hash>` (images, css, js) | `public, max-age=31536000, immutable` |
+| `/static/...` without the current hash (fonts, paper, emoji.json) | `public, max-age=86400` |
+| `/card/...jpg`, robots.txt, sitemap.xml | `public, max-age=3600` |
+| `/today.json`, public export.json | `max-age=300`, `public` only with the language in the URL |
+| pages | `private, no-cache` |
+| error pages, `/mytoday.json`, private exports | `no-store` |
+
+- **`shared_cache_middleware`** (`app.py`, from sticker.homes) drops Set-Cookie from every
+  `public` response. So never mark something `public` that depends on who asks.
+- **`assets.url`** (`static_url` in templates) adds the hash of the file's content. Link static
+  files through it, `emoji_img` or `event_img`, never as a bare path.
+- **No purging**, unlike sticker.homes (`cdn.py` there): its images are uploads that can turn
+  private, ours are public build output whose URL changes with the content. Cards can show a
+  user's event, hence only an hour.
+- **Pages can't be cached at the edge**: each holds the visitor's CSRF token, login and language.
+- **Cloudflare ignores `Vary`** for Accept-Language and Cookie. A Cache Rule for the JSON would
+  be safe only because the answers without a language in the URL are `private`.
+- Replacing a font or `paper.webp` in place takes up to a day to reach people: give it a new name.
 
 ## Export format (`/api/calendars/<id>/export.json`)
 
@@ -212,8 +239,8 @@ can't host a WebView, so it draws native rows from this JSON).
 - An event in several of the calendars is listed once with all their ids and the first
   calendar's emoji override. Order: calendar order, then likes, then name.
 - **Anonymous only**: just public (unlisted or listed) calendars, no session, so the answer
-  is `public, max-age=300`, `*` CORS and ETag/304 like the export, and Cloudflare can cache
-  it per URL. A private or deleted calendar goes in `missing` instead of failing the widget.
+  has `max-age=300`, `*` CORS and ETag/304 like the export. It is `public` only with `?lang=`
+  (or a `/lt/` prefix), see Caching. A private or deleted calendar goes in `missing` instead of failing the widget.
 
 ### `/mytoday` and `/mytoday.json`: the calendars a user subscribed to
 
@@ -490,7 +517,8 @@ Step 2 of the plan, in Lithuanian first.
   per route template, per client IP (hourly) and distinct IPs per day, then writes `stats.json`
   every 15 s to `CT_STATS_DIR` (compose bind-mounts `/var/lib/roost-drop/celebratetoday.app`). The
   host's roost-agent republishes it; roost keeps per-IP rows 14 days. User-Agent is only classed.
-- `/img/` hits served from Cloudflare's edge never reach the app, so they aren't counted.
+- `/static/` and `/card/` hits served from Cloudflare's edge never reach the app, so they aren't
+  counted.
 - On stork, once: `mkdir /var/lib/roost-drop/celebratetoday.app && podman unshare chown 10001:10001
   /var/lib/roost-drop/celebratetoday.app` (check the container uid in the Dockerfile first).
 

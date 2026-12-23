@@ -18,6 +18,8 @@ from pathlib import Path
 
 from markupsafe import Markup
 
+from . import assets
+
 HERE = Path(__file__).parent
 _RANGES: list[tuple[int, int]] = [
     (int(a, 16), int(b, 16)) for a, b in json.loads((HERE / "emoji_allowlist.json").read_text())
@@ -77,13 +79,19 @@ def _printed(kind: str) -> frozenset[str]:
     return frozenset(p.stem for p in folder.glob("*.webp")) if folder.is_dir() else frozenset()
 
 
-def image_url(char: str | None, kind: str = "press") -> str | None:
-    """URL of the printed image for an emoji, or None if there isn't one (the page then falls
-    back to the character itself)."""
+def image_name(char: str | None, kind: str = "press") -> str | None:
+    """The printed image of an emoji as a path under static/, or None if there isn't one."""
     base = normalize(char)
     if not base or kind not in PRINTED_SIZE or hexcode(base) not in _printed(kind):
         return None
-    return f"/static/emoji/{kind}/{hexcode(base)}.webp"
+    return f"emoji/{kind}/{hexcode(base)}.webp"
+
+
+def image_url(char: str | None, kind: str = "press") -> str | None:
+    """URL of the printed image for an emoji, or None if there isn't one (the page then falls
+    back to the character itself)."""
+    name = image_name(char, kind)
+    return assets.url(name, PRINTED_DIR / name.removeprefix("emoji/")) if name else None
 
 
 def img(char: str | None, kind: str = "press", cls: str = "", alt: str = "") -> Markup:

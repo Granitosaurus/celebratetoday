@@ -27,8 +27,8 @@
   {% if noindex %}<meta name="robots" content="{{ 'noindex, nofollow' if nofollow else 'noindex' }}" />{% endif %}
   <link rel="preload" href="/static/fonts/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/static/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/static/app.css?v={{ version }}" />
-  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="{{ static_url('app.css') }}" />
+  <link rel="icon" href="{{ static_url('favicon.svg') }}" type="image/svg+xml" />
   {% block head %}{% endblock %}
 </head>
 <body class="min-h-screen flex flex-col"{% if today_key %} data-today-key="{{ today_key }}"{% endif %}{% block body_attrs %}{% endblock %}>
@@ -135,7 +135,7 @@
       </div>
     </div>
   </footer>
-  <script src="/static/app.js?v={{ version }}"></script>
+  <script src="{{ static_url('app.js') }}"></script>
   {% block scripts %}{% endblock %}
 </body>
 </html>

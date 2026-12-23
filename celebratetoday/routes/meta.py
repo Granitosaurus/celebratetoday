@@ -10,6 +10,8 @@ from litestar import Response, get
 from .. import bluesky, dates, db, services
 from ..config import settings
 
+SHARED_HOUR = {"cache-control": "public, max-age=3600"}  # the same for everybody
+
 
 @get("/oauth/client-metadata.json", sync_to_thread=False)
 def oauth_client_metadata() -> dict:
@@ -49,7 +51,7 @@ def robots() -> Response:
         "Disallow: /my/\nDisallow: /pebble/\nDisallow: /events?\nDisallow: /events/new\n\n"
         f"Sitemap: {settings.url('/sitemap.xml')}\n"
     )
-    return Response(body, media_type="text/plain")
+    return Response(body, media_type="text/plain", headers=SHARED_HOUR)
 
 
 @get("/sitemap.xml", sync_to_thread=True)
@@ -84,4 +86,4 @@ def sitemap() -> Response:
         + "\n".join(urls)
         + "\n</urlset>\n"
     )
-    return Response(body, media_type="application/xml")
+    return Response(body, media_type="application/xml", headers=SHARED_HOUR)

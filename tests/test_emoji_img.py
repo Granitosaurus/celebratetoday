@@ -14,14 +14,14 @@ def _printed(tmp_path, monkeypatch, *names):
 def test_printed_emoji_is_an_image(tmp_path, monkeypatch):
     _printed(tmp_path, monkeypatch, "1F514")
     html = str(emoji.img("🔔", alt="Bell"))
-    assert 'src="/static/emoji/press/1F514.webp"' in html
+    assert 'src="/static/emoji/press/1F514.webp?v=' in html
     assert 'alt="Bell"' in html
     emoji._printed.cache_clear()
 
 
 def test_variation_selector_is_dropped(tmp_path, monkeypatch):
     _printed(tmp_path, monkeypatch, "2747")
-    assert emoji.image_url("❇️") == "/static/emoji/press/2747.webp"
+    assert emoji.image_name("❇️") == "emoji/press/2747.webp"
     emoji._printed.cache_clear()
 
 

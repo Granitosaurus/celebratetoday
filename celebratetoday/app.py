@@ -8,7 +8,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
-from urllib.parse import urlencode
+from urllib.parse import parse_qs, urlencode
 
 from litestar import Litestar, Request
 from litestar.config.csrf import CSRFConfig
@@ -21,7 +21,7 @@ from litestar.static_files import create_static_files_router
 from litestar.template.config import TemplateConfig
 from litestar.types import ASGIApp, Message, Receive, Scope, Send
 
-from . import art, db, emoji, i18n, services, ui, webstats
+from . import art, assets, db, emoji, i18n, services, ui, webstats
 from .config import settings
 from .routes import admin, api, auth, cards, meta, pages, translations
 from .web import current_user, render
@@ -128,6 +128,7 @@ def _configure_jinja(engine: JinjaTemplateEngine) -> None:
         lang_attrs=i18n.lang_attrs,
         emoji_img=emoji.img,
         event_img=art.img,
+        static_url=assets.url,
         **ui.GLOBALS,
         claim_kinds=services.CLAIM_KINDS,
     )
@@ -201,6 +202,39 @@ def security_headers_middleware(app: ASGIApp) -> ASGIApp:
     return middleware
 
 
+def shared_cache_middleware(app: ASGIApp) -> ASGIApp:
+    """Set the cache policy of /static files, and drop Set-Cookie from every `public` response.
+
+    The session and CSRF middlewares can add a cookie to any response. Cloudflare won't cache a
+    response that sets one, and no cache should ever hand one person's cookie to the next. A
+    picture needs no cookie: the next page view sets it.
+    """
+
+    async def middleware(scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await app(scope, receive, send)
+            return
+
+        async def send_cacheable(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                path = scope["path"]
+                if path.startswith("/static/") and message["status"] == 200:
+                    version = parse_qs(scope["query_string"].decode("latin-1")).get("v", [None])[0]
+                    policy = assets.cache_control(path.removeprefix("/static/"), version)
+                    headers = [(k, v) for k, v in headers if k.lower() != b"cache-control"]
+                    headers.append((b"cache-control", policy.encode()))
+                cache = b",".join(v for k, v in headers if k.lower() == b"cache-control")
+                if b"public" in cache.lower():
+                    headers = [(k, v) for k, v in headers if k.lower() != b"set-cookie"]
+                message["headers"] = headers
+            await send(message)
+
+        await app(scope, receive, send_cacheable)
+
+    return middleware
+
+
 def create_app() -> Litestar:
     return Litestar(
         route_handlers=[
@@ -225,6 +259,7 @@ def create_app() -> Litestar:
         ),
         middleware=[
             security_headers_middleware,
+            shared_cache_middleware,
             session_config.middleware,
         ],
         csrf_config=CSRFConfig(
