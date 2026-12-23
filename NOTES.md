@@ -225,6 +225,20 @@ description (only with `?full=1`). `?year=` picks the year (default: current). T
 no timestamp so the ETag is stable until the data changes; `If-None-Match` gets a 304.
 Anyone who can see the calendar can fetch it; a private one is 404 for others.
 
+## Feeds (`/calendar/<slug>/feed.ics`, `feed.xml`, 2026-12-23)
+
+Next to every public or link-only calendar's page, users' calendars too (`feeds.py`,
+`routes/feeds.py`). Private ones are 404: a calendar app has no login (a secret address per
+user, which `/mytoday` would need too, is a possible follow-up).
+
+- **iCalendar**: a fixed day is one event repeating yearly from 2024 (a leap year, for Feb 29),
+  a moving one is an event per year from last year to two years on. UIDs come from the event id,
+  so an edit updates the entry in people's apps instead of adding another.
+- **RSS**: one item per day that has events, the last two weeks (UTC), so a calendar of name
+  days doesn't flood a reader.
+- The language is the URL's only (`/lt/calendar/...`), so they are cacheable (an hour) and
+  carry no cookie.
+
 ## Today for a widget (`/today.json`)
 
 Feeds a phone home screen widget (Android: Jetpack Glance in a separate app repo; a widget

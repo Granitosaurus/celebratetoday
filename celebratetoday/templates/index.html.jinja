@@ -1,6 +1,7 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import story, kicker_for, calendar_card, moon_name, cta_card with context %}
 {% set front = true %}
+{% block head %}<link rel="alternate" type="application/rss+xml" title="{{ site_name }}" href="{{ '/' ~ content_lang if content_lang and content_lang != 'en' }}/calendar/international/feed.xml" />{% endblock %}
 {% block title %}{{ site_name }} · {{ t('Something worth celebrating, every day of the year') }}{% endblock %}
 {# A shared `?date=` link previews as that day; the plain front page changes daily, so its preview doesn't name one. #}
 {% block og_title %}{% if scoped_key %}{{ label }} · {{ t('special days') }}{% else %}{{ t('Something worth celebrating, every day of the year') }}{% endif %}{% endblock %}
