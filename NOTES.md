@@ -370,8 +370,10 @@ UI stays English (browser translation covers it), so there is no gettext.
 - **Names**: name-day names are never translated. City, animal, plant and public-holiday names
   come from Wikidata / python-holidays as approved rows, so their names are skipped
   (`NAMES_FROM_ELSEWHERE`, matched on the calendar slug) unless the event is also in another
-  site calendar (e.g. "Dog" is an emoji too). `--fill-names` machine-translates whatever names
-  those imports left missing.
+  site calendar (e.g. "Dog" is an emoji too). Whatever names those
+  imports left missing is machine-translated too (the default since 2026-12-24: no Wikidata label
+  import for animals, cities and plants ever landed, so their names stayed English and `stats`
+  didn't say so). `--no-fill-names` leaves them out.
 - **Translation memory**, `seed/translations/machine/<lang>.json` (apart from the trusted
   imports one folder up): `source_hash -> text`, plus `origin`
   (file default) and `origins` (exceptions); `en.json` holds the sources for reviewers. Keyed by
@@ -397,7 +399,7 @@ UI stays English (browser translation covers it), so there is no gettext.
 ### Interface text (`ui.py`, `ct ui`, 2026-12-20)
 
 The site's own text (nav, buttons, headings, messages) is translated apart from the content.
-Step 2 of the plan, in Lithuanian first.
+Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 
 - **Catalog**: `seed/translations/ui/<lang>.json`, `{"strings": {English text: translation}}`,
   keyed by the English itself. Plurals are `"{n} event || {n} events": {"one":, "few":,

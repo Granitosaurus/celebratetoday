@@ -66,6 +66,10 @@ p { text-wrap: pretty; }
 /* Lithuanian capitals and ogoneks, and Thai's stacked marks, need taller lines at display sizes. */
 :lang(lt) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl, .masthead-title, .headline-xl) { line-height: 1.2; }
 :lang(th) :is(.text-4xl, .text-5xl, .text-6xl, .text-7xl, .masthead-title, .headline-xl) { line-height: 1.4; letter-spacing: 0; }
+/* Thai has no capitals or italics, and spacing its letters out pulls syllables apart. A drop cap would
+   cut a leading vowel (เ แ โ) off its syllable. */
+:lang(th) * { letter-spacing: 0 !important; font-style: normal !important; }
+:lang(th).dropcap::first-letter, :lang(th) .dropcap::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
 
 .font-display {
   font-family: var(--font-display);

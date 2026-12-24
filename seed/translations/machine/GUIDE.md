@@ -70,7 +70,7 @@ the whole thing as natural prose in the target language.
   see the names rule above.
 - Don't start every sentence the same way: "Celebrates ..." is many hundreds of sentences, so
   vary it naturally ("Šventė skirta ...", "Proga pagerbti ...", "Diena, kai ...").
-- No full stop is added or removed: if the source ends with one, the translation does.
+- No full stop is added or removed: if the source ends with one, the translation does (not in Thai).
 
 ## Calendars: name days, public holidays, astronomy
 
@@ -87,6 +87,26 @@ the whole thing as natural prose in the target language.
   use the language's established astronomy terms (Lithuanian: Jaunatis, Pilnatis, Perseidai,
   visiškas Saulės užtemimas). Keep times (`02:36 UTC`) and degrees exactly.
 - Calendar `title` is a short title; `blurb` one or two sentences, like a description.
+
+## Thai
+
+- **No full stop** at the end, whatever the source does; separate sentences with a space. No
+  space between the words of a sentence. No ครับ/ค่ะ/นะคะ. Arabic digits, never Thai ones.
+- **Years stay in the Common Era**, as in the source: "ปี 1846" or "ค.ศ. 1846", never พ.ศ.
+  Decades: "ทศวรรษ 1860"; centuries: "คริสต์ศตวรรษที่ 19".
+- **Names of days** start with "วัน": World X Day "วัน...โลก", International X Day "วัน...สากล",
+  awareness "วันตระหนักรู้เรื่อง...", appreciation "วันขอบคุณ...", remembrance "วันรำลึก...",
+  Independence Day "วันประกาศเอกราช", National Day (of a country) "วันชาติ...". Use the
+  official Thai name where one exists (วันสตรีสากล, วันสิ่งแวดล้อมโลก, วันงดสูบบุหรี่โลก). US
+  "National X Day" is "วัน..." without "แห่งชาติ". Weeks and months: "สัปดาห์...", "เดือน...".
+- **Thailand's own days** take their official names (วันแม่แห่งชาติ, วันจักรี, วันฉัตรมงคล), and
+  texts about the Thai royal family are written in formal, respectful Thai (ราชาศัพท์).
+- An event is "วันสำคัญ", a calendar "ปฏิทิน", a name day "วันชื่อ", the UN "สหประชาชาติ" (WHO
+  "องค์การอนามัยโลก"), the Moon "ดวงจันทร์", new moon "จันทร์ดับ", full moon "จันทร์เต็มดวง".
+- Suggestions ("; bake one today") are friendly and impersonal: "ลอง...", "ชวน...", not "จง...".
+- Foreign names: the established Thai transliteration (Royal Institute style), else keep the
+  Latin spelling. Don't invent Thai names for animals and plants: use the common Thai name if
+  there is one, else the transliterated English name with its kind in front (นก..., ปลา...).
 
 ## Checks (what import rejects)
 

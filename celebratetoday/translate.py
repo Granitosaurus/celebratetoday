@@ -8,8 +8,9 @@ proposed rows are never touched: this module only ever writes `machine` rows.
 
 Names are skipped where another source fills them: name days are names and are never
 translated; city, animal, plant and public-holiday names come from Wikidata and
-python-holidays as approved rows (`NAMES_FROM_ELSEWHERE`). `--fill-names` lets a later run
-machine-translate the names those imports left missing (never name days).
+python-holidays as approved rows (`NAMES_FROM_ELSEWHERE`). The `ct translate` commands also
+machine-translate the names those imports left missing (never name days); `--no-fill-names`
+leaves them out.
 
 The translations are kept as a translation memory in the repo, `seed/translations/machine/`, one
 file per language mapping `services.source_hash(source text)` to the translated text, plus
@@ -286,14 +287,23 @@ def refresh_machine(conn: sqlite3.Connection, memory: Memory, langs: Iterable[st
     """Rewrite machine rows whose source is unchanged but whose text the memory has since
     corrected (a reviewed translation); returns how many changed. Approved and proposed rows
     are never touched."""
+    # One pass over the rows: an UPDATE per memory entry would scan the table for each of them.
     n = 0
     for lang in langs:
-        for h, text in memory.strings.get(lang, {}).items():
-            n += conn.execute(
-                "UPDATE translations SET text = ?, origin = ?, updated_at = ?"
-                " WHERE status = 'machine' AND lang = ? AND source_hash = ? AND text != ?",
-                (text, memory.origins[lang][h], db.iso(db.now()), lang, h, text),
-            ).rowcount
+        strings = memory.strings.get(lang, {})
+        rows = conn.execute(
+            "SELECT id, source_hash, text FROM translations WHERE status = 'machine' AND lang = ?",
+            (lang,),
+        ).fetchall()
+        stale = [
+            (strings[h], memory.origins[lang][h], db.iso(db.now()), r["id"])
+            for r in rows
+            if (h := r["source_hash"]) in strings and strings[h] != r["text"]
+        ]
+        conn.executemany(
+            "UPDATE translations SET text = ?, origin = ?, updated_at = ? WHERE id = ?", stale
+        )
+        n += len(stale)
     return n
 
 
