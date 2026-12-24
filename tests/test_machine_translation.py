@@ -240,6 +240,20 @@ def test_import_chunks_then_load(client, seed_dir, tmp_path, capsys):
     assert {j.field for j in jobs()} == {"blurb"}
 
 
+def test_the_commands_include_names_another_source_left_missing(client, seed_dir, tmp_path, capsys):
+    make_set("Cities", [ev("Vilnius", "Capital of Lithuania.")])
+    cli.translate_stats(langs="th", fields="name")
+    assert "unique_texts 1" in capsys.readouterr().out  # a gap is reported, not hidden
+    out = tmp_path / "todo"
+    cli.translate_export(out, langs="th", fields="name")
+    fill(out, lambda r: "วิลนีอุส")
+    cli.translate_import(out)
+    with db.connect() as conn:
+        conn.execute("DELETE FROM translations")
+    cli.translate_load(langs="th")
+    assert ("event", "name", "th", "Vilnius") not in keyset(jobs(("th",), fill_names=True))
+
+
 def test_import_rejects_checks_and_unknown_ids(client, seed_dir, tmp_path, capsys):
     make_set("Year 2027", [ev("Year 2027 Day", "In 2027.")])
     out = tmp_path / "todo"

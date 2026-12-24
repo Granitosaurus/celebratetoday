@@ -29,7 +29,7 @@
   <datalist id="filter-tags">{% for tag_slug, desc in tags.items() if tag_counts[tag_slug] %}<option value="{{ tag_slug }}" label="{{ tag_name(desc) }}"></option>{% endfor %}</datalist>
   <select name="country" class="select select-sm w-40" data-autosubmit aria-label="{{ t('Country') }}">
     <option value="">{{ t('Everywhere') }}</option>
-    {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ country_name(code, name) }}</option>{% endfor %}
+    {% for code, name in countries.items() %}<option value="{{ code }}" {{ 'selected' if country == code }}>{{ t('Worldwide') if code == 'WW' else country_name(code, name) }}</option>{% endfor %}
   </select>
   <button class="btn btn-sm btn-pop">{{ t('Apply') }}</button>
   {% if q or tag or country %}<a rel="nofollow" class="btn btn-sm btn-ghost" href="{{ events_url(base, q='', tag='', country='') }}">{{ t('Clear') }}</a>{% endif %}

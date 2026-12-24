@@ -382,3 +382,10 @@ def test_a_translated_flash_appears_on_the_next_page(client, ui_dir):
     client.set_session_data({"user_id": user["id"], "flash": [flash]})
     page = client.get("/lt/")
     assert "Sveiki, Jonas!" in page.text
+
+
+def test_the_country_filter_is_translated(client, ui_dir):
+    write_catalog(ui_dir, strings={"Worldwide": "Visame pasaulyje"})
+    page = client.get("/lt/events").text
+    assert ">Visame pasaulyje</option>" in page
+    assert ">Worldwide</option>" not in page

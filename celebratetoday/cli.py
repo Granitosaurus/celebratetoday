@@ -461,7 +461,7 @@ def _save_jobs(jobs, memory) -> int:
 def translate_stats(
     langs: str = "tier1",
     deck: list[str] | None = None,
-    fill_names: bool = False,
+    fill_names: bool = True,
     fields: str = "",
 ) -> None:
     """How much is left to translate: rows, and unique texts x languages (what a translator
@@ -484,7 +484,7 @@ def translate_stats(
 
 @translate_app.command(name="load")
 def translate_load(
-    langs: str = "all", deck: list[str] | None = None, fill_names: bool = False
+    langs: str = "all", deck: list[str] | None = None, fill_names: bool = True
 ) -> None:
     """Save the seed/translations/machine/ memory into the database as machine rows, wherever a
     field has no approved row and no up-to-date machine row, and rewrite machine rows whose
@@ -507,7 +507,7 @@ def translate_export(
     out: Path,
     langs: str = "lt",
     deck: list[str] | None = None,
-    fill_names: bool = False,
+    fill_names: bool = True,
     fields: str = "",
     chunk: int = 200,
 ) -> None:
@@ -542,7 +542,7 @@ def translate_import(
     path: Path,
     origin: str = "machine:claude-code",
     langs: str = "all",
-    fill_names: bool = False,
+    fill_names: bool = True,
 ) -> None:
     """Read translated JSONL (a file, or a directory of `export` chunks) into
     seed/translations/machine/ and the database. Rows that fail the checks (empty, too long, a
