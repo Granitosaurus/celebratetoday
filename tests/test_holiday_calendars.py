@@ -10,7 +10,7 @@ FILES = sorted((SEED / "calendars").glob("holidays-*.json"))
 def test_holiday_calendars_import_once_and_share_events(client):
     from celebratetoday import db, services
 
-    assert len(FILES) == 12
+    assert len(FILES) == 13
     with db.connect() as conn:
         for r in json.loads((SEED / "events.json").read_text()):
             services.create_event(conn, None, r, source="seed", status="public")
@@ -51,3 +51,24 @@ def test_holiday_calendars_import_once_and_share_events(client):
     assert {"n": "Easter", "y": 2027} in [{"n": e["n"], "y": e.get("y")} for e in days["03-28"]]
     # the export carries next year's Easter too, marked with its year
     assert [e.get("y") for e in days["04-16"] if e["n"] == "Easter"] == [2028]
+
+
+def test_australia_lists_state_holidays_beside_its_library_days(client):
+    from celebratetoday import db, services
+
+    spec = json.loads((SEED / "calendars" / "holidays-au.json").read_text())
+    on = {(e["name"], e["year"]): (e["month"], e["day"]) for e in spec["events"]}
+    assert on["King's Birthday", 2027] == (6, 14)
+    assert on["Melbourne Cup Day", 2028] == (11, 7)
+    assert on["Reconciliation Day", 2027] == (5, 31)
+    assert not any(" in ." in e["description"] for e in spec["events"])  # no native name
+    with db.connect() as conn:
+        for r in json.loads((SEED / "events.json").read_text()):
+            if r["scope"] == "AU" or r["name"] == "Boxing Day":
+                services.create_event(conn, None, r, source="seed", status="public")
+        c, _created, _added = services.import_calendar_spec(conn, spec)
+        events = {e["name"]: e for e in services.calendar_events(conn, c["id"])}
+        # Anzac Day is military, so it is only here because it is a public holiday
+        assert "holiday" in events["Anzac Day"]["tags"].split()
+        assert "Fairy Bread Day" in events and "Boxing Day" in events
+        assert "National Flag Day" not in events

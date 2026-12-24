@@ -75,6 +75,8 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
     spec), every one tagged `holiday` (also added to reused library events like Christmas Day,
     so the tag means "a day off by law somewhere"). Re-importing a country spec prunes only
     spec events, never the country's library events.
+    Australia's spec has the holidays of single states too, tagged `holiday` as well; the
+    description says where it is a day off.
   Excluded events stay in the library and on day pages, and anyone can add them to their own
   calendars. `ct curate` also renames the pre-v7 calendars in place (Official -> International
   Days, US Days and "<Country> Public Holidays" -> the country), keeping ids, likes and follows
