@@ -1,3 +1,3 @@
 """celebratetoday.app - a shared library of special days, and calendars built from it."""
 
-__version__ = "0.12.0"
+__version__ = "0.12.1"
