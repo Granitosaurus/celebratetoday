@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C25A40"/><stop offset="1" stop-color="#8E3626"/></linearGradient>
+<linearGradient id="pl" x1="0" x2="1"><stop offset="0" stop-color="#FFF9EA"/><stop offset=".7" stop-color="#FBF3DF"/><stop offset="1" stop-color="#DCCBA4"/></linearGradient>
+<linearGradient id="pr" x1="0" x2="1"><stop offset="0" stop-color="#D5C299"/><stop offset=".3" stop-color="#FBF3DF"/><stop offset="1" stop-color="#F1E6CA"/></linearGradient>
+<linearGradient id="grn" x1="0" x2="1"><stop offset="0" stop-color="#B5DC9C"/><stop offset="1" stop-color="#82AA6E"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BCD3FF"/><stop offset="1" stop-color="#80A8F8"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E9DFF"/><stop offset="1" stop-color="#3F6FE0"/></linearGradient>
+<path id="p" d="M-5-6C-6-40-10-62-23-88L-21-103L-11-91L-4-108L4-92L13-106L15-90L25-98C11-66 7-40 5-6Z"/>
+</defs>
+<g id="book-cover">
+<path fill="url(#cov)" d="M256 350C205 305 120 292 40 314Q36 315 36 320L19 466Q18 476 28 474C105 456 200 462 238 488Q256 500 274 488C312 462 407 456 484 474Q494 476 493 466L476 320Q476 315 472 314C392 292 307 305 256 350Z"/>
+</g>
+<g id="page-block">
+<path fill="#DCCBA4" d="M50 312L34 456C115 438 210 448 256 484C302 448 397 438 478 456L462 312L256 350Z"/>
+</g>
+<g id="page-left">
+<path fill="url(#pl)" d="M256 338C212 290 130 283 52 303L38 438C118 420 210 430 256 470Z"/>
+</g>
+<g id="page-right">
+<path fill="url(#pr)" d="M256 338C300 290 382 283 460 303L474 438C394 420 302 430 256 470Z"/>
+</g>
+<g id="page-fold">
+<path fill="#C4AD7E" d="M256 336Q264 400 256 472Q248 400 256 336Z"/>
+</g>
+<g id="stem">
+<path fill="none" stroke="#85AC70" stroke-width="16" stroke-linecap="round" d="M256 392C254 320 253 245 261 180"/>
+</g>
+<g id="leaves">
+<path fill="url(#grn)" d="M256 338C244 298 215 260 160 226C208 236 250 270 262 318Z"/>
+<path fill="url(#grn)" d="M255 296C262 252 296 215 356 192C318 220 284 258 260 320Z"/>
+</g>
+<g id="flower-bulb">
+<g transform="translate(264 160) rotate(12)">
+<path fill="url(#grn)" d="M-13-30C-23-20-26-8-25 4C-24 22-13 32 0 32C13 32 24 22 25 4C26-8 23-20 13-30Z"/>
+</g>
+</g>
+<g id="bulb-scales">
+<g transform="translate(264 160) rotate(12)" fill="#D5EDBE" stroke="#5F8050" stroke-width="4" stroke-linejoin="round">
+<path d="M-18 19Q-17 0-9-6Q0 4 0 24Q-9 27-18 19Z"/>
+<path d="M0 24Q0 4 9-6Q17 0 18 19Q9 27 0 24Z"/>
+<path d="M-24 2Q-23-14-17-21Q-9-12-9 4Q-16 8-24 2Z"/>
+<path d="M-10 0Q-9-17 0-24Q9-17 10 0Q0 6-10 0Z"/>
+<path d="M9 4Q9-12 17-21Q23-14 24 2Q16 8 9 4Z"/>
+</g>
+</g>
+<g id="petals-back" fill="url(#bk)">
+<g transform="translate(270 134) rotate(10)">
+<use href="#p" transform="rotate(-42)"/>
+<use href="#p" transform="rotate(-14) scale(1.02)"/>
+<use href="#p" transform="rotate(15) scale(1.02)"/>
+<use href="#p" transform="rotate(43)"/>
+</g>
+</g>
+<g id="petals-front" fill="url(#fr)">
+<g transform="translate(270 134) rotate(10)">
+<use href="#p" transform="translate(-5 4) rotate(-91) scale(.92)"/>
+<use href="#p" transform="translate(-4 0) rotate(-66)"/>
+<use href="#p" transform="translate(4 0) rotate(66)"/>
+<use href="#p" transform="translate(5 4) rotate(91) scale(.92)"/>
+</g>
+</g>
+<g id="flower-centre">
+<g transform="translate(270 134) rotate(10)" stroke-linecap="round" fill="none">
+<path fill="#6A3FA0" d="M-19-2L-42-40L-20-29L-29-62L-11-41L-12-74L-1-46L8-70L11-42L27-66L20-31L42-46L19-2Q0 8-19-2Z"/>
+<path stroke="#C878DC" stroke-width="12" d="M-23-33L-31-41M-13-40L-19-55M-4-44L-7-61M6-43L8-58M14-36L21-52M20-25L31-36"/>
+</g>
+</g>
+</svg>

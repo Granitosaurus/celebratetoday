@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="fur" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FAD7A6"/><stop offset="0.6" stop-color="#F2C084"/><stop offset="1" stop-color="#DCA266"/>
+</radialGradient>
+<linearGradient id="limb" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#E2A86C"/><stop offset="1" stop-color="#C4874F"/>
+</linearGradient>
+<radialGradient id="leg" cx="0.35" cy="0.25" r="0.85">
+<stop offset="0" stop-color="#FBD5A2"/><stop offset="1" stop-color="#DDA266"/>
+</radialGradient>
+<radialGradient id="pale" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFF3DC"/><stop offset="1" stop-color="#F5DDB6"/>
+</radialGradient>
+<linearGradient id="patchg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#B4D8F2"/><stop offset="1" stop-color="#86B0D4"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="ears" transform="rotate(-7 256 250)">
+<circle cx="150" cy="70" r="47" fill="url(#fur)"/>
+<circle cx="362" cy="70" r="47" fill="url(#fur)"/>
+<circle cx="153" cy="74" r="26" fill="url(#pale)"/>
+<circle cx="359" cy="74" r="26" fill="url(#pale)"/>
+</g>
+<g id="torso">
+<ellipse cx="256" cy="322" rx="115" ry="119" fill="url(#fur)"/>
+<ellipse cx="256" cy="256" rx="90" ry="24" fill="#A8723F" opacity="0.55"/>
+</g>
+<g id="patch" transform="translate(-20 4) rotate(6 276 320)">
+<rect x="242" y="282" width="76" height="76" rx="7" fill="url(#patchg)"/>
+<g stroke="#3B2C25" stroke-width="10" stroke-linecap="round">
+<path d="M259 274v17M280 274v17M301 274v17M259 349v17M280 349v17M301 349v17M234 299h17M234 320h17M234 341h17M309 299h17M309 320h17M309 341h17"/>
+</g>
+</g>
+<g id="arms" fill="url(#limb)">
+<path transform="translate(-7 0)" d="M178 250C136 254 101 309 93 360C87 398 109 416 133 410C161 402 165 366 175 338C185 312 207 290 209 274C209 258 196 249 178 250Z"/>
+<path transform="translate(7 0)" d="M334 250C376 254 411 309 419 360C425 398 403 416 379 410C351 402 347 366 337 338C327 312 305 290 303 274C303 258 316 249 334 250Z"/>
+</g>
+<g id="legs" fill="url(#leg)">
+<path d="M224 368C190 350 140 360 100 392C60 424 62 480 110 489C150 496 175 462 212 446C248 430 256 388 224 368Z"/>
+<path d="M288 368C322 350 372 360 412 392C452 424 450 480 402 489C362 496 337 462 300 446C264 430 256 388 288 368Z"/>
+</g>
+<g id="foot-soles" fill="url(#pale)">
+<ellipse cx="115" cy="440" rx="40" ry="43" transform="rotate(20 115 440)"/>
+<ellipse cx="397" cy="440" rx="40" ry="43" transform="rotate(-20 397 440)"/>
+</g>
+<g id="head" transform="rotate(-7 256 250)">
+<ellipse cx="256" cy="163" rx="126" ry="98" fill="url(#fur)"/>
+</g>
+<g id="muzzle" transform="rotate(-7 256 250)">
+<ellipse cx="256" cy="208" rx="66" ry="49" fill="url(#pale)"/>
+</g>
+<g id="eyes" transform="rotate(-7 256 250)">
+<circle cx="199" cy="149" r="18" fill="#3B2C25"/>
+<circle cx="313" cy="149" r="18" fill="#3B2C25"/>
+<circle cx="193" cy="143" r="5" fill="#F4EEE4"/>
+<circle cx="307" cy="143" r="5" fill="#F4EEE4"/>
+</g>
+<g id="nose-mouth" transform="rotate(-7 256 250)">
+<path d="M229 184Q256 172 283 184Q283 196 256 210Q229 196 229 184Z" fill="#3B2C25"/>
+<path d="M256 205V231M232 232H280" fill="none" stroke="#3B2C25" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="daisy-stem">
+<path d="M213 460Q290 484 392 466" fill="none" stroke="#6DBA5C" stroke-width="15" stroke-linecap="round"/>
+<path d="M290 472Q314 438 350 446Q328 478 290 472Z" fill="#92D478"/>
+</g>
+<g id="daisy-flower" transform="translate(196 446)">
+<g fill="#FAF7EF" stroke="#A9B4C2" stroke-width="4">
+<g id="p"><ellipse cx="0" cy="-25" rx="13" ry="23"/></g>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(45)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(90)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(135)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(180)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(225)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(270)"/>
+<ellipse cy="-25" rx="13" ry="23" transform="rotate(315)"/>
+</g>
+<circle r="19" fill="#E8B93C"/>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2AE68"/><stop offset=".5" stop-color="#D4874C"/><stop offset="1" stop-color="#AE6834"/></linearGradient>
+<linearGradient id="leg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E3F26"/><stop offset="1" stop-color="#442414"/></linearGradient>
+<linearGradient id="bez" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EACB"/><stop offset="1" stop-color="#CDB98C"/></linearGradient>
+<radialGradient id="sky" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#232842"/><stop offset="1" stop-color="#0C0D16"/></radialGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E4E8EE"/><stop offset="1" stop-color="#767D89"/></radialGradient>
+<radialGradient id="knob" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE39A"/><stop offset="1" stop-color="#D99E2E"/></radialGradient>
+</defs>
+<g id="antenna">
+<path d="M248 160L174 44M264 160L338 44" stroke="#959CA8" stroke-width="16" stroke-linecap="round" fill="none"/>
+<circle cx="174" cy="44" r="22" fill="url(#ball)"/>
+<circle cx="338" cy="44" r="22" fill="url(#ball)"/>
+<path d="M214 166Q218 132 256 132Q294 132 298 166Z" fill="#55301C"/>
+</g>
+<g id="legs" fill="url(#leg)">
+<path d="M112 426H158L134 491Q131 497 122 497Q100 497 103 487Z"/>
+<path d="M354 426H400L409 487Q412 497 390 497Q381 497 378 491Z"/>
+</g>
+<g id="cabinet">
+<rect x="70" y="158" width="372" height="284" rx="42" fill="url(#wood)"/>
+<path d="M70 394Q72 442 116 442H396Q440 442 442 394Q430 420 392 420H120Q82 420 70 394Z" fill="#55301C"/>
+<path d="M106 168H406" stroke="#FFD09A" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+</g>
+<g id="control-strip">
+<rect x="355" y="180" width="76" height="232" rx="22" fill="#6E3D22"/>
+</g>
+<g id="knobs">
+<circle cx="393" cy="240" r="31" fill="url(#knob)"/>
+<circle cx="393" cy="326" r="31" fill="url(#knob)"/>
+<path d="M393 240L378 223M393 326L411 313" stroke="#55301C" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="screen-bezel">
+<rect x="81" y="176" width="266" height="246" rx="54" fill="url(#bez)"/>
+</g>
+<g id="screen">
+<path d="M135 188Q214 180 293 188Q333 192 336 232Q342 299 336 366Q333 406 293 410Q214 418 135 410Q95 406 92 366Q86 299 92 232Q95 192 135 188Z" fill="url(#sky)"/>
+</g>
+<g id="stars" fill="#F2F2EC">
+<path id="s" d="M121 201Q125 217 139 221Q125 225 121 241Q117 225 103 221Q117 217 121 201Z"/>
+<use href="#s" transform="translate(186 1)"/>
+<use href="#s" transform="translate(-1 154)"/>
+<use href="#s" transform="translate(187 153)"/>
+<circle cx="321" cy="286" r="8"/>
+</g>
+<g id="spiral">
+<!-- 3 turns, diameter about 80% of the screen height -->
+<path d="M214 299a13 13 0 0 1 26 0a26 26 0 0 1-52 0a39 39 0 0 1 78 0a52 52 0 0 1-104 0a65 65 0 0 1 130 0a78 78 0 0 1-156 0" fill="none" stroke="#F2F2EC" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="screen-glare">
+<path d="M102 268Q98 202 152 196Q170 194 190 195Q136 204 118 232Q106 248 102 268Z" fill="#fff" opacity=".22"/>
+</g>
+</svg>

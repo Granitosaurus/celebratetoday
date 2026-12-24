@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="60" y1="270" x2="440" y2="490"><stop offset="0" stop-color="#F4559F"/><stop offset="1" stop-color="#D62C80"/></linearGradient>
+<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="430" y2="300"><stop offset="0" stop-color="#F6F8FC"/><stop offset=".5" stop-color="#D5DCE8"/><stop offset="1" stop-color="#B4C0D6"/></linearGradient>
+<radialGradient id="g" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9BC8"/><stop offset=".45" stop-color="#F0529C"/><stop offset="1" stop-color="#C21F6E"/></radialGradient>
+<path id="pb" d="M236 262C362 258 430 285 428 328C426 372 332 376 256 408C217 425 187 442 156 461"/>
+<path id="pf" d="M276 262C150 258 82 285 84 328C86 372 180 376 256 408C295 425 325 442 356 461"/>
+<mask id="kb" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#pb" fill="none" stroke="#000" stroke-width="56"/><use href="#pf" fill="none" stroke="#000" stroke-width="82"/></mask>
+<mask id="kf" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#pf" fill="none" stroke="#000" stroke-width="56"/></mask>
+</defs>
+<g id="sash-back"><use href="#pb" fill="none" stroke="url(#s)" stroke-width="82"/></g>
+<g id="sash-front"><use href="#pf" fill="none" stroke="url(#s)" stroke-width="82"/></g>
+<g id="sash-trim" fill="none" stroke="#F6C94C">
+<use href="#pb" stroke-width="82" mask="url(#kb)"/>
+<use href="#pf" stroke-width="82" mask="url(#kf)"/>
+</g>
+<g id="sash-folds" fill="#A81F66">
+<path d="M222 394Q245 388 270 377L286 395Q260 406 240 420Z" opacity=".75"/>
+<path d="M74 300Q82 340 130 358L121 370Q70 350 58 322Z" opacity=".6"/>
+<path d="M438 300Q430 340 382 358L391 370Q442 350 454 322Z" opacity=".6"/>
+</g>
+<g id="tiara-frame" transform="translate(0 -12)" fill="none" stroke-linejoin="miter" stroke-miterlimit="8">
+<g stroke="#8593AF" stroke-width="21">
+<path d="M190 270C194 175 240 120 256 34C272 120 318 175 322 270"/>
+<path d="M108 260C108 190 140 145 146 86C164 145 204 180 202 270"/><path d="M404 260C404 190 372 145 366 86C348 145 308 180 310 270"/>
+<path d="M50 248C50 205 60 180 58 136C78 180 112 200 114 258"/><path d="M462 248C462 205 452 180 454 136C434 180 400 200 398 258"/>
+</g>
+<g stroke="url(#m)" stroke-width="13">
+<path d="M190 270C194 175 240 120 256 34C272 120 318 175 322 270"/>
+<path d="M108 260C108 190 140 145 146 86C164 145 204 180 202 270"/><path d="M404 260C404 190 372 145 366 86C348 145 308 180 310 270"/>
+<path d="M50 248C50 205 60 180 58 136C78 180 112 200 114 258"/><path d="M462 248C462 205 452 180 454 136C434 180 400 200 398 258"/>
+</g>
+</g>
+<g id="tiara-band" transform="translate(0 -12)">
+<path d="M38 232Q256 292 474 232L474 268Q256 332 38 268Z" fill="url(#m)" stroke="#8593AF" stroke-width="7" stroke-linejoin="round"/>
+<path d="M42 265Q256 327 470 265" fill="none" stroke="#8593AF" stroke-width="8"/>
+</g>
+<g id="tiara-crystals" transform="translate(0 -12)" fill="#fff" stroke="#8593AF" stroke-width="4">
+<circle cx="70" cy="256" r="9"/><circle cx="114" cy="267" r="10"/><circle cx="160" cy="274" r="10"/><circle cx="208" cy="279" r="11"/><circle cx="256" cy="281" r="12"/><circle cx="304" cy="279" r="11"/><circle cx="352" cy="274" r="10"/><circle cx="398" cy="267" r="10"/><circle cx="442" cy="256" r="9"/>
+</g>
+<g id="tiara-gems" transform="translate(0 -12)" fill="url(#g)" stroke="#A81F66" stroke-width="4">
+<path d="M256 126C268 162 296 188 296 219C296 243 278 259 256 259C234 259 216 243 216 219C216 188 244 162 256 126Z"/>
+<circle cx="155" cy="232" r="25"/><circle cx="357" cy="232" r="25"/>
+<circle cx="81" cy="224" r="21"/><circle cx="431" cy="224" r="21"/>
+<g fill="#fff" stroke="none"><ellipse cx="240" cy="206" rx="8" ry="15" transform="rotate(30 240 206)"/><circle cx="147" cy="223" r="7"/><circle cx="349" cy="223" r="7"/><circle cx="74" cy="217" r="6"/><circle cx="424" cy="217" r="6"/></g>
+</g>
+<g id="sparkles" fill="#fff" stroke="#8593AF" stroke-width="6" stroke-linejoin="round">
+<path d="M96 28Q102 52 126 58Q102 64 96 88Q90 64 66 58Q90 52 96 28Z"/>
+<path d="M416 28Q422 52 446 58Q422 64 416 88Q410 64 386 58Q410 52 416 28Z"/>
+</g>
+</svg>

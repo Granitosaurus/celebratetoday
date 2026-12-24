@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF5F9"/><stop offset="1" stop-color="#BFD3E0"/></linearGradient>
+<linearGradient id="sd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD98C"/><stop offset=".45" stop-color="#F6C46C"/><stop offset="1" stop-color="#DD9C45"/></linearGradient>
+<linearGradient id="cm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E08A26"/><stop offset="1" stop-color="#C26612"/></linearGradient>
+<linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9B0"/><stop offset="1" stop-color="#FFE860"/></linearGradient>
+<radialGradient id="ch" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F4505A"/><stop offset=".5" stop-color="#D3202F"/><stop offset="1" stop-color="#94101F"/></radialGradient>
+<g id="ring"><ellipse rx="55" ry="32.5" fill="none"/><path fill="url(#pn)" stroke="#F6BC2C" stroke-width="6" d="M-56,0a56,33.5 0 1 0 112,0a56,33.5 0 1 0 -112,0ZM-22,0a22,13.5 0 1 1 44,0a22,13.5 0 1 1 -44,0Z"/></g>
+<path id="seg" fill="none" stroke="#DE9512" stroke-width="10" stroke-linecap="round" d="M32,0H46M-32,0H-46M16,16.5L23,24M-16,16.5L-23,24M16,-16.5L23,-24M-16,-16.5L-23,-24"/>
+<g id="cherry"><ellipse cy="3" rx="23" ry="14" fill="#8A3F0A"/><circle cy="-7" r="21" fill="url(#ch)"/></g>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="300" rx="236" ry="141" fill="#8BA6B9"/></g>
+<g id="plate">
+<ellipse cx="256" cy="288" rx="236" ry="141" fill="url(#pl)"/>
+<ellipse cx="256" cy="291" rx="213" ry="126" fill="#C7D9E4"/>
+</g>
+<g id="cake-side">
+<path fill="#B9CCD9" d="M62,294A196,118 0 0 0 450,294A200,128 0 0 1 62,294Z"/>
+<path fill="url(#sd)" d="M60,190V288A196,118 0 0 0 452,288V190Z"/>
+</g>
+<g id="caramel-top">
+<ellipse cx="256" cy="190" rx="196" ry="118" fill="url(#cm)"/>
+</g>
+<g id="caramel-drips" fill="#C0640F">
+<path fill="none" stroke="#C0640F" stroke-width="13" stroke-linecap="round" d="M60,190A196,118 0 0 0 452,190"/>
+<path d="M88,253C102,265 100,276 100,307C96,330 128,332 123,310C120,290 122,285 138,283Z"/>
+<path d="M162,292C180,300 179,312 178,348C172,375 210,375 204,348C201,320 203,311 219,307Z"/>
+<path d="M281,308C295,308 294,318 295,336C290,358 322,358 317,336C316,316 320,307 334,303Z"/>
+<path d="M373,286C388,283 387,292 387,320C382,343 416,341 411,318C409,286 411,270 425,260Z"/>
+</g>
+<g id="pineapple-rings">
+<use href="#ring" x="191" y="122.5"/><use href="#ring" x="321" y="122.5"/>
+<use href="#ring" x="126" y="190"/><use href="#ring" x="256" y="190"/><use href="#ring" x="386" y="190"/>
+<use href="#ring" x="191" y="257.5"/><use href="#ring" x="321" y="257.5"/>
+</g>
+<g id="ring-segments">
+<use href="#seg" x="191" y="122.5"/><use href="#seg" x="321" y="122.5"/>
+<use href="#seg" x="126" y="190"/><use href="#seg" x="256" y="190"/><use href="#seg" x="386" y="190"/>
+<use href="#seg" x="191" y="257.5"/><use href="#seg" x="321" y="257.5"/>
+</g>
+<g id="cherries">
+<use href="#cherry" x="191" y="122.5"/><use href="#cherry" x="321" y="122.5"/>
+<use href="#cherry" x="126" y="190"/><use href="#cherry" x="256" y="190"/><use href="#cherry" x="386" y="190"/>
+<use href="#cherry" x="191" y="257.5"/><use href="#cherry" x="321" y="257.5"/>
+</g>
+<g id="highlights" fill="#FFF3C4">
+<circle cx="184" cy="108" r="6"/><circle cx="314" cy="108" r="6"/>
+<circle cx="119" cy="176" r="6"/><circle cx="249" cy="176" r="6"/><circle cx="379" cy="176" r="6"/>
+<circle cx="184" cy="243" r="6"/><circle cx="314" cy="243" r="6"/>
+<path fill="none" stroke="#FFF3C4" stroke-width="9" stroke-linecap="round" opacity=".8" d="M80,161C93,133 112,117 133,105M183,313V340"/>
+</g>
+</svg>

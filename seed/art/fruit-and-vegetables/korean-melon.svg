@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rg" cx="0.35" cy="0.25" r="0.85">
+<stop offset="0" stop-color="#FFE14A"/><stop offset="0.55" stop-color="#FFCC1A"/><stop offset="1" stop-color="#F2AC0C"/>
+</radialGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#FFFEF7"/><stop offset="1" stop-color="#FBF1CC"/>
+</linearGradient>
+</defs>
+<g id="shadow"></g>
+<!-- whole melon: local frame, long axis horizontal, 390 x 278 -->
+<g id="whole-rind" transform="translate(222 192) rotate(20)">
+<path d="M-195 0C-195-88-115-139 0-139S195-88 195 0S115 139 0 139S-195 88-195 0Z" fill="url(#rg)"/>
+</g>
+<g id="whole-shade" transform="translate(222 192) rotate(20)">
+<path d="M-193 18C-170 88-100 139 0 139S185 95 194 15C160 82 90 112 0 112S-160 80-193 18Z" fill="#E89F0C" opacity="0.75"/>
+</g>
+<g id="whole-stripes" transform="translate(222 192) rotate(20)" fill="#FFF8DC">
+<path d="M-192 0C-140-89-70-116.5 0-116.5S140-89 192 0C140-79 70-103.5 0-103.5S-140-79-192 0Z"/>
+<path d="M-192 0C-140-48-70-62.5 0-62.5S140-48 192 0C140-38 70-49.5 0-49.5S-140-38-192 0Z"/>
+<path d="M-192 0C-140-5-70-6.5 0-6.5S140-5 192 0C140 5 70 6.5 0 6.5S-140 5-192 0Z"/>
+<path d="M-192 0C-140 38-70 49.5 0 49.5S140 38 192 0C140 48 70 62.5 0 62.5S-140 48-192 0Z"/>
+<path d="M-192 0C-140 79-70 103.5 0 103.5S140 79 192 0C140 89 70 116.5 0 116.5S-140 89-192 0Z"/>
+</g>
+<g id="whole-highlight" transform="translate(222 192) rotate(20)">
+<ellipse cx="-80" cy="-90" rx="55" ry="18" transform="rotate(-18 -80 -90)" fill="#FFFFFF" opacity="0.35"/>
+</g>
+<g id="stem" transform="translate(222 192) rotate(20)">
+<path d="M-188-15C-205-17-215-24-223-36L-204-49C-199-36-194-28-181-22Q-175 0-188 12Z" fill="#7E9A45"/>
+<ellipse cx="-214" cy="-43" rx="13" ry="8" transform="rotate(-35 -214 -43)" fill="#A3B85C"/>
+</g>
+<!-- cut half: 345 long, 88% of whole -->
+<g id="half-rind" transform="translate(315 366) rotate(20)">
+<path d="M-174 0C-174-72-102-116 0-116S174-72 174 0S102 116 0 116S-174 72-174 0Z" fill="#E89F0C"/>
+<path d="M-174-3C-174-72-102-116 0-116S174-72 174-3S102 105 0 105S-174 69-174-3Z" fill="#FFC40F"/>
+</g>
+<g id="half-flesh" transform="translate(315 366) rotate(20)">
+<path d="M-158-4C-158-64-93-99 0-99S158-64 158-4S93 89 0 89S-158 56-158-4Z" fill="url(#fg)"/>
+</g>
+<g id="half-cavity" transform="translate(315 366) rotate(20) translate(0 -4) scale(.93 .86) translate(0 4)">
+<path d="M-114-5C-114-35-65-50 0-50S114-35 114-5S65 41 0 41S-114 25-114-5Z" fill="#F1D88C"/>
+<path d="M-103-3C-103-27-60-39 0-39S103-27 103-3S60 34 0 34S-103 21-103-3Z" fill="#F6E7B4"/>
+</g>
+<g id="half-seeds" transform="translate(315 366) rotate(20) translate(0 -4) scale(.93 .86) translate(0 4)" fill="#D9A845">
+<defs><path id="s" d="M-14 0C-8-4-3-9 4-9C17-9 17 9 4 9C-3 9-8 4-14 0Z"/></defs>
+<use href="#s" transform="translate(-80 -5) rotate(10)"/>
+<use href="#s" transform="translate(-52 -21) rotate(25)"/>
+<use href="#s" transform="translate(-50 13) rotate(-20)"/>
+<use href="#s" transform="translate(-21 -5) rotate(-5)"/>
+<use href="#s" transform="translate(-10 -26) rotate(185)"/>
+<use href="#s" transform="translate(-12 19) rotate(175)"/>
+<use href="#s" transform="translate(19 -20) rotate(20)"/>
+<use href="#s" transform="translate(18 9) rotate(15)"/>
+<use href="#s" transform="translate(46 -5) rotate(190)"/>
+<use href="#s" transform="translate(48 20) rotate(160)"/>
+<use href="#s" transform="translate(53 -24) rotate(200)"/>
+<use href="#s" transform="translate(80 -3) rotate(175)"/>
+</g>
+</svg>

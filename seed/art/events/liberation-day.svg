@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#4270B6"/><stop offset="1" stop-color="#2B4C82"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFE08A"/><stop offset=".6" stop-color="#FFC25A" stop-opacity=".7"/><stop offset="1" stop-color="#FFB040" stop-opacity="0"/></radialGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4EFE6"/><stop offset=".6" stop-color="#E4DCCD"/><stop offset="1" stop-color="#BFB4A2"/></linearGradient>
+<linearGradient id="sill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5CCBD"/><stop offset="1" stop-color="#A99D8A"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#FFF8E7"/><stop offset="1" stop-color="#D9C9A6"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD672"/><stop offset=".5" stop-color="#DDA434"/><stop offset="1" stop-color="#A87418"/></linearGradient>
+<linearGradient id="flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC03A"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient>
+</defs>
+<g id="evening-glass"><rect x="106" y="48" width="300" height="384" fill="url(#sky)"/></g>
+<g id="candle-glow"><ellipse cx="180" cy="192" rx="66" ry="84" fill="url(#glow)"/><ellipse cx="332" cy="192" rx="66" ry="84" fill="url(#glow)"/></g>
+<g id="window-frame">
+<path fill="url(#frame)" fill-rule="evenodd" d="M92 26H420Q428 26 428 34V452H84V34Q84 26 92 26ZM114 56V424H398V56Z"/>
+<path fill="#CFC6B8" d="M114 56H398L388 66H124V424H114Z"/>
+<path fill="#A99D8A" d="M416 30L428 34V452H416Z"/>
+</g>
+<g id="window-bars">
+<path fill="#E4DCCD" d="M246 58H266V424H246ZM116 264H396V284H116Z"/>
+<path fill="#BFB4A2" d="M260 58H266V264H260ZM260 284H266V424H260ZM116 278H246V284H116ZM266 278H396V284H266Z"/>
+</g>
+<g id="window-sill">
+<path fill="#F4EFE6" d="M68 448H444L454 464H58Z"/>
+<path fill="url(#sill)" d="M58 464H454V478Q454 484 446 484H66Q58 484 58 478Z"/>
+</g>
+<g id="candle-holders">
+<g transform="translate(180 0)"><path fill="url(#brass)" d="M-49 446C-49 434 49 434 49 446C49 456 34 461 0 461S-49 456-49 446Z"/><ellipse cy="444" rx="38" ry="5" fill="#E9B955"/><path fill="url(#brass)" d="M-29 422H29Q29 443 18 447H-18Q-29 443-29 422Z"/><ellipse cy="422" rx="29" ry="6" fill="#F3CC75"/></g>
+<g transform="translate(332 0)"><path fill="url(#brass)" d="M-49 446C-49 434 49 434 49 446C49 456 34 461 0 461S-49 456-49 446Z"/><ellipse cy="444" rx="38" ry="5" fill="#E9B955"/><path fill="url(#brass)" d="M-29 422H29Q29 443 18 447H-18Q-29 443-29 422Z"/><ellipse cy="422" rx="29" ry="6" fill="#F3CC75"/></g>
+</g>
+<g id="candle-sticks">
+<path fill="url(#wax)" d="M160 236Q160 228 180 228T200 236V421Q180 428 160 421Z"/>
+<path fill="url(#wax)" d="M312 236Q312 228 332 228T352 236V421Q332 428 312 421Z"/>
+</g>
+<g id="wicks">
+<rect x="176" y="214" width="8" height="18" rx="4" fill="#4A3524"/>
+<rect x="328" y="214" width="8" height="18" rx="4" fill="#4A3524"/>
+</g>
+<g id="flames-outer">
+<path fill="url(#flame)" d="M180 154C185 170 204 182 204 198C204 212 193 220 180 220S156 212 156 198C156 182 175 170 180 154Z"/>
+<path fill="url(#flame)" d="M332 154C337 170 356 182 356 198C356 212 345 220 332 220S308 212 308 198C308 182 327 170 332 154Z"/>
+</g>
+<g id="flames-core">
+<path fill="#FFF1A8" d="M180 178C183 188 193 195 193 204Q193 215 180 215T167 204C167 195 177 188 180 178Z"/>
+<path fill="#FFF1A8" d="M332 178C335 188 345 195 345 204Q345 215 332 215T319 204C319 195 329 188 332 178Z"/>
+</g>
+</svg>

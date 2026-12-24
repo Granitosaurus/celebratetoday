@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="up" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9bb5"/><stop offset="1" stop-color="#5d778f"/></linearGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#98afc3"/><stop offset="1" stop-color="#5d7285"/></linearGradient>
+<linearGradient id="lo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#526a81"/><stop offset="1" stop-color="#3d5061"/></linearGradient>
+<linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0be5c"/><stop offset="1" stop-color="#b57f2c"/></linearGradient>
+<linearGradient id="wa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4ecfb"/><stop offset="1" stop-color="#8fd3f1"/></linearGradient>
+</defs>
+<!-- hull: x 20..468, thickness 76, y 250..326; waterline y 275 -->
+<g id="water-back"><path d="M20 281Q20 275 26 275H486Q492 275 492 281V338C492 372 440 372 390 366S300 378 250 370S150 362 100 372S20 368 20 338Z" fill="url(#wa)"/></g>
+<g id="propeller" fill="url(#pr)">
+<path d="M474 285C454 264 456 228 474 226C492 228 494 264 474 285ZM474 295C494 316 492 352 474 354C456 352 454 316 474 295Z"/>
+<path d="M452 278H478Q494 290 478 302H452Z"/>
+</g>
+<g id="rudder"><path d="M394 276L416 230Q418 226 424 226H440Q447 226 446 234L442 340Q441 348 433 346L410 334Z" fill="#4A5A68"/></g>
+<g id="stern-plane"><path d="M400 300H462Q472 307 462 314H410Z" fill="#2F3B47"/></g>
+<g id="hull-lower"><path id="h" d="M20 288C20 262 42 250 80 250H340C382 250 420 268 462 282Q470 290 462 298C420 310 390 326 330 326H80C42 326 20 314 20 288Z" fill="url(#lo)"/></g>
+<g id="hull-upper"><path d="M20 288C20 262 42 250 80 250H340C382 250 420 268 462 282Q470 290 462 298L440 301H21Q20 295 20 288Z" fill="url(#up)"/></g>
+<g id="hull-highlight"><path d="M46 262Q58 256 84 256H170V264H84Q64 264 46 266ZM272 256H338Q356 256 372 261L368 265Q354 264 338 264H272Z" fill="#b4c7d8"/></g>
+<g id="bow-plane"><path d="M62 290H118L108 303H76Z" fill="#9bb0c2"/></g>
+<g id="periscope"><path d="M208 184V140H188Q178 140 178 131V127Q178 120 188 120H216Q224 120 224 130V184Z" fill="#8a9aa8"/></g>
+<g id="mast"><path d="M238 184V152Q246 143 254 152V184Z" fill="#9AA7B2"/></g>
+<g id="sail"><path d="M172 256L187 186Q189 176 200 176H252Q263 176 264 186L270 256Z" fill="url(#sl)"/><path d="M197 188H253" stroke="#adbfce" stroke-width="10" stroke-linecap="round"/></g>
+<g id="water-front"><path d="M20 281Q20 275 26 275H486Q492 275 492 281V338C492 372 440 372 390 366S300 378 250 370S150 362 100 372S20 368 20 338Z" fill="#8fd8f5" opacity=".24"/></g>
+<g id="foam-line"><path d="M22 278Q42 273 61 278T100 278T139 278T178 278T217 278T256 278T295 278T334 278T373 278T412 278T451 278T490 278" fill="none" stroke="#d3eefa" stroke-width="12" stroke-linecap="round"/></g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="n" gradientUnits="userSpaceOnUse" x1="31" y1="31" x2="481" y2="481"><stop offset="0" stop-color="#34598A"/><stop offset="1" stop-color="#1F3A5F"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="59" y1="59" x2="453" y2="453"><stop offset="0" stop-color="#FFFAEC"/><stop offset="1" stop-color="#FBE9C6"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4ECEC"/><stop offset="1" stop-color="#84D3D9"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="59" y1="59" x2="453" y2="453"><stop offset="0" stop-color="#FF6A58"/><stop offset="1" stop-color="#E5463C"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDD72"/><stop offset="1" stop-color="#FFBE38"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="391" y1="391" x2="440" y2="440"><stop offset="0" stop-color="#DCEFFA"/><stop offset="1" stop-color="#A9CBE0"/></linearGradient>
+</defs>
+<g id="quilt-base"><path fill="#1F3A5F" d="M55 31H457Q481 31 481 55V391L391 481H55Q31 481 31 457V55Q31 31 55 31Z"/></g>
+<g id="binding"><path fill="url(#n)" d="M55 31H457Q481 31 481 55V391L391 481H55Q31 481 31 457V55Q31 31 55 31Z"/></g>
+<g id="background-patches"><path fill="url(#c)" d="M59 59H453V419L419 453H59Z"/></g>
+<g id="corner-squares" fill="url(#t)">
+<path d="M59 59h98.5v98.5H59z"/><path d="M354.5 59H453v98.5h-98.5z"/><path d="M59 354.5h98.5V453H59z"/><path d="M354.5 354.5H453V419L419 453h-64.5z"/>
+</g>
+<g id="star-points" fill="url(#r)">
+<path d="M157.5 157.5V59L256 157.5ZM354.5 157.5V59L256 157.5Z"/>
+<path d="M157.5 354.5V453L256 354.5ZM354.5 354.5V453L256 354.5Z"/>
+<path d="M157.5 157.5H59L157.5 256ZM157.5 354.5H59L157.5 256Z"/>
+<path d="M354.5 157.5H453L354.5 256ZM354.5 354.5H453L354.5 256Z"/>
+</g>
+<g id="centre-square"><path fill="url(#y)" d="M157.5 157.5h197v197h-197z"/></g>
+<g id="seams" fill="none" stroke="#7A5A40" stroke-opacity=".28" stroke-width="4">
+<path d="M157.5 59V453M354.5 59V453M59 157.5H453M59 354.5H453"/>
+</g>
+<g id="quilting-stitches" fill="none" stroke="#80604A" stroke-width="13" stroke-linecap="round">
+<path d="M192 192H228M244 192H268M284 192H320M320 192V228M320 244V268M320 284V320M320 320H284M268 320H244M228 320H192M192 320V284M192 268V244M192 228V192"/>
+<path d="M82 82l18 18M117 117l18 18M430 82l-18 18M395 117l-18 18M82 430l18-18M117 395l18-18"/>
+</g>
+<g id="fold-shadow"><path fill="#14233A" opacity=".25" d="M481 391L391 481Q372 436 374 392Q374 374 392 374Q436 372 481 391Z"/></g>
+<g id="folded-corner">
+<path fill="url(#n)" d="M481 391L391 481V411Q391 391 411 391Z"/>
+<path fill="url(#b)" d="M477 395L395 477V412Q395 395 412 395Z"/>
+<path fill="none" stroke="#5F86AC" stroke-width="7" stroke-linejoin="round" d="M477 395L395 477V412Q395 395 412 395Z"/>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="base" gradientUnits="userSpaceOnUse" cx="160" cy="150" r="390">
+<stop offset="0" stop-color="#EDAE6C"/><stop offset=".55" stop-color="#C9824A"/><stop offset="1" stop-color="#94572E"/>
+</radialGradient>
+<radialGradient id="shade" cx=".35" cy=".35" r=".75">
+<stop offset=".6" stop-color="#5A3420" stop-opacity="0"/><stop offset="1" stop-color="#351D12" stop-opacity=".45"/>
+</radialGradient>
+<radialGradient id="hi">
+<stop offset="0" stop-color="#FFDCA8" stop-opacity=".95"/><stop offset="1" stop-color="#FFDCA8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="shell-base">
+<path fill="url(#base)" d="M256 56C224 34 180 26 135 38C62 60 22 150 22 273C22 397 59 484 130 484C175 484 201 440 218 386Q237 322 256 322Q275 322 294 386C311 440 337 484 382 484C453 484 490 397 490 273C490 150 450 60 377 38C332 26 288 34 256 56Z"/>
+</g>
+<g id="lobe-left-shade">
+<path fill="url(#shade)" d="M256 56C224 34 180 26 135 38C62 60 22 150 22 273C22 397 59 484 130 484C175 484 201 440 218 386Q237 322 256 322Z"/>
+</g>
+<g id="lobe-right-shade">
+<path fill="url(#shade)" d="M256 56C288 34 332 26 377 38C450 60 490 150 490 273C490 397 453 484 382 484C337 484 311 440 294 386Q275 322 256 322Z"/>
+</g>
+<g id="centre-groove">
+<path fill="#4A2817" d="M256 58C268 120 270 230 263 330L249 330C242 230 244 120 256 58Z"/>
+</g>
+<g id="grain-lines" fill="none" stroke="#613820" stroke-width="13" stroke-linecap="round">
+<path d="M194 105C219 180 222 275 196 385"/>
+<path d="M132 135C95 215 88 320 125 430"/>
+<path d="M70 210C52 265 53 330 70 380"/>
+<path d="M318 105C293 180 290 275 316 385"/>
+<path d="M380 135C417 215 424 320 387 430"/>
+<path d="M442 210C460 265 459 330 442 380"/>
+</g>
+<g id="fibre-tuft">
+<path fill="#F6D9A2" d="M256 262C268 280 293 296 292 320Q291 336 279 334Q278 346 270 350Q264 332 256 330Q248 332 242 350Q234 346 233 334Q221 336 220 320C219 296 244 280 256 262Z"/>
+</g>
+<g id="shell-highlights">
+<ellipse cx="143" cy="150" rx="55" ry="105" fill="url(#hi)" transform="rotate(25 143 150)"/>
+<ellipse cx="358" cy="120" rx="36" ry="75" fill="url(#hi)" opacity=".75" transform="rotate(-20 358 120)"/>
+</g>
+</svg>

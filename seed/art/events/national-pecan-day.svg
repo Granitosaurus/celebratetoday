@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0.6">
+<stop offset="0" stop-color="#F0B47A"/><stop offset="0.5" stop-color="#D58E52"/><stop offset="1" stop-color="#B06A38"/>
+</linearGradient>
+<linearGradient id="kb" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#E8A04E"/><stop offset="1" stop-color="#C8752C"/>
+</linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="0.2">
+<stop offset="0" stop-color="#FFD08A"/><stop offset="0.55" stop-color="#F2A852"/><stop offset="1" stop-color="#D98530"/>
+</linearGradient>
+<clipPath id="c"><path d="M0,-184 C66,-180 117,-100 117,4 C117,120 66,200 0,200 C-66,200 -117,120 -117,4 C-117,-100 -66,-180 0,-184Z"/></clipPath>
+</defs>
+<!-- whole nut: axis tilted 30deg, length 420, width 232 -->
+<g id="whole-shell">
+<g transform="translate(196 228) rotate(-30)">
+<path fill="url(#sh)" d="M0,-184 C66,-180 117,-100 117,4 C117,120 66,200 0,200 C-66,200 -117,120 -117,4 C-117,-100 -66,-180 0,-184Z"/>
+</g>
+</g>
+<g id="shell-shadow">
+<g transform="translate(196 228) rotate(-30)">
+<path clip-path="url(#c)" fill="#9A5A30" opacity="0.75" d="M80,-124 C105,-90 117,-45 117,4 C117,120 66,200 0,200 C-35,200 -66,180 -88,148 C-30,182 40,160 70,90 C96,30 100,-60 80,-124Z"/>
+</g>
+</g>
+<g id="shell-tip">
+<g transform="translate(196 228) rotate(-30)">
+<path fill="#5A3019" d="M-34,-176 C-18,-184 -10,-200 -5,-216 Q0,-227 5,-216 C10,-200 18,-184 34,-176 C14,-168 -14,-168 -34,-176Z"/>
+</g>
+</g>
+<g id="shell-streaks">
+<g transform="translate(196 228) rotate(-30)" fill="none" stroke="#3F2417" stroke-linecap="round">
+<path stroke-width="19" d="M-12,-158 Q-15,-130 -17,-108"/>
+<path stroke-width="17" d="M-52,-134 Q-66,-112 -72,-88"/>
+<path stroke-width="17" d="M34,-146 Q47,-130 54,-112"/>
+<path stroke-width="15" d="M-44,-72 Q-49,-55 -50,-38"/>
+<path stroke-width="15" d="M-84,-52 Q-89,-34 -90,-18"/>
+</g>
+</g>
+<g id="shell-highlight">
+<g transform="translate(196 228) rotate(-30)">
+<path fill="none" stroke="#FFD9AE" stroke-width="22" stroke-linecap="round" opacity="0.8" d="M-88,6 C-90,50 -80,92 -60,126"/>
+</g>
+</g>
+<!-- half: length 370, width 196, tilted 30deg -->
+<g id="half-shadow">
+<g transform="translate(330 304) rotate(-30)">
+<path fill="#6A3615" opacity="0.8" transform="translate(-13 -3)" d="M0,-160 C10,-178 24,-186 42,-184 C76,-179 97,-144 97,-94 C95,-40 93,30 99,90 C101,148 62,185 22,185 C10,185 4,180 0,176 C-4,180 -10,185 -22,185 C-62,185 -101,148 -99,90 C-93,30 -95,-40 -97,-94 C-97,-144 -76,-179 -42,-184 C-24,-186 -10,-178 0,-160Z"/>
+</g>
+</g>
+<g id="half-body">
+<g transform="translate(330 304) rotate(-30)">
+<path fill="url(#kb)" d="M0,-160 C10,-178 24,-186 42,-184 C76,-179 97,-144 97,-94 C95,-40 93,30 99,90 C101,148 62,185 22,185 C10,185 4,180 0,176 C-4,180 -10,185 -22,185 C-62,185 -101,148 -99,90 C-93,30 -95,-40 -97,-94 C-97,-144 -76,-179 -42,-184 C-24,-186 -10,-178 0,-160Z"/>
+</g>
+</g>
+<g id="half-lobes">
+<g transform="translate(330 304) rotate(-30)" fill="url(#lb)">
+<path d="M-42,-172 C-22,-172 -12,-148 -13,-110 C-15,0 -11,100 -13,150 C-16,168 -30,174 -44,170 C-72,160 -88,128 -86,90 C-80,30 -82,-40 -84,-92 C-84,-138 -66,-170 -42,-172Z"/>
+<path d="M42,-172 C22,-172 12,-148 13,-110 C15,0 11,100 13,150 C16,168 30,174 44,170 C72,160 88,128 86,90 C80,30 82,-40 84,-92 C84,-138 66,-170 42,-172Z"/>
+</g>
+</g>
+<g id="half-side-furrows">
+<g transform="translate(330 304) rotate(-30)" fill="none" stroke="#9C4F18" stroke-width="14" stroke-linecap="round">
+<path d="M-48,-132 C-62,-96 -42,-66 -50,-30 C-60,10 -42,40 -50,76 C-55,100 -48,116 -46,132"/>
+<path d="M50,-126 C42,-92 60,-66 52,-32"/>
+<path d="M50,8 C42,44 60,80 46,128"/>
+</g>
+</g>
+<g id="half-central-groove">
+<g transform="translate(330 304) rotate(-30)">
+<path fill="#6F3813" d="M-15,-172 Q-3,-168 0,-154 Q3,-168 15,-172 C11,-140 14,-90 12,-50 C10,0 16,50 13,100 C12,140 9,166 0,178 C-9,166 -12,140 -13,100 C-16,50 -10,0 -12,-50 C-14,-90 -11,-140 -15,-172Z"/>
+</g>
+</g>
+<g id="half-highlight">
+<g transform="translate(330 304) rotate(-30)" fill="none" stroke="#FFE3B0" stroke-linecap="round">
+<path stroke-width="15" d="M-69,-100 C-70,-60 -67,-20 -68,20"/>
+<path stroke-width="12" d="M28,-140 C31,-112 29,-92 28,-70"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="flat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D582"/><stop offset="1" stop-color="#E9B954"/></linearGradient>
+<linearGradient id="flatf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEAAA"/><stop offset="1" stop-color="#F6D174"/></linearGradient>
+<radialGradient id="dome" cx="0.34" cy="0.3" r="0.78"><stop offset="0" stop-color="#FFF8E0"/><stop offset="0.55" stop-color="#FDEAB2"/><stop offset="1" stop-color="#F2C86E"/></radialGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A4A"/><stop offset="1" stop-color="#E0402A"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6E46C"/><stop offset="1" stop-color="#68B848"/></linearGradient>
+<path id="back" d="M-98-98l9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8 11 9.8-11 9.8-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8-11-9.8 11-9.8z"/>
+<path id="front" d="M-118-118l11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8 13 11.8-13 11.8-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8-13-11.8 13-11.8z"/>
+<path id="mb" d="M0-70C50-70 70-50 70 0S50 70 0 70-70 50-70 0-50-70 0-70z"/>
+<path id="mf" d="M0-84C60-84 84-60 84 0S60 84 0 84-84 60-84 0-60-84 0-84z"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="ravioli-back-left" transform="translate(145 161) rotate(-10)">
+<use href="#back" x="6" y="10" fill="#C8923A"/>
+<use href="#back" fill="url(#flat)"/>
+</g>
+<g id="mound-back-left" transform="translate(145 161) rotate(-10)">
+<use href="#mb" x="9" y="11" fill="#C8923A"/>
+<use href="#mb" fill="url(#dome)"/>
+</g>
+<g id="ravioli-back-right" transform="translate(366 158) rotate(10)">
+<use href="#back" x="4" y="11" fill="#C8923A"/>
+<use href="#back" fill="url(#flat)"/>
+</g>
+<g id="mound-back-right" transform="translate(366 158) rotate(10)">
+<use href="#mb" x="7" y="12" fill="#C8923A"/>
+<use href="#mb" fill="url(#dome)"/>
+</g>
+<g id="front-shadow" transform="translate(256 343) rotate(-3)">
+<use href="#front" transform="translate(0 -3) scale(1.08)" fill="#B9832F"/>
+<use href="#front" x="9" y="12" fill="#B9832F"/>
+</g>
+<g id="ravioli-front" transform="translate(256 343) rotate(-3)">
+<use href="#front" fill="url(#flatf)"/>
+</g>
+<g id="mound-front" transform="translate(256 343) rotate(-3)">
+<use href="#mf" x="11" y="14" fill="#C8923A"/>
+<use href="#mf" fill="url(#dome)"/>
+</g>
+<g id="mound-highlights" fill="#FFFCF0">
+<ellipse cx="106" cy="133" rx="27" ry="15" transform="rotate(-42 106 133)"/>
+<ellipse cx="332" cy="124" rx="27" ry="15" transform="rotate(-36 332 124)"/>
+<ellipse cx="205" cy="300" rx="32" ry="17" transform="rotate(-40 205 300)"/>
+</g>
+<g id="sauce">
+<path fill="url(#red)" d="M222 348C216 320 243 309 266 311C284 292 321 298 323 323C346 334 345 369 319 377C315 399 284 404 267 391C245 402 218 388 228 369C219 364 220 355 222 348z"/>
+<ellipse cx="246" cy="335" rx="13" ry="8" fill="#FF9C80" transform="rotate(-30 246 335)"/>
+</g>
+<g id="basil-leaf" transform="translate(280 346) rotate(-32)">
+<path fill="url(#leaf)" d="M-50 3C-32-34 17-38 56-2C23 34-26 35-50 3z"/>
+<path fill="none" stroke="#E3F8B8" stroke-width="12" stroke-linecap="round" d="M-36 3Q0-5 34-2"/>
+</g>
+</svg>

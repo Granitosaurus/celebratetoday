@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="-40" y1="-300" x2="40" y2="0"><stop offset="0" stop-color="#96E466"/><stop offset="1" stop-color="#6CCB4E"/></linearGradient>
+<linearGradient id="far" gradientUnits="userSpaceOnUse" x1="-40" y1="-300" x2="40" y2="0"><stop offset="0" stop-color="#86DA5C"/><stop offset="1" stop-color="#5DBD46"/></linearGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="-370" x2="0" y2="0"><stop offset="0" stop-color="#5DB845"/><stop offset="1" stop-color="#429F3A"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93CC5C"/><stop offset="1" stop-color="#5E9A3A"/></linearGradient>
+<path id="leaf" d="M0,0 C6,-28 15,-60 22,-80 Q33,-95 40,-124 L26,-119 Q39,-140 44,-170 L29,-163 Q41,-183 43,-214 L28,-206 Q37,-226 38,-255 L24,-247 Q30,-265 30,-292 L17,-285 Q22,-301 20,-323 L9,-318 Q9,-346 0,-372 Q-9,-346 -9,-318 L-20,-323 Q-22,-301 -17,-285 L-30,-292 Q-30,-265 -24,-247 L-38,-255 Q-37,-226 -28,-206 L-43,-214 Q-41,-183 -29,-163 L-44,-170 Q-39,-140 -26,-119 L-40,-124 Q-33,-95 -22,-80 C-15,-60 -6,-28 0,0Z"/>
+<path id="half" d="M0,0 C6,-28 15,-60 22,-80 Q33,-95 40,-124 L26,-119 Q39,-140 44,-170 L29,-163 Q41,-183 43,-214 L28,-206 Q37,-226 38,-255 L24,-247 Q30,-265 30,-292 L17,-285 Q22,-301 20,-323 L9,-318 Q9,-346 0,-372Z"/>
+<path id="veins" fill="none" stroke="#A5D66B" stroke-width="4.5" stroke-linecap="round" d="M0,-70 Q14,-90 31,-111 M0,-115 Q17,-135 35,-156 M0,-162 Q17,-180 34,-199 M0,-210 Q14,-225 30,-241 M0,-70 Q-14,-90 -31,-111 M0,-115 Q-17,-135 -35,-156 M0,-162 Q-17,-180 -34,-199 M0,-210 Q-14,-225 -30,-241"/>
+</defs>
+<g id="stalk"><path d="M246,384 L266,384 L265,482 Q265,492 256,492 Q247,492 247,482Z" fill="url(#st)"/></g>
+<g id="leaflets-lower">
+<use xlink:href="#leaf" fill="url(#lit)" transform="translate(256,390) scale(-1,1) rotate(117) scale(.6,.37)"/>
+<use xlink:href="#leaf" fill="url(#far)" transform="translate(256,390) rotate(117) scale(.6,.37)"/>
+</g>
+<g id="leaflets-middle">
+<use xlink:href="#leaf" fill="url(#lit)" transform="translate(256,390) scale(-1,1) rotate(76) scale(.77,.65)"/>
+<use xlink:href="#leaf" fill="url(#far)" transform="translate(256,390) rotate(76) scale(.77,.65)"/>
+</g>
+<g id="leaflets-upper">
+<use xlink:href="#leaf" fill="url(#lit)" transform="translate(256,390) scale(-1,1) rotate(38) scale(.87,.85)"/>
+<use xlink:href="#leaf" fill="url(#far)" transform="translate(256,390) rotate(38) scale(.87,.85)"/>
+</g>
+<g id="leaflet-center"><use xlink:href="#leaf" fill="url(#lit)" transform="translate(256,390)"/></g>
+<g id="leaflet-shading" fill="url(#sh)">
+<use xlink:href="#half" transform="translate(256,390) scale(-1,1) rotate(117) scale(.6,.37)"/>
+<use xlink:href="#half" transform="translate(256,390) rotate(117) scale(.6,.37)"/>
+<use xlink:href="#half" transform="translate(256,390) scale(-1,1) rotate(76) scale(.77,.65)"/>
+<use xlink:href="#half" transform="translate(256,390) rotate(76) scale(.77,.65)"/>
+<use xlink:href="#half" transform="translate(256,390) scale(-1,1) rotate(38) scale(.87,.85)"/>
+<use xlink:href="#half" transform="translate(256,390) rotate(38) scale(.87,.85)"/>
+<use xlink:href="#half" transform="translate(256,390)"/>
+</g>
+<g id="midribs" fill="#EEFFC4">
+<path transform="translate(256,390) scale(-1,1) rotate(117) scale(.6,.37)" d="M-14,0 L-13,-200 L0,-330 L13,-200 L14,0Z"/>
+<path transform="translate(256,390) rotate(117) scale(.6,.37)" d="M-14,0 L-13,-200 L0,-330 L13,-200 L14,0Z"/>
+<path transform="translate(256,390) scale(-1,1) rotate(76) scale(.77,.65)" d="M-11,0 L-11,-220 L0,-350 L11,-220 L11,0Z"/>
+<path transform="translate(256,390) rotate(76) scale(.77,.65)" d="M-11,0 L-11,-220 L0,-350 L11,-220 L11,0Z"/>
+<path transform="translate(256,390) scale(-1,1) rotate(38) scale(.87,.85)" d="M-10,0 L-10,-230 L0,-352 L10,-230 L10,0Z"/>
+<path transform="translate(256,390) rotate(38) scale(.87,.85)" d="M-10,0 L-10,-230 L0,-352 L10,-230 L10,0Z"/>
+<path transform="translate(256,390)" d="M-9,0 L-9,-230 L0,-355 L9,-230 L9,0Z"/>
+<circle cx="256" cy="389" r="11"/>
+</g>
+<g id="side-veins" opacity=".65">
+<use xlink:href="#veins" transform="translate(256,390) scale(-1,1) rotate(76) scale(.77,.65)"/>
+<use xlink:href="#veins" transform="translate(256,390) rotate(76) scale(.77,.65)"/>
+<use xlink:href="#veins" transform="translate(256,390) scale(-1,1) rotate(38) scale(.87,.85)"/>
+<use xlink:href="#veins" transform="translate(256,390) rotate(38) scale(.87,.85)"/>
+<use xlink:href="#veins" transform="translate(256,390)"/>
+</g>
+</svg>

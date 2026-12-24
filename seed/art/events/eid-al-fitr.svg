@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFDA62"/><stop offset=".55" stop-color="#F7BC30"/><stop offset="1" stop-color="#E09A18"/>
+  </linearGradient>
+  <radialGradient id="dough" cx=".38" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FFF2CC"/><stop offset=".65" stop-color="#FFE09A"/><stop offset="1" stop-color="#F2B65A"/>
+  </radialGradient>
+  <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#4FCBB0"/><stop offset="1" stop-color="#27A08A"/>
+  </linearGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2=".6" y2="1">
+    <stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#FFF0D8"/>
+  </linearGradient>
+  <path id="dome" d="M-64-30C-64-68-36-92 0-92S64-68 64-30C64-7 38 4 0 4S-64-7-64-30Z"/>
+  <path id="lines" fill="none" stroke="#D8943C" stroke-width="12" stroke-linecap="round" d="M-22-62L-52-48M-19-54L-45-25M-10-50L-24-10M0-48V-8M10-50L24-10M19-54L45-25M22-62L52-48"/>
+  <path id="sugar" fill="url(#snow)" d="M-46-72C-34-87-17-92 0-92S34-87 46-72C53-63 46-55 36-59C28-62 27-49 16-51C8-53 7-61-3-57C-12-53-13-46-23-51C-30-55-29-62-39-58C-50-54-54-63-46-72Z"/>
+  <!-- hide the lower row's marks where a nearer cookie covers them -->
+  <mask id="behind-side" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <use href="#dome" x="256" y="443" fill="#000"/><use href="#dome" x="200" y="363" fill="#000"/><use href="#dome" x="312" y="363" fill="#000"/>
+  </mask>
+  <mask id="behind-mid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <use href="#dome" x="200" y="363" fill="#000"/><use href="#dome" x="312" y="363" fill="#000"/>
+  </mask>
+</defs>
+<g id="crescent">
+  <path fill="url(#gold)" d="M268.6 22.5A154 154 0 1 0 409.4 190.3A125 125 0 1 1 268.6 22.5Z"/>
+</g>
+<g id="plate">
+  <ellipse cx="256" cy="429" rx="218" ry="55" fill="url(#teal)"/>
+</g>
+<g id="plate-rim">
+  <ellipse cx="256" cy="427" rx="200" ry="43" fill="none" stroke="#F4D27A" stroke-width="12"/>
+</g>
+<g id="cookies-bottom" fill="url(#dough)">
+  <use href="#dome" x="144" y="434"/>
+  <use href="#dome" x="368" y="434"/>
+  <use href="#dome" x="256" y="443"/>
+</g>
+<g id="cookies-top" fill="url(#dough)">
+  <use href="#dome" x="200" y="363"/>
+  <use href="#dome" x="312" y="363"/>
+</g>
+<g id="cookie-grooves">
+  <g mask="url(#behind-side)"><use href="#lines" x="144" y="434"/><use href="#lines" x="368" y="434"/></g>
+  <g mask="url(#behind-mid)"><use href="#lines" x="256" y="443"/></g>
+  <use href="#lines" x="200" y="363"/>
+  <use href="#lines" x="312" y="363"/>
+</g>
+<g id="powdered-sugar">
+  <g mask="url(#behind-side)"><use href="#sugar" x="144" y="434"/><use href="#sugar" x="368" y="434"/></g>
+  <g mask="url(#behind-mid)"><use href="#sugar" x="256" y="443"/></g>
+  <use href="#sugar" x="200" y="363"/>
+  <use href="#sugar" x="312" y="363"/>
+</g>
+</svg>

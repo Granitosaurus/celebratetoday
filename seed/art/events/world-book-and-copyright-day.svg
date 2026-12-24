@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2D6AA3"/><stop offset="1" stop-color="#173D61"/></linearGradient>
+ <linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF9EA"/><stop offset=".75" stop-color="#FFF6E0"/><stop offset="1" stop-color="#EEDFBC"/></linearGradient>
+ <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EEDFBC"/><stop offset=".25" stop-color="#FFF6E0"/><stop offset="1" stop-color="#FBEFD3"/></linearGradient>
+ <radialGradient id="rs" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB0B4"/><stop offset=".6" stop-color="#FF6272"/><stop offset="1" stop-color="#EE4053"/></radialGradient>
+ <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7FD06C"/><stop offset="1" stop-color="#46A04A"/></linearGradient>
+</defs>
+<g id="cover">
+ <path fill="url(#cv)" d="M20 122Q20 112 30 108C100 82 208 90 256 128C304 90 412 82 482 108Q492 112 492 122V400Q492 415 477 413C420 401 332 399 290 416Q256 434 222 416C180 399 92 401 35 413Q20 415 20 400Z"/>
+</g>
+<g id="page-edges">
+ <path fill="#DCC9A0" d="M36 122H256V410C205 384 110 383 36 397ZM476 122H256V410C307 384 402 383 476 397Z"/>
+</g>
+<g id="page-left">
+ <path fill="url(#pl)" d="M38 120C105 95 210 102 256 144V396C205 368 110 366 38 381Z"/>
+</g>
+<g id="page-right">
+ <path fill="url(#pr)" d="M474 120C407 95 302 102 256 144V396C307 368 402 366 474 381Z"/>
+</g>
+<g id="gutter-shadow">
+ <path fill="#DCC9A0" d="M242 133Q251 138 256 144Q261 138 270 133Q260 180 262 260L261 394L256 396L251 394L250 260Q252 180 242 133Z"/>
+</g>
+<g id="text-bars" fill="none" stroke="#B9AD95" stroke-width="15" stroke-linecap="round">
+ <path d="M66 156Q140 140 224 169M66 200Q140 184 224 213M66 244Q140 228 224 257M66 288Q130 274 188 287"/>
+ <path d="M322 265Q386 248 446 256M288 313Q360 284 446 293M288 353Q360 324 446 333"/>
+</g>
+<g id="rose-shadow" fill="none" stroke="#C9B184" stroke-opacity=".6" stroke-linecap="round">
+ <path stroke-width="18" d="M100 438C170 394 290 305 392 190"/>
+ <circle cx="397" cy="182" r="56" fill="#C9B184" fill-opacity=".6" stroke="none"/>
+</g>
+<g id="rose-stem">
+ <path fill="none" stroke="#48A24A" stroke-width="17" stroke-linecap="round" d="M84 428C160 382 285 288 378 172"/>
+</g>
+<g id="rose-leaves">
+ <path fill="url(#lf)" d="M158 379C172 343 220 335 270 369C236 405 186 409 158 379Z"/>
+ <path fill="url(#lf)" d="M230 317C190 323 156 295 150 243C200 237 238 267 230 317Z"/>
+ <path fill="none" stroke="#48A24A" stroke-width="12" stroke-linecap="round" d="M142 392L174 375M250 300L220 299"/>
+ <path fill="none" stroke="#C4ECB0" stroke-width="6" stroke-linecap="round" d="M174 376Q210 366 244 370M220 299Q192 284 172 262"/>
+</g>
+<g id="rose-sepals" transform="translate(385 163) scale(.88) translate(-385 -163)" fill="#48A24A">
+ <path d="M352 194Q322 190 297 208Q316 169 358 164ZM398 208Q412 236 403 265Q379 232 374 204ZM356 190L330 222Q362 222 386 204Z"/>
+</g>
+<g id="rose-bloom" transform="translate(385 163) scale(.88) translate(-385 -163)">
+ <g fill="url(#rs)">
+  <path d="M385 92C418 80 450 100 447 134C420 150 380 140 362 113C365 102 373 95 385 92Z"/>
+  <path d="M443 122C470 140 472 185 444 204C420 195 405 165 415 130Z"/>
+  <path d="M453 189C448 224 410 242 378 228C376 205 400 180 437 175Z"/>
+  <path d="M390 232C355 242 318 218 318 184C342 170 385 180 404 212Z"/>
+  <path d="M323 193C302 165 310 118 345 103C368 115 374 150 354 190Z"/>
+  <circle cx="385" cy="163" r="56"/>
+ </g>
+</g>
+<g id="rose-petal-folds" transform="translate(385 163) scale(.88) translate(-385 -163)" fill="none" stroke="#9B1628" stroke-linecap="round">
+ <path stroke-width="11" d="M349 112C379 92 422 99 437 132M441 145C452 170 440 201 416 215M400 223C371 232 336 216 328 187M327 171C323 148 331 126 347 115"/>
+ <circle cx="385" cy="161" r="33" fill="#FF9AA2" stroke="none"/>
+ <path stroke-width="11" d="M385 163C385 155 397 156 397 165C396 178 374 179 371 164C369 145 396 137 409 153C423 174 402 198 376 193C355 188 346 165 358 145"/>
+</g>
+</svg>

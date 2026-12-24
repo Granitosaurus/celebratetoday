@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sk" cx="0.34" cy="0.28" r="0.85">
+<stop offset="0" stop-color="#F0BE86"/><stop offset="0.55" stop-color="#D59760"/><stop offset="1" stop-color="#A66D40"/>
+</radialGradient>
+<radialGradient id="fl" cx="0.42" cy="0.4" r="0.7">
+<stop offset="0" stop-color="#F6B96C"/><stop offset="0.65" stop-color="#EA9C4C"/><stop offset="1" stop-color="#D38038"/>
+</radialGradient>
+<linearGradient id="co" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFE3B4"/><stop offset="1" stop-color="#FAD096"/>
+</linearGradient>
+<radialGradient id="hl" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FBDDB8" stop-opacity="0.85"/><stop offset="1" stop-color="#FBDDB8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="whole-fruit">
+<path d="M186 68C285 68 352 147 352 247C352 353 280 430 186 430C92 430 22 353 22 247C22 147 87 68 186 68Z" fill="url(#sk)"/>
+</g>
+<g id="whole-shade">
+<path d="M26 275C40 366 105 430 186 430C235 430 279 409 309 375C270 395 220 402 170 392C100 378 49 335 26 275Z" fill="#7E5232" opacity="0.55"/>
+</g>
+<g id="whole-highlight">
+<ellipse cx="112" cy="160" rx="68" ry="52" transform="rotate(-38 112 160)" fill="url(#hl)"/>
+</g>
+<g id="stem-cap" fill="#5C3D26" transform="translate(186 72) scale(0.82) translate(-186 -68)">
+<path d="M172 24Q186 18 200 24L197 58Q215 55 244 62Q232 72 225 74Q232 87 233 100Q211 95 203 87Q196 102 186 110Q176 102 169 87Q161 95 139 100Q140 87 147 74Q140 72 128 62Q157 55 175 58Z" stroke="#5C3D26" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="half-skin">
+<path d="M340 132C351 132 362 143 376 157C440 190 492 250 492 334C492 427 424 492 340 492C256 492 188 427 188 334C188 250 240 190 304 157C318 143 329 132 340 132Z" fill="#70452A"/>
+</g>
+<g id="half-flesh">
+<path d="M340 146C348 146 356 156 370 169C431 201 479 257 479 334C479 419 417 479 340 479C263 479 201 419 201 334C201 257 249 201 310 169C324 156 332 146 340 146Z" fill="url(#fl)"/>
+</g>
+<g id="flesh-core">
+<path d="M340 166C352 220 362 270 361 325C360 390 352 430 340 462C328 430 320 390 319 325C318 270 328 220 340 166Z" fill="url(#co)"/>
+</g>
+<g id="seeds" fill="#21171A">
+<path transform="translate(272 328) rotate(17) scale(0.9)" d="M0 -70C5 -48 27 -20 27 22C27 50 15 62 0 62C-15 62 -27 50 -27 22C-27 -20 -5 -48 0 -70Z"/>
+<path transform="translate(408 328) rotate(-17) scale(0.9)" d="M0 -70C5 -48 27 -20 27 22C27 50 15 62 0 62C-15 62 -27 50 -27 22C-27 -20 -5 -48 0 -70Z"/>
+</g>
+<g id="seed-highlights" fill="none" stroke="#F3E6D6" stroke-width="7" stroke-linecap="round">
+<path transform="translate(272 328) rotate(17) scale(0.9)" d="M-15 -2C-20 14 -18 34 -9 45"/>
+<path transform="translate(408 328) rotate(-17) scale(0.9)" d="M15 -2C20 14 18 34 9 45"/>
+</g>
+</svg>

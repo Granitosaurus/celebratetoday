@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8AC58"/><stop offset=".55" stop-color="#D08D3C"/><stop offset="1" stop-color="#A9652A"/></linearGradient>
+<linearGradient id="ridge" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="482" y2="0"><stop offset="0" stop-color="#FFD58C"/><stop offset=".5" stop-color="#F0BE6E"/><stop offset="1" stop-color="#D4934A"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDC98"/><stop offset=".55" stop-color="#F0BE6E"/><stop offset="1" stop-color="#D7953F"/></linearGradient>
+<radialGradient id="ch" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF8A93"/><stop offset=".55" stop-color="#F5364C"/><stop offset="1" stop-color="#C8152D"/></radialGradient>
+</defs>
+<g id="shadow">
+<path d="M56 320A200 100 0 0 0 456 320V332C445 390 360 428 256 428S67 390 56 332Z" fill="#A9652A"/>
+</g>
+<g id="crust-wall">
+<path d="M21 209L56 320A200 100 0 0 0 456 320L491 209Z" fill="url(#wall)"/>
+</g>
+<g id="crust-flutes" fill="none" stroke-linecap="round">
+<g stroke="#9A5622" stroke-width="13">
+<path d="M38 250L70 355M58 276L87 376M94 295L119 393M135 310L152 406M181 320L192 416M230 326L234 421M282 326L278 421M331 320L320 416M377 310L360 406M418 295L393 393M454 276L425 376M474 250L442 355"/>
+</g>
+<g stroke="url(#ridge)">
+<path stroke-width="17" d="M29 239L63 346M483 239L449 346"/>
+<path stroke-width="21" d="M48 263L79 366M464 263L433 366"/>
+<path stroke-width="25" d="M76 284L103 384M436 284L409 384"/>
+<path stroke-width="30" d="M113 302L134 399M399 302L378 399"/>
+<path stroke-width="34" d="M157 315L171 411M355 315L341 411"/>
+<path stroke-width="37" d="M205 323L213 418M307 323L299 418M256 326V420"/>
+</g>
+</g>
+<g id="crust-rim">
+<ellipse cx="256" cy="215" rx="233" ry="116" fill="#A9652A"/>
+<ellipse cx="256" cy="209" rx="223" ry="107" fill="none" stroke="url(#rim)" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 36.5"/>
+<ellipse cx="256" cy="209" rx="229" ry="112" fill="url(#rim)"/>
+</g>
+<g id="glaze-filling">
+<ellipse cx="256" cy="208" rx="197" ry="90" fill="#A9652A"/>
+<ellipse cx="256" cy="212" rx="193" ry="86" fill="#5E0A1A"/>
+</g>
+<g id="cherries-back" fill="url(#ch)" stroke="#A30F27" stroke-width="4">
+<g><ellipse cx="149" cy="163" rx="39" ry="36"/><ellipse cx="221" cy="147" rx="39" ry="36"/><ellipse cx="295" cy="147" rx="39" ry="36"/><ellipse cx="366" cy="163" rx="39" ry="36"/></g>
+</g>
+<g id="cherries-front" fill="url(#ch)" stroke="#A30F27" stroke-width="4">
+<ellipse cx="105" cy="209" rx="40" ry="37"/><ellipse cx="181" cy="204" rx="41" ry="38"/><ellipse cx="258" cy="200" rx="41" ry="38"/><ellipse cx="335" cy="204" rx="41" ry="38"/><ellipse cx="408" cy="209" rx="40" ry="37"/>
+<ellipse cx="144" cy="250" rx="41" ry="38"/><ellipse cx="219" cy="257" rx="41" ry="38"/><ellipse cx="297" cy="257" rx="41" ry="38"/><ellipse cx="370" cy="250" rx="41" ry="38"/>
+</g>
+<g id="cherry-highlights" fill="#FFD9DC">
+<g transform="translate(-14 -15)">
+<g transform="translate(149 163)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(221 147)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(295 147)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(366 163)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(105 209)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(181 204)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(258 200)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(335 204)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(408 209)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(144 250)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(219 257)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(297 257)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+<g transform="translate(370 250)"><ellipse rx="15" ry="11" transform="rotate(-30)"/></g>
+</g>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="-60" x2="0" y2="60">
+    <stop offset="0" stop-color="#F0DCA0"/>
+    <stop offset=".25" stop-color="#FFF2CC"/>
+    <stop offset=".6" stop-color="#FBEAB6"/>
+    <stop offset="1" stop-color="#DDBD70"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FAE6AA"/>
+    <stop offset=".35" stop-color="#F0D690"/>
+    <stop offset="1" stop-color="#C7A257"/>
+  </linearGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFDF4"/>
+    <stop offset="1" stop-color="#FFF8E0"/>
+  </linearGradient>
+</defs>
+
+<g id="shadow"></g>
+
+<g id="stalk-body" transform="translate(85 370) rotate(-38)">
+  <path d="M0,-60 H460 C477,-60 490,-33 490,0 C490,33 477,60 460,60 H0 Z" fill="url(#body)"/>
+</g>
+<g id="stalk-shade" transform="translate(85 370) rotate(-38)">
+  <path d="M0,34 H482 C478,50 470,60 460,60 H0 Z" fill="#D8B665" opacity=".75"/>
+</g>
+<g id="stalk-lines" transform="translate(85 370) rotate(-38)" fill="none" stroke="#D6B45C" stroke-width="11" stroke-linecap="round">
+  <path d="M60,-8 H450"/>
+  <path d="M75,22 H425"/>
+</g>
+<g id="stalk-highlight" transform="translate(85 370) rotate(-38)">
+  <path d="M55,-35 H445" fill="none" stroke="#FFFAEA" stroke-width="20" stroke-linecap="round"/>
+</g>
+<g id="stalk-cut-face" transform="translate(85 370) rotate(-38)">
+  <ellipse rx="44" ry="60" fill="#C9A656"/>
+  <ellipse rx="40" ry="56" fill="url(#face)"/>
+</g>
+<g id="stalk-rings" transform="translate(85 370) rotate(-38)" fill="none" stroke="#E2C266" stroke-width="8">
+  <ellipse rx="31" ry="44"/>
+  <ellipse cx="1" rx="21" ry="30"/>
+  <ellipse cx="2" rx="11.5" ry="17" fill="#F5DF96" stroke-width="6"/>
+</g>
+
+<g id="round-back-side">
+  <path d="M256,312 V355 A64,52 0 0 0 384,355 V312 Z" fill="url(#side)" stroke="#BD9A50" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="round-back-face">
+  <ellipse cx="320" cy="312" rx="64" ry="52" fill="#C9A656"/>
+  <ellipse cx="320" cy="311" rx="60" ry="48" fill="url(#face)"/>
+</g>
+<g id="round-back-rings" fill="none" stroke="#E2C266" stroke-width="8">
+  <ellipse cx="320" cy="311" rx="45" ry="36"/>
+  <ellipse cx="320" cy="311" rx="30.5" ry="24.5"/>
+  <ellipse cx="320" cy="311" rx="17" ry="14" fill="#F5DF96" stroke-width="6"/>
+</g>
+
+<g id="round-front-side">
+  <path d="M359,387 V430 A64,52 0 0 0 487,430 V387 Z" fill="url(#side)" stroke="#BD9A50" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="round-front-face">
+  <ellipse cx="423" cy="387" rx="64" ry="52" fill="#C9A656"/>
+  <ellipse cx="423" cy="386" rx="60" ry="48" fill="url(#face)"/>
+</g>
+<g id="round-front-rings" fill="none" stroke="#E2C266" stroke-width="8">
+  <ellipse cx="423" cy="386" rx="45" ry="36"/>
+  <ellipse cx="423" cy="386" rx="30.5" ry="24.5"/>
+  <ellipse cx="423" cy="386" rx="17" ry="14" fill="#F5DF96" stroke-width="6"/>
+</g>
+</svg>

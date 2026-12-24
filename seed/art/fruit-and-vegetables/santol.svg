@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sk" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFD973"/><stop offset="0.6" stop-color="#F7B538"/><stop offset="1" stop-color="#D98A25"/>
+</radialGradient>
+<radialGradient id="rd" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FDE8B8"/><stop offset="1" stop-color="#F2CA84"/>
+</radialGradient>
+<radialGradient id="pl" gradientUnits="userSpaceOnUse" cx="-20" cy="-30" r="120">
+<stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFFAF0"/><stop offset="1" stop-color="#E8E0CE"/>
+</radialGradient>
+</defs>
+<g id="whole-fruit"><path d="M176 74C268 74 332 130 332 214C332 302 266 356 176 356C86 356 20 302 20 214C20 130 84 74 176 74Z" fill="url(#sk)"/></g>
+<g id="whole-shade"><path d="M26 244C44 316 102 356 176 356C216 356 250 346 278 326C230 338 180 338 130 320C80 302 44 278 26 244Z" fill="#C97F27" opacity="0.6"/></g>
+<g id="whole-highlight"><ellipse cx="93" cy="160" rx="40" ry="27" transform="rotate(-38 93 160)" fill="#FFE8AE" opacity="0.9"/></g>
+<g id="stem-creases" fill="#B4671C">
+<path d="M164 91C138 98 118 116 108 144C128 124 146 110 170 102Z"/>
+<path d="M170 96C162 122 160 146 166 170C174 144 179 122 184 99Z"/>
+<path d="M188 91C216 98 238 114 250 140C228 122 206 110 182 102Z"/>
+</g>
+<g id="stem"><path d="M160 96C162 80 162 66 157 52C167 44 184 42 193 48C189 62 190 80 194 96C184 103 170 103 160 96Z" fill="#6E4B2A"/><ellipse cx="175" cy="49" rx="17" ry="7" transform="rotate(-8 175 49)" fill="#B98C58"/></g>
+<g id="half-skin"><circle cx="352" cy="352" r="140" fill="#C87C26"/></g>
+<g id="half-rind"><circle cx="352" cy="352" r="128" fill="url(#rd)"/><circle cx="352" cy="352" r="96" fill="#C9863A"/></g>
+<g id="pulp-segments" fill="url(#pl)">
+<g transform="translate(352 352)">
+<path id="s" d="M0 -18C6 -18 11 -27 20 -38C28 -48 42 -61 39 -71C41 -83 30 -90 19 -87C13 -96 -13 -96 -19 -87C-30 -90 -41 -83 -39 -71C-42 -61 -28 -48 -20 -38C-11 -27 -6 -18 0 -18Z"/>
+<use href="#s" transform="rotate(72)"/><use href="#s" transform="rotate(144)"/><use href="#s" transform="rotate(216)"/><use href="#s" transform="rotate(288)"/>
+</g>
+</g>
+<g id="pulp-shade" transform="translate(352 352)" fill="#DDD3C0">
+<path id="h" d="M0 -22C6 -23 13 -36 24 -49C31 -58 37 -65 35 -73C27 -61 16 -57 10 -50C5 -43 4 -33 0 -22Z"/>
+<use href="#h" transform="rotate(72)"/><use href="#h" transform="rotate(144)"/><use href="#h" transform="rotate(216)"/><use href="#h" transform="rotate(288)"/>
+<circle r="10" fill="#F2CA84"/>
+</g>
+</svg>

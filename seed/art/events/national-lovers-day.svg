@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E2BC"/><stop offset="1" stop-color="#EBC795"/></linearGradient>
+<linearGradient id="shd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DBAE7C"/><stop offset="1" stop-color="#CD9E6C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C62"/><stop offset="1" stop-color="#EA3444"/></linearGradient>
+</defs>
+<g id="ground" fill="#5E9A4B">
+<path d="M70 492Q80 478 92 480L96 464L108 478L122 468L124 482Q140 476 150 492Z"/>
+<path d="M286 492Q300 470 318 478L326 462L338 478Q360 468 372 480L388 466L396 480L414 464L420 480Q450 468 470 492Z"/>
+</g>
+<g id="tower-base"><path d="M111 374H401V492H111Z" fill="url(#lit)"/></g>
+<g id="tower-cone"><path d="M111 376L227 40Q232 24 256 24Q280 24 285 40L401 376Z" fill="url(#lit)"/></g>
+<g id="tower-shade" fill="url(#shd)">
+<path d="M256 24Q280 24 285 40L401 376H300L264 25Z"/>
+<path d="M300 376H401V492H300Z"/>
+</g>
+<g id="stone-joints" stroke="#99704C" stroke-width="12" fill="none">
+<path d="M207 98H305M183 168H329M159 238H353M134 309H378M111 376H401M111 434H401"/>
+</g>
+<g id="doorway"><path d="M225 492V428Q225 396 256 396Q287 396 287 428V492Z" fill="#4A3228"/></g>
+<g id="tulip-leaves" fill="#84CB66">
+<path d="M370 492Q312 464 300 372Q350 408 394 488Z"/>
+<path d="M404 492Q464 462 488 374Q432 402 386 488Z"/>
+</g>
+<g id="tulip-stems" fill="none" stroke="#5E9A4B" stroke-width="15" stroke-linecap="round">
+<path d="M426 486C422 430 344 408 340 336"/>
+<path d="M352 486C356 430 436 408 440 336"/>
+</g>
+<g id="tulip-left" transform="translate(342 340) rotate(14)">
+<path d="M0 6C-32 4-46-24-42-76Q-22-66-14-48Q-8-74 0-90Q8-74 14-48Q22-66 42-76C46-24 32 4 0 6Z" fill="url(#red)"/>
+</g>
+<g id="tulip-right" transform="translate(438 340) rotate(-14)">
+<path d="M0 6C-32 4-46-24-42-76Q-22-66-14-48Q-8-74 0-90Q8-74 14-48Q22-66 42-76C46-24 32 4 0 6Z" fill="url(#red)"/>
+</g>
+<g id="petal-shading" fill="#B81F33">
+<g transform="translate(342 340) rotate(14)"><path d="M14-48Q22-66 42-76C46-30 36-4 8 5Q28-20 14-48Z"/><path d="M-14-48Q-22-20 0 6Q-32-10-14-48Z"/></g>
+<g transform="translate(438 340) rotate(-14)"><path d="M14-48Q22-66 42-76C46-30 36-4 8 5Q28-20 14-48Z"/><path d="M-14-48Q-22-20 0 6Q-32-10-14-48Z"/></g>
+</g>
+</svg>

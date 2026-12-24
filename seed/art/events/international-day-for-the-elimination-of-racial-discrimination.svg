@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <!-- deep brown: top -->
+  <linearGradient id="d0" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9A6444"/><stop offset="1" stop-color="#74472F"/></linearGradient>
+  <linearGradient id="d1" x1="0" y1="1" x2="1" y2="0.7"><stop offset="0" stop-color="#9A6444"/><stop offset="1" stop-color="#74472F"/></linearGradient>
+  <!-- light: right -->
+  <linearGradient id="l1" x1="0" y1="1" x2="1" y2="0.7"><stop offset="0" stop-color="#FFE3C9"/><stop offset="1" stop-color="#F0C29B"/></linearGradient>
+  <linearGradient id="l2" x1="1" y1="1" x2="0.7" y2="0"><stop offset="0" stop-color="#FFE3C9"/><stop offset="1" stop-color="#F0C29B"/></linearGradient>
+  <!-- medium: bottom -->
+  <linearGradient id="m2" x1="1" y1="1" x2="0.7" y2="0"><stop offset="0" stop-color="#D08E58"/><stop offset="1" stop-color="#B57545"/></linearGradient>
+  <linearGradient id="m3" x1="1" y1="0" x2="0" y2="0.3"><stop offset="0" stop-color="#D08E58"/><stop offset="1" stop-color="#B57545"/></linearGradient>
+  <!-- tan: left -->
+  <linearGradient id="t3" x1="1" y1="0" x2="0" y2="0.3"><stop offset="0" stop-color="#F2C38C"/><stop offset="1" stop-color="#DFA66C"/></linearGradient>
+  <linearGradient id="t0" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F2C38C"/><stop offset="1" stop-color="#DFA66C"/></linearGradient>
+  <!-- cuffs -->
+  <linearGradient id="c0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC6EC"/><stop offset="1" stop-color="#4A97C6"/></linearGradient>
+  <linearGradient id="c1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7CC6EC"/><stop offset="1" stop-color="#4A97C6"/></linearGradient>
+  <linearGradient id="c2" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7CC6EC"/><stop offset="1" stop-color="#4A97C6"/></linearGradient>
+  <linearGradient id="c3" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CC6EC"/><stop offset="1" stop-color="#4A97C6"/></linearGradient>
+
+  <!-- top forearm; the others are quarter turns -->
+  <path id="arm" d="M70 81 C140 76 210 86 345 87 L345 177 C230 178 150 187 70 181 Z"/>
+  <rect id="cuff" x="20" y="73" width="70" height="116" rx="20"/>
+  <!-- left arm's hand, wrapped over the top arm; fingers point up -->
+  <g id="hand">
+    <path d="M86 140 H214 V172 C214 204 190 212 181 238 H81 C81 214 86 200 86 176 Z"/>
+    <rect x="86" y="72" width="32" height="108" rx="16"/>
+    <rect x="118" y="63" width="32" height="117" rx="16"/>
+    <rect x="150" y="66" width="32" height="114" rx="16"/>
+    <rect x="182" y="78" width="32" height="102" rx="16"/>
+  </g>
+  <g id="lines" fill="none" stroke="#33211A" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="12" d="M118 86 V158 M150 84 V161 M182 90 V158"/>
+    <path stroke-width="5" d="M86 176 V88 C86 68 116 68 118 84 C118 58 150 58 150 79 C152 60 182 61 182 90 C186 72 214 74 214 94 V172 C214 196 200 206 190 220"/>
+  </g>
+</defs>
+
+<g id="arm-top"><use xlink:href="#arm" fill="url(#d0)"/></g>
+<g id="arm-right"><use xlink:href="#arm" fill="url(#l1)" transform="rotate(90 256 256)"/></g>
+<g id="arm-bottom"><use xlink:href="#arm" fill="url(#m2)" transform="rotate(180 256 256)"/></g>
+<g id="arm-left"><use xlink:href="#arm" fill="url(#t3)" transform="rotate(270 256 256)"/></g>
+<g id="cuff-top"><use xlink:href="#cuff" fill="url(#c0)"/></g>
+<g id="cuff-right"><use xlink:href="#cuff" fill="url(#c1)" transform="rotate(90 256 256)"/></g>
+<g id="cuff-bottom"><use xlink:href="#cuff" fill="url(#c2)" transform="rotate(180 256 256)"/></g>
+<g id="cuff-left"><use xlink:href="#cuff" fill="url(#c3)" transform="rotate(270 256 256)"/></g>
+<g id="hand-top"><use xlink:href="#hand" fill="url(#d1)" transform="rotate(90 256 256)"/></g>
+<g id="hand-right"><use xlink:href="#hand" fill="url(#l2)" transform="rotate(180 256 256)"/></g>
+<g id="hand-bottom"><use xlink:href="#hand" fill="url(#m3)" transform="rotate(270 256 256)"/></g>
+<g id="hand-left"><use xlink:href="#hand" fill="url(#t0)"/></g>
+<g id="finger-lines">
+  <use xlink:href="#lines"/>
+  <use xlink:href="#lines" transform="rotate(90 256 256)"/>
+  <use xlink:href="#lines" transform="rotate(180 256 256)"/>
+  <use xlink:href="#lines" transform="rotate(270 256 256)"/>
+</g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="200" y1="150" x2="420" y2="340"><stop offset="0" stop-color="#55D287"/><stop offset="1" stop-color="#2E9E5B"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#F6FCFF"/><stop offset=".6" stop-color="#EAF6FD"/><stop offset="1" stop-color="#BDE0F4"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ACE56A"/><stop offset="1" stop-color="#7CC243"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B87E54"/><stop offset="1" stop-color="#8B5A35"/></linearGradient>
+</defs>
+<!-- wheels: outer diameter 150; centres (206,328) and (422,328) -->
+<g id="cloud" transform="translate(-3 20) scale(.82)">
+<path fill="#8CC8E8" d="M56 414C28 414 22 372 52 362C46 322 98 305 114 333C136 320 164 342 154 366C176 378 168 414 140 414Z"/>
+<path fill="url(#c)" d="M58 401C38 401 36 377 58 373L65 372C54 337 96 325 107 354C126 334 151 348 140 373C160 374 160 401 139 401Z"/>
+</g>
+<g id="leaf" transform="translate(3 -2) scale(.9)">
+<path fill="url(#l)" d="M14 446C16 396 56 374 104 383C100 431 62 461 14 446Z"/>
+<path fill="none" stroke="#47892A" stroke-width="12" stroke-linecap="round" d="M19 444Q52 431 80 404"/>
+</g>
+<g id="rear-wheel" transform="translate(0 -36)" fill="none">
+<circle cx="206" cy="328" r="67" stroke="#3A4753" stroke-width="16"/>
+</g>
+<g id="front-wheel" transform="translate(0 -36)" fill="none">
+<circle cx="422" cy="328" r="67" stroke="#3A4753" stroke-width="16"/>
+</g>
+<g id="spokes" transform="translate(0 -36)">
+<path stroke="#A3B1BD" stroke-width="9" d="M206 267V389M153.2 297.5L258.8 358.5M153.2 358.5L258.8 297.5M422 267V389M369.2 297.5L474.8 358.5M369.2 358.5L474.8 297.5"/>
+<circle cx="206" cy="328" r="14" fill="#8A98A5"/>
+<circle cx="422" cy="328" r="14" fill="#8A98A5"/>
+</g>
+<g id="chain" transform="translate(0 -36)" fill="none" stroke="#8A98A5" stroke-width="7">
+<path d="M205 317L296 304M205 339L296 356"/>
+</g>
+<g id="fork" transform="translate(0 -36)" fill="none" stroke="#38B36B" stroke-width="17" stroke-linecap="round">
+<path d="M380 200L399 270Q408 305 422 328"/>
+</g>
+<g id="frame" transform="translate(0 -36)" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+<path d="M206 328L268 220L296 330ZM268 220L385 219L296 330"/>
+</g>
+<g id="crank-pedals" transform="translate(0 -36)">
+<circle cx="296" cy="330" r="26" fill="#8A98A5"/>
+<circle cx="296" cy="330" r="11" fill="#E1E8EE"/>
+<path stroke="#8A98A5" stroke-width="12" stroke-linecap="round" d="M275 299L317 361"/>
+<path stroke="#2F3A45" stroke-width="15" stroke-linecap="round" d="M260 298H287M305 363H332"/>
+</g>
+<g id="saddle" transform="translate(0 -36)">
+<path stroke="#38B36B" stroke-width="15" d="M270 224L257 180"/>
+<path fill="url(#s)" d="M222 166C240 161 275 166 294 175Q299 184 286 187C268 189 254 194 237 192C222 190 214 171 222 166Z"/>
+</g>
+<g id="handlebar" transform="translate(0 -36)" fill="none" stroke-linecap="round">
+<path stroke="#38B36B" stroke-width="16" d="M384 214L368 147"/>
+<path stroke="#2F3A45" stroke-width="14" d="M368 148Q391 135 410 148"/>
+<path stroke="#A06A41" stroke-width="22" d="M408 148Q421 162 408 176"/>
+</g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEAB4"/><stop offset="1" stop-color="#EDC67F"/></linearGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEBB6"/><stop offset=".6" stop-color="#F5D393"/><stop offset="1" stop-color="#E0B36C"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#DCC3A6"/><stop offset="1" stop-color="#BC9E81"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5940"/><stop offset="1" stop-color="#A87353"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0D882"/><stop offset="1" stop-color="#86A552"/></linearGradient>
+</defs>
+<g id="hill">
+<path fill="url(#rock)" d="M18 484 C22 462 32 440 50 424 L76 399 C90 390 110 392 128 391 L400 391 C428 392 446 398 458 410 L478 430 C490 446 492 466 494 480 Q494 490 482 490 L30 492 Q18 492 18 484Z"/>
+<path fill="#A98B70" d="M170 490 L196 448 L222 462 L236 490Z M330 490 L356 456 L372 490Z"/>
+</g>
+<g id="steps">
+<path fill="#FFE6AC" d="M37 338H475V348H37Z"/><path fill="#DDB270" d="M37 348H475V360H37Z"/>
+<path fill="#FFE6AC" d="M28 360H484V370H28Z"/><path fill="#D2A460" d="M28 370H484V382H28Z"/>
+<path fill="#FADD9F" d="M19 382H493V392H19Z"/><path fill="#C49454" d="M19 392H493V404H19Z"/>
+</g>
+<g id="interior-shadow">
+<path fill="url(#dark)" d="M62 150H382L386 204L401 216L397 252L420 268L425 296L444 305L450 338H62Z"/>
+</g>
+<g id="columns" fill="url(#col)">
+<path d="M46 338L50 158H82L86 338Z"/>
+<path d="M122 338L126 158H158L162 338Z"/>
+<path d="M198 338L202 158H234L238 338Z"/>
+<path d="M274 338L278 158H310L314 338Z"/>
+<path d="M350 338L354 158H386L390 338Z"/>
+<g fill="#C79655">
+<path d="M53 165H63L62 338H51Z M70 165H80L82 338H71Z"/>
+<path d="M129 165H139L138 338H127Z M146 165H156L158 338H147Z"/>
+<path d="M205 165H215L214 338H203Z M222 165H232L234 338H223Z"/>
+<path d="M281 165H291L290 338H279Z M298 165H308L310 338H299Z"/>
+<path d="M357 165H367L366 338H355Z M374 165H384L386 338H375Z"/>
+</g>
+</g>
+<g id="broken-column">
+<path fill="url(#col)" d="M426 338L428 246L437 253L446 234L453 248L464 241L466 338Z"/>
+<path fill="#C79655" d="M431 260L442 258V338H431Z M450 258L461 256L462 338H451Z"/>
+</g>
+<g id="capitals">
+<g fill="url(#lit)"><path d="M41 146H91V162H41Z M117 146H167V162H117Z M193 146H243V162H193Z M269 146H319V162H269Z M345 146H395V162H345Z"/></g>
+<path fill="#C49454" d="M50 162H82V167H50Z M126 162H158V167H126Z M202 162H234V167H202Z M278 162H310V167H278Z M354 162H386V167H354Z"/>
+</g>
+<g id="beam">
+<path fill="url(#lit)" d="M40 108H394L380 123L401 132L392 146H40Z"/>
+<path fill="#D4A766" d="M40 126H385L401 132L392 146H40Z"/>
+<path fill="#B5854B" d="M68 126h14v20H68Z M144 126h14v20h-14Z M220 126h14v20h-14Z M296 126h14v20h-14Z M368 126h14v20h-14Z"/>
+</g>
+<g id="gable">
+<path fill="url(#lit)" d="M34 108L256 40L335 64L318 82L354 85L342 98L394 108Z"/>
+<path fill="#CB9D5C" d="M92 100L256 53L316 70L300 90L333 93L327 100Z"/>
+</g>
+<g id="cracks" fill="none" stroke="#A8784A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M177 108L183 114L181 119L191 126"/>
+<path d="M316 339L311 346L314 350L307 359"/>
+<path d="M122 383L130 389L129 394L137 402"/>
+</g>
+<g id="fallen-blocks">
+<path fill="#FFE8B0" d="M392 420L405 408L450 414L438 426Z"/>
+<path fill="#F0CB89" d="M392 420L438 426L435 458L390 451Z"/>
+<path fill="#B5854B" d="M438 426L450 414L448 445L435 458Z"/>
+<path fill="#FFE5AA" d="M450 450L463 438L491 447L479 458Z"/>
+<path fill="#EAC381" d="M450 450L479 458L475 480L446 472Z"/>
+<path fill="#AE7E46" d="M479 458L491 447L488 469L475 480Z"/>
+</g>
+<g id="olive-trunk" transform="translate(96 462) scale(.85) translate(-96 -462)">
+<path fill="#6B4F3A" d="M76 462C90 448 92 432 88 418C84 406 74 398 66 390L78 382C86 390 92 394 96 400C98 388 104 380 114 372L122 382C110 394 106 408 108 424C110 442 116 454 128 462Q102 456 76 462Z"/>
+</g>
+<g id="olive-foliage" transform="translate(96 462) scale(.85) translate(-96 -462)">
+<path fill="url(#leaf)" d="M40 402C20 398 18 372 38 364C34 342 58 330 74 340C82 320 118 320 126 342C150 336 168 356 156 374C172 390 154 412 132 402C122 416 100 412 94 400C80 414 52 418 40 402Z"/>
+<path fill="#DCEBA8" d="M48 362q10-18 28-12q-8 16-28 12Z M86 342q14-15 30-5q-14 13-30 5Z M50 390q11-14 27-8q-10 14-27 8Z"/>
+<path fill="#769447" d="M112 384q16-9 30 3q-17 10-30-3Z M84 372q13-10 27-1q-13 11-27 1Z"/>
+</g>
+</svg>

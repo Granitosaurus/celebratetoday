@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAEE"/><stop offset="1" stop-color="#FFEDC8"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="460" y2="490"><stop offset="0" stop-color="#43B4C4"/><stop offset="1" stop-color="#2F8F9D"/></linearGradient>
+<linearGradient id="pet" gradientUnits="userSpaceOnUse" x1="0" y1="-100" x2="0" y2="0"><stop offset="0" stop-color="#FF9DB0"/><stop offset=".6" stop-color="#FF809A"/><stop offset="1" stop-color="#E94F72"/></linearGradient>
+<radialGradient id="cen" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFEA8A"/><stop offset="1" stop-color="#FFC42E"/></radialGradient>
+<linearGradient id="grn" gradientUnits="userSpaceOnUse" x1="150" y1="290" x2="340" y2="390"><stop offset="0" stop-color="#86E09C"/><stop offset="1" stop-color="#48B56C"/></linearGradient>
+<linearGradient id="hrt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA5A70"/><stop offset="1" stop-color="#D62A48"/></linearGradient>
+</defs>
+<g id="bubble-tail">
+<path fill="url(#rim)" d="M80 370 C80 420 66 460 34 488 Q26 498 40 497 C100 492 150 456 184 405 Z"/>
+</g>
+<g id="bubble-body">
+<rect x="28" y="60" width="440" height="352" rx="117" fill="url(#rim)"/>
+<rect x="48" y="80" width="400" height="312" rx="98" fill="url(#bub)"/>
+<path fill="#FFF0CE" d="M96 370 C95 416 84 446 68 468 C108 456 138 428 160 390 Z"/>
+</g>
+<g id="stem">
+<path d="M242 220 Q234 295 242 362" fill="none" stroke="#48B56C" stroke-width="22" stroke-linecap="round"/>
+</g>
+<g id="leaves" fill="url(#grn)">
+<path d="M238 352 C202 382 148 368 134 318 C180 296 228 310 238 352 Z"/>
+<path d="M240 352 C250 310 298 296 344 318 C330 368 276 382 240 352 Z"/>
+</g>
+<g id="petals" fill="url(#pet)" transform="translate(242 191)">
+<path id="p" d="M0 0 C-14 -18 -38 -40 -38 -66 C-38 -90 -21 -104 0 -104 C21 -104 38 -90 38 -66 C38 -40 14 -18 0 0 Z"/>
+<use href="#p" transform="rotate(72)"/>
+<use href="#p" transform="rotate(144)"/>
+<use href="#p" transform="rotate(216)"/>
+<use href="#p" transform="rotate(288)"/>
+</g>
+<g id="flower-centre">
+<circle cx="242" cy="191" r="34" fill="url(#cen)"/>
+</g>
+<g id="heart">
+<path fill="url(#hrt)" d="M434 170 C420 154 376 128 376 86 C376 56 398 38 420 40 C428 41 432 46 434 52 C436 46 444 34 462 32 C480 32 492 52 492 76 C492 122 450 154 434 170 Z"/>
+</g>
+</svg>

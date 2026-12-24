@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#FFCB70"/><stop offset=".55" stop-color="#EDA94A"/><stop offset="1" stop-color="#C47C32"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0A0"/><stop offset="1" stop-color="#EBAA52"/></linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4502F"/><stop offset="1" stop-color="#D53520"/></linearGradient>
+<linearGradient id="pan" x1="0" x2="1"><stop offset="0" stop-color="#6A727D"/><stop offset=".4" stop-color="#474D55"/><stop offset="1" stop-color="#2F343B"/></linearGradient>
+</defs>
+<g transform="translate(0 -30)">
+<g id="pan-back"><ellipse cx="256" cy="321" rx="244" ry="123" fill="url(#pan)"/></g>
+<g id="pan-base"><ellipse cx="256" cy="324" rx="231" ry="114" fill="#7B8591"/></g>
+<g id="crust-wall" fill="url(#wall)">
+<path d="M30 208 V321 C30 369 76 405 143 419 V306 C76 287 30 250 30 208Z"/>
+<path d="M482 208 V321 C482 369 436 405 369 419 V306 C436 287 482 250 482 208Z"/>
+</g>
+<g id="cut-face-crust">
+<path d="M256 208 L143 306 V419 L256 321Z" fill="#C27A2C"/>
+<path d="M256 208 L369 306 V419 L256 321Z" fill="#E09C44"/>
+</g>
+<g id="cut-face-cheese">
+<path d="M256 208 L162 289.5 V376.5 L256 295Z" fill="#FFD552"/>
+<path d="M256 208 L350 289.5 V376.5 L256 295Z" fill="#FFEC9C"/>
+</g>
+<g id="cut-face-sauce">
+<path d="M256 208 L162 289.5 V320.5 L256 239Z" fill="#B82614"/>
+<path d="M256 208 L350 289.5 V320.5 L256 239Z" fill="#E23C25"/>
+</g>
+<g id="sauce-top"><path d="M256 208 L350 289.5 C409 272 444 242 444 208 C444 156 360 114 256 114 C152 114 68 156 68 208 C68 242 103 272 162 289.5Z" fill="url(#sauce)"/></g>
+<g id="sauce-chunks" fill="#FF7A4E">
+<path d="M106 189 Q112 170 136 175 Q158 166 166 184 Q184 195 162 203 Q146 217 130 205 Q103 208 106 189Z"/>
+<path d="M229 140 Q240 126 258 134 Q282 133 278 149 Q272 164 252 157 Q228 162 229 140Z"/>
+<path d="M364 208 Q374 193 392 201 Q415 200 413 215 Q416 230 394 229 Q380 240 370 226 Q355 219 364 208Z"/>
+<path d="M135 240 Q150 228 162 240 Q180 246 167 257 Q156 270 144 259 Q125 254 135 240Z"/>
+<path d="M322 243 Q336 232 345 244 Q358 253 344 259 Q330 268 322 258 Q312 250 322 243Z"/>
+<path d="M208 190 Q220 180 229 190 Q238 201 222 204 Q205 204 208 190Z"/>
+</g>
+<g id="basil-leaves" fill="#5DAA45">
+<path d="M322 158 C312 130 336 114 368 118 C372 146 350 164 322 158Z"/>
+<path d="M322 158 C342 146 374 150 390 170 C366 188 334 182 322 158Z"/>
+</g>
+<g id="crust-rim" fill="url(#rim)">
+<path d="M143 306 C76 287 30 250 30 208 C30 146 131 95 256 95 C381 95 482 146 482 208 C482 250 436 287 369 306 L350 289.5 C409 272 444 242 444 208 C444 156 360 114 256 114 C152 114 68 156 68 208 C68 242 103 272 162 289.5Z"/>
+</g>
+<g id="cheese-strands" fill="#FFE27A" stroke="none">
+<path d="M181 341 L224 304 C222 328 214 334 214 356 C214 372 219 376 219 388 C219 410 188 410 188 388 C188 376 193 370 193 356 C193 342 190 340 181 341Z"/>
+<path d="M283 318 L334 362 C322 361 319 366 319 377 C319 386 323 388 323 397 C323 417 295 417 295 397 C295 388 299 384 299 371 C299 345 292 332 283 318Z"/>
+</g>
+<g id="pan-front">
+<path d="M12 321 C12 389 121 444 256 444 C391 444 500 389 500 321 V371 C500 439 391 494 256 494 C121 494 12 439 12 371Z" fill="url(#pan)"/>
+<path d="M18 321 C18 389 125 441 256 441 C387 441 494 389 494 321" fill="none" stroke="#8B95A1" stroke-width="12" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

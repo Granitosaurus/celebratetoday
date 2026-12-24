@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D08A4A"/><stop offset="1" stop-color="#B2703A"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8C489"/><stop offset="1" stop-color="#E4A568"/></linearGradient>
+<linearGradient id="hel" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#ECE5BC"/><stop offset="0.55" stop-color="#D2C997"/><stop offset="1" stop-color="#B0A776"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEC9E"/><stop offset="1" stop-color="#EFC55A"/></linearGradient>
+<radialGradient id="shine"><stop offset="0" stop-color="#FFFBE0" stop-opacity="0.75"/><stop offset="1" stop-color="#FFFBE0" stop-opacity="0"/></radialGradient>
+<clipPath id="shell"><path id="sp" d="M122 190C116 100 172 24 256 24C328 24 374 82 378 154Q386 168 404 175Q415 190 394 190L328 188C302 190 302 244 262 246L220 244C194 242 194 204 164 202L138 204Q122 204 122 190Z"/></clipPath>
+</defs>
+<g id="briefcase-handle"><path d="M95 214V188Q95 173 112 173H400Q417 173 417 188V214" fill="none" stroke="#7A4520" stroke-width="26" stroke-linecap="round"/></g>
+<g id="briefcase-body"><rect x="56" y="204" width="400" height="286" rx="34" fill="url(#body)"/></g>
+<g id="briefcase-flap">
+<path d="M56 238Q56 204 90 204H422Q456 204 456 238V309Q456 343 422 343H90Q56 343 56 309Z" fill="#71401E"/>
+<path d="M56 238Q56 204 90 204H422Q456 204 456 238V299Q456 333 422 333H90Q56 333 56 299Z" fill="url(#flap)"/>
+</g>
+<g id="briefcase-stitching" fill="none" stroke="#FFE0B4" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 15">
+<path d="M76 228V296Q76 313 94 313H418Q436 313 436 296V228"/>
+<path d="M78 362V448Q78 468 98 468H414Q434 468 434 448V362"/>
+</g>
+<g id="clasps">
+<g fill="#71401E"><rect x="108" y="290" width="76" height="88" rx="19"/><rect x="328" y="290" width="76" height="88" rx="19"/></g>
+<g fill="url(#brass)"><rect x="120" y="302" width="52" height="64" rx="11"/><rect x="340" y="302" width="52" height="64" rx="11"/></g>
+<g fill="#80551C"><rect x="134" y="333" width="24" height="15" rx="6"/><rect x="354" y="333" width="24" height="15" rx="6"/></g>
+</g>
+<g id="helmet-strap"><path d="M222 238Q248 278 274 276Q302 270 332 188" fill="none" stroke="#4A5036" stroke-width="14" stroke-linecap="round"/></g>
+<g id="helmet-shell"><use href="#sp" fill="url(#hel)"/></g>
+<g id="camo-patches" clip-path="url(#shell)">
+<g fill="#86A05C">
+<path d="M150 74C172 52 206 56 214 74C222 92 194 94 190 112C184 134 152 128 140 112C130 98 138 86 150 74Z"/>
+<path d="M270 40C296 30 330 48 338 68C344 86 320 92 302 82C288 74 262 84 254 68C248 54 256 46 270 40Z"/>
+<path d="M224 136C244 118 276 126 286 142C298 160 324 156 318 176C310 196 280 180 262 188C240 198 212 180 214 164C214 152 214 146 224 136Z"/>
+<path d="M108 156C128 140 150 152 160 170C172 188 170 214 140 218L104 214Z"/>
+</g>
+<g fill="#A87C52">
+<path d="M222 64C244 58 256 80 276 90C296 100 280 124 258 116C240 110 222 124 208 108C198 92 204 70 222 64Z"/>
+<path d="M322 108C340 96 366 106 388 126L392 166C374 178 364 156 346 154C326 154 308 126 322 108Z"/>
+<path d="M176 148C198 136 218 150 216 170C216 184 244 196 234 216C220 240 196 222 192 202C188 184 160 174 176 148Z"/>
+</g>
+</g>
+<g id="helmet-rim"><path d="M402 184Q398 188 390 188L328 186C300 188 300 242 262 243L220 241C194 239 194 201 164 199L130 201" fill="none" stroke="#4A5036" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="helmet-highlight"><ellipse cx="190" cy="80" rx="66" ry="40" transform="rotate(-38 190 80)" fill="url(#shine)"/></g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FF6E5C"/><stop offset=".5" stop-color="#F03B34"/><stop offset="1" stop-color="#D02A2A"/></linearGradient>
+<linearGradient id="wood" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F8CD8C"/><stop offset=".55" stop-color="#DFA762"/><stop offset="1" stop-color="#B57A3D"/></linearGradient>
+<linearGradient id="end" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FAD59C"/><stop offset="1" stop-color="#E0AA66"/></linearGradient>
+<clipPath id="c"><path d="M-71,-116 Q0,-140 71,-116 C108,-64 108,58 71,110 Q0,74 -71,110 C-108,58 -108,-64 -71,-116Z"/></clipPath>
+</defs>
+<g id="cord" fill="none" stroke-linecap="round">
+<path d="M108,276 C232,240 150,452 272,452 C380,452 384,362 332,292" stroke="#A8743D" stroke-width="18"/>
+<path d="M108,276 C232,240 150,452 272,452 C380,452 384,362 332,292" stroke="#F4E7CC" stroke-width="9"/>
+</g>
+<g id="stick-grip">
+<path d="M78,272 Q78,254 105,254 Q132,254 132,272 C132,290 122,296 123,316 C124,360 136,420 136,461 Q136,492 105,492 Q74,492 74,461 C74,420 86,360 87,316 C88,296 78,290 78,272Z" fill="url(#wood)"/>
+</g>
+<g id="stick-peg">
+<path d="M90,260 L90,165 Q90,150 105,150 Q120,150 120,165 L120,260Z" fill="url(#wood)"/>
+</g>
+<g id="stick-shading">
+<path d="M90,254 Q105,262 120,254 L120,264 Q105,271 90,264Z" fill="#6B3F1D"/>
+<path d="M84,278 Q105,290 126,278" fill="none" stroke="#8A5A2B" stroke-width="14" stroke-linecap="round"/>
+<path d="M105,279 Q112,286 108,276" fill="none" stroke="#F4E7CC" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="barrel-body" transform="translate(345,166) rotate(25)">
+<path d="M-71,-116 Q0,-140 71,-116 C108,-64 108,58 71,110 Q0,74 -71,110 C-108,58 -108,-64 -71,-116Z" fill="url(#red)"/>
+</g>
+<g id="barrel-bands" transform="translate(345,166) rotate(25)">
+<g clip-path="url(#c)" fill="none" stroke-width="28">
+<path d="M-110,-70 Q0,-126 110,-70" stroke="#FFC928"/>
+<path d="M-110,-24 Q0,-80 110,-24" stroke="#27BD69"/>
+<path d="M-110,24 Q0,-32 110,24" stroke="#EC3F8C"/>
+<path d="M-110,72 Q0,16 110,72" stroke="#FFC928"/>
+</g>
+</g>
+<g id="barrel-end" transform="translate(345,166) rotate(25)">
+<ellipse cx="0" cy="110" rx="71" ry="27" fill="url(#end)"/>
+</g>
+<g id="barrel-hole" transform="translate(345,166) rotate(25)">
+<ellipse cx="-4" cy="110" rx="32" ry="16" fill="#4A2810"/>
+</g>
+<g id="barrel-highlight" transform="translate(345,166) rotate(25)">
+<path d="M-62,-90 C-80,-56 -86,-10 -77,30" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="16" stroke-linecap="round"/>
+<circle cx="45" cy="119" r="8" fill="#8A5A2B"/>
+</g>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#FFD24E"/><stop offset=".55" stop-color="#FFAC25"/><stop offset="1" stop-color="#EE8B15"/></radialGradient>
+<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD468"/><stop offset=".5" stop-color="#FFB534"/><stop offset="1" stop-color="#D06F0E"/></linearGradient>
+<linearGradient id="rind" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFB12C"/><stop offset="1" stop-color="#E07F10"/></linearGradient>
+<radialGradient id="flesh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#CBF660"/><stop offset=".65" stop-color="#A6E436"/><stop offset="1" stop-color="#88CC2A"/></radialGradient>
+<radialGradient id="sac" cx=".4" cy=".35" r=".65"><stop offset="0" stop-color="#6FB128"/><stop offset=".7" stop-color="#7DBB2C"/><stop offset="1" stop-color="#96D036"/></radialGradient>
+<path id="h" d="M-19 8C-11 2-7-17-3-28Q0-34 3-28C7-17 11 2 19 8Z"/>
+<g id="f">
+<ellipse cx="6" cy="7" rx="21" ry="12" fill="#C4650C"/>
+<path d="M-18 4C-10-1-8-17-4-23Q0-28 4-23C8-17 10-1 18 4Q0 15-18 4Z" fill="#FFC24A"/>
+<path d="M1-25Q3-26 4-23C8-17 10-1 18 4Q10 10 2 10Q7-6 1-25Z" fill="#DC7D12"/>
+<ellipse cx="-4" cy="-16" rx="3.5" ry="7" transform="rotate(22 -4 -16)" fill="#FFE08A"/>
+</g>
+<g id="s">
+<ellipse rx="22" ry="17" fill="url(#sac)"/>
+<path d="M-15 0C-13-7-4-9 4-7Q13-5 16 0Q13 5 4 7C-4 9-13 7-15 0Z" fill="#F1F3C9"/>
+</g>
+<clipPath id="wc"><ellipse cx="204" cy="180" rx="168" ry="112" transform="rotate(-20 204 180)"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-horns-back" transform="translate(204 180) rotate(-20)" fill="url(#horn)">
+<use href="#h" transform="translate(0 -111)"/>
+<use href="#h" transform="translate(91 -93) rotate(23)"/>
+<use href="#h" transform="translate(151 -47) rotate(55)"/>
+<use href="#h" transform="translate(165 16) rotate(102)"/>
+<use href="#h" transform="translate(-91 -93) rotate(-23)"/>
+<use href="#h" transform="translate(-151 -47) rotate(-55)"/>
+<use href="#h" transform="translate(-159 33) rotate(-115)"/>
+<use href="#h" transform="translate(-129 71) rotate(-141)"/>
+<use href="#h" transform="translate(-52 105) rotate(192)"/>
+<use href="#h" transform="translate(43 107) rotate(170)"/>
+<use href="#h" transform="translate(124 74) rotate(143)"/>
+</g>
+<g id="whole-body">
+<ellipse cx="204" cy="180" rx="168" ry="112" transform="rotate(-20 204 180)" fill="url(#body)"/>
+</g>
+<g id="whole-shading">
+<g clip-path="url(#wc)">
+<path d="M30 270C130 300 300 240 370 100L420 320L60 360Z" fill="#D06F0E" opacity=".55"/>
+</g>
+</g>
+<g id="whole-horns-front" transform="translate(204 180) rotate(-20)">
+<use href="#f" transform="translate(-112 -38) rotate(-30)"/>
+<use href="#f" transform="translate(-40 -62) rotate(-8)"/>
+<use href="#f" transform="translate(40 -60) rotate(10)"/>
+<use href="#f" transform="translate(112 -34) rotate(30)"/>
+<use href="#f" transform="translate(-118 30) rotate(-38)"/>
+<use href="#f" transform="translate(-50 5) rotate(-14)"/>
+<use href="#f" transform="translate(27 8) rotate(8)"/>
+<use href="#f" transform="translate(-58 68) rotate(-20)"/>
+</g>
+<g id="stem-stub" transform="translate(204 180) rotate(-20)">
+<path d="M-163-17L-186-13Q-192-3-186 8L-163 8Q-156-4-163-17Z" fill="#B29E3C"/>
+<ellipse cx="-186" cy="-3" rx="7" ry="11" fill="#DCC968"/>
+</g>
+<g id="half-horns">
+<g clip-path="url(#wc)"><ellipse cx="311" cy="334" rx="160" ry="116" transform="rotate(-12 311 334)" fill="#A9540A" opacity=".8"/></g>
+<g transform="translate(320 345) rotate(-12)" fill="url(#horn)">
+<use href="#h" transform="translate(0 -99)"/>
+<use href="#h" transform="translate(91 -76) rotate(30)"/>
+<use href="#h" transform="translate(139 -17) rotate(76)"/>
+<use href="#h" transform="translate(122 50) rotate(129)"/>
+<use href="#h" transform="translate(49 93) rotate(166)"/>
+<use href="#h" transform="translate(-49 93) rotate(194)"/>
+<use href="#h" transform="translate(-122 50) rotate(231)"/>
+<use href="#h" transform="translate(-139 -17) rotate(-76)"/>
+<use href="#h" transform="translate(-91 -76) rotate(-30)"/>
+</g>
+</g>
+<g id="half-rind" transform="translate(320 345) rotate(-12)">
+<ellipse rx="142" ry="100" fill="url(#rind)"/>
+</g>
+<g id="half-inner-rind" transform="translate(320 345) rotate(-12)">
+<ellipse rx="129" ry="87" fill="#EEF09A"/>
+</g>
+<g id="half-flesh" transform="translate(320 345) rotate(-12)">
+<ellipse rx="119" ry="78" fill="url(#flesh)"/>
+</g>
+<g id="half-jelly-sacs" transform="translate(320 345) rotate(-12)" fill="url(#sac)">
+<ellipse cx="-66" cy="-42" rx="22" ry="18"/><ellipse cx="-22" cy="-46" rx="22" ry="18"/><ellipse cx="22" cy="-46" rx="22" ry="18"/><ellipse cx="66" cy="-42" rx="22" ry="18"/>
+<ellipse cx="-90" cy="0" rx="22" ry="18"/><ellipse cx="-45" cy="0" rx="22" ry="18"/><ellipse cx="0" cy="0" rx="22" ry="18"/><ellipse cx="45" cy="0" rx="22" ry="18"/><ellipse cx="90" cy="0" rx="22" ry="18"/>
+<ellipse cx="-66" cy="42" rx="22" ry="18"/><ellipse cx="-22" cy="46" rx="22" ry="18"/><ellipse cx="22" cy="46" rx="22" ry="18"/><ellipse cx="66" cy="42" rx="22" ry="18"/>
+</g>
+<g id="half-seeds" transform="translate(320 345) rotate(-12)">
+<use href="#s" transform="translate(-66 -42) rotate(12)"/><use href="#s" transform="translate(-22 -46) rotate(3)"/><use href="#s" transform="translate(22 -46) rotate(-3)"/><use href="#s" transform="translate(66 -42) rotate(-12)"/>
+<use href="#s" transform="translate(-90 0) rotate(-4)"/><use href="#s" transform="translate(-45 0) rotate(3)"/><use href="#s" transform="translate(0 0) rotate(-2)"/><use href="#s" transform="translate(45 0) rotate(4)"/><use href="#s" transform="translate(90 0) rotate(-3)"/>
+<use href="#s" transform="translate(-66 42) rotate(-12)"/><use href="#s" transform="translate(-22 46) rotate(-3)"/><use href="#s" transform="translate(22 46) rotate(3)"/><use href="#s" transform="translate(66 42) rotate(12)"/>
+</g>
+<g id="highlights" fill="#FFFFFF">
+<ellipse cx="119" cy="150" rx="28" ry="10" transform="rotate(-38 119 150)" opacity=".4"/>
+<g transform="translate(320 345) rotate(-12)">
+<path d="M-108-14C-98-46-68-66-38-72Q-30-70-37-65C-68-56-88-40-98-12Q-106-4-108-14Z" opacity=".75"/>
+<ellipse cx="0" cy="-23" rx="9" ry="5" opacity=".7"/>
+<ellipse cx="68" cy="21" rx="9" ry="5" opacity=".6"/>
+</g>
+</g>
+</svg>

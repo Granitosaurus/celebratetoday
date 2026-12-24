@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pf" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#FFF5CC"/><stop offset="1" stop-color="#F2BC4B"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#EDAF3C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4585B"/><stop offset="1" stop-color="#D62F36"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6E9"/><stop offset="1" stop-color="#E3D3C4"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D405C"/><stop offset="1" stop-color="#22243A"/></linearGradient>
+<linearGradient id="ll" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA29B"/><stop offset="1" stop-color="#F4505A"/></linearGradient>
+<linearGradient id="rl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8BE4FC"/><stop offset="1" stop-color="#2FA4D9"/></linearGradient>
+<path id="a" d="M0-26A17 17 0 0 1 25-8A17 17 0 0 1 15 21A17 17 0 0 1-15 21A17 17 0 0 1-25-8A17 17 0 0 1 0-26Z"/>
+<path id="b" d="M10-25A18 18 0 0 1 26 5A16 16 0 0 1 5 25A18 18 0 0 1-24 12A17 17 0 0 1-19-19A18 18 0 0 1 10-25Z"/>
+<path id="c" d="M-12-24A18 18 0 0 1 20-18A17 17 0 0 1 23 15A18 18 0 0 1-8 25A16 16 0 0 1-27 3A16 16 0 0 1-12-24Z"/>
+<path id="k" d="M-5 1Q4-7 12 3Q8 13-3 10Q-9 7-5 1Z" fill="#F2BC4B" opacity=".65"/>
+<clipPath id="bk"><path d="M111 135H401L357.5 478Q356 488 346 488H166Q156 488 154.5 478Z"/></clipPath>
+</defs>
+<g id="shadow"><path d="M112 148C104 105 140 80 175 76C195 48 225 43 256 46C290 42 320 50 340 75C375 77 408 105 400 148Z" fill="#D9952C"/></g>
+<g id="popcorn-back" fill="url(#pb)">
+<use href="#a" x="256" y="55"/><use href="#b" x="200" y="66"/><use href="#c" x="313" y="64"/><use href="#c" x="149" y="87"/><use href="#b" x="364" y="86"/><use href="#a" x="125" y="120"/><use href="#c" x="387" y="119"/>
+</g>
+<g id="popcorn-front" fill="url(#pf)">
+<use href="#c" x="228" y="96"/><use href="#k" x="228" y="96"/>
+<use href="#a" x="288" y="94"/><use href="#k" x="282" y="99"/>
+<use href="#b" x="177" y="113"/><use href="#k" x="172" y="109"/>
+<use href="#c" x="339" y="111"/><use href="#k" x="345" y="113"/>
+<use href="#a" x="150" y="135"/>
+<use href="#c" x="362" y="135"/>
+<use href="#b" x="256" y="126"/><use href="#k" x="254" y="118"/>
+<use href="#a" x="206" y="134"/><use href="#k" x="202" y="128"/>
+<use href="#b" x="309" y="134"/><use href="#k" x="311" y="127"/>
+</g>
+<g id="bucket-body"><path d="M111 135H401L357.5 478Q356 488 346 488H166Q156 488 154.5 478Z" fill="url(#white)"/></g>
+<g id="bucket-stripes" clip-path="url(#bk)" fill="url(#red)">
+<path d="M111 135H152.4L183.5 490H154.5Z"/>
+<path d="M193.9 135H235.3L241.5 490H212.5Z"/>
+<path d="M276.7 135H318.1L299.5 490H270.5Z"/>
+<path d="M359.6 135H401L357.5 490H328.5Z"/>
+</g>
+<g id="bucket-rim"><rect x="106" y="135" width="300" height="28" rx="14" fill="#B8202C"/><rect x="106" y="135" width="300" height="20" rx="10" fill="#F04B51"/><path d="M121 142H290" stroke="#FF9C99" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g id="glasses-frame">
+<path transform="translate(262 431) rotate(-10)" d="M-116-29Q-116-43-102-43H102Q116-43 116-29L111 26Q108 43 91 43H35Q22 43 16 30Q9 15 0 15Q-9 15-16 30Q-22 43-35 43H-91Q-108 43-111 26Z" fill="#4A0E18" opacity=".3"/>
+<path transform="translate(256 420) rotate(-10)" d="M-116-29Q-116-43-102-43H102Q116-43 116-29L111 26Q108 43 91 43H35Q22 43 16 30Q9 15 0 15Q-9 15-16 30Q-22 43-35 43H-91Q-108 43-111 26Z" fill="url(#fr)"/>
+</g>
+<g id="lens-left"><path transform="translate(256 420) rotate(-10)" d="M-99-29H-22Q-14-29-15-21L-22 19Q-24 30-36 30H-87Q-98 30-99 19L-104-22Q-105-29-99-29Z" fill="url(#ll)"/></g>
+<g id="lens-right"><path transform="translate(256 420) rotate(-10)" d="M99-29H22Q14-29 15-21L22 19Q24 30 36 30H87Q98 30 99 19L104-22Q105-29 99-29Z" fill="url(#rl)"/></g>
+<g id="lens-highlights" transform="translate(256 420) rotate(-10)" fill="#fff" opacity=".6"><path d="M-90-20H-70L-88 9Z"/><path d="M29-20H49L31 9Z"/></g>
+</svg>

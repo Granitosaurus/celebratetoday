@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="h" d="M0 0 L-80 -110 C-80 -140 -112 -152 -112 -188 C-112 -225 -86 -244 -55 -243 C-30 -242 -10 -232 0 -215 C10 -232 30 -242 55 -243 C86 -244 112 -225 112 -188 C112 -152 80 -140 80 -110 Z"/>
+<clipPath id="c"><use href="#h"/></clipPath>
+<clipPath id="all"><use href="#h" transform="translate(256 262) scale(.93)"/><use href="#h" transform="translate(256 262) scale(.93) rotate(72)"/><use href="#h" transform="translate(256 262) scale(.93) rotate(144)"/><use href="#h" transform="translate(256 262) scale(.93) rotate(216)"/><use href="#h" transform="translate(256 262) scale(.93) rotate(288)"/></clipPath>
+<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="430" y2="460"><stop offset="0" stop-color="#FFEBA8"/><stop offset=".5" stop-color="#FFD66C"/><stop offset="1" stop-color="#F5BC4E"/></linearGradient>
+<radialGradient id="j" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#DA2C47"/><stop offset=".6" stop-color="#C4213A"/><stop offset="1" stop-color="#A5162E"/></radialGradient>
+<radialGradient id="k" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFEF8"/><stop offset=".6" stop-color="#FFF9EC"/><stop offset="1" stop-color="#EDE1CB"/></radialGradient>
+<g id="grid" clip-path="url(#c)" fill="none" stroke="#DB9837" stroke-width="12" stroke-linecap="round">
+<path d="M-180 -210 L30 0 M-118 -236 L118 0 M-54 -260 L180 -26 M12 -282 L190 -104 M-190 -132 L-58 0 M180 -210 L-30 0 M118 -236 L-118 0 M54 -260 L-180 -26 M-12 -282 L-190 -104 M190 -132 L58 0"/>
+</g>
+</defs>
+<g id="waffle-edge" fill="#B8742A" stroke="#B8742A" stroke-width="19" stroke-linejoin="round">
+<g transform="translate(256 262) scale(.93)"><use href="#h"/><use href="#h" transform="rotate(72)"/><use href="#h" transform="rotate(144)"/><use href="#h" transform="rotate(216)"/><use href="#h" transform="rotate(288)"/></g>
+</g>
+<g id="waffle-hearts"><rect width="512" height="512" fill="url(#w)" clip-path="url(#all)"/></g>
+<g id="grid-grooves"><g transform="translate(256 262) scale(.93)">
+<g transform="scale(1)"><g transform="translate(0 -12) scale(.91)"><use href="#grid"/></g></g>
+<g transform="rotate(72)"><g transform="translate(0 -12) scale(.91)"><use href="#grid"/></g></g>
+<g transform="rotate(144)"><g transform="translate(0 -12) scale(.91)"><use href="#grid"/></g></g>
+<g transform="rotate(216)"><g transform="translate(0 -12) scale(.91)"><use href="#grid"/></g></g>
+<g transform="rotate(288)"><g transform="translate(0 -12) scale(.91)"><use href="#grid"/></g></g>
+</g></g>
+<g id="heart-seams" transform="translate(256 262) scale(.93)" stroke="#A45F1C" stroke-width="19" stroke-linecap="round" fill="none">
+<path d="M0 0 L-80 -110 M0 0 L80 -110 M0 0 L129 42 M0 0 L0 136 M0 0 L-129 42"/>
+</g>
+<g id="jam"><path fill="url(#j)" d="M256 156 C284 151 297 171 320 176 C350 184 345 214 357 233 C372 256 356 275 357 298 C357 326 328 326 312 345 C293 369 272 355 249 364 C222 374 209 350 187 343 C159 335 167 308 154 289 C139 265 158 249 155 225 C153 196 183 195 197 179 C214 157 232 164 256 156 Z"/></g>
+<g id="jam-highlight" fill="none" stroke="#EC5F6E" stroke-width="15" stroke-linecap="round"><path d="M175 248 C177 217 197 192 226 182"/><path d="M310 339 C321 334 330 326 336 316"/></g>
+<g id="cream-shadow"><path fill="#7E0F25" opacity=".45" d="M269 205 C300 201 312 222 310 232 C335 240 336 270 324 283 C332 309 307 330 284 323 C268 341 232 338 224 320 C198 320 187 294 199 276 C188 252 207 229 229 232 C232 214 249 207 269 205 Z"/></g>
+<g id="whipped-cream"><path fill="url(#k)" d="M261 193 C273 201 296 201 301 223 C326 227 332 256 317 270 C329 295 305 319 280 312 C265 332 229 329 220 309 C194 310 180 283 193 265 C180 242 199 217 222 221 C226 202 246 205 261 193 Z"/></g>
+<g id="cream-swirl" fill="none" stroke="#DCCBAA" stroke-width="13" stroke-linecap="round">
+<path d="M213 280 C225 307 273 313 299 281"/>
+<path d="M219 250 C224 281 280 285 294 250 C297 238 289 231 280 232"/>
+<path d="M243 241 C250 254 275 248 266 229 C261 218 259 210 261 201"/>
+</g>
+</svg>

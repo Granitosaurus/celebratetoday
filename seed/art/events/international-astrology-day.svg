@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="420"><stop offset="0" stop-color="#FFDA7A"/><stop offset="1" stop-color="#DBA63A"/></linearGradient>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="450" y2="450"><stop offset="0" stop-color="#7554C8"/><stop offset="1" stop-color="#5E3FAE"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="450" y2="450"><stop offset="0" stop-color="#D2C0FF"/><stop offset="1" stop-color="#B29AF2"/></linearGradient>
+<radialGradient id="sky" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#2D3470"/><stop offset="1" stop-color="#1A1E4A"/></radialGradient>
+<radialGradient id="sun" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE68A"/><stop offset="0.6" stop-color="#FFC93C"/><stop offset="1" stop-color="#F5AC24"/></radialGradient>
+<radialGradient id="planet" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFC0A6"/><stop offset="1" stop-color="#F07A5C"/></radialGradient>
+<linearGradient id="moon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBEA"/><stop offset="1" stop-color="#F5E2AE"/></linearGradient>
+</defs>
+<g id="wheel-rim" fill="none" stroke="url(#gold)" stroke-width="9">
+<circle cx="256" cy="256" r="231.5"/>
+<circle cx="256" cy="256" r="180"/>
+</g>
+<g id="ring-segments">
+<path fill="url(#a)" d="M484 256A228 228 0 0 1 453.5 370L415.3 348A184 184 0 0 0 440 256ZM370 453.5A228 228 0 0 1 256 484V440A184 184 0 0 0 348 415.3ZM142 453.5A228 228 0 0 1 58.5 370L96.7 348A184 184 0 0 0 164 415.3ZM28 256A228 228 0 0 1 58.5 142L96.7 164A184 184 0 0 0 72 256ZM142 58.5A228 228 0 0 1 256 28V72A184 184 0 0 0 164 96.7ZM370 58.5A228 228 0 0 1 453.5 142L415.3 164A184 184 0 0 0 348 96.7Z"/>
+<path fill="url(#b)" d="M453.5 370A228 228 0 0 1 370 453.5L348 415.3A184 184 0 0 0 415.3 348ZM256 484A228 228 0 0 1 142 453.5L164 415.3A184 184 0 0 0 256 440ZM58.5 370A228 228 0 0 1 28 256H72A184 184 0 0 0 96.7 348ZM58.5 142A228 228 0 0 1 142 58.5L164 96.7A184 184 0 0 0 96.7 164ZM256 28A228 228 0 0 1 370 58.5L348 96.7A184 184 0 0 0 256 72ZM453.5 142A228 228 0 0 1 484 256H440A184 184 0 0 0 415.3 164Z"/>
+</g>
+<g id="ring-dividers" stroke="url(#gold)" stroke-width="8" fill="none">
+<path d="M436 256H488M411.9 346L456.9 372M346 411.9L372 456.9M256 436V488M166 411.9L140 456.9M100.1 346L55.1 372M76 256H24M100.1 166L55.1 140M166 100.1L140 55.1M256 76V24M346 100.1L372 55.1M411.9 166L456.9 140"/>
+</g>
+<g id="sky-disc"><circle cx="256" cy="256" r="176" fill="url(#sky)"/></g>
+<g id="stars" fill="#FFF3D1">
+<path d="M318 112Q321 126 335 129Q321 132 318 146Q315 132 301 129Q315 126 318 112Z"/>
+<path d="M135 285Q138 298 151 301Q138 304 135 317Q132 304 119 301Q132 298 135 285Z"/>
+<path d="M352 345Q355 357 367 360Q355 363 352 375Q349 363 337 360Q349 357 352 345Z"/>
+</g>
+<g id="planet-plain"><circle cx="389" cy="268" r="23" fill="url(#planet)"/></g>
+<g id="planet-ringed">
+<g transform="translate(250 390) rotate(-18)">
+<path d="M-37 0A37 12 0 0 1 37 0" fill="none" stroke="#F08C6C" stroke-width="8"/>
+<circle r="23" fill="url(#planet)"/>
+<path d="M-37 0A37 12 0 0 0 37 0" fill="none" stroke="#FFC0A4" stroke-width="9" stroke-linecap="round"/>
+</g>
+</g>
+<g id="moon"><path transform="translate(169 169) rotate(20)" fill="url(#moon)" d="M21.5 -37.2A43 43 0 1 0 21.5 37.2A41 41 0 0 1 21.5 -37.2Z"/></g>
+<g id="sun-rays" fill="#FFAF2B">
+<g transform="translate(256 256)">
+<path id="r" d="M57.2 9.6L85.9 35.6L47.2 33.7Z" stroke="#FFAF2B" stroke-width="4" stroke-linejoin="round"/>
+<use href="#r" transform="rotate(45)"/><use href="#r" transform="rotate(90)"/><use href="#r" transform="rotate(135)"/><use href="#r" transform="rotate(180)"/><use href="#r" transform="rotate(225)"/><use href="#r" transform="rotate(270)"/><use href="#r" transform="rotate(315)"/>
+</g>
+</g>
+<g id="sun-disc"><circle cx="256" cy="256" r="61" fill="url(#sun)"/></g>
+</svg>

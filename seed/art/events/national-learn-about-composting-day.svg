@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="slat" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EDBB7A"/><stop offset="1" stop-color="#C58A4C"/></linearGradient>
+<linearGradient id="post" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#A06A37"/><stop offset="1" stop-color="#74481F"/></linearGradient>
+<radialGradient id="soil" cx="0.35" cy="0.15" r="0.9"><stop offset="0" stop-color="#65422A"/><stop offset="1" stop-color="#3B2416"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDF272"/><stop offset="1" stop-color="#66C03A"/></linearGradient>
+<linearGradient id="ban" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFE25A"/><stop offset="1" stop-color="#E8AE1C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE5A45"/><stop offset="1" stop-color="#B72A24"/></linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FFF6E0"/><stop offset="1" stop-color="#E5C992"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#CDAA78"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="bin-interior"><rect x="104" y="230" width="304" height="260" fill="#3F2717"/></g>
+<g id="soil-mound">
+<path d="M112 250C116 196 176 162 256 162S396 196 400 250Z" fill="url(#soil)"/>
+</g>
+<g id="seedling">
+<path d="M247 180Q245 135 248 92H264Q267 135 265 180Z" fill="#6CC23E"/>
+<path d="M256 104C214 116 170 96 166 46C214 34 252 58 256 104Z" fill="url(#leaf)"/>
+<path d="M256 100C256 52 294 24 348 34C346 86 304 112 256 100Z" fill="url(#leaf)"/>
+</g>
+<g id="banana-peel" transform="translate(170 196) scale(0.8) translate(-168 -196)">
+<path d="M158 146C130 148 104 176 101 214Q102 228 116 224C130 196 144 182 166 178Z" fill="url(#ban)"/>
+<path d="M175 147C206 146 230 164 235 196Q232 210 219 205C208 184 192 176 170 178Z" fill="url(#ban)"/>
+<path d="M153 148Q166 138 181 148C188 176 186 205 173 236Q160 245 154 232C160 205 150 176 153 148Z" fill="url(#ban)" stroke="#B9821A" stroke-width="4"/>
+<path d="M156 153L159 127Q168 121 176 127L177 153Q167 160 156 153Z" fill="#A87C1E"/>
+</g>
+<g id="apple-core" transform="rotate(10 311 172)">
+<path d="M309 135Q307 119 317 108" fill="none" stroke="#6B4020" stroke-width="12" stroke-linecap="round"/>
+<path d="M288 144C304 157 300 190 286 202L338 202C322 190 320 157 336 144Z" fill="url(#flesh)" stroke="#D2AE72" stroke-width="4"/>
+<path d="M281 146C276 126 295 123 312 132C329 123 348 126 343 146Q312 161 281 146Z" fill="url(#red)"/>
+<path d="M283 199Q312 187 341 199C345 220 327 226 312 218C297 226 279 220 283 199Z" fill="url(#red)"/>
+<ellipse cx="311" cy="174" rx="5" ry="10" fill="#6B4020"/>
+</g>
+<g id="eggshell" transform="rotate(12 385 190)">
+<path d="M345 176L358 154L371 172L385 150L399 172L413 154L425 176Z" fill="#C3A071"/>
+<path d="M345 174L358 190L371 172L385 191L399 172L413 190L425 174C427 209 409 228 385 228S343 209 345 174Z" fill="url(#shell)" stroke="#A98250" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="slats" fill="url(#slat)">
+<rect x="104" y="228" width="304" height="55" rx="7"/>
+<rect x="104" y="297" width="304" height="55" rx="7"/>
+<rect x="104" y="366" width="304" height="55" rx="7"/>
+<rect x="104" y="435" width="304" height="55" rx="7"/>
+</g>
+<g id="corner-posts" fill="url(#post)">
+<rect x="84" y="208" width="40" height="284" rx="10"/>
+<rect x="388" y="208" width="40" height="284" rx="10"/>
+</g>
+</svg>

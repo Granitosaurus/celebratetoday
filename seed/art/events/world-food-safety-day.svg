@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="skin" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#FFE29A"/><stop offset="0.5" stop-color="#FFB84A"/><stop offset="1" stop-color="#E8932F"/></radialGradient>
+ <radialGradient id="leg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFD57E"/><stop offset="0.6" stop-color="#FAA93F"/><stop offset="1" stop-color="#DC832A"/></radialGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EEF4F7"/><stop offset="1" stop-color="#CCDCE5"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA8B3"/><stop offset="1" stop-color="#66747F"/></linearGradient>
+</defs>
+<g id="plate">
+ <path d="M26 434 H486 C480 446 446 456 400 456 H112 C66 456 32 446 26 434 Z" fill="#A3B9C7"/>
+ <ellipse cx="256" cy="434" rx="230" ry="10" fill="url(#plate)"/>
+</g>
+<g id="chicken-body">
+ <path d="M78 374 C70 302 124 240 218 238 C306 236 376 286 386 354 C394 404 368 436 312 440 H142 C102 438 82 414 78 374 Z" fill="url(#skin)"/>
+</g>
+<g id="chicken-shadow">
+ <path d="M82 394 C110 420 170 420 240 418 C300 418 354 410 387 372 C388 414 364 438 312 440 H142 C108 438 90 420 82 394 Z" fill="#B8641F"/>
+ <path transform="translate(69 54) scale(.82)" d="M246 394 C234 348 266 322 308 330 C338 334 358 308 392 290 L426 312 C404 334 384 346 368 374 C344 418 270 434 246 394 Z" fill="#B8641F"/>
+</g>
+<g id="wing">
+ <path d="M106 346 C134 324 184 334 214 370 C224 384 214 394 198 390 L172 384 C180 398 166 408 148 402 C116 392 98 366 106 346 Z" fill="#FFCB6E"/>
+ <path d="M106 357 C112 386 140 406 166 404 C176 402 178 394 172 386 C144 388 120 376 106 357 Z" fill="#C57025"/>
+</g>
+<g id="drumstick">
+ <path transform="translate(69 54) scale(.82)" d="M256 376 C250 334 284 310 322 316 C348 318 366 292 394 274 L418 300 C394 316 380 332 366 360 C342 410 264 420 256 376 Z" fill="url(#leg)"/>
+</g>
+<g id="bone-end" transform="translate(69 54) scale(.82)">
+ <g fill="#F6E7CC" stroke="#B89463" stroke-width="10">
+  <circle cx="416" cy="263" r="17"/><circle cx="434" cy="284" r="17"/>
+ </g>
+ <path d="M388 274 L410 254 L436 282 L416 302 Z" fill="#F6E7CC"/>
+ <circle cx="416" cy="263" r="13" fill="#F6E7CC"/><circle cx="434" cy="284" r="13" fill="#F6E7CC"/>
+</g>
+<g id="thermometer-stem">
+ <ellipse cx="200" cy="265" rx="17" ry="8" transform="rotate(-30 200 265)" fill="#A8561C"/>
+ <path d="M130 144 L200 265" stroke="#7C8A96" stroke-width="13.5" fill="none"/>
+ <path d="M134 143 L202 261" stroke="#C3CED6" stroke-width="4" fill="none"/>
+</g>
+<g id="dial-rim">
+ <circle cx="112" cy="113" r="56" fill="url(#rim)"/>
+</g>
+<g id="dial-face">
+ <circle cx="112" cy="113" r="44" fill="#FFFFFF"/>
+</g>
+<g id="safe-zone">
+ <path d="M130.5 81.1 A36.8 36.8 0 0 1 140.2 136.7" stroke="#2FA35B" stroke-width="15" fill="none"/>
+</g>
+<g id="needle">
+ <path d="M109 104 L137 109 L109 122 Z" fill="#175C34" stroke="#175C34" stroke-width="3" stroke-linejoin="round"/>
+ <circle cx="112" cy="113" r="10" fill="#175C34"/>
+</g>
+</svg>

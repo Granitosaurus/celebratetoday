@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF5FA"/><stop offset="1" stop-color="#BAD3DF"/></linearGradient>
+<linearGradient id="co" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E07A1C"/><stop offset="1" stop-color="#AE4E0A"/></linearGradient>
+<linearGradient id="su" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="#E8963A"/></linearGradient>
+<radialGradient id="gr" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#F6FFC0"/><stop offset="0.6" stop-color="#D2EA6C"/><stop offset="1" stop-color="#ACC840"/></radialGradient>
+</defs>
+<!-- bowl: widest 340 at y=235, top y=30, bottom y=370; rim 204 -->
+<g id="foot">
+<ellipse cx="216" cy="460" rx="111" ry="30" fill="#8FAAB8"/>
+<ellipse cx="216" cy="452" rx="107" ry="24" fill="url(#gl)"/>
+</g>
+<g id="stem">
+<path d="M194 362 L238 362 C236 398 236 426 250 450 Q216 464 182 450 C196 426 196 398 194 362Z" fill="#8FAAB8"/>
+<path d="M203 370 L216 370 C214 402 214 430 208 452 L196 450 C204 428 205 400 203 370Z" fill="#DCEBF2"/>
+</g>
+<g id="bowl-back">
+<path id="bowlshape" d="M114 45 C114 90 46 140 46 236 C46 318 120 374 216 374 C312 374 386 318 386 236 C386 140 318 90 318 45 Z" fill="url(#gl)"/>
+</g>
+<g id="cognac">
+<path d="M60 272 C76 330 138 362 216 362 C294 362 356 330 372 272 Z" fill="url(#co)"/>
+</g>
+<g id="cognac-surface">
+<ellipse cx="216" cy="272" rx="156" ry="23" fill="url(#su)"/>
+</g>
+<g id="bowl-front">
+<path d="M114 45 C114 90 46 140 46 236 C46 318 120 374 216 374 C312 374 386 318 386 236 C386 140 318 90 318 45" fill="none" stroke="#8FAAB8" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="rim">
+<ellipse cx="216" cy="45" rx="102" ry="19" fill="#EAF5FA" stroke="#8FAAB8" stroke-width="12"/>
+</g>
+<g id="bowl-highlight">
+<path d="M122 112 C92 143 72 178 70 222 C69 242 90 246 93 226 C98 184 112 154 138 124 C150 108 135 100 122 112Z" fill="#FFFFFF"/>
+<ellipse cx="91" cy="304" rx="9" ry="17" transform="rotate(-35 91 304)" fill="#FFFFFF" opacity="0.8"/>
+</g>
+<g id="grape-stem">
+<path d="M384 355 C380 328 390 308 413 298" fill="none" stroke="#7A5A34" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="grapes" fill="url(#gr)" stroke="#8EA834" stroke-width="4">
+<circle cx="345" cy="376" r="33"/>
+<circle cx="458" cy="379" r="32"/>
+<circle cx="402" cy="373" r="35"/>
+<circle cx="344" cy="429" r="31"/>
+<circle cx="435" cy="426" r="33"/>
+<circle cx="383" cy="423" r="34"/>
+<circle cx="404" cy="462" r="30"/>
+</g>
+<g id="grape-highlights" fill="#FFFFFF" opacity="0.85">
+<circle cx="334" cy="364" r="8"/><circle cx="390" cy="360" r="9"/><circle cx="448" cy="368" r="8"/>
+<circle cx="333" cy="418" r="7"/><circle cx="372" cy="411" r="8"/><circle cx="424" cy="414" r="8"/><circle cx="394" cy="451" r="7"/>
+</g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4565AC"/><stop offset="1" stop-color="#2A437C"/></linearGradient>
+ <radialGradient id="halo"><stop offset="0.3" stop-color="#FFC94A" stop-opacity="0.55"/><stop offset="1" stop-color="#FFC94A" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9B4C1"/><stop offset="0.25" stop-color="#C9D2DC"/><stop offset="0.65" stop-color="#B0BBC8"/><stop offset="1" stop-color="#85919F"/></linearGradient>
+ <linearGradient id="roof" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#B4BEC9"/><stop offset="0.3" stop-color="#DCE3EA"/><stop offset="0.65" stop-color="#B0BBC8"/><stop offset="1" stop-color="#808C9D"/></linearGradient>
+ <linearGradient id="door" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A96A6"/><stop offset="1" stop-color="#C3CCD6"/></linearGradient>
+ <radialGradient id="inside" cx="0.5" cy="0.4" r="0.65"><stop offset="0" stop-color="#E98A24"/><stop offset="0.55" stop-color="#8A431C"/><stop offset="1" stop-color="#35201C"/></radialGradient>
+ <radialGradient id="hole" cx="0.45" cy="0.45" r="0.6"><stop offset="0" stop-color="#FFF0B0"/><stop offset="0.6" stop-color="#FFC94A"/><stop offset="1" stop-color="#FFB420"/></radialGradient>
+</defs>
+<g id="night-sky"><circle cx="256" cy="256" r="236" fill="url(#sky)"/></g>
+<g id="moon"><path d="M120 108 A32 32 0 1 0 120 170 A40 40 0 0 1 120 108Z" fill="#F4E7B0" transform="translate(-4 0)"/></g>
+<g id="glow-halo"><circle cx="262" cy="320" r="170" fill="url(#halo)"/></g>
+<g id="carrying-ring">
+ <circle cx="256" cy="61" r="26" fill="none" stroke="#B4BEC9" stroke-width="14"/>
+</g>
+<g id="lantern-body">
+ <path d="M166 204 H346 V456 Q256 476 166 456Z" fill="url(#body)"/>
+ <path d="M166 204 H346 V220 Q256 238 166 220Z" fill="#3E4858" opacity="0.75"/>
+</g>
+<g id="body-holes">
+ <g fill="#3E4858">
+  <circle cx="191" cy="256" r="15"/><circle cx="229" cy="256" r="15"/>
+  <circle cx="191" cy="298" r="15"/><circle cx="229" cy="298" r="15"/>
+  <circle cx="191" cy="340" r="15"/><circle cx="229" cy="340" r="15"/>
+  <circle cx="191" cy="382" r="15"/><circle cx="229" cy="382" r="15"/>
+  <circle cx="191" cy="424" r="15"/><circle cx="229" cy="424" r="15"/>
+ </g>
+ <g fill="url(#hole)">
+  <circle cx="191" cy="256" r="11.5"/><circle cx="229" cy="256" r="11.5"/>
+  <circle cx="191" cy="298" r="11.5"/><circle cx="229" cy="298" r="11.5"/>
+  <circle cx="191" cy="340" r="11.5"/><circle cx="229" cy="340" r="11.5"/>
+  <circle cx="191" cy="382" r="11.5"/><circle cx="229" cy="382" r="11.5"/>
+  <circle cx="191" cy="424" r="11.5"/><circle cx="229" cy="424" r="11.5"/>
+ </g>
+</g>
+<g id="door-opening"><rect x="254" y="241" width="76" height="194" rx="8" fill="url(#inside)" stroke="#3E4858" stroke-width="7"/></g>
+<g id="candle">
+ <rect x="276" y="355" width="32" height="76" rx="6" fill="#FFF3D6"/>
+ <rect x="296" y="358" width="12" height="73" rx="5" fill="#E8D3A4"/>
+ <rect x="264" y="421" width="56" height="12" rx="6" fill="#B4BEC9"/>
+</g>
+<g id="flame">
+ <path d="M292 280 C299 303 314 314 312 334 C310 360 274 360 272 334 C270 314 287 303 292 280Z" fill="#FFC94A"/>
+ <path d="M292 312 C296 324 303 329 302 339 C301 353 283 353 282 339 C281 329 289 324 292 312Z" fill="#FFF8DC"/>
+</g>
+<g id="open-door">
+ <path d="M330 241 L378 225 Q386 223 386 232 V444 Q386 453 378 450 L330 435Z" fill="url(#door)"/>
+ <path d="M374 228 L386 225 V451 L374 448Z" fill="#4B5563"/>
+ <g fill="#3E4858"><circle cx="353" cy="272" r="13"/><circle cx="353" cy="316" r="13"/><circle cx="353" cy="360" r="13"/><circle cx="353" cy="404" r="13"/></g>
+ <g fill="url(#hole)"><circle cx="353" cy="272" r="9.5"/><circle cx="353" cy="316" r="9.5"/><circle cx="353" cy="360" r="9.5"/><circle cx="353" cy="404" r="9.5"/></g>
+</g>
+<g id="roof">
+ <path d="M244 90 Q256 82 268 90 L355 204 Q359 213 348 215 Q256 232 164 215 Q153 213 157 204Z" fill="url(#roof)"/>
+ <path d="M157 204 Q156 213 164 215 Q256 232 348 215 Q357 213 355 204 Q256 224 157 204Z" fill="#4B5563"/>
+</g>
+<g id="roof-holes">
+ <g fill="#3E4858"><circle cx="256" cy="137" r="14"/><circle cx="214" cy="185" r="15"/><circle cx="256" cy="189" r="15"/><circle cx="298" cy="185" r="15"/></g>
+ <g fill="url(#hole)"><circle cx="256" cy="137" r="10.5"/><circle cx="214" cy="185" r="11.5"/><circle cx="256" cy="189" r="11.5"/><circle cx="298" cy="185" r="11.5"/></g>
+</g>
+<g id="base-rim">
+ <path d="M160 448 Q256 470 352 448 V462 Q352 468 344 470 Q256 488 168 470 Q160 468 160 462Z" fill="#B4BEC9"/>
+ <path d="M160 459 Q256 481 352 459 V462 Q352 468 344 470 Q256 488 168 470 Q160 468 160 462Z" fill="#647083"/>
+</g>
+</svg>

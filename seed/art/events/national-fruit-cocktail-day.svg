@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F3F8"/><stop offset=".5" stop-color="#CFE6EE"/><stop offset="1" stop-color="#7FA9B8"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FA9B8"/><stop offset=".35" stop-color="#CFE6EE"/><stop offset="1" stop-color="#537F90"/></linearGradient>
+<linearGradient id="sy" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FBD98A"/><stop offset=".5" stop-color="#F7C962"/><stop offset="1" stop-color="#E8AA34"/></linearGradient>
+<linearGradient id="pf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB054"/><stop offset="1" stop-color="#F58A22"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8D8"/><stop offset="1" stop-color="#F6E3A2"/></linearGradient>
+<radialGradient id="gr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#DCEB8E"/><stop offset=".6" stop-color="#B9CF6A"/><stop offset="1" stop-color="#85A334"/></radialGradient>
+<radialGradient id="ch" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF5A66"/><stop offset=".55" stop-color="#D9203A"/><stop offset="1" stop-color="#9C0B25"/></radialGradient>
+<g id="peach">
+<rect x="-43" y="-43" width="86" height="86" rx="19" fill="#C9640F"/>
+<rect x="-43" y="-43" width="76" height="76" rx="17" fill="#FFCB7D"/>
+<rect x="-43" y="-24" width="70" height="67" rx="15" fill="url(#pf)"/>
+</g>
+<g id="pear">
+<rect x="-43" y="-43" width="86" height="86" rx="19" fill="#A98A36"/>
+<rect x="-43" y="-43" width="76" height="76" rx="17" fill="#FFFBE6"/>
+<rect x="-43" y="-24" width="70" height="67" rx="15" fill="url(#rf)"/>
+</g>
+<g id="grape">
+<ellipse rx="39" ry="48" fill="url(#gr)"/>
+<ellipse cx="-14" cy="-20" rx="10" ry="15" transform="rotate(30 -14 -20)" fill="#F7FCD8"/>
+</g>
+<g id="cherry">
+<circle r="43" fill="url(#ch)"/>
+<ellipse cx="-16" cy="-18" rx="13" ry="9" transform="rotate(-40 -16 -18)" fill="#FFB3B8"/>
+</g>
+</defs>
+
+<g id="glass-foot">
+<ellipse cx="256" cy="468" rx="112" ry="23" fill="#6F9BAB"/>
+<ellipse cx="256" cy="461" rx="112" ry="21" fill="url(#gl)"/>
+</g>
+<g id="glass-stem">
+<path d="M228 362 H284 C281 390 281 430 286 448 Q290 460 308 463 Q256 476 204 463 Q222 460 226 448 C231 430 231 390 228 362Z" fill="url(#st)"/>
+</g>
+<g id="bowl-back">
+<path d="M36 114 C36 270 130 375 256 375 C382 375 476 270 476 114 Z" fill="url(#gl)"/>
+<path d="M36 114 A220 25 0 0 1 476 114" fill="none" stroke="#7FA9B8" stroke-width="12"/>
+</g>
+<g id="syrup">
+<path d="M52 140 C62 270 145 359 256 359 C367 359 450 270 460 140 Q256 185 52 140Z" fill="url(#sy)"/>
+</g>
+<g id="pear-cubes">
+<use href="#pear" transform="translate(95 143) rotate(-12)"/>
+<use href="#pear" transform="translate(208 119) rotate(14)"/>
+<use href="#pear" transform="translate(413 142) rotate(13)"/>
+<use href="#pear" transform="translate(398 214) rotate(-12)"/>
+<use href="#pear" transform="translate(268 291) rotate(9) scale(1.06)"/>
+</g>
+<g id="peach-cubes">
+<use href="#peach" transform="translate(146 119) rotate(11)"/>
+<use href="#peach" transform="translate(342 115) rotate(-12)"/>
+<use href="#peach" transform="translate(113 207) rotate(14)"/>
+<use href="#peach" transform="translate(255 196) rotate(-8)"/>
+<use href="#peach" transform="translate(353 281) rotate(-17)"/>
+</g>
+<g id="grapes">
+<use href="#grape" transform="translate(279 124) rotate(34)"/>
+<use href="#grape" transform="translate(184 196) rotate(-28)"/>
+<use href="#grape" transform="translate(327 200) rotate(22)"/>
+<use href="#grape" transform="translate(188 301) rotate(64)"/>
+</g>
+<g id="cherries">
+<use href="#cherry" transform="translate(246 72)"/>
+<use href="#cherry" transform="translate(385 118) scale(.93)"/>
+<use href="#cherry" transform="translate(113 270) scale(.88)"/>
+</g>
+<g id="bowl-front">
+<path d="M36 114 C36 270 130 375 256 375 C382 375 476 270 476 114 A220 25 0 0 1 36 114Z" fill="#CFE6EE" opacity=".08"/>
+<path d="M36 114 C36 270 130 375 256 375 C382 375 476 270 476 114" fill="none" stroke="#7FA9B8" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="rim">
+<path d="M36 114 A220 25 0 0 0 476 114" fill="none" stroke="#7FA9B8" stroke-width="14" stroke-linecap="round"/>
+<path d="M42 112 A214 23 0 0 0 470 112" fill="none" stroke="#E4F3F8" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="glass-highlights">
+<path d="M67 177 C80 251 119 303 169 335" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round" opacity=".85"/>
+<ellipse cx="204" cy="458" rx="32" ry="7" fill="#FFFFFF" opacity=".85"/>
+</g>
+</svg>

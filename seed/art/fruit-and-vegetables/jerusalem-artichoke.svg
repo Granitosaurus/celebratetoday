@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="-70" y1="-160" x2="60" y2="170">
+<stop offset="0" stop-color="#F8D7A6"/><stop offset=".55" stop-color="#EBBA82"/><stop offset="1" stop-color="#CB9366"/>
+</linearGradient>
+<radialGradient id="blush">
+<stop offset="0" stop-color="#C46672"/><stop offset=".55" stop-color="#C4747A" stop-opacity=".85"/><stop offset="1" stop-color="#C4797A" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFDC38"/><stop offset="1" stop-color="#F7B816"/>
+</linearGradient>
+<path id="p" d="M0,-107C13,-94 18,-72 15,-52C12,-32 6,-22 0,-16C-6,-22 -12,-32 -15,-52C-18,-72 -13,-94 0,-107Z" fill="url(#petal)"/>
+</defs>
+<g id="leaf">
+<path d="M380,150C430,140 484,174 496,262C436,272 384,232 380,150Z" fill="#5E8C3A"/>
+<path d="M398,170Q446,198 476,242" fill="none" stroke="#9AC468" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="flower-petals" transform="translate(384,128)">
+<use href="#p" transform="rotate(4)"/><use href="#p" transform="rotate(36.7)"/><use href="#p" transform="rotate(69.4)"/><use href="#p" transform="rotate(102.1)"/><use href="#p" transform="rotate(134.8)"/><use href="#p" transform="rotate(167.5)"/><use href="#p" transform="rotate(200.2)"/><use href="#p" transform="rotate(232.9)"/><use href="#p" transform="rotate(265.6)"/><use href="#p" transform="rotate(298.3)"/><use href="#p" transform="rotate(331)"/>
+</g>
+<g id="flower-centre">
+<circle cx="384" cy="128" r="28" fill="#AD7217"/>
+<circle cx="378" cy="121" r="13" fill="#CF962C"/>
+</g>
+<g id="knobs-back" transform="translate(232,302) rotate(-30)" fill="url(#skin)">
+<path d="M164,-22C188,-6 222,0 224,38C222,80 180,76 140,94C130,60 140,0 164,-22Z"/>
+<path d="M-160,44C-140,66 -154,112 -118,118C-86,120 -90,94 -62,86Z"/>
+</g>
+<g id="tuber-body" transform="translate(232,302) rotate(-30)">
+<path d="M-224,10C-224,-18 -194,-24 -165,-45C-115,-85 -65,-108 15,-108C112,-110 188,-70 188,4C188,74 126,112 36,110C-52,108 -112,82 -165,50C-192,34 -224,36 -224,10Z" fill="url(#skin)"/>
+</g>
+<g id="tuber-shadow" transform="translate(232,302) rotate(-30)">
+<linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="100">
+<stop offset="0" stop-color="#9C6846" stop-opacity="0"/><stop offset="1" stop-color="#9C6846" stop-opacity=".45"/>
+</linearGradient>
+<path d="M-170,28C-130,52 -90,74 -20,78C60,82 140,62 172,-4C182,48 134,92 50,98C-40,102 -120,76 -170,28Z" fill="url(#shade)"/>
+</g>
+<g id="knobs-front" transform="translate(232,302) rotate(-30)" fill="url(#skin)">
+<path d="M-140,-62C-115,-80 -126,-138 -84,-143C-42,-146 -48,-108 -14,-100C-40,-70 -100,-55 -140,-62Z"/>
+<path d="M-10,-105C18,-112 8,-165 56,-166C104,-164 86,-116 122,-93C90,-70 20,-75 -10,-105Z"/>
+<path d="M-76,95C-48,104 -66,159 -20,162C26,162 10,116 44,106C20,75 -45,70 -76,95Z"/>
+<path d="M60,105C84,112 76,151 112,148C150,140 126,100 154,77C130,62 80,75 60,105Z"/>
+</g>
+<g id="knob-blush" transform="translate(232,302) rotate(-30)" fill="url(#blush)">
+<ellipse cx="-86" cy="-121" rx="36" ry="27"/>
+<ellipse cx="56" cy="-142" rx="39" ry="29"/>
+<ellipse cx="-20" cy="138" rx="39" ry="29"/>
+<ellipse cx="111" cy="128" rx="30" ry="24"/>
+<ellipse cx="201" cy="38" rx="27" ry="33"/>
+</g>
+<g id="ring-lines" transform="translate(232,302) rotate(-30)" fill="none" stroke="#9C6846" stroke-width="13" stroke-linecap="round">
+<path d="M-156,-32Q-134,-2 -148,32"/>
+<path d="M-86,-70Q-56,-16 -76,44"/>
+<path d="M-6,-86Q28,-24 10,52"/>
+<path d="M72,-70Q104,-14 86,56"/>
+<path d="M138,-52Q162,-14 150,30"/>
+</g>
+<g id="tuber-highlight" transform="translate(232,302) rotate(-30)" fill="none" stroke="#FCE7C4" stroke-linecap="round">
+<path d="M-134,-44Q-118,-60 -102,-67" stroke-width="18"/>
+<path d="M-52,-80Q-38,-85 -24,-86" stroke-width="20"/>
+<path d="M40,-86Q52,-86 62,-84" stroke-width="18"/>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AF0E6"/><stop offset=".5" stop-color="#52DDD3"/><stop offset="1" stop-color="#32C4BC"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#F0D9AC"/></linearGradient>
+<radialGradient id="lit" cx=".5" cy=".6" r=".65"><stop offset="0" stop-color="#FFFBE4"/><stop offset=".6" stop-color="#FFE7AC"/><stop offset="1" stop-color="#FFD27A"/></radialGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7364"/><stop offset="1" stop-color="#E5483D"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E7EE"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F7FD"/><stop offset="1" stop-color="#9FD4EC"/></linearGradient>
+<linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDF45"/><stop offset="1" stop-color="#F7A41C"/></linearGradient>
+<radialGradient id="tyre" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#4A5264"/><stop offset="1" stop-color="#252A35"/></radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="roof-vent">
+<rect x="150" y="118" width="64" height="18" fill="#B4BCCB"/>
+<rect x="138" y="106" width="88" height="18" rx="8" fill="#6F798E"/>
+</g>
+<g id="kitchen-box">
+<path d="M20 154Q20 130 44 130H356Q374 130 374 148V372H32Q20 372 20 360Z" fill="url(#body)"/>
+<rect x="32" y="139" width="330" height="9" rx="4.5" fill="#C9FBF6"/>
+</g>
+<g id="cab">
+<path d="M374 188H428Q445 188 450 204L466 259L480 265Q492 271 492 288V372H374Z" fill="url(#body)"/>
+<rect x="369" y="188" width="10" height="184" fill="#14807B"/>
+</g>
+<g id="cab-window">
+<path d="M388 202H428Q436 202 438 210L452 262H388Q384 262 384 258V206Q384 202 388 202Z" fill="url(#glass)" stroke="#14807B" stroke-width="8" stroke-linejoin="round"/>
+<path d="M394 248L420 212H432L398 256Z" fill="#FFFFFF" opacity=".8"/>
+</g>
+<g id="lower-band">
+<path d="M20 334H492V372H32Q20 372 20 360Z" fill="url(#band)"/>
+<path d="M45 372A43 43 0 0 1 131 372ZM379 372A43 43 0 0 1 465 372Z" fill="#14807B"/>
+</g>
+<g id="window-interior">
+<rect x="98" y="190" width="198" height="132" rx="10" fill="#14807B"/>
+<rect x="108" y="200" width="178" height="114" rx="4" fill="url(#lit)"/>
+</g>
+<g id="counter">
+<rect x="90" y="310" width="214" height="20" rx="7" fill="#7A4A2E"/>
+<rect x="95" y="312" width="204" height="6" rx="3" fill="#C98C5C"/>
+</g>
+<g id="taco">
+<g fill="#62CC3F">
+<circle cx="145" cy="297" r="14"/><circle cx="154" cy="278" r="15"/><circle cx="173" cy="263" r="16"/><circle cx="197" cy="258" r="16"/><circle cx="221" cy="263" r="16"/><circle cx="240" cy="278" r="15"/><circle cx="249" cy="297" r="14"/>
+</g>
+<g fill="#E5362C"><circle cx="162" cy="267" r="10"/><circle cx="210" cy="257" r="11"/><circle cx="242" cy="288" r="9"/></g>
+<g fill="#8A4324"><circle cx="186" cy="262" r="10"/><circle cx="231" cy="271" r="9"/></g>
+<path d="M142 312C142 285 167 265 197 265S252 285 252 312Z" fill="url(#shell)" stroke="#A8560C" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="awning">
+<path d="M90 200H307V212H90Z" fill="#7A3E10" opacity=".12"/>
+<g fill="url(#red)">
+<path d="M90 175H121V194A15.5 12 0 0 1 90 194Z"/><path d="M152 175H183V194A15.5 12 0 0 1 152 194Z"/><path d="M214 175H245V194A15.5 12 0 0 1 214 194Z"/><path d="M276 175H307V194A15.5 12 0 0 1 276 194Z"/>
+</g>
+<g fill="url(#white)">
+<path d="M121 175H152V194A15.5 12 0 0 1 121 194Z"/><path d="M183 175H214V194A15.5 12 0 0 1 183 194Z"/><path d="M245 175H276V194A15.5 12 0 0 1 245 194Z"/>
+</g>
+<rect x="86" y="167" width="225" height="12" rx="6" fill="#C9332D"/>
+</g>
+<g id="headlight">
+<ellipse cx="478" cy="297" rx="11" ry="15" fill="#FFE56B" stroke="#B9770E" stroke-width="5"/>
+</g>
+<g id="bumper">
+<rect x="460" y="347" width="34" height="25" rx="9" fill="#5D6679"/>
+<rect x="18" y="350" width="22" height="22" rx="7" fill="#5D6679"/>
+</g>
+<g id="wheels">
+<circle cx="88" cy="372" r="38" fill="url(#tyre)"/><circle cx="88" cy="372" r="18" fill="#E4E8F0"/><circle cx="88" cy="372" r="6" fill="#6B7385"/>
+<circle cx="422" cy="372" r="38" fill="url(#tyre)"/><circle cx="422" cy="372" r="18" fill="#E4E8F0"/><circle cx="422" cy="372" r="6" fill="#6B7385"/>
+</g>
+</svg>

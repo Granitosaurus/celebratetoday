@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#394C98"/><stop offset="1" stop-color="#26346E"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C95C2"/><stop offset="1" stop-color="#726C9E"/></linearGradient>
+<linearGradient id="post" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E9F3"/><stop offset="1" stop-color="#A3ACC2"/></linearGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A93A8"/><stop offset="1" stop-color="#5B6478"/></linearGradient>
+<radialGradient id="scr" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#FFFDF0"/><stop offset="0.6" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFE595"/></radialGradient>
+<linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0DA"/><stop offset="1" stop-color="#E9C699"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FF7A66"/><stop offset="0.45" stop-color="#EE4B40"/><stop offset="1" stop-color="#C22E30"/></linearGradient>
+<linearGradient id="fin" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FF9A82"/><stop offset="1" stop-color="#EE4B40"/></linearGradient>
+<linearGradient id="chr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset="0.5" stop-color="#D5DCE4"/><stop offset="1" stop-color="#97A2B3"/></linearGradient>
+<radialGradient id="lamp" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF0A8"/><stop offset="0.5" stop-color="#FFC93C"/><stop offset="1" stop-color="#F59A14"/></radialGradient>
+</defs>
+<g id="night-sky"><rect x="20" y="20" width="472" height="472" rx="96" fill="url(#sky)"/></g>
+<g id="stars" fill="#FFC93C">
+<path d="M96 22Q102 40 122 46Q102 52 96 70Q90 52 70 46Q90 40 96 22Z"/>
+<path d="M256 23Q261 39 278 44Q261 49 256 65Q251 49 234 44Q251 39 256 23Z"/>
+<path d="M414 22Q420 40 440 46Q420 52 414 70Q408 52 388 46Q408 40 414 22Z"/>
+<path d="M41 160Q44 174 57 178Q44 182 41 196Q38 182 25 178Q38 174 41 160Z"/>
+<path d="M471 217Q474 231 487 235Q474 239 471 253Q468 239 455 235Q468 231 471 217Z"/>
+</g>
+<g id="ground"><path d="M20 372Q256 358 492 372V396C492 449 449 492 396 492H116C63 492 20 449 20 396Z" fill="url(#gnd)"/></g>
+<g id="screen-posts" fill="url(#post)">
+<rect x="70" y="290" width="24" height="89" rx="4"/>
+<rect x="418" y="290" width="24" height="89" rx="4"/>
+</g>
+<g id="screen-frame"><rect x="61" y="70" width="390" height="230" rx="16" fill="url(#frame)"/></g>
+<g id="screen-surface"><rect x="74" y="83" width="364" height="204" rx="7" fill="url(#scr)"/></g>
+<g id="seat-back">
+<path d="M150 342V325Q150 305 174 304Q214 301 247 307Q256 312 265 307Q298 301 338 304Q362 305 362 325V342Z" fill="url(#seat)"/>
+<path d="M256 312V336M203 309V336M309 309V336" stroke="#D3A979" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g id="car-wheels" fill="#242636">
+<rect x="124" y="445" width="52" height="42" rx="13"/>
+<rect x="336" y="445" width="52" height="42" rx="13"/>
+</g>
+<g id="car-body">
+<path d="M112 346Q114 335 130 335H382Q398 335 400 346L406 430Q407 471 374 471H138Q105 471 106 430Z" fill="url(#red)"/>
+<path d="M178 343H334Q345 343 347 354L351 403H161L165 354Q167 343 178 343Z" fill="#FF8170" opacity="0.4"/>
+</g>
+<g id="tail-fins" fill="url(#fin)">
+<path d="M104 301Q139 310 184 336Q190 342 180 346L162 395H110L107 350Q107 320 104 301Z"/>
+<path d="M408 301Q373 310 328 336Q322 342 332 346L350 395H402L405 350Q405 320 408 301Z"/>
+</g>
+<g id="bumper">
+<rect x="96" y="414" width="320" height="34" rx="17" fill="url(#chr)"/>
+<rect x="220" y="398" width="72" height="35" rx="6" fill="#FFF3D8" stroke="#77839A" stroke-width="5"/>
+</g>
+<g id="tail-lights">
+<circle cx="141" cy="379" r="27" fill="#D5DCE4"/><circle cx="141" cy="379" r="20" fill="url(#lamp)"/>
+<circle cx="371" cy="379" r="27" fill="#D5DCE4"/><circle cx="371" cy="379" r="20" fill="url(#lamp)"/>
+</g>
+</svg>

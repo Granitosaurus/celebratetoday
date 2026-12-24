@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="o" cx="0.33" cy="0.28" r="0.8"><stop offset="0" stop-color="#A8E0FF"/><stop offset="0.55" stop-color="#62BCF5"/><stop offset="1" stop-color="#43A5EA"/></radialGradient>
+<radialGradient id="s" cx="0.36" cy="0.32" r="0.72"><stop offset="0.75" stop-color="#1F6DB0" stop-opacity="0"/><stop offset="1" stop-color="#1F6DB0" stop-opacity="0.65"/></radialGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="150" y1="230" x2="360" y2="470"><stop offset="0" stop-color="#D4F37C"/><stop offset="1" stop-color="#90D350"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#AE7041"/><stop offset="1" stop-color="#7A4E2D"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#83B846"/><stop offset="1" stop-color="#53802B"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="150" y1="20" x2="310" y2="140"><stop offset="0" stop-color="#B2E85C"/><stop offset="1" stop-color="#7CC73F"/></linearGradient>
+</defs>
+<g id="globe-ocean"><circle cx="256" cy="350" r="150" fill="url(#o)"/></g>
+<g id="globe-shade"><circle cx="256" cy="350" r="150" fill="url(#s)"/></g>
+<g id="continents" fill="url(#c)">
+<!-- Europe and western Asia -->
+<path d="M195 312 C190 300 192 287 201 284 L227 283 C228 274 220 272 221 265 C234 262 242 254 246 246 C244 234 252 222 268 216 C282 212 290 218 285 226 C276 228 270 236 274 247 C285 246 292 236 297 221 C331 229 361 250 382 280 C390 293 385 303 374 303 C368 318 374 334 384 340 C378 356 362 364 348 369 C338 353 328 333 323 316 C312 307 301 306 292 311 L284 298 L276 302 L289 324 L278 327 L259 302 C249 298 241 301 236 307 C224 305 212 307 208 315 Z"/>
+<!-- Africa -->
+<path transform="translate(0 7)" d="M181 362 C184 342 200 326 221 323 C232 319 248 316 254 322 C258 330 268 334 278 331 L307 334 C312 351 320 368 327 378 L351 376 C346 394 331 406 319 418 C313 432 318 446 307 461 C299 474 285 484 273 481 C263 468 262 448 257 433 C251 420 254 405 244 399 C230 394 216 402 202 397 C188 390 178 378 181 362 Z"/>
+<!-- South America -->
+<path d="M112 320 C123 325 130 337 145 344 C160 351 166 362 156 375 C147 383 149 398 139 409 C133 416 131 425 130 432 C116 411 106 381 106 350 C106 339 108 329 112 320 Z"/>
+</g>
+<g id="globe-highlight"><ellipse cx="174" cy="274" rx="38" ry="19" transform="rotate(-46 174 274)" fill="#fff" opacity="0.4"/></g>
+<g id="soil-mound"><path d="M192 215 C208 210 218 180 256 180 C294 180 304 210 320 215 C322 221 316 224 308 221 C277 207 235 207 204 221 C196 224 190 221 192 215 Z" fill="url(#m)"/></g>
+<g id="stem"><path d="M244 193 C248 165 247 138 245 112 C245 100 267 100 267 112 C265 138 264 165 268 193 C262 198 250 198 244 193 Z" fill="url(#t)"/></g>
+<g id="leaf-left"><path transform="translate(253 114) rotate(-140)" d="M0 0 C28 -47 85 -49 137 0 C85 49 28 47 0 0 Z" fill="url(#l)"/></g>
+<g id="leaf-right"><path transform="translate(259 114) rotate(-40)" d="M0 0 C28 -47 85 -49 137 0 C85 49 28 47 0 0 Z" fill="url(#l)"/></g>
+<g id="leaf-veins" fill="none" stroke="#468F26" stroke-width="12" stroke-linecap="round">
+<path d="M253 114 Q211 85 176 49"/>
+<path d="M259 114 Q301 85 336 49"/>
+</g>
+</svg>

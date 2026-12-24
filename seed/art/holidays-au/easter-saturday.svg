@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="foil" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stop-color="#D5B4F7"/><stop offset="0.55" stop-color="#AC78E2"/><stop offset="1" stop-color="#8450BE"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="0.6" stop-color="#F6C445"/><stop offset="1" stop-color="#D9982A"/></linearGradient>
+<radialGradient id="crust" cx="0.36" cy="0.25" r="0.85"><stop offset="0" stop-color="#F2AA50"/><stop offset="0.6" stop-color="#D2802F"/><stop offset="1" stop-color="#A25620"/></radialGradient>
+<linearGradient id="cross" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F4DFB4"/></linearGradient>
+<clipPath id="egg"><path d="M357 30C430 30 492 150 492 248C492 335 432 394 357 394C282 394 222 335 222 248C222 150 284 30 357 30Z"/></clipPath>
+<clipPath id="bun"><path id="bunp" d="M20 405C20 385 23 368 30 352Q70 382 80 341Q123 350 110 307Q153 298 124 264C142 256 161 252 182 252C275 252 345 315 345 405C345 465 310 492 250 492H115C55 492 20 465 20 405Z"/></clipPath>
+</defs>
+<g id="ground-shadow"/>
+<g id="egg-foil"><path fill="url(#foil)" d="M357 30C430 30 492 150 492 248C492 335 432 394 357 394C282 394 222 335 222 248C222 150 284 30 357 30Z"/></g>
+<g id="egg-band" clip-path="url(#egg)"><path fill="url(#gold)" d="M210 190L245 163L282 195L320 163L357 195L394 163L432 195L469 163L505 190V238L469 213L432 245L394 213L357 245L320 213L282 245L245 213L210 240Z"/></g>
+<g id="egg-highlights" fill="#F1E6FF">
+<path d="M323 62L346 55L297 137L267 151L285 107Z"/>
+<path d="M254 176L272 165L262 185L248 196Z" opacity="0.9"/>
+<path d="M446 253L474 236L464 298L435 338L444 294Z"/>
+</g>
+<g id="bun-crust"><use href="#bunp" fill="url(#crust)"/></g>
+<g id="bun-cross" clip-path="url(#bun)" fill="none" stroke="url(#cross)" stroke-width="44">
+<path stroke="#FBEBC9" d="M0 465Q180 290 365 450"/>
+<path stroke="#FFF3DC" d="M196 240Q218 350 190 505"/>
+</g>
+<g id="bun-bite">
+<path fill="#EFC988" d="M30 352Q70 382 80 341Q123 350 110 307Q153 298 124 264Q178 284 145 322Q158 368 107 363Q90 405 30 352Z"/>
+<g fill="#C08C48"><circle cx="118" cy="350" r="6"/><circle cx="140" cy="296" r="5"/></g>
+</g>
+<g id="raisins" fill="#4A2A1A">
+<ellipse cx="86" cy="365" rx="15" ry="11" transform="rotate(-35 86 365)"/>
+<ellipse cx="72" cy="449" rx="19" ry="14" transform="rotate(25 72 449)"/>
+<ellipse cx="137" cy="425" rx="18" ry="14" transform="rotate(-20 137 425)"/>
+<ellipse cx="262" cy="301" rx="18" ry="13" transform="rotate(30 262 301)"/>
+<ellipse cx="270" cy="443" rx="19" ry="14" transform="rotate(-25 270 443)"/>
+<ellipse cx="311" cy="360" rx="15" ry="12" transform="rotate(55 311 360)"/>
+</g>
+<g id="bun-highlight" fill="none" stroke="#FFD08A" stroke-linecap="round">
+<path stroke-width="15" opacity="0.85" d="M226 276Q257 281 280 297" />
+<path stroke-width="13" opacity="0.6" d="M43 412Q45 397 54 387"/>
+</g>
+</svg>

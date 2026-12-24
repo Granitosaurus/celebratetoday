@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pink" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFD0E0"/><stop offset="0.55" stop-color="#FFAAC7"/><stop offset="1" stop-color="#F890B3"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#EBFBBE"/><stop offset="0.55" stop-color="#CDEF92"/><stop offset="1" stop-color="#B2DC77"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#E8DAFF"/><stop offset="0.55" stop-color="#CFB5FA"/><stop offset="1" stop-color="#B99BEC"/></linearGradient>
+<linearGradient id="rasp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2335F"/><stop offset="1" stop-color="#96204A"/></linearGradient>
+<linearGradient id="choc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4830"/><stop offset="1" stop-color="#553020"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F5E2B8"/></linearGradient>
+<radialGradient id="hi"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.65"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+<path id="bottom" d="M6 92 Q116 101 226 92 C229 120 196 136 116 136 C36 136 3 120 6 92 Z"/>
+<path id="fill" d="M18 48 H214 Q224 49 224 69 Q224 89 214 90 Q116 98 18 90 Q8 89 8 69 Q8 49 18 48 Z"/>
+<path id="top" d="M6 44 C3 16 48 0 116 0 C184 0 229 16 226 44 Q116 55 6 44 Z"/>
+<path id="footTop" d="M6 41 Q18 35 30 43 Q43 37 55 45 Q67 39 79 46 Q92 40 104 46 Q116 40 128 46 Q140 40 153 46 Q165 39 177 45 Q189 37 202 43 Q214 35 226 41 Q235 47 226 53 Q214 64 202 55 Q189 66 177 57 Q165 68 153 58 Q140 69 128 58 Q116 69 104 58 Q92 69 79 58 Q67 68 55 57 Q43 66 30 55 Q18 64 6 53 Q-3 47 6 41 Z"/>
+<path id="footLow" d="M6 83 Q18 75 30 85 Q43 77 55 87 Q67 78 79 88 Q92 78 104 88 Q116 78 128 88 Q140 78 153 88 Q165 78 177 87 Q189 77 202 85 Q214 75 226 83 Q235 89 226 95 Q214 104 202 97 Q189 107 177 99 Q165 109 153 100 Q140 110 128 100 Q116 110 104 100 Q92 110 79 100 Q67 109 55 99 Q43 107 30 97 Q18 104 6 95 Q-3 89 6 83 Z"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="left-bottom-shell"><use href="#bottom" transform="translate(24 256)" fill="url(#pink)"/></g>
+<g id="left-filling"><use href="#fill" transform="translate(24 256)" fill="url(#choc)"/></g>
+<g id="left-top-shell"><use href="#top" transform="translate(24 256)" fill="url(#pink)"/></g>
+<g id="right-bottom-shell"><use href="#bottom" transform="translate(256 256)" fill="url(#green)"/></g>
+<g id="right-filling"><use href="#fill" transform="translate(256 256)" fill="url(#rasp)"/></g>
+<g id="right-top-shell"><use href="#top" transform="translate(256 256)" fill="url(#green)"/></g>
+<g id="top-contact-shadow" fill="#4A1F45" opacity="0.3">
+<ellipse cx="200" cy="265" rx="50" ry="9"/>
+<ellipse cx="312" cy="265" rx="50" ry="9"/>
+</g>
+<g id="top-bottom-shell"><use href="#bottom" transform="translate(140 130)" fill="url(#lav)"/></g>
+<g id="top-filling"><use href="#fill" transform="translate(140 130)" fill="url(#cream)"/></g>
+<g id="top-top-shell"><use href="#top" transform="translate(140 130)" fill="url(#lav)"/></g>
+<g id="feet-ruffles">
+<g transform="translate(24 256)" fill="#EE7BA2"><use href="#footTop"/><use href="#footLow"/></g>
+<g transform="translate(256 256)" fill="#9CCB62"><use href="#footTop"/><use href="#footLow"/></g>
+<g transform="translate(140 130)" fill="#A887DF"><use href="#footTop"/><use href="#footLow"/></g>
+</g>
+<g id="highlights" fill="url(#hi)">
+<ellipse cx="94" cy="274" rx="42" ry="13" transform="rotate(-10 94 274)"/>
+<ellipse cx="326" cy="274" rx="42" ry="13" transform="rotate(-10 326 274)"/>
+<ellipse cx="210" cy="148" rx="42" ry="13" transform="rotate(-10 210 148)"/>
+</g>
+</svg>

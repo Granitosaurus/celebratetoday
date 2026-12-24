@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="in" cx=".38" cy=".4" r=".75"><stop offset="0" stop-color="#63AACB"/><stop offset="1" stop-color="#37789B"/></radialGradient>
+ <linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4FCFF"/><stop offset="1" stop-color="#C4E8F6"/></linearGradient>
+ <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AB83E"/><stop offset="1" stop-color="#587F29"/></linearGradient>
+ <linearGradient id="sk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1FAAE"/><stop offset="1" stop-color="#CFE477"/></linearGradient>
+ <linearGradient id="rp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFAC55"/><stop offset="1" stop-color="#DC6E20"/></linearGradient>
+ <clipPath id="bag"><path d="M224 100C218 170 91 240 91 355C91 442 165 490 256 490C347 490 421 442 421 355C421 240 294 170 288 100Z"/></clipPath>
+ <g id="tail"><path fill="#286588" d="M-32 0C-44-9-52-27-74-33Q-64-13-56 0Q-64 13-74 33C-52 27-44 9-32 0Z"/></g>
+ <g id="fish">
+  <use href="#tail"/>
+  <path fill="#286588" d="M-10-18Q4-39 28-20Z"/>
+  <path fill="url(#fb)" d="M-42 0C-22-21 0-27 20-26C42-24 56-12 62 0C55 13 42 24 20 26C0 27-22 21-42 0Z"/>
+  <path fill="#4F93BA" d="M-42 0C-22-21 0-27 20-26C32-25 42-21 49-16C30-10 5-12-42 0Z"/>
+  <circle cx="35" cy="-1" r="11" fill="#14212B"/><circle cx="32" cy="-4" r="3" fill="#fff"/>
+ </g>
+</defs>
+<g id="rope">
+ <path d="M256 33V100" stroke="#E07A2F" stroke-width="26" stroke-linecap="round" fill="none"/>
+ <path d="M245 45L267 33M245 67L267 55M245 89L267 77" stroke="#FFB466" stroke-width="7" fill="none"/>
+</g>
+<g id="net-back"><path fill="url(#in)" d="M224 100C218 170 91 240 91 355C91 442 165 490 256 490C347 490 421 442 421 355C421 240 294 170 288 100Z"/></g>
+<g id="fish-back">
+ <use href="#fish" transform="translate(224 179) rotate(-30) scale(-1 1)"/>
+ <use href="#fish" transform="translate(369 316) rotate(80)"/>
+ <use href="#fish" transform="translate(171 403) rotate(42) scale(-1 1)"/>
+</g>
+<g id="turtle-flippers" fill="url(#sk)">
+ <path d="M225 285C180 290 135 262 118 222C150 206 215 222 256 262Z"/>
+ <path d="M300 290C330 285 360 262 370 210C396 228 400 298 318 334Z"/>
+ <path d="M222 362C196 368 182 388 180 410C206 412 232 398 246 381Z"/>
+ <path d="M304 374C310 396 326 408 348 410C350 388 340 366 320 352Z"/>
+</g>
+<g id="turtle-shell" transform="translate(266 320) rotate(14)">
+ <ellipse rx="67" ry="81" fill="url(#sh)" stroke="#E6F29A" stroke-width="9"/>
+ <path d="M0-42L29-21V21L0 42L-29 21V-21ZM0-42V-76M29-21L62-35M29 21L62 35M0 42V76M-29 21L-62 35M-29-21L-62-35" fill="none" stroke="#C5DC78" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g id="turtle-head" transform="translate(266 320) rotate(14)">
+ <path fill="url(#sk)" d="M-19-76C-21-92-35-101-34-121C-33-142-18-154 0-154C18-154 33-142 34-121C35-101 21-92 19-76Z"/>
+ <circle cx="-18" cy="-124" r="9" fill="#14212B"/><circle cx="18" cy="-124" r="9" fill="#14212B"/>
+</g>
+<g id="fish-front">
+ <use href="#fish" transform="translate(141 321) rotate(-18)"/>
+ <use href="#fish" transform="translate(290 444) rotate(-4) scale(-1 1)"/>
+ <use href="#fish" transform="translate(370 394) rotate(28) scale(-1 1)"/>
+</g>
+<g id="net-mesh" clip-path="url(#bag)" stroke="#F59542" stroke-width="8" fill="none">
+ <path d="M-124 90L204 500M-48 90L280 500M28 90L356 500M104 90L432 500M180 90L508 500M256 90L584 500M332 90L660 500"/>
+ <path d="M180 90L-148 500M256 90L-72 500M332 90L4 500M408 90L80 500M484 90L156 500M560 90L232 500M636 90L308 500"/>
+</g>
+<g id="net-outline"><path fill="none" stroke="url(#rp)" stroke-width="14" stroke-linejoin="round" d="M224 100C218 170 91 240 91 355C91 442 165 490 256 490C347 490 421 442 421 355C421 240 294 170 288 100Z"/></g>
+<g id="net-tie">
+ <rect x="219" y="89" width="74" height="31" rx="14" fill="url(#rp)"/>
+ <path d="M224 105H288" stroke="#A84B14" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="poking-tails">
+ <use href="#tail" transform="translate(141 321) rotate(-18)"/>
+ <use href="#tail" transform="translate(370 394) rotate(28) scale(-1 1)"/>
+</g>
+</svg>

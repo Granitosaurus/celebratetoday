@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="470"><stop offset="0" stop-color="#52E0D6"/><stop offset="1" stop-color="#2BC8C2"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="470"><stop offset="0" stop-color="#52E0D6"/><stop offset=".25" stop-color="#20ADAC"/><stop offset=".52" stop-color="#0B7C7F"/><stop offset="1" stop-color="#14999B"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE2E7"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3DAE0"/><stop offset="1" stop-color="#B4BEC7"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path d="M256 52C307 52 332 80 332 120C332 170 287 230 256 280C222 335 182 402 136 470" fill="none" stroke="#FFFFFF" stroke-width="60"/></mask>
+</defs>
+<g id="ribbon-loop-inner" fill="none" stroke-width="62">
+<path d="M180 120C180 80 205 52 256 52C307 52 332 80 332 120" stroke="#52E0D6"/>
+</g>
+<g id="ribbon-band-back" fill="none" stroke-width="62">
+<path d="M256 52C307 52 332 80 332 120C332 170 287 230 256 280C222 335 182 402 136 470" stroke="url(#b)"/>
+</g>
+<g id="ribbon-band-front" fill="none" stroke-width="62">
+<path d="M231 244Q243 260 256 280Q270 303 285 326" stroke="#064F52" stroke-width="82" opacity=".4" mask="url(#m)"/>
+<path d="M262 52C210 51 180 78 180 120C180 170 225 230 256 280C290 335 330 402 376 470" stroke="url(#f)"/>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#A8F2EC" stroke-width="14" stroke-linecap="round">
+<path d="M234 41C192 46 165 75 167 118"/>
+<path d="M322 353C340 383 357 410 376 438"/>
+</g>
+<g id="chain" fill="none" stroke-linecap="round" stroke-dasharray="0 21">
+<g stroke="#66737F" stroke-width="19">
+<path d="M153 130C190 126 205 160 213 200C222 250 228 295 234 332"/>
+<path d="M359 130C322 126 307 160 299 200C290 250 284 292 278 326"/>
+</g>
+<g stroke="#E3E8EC" stroke-width="11" transform="translate(-1.5 -1.5)">
+<path d="M153 130C190 126 205 160 213 200C222 250 228 295 234 332"/>
+<path d="M359 130C322 126 307 160 299 200C290 250 284 292 278 326"/>
+</g>
+</g>
+<g id="tag-back" transform="translate(278 328) rotate(-27)">
+<rect x="-46" y="-28" width="92" height="162" rx="45" fill="url(#tb)" stroke="#5F6C78" stroke-width="7"/>
+</g>
+<g id="tag-back-rim" transform="translate(278 328) rotate(-27)">
+<rect x="-31" y="-13" width="62" height="132" rx="30" fill="none" stroke="#8D99A4" stroke-width="7"/>
+</g>
+<g id="tag-front" transform="translate(232 334) rotate(14)">
+<rect x="-46" y="-28" width="92" height="162" rx="45" fill="url(#tf)" stroke="#5F6C78" stroke-width="8"/>
+</g>
+<g id="tag-front-rim" transform="translate(232 334) rotate(14)">
+<rect x="-30" y="-12" width="60" height="130" rx="29" fill="none" stroke="#AEB9C2" stroke-width="8"/>
+</g>
+<g id="tag-holes">
+<g fill="#0B5557" stroke="#5F6C78" stroke-width="6">
+<circle cx="278" cy="328" r="12"/>
+<circle cx="232" cy="334" r="12"/>
+</g>
+<g fill="#E3E8EC" stroke="#66737F" stroke-width="4">
+<circle cx="278" cy="325" r="8"/>
+<circle cx="234" cy="330" r="8"/>
+</g>
+</g>
+</svg>

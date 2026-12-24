@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="sl" gradientUnits="userSpaceOnUse" x1="158" y1="0" x2="226" y2="0"><stop offset="0" stop-color="#E2F5A6"/><stop offset="1" stop-color="#A2D45C"/></linearGradient>
+ <linearGradient id="sc" gradientUnits="userSpaceOnUse" x1="236" y1="0" x2="276" y2="0"><stop offset="0" stop-color="#E2F5A6"/><stop offset="1" stop-color="#A2D45C"/></linearGradient>
+ <linearGradient id="sr" gradientUnits="userSpaceOnUse" x1="286" y1="0" x2="354" y2="0"><stop offset="0" stop-color="#E2F5A6"/><stop offset="1" stop-color="#A2D45C"/></linearGradient>
+ <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AD94F"/><stop offset="1" stop-color="#5BB238"/></linearGradient>
+ <linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FA840"/><stop offset="1" stop-color="#358A33"/></linearGradient>
+ <radialGradient id="pt" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFB8A"/><stop offset=".65" stop-color="#FFF034"/><stop offset="1" stop-color="#FFE414"/></radialGradient>
+ <path id="leaf" d="M0 0C34 -6 55 -45 54 -88C53 -135 25 -167 0 -172C-25 -167 -53 -135 -54 -88C-55 -45 -34 -6 0 0Z"/>
+ <g id="flower">
+  <g fill="#F2C500"><ellipse cy="-13" rx="12" ry="14"/><ellipse cx="13" rx="14" ry="12"/><ellipse cy="13" rx="12" ry="14"/><ellipse cx="-13" rx="14" ry="12"/></g>
+  <g fill="url(#pt)" transform="translate(-1 -1.5)"><ellipse cy="-13" rx="11" ry="13"/><ellipse cx="13" rx="13" ry="11"/><ellipse cy="13" rx="11" ry="13"/><ellipse cx="-13" rx="13" ry="11"/></g>
+  <circle cx="-1" cy="-1" r="5.5" fill="#E8AA00"/>
+ </g>
+</defs>
+
+<g id="back-leaves">
+ <path d="M190 248L174 220M322 248L338 220M254 224L280 190" stroke="#6AAE42" stroke-width="13" stroke-linecap="round" fill="none"/>
+ <use href="#leaf" fill="url(#bl)" transform="translate(178 224) rotate(-23) scale(.93)"/>
+ <use href="#leaf" fill="url(#bl)" transform="translate(334 224) rotate(23) scale(.93)"/>
+ <use href="#leaf" fill="url(#bl)" transform="translate(277 196) rotate(17) scale(.9)"/>
+ <path d="M178 224Q154 188 144 143M334 224Q358 188 368 143M277 196Q298 152 309 94" stroke="#C0E486" stroke-width="12" stroke-linecap="round" fill="none"/>
+</g>
+
+<g id="side-stalks" fill="none">
+ <path d="M208 478C208 370 194 250 170 122" stroke="url(#sl)" stroke-width="38"/>
+ <path d="M304 478C304 370 318 250 342 122" stroke="url(#sr)" stroke-width="38"/>
+</g>
+
+<g id="center-stalk" fill="none">
+ <path d="M256 478L256 76" stroke="url(#sc)" stroke-width="40"/>
+</g>
+
+<g id="cut-ends">
+ <g fill="#9CCB5C"><ellipse cx="208" cy="478" rx="20" ry="14"/><ellipse cx="256" cy="478" rx="21" ry="14"/><ellipse cx="304" cy="478" rx="20" ry="14"/></g>
+ <g fill="#F6FCE0"><ellipse cx="208" cy="477" rx="17" ry="11"/><ellipse cx="256" cy="477" rx="18" ry="11"/><ellipse cx="304" cy="477" rx="17" ry="11"/></g>
+</g>
+
+<g id="front-leaves">
+ <path d="M202 322Q196 306 188 288M310 322Q316 306 324 288" stroke="#86BC4C" stroke-width="13" stroke-linecap="round" fill="none"/>
+ <use href="#leaf" fill="url(#fl)" transform="translate(192 293) rotate(-35) scale(.93)"/>
+ <use href="#leaf" fill="url(#fl)" transform="translate(320 293) rotate(35) scale(.93)"/>
+</g>
+
+<g id="leaf-veins" fill="none" stroke="#E0F6A8" stroke-width="12" stroke-linecap="round">
+ <path d="M192 293Q154 260 127 198"/>
+ <path d="M320 293Q358 260 385 198"/>
+</g>
+
+<g id="flower-buds">
+ <path d="M170 130L140 100M170 130L192 80M256 90L224 62M256 90L288 58M342 130L372 100M342 130L320 80" stroke="#8DBA4C" stroke-width="13" stroke-linecap="round" fill="none"/>
+ <g fill="#79AE30">
+  <ellipse cx="195" cy="73" rx="11" ry="17" transform="rotate(25 195 73)"/><ellipse cx="173" cy="71" rx="11" ry="16" transform="rotate(-8 173 71)"/>
+  <ellipse cx="256" cy="36" rx="11" ry="17"/><ellipse cx="277" cy="38" rx="10" ry="15" transform="rotate(25 277 38)"/>
+  <ellipse cx="317" cy="73" rx="11" ry="17" transform="rotate(-25 317 73)"/><ellipse cx="339" cy="71" rx="11" ry="16" transform="rotate(8 339 71)"/>
+ </g>
+</g>
+
+<g id="flowers">
+ <use href="#flower" transform="translate(147 106)"/>
+ <use href="#flower" transform="translate(193 116) scale(.95)"/>
+ <use href="#flower" transform="translate(231 60)"/>
+ <use href="#flower" transform="translate(278 73)"/>
+ <use href="#flower" transform="translate(365 106)"/>
+ <use href="#flower" transform="translate(319 116) scale(.95)"/>
+</g>
+</svg>

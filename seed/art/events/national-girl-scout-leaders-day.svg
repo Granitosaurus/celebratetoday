@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8aeaa6"/><stop offset="1" stop-color="#43c872"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c9049"/><stop offset="1" stop-color="#0F6B36"/></linearGradient>
+<radialGradient id="rim" cx=".3" cy=".3" r=".8"><stop offset="0" stop-color="#ffd35a"/><stop offset="1" stop-color="#F2A71B"/></radialGradient>
+<radialGradient id="eye" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e8920f"/><stop offset="1" stop-color="#a85a06"/></radialGradient>
+<radialGradient id="petal" gradientUnits="userSpaceOnUse" cx="-15" cy="-18" r="85"><stop offset="0" stop-color="#ffec80"/><stop offset="1" stop-color="#ffcb1f"/></radialGradient>
+<ellipse id="p" cx="0" cy="-37" rx="11.5" ry="23"/>
+<g id="ring"><use href="#p"/><use href="#p" transform="rotate(32.73)"/><use href="#p" transform="rotate(65.45)"/><use href="#p" transform="rotate(98.18)"/><use href="#p" transform="rotate(130.91)"/><use href="#p" transform="rotate(163.64)"/><use href="#p" transform="rotate(196.36)"/><use href="#p" transform="rotate(229.09)"/><use href="#p" transform="rotate(261.82)"/><use href="#p" transform="rotate(294.55)"/><use href="#p" transform="rotate(327.27)"/></g>
+</defs>
+<g id="sash-back" transform="translate(243 248) rotate(42)">
+<path fill="url(#back)" d="M-236,-30 C-234,-85 -185,-113 -120,-113 L120,-113 C185,-113 234,-85 236,-30 L188,-30 C182,-62 155,-73 115,-73 L-115,-73 C-155,-73 -182,-62 -188,-30 Z"/>
+</g>
+<g id="sash-front" transform="translate(243 248) rotate(42)">
+<rect x="-240" y="-60" width="480" height="120" rx="46" fill="url(#front)"/>
+</g>
+<g id="sash-stitching" transform="translate(243 248) rotate(42)">
+<rect x="-231" y="-50" width="462" height="100" rx="38" fill="none" stroke="#1c8a47" stroke-width="5" stroke-dasharray="14 9" stroke-linecap="round"/>
+</g>
+<g id="badge-flame" transform="translate(106.3 124.9) scale(.923)">
+<circle r="39" fill="url(#rim)"/><circle r="29" fill="#FFF4DC"/>
+<path fill="#d93d22" d="M3,-25 C5,-12 20,-5 19,8 C18,19 10,24 0,24 C-11,24 -19,17 -19,7 C-19,-2 -12,-6 -10,-14 C-6,-10 -5,-7 -4,-4 C2,-9 4,-16 3,-25 Z"/>
+<path fill="#F2A71B" d="M1,0 C3,6 9,8 9,15 C9,20 5,23 0,23 C-5,23 -9,20 -9,15 C-9,9 -2,7 1,0 Z"/>
+</g>
+<g id="badge-leaf" transform="translate(172.4 184.4) scale(.923)">
+<circle r="39" fill="url(#rim)"/><circle r="29" fill="#2f7fc4"/>
+<path fill="#FFF4DC" d="M20,-21 C24,4 12,21 -8,18 L-16,25 L-21,20 L-14,13 C-22,-7 -4,-22 20,-21 Z"/>
+<path fill="none" stroke="#2f7fc4" stroke-width="4" stroke-linecap="round" d="M-11,15 L8,-7"/>
+</g>
+<g id="badge-star" transform="translate(238.5 244) scale(.923)">
+<circle r="39" fill="url(#rim)"/><circle r="29" fill="#d94a30"/>
+<path fill="#FFF4DC" d="M0,-27 L7,-9 L26,-8 L11,4 L16,23 L0,12 L-16,23 L-11,4 L-26,-8 L-7,-9 Z"/>
+</g>
+<g id="badge-heart" transform="translate(304.6 303.5) scale(.923)">
+<circle r="39" fill="url(#rim)"/><circle r="29" fill="#FFF4DC"/>
+<path fill="#d93d22" d="M0,21 C-13,12 -23,3 -23,-7 C-23,-22 -6,-24 0,-11 C6,-24 23,-22 23,-7 C23,3 13,12 0,21 Z"/>
+</g>
+<g id="daisy-stems" fill="none" stroke="#5f9c25" stroke-width="15" stroke-linecap="round">
+<path d="M330,420 C280,416 230,434 188,453 L144,482"/>
+<path d="M434,340 C390,390 270,420 188,453 L134,456"/>
+<path d="M415,434 C350,478 250,470 188,453 L164,487"/>
+</g>
+<g id="daisy-left" transform="translate(320 427)">
+<use href="#ring" fill="#b87408" transform="translate(2 3) rotate(16)"/>
+<use href="#ring" fill="url(#petal)"/>
+<circle r="21" fill="url(#eye)"/>
+</g>
+<g id="daisy-right" transform="translate(435 329)">
+<use href="#ring" fill="#b87408" transform="translate(2 3) rotate(16)"/>
+<use href="#ring" fill="url(#petal)"/>
+<circle r="21" fill="url(#eye)"/>
+</g>
+<g id="daisy-center" transform="translate(418 428)">
+<use href="#ring" fill="#8a5205" transform="rotate(16) scale(1.08)"/>
+<use href="#ring" fill="url(#petal)"/>
+<circle r="21" fill="url(#eye)"/>
+</g>
+<g id="ribbon-bow" transform="translate(188 450) rotate(-18)">
+<path fill="#e6cf9c" d="M-8,4 L-36,42 L-21,40 L-15,52 L8,8 Z M5,6 L14,50 L24,40 L37,44 L14,2 Z"/>
+<path fill="#FFF4DC" stroke="#c9a96a" stroke-width="5" stroke-linejoin="round" d="M0,0 C-18,-36 -56,-36 -52,-6 C-50,20 -20,16 0,0 Z M0,0 C18,-36 56,-36 52,-6 C50,20 20,16 0,0 Z"/>
+<path fill="#d9bd82" d="M-38,-10 C-30,-18 -17,-12 -10,-5 C-20,-3 -32,-2 -38,-10 Z M38,-10 C30,-18 17,-12 10,-5 C20,-3 32,-2 38,-10 Z"/>
+<rect x="-13" y="-14" width="26" height="28" rx="10" fill="#f3dfb0" stroke="#c9a96a" stroke-width="4"/>
+</g>
+</svg>

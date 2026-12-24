@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="coat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFD08A"/><stop offset="1" stop-color="#EDAA55"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FFF4DF"/><stop offset="1" stop-color="#F1D7AC"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#9C6230"/><stop offset="1" stop-color="#7C481F"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9BCCD"/><stop offset="1" stop-color="#718799"/></linearGradient>
+</defs>
+<!-- ground line y=480; wheel r=100 -->
+<g transform="translate(-20 0)">
+<g id="far-wheel">
+<circle cx="412" cy="370" r="92" fill="none" stroke="#55504F" stroke-width="20"/>
+</g>
+<g id="far-legs">
+<path d="M222 320 L218 456 Q200 458 196 470 Q194 480 208 480 L240 480 Q250 478 248 464 L258 330Z" fill="url(#dark)"/>
+<path d="M340 330 Q332 356 304 368 L272 372 Q256 376 260 390 Q266 402 284 396 L322 392 Q362 378 382 346Z" fill="url(#dark)"/>
+</g>
+<g id="tail">
+<path d="M392 262 Q440 236 438 190 Q436 164 452 158 Q478 168 474 208 Q468 270 414 300Z" fill="url(#coat)"/>
+<path d="M438 190 Q436 164 452 158 Q472 166 474 192 Q456 182 438 190Z" fill="url(#cream)"/>
+</g>
+<g id="body">
+<path d="M150 250 Q190 232 260 248 Q340 252 390 254 Q436 266 434 310 Q430 354 388 360 Q340 358 300 348 Q250 378 190 364 Q138 350 136 300Z" fill="url(#coat)"/>
+</g>
+<g id="hind-leg">
+<path d="M350 302 Q372 274 414 292 Q434 326 406 356 Q384 378 368 394 L312 416 L290 398 L344 374 Q348 364 342 352 Q334 326 350 302Z" fill="url(#coat)"/>
+<path d="M290 398 L312 416 Q298 434 272 436 Q252 436 254 422 Q258 410 276 410Z" fill="url(#cream)"/>
+</g>
+<g id="front-leg">
+<path d="M148 310 Q150 356 166 376 L164 452 Q138 454 136 470 Q136 480 150 480 L192 480 Q204 478 202 464 L204 376 Q222 340 218 300Z" fill="url(#coat)"/>
+<path d="M165 444 L203 444 L202 464 Q204 478 192 480 L150 480 Q136 480 136 470 Q138 454 164 452Z" fill="url(#cream)"/>
+</g>
+<g id="chest-patch">
+<path d="M140 252 Q126 300 142 334 Q156 358 184 358 Q176 318 188 274 Q170 250 140 252Z" fill="url(#cream)"/>
+</g>
+<g id="harness-straps">
+<path d="M220 244 L252 248 Q264 306 250 361 L218 363 Q232 306 220 244Z" fill="#2F80D0"/>
+<path d="M350 252 L382 253 Q386 310 424 336 Q412 358 390 360 Q348 330 350 252Z" fill="#2F80D0"/>
+</g>
+<g id="frame-bar">
+<path d="M200 292 L404 376" stroke="url(#metal)" stroke-width="10" fill="none"/>
+<path d="M200 292 L404 376" stroke="#8FA3B5" stroke-width="12" stroke-linecap="round" fill="none"/>
+<circle cx="200" cy="292" r="12" fill="#718799"/>
+</g>
+<g id="near-wheel">
+<g stroke="#8FA3B5" stroke-width="12" fill="none">
+<path d="M404 296V456M324 376H484M347 319L461 433M461 319L347 433"/>
+</g>
+<circle cx="404" cy="376" r="78" fill="none" stroke="#9DB1C3" stroke-width="14"/>
+<circle cx="404" cy="376" r="94" fill="none" stroke="#2E2A2B" stroke-width="20"/>
+<circle cx="404" cy="376" r="22" fill="url(#metal)"/>
+<circle cx="404" cy="376" r="8" fill="#2E2A2B"/>
+</g>
+<g id="head">
+<g transform="translate(16 22) scale(.91)">
+<path d="M138 290 Q120 250 128 220 Q96 222 62 214 Q34 210 30 190 Q28 168 56 160 L94 148 Q108 96 162 94 Q220 98 226 156 Q228 200 214 220 Q222 246 240 260 Q190 290 138 290Z" fill="url(#coat)"/>
+<path d="M32 180 Q36 166 58 160 L98 148 Q122 170 150 196 Q146 224 116 222 Q86 222 62 214 Q34 208 32 180Z" fill="url(#cream)"/>
+<path d="M58 212 Q90 222 126 210 Q122 238 98 242 Q72 240 58 212Z" fill="#2E2A2B"/>
+<path d="M76 222 Q96 224 112 218 Q114 250 94 254 Q76 252 76 222Z" fill="#EE7F86"/>
+<path d="M64 228 Q90 250 128 224 L130 232 Q112 250 98 250 Q80 250 64 228Z" fill="url(#cream)" opacity="0"/>
+</g>
+</g>
+<g id="ear">
+<g transform="translate(16 22) scale(.91)">
+<path d="M166 108 Q204 76 236 62 Q244 104 232 140 Q222 176 200 170 Q180 150 166 108Z" fill="url(#dark)"/>
+</g>
+</g>
+<g id="face">
+<g transform="translate(16 22) scale(.91)">
+<ellipse cx="44" cy="176" rx="19" ry="16" fill="#2E2A2B"/>
+<ellipse cx="40" cy="170" rx="6" ry="4" fill="#8A8486"/>
+<ellipse cx="126" cy="146" rx="14" ry="16" fill="#2E2A2B"/>
+<circle cx="121" cy="140" r="5" fill="#fff"/>
+</g>
+</g>
+</g>
+</svg>

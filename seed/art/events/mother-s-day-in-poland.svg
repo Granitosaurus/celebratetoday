@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAEC"/><stop offset="1" stop-color="#FCEBC6"/></linearGradient>
+<linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BF78"/><stop offset="1" stop-color="#CFA45A"/></linearGradient>
+<linearGradient id="ht" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5068"/><stop offset="1" stop-color="#D42446"/></linearGradient>
+<radialGradient id="po" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFD0E2"/><stop offset="1" stop-color="#F888B4"/></radialGradient>
+<radialGradient id="pi" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#E4609B"/><stop offset="1" stop-color="#C83F7F"/></radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4E880"/><stop offset="1" stop-color="#66B855"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6D6FF"/><stop offset="1" stop-color="#5FA6E6"/></linearGradient>
+<g id="bloom">
+<circle r="48" fill="#F27CAA"/>
+<g fill="url(#po)">
+<circle cx="0" cy="-32" r="26"/>
+<circle cx="28" cy="-16" r="26"/>
+<circle cx="28" cy="16" r="26"/>
+<circle cx="0" cy="32" r="26"/>
+<circle cx="-28" cy="16" r="26"/>
+<circle cx="-28" cy="-16" r="26"/>
+</g>
+<path d="M-4 -33 Q12 -39 20 -26 Q36 -22 32 -6 Q42 8 27 18 Q26 35 8 31 Q-5 42 -17 29 Q-35 30 -31 12 Q-43 -2 -28 -12 Q-30 -30 -13 -26 Q-10 -34 -4 -33 Z" fill="url(#pi)"/>
+<circle r="11" fill="#FFD45C"/>
+</g>
+</defs>
+<g id="card-back">
+<path d="M346 38 L401 55 Q408 57 408 65 L408 426 Q408 434 401 435 L346 444 Z" fill="url(#cb)"/>
+</g>
+<g id="card-front">
+<rect x="36" y="28" width="324" height="422" rx="10" fill="url(#cf)"/>
+<path d="M350 28 Q360 29 360 38 L360 440 Q360 449 350 450 Z" fill="#F1DAA8"/>
+</g>
+<g id="heart">
+<path d="M198 260 C168 233 114 199 114 147 C114 111 139 90 164 90 C180 90 192 100 198 115 C204 100 216 90 232 90 C257 90 282 111 282 147 C282 199 228 233 198 260 Z" fill="url(#ht)"/>
+</g>
+<g id="stems" fill="none" stroke="#5CAA52" stroke-width="17" stroke-linecap="round">
+<path d="M330 345 Q290 405 226 468"/>
+<path d="M436 325 Q340 400 208 454"/>
+<path d="M398 402 Q316 426 240 484"/>
+</g>
+<g id="leaves" fill="url(#lf)">
+<path d="M346 300 C300 306 264 288 244 252 C290 236 338 252 364 288 Z"/>
+<path d="M430 368 C466 376 492 402 500 440 C458 446 418 420 404 388 Z"/>
+<path d="M360 390 C356 434 328 464 284 472 C280 430 306 394 348 376 Z"/>
+</g>
+<g id="peony-left">
+<use xlink:href="#bloom" transform="translate(327 326) rotate(8)"/>
+</g>
+<g id="peony-right">
+<use xlink:href="#bloom" transform="translate(432 306) rotate(34)"/>
+</g>
+<g id="peony-front">
+<circle cx="398" cy="392" r="60" fill="#E4659A"/>
+<use xlink:href="#bloom" transform="translate(398 392) rotate(-14)"/>
+</g>
+<g id="ribbon" transform="translate(274 432) rotate(-35)">
+<path d="M-4 4 L-32 50 L-14 47 L-6 58 L12 8 Z M4 4 L42 38 L25 42 L24 55 L-8 10 Z" fill="#6AAEEA"/>
+<path d="M0 0 C-20 -46 -68 -44 -66 -10 C-64 22 -24 20 0 0 Z M0 0 C20 -46 68 -44 66 -10 C64 22 24 20 0 0 Z" fill="url(#rb)"/>
+<path d="M-18 -6 C-30 -22 -50 -22 -49 -9 C-48 3 -32 3 -18 -6 Z M18 -6 C30 -22 50 -22 49 -9 C48 3 32 3 18 -6 Z" fill="#3F7FC4"/>
+<rect x="-15" y="-17" width="30" height="32" rx="10" fill="#5B9BD5"/>
+</g>
+</svg>

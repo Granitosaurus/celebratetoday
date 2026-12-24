@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="field" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0525A"/><stop offset="1" stop-color="#BC2C34"/></linearGradient>
+<linearGradient id="board" gradientUnits="userSpaceOnUse" x1="-190" y1="-50" x2="-120" y2="50"><stop offset="0" stop-color="#FFD58A"/><stop offset="1" stop-color="#E0A755"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="-52" x2="0" y2="52"><stop offset="0" stop-color="#B87034"/><stop offset="1" stop-color="#7A3F18"/></linearGradient>
+<linearGradient id="neck" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="12"><stop offset="0" stop-color="#E4A766"/><stop offset="1" stop-color="#BC7638"/></linearGradient>
+<clipPath id="rug"><rect x="98" y="46" width="316" height="420"/></clipPath>
+<g id="gul">
+<path fill="#3A1518" d="M-30-52H30L62-22V22L30 52H-30L-62 22V-22Z"/>
+<path fill="#F1E3C8" d="M-25-40H25L49-17V17L25 40H-25L-49 17V-17Z"/>
+<path fill="#D8552F" d="M0-40H25L49-17V0H0ZM0 40H-25L-49 17V0H0Z"/>
+<path stroke="#3A1518" stroke-width="7" d="M-49 0H49M0-40V40"/>
+<path fill="#3A1518" d="M0-20L22 0L0 20L-22 0Z"/>
+<path fill="#F1E3C8" d="M0-8L9 0L0 8L-9 0Z"/>
+</g>
+</defs>
+
+<g id="carpet-fringe" stroke="#E4CC9C" stroke-width="13" stroke-linecap="round">
+<path d="M108 50V26M133 50V26M158 50V26M182 50V26M207 50V26M231 50V26M256 50V26M281 50V26M305 50V26M330 50V26M354 50V26M379 50V26M404 50V26"/>
+<path d="M108 462V486M133 462V486M158 462V486M182 462V486M207 462V486M231 462V486M256 462V486M281 462V486M305 462V486M330 462V486M354 462V486M379 462V486M404 462V486"/>
+</g>
+<g id="carpet-field"><rect x="98" y="46" width="316" height="420" rx="4" fill="url(#field)"/></g>
+<g id="carpet-border">
+<path fill="#3A1518" fill-rule="evenodd" d="M98 46H414V466H98ZM132 80V432H380V80Z"/>
+<path fill="#F1E3C8" d="M115 49l14 14-14 14-14-14zM162 49l14 14-14 14-14-14zM209 49l14 14-14 14-14-14zM256 49l14 14-14 14-14-14zM303 49l14 14-14 14-14-14zM350 49l14 14-14 14-14-14zM397 49l14 14-14 14-14-14zM115 435l14 14-14 14-14-14zM162 435l14 14-14 14-14-14zM209 435l14 14-14 14-14-14zM256 435l14 14-14 14-14-14zM303 435l14 14-14 14-14-14zM350 435l14 14-14 14-14-14zM397 435l14 14-14 14-14-14zM115 97l14 14-14 14-14-14zM115 145l14 14-14 14-14-14zM115 194l14 14-14 14-14-14zM115 242l14 14-14 14-14-14zM115 290l14 14-14 14-14-14zM115 339l14 14-14 14-14-14zM115 387l14 14-14 14-14-14zM397 97l14 14-14 14-14-14zM397 145l14 14-14 14-14-14zM397 194l14 14-14 14-14-14zM397 242l14 14-14 14-14-14zM397 290l14 14-14 14-14-14zM397 339l14 14-14 14-14-14zM397 387l14 14-14 14-14-14z"/>
+</g>
+<g id="carpet-guls">
+<use href="#gul" x="201" y="145"/>
+<use href="#gul" x="311" y="367"/>
+</g>
+<g id="dutar-shadow" clip-path="url(#rug)">
+<g transform="translate(266 270) rotate(-40)" fill="#3A1518" opacity=".22">
+<path d="M-240 0C-240-32-218-53-186-53C-138-53-112-17-44-12H234Q244 0 234 12H-44C-112 17-138 53-186 53C-218 53-240 32-240 0Z"/>
+</g>
+</g>
+<g id="dutar-body" transform="translate(256 256) rotate(-40)">
+<path fill="url(#rim)" d="M-242 0C-242-33-219-54-186-54C-138-54-112-17-40-12V12C-112 17-138 54-186 54C-219 54-242 33-242 0Z"/>
+</g>
+<g id="dutar-soundboard" transform="translate(256 256) rotate(-40)">
+<path fill="url(#board)" d="M-231 0C-231-27-213-44-186-44C-142-44-112-13-50-7V7C-112 13-142 44-186 44C-213 44-231 27-231 0Z"/>
+</g>
+<g id="dutar-neck" transform="translate(256 256) rotate(-40)">
+<path fill="url(#neck)" d="M-66-7L-48-12H232Q242-12 242 0Q242 12 232 12H-48L-66 7Z"/>
+</g>
+<g id="dutar-frets" transform="translate(256 256) rotate(-40)" stroke="#3A1518" stroke-width="7" stroke-linecap="round">
+<path d="M-38-15V15M-15-15V15M9-15V15M32-15V15M54-15V15M76-15V15M98-15V15M119-15V15M140-15V15M160-15V15"/>
+</g>
+<g id="dutar-pegs" transform="translate(256 256) rotate(-40)">
+<path stroke="#8A4B20" stroke-width="13" d="M188-8V-34M220 8V34"/>
+<g fill="#C4844A"><rect x="174" y="-50" width="28" height="21" rx="10"/><rect x="206" y="29" width="28" height="21" rx="10"/></g>
+</g>
+<g id="dutar-bridge" transform="translate(256 256) rotate(-40)">
+<rect x="-204" y="-21" width="13" height="42" rx="5" fill="#3A1518"/>
+</g>
+<g id="dutar-strings" transform="translate(256 256) rotate(-40)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#7A3F18" stroke-width="10" d="M-231-3L-197-10L-48-6M-231 3L-197 10L-48 6"/>
+<path stroke="#FFF6DC" stroke-width="6" d="M-231-3L-197-10L-48-6H188M-231 3L-197 10L-48 6H220"/>
+</g>
+</svg>

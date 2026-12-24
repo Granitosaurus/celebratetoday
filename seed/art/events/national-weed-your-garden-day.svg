@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="soil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BD8250"/><stop offset="1" stop-color="#8E5A30"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F1A0C"/><stop offset="1" stop-color="#4E2E1A"/></linearGradient>
+<linearGradient id="root" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0D3A6"/><stop offset=".5" stop-color="#DFB985"/><stop offset="1" stop-color="#BC8C55"/></linearGradient>
+<linearGradient id="leafB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7CCB4C"/><stop offset="1" stop-color="#58AC3C"/></linearGradient>
+<linearGradient id="leafF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98DC60"/><stop offset="1" stop-color="#6EC048"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4E996"/><stop offset="1" stop-color="#8FC45E"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE44C"/><stop offset=".55" stop-color="#FFCF24"/><stop offset="1" stop-color="#F7B410"/></linearGradient>
+<radialGradient id="centre" cx=".5" cy=".75" r=".65"><stop offset="0" stop-color="#F09A0A"/><stop offset=".55" stop-color="#F09A0A" stop-opacity=".8"/><stop offset="1" stop-color="#F9B515" stop-opacity=".3"/></radialGradient>
+<path id="leaf" d="M0,-9 Q14,-9 27,-10 L29,-34 Q42,-18 66,-15 L66,-44 Q83,-22 106,-18 L108,-45 Q119,-27 134,-22 L142,-29 Q160,-14 180,0 Q160,14 142,29 L134,22 Q119,27 108,45 L106,18 Q83,22 66,44 L66,15 Q42,18 29,34 L27,10 Q14,9 0,9 Z" stroke-linejoin="round"/>
+<path id="rib" d="M0,-6 Q70,-7 150,0 Q70,7 0,6 Z"/>
+</defs>
+<g id="soil-mound">
+<path d="M80,489 C98,484 112,462 140,454 C160,447 170,436 200,435 C225,425 285,425 312,435 C342,436 354,447 374,455 C402,464 416,484 434,489 Q438,492 428,492 L86,492 Q76,492 80,489Z" fill="url(#soil)"/>
+</g>
+<g id="soil-hole">
+<ellipse cx="256" cy="455" rx="62" ry="20" fill="#D6A06B"/>
+<ellipse cx="256" cy="456" rx="50" ry="14" fill="url(#hole)"/>
+</g>
+<g id="rootlets" fill="none" stroke="#C0925C" stroke-width="12" stroke-linecap="round">
+<path d="M240,321 Q208,320 188,343"/>
+<path d="M272,331 Q306,332 325,356"/>
+<path d="M246,362 Q222,368 212,394"/>
+<path d="M262,378 Q286,382 296,404"/>
+</g>
+<g id="taproot">
+<path d="M220,272 C224,254 288,254 292,272 C292,304 275,336 267,372 C262,392 261,408 255,421 C248,410 247,394 242,376 C232,338 220,310 220,272Z" fill="url(#root)"/>
+</g>
+<g id="soil-crumbs" fill="#4E2E1A" stroke="#4E2E1A" stroke-width="4" stroke-linejoin="round">
+<path d="M178,376 l15,-4 9,11 -7,13 -15,-2 -7,-9z"/>
+<path d="M320,384 l14,1 7,12 -10,11 -14,-6z"/>
+<path d="M211,411 l12,-3 8,9 -6,11 -13,-3z"/>
+<path d="M285,416 l11,2 3,11 -10,7 -9,-9z"/>
+</g>
+<g id="leaves-back" fill="url(#leafB)" stroke="url(#leafB)" stroke-width="3">
+<use href="#leaf" transform="translate(256 262) rotate(-9) scale(.96 .9)"/>
+<use href="#leaf" transform="translate(256 262) scale(-1 1) rotate(-11) scale(.96 .9)"/>
+</g>
+<g id="flower-stem">
+<path d="M243,120 Q240,195 243,264 Q256,272 269,264 Q266,195 269,120Z" fill="url(#stem)"/>
+<path d="M214,100 Q256,92 298,100 Q295,122 274,134 Q256,142 238,134 Q217,122 214,100Z" fill="#6DBA48"/>
+<path d="M234,126 Q222,138 215,155 Q235,148 246,135Z M278,126 Q290,138 297,155 Q277,148 266,135Z" fill="#6DBA48"/>
+</g>
+<g id="leaves-front" fill="url(#leafF)" stroke="url(#leafF)" stroke-width="3">
+<use href="#leaf" transform="translate(256 268) rotate(18) scale(.86 .74)"/>
+<use href="#leaf" transform="translate(256 268) scale(-1 1) rotate(20) scale(.86 .74)"/>
+</g>
+<g id="leaf-midribs" fill="#D0F0A0">
+<use href="#rib" transform="translate(262 261) rotate(-9) scale(.95)"/>
+<use href="#rib" transform="translate(250 261) scale(-1 1) rotate(-11) scale(.95)"/>
+<use href="#rib" transform="translate(262 270) rotate(18) scale(.8)"/>
+<use href="#rib" transform="translate(250 270) scale(-1 1) rotate(20) scale(.8)"/>
+<ellipse cx="256" cy="266" rx="14" ry="11"/>
+</g>
+<g id="flower-petals" stroke-linejoin="round" transform="translate(0 -8)">
+<path d="M220,120 L187,115 208,103 186,92 209,89 192,73 215,75 202,56 224,65 218,42 237,55 236,33 250,52 257,29 264,52 278,33 276,55 296,41 289,64 311,55 298,75 321,73 303,89 326,92 304,103 325,115 292,120 Q256,134 220,120Z" fill="url(#petal)" stroke="#F4AE0C" stroke-width="3"/>
+<path d="M224,118 L205,106 222,103 208,84 229,91 224,65 241,82 244,56 254,79 265,54 269,81 288,65 283,90 306,80 291,102 309,104 288,118 Q256,130 224,118Z" fill="#FFDA3A"/>
+</g>
+<g id="flower-centre" transform="translate(0 -8)">
+<path d="M228,117 Q230,105 236,102 L241,108 245,94 251,104 257,90 262,104 269,94 271,108 277,101 Q282,106 284,117 Q256,128 228,117Z" fill="url(#centre)"/>
+</g>
+</svg>

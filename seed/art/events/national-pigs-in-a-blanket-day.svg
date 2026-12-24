@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="dg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFEBB4"/><stop offset=".45" stop-color="#FACB70"/><stop offset=".8" stop-color="#ECAA48"/><stop offset="1" stop-color="#C47E30"/>
+  </linearGradient>
+  <linearGradient id="sg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EE9474"/><stop offset=".5" stop-color="#D45C40"/><stop offset="1" stop-color="#AC3E2A"/>
+  </linearGradient>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2=".4">
+    <stop offset="0" stop-color="#F4F1EA"/><stop offset=".55" stop-color="#D9D5D0"/><stop offset="1" stop-color="#9C9AA2"/>
+  </linearGradient>
+  <radialGradient id="mg" cx=".35" cy=".35" r=".75">
+    <stop offset="0" stop-color="#FFDB45"/><stop offset=".65" stop-color="#F2BE1A"/><stop offset="1" stop-color="#D29600"/>
+  </radialGradient>
+  <clipPath id="dc"><path d="M-104-68Q-90-86-68-79Q-42-96-14-84Q14-96 42-81Q76-89 104-67C118-42 118 42 104 67Q94 80 76 75Q52 93 22 83Q-4 94-32 81Q-70 88-104 67C-118 42-118-42-104-68Z"/></clipPath>
+</defs>
+
+<g id="shadow">
+  <!-- soft contact shade only, where the rear piece rests against the bowl -->
+  <ellipse cx="170" cy="200" rx="75" ry="22" fill="#77727c" opacity=".25" transform="rotate(-20 170 200)"/>
+</g>
+
+<g id="bowl">
+  <path d="M22 125C24 205 70 244 135 244S246 205 248 125Z" fill="url(#bg)"/>
+  <ellipse cx="135" cy="125" rx="113" ry="66" fill="#F4F1EA"/>
+  <path d="M22 125a113 66 0 1 0 226 0a113 66 0 1 0-226 0ZM40 125a95 51 0 1 1 190 0a95 51 0 1 1-190 0Z" fill="#B9B5B5" fill-rule="evenodd"/>
+  <path d="M28 124C32 87 79 63 135 63S238 87 242 124C228 93 187 75 135 75S42 93 28 124Z" fill="#A5A2A9"/>
+</g>
+
+<g id="mustard">
+  <ellipse cx="135" cy="126" rx="95" ry="50" fill="url(#mg)"/>
+  <path d="M76 120C86 100 108 92 134 92" fill="none" stroke="#FFEC80" stroke-width="16" stroke-linecap="round"/>
+</g>
+
+<g id="sausage-back">
+  <g transform="translate(308 217) rotate(-20)">
+    <rect x="-170" y="-59" width="340" height="118" rx="59" fill="url(#sg)"/>
+    <ellipse cx="-112" cy="0" rx="18" ry="62" fill="#8A2C1D" opacity=".5"/>
+    <ellipse cx="114" cy="0" rx="16" ry="59" fill="#8A2C1D" opacity=".5"/>
+  </g>
+</g>
+
+<g id="dough-back">
+  <g transform="translate(308 217) rotate(-20)">
+    <path d="M-104-68Q-90-86-68-79Q-42-96-14-84Q14-96 42-81Q76-89 104-67C118-42 118 42 104 67Q94 80 76 75Q52 93 22 83Q-4 94-32 81Q-70 88-104 67C-118 42-118-42-104-68Z" fill="url(#dg)"/>
+  </g>
+</g>
+
+<g id="dough-back-folds">
+  <g transform="translate(308 217) rotate(-20)">
+    <g clip-path="url(#dc)" fill="none" stroke-linecap="round">
+      <path d="M-54-78C-16-48-4 20-18 74M0-82C38-48 50 20 36 76M56-76C88-48 98 16 86 66" stroke="#FFE7AE" stroke-width="11" opacity=".7"/>
+      <path d="M-68-84C-30-52-16 24-32 86M-14-89C24-52 38 24 22 88M42-86C76-52 90 20 76 80" stroke="#B9742B" stroke-width="14"/>
+    </g>
+  </g>
+</g>
+
+<g id="sausage-front">
+  <g transform="translate(300 362) rotate(-20)">
+    <!-- front piece casts shade on the rear one -->
+    <path d="M-112-60C-70-104 72-104 116-62L112-30H-110Z" fill="#7A3E0C" opacity=".65"/>
+    <rect x="-170" y="-59" width="340" height="118" rx="59" fill="url(#sg)"/>
+    <ellipse cx="-112" cy="0" rx="18" ry="62" fill="#8A2C1D" opacity=".5"/>
+    <ellipse cx="114" cy="0" rx="16" ry="59" fill="#8A2C1D" opacity=".5"/>
+  </g>
+</g>
+
+<g id="dough-front">
+  <g transform="translate(300 362) rotate(-20)">
+    <path d="M-104-68Q-90-86-68-79Q-42-96-14-84Q14-96 42-81Q76-89 104-67C118-42 118 42 104 67Q94 80 76 75Q52 93 22 83Q-4 94-32 81Q-70 88-104 67C-118 42-118-42-104-68Z" fill="url(#dg)"/>
+  </g>
+</g>
+
+<g id="dough-front-folds">
+  <g transform="translate(300 362) rotate(-20)">
+    <g clip-path="url(#dc)" fill="none" stroke-linecap="round">
+      <path d="M-54-78C-16-48-4 20-18 74M0-82C38-48 50 20 36 76M56-76C88-48 98 16 86 66" stroke="#FFE7AE" stroke-width="11" opacity=".7"/>
+      <path d="M-68-84C-30-52-16 24-32 86M-14-89C24-52 38 24 22 88M42-86C76-52 90 20 76 80" stroke="#B9742B" stroke-width="14"/>
+    </g>
+  </g>
+</g>
+
+<g id="highlights" fill="none" stroke-linecap="round">
+  <g transform="translate(308 217) rotate(-20)">
+    <path d="M-154-22Q-148-42-126-44M128-43Q140-43 148-36" stroke="#FFC0A4" stroke-width="13"/>
+  </g>
+  <g transform="translate(300 362) rotate(-20)">
+    <path d="M-154-22Q-148-42-126-44M128-43Q140-43 148-36" stroke="#FFC0A4" stroke-width="13"/>
+    <path d="M-90-55Q-78-64-62-66M-32-70Q-20-73-8-71M25-70Q37-70 48-66" stroke="#FFF4D2" stroke-width="12"/>
+  </g>
+</g>
+</svg>

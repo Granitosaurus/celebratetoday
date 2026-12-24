@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDB468"/><stop offset=".3" stop-color="#E5A655"/><stop offset="1" stop-color="#C98538"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B87333" stop-opacity="0"/><stop offset="1" stop-color="#B87333" stop-opacity=".75"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4E4EE"/><stop offset="1" stop-color="#82B8CC"/></linearGradient>
+<linearGradient id="crumbL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8DC82"/><stop offset="1" stop-color="#EFCB66"/></linearGradient>
+<linearGradient id="crumbR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0AE"/><stop offset="1" stop-color="#FBE28C"/></linearGradient>
+<linearGradient id="glaze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF5"/><stop offset="1" stop-color="#EBE3DA"/></linearGradient>
+<radialGradient id="berry" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FF6A5C"/><stop offset=".55" stop-color="#E23B3B"/><stop offset="1" stop-color="#B51F2C"/></radialGradient>
+</defs>
+<g id="plate">
+<path d="M22 377 A234 72 0 0 0 490 377 L490 393 A234 72 0 0 1 22 393 Z" fill="#5E97AE"/>
+<ellipse cx="256" cy="377" rx="234" ry="72" fill="url(#plate)"/>
+<ellipse cx="256" cy="376" rx="207" ry="61" fill="#B2DAE7"/>
+</g>
+<g id="cake-side">
+<path d="M61 164 L80 362 C83 389 130 408 190 414 L182.9 217.8 C110 209 61 188 61 164 Z" fill="url(#side)"/>
+<path d="M444.4 179 Q450 172 451 164 L432 362 Q431 370 426 376 Z" fill="#B87333"/>
+</g>
+<g id="cake-side-shade">
+<path d="M70.5 263 L80 362 C83 389 130 408 190 414 L187 320 C130 312 80 290 70.5 263 Z" fill="url(#shade)"/>
+</g>
+<g id="cake-top">
+<path d="M182.9 217.8 A195 58 0 1 1 444.4 179 L296.6 167.9 A42 15 0 1 0 240.3 177.9 Z" fill="#D9984A"/>
+</g>
+<g id="center-hole">
+<path d="M214 164 C214 144 298 144 298 164 L296.6 366 Q270 378 240.3 376 L240.3 178 C224 176 214 171 214 164 Z" fill="#D29248"/>
+<ellipse cx="256" cy="164" rx="42" ry="16" fill="#94551F"/>
+<path d="M217 169 C228 154 284 154 295 169 C280 184 232 184 217 169 Z" fill="#B87333"/>
+</g>
+<g id="cut-faces">
+<path d="M240.3 177.9 L182.9 217.8 L190 414 L240.3 376 Z" fill="url(#crumbL)"/>
+<path d="M296.6 167.9 L444.4 179 L426 376 L296.6 366 Z" fill="url(#crumbR)"/>
+<path d="M240.3 182 L188 219 L195 408" fill="none" stroke="#D9984A" stroke-width="12" stroke-linejoin="round"/>
+<path d="M297 173 L438 184 L421 372 L297 362" fill="none" stroke="#D9984A" stroke-width="12" stroke-linejoin="round"/>
+</g>
+<g id="crumb-holes" fill="#D29F2E" stroke="#D29F2E" stroke-width="3" stroke-linejoin="round">
+<path d="M211 236 q9 -8 14 1 q1 10 -9 11 q-10 -2 -5 -12Z"/>
+<path d="M219 290 q8 -2 8 8 q-4 11 -11 5 q-4 -9 3 -13Z"/>
+<path d="M206 346 q11 -5 13 5 q-3 9 -12 7 q-7 -5 -1 -12Z"/>
+<path d="M317 204 q12 -9 21 0 q0 11 -12 10 q-13 0 -9 -10Z"/>
+<path d="M383 214 q10 -5 14 4 q-1 11 -10 9 q-10 -4 -4 -13Z"/>
+<path d="M353 245 q9 -6 17 2 q3 9 -8 10 q-13 -1 -9 -12Z"/>
+<path d="M311 271 q8 -9 14 1 q2 14 -8 14 q-11 -3 -6 -15Z"/>
+<path d="M392 276 q13 -5 18 4 q-4 10 -15 7 q-9 -4 -3 -11Z"/>
+<path d="M346 304 q13 -8 19 3 q-1 12 -13 10 q-11 -3 -6 -13Z"/>
+<path d="M317 337 q11 -6 15 3 q-1 10 -11 9 q-9 -2 -4 -12Z"/>
+<path d="M383 338 q9 -7 15 1 q0 12 -10 11 q-9 -2 -5 -12Z"/>
+</g>
+<g id="glaze">
+<path d="M182.9 214 C110 208 65 188 65 163 C65 133 150 110 256 110 C362 110 447 133 447 163 Q447 173 444.4 179 L296.6 167.9 A42 15 0 1 0 240.3 177.9 Z" fill="url(#glaze)"/>
+</g>
+<g id="glaze-drips">
+<path d="M65 160 C70 185 110 204 184 210 L183 222 L180 225 L180 250 C180 264 160 264 160 250 L160 232 C160 222 151 222 150 232 L150 270 C150 288 124 288 124 270 L124 224 C124 212 114 210 112 220 L112 238 C112 253 91 253 91 238 L91 208 C91 198 85 196 82 202 L82 210 C82 222 65 222 65 208 Z" fill="#FFF8EC" stroke="#E3D3BC" stroke-width="3"/>
+</g>
+<g id="strawberries" fill="url(#berry)">
+<path d="M135 100 C155 79 201 84 201 113 C201 139 178 158 166 162 C151 158 128 132 135 100 Z"/>
+<path d="M307 100 C327 79 374 82 377 111 C378 135 358 156 345 161 C329 158 305 134 307 100 Z"/>
+<path d="M90 147 C108 126 157 128 160 157 C161 181 142 200 130 206 C112 203 88 180 90 147 Z"/>
+</g>
+<g id="strawberry-leaves" fill="#3F8F3A">
+<path d="M169 99 L133 96 L153 86 L152 71 L169 82 L188 72 L185 88 L205 98 Z"/>
+<path d="M342 98 L306 95 L326 85 L325 70 L342 81 L361 71 L358 87 L378 97 Z"/>
+<path d="M126 144 L90 141 L110 131 L109 116 L126 127 L145 117 L142 133 L162 143 Z"/>
+</g>
+</svg>

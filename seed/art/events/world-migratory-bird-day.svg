@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gSun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE3A0"/><stop offset="1" stop-color="#FFC052"/></linearGradient>
+<linearGradient id="gBody" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#D9A575"/><stop offset="1" stop-color="#BF875A"/></linearGradient>
+<linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A67A57"/><stop offset="1" stop-color="#835E42"/></linearGradient>
+<linearGradient id="gDark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3D35"/><stop offset="1" stop-color="#2C2420"/></linearGradient>
+<linearGradient id="gBlack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34363D"/><stop offset=".6" stop-color="#1F2024"/></linearGradient>
+<linearGradient id="gWhite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#F1ECE0"/><stop offset="1" stop-color="#B9B3AC"/></linearGradient>
+
+<g id="s-far">
+<path fill="#8A6A52" d="M338 250C336 210 332 170 310 137C338 132 372 164 385 199C393 221 390 240 381 255Z"/>
+<path fill="#3A302A" d="M349 171C338 148 322 130 296 108C332 108 364 138 377 178Q362 168 349 171Z"/>
+</g>
+<g id="s-tail">
+<path fill="url(#gDark)" d="M256 245C236 249 216 251 198 254Q191 267 201 281C220 283 238 281 256 278Z"/>
+</g>
+<path id="s-bodyshape" d="M394 269C394 291 370 306 332 306C288 306 254 289 228 274Q222 263 230 255C260 246 296 233 340 233C373 233 394 248 394 269Z"/>
+<g id="s-body"><use href="#s-bodyshape" fill="url(#gBody)"/></g>
+<g id="s-belly">
+<path fill="url(#gWhite)" d="M230 254Q222 263 228 274C254 289 288 306 332 306C347 306 360 304 370 299C340 289 310 286 292 278C274 269 268 258 268 244Q248 248 230 254Z"/>
+</g>
+<g id="s-neck">
+<path fill="url(#gBlack)" d="M365 238C389 241 415 237 439 233C449 225 475 227 483 243C488 258 477 270 461 270C449 271 439 266 429 266C411 270 397 277 383 290C387 269 380 250 365 238Z"/>
+</g>
+<g id="s-cheek">
+<path fill="#FBF8F0" d="M440 269C443 257 434 248 437 238Q440 230 451 231C455 242 466 249 469 260Q468 270 458 271Q449 272 440 269Z"/>
+</g>
+<g id="s-bill">
+<path fill="#1F2024" d="M478 240Q491 245 501 255Q503 260 497 261L477 263Z"/>
+<path fill="none" stroke="#666973" stroke-width="2.5" stroke-linecap="round" d="M479 254L497 257"/>
+</g>
+<g id="s-eye">
+<circle cx="468" cy="243" r="5.5" fill="#08080A"/><circle cx="466.5" cy="241.5" r="2.4" fill="#fff"/>
+</g>
+<g id="s-wing">
+<path fill="url(#gWing)" d="M358 258C355 214 335 169 292 137L259 178C273 193 274 207 273 214Q286 214 285 229Q298 231 296 245Q305 266 328 273C345 274 357 268 358 258Z"/>
+<path fill="url(#gDark)" d="M309 152C285 126 258 109 217 102Q211 112 232 122Q212 122 214 133Q220 142 242 145Q228 149 234 158Q244 167 265 164C279 153 295 149 309 152Z"/>
+<path fill="none" stroke="#F0D2A8" stroke-width="7" stroke-linecap="round" d="M349 230C343 204 330 181 309 162"/>
+</g>
+</defs>
+
+<g id="sun-disc"><circle cx="262" cy="262" r="171" fill="url(#gSun)"/></g>
+<g id="follower-top" transform="translate(-96 -33) scale(.6)">
+<use href="#s-far"/><use href="#s-tail"/><use href="#s-body"/><use href="#s-belly"/><use href="#s-neck"/><use href="#s-cheek"/><use href="#s-bill"/><use href="#s-eye"/><use href="#s-wing"/>
+</g>
+<g id="follower-bottom" transform="translate(-96 300) scale(.6)">
+<use href="#s-far"/><use href="#s-tail"/><use href="#s-body"/><use href="#s-belly"/><use href="#s-neck"/><use href="#s-cheek"/><use href="#s-bill"/><use href="#s-eye"/><use href="#s-wing"/>
+</g>
+<g id="leader-far-wing" transform="translate(-10 28)"><use href="#s-far"/></g>
+<g id="leader-tail" transform="translate(-10 28)"><use href="#s-tail"/></g>
+<g id="leader-body" transform="translate(-10 28)"><use href="#s-body"/></g>
+<g id="leader-belly" transform="translate(-10 28)"><use href="#s-belly"/></g>
+<g id="leader-neck-head" transform="translate(-10 28)"><use href="#s-neck"/></g>
+<g id="leader-cheek-patch" transform="translate(-10 28)"><use href="#s-cheek"/></g>
+<g id="leader-bill" transform="translate(-10 28)"><use href="#s-bill"/></g>
+<g id="leader-eye" transform="translate(-10 28)"><use href="#s-eye"/></g>
+<g id="leader-near-wing" transform="translate(-10 28)"><use href="#s-wing"/></g>
+</svg>

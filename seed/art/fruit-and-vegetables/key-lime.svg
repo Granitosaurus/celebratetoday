@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="r" cx="0.33" cy="0.3" r="0.8"><stop offset="0" stop-color="#DDF25C"/><stop offset="0.6" stop-color="#C2DF3E"/><stop offset="1" stop-color="#A5C830"/></radialGradient>
+<radialGradient id="b"><stop offset="0" stop-color="#FFF266"/><stop offset="0.55" stop-color="#F4EC58" stop-opacity="0.85"/><stop offset="1" stop-color="#E8E655" stop-opacity="0"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC456"/><stop offset="1" stop-color="#439438"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#92B82C"/><stop offset="1" stop-color="#66901C"/></linearGradient>
+<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="120"><stop offset="0" stop-color="#E8F69A"/><stop offset="1" stop-color="#CBE658"/></radialGradient>
+<path id="s" d="M-4.5 -30L-31 -113Q0 -125 31 -113L4.5 -30Z" fill="url(#f)" stroke="url(#f)" stroke-width="3" stroke-linejoin="round"/>
+<path id="p" d="M0 -46C5 -58 15 -63 15 -76A15 15 0 0 0 -15 -76C-15 -63 -5 -58 0 -46Z"/>
+</defs>
+<g id="leaf"><path d="M188 108C213 29 306 6 383 37C350 119 257 153 188 108Z" fill="url(#l)"/><path d="M196 105Q270 84 350 50" fill="none" stroke="#C4EC9C" stroke-width="12" stroke-linecap="round"/></g>
+<g id="stem"><path d="M173 120Q171 93 188 78L207 90Q195 103 197 120Z" fill="#7C8C2C"/></g>
+<g id="whole-fruit"><path d="M184 108C272 108 336 184 336 275C336 355 285 421 212 434Q204 448 189 443Q180 440 174 434C93 423 32 358 32 274C32 182 96 108 184 108Z" fill="url(#r)"/></g>
+<g id="whole-shade"><path d="M34 292C43 368 98 422 174 434Q180 440 189 443Q204 448 212 434C243 429 272 414 294 393C216 434 87 418 34 292Z" fill="#96B932"/><ellipse cx="185" cy="120" rx="27" ry="8" fill="#96B932"/></g>
+<g id="yellow-blush"><ellipse cx="108" cy="300" rx="78" ry="108" fill="url(#b)"/></g>
+<g id="whole-highlight"><ellipse cx="116" cy="188" rx="40" ry="22" transform="rotate(-40 116 188)" fill="#F8FCCB" opacity="0.9"/></g>
+<g id="half-rind"><circle cx="355" cy="353" r="138" fill="url(#h)"/></g>
+<g id="half-pith"><circle cx="355" cy="353" r="125" fill="#F6F9DA"/></g>
+<g id="half-segments" transform="translate(355 353)">
+<use href="#s" transform="rotate(8)"/><use href="#s" transform="rotate(44)"/><use href="#s" transform="rotate(80)"/><use href="#s" transform="rotate(116)"/><use href="#s" transform="rotate(152)"/><use href="#s" transform="rotate(188)"/><use href="#s" transform="rotate(224)"/><use href="#s" transform="rotate(260)"/><use href="#s" transform="rotate(296)"/><use href="#s" transform="rotate(332)"/>
+</g>
+<g id="half-seeds" transform="translate(355 353)" fill="#F1E3AC" stroke="#8A7628" stroke-width="6">
+<use href="#p" transform="rotate(44)"/><use href="#p" transform="rotate(80)"/><use href="#p" transform="rotate(188)"/><use href="#p" transform="rotate(296)"/>
+</g>
+<g id="half-centre"><circle cx="355" cy="353" r="19" fill="#F6F9DA"/></g>
+</svg>

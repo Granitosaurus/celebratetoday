@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E6B07C"/><stop offset=".5" stop-color="#D0955F"/><stop offset="1" stop-color="#B47B4C"/></linearGradient>
+<linearGradient id="a" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#AC734A"/><stop offset="1" stop-color="#8E5A34"/></linearGradient>
+<linearGradient id="i" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8FD6D6"/><stop offset=".5" stop-color="#4FA3A5"/><stop offset="1" stop-color="#357C80"/></linearGradient>
+<radialGradient id="h" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#FFE47A"/><stop offset=".55" stop-color="#F9C22E"/><stop offset="1" stop-color="#E9AA1E"/></radialGradient>
+</defs>
+<g id="wires" fill="none" stroke="#2F3640" stroke-width="13" stroke-linecap="round">
+<path d="M18 22Q134 46 256 36Q378 46 494 22"/>
+<path d="M104 80Q66 104 18 104"/>
+<path d="M408 80Q446 104 494 104"/>
+</g>
+<g id="pole"><path d="M230 44Q230 32 256 30Q282 32 282 44V492H230Z" fill="url(#p)"/></g>
+<g id="braces" stroke="#AFBAC4" stroke-width="15" stroke-linecap="round">
+<path d="M150 134L243 214M362 134L269 214"/>
+<circle cx="256" cy="214" r="5" fill="#AFBAC4"/>
+</g>
+<g id="crossarm"><rect x="50" y="102" width="412" height="39" rx="7" fill="url(#a)"/></g>
+<g id="insulators" fill="url(#i)">
+<path id="n" d="M83 104V94H88V84Q79 80 90 73Q88 54 104 54Q120 54 118 73Q129 80 120 84V94H125V104Z"/>
+<use href="#n" x="304"/>
+<use href="#n" x="152" y="-70"/>
+</g>
+<g id="hat-strap" transform="translate(262 340) scale(.8 .93) translate(-278 -319)">
+<path d="M190 368Q192 420 218 422Q244 420 258 368" fill="none" stroke="#4A515C" stroke-width="12"/>
+</g>
+<g id="hat-shell" transform="translate(262 340) scale(.8 .93) translate(-278 -319)">
+<path d="M162 372C154 308 188 266 250 264C312 264 350 304 354 372Z" fill="url(#h)"/>
+</g>
+<g id="hat-ridge" transform="translate(262 340) scale(.8 .93) translate(-278 -319)">
+<path d="M180 298Q182 274 204 265Q226 248 262 248Q300 250 322 272Q334 282 334 298Q300 274 256 274Q212 274 180 298Z" fill="#D9981A"/>
+</g>
+<g id="hat-brim" transform="translate(262 340) scale(.8 .93) translate(-278 -319)">
+<path d="M160 344Q256 332 354 346L354 364Q256 352 160 364Z" fill="#E9AE22"/>
+<path d="M148 362Q250 354 350 362Q390 366 408 382Q416 396 398 397Q370 388 338 386Q250 382 154 388Q142 386 142 376Q142 364 148 362Z" fill="#D9981A"/>
+</g>
+<g id="hat-highlight" transform="translate(262 340) scale(.8 .93) translate(-278 -319)">
+<path d="M188 332Q194 302 222 287" fill="none" stroke="#FFF0AE" stroke-width="15" stroke-linecap="round"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="b" d="M0,0 L0,-166 C62,-158 132,-118 122,-72 C112,-36 56,-10 0,0 Z"/>
+<path id="f" d="M0,0 C20,-52 68,-92 122,-72 C112,-36 56,-10 0,0 Z"/>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="-20" y1="-160" x2="80" y2="-20"><stop offset="0" stop-color="#FF7A7C"/><stop offset="1" stop-color="#F0454C"/></linearGradient>
+<linearGradient id="yel" gradientUnits="userSpaceOnUse" x1="20" y1="-150" x2="110" y2="-40"><stop offset="0" stop-color="#FFE766"/><stop offset="1" stop-color="#FFD032"/></linearGradient>
+<linearGradient id="blu" gradientUnits="userSpaceOnUse" x1="100" y1="-90" x2="10" y2="-60"><stop offset="0" stop-color="#4C9FEA"/><stop offset="1" stop-color="#7AC0F8"/></linearGradient>
+<linearGradient id="ora" gradientUnits="userSpaceOnUse" x1="60" y1="-20" x2="30" y2="-150"><stop offset="0" stop-color="#FF9524"/><stop offset="1" stop-color="#FFAE48"/></linearGradient>
+<linearGradient id="gre" gradientUnits="userSpaceOnUse" x1="0" y1="-90" x2="120" y2="-70"><stop offset="0" stop-color="#A2EC96"/><stop offset="1" stop-color="#64D074"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DFA96E"/><stop offset="1" stop-color="#B57C45"/></linearGradient>
+<radialGradient id="pin" cx="0.35" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#F6E3B8"/></radialGradient>
+</defs>
+<g id="stick"><rect x="245" y="186" width="22" height="307" rx="11" fill="url(#wood)"/></g>
+<g id="blade-red" transform="translate(256 186)"><use href="#b" fill="url(#red)"/></g>
+<g id="blade-orange" transform="translate(256 186) rotate(216)"><use href="#b" fill="url(#ora)"/></g>
+<g id="blade-yellow" transform="translate(256 186) rotate(72)"><use href="#b" fill="url(#yel)"/></g>
+<g id="blade-green" transform="translate(256 186) rotate(288)"><use href="#b" fill="url(#gre)"/></g>
+<g id="blade-blue" transform="translate(256 186) rotate(144)"><use href="#b" fill="url(#blu)"/></g>
+<g id="blade-folds" transform="translate(256 186)">
+<use href="#f" fill="#CC2731"/>
+<use href="#f" fill="#EDA600" transform="rotate(72)"/>
+<use href="#f" fill="#2878C8" transform="rotate(144)"/>
+<use href="#f" fill="#DB6E0A" transform="rotate(216)"/>
+<use href="#f" fill="#32A04C" transform="rotate(288)"/>
+</g>
+<g id="centre-pin"><circle cx="256" cy="186" r="26" fill="#6B3D1C"/><circle cx="256" cy="186" r="20" fill="url(#pin)"/></g>
+</svg>

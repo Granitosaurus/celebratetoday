@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A6078"/><stop offset=".5" stop-color="#2B3A4A"/><stop offset="1" stop-color="#202C39"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A78"/><stop offset="1" stop-color="#EA5042"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE58A"/><stop offset="1" stop-color="#FAC444"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AFD8FF"/><stop offset="1" stop-color="#6FA6E4"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC88C"/><stop offset="1" stop-color="#CC874D"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD7A0"/><stop offset=".55" stop-color="#EBA866"/><stop offset="1" stop-color="#BC7842"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D5DEE7"/><stop offset=".5" stop-color="#9DAEC0"/><stop offset="1" stop-color="#5C7088"/></linearGradient>
+</defs>
+<g id="clock-rim"><circle cx="256" cy="212" r="192" fill="url(#rim)"/></g>
+<g id="sector-work"><path d="M256 212V52A160 160 0 0 1 394.6 292Z" fill="url(#r)"/></g>
+<g id="sector-recreation"><path d="M256 212L394.6 292A160 160 0 0 1 117.4 292Z" fill="url(#y)"/></g>
+<g id="sector-rest"><path d="M256 212L117.4 292A160 160 0 0 1 256 52Z" fill="url(#b)"/></g>
+<g id="hour-ticks" stroke="#FFF6E0" stroke-width="14" stroke-linecap="round">
+<path id="t" d="M256 64V84"/>
+<use href="#t" transform="rotate(30 256 212)"/><use href="#t" transform="rotate(60 256 212)"/><use href="#t" transform="rotate(90 256 212)"/><use href="#t" transform="rotate(120 256 212)"/><use href="#t" transform="rotate(150 256 212)"/><use href="#t" transform="rotate(180 256 212)"/><use href="#t" transform="rotate(210 256 212)"/><use href="#t" transform="rotate(240 256 212)"/><use href="#t" transform="rotate(270 256 212)"/><use href="#t" transform="rotate(300 256 212)"/><use href="#t" transform="rotate(330 256 212)"/>
+</g>
+<g id="hour-hand"><path d="M256 212L188 251.3" stroke="#2B3A4A" stroke-width="26" stroke-linecap="round"/></g>
+<g id="minute-hand"><path d="M256 212V102" stroke="#2B3A4A" stroke-width="19" stroke-linecap="round"/></g>
+<g id="centre-cap"><circle cx="256" cy="212" r="25" fill="#2B3A4A"/><circle cx="256" cy="212" r="13" fill="#FFF6E0"/></g>
+<g id="chisel" transform="translate(256 392) rotate(25)">
+<path d="M-118-15H76L108-27H140V27H108L76 15H-118Z" fill="url(#s)" stroke="#FFF6E0" stroke-width="12" stroke-linejoin="round" paint-order="stroke"/>
+<path d="M122-27H140V27H122Z" fill="#61758D"/>
+<rect x="-140" y="-22" width="28" height="44" rx="9" fill="url(#s)" stroke="#FFF6E0" stroke-width="12" paint-order="stroke"/>
+</g>
+<g id="mallet-handle" transform="translate(256 392) rotate(-25)">
+<path d="M-70-15L110-17Q130-18 130 0Q130 18 110 17L-70 15Z" fill="url(#h)" stroke="#FFF6E0" stroke-width="12" paint-order="stroke"/>
+</g>
+<g id="mallet-head" transform="translate(256 392) rotate(-25)">
+<path d="M-124-55C-124-68-60-68-60-55Q-36 0-60 55Q-92 66-124 55Q-148 0-124-55Z" fill="url(#m)" stroke="#FFF6E0" stroke-width="12" paint-order="stroke"/>
+<ellipse cx="-92" cy="-55" rx="32" ry="10" fill="#FFE2B8"/>
+<path d="M-135-27Q-92-17-49-27M-135 29Q-92 39-49 29" fill="none" stroke="#8C5226" stroke-width="10"/>
+</g>
+</svg>

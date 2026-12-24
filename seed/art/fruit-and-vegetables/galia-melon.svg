@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stop-color="#FFD668"/><stop offset="0.55" stop-color="#F2BA42"/><stop offset="1" stop-color="#DC9C2C"/></radialGradient>
+<radialGradient id="shade" cx="0.38" cy="0.32" r="0.68"><stop offset="0.62" stop-color="#C08A32" stop-opacity="0"/><stop offset="1" stop-color="#B8771C" stop-opacity="0.55"/></radialGradient>
+<linearGradient id="rind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB441"/><stop offset="1" stop-color="#C48826"/></linearGradient>
+<radialGradient id="outer"><stop offset="0.7" stop-color="#C6E47E"/><stop offset="1" stop-color="#A2CE56"/></radialGradient>
+<radialGradient id="flesh"><stop offset="0.5" stop-color="#F0F8CC"/><stop offset="0.82" stop-color="#E2F1AE"/><stop offset="1" stop-color="#CBE588"/></radialGradient>
+<clipPath id="c"><ellipse cx="179" cy="206" rx="159" ry="164"/></clipPath>
+</defs>
+<g id="whole-melon"><ellipse cx="179" cy="206" rx="159" ry="164" fill="url(#skin)"/></g>
+<g id="whole-shade"><ellipse cx="179" cy="206" rx="159" ry="164" fill="url(#shade)"/></g>
+<g id="whole-netting" clip-path="url(#c)" fill="none" stroke="#FFF0BE" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M14 86Q30 70 52 72Q76 90 96 84Q108 66 128 66Q156 70 178 88Q190 72 214 70Q236 66 250 80Q272 80 300 64Q320 82 348 84"/>
+<path d="M12 118Q28 122 40 134Q60 136 82 122Q104 124 116 142Q128 126 148 124Q170 142 196 138Q214 120 236 118Q248 138 270 140Q294 140 312 126Q330 124 350 138"/>
+<path d="M14 184Q40 184 58 170Q70 190 90 190Q116 188 136 172Q146 190 168 188Q192 190 214 174Q228 192 250 192Q272 174 296 172Q322 192 350 186"/>
+<path d="M10 222Q28 222 38 236Q62 240 78 224Q88 244 108 244Q134 244 158 226Q170 242 192 242Q214 238 232 222Q250 240 276 238Q294 220 318 224Q334 238 350 240"/>
+<path d="M16 288Q40 286 60 272Q76 290 96 290Q118 290 130 274Q150 294 180 294Q198 290 216 272Q234 292 260 290Q272 274 298 276Q322 294 350 292"/>
+<path d="M14 326Q32 328 42 340Q66 340 86 324Q102 346 124 346Q148 344 162 328Q182 344 208 342Q222 322 244 324Q264 344 290 344Q318 342 350 328"/>
+<path d="M36 374Q50 382 64 384Q90 376 112 390Q140 368 170 376Q200 394 226 390Q250 366 276 390L300 372"/>
+<path d="M44 38Q56 52 52 72M140 34Q124 48 128 66M208 34Q222 52 214 70M312 34Q294 46 300 64"/>
+<path d="M52 72Q36 104 40 134M96 84Q92 104 82 122M178 88Q156 100 148 124M178 88Q180 116 196 138M250 80Q254 102 236 118M300 64Q296 100 312 126"/>
+<path d="M40 134Q58 148 58 170M116 142Q94 162 90 190M148 124Q128 146 136 172M196 138Q198 162 214 174M270 140Q250 162 250 192M312 126Q308 154 296 172"/>
+<path d="M14 184Q34 208 38 236M90 190Q76 204 78 224M136 172Q140 208 158 226M214 174Q188 210 192 242M250 192Q276 210 276 238M296 172Q300 204 318 224"/>
+<path d="M38 236Q42 260 60 272M108 244Q90 264 96 290M158 226Q152 254 130 274M192 242Q196 264 216 272M276 238Q254 262 260 290M318 224Q312 254 298 276"/>
+<path d="M16 288Q40 312 42 340M96 290Q80 302 86 324M130 274Q138 310 162 328M216 272Q194 306 208 342M260 290Q288 312 290 344"/>
+<path d="M42 340Q62 360 64 384M124 346Q102 364 112 390M162 328Q182 352 170 376M208 342Q208 372 226 390M290 344Q268 366 276 390"/>
+</g>
+<g id="stem-scar"><ellipse cx="179" cy="60" rx="21" ry="14" fill="#FFE29A"/><ellipse cx="179" cy="59" rx="16" ry="10.5" fill="#8A6426"/><ellipse cx="177" cy="57" rx="7" ry="4" fill="#B99248"/></g>
+<g id="half-rind"><circle cx="363" cy="342" r="131" fill="url(#rind)"/></g>
+<g id="half-flesh-outer"><circle cx="362" cy="341" r="119" fill="url(#outer)"/></g>
+<g id="half-flesh"><circle cx="362" cy="341" r="100" fill="url(#flesh)"/></g>
+<g id="seed-cavity"><path d="M362 287C384 284 398 300 408 312C422 330 417 349 412 362C405 385 386 388 368 395C346 399 334 385 320 375C304 359 308 342 310 328C313 306 329 301 340 292C347 288 354 288 362 287Z" fill="#D59C3C"/></g>
+<g id="seeds" fill="#FFF6D6">
+<defs><path id="s" d="M0-15C3-9 9-2 9 5C9 11 5 14 0 14S-9 11-9 5C-9-2-3-9 0-15Z"/></defs>
+<use href="#s" transform="translate(355 305) rotate(-75)"/>
+<use href="#s" transform="translate(383 310) rotate(-38)"/>
+<use href="#s" transform="translate(398 334) rotate(8)"/>
+<use href="#s" transform="translate(393 363) rotate(48)"/>
+<use href="#s" transform="translate(369 377) rotate(105)"/>
+<use href="#s" transform="translate(340 370) rotate(130)"/>
+<use href="#s" transform="translate(326 346) rotate(185)"/>
+<use href="#s" transform="translate(331 319) rotate(222)"/>
+<use href="#s" transform="translate(359 332) rotate(65)"/>
+<use href="#s" transform="translate(365 353) rotate(-118)"/>
+</g>
+<g id="highlight"><ellipse cx="103" cy="118" rx="42" ry="25" transform="rotate(-42 103 118)" fill="#FFF8DC" opacity="0.4"/><path d="M270 308Q290 264 334 249" fill="none" stroke="#FAFFE6" stroke-width="12" stroke-linecap="round" opacity="0.8"/></g>
+</svg>

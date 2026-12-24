@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#B83A50"/><stop offset="1" stop-color="#8E2439"/></linearGradient>
+<linearGradient id="fat" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#F6E0C6"/></linearGradient>
+<linearGradient id="meat" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#EA6B7A"/><stop offset="1" stop-color="#D04A60"/></linearGradient>
+<radialGradient id="hl" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs>
+<!-- outline drawn level, then tilted 15 degrees; wide end left -->
+<g id="steak-side" transform="rotate(15 256 256)">
+<path transform="translate(-9 40)" fill="url(#side)" d="M22 250C22 160 80 92 175 94C235 96 270 130 335 138C420 142 488 180 490 250C492 320 440 366 370 364C300 362 265 396 180 400C85 404 22 340 22 250Z"/>
+<path fill="url(#side)" d="M22 250L13 290L40 350L32 330ZM490 250L481 290L455 375L470 330Z"/>
+</g>
+<g id="fat-rim" transform="rotate(15 256 256)">
+<path fill="url(#fat)" d="M22 250C22 160 80 92 175 94C235 96 270 130 335 138C420 142 488 180 490 250C492 320 440 366 370 364C300 362 265 396 180 400C85 404 22 340 22 250Z"/>
+</g>
+<g id="fat-rim-shadow" transform="rotate(15 256 256)">
+<path fill="#EBCFB8" d="M22 260C27 345 90 404 180 400C265 396 300 362 370 364C440 366 488 325 490 260C478 322 432 353 370 351C298 349 262 383 180 386C100 388 38 340 22 260Z"/>
+</g>
+<g id="meat-face" transform="rotate(15 256 256)">
+<path fill="url(#meat)" d="M48 250C48 175 98 126 175 126C232 127 268 154 334 162C412 167 466 196 468 251C469 310 428 343 370 341C298 340 262 373 180 376C100 378 48 327 48 250Z"/>
+</g>
+<g id="meat-patches" transform="rotate(15 256 256)" fill="#C23F55">
+<path d="M80 290C100 270 135 290 150 320C160 350 130 360 105 345C85 330 72 305 80 290Z"/>
+<path d="M175 160C205 145 245 165 240 190C230 212 190 200 175 185Z"/>
+<path d="M220 300C250 280 290 300 280 330C260 355 220 345 220 300Z"/>
+<path d="M370 230C400 215 445 230 440 265C430 295 385 285 370 260Z"/>
+<path d="M95 185C110 165 140 170 135 195C120 220 90 215 95 185Z"/>
+</g>
+<!-- curved seam splits the cap (upper right end) from the eye -->
+<g id="fat-seam" transform="rotate(15 256 256)">
+<path fill="#FFF3E2" d="M300 154C292 190 310 220 342 244C378 272 382 305 362 345L384 343C408 300 398 260 360 228C330 204 318 186 326 160Z"/>
+</g>
+<g id="marbling-large" transform="rotate(15 256 256)" fill="none" stroke="#FCE9E4" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 228C78 222 86 246 112 244S142 268 170 262S198 290 228 282 M112 134C112 158 144 158 150 182S184 200 182 224S208 240 210 254 M70 326C94 310 108 338 134 326S168 328 178 352 M224 136C212 162 244 170 240 196S262 232 292 226S316 244 322 252 M204 370C204 342 236 346 248 322S284 310 294 290S324 294 344 306 M346 176C356 200 382 184 396 206S428 204 456 232 M382 286C404 278 406 306 426 306S440 316 448 314"/>
+</g>
+<g id="marbling-fine" transform="rotate(15 256 256)" fill="none" stroke="#FCE9E4" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 244C104 264 86 256 72 278M142 260C134 278 144 288 132 300M112 244C118 220 100 214 98 196M150 182C130 188 122 172 92 188M150 182C170 176 164 156 182 144M182 224C160 222 154 236 136 222M184 216C204 208 198 188 222 184M170 262C188 250 184 238 196 228M228 282C248 280 246 260 270 260S288 270 304 262M228 282C222 300 236 306 226 320M134 326C128 346 110 346 108 362M134 326C146 308 136 300 150 290M178 352C196 346 196 328 214 320M240 196C256 190 252 176 272 172S286 156 284 150M262 228C254 246 266 252 256 262M248 322C266 328 264 344 282 348M294 290C290 272 308 272 310 258M300 344C312 326 332 342 350 324M396 206C384 220 402 232 396 250S410 264 402 274M400 248C420 240 424 260 450 256M396 206C412 196 406 188 418 182M426 306C416 318 420 326 404 332"/>
+</g>
+<g id="highlight" transform="rotate(15 256 256)">
+<ellipse cx="135" cy="165" rx="95" ry="55" transform="rotate(-25 135 165)" fill="url(#hl)"/>
+</g>
+</svg>
