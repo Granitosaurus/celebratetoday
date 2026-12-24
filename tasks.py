@@ -12,6 +12,7 @@ import hashlib
 import os
 import re
 import shlex
+import time
 from pathlib import Path
 
 import httpx
@@ -91,6 +92,24 @@ def _build_and_restart(c) -> None:
     c.run(f"systemctl --user restart {COMPOSE_UNIT}")
     c.run("podman image prune -f")
     print(f"deployed {_checkout_version(c)}")
+    _load_seeds(c)
+
+
+def _load_seeds(c) -> None:
+    """Load the calendars and translations the new image ships (`ct load-seeds`), once the app
+    answers: it may still be migrating the database. The new version is live by then, so a
+    failure doesn't undo the deploy; it fails the unit, and is retried by hand or by the next
+    release (the timer sees this version running and won't)."""
+    answers = "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/robots.txt', timeout=3)"
+    probe = f'podman exec {APP_CONTAINER} python -c "{answers}"'
+    for _ in range(30):
+        if c.run(probe, hide=True, warn=True).ok:
+            break
+        time.sleep(2)
+    else:
+        raise SystemExit("the app doesn't answer -- seeds not loaded")
+    if not c.run(f"podman exec {APP_CONTAINER} ct load-seeds", warn=True).ok:
+        raise SystemExit(f"seeds not loaded; retry: podman exec {APP_CONTAINER} ct load-seeds")
 
 
 APP_CONTAINER = "celebratetoday_app_1"

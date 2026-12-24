@@ -10,6 +10,9 @@ Two outputs per emoji, named by codepoint (`1F514.webp`):
   flat/   the plain Noto glyph, small, for places too small to hold a dot screen (chips, the
           calendar grid). Same artwork on every device, unlike the visitor's emoji font.
 
+With --cache DIR finished prints are kept there under a hash of everything that shapes them (the
+artwork, this code, the library versions), so the next image build only prints what changed.
+
 Runs at image build time (Dockerfile `emoji` stage) and locally:
   uv run --group press python scripts/press_emoji.py --font "$NOTO_EMOJI" --out build/emoji
 """
@@ -17,12 +20,16 @@ Runs at image build time (Dockerfile `emoji` stage) and locally:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
+import shutil
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import numpy as np
+import PIL
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -122,18 +129,61 @@ def press(g: Image.Image, n: int) -> Image.Image:
     return im.filter(ImageFilter.GaussianBlur(n / 1400))  # ink spreads into newsprint a little
 
 
-def work(args: tuple[str, int, str, int, int]) -> str | None:
-    font_path, cp, out, size, flat_size = args
-    font = ImageFont.truetype(font_path, NOTO_PX)
-    g = glyph(font, cp)
+def digest(*parts: str | bytes) -> str:
+    h = hashlib.sha256()
+    for part in parts:
+        raw = part.encode() if isinstance(part, str) else part
+        h.update(len(raw).to_bytes(8) + raw)
+    return h.hexdigest()
+
+
+def recipe(*extra: str | bytes) -> str:
+    """What shapes a print apart from its artwork: this code, the libraries, and `extra`."""
+    return digest(Path(__file__).read_bytes(), PIL.__version__, np.__version__, *extra)
+
+
+def cache_get(cache: Path | None, key: str, press_to: Path, flat_to: Path) -> bool:
+    """Copy a finished pair of prints out of the cache; False when it isn't there."""
+    if not cache:
+        return False
+    pair = [(cache / f"{key}.press.webp", press_to), (cache / f"{key}.flat.webp", flat_to)]
+    if not all(kept.exists() for kept, _ in pair):
+        return False
+    for kept, to in pair:
+        shutil.copyfile(kept, to)
+    return True
+
+
+def cache_put(cache: Path | None, key: str, press_from: Path, flat_from: Path) -> None:
+    if not cache:
+        return
+    for kind, made in (("press", press_from), ("flat", flat_from)):
+        tmp = cache / f"{key}.{kind}.{os.getpid()}.tmp"
+        shutil.copyfile(made, tmp)
+        tmp.replace(cache / f"{key}.{kind}.webp")  # whole or not at all, if a build is stopped
+
+
+def cache_prune(cache: Path | None, keys: set[str]) -> None:
+    """Forget prints this run had no use for, so the cache stays the size of the set."""
+    for f in cache.iterdir() if cache else ():
+        if f.name.split(".")[0] not in keys:
+            f.unlink(missing_ok=True)
+
+
+def work(args: tuple[str, int, str, int, int, Path | None, str]) -> tuple[bool, bool]:
+    """Print one emoji. (the font has it, it was printed now rather than taken from the cache)"""
+    font_path, cp, out, size, flat_size, cache, key = args
+    name = f"{cp:04X}.webp"
+    press_to, flat_to = Path(out) / "press" / name, Path(out) / "flat" / name
+    if cache_get(cache, key, press_to, flat_to):
+        return True, False
+    g = glyph(ImageFont.truetype(font_path, NOTO_PX), cp)
     if g is None:
-        return f"{cp:04X}"
-    name = f"{cp:04X}"
-    press(g, size).save(Path(out) / "press" / f"{name}.webp", "WEBP", quality=72, method=6)
-    g.resize((flat_size, flat_size), Image.LANCZOS).save(
-        Path(out) / "flat" / f"{name}.webp", "WEBP", lossless=True, method=6
-    )
-    return None
+        return False, False
+    press(g, size).save(press_to, "WEBP", quality=72, method=6)
+    g.resize((flat_size, flat_size), Image.LANCZOS).save(flat_to, "WEBP", lossless=True, method=6)
+    cache_put(cache, key, press_to, flat_to)
+    return True, True
 
 
 def main() -> int:
@@ -143,14 +193,27 @@ def main() -> int:
     ap.add_argument("--size", type=int, default=480, help="press photo edge, px")
     ap.add_argument("--flat-size", type=int, default=72, help="flat glyph edge, px")
     ap.add_argument("--only", help="comma-separated emoji to render (for trying things out)")
+    ap.add_argument("--cache", type=Path, help="keep finished prints here for the next run")
     args = ap.parse_args()
+    if args.cache:
+        args.cache.mkdir(parents=True, exist_ok=True)
     for sub in ("press", "flat"):
         (args.out / sub).mkdir(parents=True, exist_ok=True)
     cps = [ord(c) for c in args.only.split(",")] if args.only else codepoints()
-    jobs = [(args.font, cp, str(args.out), args.size, args.flat_size) for cp in cps]
+    made_by = recipe(Path(args.font).read_bytes(), f"{args.size} {args.flat_size}")
+    keys = [digest(made_by, f"{cp:04X}") for cp in cps]
+    jobs = [
+        (args.font, cp, str(args.out), args.size, args.flat_size, args.cache, key)
+        for cp, key in zip(cps, keys, strict=True)
+    ]
     with ProcessPoolExecutor() as pool:
-        missing = [m for m in pool.map(work, jobs, chunksize=8) if m]
-    print(f"printed {len(cps) - len(missing)} of {len(cps)} emoji into {args.out}")
+        done = list(pool.map(work, jobs, chunksize=8))
+    if not args.only:
+        cache_prune(args.cache, set(keys))
+    missing = [f"{cp:04X}" for cp, (found, _) in zip(cps, done, strict=True) if not found]
+    new = sum(printed for _, printed in done)
+    kept = len(cps) - len(missing) - new
+    print(f"printed {new} of {len(cps)} emoji into {args.out} ({kept} from the cache)")
     if missing:
         print("no colour glyph for: " + " ".join(missing), file=sys.stderr)
     return 0
