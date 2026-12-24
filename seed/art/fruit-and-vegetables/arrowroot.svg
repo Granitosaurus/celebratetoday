@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="48">
+<stop offset="0" stop-color="#FFF1C8"/><stop offset=".5" stop-color="#FCE6AE"/><stop offset="1" stop-color="#EDCA7E"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset=".3" stop-color="#FFFBEF"/><stop offset="1" stop-color="#EDE8DC"/></linearGradient>
+<linearGradient id="pow" x1="0" y1="0" x2="1" y2=".8"><stop offset="0" stop-color="#E4E9F1"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D9DEE6"/></linearGradient>
+<clipPath id="cw"><path id="w" d="M0 5C55-8 130-37 220-43C290-49 370-51 432-43C480-36 502-20 500 1C498 25 470 41 420 45C350 53 260 45 180 31C110 21 50 17 0 5Z"/></clipPath>
+<clipPath id="cc"><path id="c" d="M0-46C70-50 150-50 185-44C220-37 234-20 233 1C232 26 213 43 175 46C115 51 55 48 0 46Z"/></clipPath>
+</defs>
+<g id="shadow"/>
+<g id="rhizome-whole" transform="translate(30 364) rotate(-36)"><use href="#w" fill="url(#skin)"/></g>
+<g id="rhizome-shading" transform="translate(30 364) rotate(-36)"><g clip-path="url(#cw)"><path d="M0 5C80 8 150 14 250 23C360 33 450 30 500 2L510 60L0 60Z" fill="#E0B666" opacity=".6"/></g></g>
+<g id="scale-rings" transform="translate(30 364) rotate(-36)"><g clip-path="url(#cw)" fill="none" stroke="#B48A4E" stroke-width="12" stroke-linecap="round">
+<path d="M108-32Q90-2 108 26M150-41Q128-3 150 35M193-46Q169-3 193 40M237-49Q212-2 237 46M282-52Q256-1 282 51M327-53Q301 0 327 54M372-54Q346-1 372 53M417-50Q393-1 417 50M459-44Q442-1 459 43"/></g></g>
+<g id="papery-scales" transform="translate(30 364) rotate(-36)" fill="#D2A963">
+<path d="M372-50C350-46 332-30 302-19C334-16 352-4 364 8Q351-20 372-50Z"/>
+<path d="M327 0C308 8 290 24 258 32C290 33 306 42 320 50Q308 26 327 0Z"/>
+<path d="M237-47C218-42 200-28 172-19C202-16 218-6 230 5Q217-22 237-47Z"/>
+</g>
+<g id="cut-piece" transform="translate(158 420) rotate(-32)"><use href="#c" fill="url(#skin)"/><g clip-path="url(#cc)"><path d="M0 24C80 30 170 30 236 4L240 60L0 60Z" fill="#E0B666" opacity=".6"/></g></g>
+<g id="cut-piece-rings" transform="translate(158 420) rotate(-32)"><g clip-path="url(#cc)" fill="none" stroke="#B48A4E" stroke-width="12">
+<path d="M70-53Q47 0 70 53M113-53Q89 0 113 53M156-52Q133 0 156 52M198-46Q180 0 198 46"/></g></g>
+<g id="cut-face" transform="translate(158 420) rotate(-32)"><ellipse rx="34" ry="47" fill="#E3BC70"/><ellipse cx="-1" rx="25" ry="37" fill="url(#face)"/></g>
+<g id="powder-mound" transform="translate(59 72) scale(.85)"><path d="M304 455C326 450 346 418 366 390C383 366 404 362 422 382C446 410 460 445 486 455C500 463 488 474 458 476C420 481 364 481 326 476C300 473 288 462 304 455Z" fill="url(#pow)"/></g>
+<g id="powder-shading" transform="translate(59 72) scale(.85)"><path d="M402 369C412 369 418 376 424 384C446 411 460 445 486 455C500 463 488 474 458 476C430 480 400 480 376 479C420 462 428 420 402 369Z" fill="#B9C3D3"/><path d="M296 463C310 474 350 479 396 479C440 479 482 475 492 464C494 484 446 490 396 490C340 490 298 484 296 463Z" fill="#AEB9CA"/></g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="g" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#DCF2B4"/><stop offset="1" stop-color="#BDE08A"/></radialGradient>
+  <linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D29256"/><stop offset="1" stop-color="#B8773F"/></linearGradient>
+  <radialGradient id="c" gradientUnits="userSpaceOnUse" cx="190" cy="85" r="250"><stop offset="0" stop-color="#8BE465"/><stop offset="0.6" stop-color="#62CC55"/><stop offset="1" stop-color="#45B04A"/></radialGradient>
+  <linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9F8B4"/><stop offset="1" stop-color="#B4EC8C"/></linearGradient>
+  <path id="p" d="M-33 0C-33-12-27-16-16-14Q-14 0-16 14C-27 16-33 12-33 0ZM-5-14C7-19 34-21 34 0C34 21 7 19-5 14Q-2 0-5-14Z"/>
+</defs>
+<g id="grass">
+  <ellipse cx="256" cy="387" rx="142" ry="43" fill="url(#g)"/>
+</g>
+<g id="footprints-back" fill="#F26A22">
+  <use href="#p" transform="translate(65 358) rotate(-36) scale(.8)"/>
+  <use href="#p" transform="translate(134 312) rotate(-12) scale(.72)"/>
+  <use href="#p" transform="translate(378 312) rotate(12) scale(.72)"/>
+  <use href="#p" transform="translate(449 359) rotate(40) scale(.8)"/>
+</g>
+<g id="trunk">
+  <path d="M208 220H304V355C304 372 310 382 322 392Q300 397 286 392Q272 401 256 396Q240 401 226 392Q212 397 190 392C202 382 208 372 208 355Z" fill="url(#t)"/>
+</g>
+<g id="trunk-shade">
+  <path d="M208 250Q256 290 304 250V274Q258 308 208 280ZM278 285Q292 280 304 272V355C304 372 310 382 322 392Q300 397 286 392Q278 385 278 365Z" fill="#87522C"/>
+</g>
+<g id="crown">
+  <path d="M256 20C303 20 341 39 359 68C399 76 426 108 420 145C434 185 412 232 365 240C345 264 300 272 266 258C232 276 176 270 151 243C108 240 78 205 90 162C76 121 105 79 151 70C170 39 211 20 256 20Z" fill="url(#c)"/>
+</g>
+<g id="crown-highlight" fill="url(#h)">
+  <path d="M125 140C120 110 140 92 168 89C181 61 213 43 250 44C272 45 283 59 270 68C238 68 208 80 195 105C187 117 175 114 162 116C145 120 140 131 138 143C134 153 127 151 125 140Z"/>
+</g>
+<g id="footprints-front" fill="#F26A22">
+  <use href="#p" transform="translate(465 418) rotate(140) scale(.93)"/>
+  <use href="#p" transform="translate(378 436) rotate(167) scale(1.06)"/>
+  <use href="#p" transform="translate(256 470) rotate(180) scale(1.08)"/>
+  <use href="#p" transform="translate(135 436) rotate(193) scale(1.06)"/>
+  <use href="#p" transform="translate(44 413) rotate(223) scale(.93)"/>
+</g>
+</svg>

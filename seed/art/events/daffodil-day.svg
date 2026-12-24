@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="130" y1="40" x2="370" y2="290"><stop offset="0" stop-color="#FFF07A"/><stop offset=".55" stop-color="#FFE23A"/><stop offset="1" stop-color="#FFD214"/></linearGradient>
+<linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="130" y1="40" x2="370" y2="290"><stop offset="0" stop-color="#FFCF26"/><stop offset="1" stop-color="#EDB20C"/></linearGradient>
+<linearGradient id="tt" gradientUnits="userSpaceOnUse" x1="320" y1="135" x2="290" y2="235"><stop offset="0" stop-color="#FFBC33"/><stop offset=".5" stop-color="#FF9F12"/><stop offset="1" stop-color="#EC8208"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="310" y1="140" x2="385" y2="250"><stop offset="0" stop-color="#FFC640"/><stop offset="1" stop-color="#FF9A0E"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC250"/><stop offset="1" stop-color="#4CA444"/></linearGradient>
+<path id="p" d="M0,0C-24,-14 -48,-44 -46,-78C-44,-112 -17,-119 0,-138C17,-119 44,-112 46,-78C48,-44 24,-14 0,0Z"/>
+</defs>
+<g id="leaf-left"><path fill="url(#lf)" d="M235,492C192,463 140,398 112,305C154,333 228,416 265,484Q254,498 235,492Z"/></g>
+<g id="leaf-right"><path fill="url(#lf)" d="M248,484C282,414 346,340 414,308C392,387 326,462 275,493Q258,498 248,484Z"/></g>
+<g id="stem"><path fill="none" stroke="#9BD866" stroke-width="28" stroke-linecap="round" d="M256,478C240,420 169,355 172,276C175,208 196,170 248,163"/></g>
+<g id="sheath"><path fill="#CFA56A" d="M171,288C152,272 140,240 143,208C154,232 174,238 179,258Q182,277 171,288Z"/></g>
+<g id="petals-back" fill="url(#pb)">
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(75)"/>
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(195)"/>
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(315)"/>
+</g>
+<g id="petals-front" fill="url(#pf)">
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(15)"/>
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(135)"/>
+<use href="#p" transform="translate(248 162) scale(.96 1) rotate(255)"/>
+</g>
+<g id="petal-shading" fill="#F2BC14">
+<g transform="translate(248 162) scale(.96 1)">
+<path transform="rotate(15)" d="M0,-20Q-9,-65 0,-100Q9,-65 0,-20Z" opacity=".65"/>
+<path transform="rotate(135)" d="M0,-25Q-10,-75 0,-112Q10,-75 0,-25Z" opacity=".75"/>
+<path transform="rotate(255)" d="M0,-20Q-10,-70 0,-110Q10,-70 0,-20Z" opacity=".65"/>
+</g>
+<ellipse cx="255" cy="171" rx="42" ry="48" opacity=".65"/>
+</g>
+<g id="trumpet-tube"><path fill="url(#tt)" d="M256,131C292,142 328,132 365,139L335,245C303,232 286,201 241,192C222,170 230,136 256,131Z"/></g>
+<g id="trumpet-inside">
+<ellipse cx="350" cy="192" rx="29" ry="45" transform="rotate(16 350 192)" fill="#D97706"/>
+<ellipse cx="343" cy="190" rx="14" ry="27" transform="rotate(16 343 190)" fill="#A95304"/>
+</g>
+<g id="stamens" fill="#FFE875">
+<path d="M336,186L357,180L361,190L340,198Z"/>
+<circle cx="357" cy="178" r="8"/><circle cx="363" cy="194" r="8"/><circle cx="350" cy="203" r="8"/>
+</g>
+<g id="trumpet-rim"><path fill="url(#rim)" fill-rule="evenodd" d="M386.500,202.600Q390,228 370.500,231.700Q363,257 346.700,245.400Q330,262 324,238.900Q305,240 311.300,214.600Q297,201 313.500,181.400Q309,156 329.500,152.300Q337,127 353.300,138.600Q370,122 376,145Q396,144 388.700,169.400Q403,184 386.500,202.600ZM360.900,154.600A24,39 16 1 0 339.100,229.400A24,39 16 1 0 360.900,154.600Z"/></g>
+</svg>

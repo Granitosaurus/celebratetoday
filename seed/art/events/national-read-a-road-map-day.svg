@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCF6E2"/><stop offset="1" stop-color="#F3E7C4"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDDCAC"/><stop offset="1" stop-color="#E3CD92"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE5044"/><stop offset="1" stop-color="#B92820"/></linearGradient>
+<clipPath id="m"><path d="M22 112L139 80L256 112L373 80L490 112V432L373 400L256 432L139 400L22 432Z"/></clipPath>
+</defs>
+<g id="map-shadow"><path d="M22 124L139 92L256 124L373 92L490 124V444L373 412L256 444L139 412L22 444Z" fill="#6B5630" opacity=".35"/></g>
+<g id="panels-light" fill="url(#l)"><path d="M22 112L139 80V400L22 432Z"/><path d="M256 112L373 80V400L256 432Z"/></g>
+<g id="panels-shaded" fill="url(#s)"><path d="M139 80L256 112V432L139 400Z"/><path d="M373 80L490 112V432L373 400Z"/></g>
+<g id="parkland" clip-path="url(#m)" fill="#B2DC90">
+<path d="M10 130C50 100 120 100 165 125C190 145 175 190 135 195C95 200 80 230 45 225C10 220 0 160 10 130Z"/>
+<path d="M270 330C300 295 370 305 420 335C450 355 500 340 500 380V450H260C250 400 250 355 270 330Z"/>
+</g>
+<g id="water" clip-path="url(#m)"><path d="M10 270C70 245 130 270 180 320C225 365 215 400 230 450H170C165 400 155 375 120 340C90 312 55 305 10 320Z" fill="#86CAEC"/><path d="M500 120C450 130 420 110 395 70H450C460 90 475 95 500 90Z" fill="#86CAEC"/></g>
+<g id="minor-roads" clip-path="url(#m)" fill="none" stroke="#EBA526" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M10 245C80 225 130 235 195 205S300 130 345 130S440 160 500 150"/>
+<path d="M85 70C95 130 80 180 115 232S215 350 290 370S430 360 500 310"/>
+<path d="M200 70C185 140 200 170 195 205"/>
+<path d="M345 130C330 230 370 320 340 450"/>
+</g>
+<g id="fold-creases">
+<path d="M139 80L256 112V432L139 400ZM373 80L490 112V432L373 400Z" fill="#7A5B1E" opacity=".04"/>
+<path d="M139 81V399M373 81V399" stroke="#A98F55" stroke-width="6"/><path d="M256 113V431" stroke="#FFFBEA" stroke-width="6"/>
+</g>
+<g id="traced-route"><path d="M70 372C95 330 90 290 135 275S215 300 250 270S270 195 315 205S355 290 390 295S422 290 426 272" fill="none" stroke="#D9382E" stroke-width="27" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="start-dot"><circle cx="70" cy="372" r="29" fill="#C92F26"/><circle cx="70" cy="372" r="15" fill="#FFFFFF"/></g>
+<g id="pin-shadow"><ellipse cx="453" cy="263" rx="28" ry="9" fill="#5A4420" opacity=".3"/></g>
+<g id="destination-pin" transform="translate(426 268) scale(.93) translate(-426 -268)"><path d="M426 268C414 236 378 204 378 168C378 141.500 399.500 120 426 120S474 141.500 474 168C474 204 438 236 426 268Z" fill="url(#r)"/><ellipse cx="408" cy="145" rx="10" ry="15" transform="rotate(40 408 145)" fill="#FF8A7D" opacity=".8"/></g>
+<g id="pin-hole" transform="translate(426 268) scale(.93) translate(-426 -268)"><circle cx="426" cy="168" r="19" fill="#FFFFFF"/></g>
+</svg>

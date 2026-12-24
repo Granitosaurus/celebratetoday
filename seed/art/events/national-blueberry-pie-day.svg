@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD27A"/><stop offset="1" stop-color="#E3A040"/></linearGradient>
+ <linearGradient id="bc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0B45C"/><stop offset="1" stop-color="#C07C34"/></linearGradient>
+ <linearGradient id="fi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9650D0"/><stop offset="1" stop-color="#7036AC"/></linearGradient>
+ <radialGradient id="be" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#8FB0F0"/><stop offset="1" stop-color="#4C72CC"/></radialGradient>
+ <radialGradient id="ic" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF9E8"/><stop offset=".6" stop-color="#FFEDC0"/><stop offset="1" stop-color="#EBCB88"/></radialGradient>
+ <clipPath id="top"><path d="M34 280 L440 92 L416 330 Z"/></clipPath>
+</defs>
+<g id="shadow"/>
+<g id="bottom-crust">
+ <path fill="url(#bc)" d="M34 372 L420 440 L456 406 L456 440 L420 478 Q412 482 400 479 L40 405 Q28 401 28 390 Z"/>
+</g>
+<g id="filling">
+ <path fill="url(#fi)" d="M28 286 L420 336 L420 448 L28 378 Z"/>
+ <path fill="#B87333" d="M416 334 L456 310 L456 430 L416 462 Z"/>
+</g>
+<g id="berries" fill="url(#be)">
+ <circle cx="75" cy="335" r="21"/>
+ <circle cx="127" cy="361" r="23"/>
+ <circle cx="182" cy="346" r="24"/>
+ <circle cx="237" cy="378" r="25"/>
+ <circle cx="297" cy="364" r="26"/>
+ <circle cx="361" cy="397" r="27"/>
+</g>
+<g id="berry-highlights" fill="#D3E0FA">
+ <circle cx="67" cy="327" r="6"/>
+ <circle cx="119" cy="353" r="7"/>
+ <circle cx="174" cy="338" r="7"/>
+ <circle cx="229" cy="370" r="8"/>
+ <circle cx="289" cy="356" r="8"/>
+ <circle cx="353" cy="389" r="8"/>
+</g>
+<g id="juice-drips" fill="#6B2C82">
+ <path d="M108 381 L188 395 C169 395 168 409 169 424 C171 448 140 446 141 422 C142 400 137 387 108 381 Z"/>
+ <path d="M282 411 L374 427 C346 427 345 443 347 460 C350 492 310 489 311 458 C312 433 309 417 282 411 Z"/>
+</g>
+<g id="top-filling">
+ <path fill="#673099" d="M34 280 L440 92 L416 330 Z"/>
+</g>
+<g id="lattice">
+ <g clip-path="url(#top)" fill="none" stroke-linecap="butt">
+  <g stroke="#E8A64A" stroke-width="31">
+   <path d="M94 180 Q160 270 190 360"/><path d="M188 130 Q254 230 284 370"/><path d="M292 80 Q354 190 378 370"/>
+  </g>
+  <g stroke="#FFD37C" stroke-width="31">
+   <path d="M60 320 Q200 220 450 180"/><path d="M160 350 Q290 270 460 260"/>
+  </g>
+ </g>
+ <path fill="#FFD585" d="M30 279 L444 90 L438 118 L60 289 L416 320 L418 353 L34 300 Q24 290 30 279 Z"/>
+ <path fill="#C9842F" d="M30 291 L418 344 L418 353 L34 300 Z"/>
+</g>
+<g id="crimped-rim">
+ <path fill="url(#cr)" d="M414 82 Q432 68 448 80 C486 80 498 116 468 131 C500 138 498 179 464 181 C496 190 492 230 459 231 C492 242 486 281 454 281 C484 297 473 338 444 334 Q426 358 404 346 Q390 338 394 322 Z"/>
+ <path fill="none" stroke="#B87333" stroke-width="10" stroke-linecap="round" d="M466 131 L436 134 M462 181 L432 183 M457 231 L428 232 M452 281 L423 281"/>
+ <path fill="none" stroke="#FFE6AC" stroke-width="13" stroke-linecap="round" d="M426 96 L419 166 M417 188 L409 268 M407 290 L405 322"/>
+</g>
+<g id="ice-cream" transform="translate(300 219) scale(.85) translate(-300 -219)">
+ <ellipse cx="300" cy="219" rx="78" ry="22" fill="#2E1052" opacity=".35"/>
+ <path fill="url(#ic)" d="M236 182 C222 128 254 86 301 86 C350 86 381 129 366 182 C386 190 385 214 363 215 C355 232 330 229 318 221 C301 236 278 232 268 221 C250 231 229 222 232 206 C216 199 219 185 236 182 Z"/>
+ <path fill="none" stroke="#E0B970" stroke-width="9" stroke-linecap="round" d="M243 186 Q262 176 279 188 Q298 200 318 187 Q340 175 359 185"/>
+</g>
+</svg>

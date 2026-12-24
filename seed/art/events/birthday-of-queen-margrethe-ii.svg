@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="p" d="M-10,-40C-18,-70 -28,-112 -28,-144C-28,-164 -16,-174 0,-174C16,-174 28,-164 28,-144C28,-112 18,-70 10,-40Z"/>
+  <path id="s" d="M3,-48C7,-90 8,-130 5,-162C18,-163 25,-154 25,-142C25,-112 16,-74 8,-48Z"/>
+  <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="100" y1="150" x2="420" y2="480">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4EAF3"/>
+  </linearGradient>
+  <radialGradient id="base" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="115">
+    <stop offset=".45" stop-color="#AEBDD4"/><stop offset="1" stop-color="#D5DEEA" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="dome" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFE477"/><stop offset=".5" stop-color="#FFC928"/><stop offset="1" stop-color="#EDA514"/>
+  </radialGradient>
+  <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="180" y1="30" x2="330" y2="160">
+    <stop offset="0" stop-color="#FFD96A"/><stop offset=".5" stop-color="#F2B632"/><stop offset="1" stop-color="#D99A20"/>
+  </linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F26A72"/><stop offset="1" stop-color="#D23A47"/>
+  </linearGradient>
+  <!-- hides the rear petals' edges where a front petal covers them -->
+  <mask id="behind" maskUnits="userSpaceOnUse" x="-256" y="-256" width="512" height="512">
+    <rect x="-256" y="-256" width="512" height="512" fill="#fff"/>
+    <g fill="#000">
+      <use href="#p"/><use href="#p" transform="rotate(55.385)"/><use href="#p" transform="rotate(110.769)"/><use href="#p" transform="rotate(166.154)"/><use href="#p" transform="rotate(221.538)"/><use href="#p" transform="rotate(276.923)"/><use href="#p" transform="rotate(332.308)"/>
+    </g>
+  </mask>
+</defs>
+<g id="petals-back">
+  <g transform="translate(256 312)" fill="#E6ECF5">
+    <use href="#p" transform="rotate(27.692)"/><use href="#p" transform="rotate(83.077)"/><use href="#p" transform="rotate(138.462)"/><use href="#p" transform="rotate(193.846)"/><use href="#p" transform="rotate(249.231)"/><use href="#p" transform="rotate(304.615)"/>
+  </g>
+</g>
+<g id="petals-front">
+  <g fill="url(#white)">
+    <!-- each rotated about the daisy centre -->
+    <path transform="translate(256 312)" fill="#FFFFFF" d="M-10,-40C-18,-70 -28,-112 -28,-144C-28,-164 -16,-174 0,-174C16,-174 28,-164 28,-144C28,-112 18,-70 10,-40Z"/>
+    <g transform="translate(256 312)" fill="#FFFFFF">
+      <use href="#p" transform="rotate(55.385)"/><use href="#p" transform="rotate(110.769)" fill="#F1F4F9"/><use href="#p" transform="rotate(166.154)" fill="#EDF1F8"/><use href="#p" transform="rotate(221.538)" fill="#F6F8FC"/><use href="#p" transform="rotate(276.923)"/><use href="#p" transform="rotate(332.308)"/>
+    </g>
+  </g>
+</g>
+<g id="petal-shading">
+  <g transform="translate(256 312)">
+    <g fill="#D5DEEA">
+      <use href="#s"/><use href="#s" transform="rotate(27.692)"/><use href="#s" transform="rotate(55.385)"/><use href="#s" transform="rotate(83.077)"/><use href="#s" transform="rotate(110.769)"/><use href="#s" transform="rotate(138.462)"/><use href="#s" transform="rotate(166.154)"/><use href="#s" transform="rotate(193.846)"/><use href="#s" transform="rotate(221.538)"/><use href="#s" transform="rotate(249.231)"/><use href="#s" transform="rotate(276.923)"/><use href="#s" transform="rotate(304.615)"/><use href="#s" transform="rotate(332.308)"/>
+    </g>
+    <circle r="115" fill="url(#base)"/>
+  </g>
+</g>
+<g id="petal-edges">
+  <g transform="translate(256 312)" fill="none" stroke="#CC9023" stroke-width="12" stroke-linejoin="round">
+    <g mask="url(#behind)">
+      <use href="#p" transform="rotate(27.692)"/><use href="#p" transform="rotate(83.077)"/><use href="#p" transform="rotate(138.462)"/><use href="#p" transform="rotate(193.846)"/><use href="#p" transform="rotate(249.231)"/><use href="#p" transform="rotate(304.615)"/>
+    </g>
+    <use href="#p"/><use href="#p" transform="rotate(55.385)"/><use href="#p" transform="rotate(110.769)"/><use href="#p" transform="rotate(166.154)"/><use href="#p" transform="rotate(221.538)"/><use href="#p" transform="rotate(276.923)"/><use href="#p" transform="rotate(332.308)"/>
+  </g>
+</g>
+<g id="centre">
+  <circle cx="256" cy="312" r="60" fill="#C68A1E"/>
+  <circle cx="256" cy="312" r="52" fill="url(#dome)"/>
+</g>
+<g id="centre-dots" fill="#D98C0C">
+  <circle cx="256" cy="277" r="7"/><circle cx="278.5" cy="285.2" r="7"/><circle cx="290.5" cy="305.9" r="7"/><circle cx="286.3" cy="329.5" r="7"/><circle cx="268" cy="344.9" r="7"/><circle cx="244" cy="344.9" r="7"/><circle cx="225.7" cy="329.5" r="7"/><circle cx="221.5" cy="305.9" r="7"/><circle cx="233.5" cy="285.2" r="7"/>
+</g>
+<g id="crown-lining">
+  <path d="M195,134C170,68 212,46 256,74C300,46 342,68 317,134Z" fill="url(#red)"/>
+</g>
+<g id="crown-arches" fill="none" stroke="#FFD45A" stroke-width="19" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M195,132C170,68 212,46 256,74"/>
+  <path d="M317,132C342,68 300,46 256,74"/>
+  <path d="M256,70V132"/>
+</g>
+<g id="crown-band">
+  <path d="M181,126Q256,114 331,126L328,155Q256,144 184,155Z" fill="url(#gold)" stroke="#B87C14" stroke-width="5" stroke-linejoin="round"/>
+  <g fill="#B3202C"><circle cx="218" cy="136" r="7"/><circle cx="256" cy="133" r="8"/><circle cx="294" cy="136" r="7"/></g>
+</g>
+<g id="crown-orb">
+  <circle cx="256" cy="45" r="20" fill="url(#gold)" stroke="#B87C14" stroke-width="5"/>
+</g>
+</svg>

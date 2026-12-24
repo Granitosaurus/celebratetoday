@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4dc5c"/><stop offset="1" stop-color="#8cbc3e"/></linearGradient>
+<linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcf48c"/><stop offset="1" stop-color="#b0d854"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8ea70"/><stop offset="1" stop-color="#98c844"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7cce62"/><stop offset="1" stop-color="#469a3e"/></linearGradient>
+<radialGradient id="fl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fafbe6"/><stop offset="1" stop-color="#e4eabb"/></radialGradient>
+<path id="pod" d="M2,-9 Q8,-16 30,-15.5 Q59,-22 88,-15.5 Q117,-22 146,-15.5 Q175,-22 204,-15.5 Q233,-22 262,-15.5 Q291,-22 320,-15.5 Q349,-22 378,-15.5 Q410,-22 442,-16 C466,-14 490,-6 510,0 C490,6 466,14 442,16 Q410,22 378,15.5 Q349,22 320,15.5 Q291,22 262,15.5 Q233,22 204,15.5 Q175,22 146,15.5 Q117,22 88,15.5 Q59,22 30,15.5 Q8,16 2,9 Q-3,0 2,-9 Z"/>
+<ellipse id="l" rx="20" ry="13.5" fill="url(#lf)"/>
+<g id="branch">
+ <use xlink:href="#l" transform="translate(35,-20) rotate(-50)"/><use xlink:href="#l" transform="translate(35,20) rotate(50)"/>
+ <use xlink:href="#l" transform="translate(72,-20) rotate(-45)"/><use xlink:href="#l" transform="translate(72,20) rotate(45)"/>
+ <use xlink:href="#l" transform="translate(106,0)"/>
+</g>
+</defs>
+<g id="leaf-stalks" transform="translate(58,238) rotate(-42) scale(.86)" fill="none" stroke="#8DB45A" stroke-linecap="round">
+ <path d="M-12,8 Q20,0 60,0 L270,0" stroke-width="13"/>
+ <path d="M45,0 L95,-87 M45,0 L95,87 M125,0 L175,-87 M125,0 L175,87 M205,0 L255,-87 M205,0 L250,78" stroke-width="8"/>
+ <path d="M45,0 l18,-31 M45,0 l18,31 M125,0 l18,-31 M125,0 l18,31 M205,0 l18,-31 M205,0 l18,31" stroke-width="9"/>
+</g>
+<g id="leaflets" transform="translate(58,238) rotate(-42) scale(.86)">
+ <use xlink:href="#branch" transform="translate(45,0) rotate(-60)"/><use xlink:href="#branch" transform="translate(45,0) rotate(60)"/>
+ <use xlink:href="#branch" transform="translate(125,0) rotate(-60)"/><use xlink:href="#branch" transform="translate(125,0) rotate(60)"/>
+ <use xlink:href="#branch" transform="translate(205,0) rotate(-60)"/><use xlink:href="#branch" transform="translate(205,0) rotate(57) scale(.93)"/>
+ <use xlink:href="#l" transform="translate(289,0)"/><use xlink:href="#l" transform="translate(262,-18) rotate(-40)"/><use xlink:href="#l" transform="translate(262,18) rotate(40)"/>
+</g>
+<g id="pod-back"><use xlink:href="#pod" transform="translate(40,440) rotate(-47)" fill="url(#gb)"/></g>
+<g id="pod-middle"><use xlink:href="#pod" transform="translate(62,464) rotate(-40.5)" fill="url(#gm)"/></g>
+<g id="pod-front"><use xlink:href="#pod" transform="translate(86,482) rotate(-34) scale(.975,1)" fill="url(#gf)"/></g>
+<g id="pod-ridges" fill="none" stroke="#5c8a2c" stroke-linecap="round">
+ <g transform="translate(40,440) rotate(-47)"><path d="M14,8 Q59,13 88,8 T204,8 T320,8 T442,8 Q470,6 495,1" stroke-width="8"/><path d="M14,-3 Q59,-6 88,-3 T204,-3 T320,-3 T442,-3 L488,-1" stroke-width="5"/></g>
+ <g transform="translate(62,464) rotate(-40.5)"><path d="M14,8 Q59,13 88,8 T204,8 T320,8 T442,8 Q470,6 495,1" stroke-width="8"/><path d="M14,-2 Q59,-5 88,-2 T204,-2 T320,-2 T442,-2 L488,-1" stroke-width="5"/></g>
+ <g transform="translate(86,482) rotate(-34) scale(.975,1)"><path d="M14,8 Q59,13 88,8 T204,8 T320,8 T442,8 Q470,6 495,1" stroke-width="8"/><path d="M14,-2 Q59,-5 88,-2 T204,-2 T320,-2 T442,-2 L488,-1" stroke-width="5"/></g>
+</g>
+<g id="pod-highlights" fill="none" stroke="#dcef9c" stroke-width="6" stroke-linecap="round">
+ <path transform="translate(40,440) rotate(-47)" stroke="#bbd977" d="M36,-11 Q59,-15 82,-11 M94,-11 Q117,-15 140,-11 M152,-11 Q175,-15 198,-11 M210,-11 Q233,-15 256,-11 M268,-11 Q291,-15 314,-11 M326,-11 Q349,-15 372,-11 M384,-11 Q408,-15 434,-11"/>
+ <path transform="translate(62,464) rotate(-40.5)" d="M36,-10 Q59,-15 82,-10 M94,-10 Q117,-15 140,-10 M152,-10 Q175,-15 198,-10 M210,-10 Q233,-15 256,-10 M268,-10 Q291,-15 314,-10 M326,-10 Q349,-15 372,-10 M384,-10 Q408,-15 434,-10"/>
+ <path transform="translate(86,482) rotate(-34) scale(.975,1)" d="M36,-10 Q59,-15 82,-10 M94,-10 Q117,-15 140,-10 M152,-10 Q175,-15 198,-10 M210,-10 Q233,-15 256,-10 M268,-10 Q291,-15 314,-10 M326,-10 Q349,-15 372,-10 M384,-10 Q408,-15 434,-10"/>
+</g>
+<g id="pod-stems" fill="none" stroke="#7d9a42" stroke-width="13" stroke-linecap="round">
+ <path transform="translate(40,440) rotate(-47)" d="M4,0 Q-12,0 -24,7"/>
+ <path transform="translate(62,464) rotate(-40.5)" d="M4,0 Q-12,0 -24,7"/>
+ <path transform="translate(86,482) rotate(-34)" d="M4,0 Q-12,0 -24,6"/>
+</g>
+<g id="cut-pieces">
+ <g transform="translate(330,423) rotate(-17)"><path d="M0,-21 Q30,-25 60,-20 Q90,-24 112,-18 Q124,0 112,18 Q90,24 60,20 Q30,25 0,21 Z" fill="url(#gf)"/><path d="M14,9 Q60,13 114,8 M20,-7 Q60,-10 114,-6" fill="none" stroke="#466B24" stroke-width="7" stroke-linecap="round"/></g>
+ <g transform="translate(378,473) rotate(-17)"><path d="M0,-21 Q30,-25 60,-20 Q90,-24 112,-18 Q124,0 112,18 Q90,24 60,20 Q30,25 0,21 Z" fill="url(#gf)"/><path d="M14,9 Q60,13 114,8 M20,-7 Q60,-10 114,-6" fill="none" stroke="#466B24" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+<g id="cut-faces" fill="url(#fl)" stroke="#557f29" stroke-width="7" stroke-linejoin="round">
+ <path id="face" transform="translate(330,423)" d="M-6,-24 Q4,-27 13,-17 Q27,-1 24,11 Q21,23 2,24 Q-20,26 -25,15 Q-29,4 -19,-11 Q-13,-22 -6,-24 Z"/>
+ <path transform="translate(378,473)" d="M-6,-24 Q4,-27 13,-17 Q27,-1 24,11 Q21,23 2,24 Q-20,26 -25,15 Q-29,4 -19,-11 Q-13,-22 -6,-24 Z"/>
+</g>
+<g id="cut-seeds" fill="#C9D08A" stroke="#8c9a48" stroke-width="4">
+ <circle cx="329" cy="425" r="9"/><circle cx="377" cy="475" r="9"/>
+</g>
+</svg>

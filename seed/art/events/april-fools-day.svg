@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="220" y1="40" x2="400" y2="290"><stop offset="0" stop-color="#9BEA78"/><stop offset="1" stop-color="#55BD52"/></linearGradient>
+<linearGradient id="y" gradientUnits="userSpaceOnUse" x1="220" y1="40" x2="400" y2="290"><stop offset="0" stop-color="#FFF7BC"/><stop offset="1" stop-color="#FFE266"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F75C5E"/><stop offset=".3" stop-color="#FF7373"/><stop offset="1" stop-color="#D12F37"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8E4"/><stop offset=".4" stop-color="#FFF1D0"/><stop offset="1" stop-color="#E8CF9C"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1F5F9"/><stop offset=".5" stop-color="#D6DEE6"/><stop offset="1" stop-color="#AAB7C5"/></linearGradient>
+<radialGradient id="h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D2FAB0"/><stop offset="1" stop-color="#84DA69"/></radialGradient>
+</defs>
+<g id="can-opening">
+<ellipse cx="290" cy="288" rx="90" ry="24" fill="url(#m)"/>
+<ellipse cx="290" cy="288" rx="78" ry="17" fill="#3A2430"/>
+</g>
+<g id="snake-body"><path d="M290 310 C290 268 376 270 372 218 C368 166 244 184 244 128 C244 92 268 74 300 70" fill="none" stroke="url(#g)" stroke-width="72"/></g>
+<g id="snake-bands"><path d="M290 310 C290 268 376 270 372 218 C368 166 244 184 244 128 C244 92 268 74 300 70" fill="none" stroke="url(#y)" stroke-width="72" stroke-dasharray="0 34 19 31 19 31 19 31 19 31 19 31 19 31 19 31 19 100"/></g>
+<g id="snake-head"><ellipse cx="312" cy="69" rx="48" ry="44" fill="url(#h)"/></g>
+<g id="snake-tongue"><path d="M327 96 Q346 126 371 130 M369 130 L397 119 M369 130 L388 153" fill="none" stroke="#1F1F28" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="snake-face">
+<ellipse cx="292" cy="56" rx="18" ry="21" fill="#FFFDF5"/><ellipse cx="337" cy="56" rx="18" ry="21" fill="#FFFDF5"/>
+<ellipse cx="294" cy="59" rx="11" ry="13" fill="#1F1F28"/><ellipse cx="335" cy="59" rx="11" ry="13" fill="#1F1F28"/>
+<circle cx="290" cy="54" r="4.5" fill="#FFFDF5"/><circle cx="331" cy="54" r="4.5" fill="#FFFDF5"/>
+<path d="M286 86 Q315 112 346 84" fill="none" stroke="#1F1F28" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="can-wall"><path d="M200 288 A90 24 0 0 0 380 288 L380 468 A90 23 0 0 1 200 468 Z" fill="url(#w)"/></g>
+<g id="can-label"><path d="M200 341 A90 24 0 0 0 380 341 L380 427 A90 24 0 0 1 200 427 Z" fill="url(#l)"/></g>
+<g id="can-front-rim">
+<path d="M200 288 A90 24 0 0 0 380 288 L368 288 A78 17 0 0 1 212 288 Z" fill="url(#m)"/>
+<path d="M200 288 A90 24 0 0 0 380 288 L380 298 A90 24 0 0 1 200 298 Z" fill="#C3CBD3"/>
+<path d="M200 459 A90 23 0 0 0 380 459 L380 468 A90 23 0 0 1 200 468 Z" fill="#C3CBD3"/>
+</g>
+<g id="lid" transform="translate(108 160) rotate(-30)">
+<path d="M-90 -10 L-90 14 A90 24 0 0 0 90 14 L90 -10 Z" fill="#A9B6C4"/>
+<ellipse cx="0" cy="-10" rx="90" ry="24" fill="url(#m)"/>
+<ellipse cx="0" cy="-10" rx="65" ry="13" fill="#BCC7D2"/>
+<ellipse cx="0" cy="-8" rx="59" ry="10" fill="#EDF1F5"/>
+</g>
+<g id="motion-lines" fill="none" stroke="#9AAABD" stroke-width="13" stroke-linecap="round">
+<path d="M70 232 Q101 262 144 270"/><path d="M129 223 Q146 240 172 247"/>
+</g>
+</svg>

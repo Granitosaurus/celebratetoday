@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="dg" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FDFBF5"/><stop offset=".55" stop-color="#F1EDE4"/><stop offset="1" stop-color="#CCC5B6"/></linearGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFD98E"/><stop offset=".55" stop-color="#EDB45C"/><stop offset="1" stop-color="#CE8A36"/></linearGradient>
+<radialGradient id="fg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E8304A"/><stop offset="1" stop-color="#C4203A"/></radialGradient>
+<radialGradient id="sg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF827A"/><stop offset=".55" stop-color="#F6424A"/><stop offset="1" stop-color="#D62036"/></radialGradient>
+<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="-94" y1="0" x2="94" y2="0"><stop offset="0" stop-color="#D4466A"/><stop offset=".62" stop-color="#E4607C"/><stop offset=".84" stop-color="#C9C486"/><stop offset="1" stop-color="#A5CF62"/></linearGradient>
+<clipPath id="in"><ellipse cx="256" cy="190" rx="184" ry="81"/></clipPath>
+</defs>
+<g id="shadow"></g>
+<g id="dish">
+<path d="M24 196 L84 345 C90 388 165 421 256 421 C347 421 422 388 428 345 L488 196 Z" fill="url(#dg)"/>
+<ellipse cx="256" cy="198" rx="234" ry="117" fill="url(#dg)"/>
+<path d="M24 200 C32 265 132 316 256 316 C380 316 480 265 488 200 L483 225 C465 290 370 339 256 339 C142 339 47 290 29 225 Z" fill="#CFC8B9"/>
+</g>
+<g id="filling">
+<ellipse cx="256" cy="190" rx="190" ry="85" fill="url(#fg)"/>
+</g>
+<g id="rhubarb-chunks" fill="#C2DC80">
+<path d="M171 183 Q190 174 212 184 Q214 195 201 201 Q182 203 170 194Z"/>
+<path d="M300 186 Q316 176 340 183 Q343 196 327 202 Q308 201 300 194Z"/>
+<path d="M235 220 Q253 210 276 217 Q279 229 264 235 Q244 237 235 229Z"/>
+<path d="M238 155 Q256 147 274 155 Q272 165 258 168 Q242 167 238 155Z"/>
+</g>
+<g id="lattice" clip-path="url(#in)">
+<!-- shadows -->
+<g stroke="#7E0C22" stroke-width="26" opacity=".45" fill="none">
+<path d="M36 23 L476 243M36 88 L476 308M36 153 L476 373"/>
+<path d="M36 243 L476 23M36 308 L476 88M36 373 L476 153"/>
+</g>
+<g stroke="#DD9E48" stroke-width="26" fill="none">
+<path d="M36 236 L476 16M36 301 L476 81M36 366 L476 146"/>
+</g>
+<g stroke="#F6C472" stroke-width="26" fill="none">
+<path d="M36 15 L476 235M36 80 L476 300M36 145 L476 365"/>
+</g>
+<!-- weave: crossings where the other strip passes over -->
+<g stroke="#E5A950" stroke-width="26" fill="none">
+<path d="M169 168.5 L213 146.5M299 168.5 L343 146.5M169 233 L213 211M299 233 L343 211"/>
+</g>
+</g>
+<g id="crust-rim">
+<path fill="url(#cg)" fill-rule="evenodd" d="M474 190 Q501 210 463 223 Q477 248 432 252 Q431 281 384 276 Q369 304 323 291 Q295 316 256 296 Q217 316 189 291 Q143 304 128 276 Q81 281 80 252 Q35 248 49 223 Q11 210 38 190 Q11 170 49 157 Q35 132 80 128 Q81 99 128 104 Q143 76 189 89 Q217 64 256 84 Q295 64 323 89 Q369 76 384 104 Q431 99 432 128 Q477 132 463 157 Q501 170 474 190Z M72 190 A184 81 0 1 0 440 190 A184 81 0 1 0 72 190Z"/>
+<ellipse cx="256" cy="190" rx="186" ry="82" fill="none" stroke="#BF7F36" stroke-width="10"/>
+<g stroke="#BF7F36" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M459 222L430 215M429 250L402 237M382 273L364 255M322 288L314 267M256 293V273M190 288L198 267M130 273L148 255M83 250L110 237M53 222L82 215M42 190H68M53 158L82 165M83 130L110 143M130 107L148 125M190 92L198 112M256 87V107M322 92L314 112M382 107L364 125M429 130L402 143M459 158L430 165"/>
+</g>
+</g>
+<g id="rhubarb-stalks">
+<g transform="translate(374 391) rotate(-15)">
+<rect x="-96" y="-23" width="192" height="44" rx="12" fill="url(#rg)" stroke="#8F2945" stroke-width="5"/>
+</g>
+<g transform="translate(367 448) rotate(-4)">
+<rect x="-96" y="-23" width="192" height="44" rx="12" fill="url(#rg)" stroke="#8F2945" stroke-width="5"/>
+</g>
+</g>
+<g id="rhubarb-ridges" stroke-linecap="round" stroke-width="9" fill="none">
+<g transform="translate(374 391) rotate(-15)">
+<path d="M-80 -9 H56M-80 8 H56" stroke="#FFB4C0"/><path d="M62 -9 H78M62 8 H78" stroke="#E6F2B4"/>
+<ellipse cx="91" cy="-1" rx="8" ry="19" fill="#E4F0BC" stroke="#7E9E45" stroke-width="4"/>
+</g>
+<g transform="translate(367 448) rotate(-4)">
+<path d="M-80 -9 H56M-80 8 H56" stroke="#FFB4C0"/><path d="M62 -9 H78M62 8 H78" stroke="#E6F2B4"/>
+<ellipse cx="91" cy="-1" rx="8" ry="19" fill="#E4F0BC" stroke="#7E9E45" stroke-width="4"/>
+</g>
+</g>
+<g id="strawberry">
+<path d="M112 355 C147 338 177 361 173 394 C169 434 135 474 112 481 C89 474 55 434 51 394 C47 361 77 338 112 355Z" fill="url(#sg)" stroke="#8E0E22" stroke-width="5"/>
+</g>
+<g id="strawberry-seeds" fill="#FFE29A">
+<ellipse cx="80" cy="389" rx="6" ry="9"/><ellipse cx="112" cy="398" rx="6" ry="9"/><ellipse cx="145" cy="388" rx="6" ry="9"/>
+<ellipse cx="92" cy="423" rx="6" ry="9"/><ellipse cx="132" cy="422" rx="6" ry="9"/>
+<ellipse cx="112" cy="450" rx="6" ry="9"/><ellipse cx="71" cy="413" rx="5" ry="7"/><ellipse cx="153" cy="413" rx="5" ry="7"/>
+</g>
+<g id="strawberry-cap">
+<path d="M104 357 Q84 351 60 368 Q64 344 88 343 Q68 328 68 318 Q95 317 105 336 Q105 315 118 302 Q130 320 122 337 Q138 318 162 322 Q153 342 134 346 Q158 348 166 369 Q141 366 122 356 Q121 369 112 378 Q103 369 104 357Z" fill="#8DB255" stroke="#4F7A2C" stroke-width="5" stroke-linejoin="round"/>
+</g>
+</svg>

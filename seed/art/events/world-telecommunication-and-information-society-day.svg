@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="o" cx="0.33" cy="0.28" r="0.8"><stop offset="0" stop-color="#8FD0FF"/><stop offset="0.55" stop-color="#4A9FEA"/><stop offset="1" stop-color="#2F80D0"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2F5A4"/><stop offset="1" stop-color="#76D27C"/></linearGradient>
+<radialGradient id="s" cx="0.34" cy="0.3" r="0.75"><stop offset="0.65" stop-color="#0B2A55" stop-opacity="0"/><stop offset="1" stop-color="#0B2A55" stop-opacity="0.18"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9D3DF"/><stop offset="1" stop-color="#F6F8FA"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9B8CA"/><stop offset="1" stop-color="#6E7F95"/></linearGradient>
+<clipPath id="c"><circle cx="256" cy="336" r="156"/></clipPath>
+</defs>
+<g id="globe-ocean"><circle cx="256" cy="336" r="156" fill="url(#o)"/></g>
+<g id="globe-land" fill="url(#l)" clip-path="url(#c)">
+<path d="M112 250C140 208 190 196 222 208C244 218 232 238 210 246C190 254 206 276 188 290C170 304 160 286 140 298C122 310 130 338 108 340C90 320 94 280 112 250Z"/>
+<path d="M186 340C208 326 236 340 260 352C286 366 276 390 256 402C240 414 242 448 220 462C202 450 206 420 190 402C170 382 166 354 186 340Z"/>
+<path d="M300 222C330 202 370 218 394 246C414 270 420 298 398 306C378 314 370 286 348 290C326 296 334 322 312 322C290 318 284 294 298 278C308 264 282 240 300 222Z"/>
+<path d="M350 406C370 388 404 392 412 408C402 438 374 456 352 452C336 440 338 420 350 406Z"/>
+</g>
+<g id="globe-shading"><circle cx="256" cy="336" r="156" fill="url(#s)"/></g>
+<g id="network-links" fill="none" stroke-linecap="round">
+<g stroke="#1D5C9C" stroke-opacity="0.4" stroke-width="19">
+<path d="M154 310Q184 232 288 250"/><path d="M288 250Q364 280 370 368"/><path d="M370 368Q310 440 224 424"/><path d="M288 250Q290 370 224 424"/>
+</g>
+<g stroke="#FFF1B8" stroke-width="13">
+<path d="M154 310Q184 232 288 250"/><path d="M288 250Q364 280 370 368"/><path d="M370 368Q310 440 224 424"/><path d="M288 250Q290 370 224 424"/>
+</g>
+</g>
+<g id="network-nodes">
+<g fill="#FFF1B8" fill-opacity="0.5"><circle cx="154" cy="310" r="28"/><circle cx="288" cy="250" r="28"/><circle cx="370" cy="368" r="28"/><circle cx="224" cy="424" r="28"/></g>
+<g fill="#FFC83D" stroke="#9A6614" stroke-width="4"><circle cx="154" cy="310" r="18"/><circle cx="288" cy="250" r="18"/><circle cx="370" cy="368" r="18"/><circle cx="224" cy="424" r="18"/></g>
+</g>
+<g id="dish-mast" fill="url(#k)">
+<path d="M236 122H256L260 180H232Z"/>
+<path d="M220 188Q224 170 246 170Q268 170 272 188Q246 180 220 188Z" fill="#6E7F95"/>
+</g>
+<g id="dish-back" transform="translate(270 98) rotate(45)"><path d="M-64 0C-62 56 62 56 64 0Z" fill="url(#k)"/></g>
+<g id="dish-bowl" transform="translate(270 98) rotate(45)">
+<ellipse rx="64" ry="29" fill="#8796A8"/>
+<ellipse cy="-1" rx="56" ry="22" fill="url(#b)"/>
+</g>
+<g id="dish-feed-horn">
+<path d="M270 100L294 76" stroke="#596A80" stroke-width="12" stroke-linecap="round"/>
+<circle cx="297" cy="73" r="14" fill="#4C5B70"/>
+<circle cx="293" cy="69" r="5" fill="#B9C5D3"/>
+</g>
+<g id="signal-arcs" fill="none" stroke="#F5793B" stroke-width="17" stroke-linecap="round">
+<path d="M334 67A60 60 0 0 1 360 110"/>
+<path d="M366 23A112 112 0 0 1 411 104"/>
+</g>
+</svg>

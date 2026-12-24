@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDBB48"/><stop offset=".5" stop-color="#D9A32E"/><stop offset="1" stop-color="#A87418"/></linearGradient>
+<linearGradient id="bs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6CF66"/><stop offset=".65" stop-color="#E3AF38"/><stop offset="1" stop-color="#B9821E"/></linearGradient>
+<linearGradient id="po" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDBB48"/><stop offset=".45" stop-color="#D9A32E"/><stop offset="1" stop-color="#A87418"/></linearGradient>
+<linearGradient id="pn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBDA7A"/><stop offset=".55" stop-color="#F0C552"/><stop offset="1" stop-color="#C8922A"/></linearGradient>
+<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BC7044"/><stop offset=".45" stop-color="#9C5531"/><stop offset="1" stop-color="#5E2F1A"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8D877"/><stop offset=".5" stop-color="#F2CF66"/><stop offset="1" stop-color="#C8922A"/></linearGradient>
+</defs>
+<!-- beam 44..468 = 424 wide; scale height 30..466 = 436 -->
+<g id="scale-base">
+<path fill="url(#br)" d="M194 400 Q200 374 232 372 L280 372 Q312 374 318 400 Z"/>
+<rect x="171" y="396" width="170" height="50" rx="16" fill="url(#bs)"/>
+</g>
+<g id="scale-post">
+<rect x="246" y="70" width="20" height="312" rx="4" fill="url(#po)"/>
+</g>
+<g id="scale-beam">
+<path fill="url(#br)" d="M56 72 Q160 70 232 62 L280 62 Q352 70 456 72 Q468 74 468 84 Q468 94 456 96 Q352 96 280 102 L232 102 Q160 96 56 96 Q44 94 44 84 Q44 74 56 72 Z"/>
+</g>
+<g id="scale-finial">
+<circle cx="256" cy="49" r="19" fill="url(#br)"/>
+<circle cx="256" cy="83" r="14" fill="#A87418"/>
+</g>
+<g id="hangers-left" fill="none" stroke="#8A6420" stroke-width="12" stroke-linecap="round">
+<path d="M92 90 L29 253 M92 90 L155 253"/>
+<circle cx="92" cy="88" r="9" fill="#8A6420" stroke="none"/>
+</g>
+<g id="hangers-right" fill="none" stroke="#8A6420" stroke-width="12" stroke-linecap="round">
+<path d="M420 90 L357 253 M420 90 L483 253"/>
+<circle cx="420" cy="88" r="9" fill="#8A6420" stroke="none"/>
+</g>
+<g id="pan-left">
+<path fill="url(#pn)" d="M21 250 L163 250 C158 272 130 286 92 286 C54 286 26 272 21 250 Z"/>
+<rect x="21" y="244" width="142" height="13" rx="6.5" fill="#A87418"/>
+</g>
+<g id="pan-right">
+<path fill="url(#pn)" d="M349 250 L491 250 C486 272 458 286 420 286 C382 286 354 272 349 250 Z"/>
+<rect x="349" y="244" width="142" height="13" rx="6.5" fill="#A87418"/>
+</g>
+<!-- gavel: length about 254, rising to the right -->
+<g id="gavel-handle" transform="translate(150 446) rotate(-14)">
+<path fill="url(#wd)" d="M20 -13 Q40 -16 52 -10 L170 -10 Q184 -18 202 -16 Q216 -12 216 0 Q216 12 202 16 Q184 18 170 10 L52 10 Q40 16 20 13 Z"/>
+</g>
+<g id="gavel-head" transform="translate(150 446) rotate(-14)">
+<rect x="-31" y="-62" width="62" height="124" rx="14" fill="url(#wd)"/>
+<rect x="-38" y="-64" width="76" height="27" rx="11" fill="url(#wd)"/>
+<rect x="-38" y="37" width="76" height="27" rx="11" fill="url(#wd)"/>
+</g>
+<g id="gavel-band" transform="translate(150 446) rotate(-14)">
+<rect x="-33" y="-14" width="66" height="28" rx="5" fill="url(#bd)"/>
+</g>
+</svg>

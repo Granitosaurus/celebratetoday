@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFC83D" stop-opacity=".7"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+<linearGradient id="bd" x1="182" x2="330" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6DBC0"/><stop offset=".14" stop-color="#F5EEDC"/><stop offset=".5" stop-color="#F1E6CC"/><stop offset="1" stop-color="#D9CBAE"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#D9CBAE" stop-opacity="0"/><stop offset=".55" stop-color="#CDBB98"/><stop offset="1" stop-color="#B7A27D"/></linearGradient>
+<linearGradient id="fo" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFBA33"/><stop offset="1" stop-color="#EC8A14"/></linearGradient>
+<linearGradient id="rp" x1="0" y1="360" x2="0" y2="490" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#DCAD74"/><stop offset="1" stop-color="#CB975E"/></linearGradient>
+</defs>
+<g id="glow"><circle cx="256" cy="100" r="98" fill="url(#gl)"/></g>
+<g id="rope-back" fill="none">
+<path d="M88 425A168 43 0 0 1 424 425" stroke="#865C34" stroke-width="40"/>
+<path d="M88 425A168 43 0 0 1 424 425" stroke="url(#rp)" stroke-width="30"/>
+</g>
+<g id="candle-body"><path d="M182 170Q182 154 200 154H312Q330 154 330 170V438C330 448 297 456 256 456S182 448 182 438Z" fill="url(#bd)"/></g>
+<g id="candle-shade"><path d="M274 172H330V438C330 447 307 454 274 456Z" fill="url(#sh)"/></g>
+<g id="candle-top">
+<ellipse cx="256" cy="170" rx="74" ry="18" fill="#C9B691"/>
+<ellipse cx="256" cy="168" rx="62" ry="12" fill="#E6D5AE"/>
+</g>
+<g id="wick"><path d="M256 170Q254 154 257 138" fill="none" stroke="#3B322C" stroke-width="12" stroke-linecap="round"/></g>
+<g id="flame-outer"><path d="M258 22C265 52 290 74 290 108C290 132 275 147 256 147S222 132 222 108C222 76 252 56 258 22Z" fill="url(#fo)"/></g>
+<g id="flame-inner"><path d="M257 70C261 90 274 101 274 118C274 131 266 138 256 138S238 131 238 118C238 101 253 90 257 70Z" fill="#FFE99A"/></g>
+<g id="rope-front" fill="none">
+<path d="M424 425A168 43 0 0 1 326 464M186 464A168 43 0 0 1 88 425" stroke="#865C34" stroke-width="40"/>
+<path d="M424 424A168 43 0 0 1 326 464M186 464A168 43 0 0 1 88 424" stroke="url(#rp)" stroke-width="30"/>
+</g>
+<g id="rope-twists" fill="none" stroke="#865C34" stroke-width="9" stroke-linecap="round">
+<path d="M428 444L401 434M392 461L370 444M356 472L336 450M171 475L160 447M135 468L126 439M96 454L98 424"/>
+<path d="M84 406L111 416M120 387L142 406M156 378L175 400M340 375L352 403M377 383L386 412M416 396L414 426"/>
+</g>
+<g id="rope-frayed-ends" fill="#CB975E" stroke="#865C34" stroke-width="5" stroke-linejoin="round">
+<path d="M325 446Q308 446 286 433Q297 453 325 460ZM325 457Q305 459 278 467Q305 470 325 470ZM325 467Q313 477 304 494Q317 485 327 482Z"/>
+<path d="M187 446Q204 444 223 436Q213 455 187 460ZM187 457Q209 463 236 459Q211 473 187 470ZM187 467Q197 479 213 490Q197 486 185 482Z"/>
+</g>
+</svg>

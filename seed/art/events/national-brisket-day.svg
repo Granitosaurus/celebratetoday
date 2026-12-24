@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5CB8C"/><stop offset="1" stop-color="#DDA261"/></linearGradient>
+<linearGradient id="bark" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#4A2A1F"/><stop offset=".5" stop-color="#321B14"/><stop offset="1" stop-color="#22100C"/></linearGradient>
+<linearGradient id="meat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2926A"/><stop offset="1" stop-color="#BA7752"/></linearGradient>
+<path id="outer" d="M0,-8V-72C0,-96 18,-108 44,-107C62,-106 70,-102 82,-98C95,-93 100,-84 100,-70V-8Q100,0 90,0H10Q0,0 0,-8Z"/>
+<path id="fat" d="M10,-70C10,-88 24,-98 44,-97C61,-96 68,-93 78,-89C86,-85 90,-79 90,-68C80,-76 70,-82 50,-83C30,-84 19,-79 10,-70Z"/>
+<path id="ring" fill-rule="evenodd" d="M10,-14V-70C19,-79 30,-84 50,-83C70,-82 80,-76 90,-68V-14Q90,-10 85,-10H15Q10,-10 10,-14ZM21,-66V-24Q21,-21 25,-21H75Q79,-21 79,-24V-63C71,-70 62,-73 49,-73C36,-73 28,-71 21,-66Z"/>
+<path id="inner" d="M20,-66C28,-72 36,-74 49,-74C62,-74 72,-71 80,-63V-23Q80,-20 75,-20H25Q20,-20 20,-23Z"/>
+<mask id="notBack" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><g transform="translate(272,336) skewX(-15)" fill="#000"><use href="#outer" x="-7" y="-2"/><use href="#outer"/></g></mask>
+<mask id="notMid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><g transform="translate(310,343) skewX(-15)" fill="#000"><use href="#outer" x="-7" y="-2"/><use href="#outer"/></g></mask>
+<mask id="notFront" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><g transform="translate(350,350) skewX(-15) scale(1.04)" fill="#000"><use href="#outer" x="-7" y="-2"/><use href="#outer"/></g></mask>
+</defs>
+<g id="board"><path d="M46,286H466Q484,286 487,300L498,358Q500,372 484,372H28Q12,372 14,358L25,300Q28,286 46,286Z" fill="url(#wood)"/></g>
+<g id="board-edge"><path d="M14,358Q14,372 28,372H484Q498,372 498,358V376Q498,394 478,394H34Q14,394 14,376Z" fill="#9C6331"/></g>
+<g id="brisket-body"><path d="M262,211C215,205 150,204 108,214C66,224 44,248 44,283C44,315 62,330 98,332C140,335 195,332 232,328L290,315L292,240Z" fill="url(#bark)"/></g>
+<g id="bark-highlights" fill="#8A4E35">
+<path d="M66,249C78,226 118,215 168,214C200,212 232,214 252,220C224,229 188,226 150,230C116,233 88,238 66,249Z"/>
+<ellipse cx="110" cy="265" rx="20" ry="9" transform="rotate(-20 110 265)" opacity=".8"/>
+<ellipse cx="170" cy="253" rx="23" ry="9" transform="rotate(-6 170 253)" opacity=".75"/>
+<ellipse cx="155" cy="298" rx="21" ry="9" transform="rotate(8 155 298)" opacity=".6"/>
+</g>
+<g id="body-cut-face" mask="url(#notBack)"><g transform="translate(210,329) skewX(-9) scale(.95,1.09)"><use href="#outer" fill="#2A1510"/><use href="#inner" fill="url(#meat)"/></g></g>
+<g id="slice-back" mask="url(#notMid)"><g transform="translate(272,336) skewX(-15)"><use href="#outer" x="-7" y="-2" fill="#6B3D2A"/><use href="#outer" fill="#2A1510"/><use href="#inner" fill="url(#meat)"/></g></g>
+<g id="slice-middle" mask="url(#notFront)"><g transform="translate(310,343) skewX(-15)"><use href="#outer" x="-7" y="-2" fill="#6B3D2A"/><use href="#outer" fill="#2A1510"/><use href="#inner" fill="url(#meat)"/></g></g>
+<g id="slice-front"><g transform="translate(350,350) skewX(-15) scale(1.04)"><use href="#outer" x="-7" y="-2" fill="#6B3D2A"/><use href="#outer" fill="#2A1510"/><use href="#inner" fill="url(#meat)"/></g></g>
+<g id="fat-edges" fill="#F5D595">
+<g mask="url(#notBack)"><use href="#fat" transform="translate(210,329) skewX(-9) scale(.95,1.09)"/></g>
+<g mask="url(#notMid)"><use href="#fat" transform="translate(272,336) skewX(-15)"/></g>
+<g mask="url(#notFront)"><use href="#fat" transform="translate(310,343) skewX(-15)"/></g>
+<use href="#fat" transform="translate(350,350) skewX(-15) scale(1.04)"/>
+</g>
+<g id="smoke-rings" fill="#E2676F">
+<g mask="url(#notBack)"><use href="#ring" transform="translate(210,329) skewX(-9) scale(.95,1.09)"/></g>
+<g mask="url(#notMid)"><use href="#ring" transform="translate(272,336) skewX(-15)"/></g>
+<g mask="url(#notFront)"><use href="#ring" transform="translate(310,343) skewX(-15)"/></g>
+<use href="#ring" transform="translate(350,350) skewX(-15) scale(1.04)"/>
+</g>
+<g id="meat-grain" stroke="#7A3D28" stroke-width="9" stroke-linecap="round" fill="none">
+<g transform="translate(350,350) skewX(-15) scale(1.04)"><path d="M30,-55L47,-64M55,-49L70,-57M30,-33L46,-42M54,-27L69,-35"/></g>
+</g>
+</svg>

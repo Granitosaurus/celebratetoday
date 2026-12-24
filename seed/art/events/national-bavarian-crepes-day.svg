@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF3F7"/><stop offset="1" stop-color="#C9D6E1"/></linearGradient>
+<linearGradient id="cr" gradientUnits="userSpaceOnUse" x1="0" y1="-48" x2="0" y2="48"><stop offset="0" stop-color="#FFE09A"/><stop offset=".55" stop-color="#F7C663"/><stop offset="1" stop-color="#E0A043"/></linearGradient>
+<radialGradient id="cf" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFFCF0"/><stop offset="1" stop-color="#FBE9BC"/></radialGradient>
+<radialGradient id="wh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#F4F7FA"/><stop offset="1" stop-color="#C8D4E0"/></radialGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4525C"/><stop offset="1" stop-color="#B81E30"/></linearGradient>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="336" rx="242" ry="126" fill="#8FA2B3"/></g>
+<g id="plate"><ellipse cx="256" cy="320" rx="242" ry="126" fill="#B4C2CE"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="312" rx="234" ry="117" fill="url(#pl)"/><ellipse cx="256" cy="316" rx="198" ry="93" fill="#D5DFE8"/></g>
+<!-- rolls: local x along axis, length 340, thickness 96, rotated -34 deg -->
+<g id="crepe-back">
+<g transform="translate(212 222) rotate(-34)">
+<path d="M-160 -48 H150 C178 -48 184 48 150 48 H-160 Z" fill="#A9BBCB" transform="translate(6 12)"/>
+<path d="M-160 -50 H148 C184 -50 184 50 148 50 H-160 C-188 50 -188 -50 -160 -50 Z" fill="url(#cr)"/>
+<ellipse cx="-160" cy="0" rx="28" ry="50" fill="#C98436"/>
+</g>
+</g>
+<g id="crepe-back-filling">
+<g transform="translate(212 222) rotate(-34)">
+<path d="M-166 -36 C-150 -39 -141 -18 -142 0 C-141 22 -150 38 -167 36 C-182 40 -195 28 -191 16 C-203 7 -201 -10 -191 -16 C-195 -31 -181 -40 -166 -36 Z" fill="url(#cf)"/>
+</g>
+</g>
+<g id="crepe-back-spots">
+<g transform="translate(212 222) rotate(-34)" fill="#C98436">
+<path d="M-112 -22 q14 -14 30 -4 q8 14 -10 17 q-22 4 -20 -13Z"/>
+<path d="M-42 -33 q18 -8 26 3 q0 13 -18 10 q-14 -2 -8 -13Z"/>
+<path d="M92 -24 q16 -13 31 0 q3 15 -15 14 q-20 2 -16 -14Z"/>
+<path d="M126 12 q12 -8 20 2 q-1 12 -14 10 q-11 -2 -6 -12Z"/>
+<path d="M-134 6 C-60 -8 50 10 164 -6" fill="none" stroke="#C98436" stroke-width="13" stroke-linecap="round"/>
+</g>
+</g>
+<g id="crepe-front">
+<g transform="translate(290 314) rotate(-34)">
+<path d="M-160 -50 H148 C184 -50 184 50 148 50 H-160 Z" fill="#8FA2B3" transform="translate(6 13)"/>
+<path d="M-160 -52 H148 C186 -52 186 52 148 52 H-160 C-190 52 -190 -52 -160 -52 Z" fill="#A8682A" transform="translate(0 -2)"/>
+<path d="M-160 -50 H148 C184 -50 184 50 148 50 H-160 C-188 50 -188 -50 -160 -50 Z" fill="url(#cr)"/>
+<ellipse cx="-160" cy="0" rx="28" ry="50" fill="#C98436"/>
+</g>
+</g>
+<g id="crepe-front-filling">
+<g transform="translate(290 314) rotate(-34)">
+<path d="M-166 -36 C-150 -39 -141 -18 -142 0 C-141 22 -150 38 -167 36 C-182 40 -195 28 -191 16 C-203 7 -201 -10 -191 -16 C-195 -31 -181 -40 -166 -36 Z" fill="url(#cf)"/>
+</g>
+</g>
+<g id="crepe-front-fold">
+<g transform="translate(290 314) rotate(-34)" fill="none" stroke-linecap="round">
+<path d="M-135 8 C-60 -8 50 14 166 -4" stroke="#FFE7AC" stroke-width="8" transform="translate(0 -10)"/>
+<path d="M-135 8 C-60 -8 50 14 166 -4" stroke="#BC7830" stroke-width="13"/>
+</g>
+</g>
+<g id="crepe-front-spots">
+<g transform="translate(290 314) rotate(-34)" fill="#C98436">
+<path d="M-116 20 q16 -12 32 0 q4 17 -16 17 q-21 0 -16 -17Z"/>
+<path d="M-100 -34 q15 -9 26 1 q0 13 -16 11 q-15 -1 -10 -12Z"/>
+<path d="M76 24 q18 -12 32 -1 q0 15 -18 14 q-18 0 -14 -13Z"/>
+<path d="M112 -32 q14 -10 27 1 q1 14 -15 13 q-17 -1 -12 -14Z"/>
+</g>
+</g>
+<g id="whipped-cream" transform="translate(262 256) scale(.86) translate(-265 -240)">
+<path d="M196 288 C168 270 178 232 211 230 C205 198 236 180 259 188 C263 166 278 156 292 148 C290 168 318 178 315 200 C345 196 364 226 345 246 C369 264 353 298 322 294 C307 318 270 318 252 303 C233 315 204 309 196 288 Z" fill="url(#wh)" stroke="#AFC0D0" stroke-width="7" stroke-linejoin="round"/>
+<path d="M214 244 C236 268 292 266 330 236 M237 212 C256 228 288 224 305 206" fill="none" stroke="#C5D2DE" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="strawberries" transform="translate(262 256) scale(.9) translate(-265 -240)">
+<g transform="translate(236 208) rotate(-20)">
+<path d="M0 36 C-18 30 -36 6 -34 -12 C-30 -32 -10 -30 0 -22 C10 -30 30 -32 34 -12 C36 6 18 30 0 36 Z" fill="url(#st)"/>
+<path d="M-20 -24 L-4 -24 L0 -38 L5 -24 L21 -25 L8 -15 L-8 -15 Z" fill="#4E8B3A" stroke="#4E8B3A" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g transform="translate(305 222) rotate(22)">
+<path d="M0 36 C-18 30 -36 6 -34 -12 C-30 -32 -10 -30 0 -22 C10 -30 30 -32 34 -12 C36 6 18 30 0 36 Z" fill="url(#st)"/>
+<ellipse cx="0" cy="2" rx="17" ry="20" fill="#F7868A"/><ellipse cx="0" cy="4" rx="7" ry="11" fill="#FFE3DC"/>
+</g>
+</g>
+</svg>

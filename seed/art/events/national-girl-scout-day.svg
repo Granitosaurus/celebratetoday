@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72EBA6"/><stop offset="1" stop-color="#3FCB7E"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25A562"/><stop offset="1" stop-color="#1B8F51"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8F5E0"/><stop offset="1" stop-color="#A9DDB8"/></linearGradient>
+<linearGradient id="pane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFEFA"/><stop offset="1" stop-color="#E6F3E2"/></linearGradient>
+<radialGradient id="choc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#80492F"/><stop offset=".55" stop-color="#57301F"/><stop offset="1" stop-color="#422316"/></radialGradient>
+<clipPath id="bit"><path d="M288 366A62 62 0 1 0 347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="box-flap">
+<path d="M156 96L174 31Q177 22 187 22H414Q424 22 421 32L396 96Z" fill="url(#flap)"/>
+</g>
+<g id="box-inside">
+<path d="M96 120L156 96H396L336 120Z" fill="#8FD3A5"/>
+</g>
+<g id="cookies-in-box">
+<circle cx="150" cy="132" r="52" fill="url(#choc)"/>
+<path d="M112 120A40 40 0 0 1 148 91" fill="none" stroke="#A86C4C" stroke-width="13" stroke-linecap="round"/>
+<circle cx="298" cy="132" r="52" fill="url(#choc)"/>
+<path d="M265 106A40 40 0 0 1 298 91" fill="none" stroke="#A86C4C" stroke-width="13" stroke-linecap="round"/>
+<circle cx="224" cy="126" r="59" fill="#D5F6E0"/>
+<circle cx="224" cy="126" r="51" fill="url(#choc)"/>
+<path d="M187 114A40 40 0 0 1 223 86" fill="none" stroke="#A86C4C" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="box-side">
+<path d="M336 120L396 96V424Q396 430 390 433L336 456Z" fill="url(#side)"/>
+</g>
+<g id="box-front">
+<path d="M96 120H336V456H106Q96 456 96 446Z" fill="url(#front)"/>
+<path d="M96 120H336V134H96Z" fill="#B8F5CF"/>
+</g>
+<g id="front-panel">
+<rect x="122" y="164" width="188" height="178" rx="30" fill="url(#pane)"/>
+</g>
+<g id="panel-cookie">
+<circle cx="216" cy="253" r="62" fill="url(#choc)"/>
+</g>
+<g id="cookie-left">
+<circle cx="146" cy="428" r="70" fill="#E4FAEA"/>
+<circle cx="146" cy="428" r="62" fill="url(#choc)"/>
+</g>
+<g id="cookie-right-bitten">
+<path d="M288 366A62 62 0 1 0 347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366Z" fill="none" stroke="#E4FAEA" stroke-width="16" stroke-linejoin="round"/>
+<path d="M347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366" fill="none" stroke="#E4FAEA" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M288 366A62 62 0 1 0 347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366Z" fill="url(#choc)"/>
+</g>
+<g id="bite-crumb">
+<g clip-path="url(#bit)" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366" stroke="#D09468" stroke-width="44"/>
+<path d="M347 441A24 24 0 0 1 310 422A20 20 0 0 1 287 395A15 15 0 0 1 288 366" stroke="#2B1710" stroke-width="26"/>
+</g>
+</g>
+<g id="cookie-highlights" fill="none" stroke="#A86C4C" stroke-width="14" stroke-linecap="round">
+<path d="M175 236A45 45 0 0 1 207 209"/>
+<path d="M105 411A45 45 0 0 1 137 384"/>
+<path d="M242 414A45 45 0 0 1 269 385"/>
+</g>
+</svg>

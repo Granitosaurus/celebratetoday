@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DE3EF"/><stop offset=".55" stop-color="#6CC3D6"/><stop offset="1" stop-color="#4A9DB4"/></linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD35C"/><stop offset="1" stop-color="#FFA52E"/></linearGradient>
+<radialGradient id="cream" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".6" stop-color="#FFF3DB"/><stop offset="1" stop-color="#E6C995"/></radialGradient>
+<radialGradient id="half" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D9482B"/><stop offset=".36" stop-color="#D9482B"/><stop offset=".55" stop-color="#F4793A"/><stop offset=".74" stop-color="#FFC04A"/><stop offset="1" stop-color="#FFD466"/></radialGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F47B52"/><stop offset="1" stop-color="#C9391F"/></linearGradient>
+<linearGradient id="pit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9603A"/><stop offset="1" stop-color="#6A3319"/></linearGradient>
+<!-- crescent slice, centred on origin, pointing up, outer curve on the left -->
+<g id="slice">
+<path d="M22 -76C-26 -74 -56 -40 -56 2C-56 46 -18 78 30 76C40 75 40 66 34 60C16 42 8 22 8 0C8 -24 16 -46 32 -62C40 -70 34 -77 22 -76Z" fill="#E4552F"/>
+<path d="M22 -70C-18 -66 -43 -35 -43 3C-43 42 -12 69 31 71C35 70 34 67 31 64C11 45 2 23 2 0C2 -25 11 -49 28 -65C31 -69 27 -71 22 -70Z" fill="url(#flesh)"/>
+</g>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-foot"><path d="M162 438L154 472Q154 490 236 490Q318 490 318 472L310 438Z" fill="#4592A8"/></g>
+<g id="bowl-inside"><ellipse cx="236" cy="290" rx="214" ry="50" fill="#3C869D"/></g>
+<g id="slices-back">
+<use href="#slice" transform="translate(105 232) rotate(-30) scale(1.04)"/>
+<use href="#slice" transform="translate(166 172) rotate(-4) scale(1.04)"/>
+<use href="#slice" transform="translate(316 176) rotate(8) scale(-1.04 1.04)"/>
+<use href="#slice" transform="translate(377 236) rotate(36) scale(-1.04 1.04)"/>
+</g>
+<g id="cream-base"><path d="M132 270C122 232 146 208 182 208C196 190 282 190 298 208C334 208 356 234 344 270C330 312 148 312 132 270Z" fill="url(#cream)"/></g>
+<g id="cream-swirl">
+<path d="M150 235C146 200 172 178 204 176C240 160 300 164 318 194C340 214 328 240 306 244C260 262 180 262 150 235Z" fill="#DDBE88"/>
+<path d="M152 228C148 196 174 174 206 172C240 156 296 160 314 188C334 208 324 232 302 236C256 250 186 252 152 228Z" fill="url(#cream)"/>
+<path d="M176 182C170 154 196 134 222 134C248 118 292 128 298 154C312 172 300 190 280 192C244 204 196 204 176 182Z" fill="#DDBE88"/>
+<path d="M178 175C172 148 198 128 224 128C248 112 288 122 294 147C308 164 297 181 278 182C244 193 200 195 178 175Z" fill="url(#cream)"/>
+</g>
+<g id="cream-tip">
+<path d="M200 138C192 112 214 100 234 90C250 82 254 68 244 52C278 58 292 86 276 104C290 116 288 134 272 140C250 152 214 152 200 138Z" fill="#DDBE88"/>
+<path d="M202 131C196 110 216 98 236 88C251 80 255 68 246 55C274 62 285 86 268 103C282 112 283 126 270 132C250 143 218 143 202 131Z" fill="url(#cream)"/>
+</g>
+<g id="slices-front">
+<use href="#slice" transform="translate(178 284) rotate(-68) scale(1.02)"/>
+</g>
+<g id="bowl-body"><path d="M22 290C22 318 118 340 236 340C354 340 450 318 450 290C446 390 358 456 236 456C114 456 26 390 22 290Z" fill="url(#bowl)"/></g>
+<g id="bowl-rim"><path d="M22 290C22 318 118 340 236 340C354 340 450 318 450 290" fill="none" stroke="#D0F3F8" stroke-width="16" stroke-linecap="round"/></g>
+<g id="peach-half-skin" transform="translate(394 390) scale(.92) translate(-394 -386)"><path d="M380 291C420 270 494 300 495 372C496 440 446 492 386 490C326 488 290 440 292 382C294 318 340 278 380 291Z" fill="url(#skin)"/></g>
+<g id="peach-half-flesh" transform="translate(394 390) scale(.92) translate(-394 -386)"><path d="M374 305C410 290 473 316 474 378C475 436 434 476 381 475C330 474 303 434 305 385C307 332 342 298 374 305Z" fill="url(#half)"/></g>
+<g id="peach-half-blush" transform="translate(394 390) scale(.92) translate(-394 -386)"><path d="M352 300Q366 320 377 312Q388 302 380 291Q366 290 352 300Z" fill="#C9391F"/></g>
+<g id="peach-pit" transform="translate(394 390) scale(.92) translate(-394 -386)"><ellipse cx="389" cy="390" rx="32" ry="43" transform="rotate(12 389 390)" fill="url(#pit)"/><path d="M379 368Q368 386 374 405" fill="none" stroke="#C98555" stroke-width="9" stroke-linecap="round"/></g>
+</svg>

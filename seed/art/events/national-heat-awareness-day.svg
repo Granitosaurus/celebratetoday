@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gs" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#FFB31A"/></radialGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F26255"/><stop offset="0.55" stop-color="#E2483D"/><stop offset="1" stop-color="#BE3129"/></linearGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F6DFB4"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9734C"/><stop offset="1" stop-color="#70472E"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FDBFA"/><stop offset="1" stop-color="#45B4E8"/></linearGradient>
+</defs>
+<g id="sun-rays" fill="#F47B20" stroke="#F47B20" stroke-width="5" stroke-linejoin="round">
+<path d="M317 107L294 85L325 79Z"/>
+<path d="M340 61L339 32L367 46Z"/>
+<path d="M386 42L408 20L419 50Z"/>
+<path d="M437 58L466 54L456 84Z"/>
+<path d="M466 105L492 120L466 135Z"/>
+<path d="M458 165L468 186L439 184Z"/>
+</g>
+<g id="sun"><circle cx="390" cy="120" r="70" fill="url(#gs)"/></g>
+<g id="ground-shade"><ellipse cx="222" cy="469" rx="178" ry="25" fill="#CDC3D0"/></g>
+<g id="pole">
+<rect x="245" y="230" width="22" height="242" rx="7" fill="url(#gp)"/>
+<circle cx="256" cy="117" r="13" fill="#8A5A3B"/>
+</g>
+<g id="canopy-main">
+<path d="M38 250C48 172 138 120 256 120C374 120 464 172 474 250Q440 286 406 252Q359 290 312 254Q256 294 200 254Q153 290 106 252Q72 286 38 250Z" fill="url(#gr)"/>
+</g>
+<g id="canopy-stripes" fill="url(#gc)">
+<path d="M256 120C190 128 118 176 106 252Q153 290 200 254C204 190 224 140 256 120Z"/>
+<path d="M256 120C322 128 394 176 406 252Q359 290 312 254C308 190 288 140 256 120Z"/>
+</g>
+<g id="canopy-edge">
+<path d="M38 250Q72 262 106 252Q72 286 38 250Z" fill="#B52D27"/>
+<path d="M106 252Q153 266 200 254Q153 290 106 252Z" fill="#E3BC7C"/>
+<path d="M200 254Q256 268 312 254Q256 294 200 254Z" fill="#B52D27"/>
+<path d="M312 254Q359 266 406 252Q359 290 312 254Z" fill="#E3BC7C"/>
+<path d="M406 252Q440 262 474 250Q440 286 406 252Z" fill="#9F251F"/>
+</g>
+<g id="glass-back">
+<path d="M114 306L124 468Q166 486 208 468L218 306Z" fill="#DDF4FC"/>
+<ellipse cx="166" cy="306" rx="52" ry="11" fill="#BDE3F2" stroke="#3C87AE" stroke-width="7"/>
+</g>
+<g id="water">
+<path d="M116 339L124 464Q166 482 208 464L216 339Z" fill="url(#gw)"/>
+<ellipse cx="166" cy="339" rx="50" ry="9" fill="#8AD5F4"/>
+</g>
+<g id="ice-cubes" stroke-linejoin="round" stroke-width="5">
+<g transform="rotate(-12 144 337)"><rect x="124" y="317" width="40" height="40" rx="7" fill="#DDF4FC" stroke="#2F86B5"/><path d="M131 326H152" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="rotate(14 189 340)"><rect x="170" y="321" width="38" height="38" rx="7" fill="#C4E9F8" stroke="#2F86B5"/><path d="M177 330H196" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+<g id="glass-front" fill="none" stroke="#4A9CC6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M114 306L124 468Q166 486 208 468L218 306" stroke-width="10"/>
+<path d="M114 306Q166 328 218 306" stroke-width="8"/>
+<path d="M128 466Q166 478 204 466" stroke="#B9E5F7" stroke-width="7"/>
+</g>
+<g id="glass-highlight"><path d="M131 364L137 447" stroke="#F2FBFF" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+</svg>

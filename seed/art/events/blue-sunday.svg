@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="248" y1="0" x2="264" y2="0"><stop offset="0" stop-color="#B4C1D2"/><stop offset="1" stop-color="#697A95"/></linearGradient>
+ <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F95F4"/><stop offset="1" stop-color="#2475E0"/></linearGradient>
+ <linearGradient id="fo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBE7FF"/><stop offset="1" stop-color="#7DB9F5"/></linearGradient>
+ <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5BAAF8"/><stop offset="1" stop-color="#2F86E8"/></linearGradient>
+ <radialGradient id="pn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F4F7FB"/><stop offset="1" stop-color="#BFCBDC"/></radialGradient>
+ <path id="f" d="M256 163 L256 18 Q308 36 360 70 Q326 112 256 163Z"/>
+ <path id="s" d="M253 163 L253 30 L256 22 Q269 96 280 145 L256 163Z"/>
+ <path id="o" d="M256 18 C224 36 193 68 188 111 Q217 141 256 163Z"/>
+</defs>
+<g id="stick"><rect x="248.5" y="163" width="15" height="331" rx="7.5" fill="url(#st)"/></g>
+<g id="ribbon-tails" transform="translate(256 334) scale(.8 .92) translate(-256 -334)">
+ <path d="M268 376 L247 369 C238 393 228 415 217 436 L233 433 L242 446 C250 421 259 398 268 376Z" fill="#174F9F"/>
+ <path d="M244 376 L265 369 C274 393 284 415 295 436 L279 433 L270 446 C262 421 253 398 244 376Z" fill="url(#rb)"/>
+</g>
+<g id="ribbon-loop" transform="translate(256 334) scale(.8 .92) translate(-256 -334)">
+ <path d="M244 390 C228 370 215 334 256 334 C297 334 284 370 268 390 L251 379 C263 364 275 351 256 351 C237 351 249 364 261 379Z" fill="url(#rb)"/>
+</g>
+<g id="blade-top"><use href="#f" fill="url(#fr)"/></g>
+<g id="blade-right"><use href="#f" fill="url(#fr)" transform="rotate(90 256 163)"/></g>
+<g id="blade-bottom"><use href="#f" fill="url(#fr)" transform="rotate(180 256 163)"/></g>
+<g id="blade-left"><use href="#f" fill="url(#fr)" transform="rotate(270 256 163)"/></g>
+<g id="blade-folds">
+ <g fill="#134A9C"><use href="#s"/><use href="#s" transform="rotate(90 256 163)"/><use href="#s" transform="rotate(180 256 163)"/><use href="#s" transform="rotate(270 256 163)"/></g>
+ <use href="#o" fill="url(#fo)"/>
+ <use href="#o" fill="url(#fo)" transform="rotate(90 256 163)"/>
+ <use href="#o" fill="url(#fo)" transform="rotate(180 256 163)"/>
+ <use href="#o" fill="url(#fo)" transform="rotate(270 256 163)"/>
+</g>
+<g id="centre-pin"><circle cx="258" cy="166" r="23" fill="#134A9C"/><circle cx="256" cy="163" r="19" fill="url(#pn)"/></g>
+</svg>

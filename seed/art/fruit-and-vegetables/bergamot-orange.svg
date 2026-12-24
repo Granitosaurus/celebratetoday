@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="135" cy="215" r="240">
+<stop offset="0" stop-color="#E4E64E"/><stop offset=".55" stop-color="#CBD330"/><stop offset="1" stop-color="#A5B926"/>
+</radialGradient>
+<radialGradient id="hi"><stop offset="0" stop-color="#F6F4A0"/><stop offset="1" stop-color="#F6F4A0" stop-opacity="0"/></radialGradient>
+<linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F9A48"/><stop offset="1" stop-color="#2F7D3B"/></linearGradient>
+<linearGradient id="leafB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CBA55"/><stop offset="1" stop-color="#33893F"/></linearGradient>
+<linearGradient id="rind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B9C92F"/><stop offset="1" stop-color="#758C1F"/></linearGradient>
+<radialGradient id="flesh" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="96"><stop offset="0" stop-color="#DCE366"/><stop offset="1" stop-color="#BFCC3C"/></radialGradient>
+<path id="seg" d="M-4-22L-20-84Q-22-90-15-92Q0-97 15-92Q22-90 20-84L4-22Q0-16-4-22Z" fill="url(#flesh)"/>
+</defs>
+<g id="leaf-back">
+<path d="M187 96C160 40 91 8 22 36C50 98 123 126 187 96Z" fill="url(#leafA)"/>
+<path d="M180 92Q115 60 50 46" fill="none" stroke="#A6DC8C" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="stem">
+<path d="M171 128C176 110 176 92 172 78Q185 68 201 74C199 92 199 110 202 128Z" fill="#6B7A33"/>
+</g>
+<g id="whole-fruit">
+<path d="M158 123Q185 112 214 123C233 131 231 148 251 160C300 182 332 233 332 290C332 373 270 426 185 426C100 426 40 373 40 290C40 233 72 182 121 160C141 148 139 131 158 123Z" fill="url(#skin)"/>
+</g>
+<g id="whole-fruit-shade">
+<path d="M326 253C338 345 287 426 185 426C130 426 85 408 62 374C105 402 180 410 235 388C297 362 326 313 326 253Z" fill="#8FA62B" opacity=".75"/>
+<path d="M160 130Q186 143 212 130Q200 122 186 122Q172 122 160 130Z" fill="#8FA62B"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="115" cy="232" rx="62" ry="50" transform="rotate(-35 115 232)" fill="url(#hi)"/>
+</g>
+<g id="skin-pores" fill="#8FA62B">
+<circle cx="174" cy="178" r="6"/><circle cx="135" cy="197" r="5.5"/><circle cx="223" cy="201" r="6.5"/><circle cx="88" cy="247" r="6"/><circle cx="175" cy="240" r="6"/><circle cx="270" cy="232" r="6"/><circle cx="131" cy="287" r="6.5"/><circle cx="215" cy="274" r="5.5"/><circle cx="73" cy="313" r="6"/><circle cx="178" cy="331" r="6"/><circle cx="111" cy="354" r="6.5"/><circle cx="213" cy="374" r="6"/>
+</g>
+<g id="leaf-front">
+<path d="M190 101C222 36 305 20 387 68C340 131 252 147 190 101Z" fill="url(#leafB)"/>
+<path d="M194 100Q275 73 354 71" fill="none" stroke="#C2EA9C" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="half-rind">
+<circle cx="370" cy="370" r="120" fill="url(#rind)"/>
+</g>
+<g id="half-pith">
+<circle cx="370" cy="370" r="109" fill="#F8F5DC"/>
+</g>
+<g id="half-segments" transform="translate(370 370)">
+<use href="#seg"/><use href="#seg" transform="rotate(32.73)"/><use href="#seg" transform="rotate(65.45)"/><use href="#seg" transform="rotate(98.18)"/><use href="#seg" transform="rotate(130.91)"/><use href="#seg" transform="rotate(163.64)"/><use href="#seg" transform="rotate(196.36)"/><use href="#seg" transform="rotate(229.09)"/><use href="#seg" transform="rotate(261.82)"/><use href="#seg" transform="rotate(294.55)"/><use href="#seg" transform="rotate(327.27)"/>
+</g>
+<g id="half-centre">
+<circle cx="370" cy="370" r="15" fill="#F8F5DC"/>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F8FE"/><stop offset="1" stop-color="#B4E4F6"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4709C"/><stop offset="1" stop-color="#C92E62"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="-60" y1="-100" x2="40" y2="100"><stop offset="0" stop-color="#FFA87F"/><stop offset="1" stop-color="#F4845F"/></linearGradient>
+<path id="leg" d="M-5 0 C-5 -24 -15 -48 -9 -68 C-4 -84 12 -84 13 -68 C15 -48 6 -24 5 0Z"/>
+<g id="legrow">
+<use xlink:href="#leg" transform="translate(-94 -12) rotate(-18) scale(1 .9)"/>
+<use xlink:href="#leg" transform="translate(-71 -12) rotate(-5) scale(1 1.04)"/>
+<use xlink:href="#leg" transform="translate(-48 -12) rotate(8) scale(1 1.14)"/>
+<use xlink:href="#leg" transform="translate(-25 -12) rotate(21) scale(1 1.18)"/>
+<use xlink:href="#leg" transform="translate(-2 -12) rotate(34) scale(1 1.14)"/>
+<use xlink:href="#leg" transform="translate(20 -12) rotate(47) scale(1 1.03)"/>
+<use xlink:href="#leg" transform="translate(40 -12) rotate(61) scale(1 .87)"/>
+</g>
+</defs>
+<g id="tank-back"><rect x="24" y="52" width="464" height="440" rx="58" fill="#EAF7FC"/></g>
+<g id="water"><path d="M36 108 H476 V430 Q476 480 426 480 H86 Q36 480 36 430 Z" fill="url(#w)"/></g>
+<g id="water-line"><path d="M36 108 Q92 98 146 108 T256 108 T366 108 T476 108" fill="none" stroke="#4A7FA5" stroke-width="12"/></g>
+<g id="bubbles" fill="#FFFFFF" stroke="#4A7FA5" stroke-width="7">
+<circle cx="425" cy="162" r="19"/><circle cx="446" cy="209" r="11"/><circle cx="73" cy="350" r="13"/>
+</g>
+<g id="small-shrimp-left" transform="translate(128 415) rotate(-18) scale(.85)">
+<path d="M-18 0 L-26 -25M0 0 L-3 -28M18 0 L19 -23M-18 0 L-26 25M0 0 L-3 28M18 0 L19 23" stroke="#E8704C" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M-30 -14 C-5 -16 15 -8 35 -5 L57 -13 L50 0 L57 13 L35 5 C15 8 -5 16 -30 14 C-52 12 -52 -12 -30 -14Z" fill="#C9472F"/>
+<circle cx="-40" cy="-18" r="10" fill="#2B2230"/><circle cx="-40" cy="18" r="10" fill="#2B2230"/>
+</g>
+<g id="small-shrimp-right" transform="translate(420 290) rotate(110) scale(.85)">
+<path d="M-18 0 L-26 -25M0 0 L-3 -28M18 0 L19 -23M-18 0 L-26 25M0 0 L-3 28M18 0 L19 23" stroke="#E8704C" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M-30 -14 C-5 -16 15 -8 35 -5 L57 -13 L50 0 L57 13 L35 5 C15 8 -5 16 -30 14 C-52 12 -52 -12 -30 -14Z" fill="#C9472F"/>
+<circle cx="-40" cy="-18" r="10" fill="#2B2230"/><circle cx="-40" cy="18" r="10" fill="#2B2230"/>
+</g>
+<g id="shrimp-legs" transform="translate(250 278) rotate(36) scale(.95)" fill="url(#l)">
+<use xlink:href="#legrow"/>
+<use xlink:href="#legrow" transform="scale(1 -1)"/>
+</g>
+<g id="shrimp-tail" transform="translate(250 278) rotate(36) scale(.95)">
+<path d="M36 -20 C70 -15 110 -12 144 -11 C158 -17 172 -30 190 -34 C184 -21 174 -9 162 0 C174 9 184 21 190 34 C172 30 158 17 144 11 C110 12 70 15 36 20Z" fill="#CE4C33"/>
+</g>
+<g id="shrimp-body" transform="translate(250 278) rotate(36) scale(.95)">
+<path d="M-112 -18 C-80 -24 -20 -24 20 -22 C45 -20 60 -17 66 -12 L66 12 C60 17 45 20 20 22 C-20 24 -80 24 -112 18Z" fill="#CE4C33"/>
+</g>
+<g id="shrimp-head" transform="translate(250 278) rotate(36) scale(.95)">
+<path d="M-106 -23 C-116 -38 -154 -36 -164 -16 C-170 -6 -170 6 -164 16 C-154 36 -116 38 -106 23 C-100 10 -100 -10 -106 -23Z" fill="#DE5A3C"/>
+<ellipse cx="-142" cy="-8" rx="17" ry="9" fill="#F58D68"/>
+</g>
+<g id="shrimp-eyes" transform="translate(250 278) rotate(36) scale(.95)">
+<path d="M-139 -22 L-144 -55 M-139 22 L-144 55" stroke="#E8704C" stroke-width="17" stroke-linecap="round"/>
+<circle cx="-145" cy="-62" r="21" fill="#2B2230"/><circle cx="-145" cy="62" r="21" fill="#2B2230"/>
+<circle cx="-152" cy="-68" r="6" fill="#FFFFFF"/><circle cx="-148" cy="56" r="6" fill="#FFFFFF"/>
+</g>
+<g id="tank-front"><rect x="30" y="58" width="452" height="428" rx="54" fill="none" stroke="#4A7FA5" stroke-width="16"/></g>
+<g id="tank-lid"><rect x="62" y="22" width="388" height="62" rx="24" fill="url(#lid)"/><rect x="88" y="33" width="180" height="13" rx="6.5" fill="#FFB3CB"/></g>
+<g id="tank-highlight"><path d="M58 250 V152 Q58 130 76 127" fill="none" stroke="#FFFFFF" stroke-width="15" stroke-linecap="round"/></g>
+</svg>

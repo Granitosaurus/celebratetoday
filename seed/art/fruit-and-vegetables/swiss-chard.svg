@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#63B551"/><stop offset="1" stop-color="#32843C"/></linearGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2EC98"/><stop offset="1" stop-color="#76C25C"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="20" y2="0"><stop offset="0" stop-color="#E8364C"/><stop offset="1" stop-color="#B30F2C"/></linearGradient>
+<linearGradient id="yel" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="20" y2="0"><stop offset="0" stop-color="#FFDA4D"/><stop offset="1" stop-color="#F0A80E"/></linearGradient>
+<linearGradient id="pnk" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="20" y2="0"><stop offset="0" stop-color="#FF85B6"/><stop offset="1" stop-color="#E63F80"/></linearGradient>
+<path id="leaf" d="M0-182Q40-171 57-205Q93-210 83-250Q112-283 88-308Q108-346 77-368Q87-409 55-420Q58-454 28-455Q22-481 0-472Q-22-481-28-455Q-58-454-55-420Q-87-409-77-368Q-108-346-88-308Q-112-283-83-250Q-93-210-57-205Q-40-171 0-182Z"/>
+<path id="stem" d="M-19-8Q-19 4 0 4Q19 4 19-8L13-215L-13-215Z"/>
+<g id="ribs">
+<path d="M-15-150L15-150Q11-310 4-440Q0-450-4-440Q-11-310-15-150Z"/>
+<path d="M0-218Q32-232 66-266Q73-268 70-260Q42-219 0-200ZM0-281Q34-296 72-332Q79-334 76-326Q45-281 0-263ZM0-346Q24-360 52-398Q59-401 57-393Q35-346 0-328Z"/>
+<path d="M0-218Q-32-232-66-266Q-73-268-70-260Q-42-219 0-200ZM0-281Q-34-296-72-332Q-79-334-76-326Q-45-281 0-263ZM0-346Q-24-360-52-398Q-59-401-57-393Q-35-346 0-328Z"/>
+</g>
+</defs>
+<g id="stalk-left" transform="translate(238 488) rotate(-20)"><use href="#stem" fill="url(#yel)"/></g>
+<g id="blade-left" transform="translate(238 488) rotate(-20)"><use href="#leaf" fill="url(#gs)" transform="translate(0 -180) scale(.83 .955) translate(0 189)"/></g>
+<g id="veins-left" transform="translate(238 488) rotate(-20)"><use href="#ribs" fill="url(#yel)" transform="translate(0 -180) scale(1 .955) translate(0 189)"/></g>
+<g id="stalk-right" transform="translate(274 488) rotate(20)"><use href="#stem" fill="url(#pnk)"/></g>
+<g id="blade-right" transform="translate(274 488) rotate(20)"><use href="#leaf" fill="url(#gs)" transform="translate(0 -180) scale(.83 .955) translate(0 189)"/></g>
+<g id="veins-right" transform="translate(274 488) rotate(20)"><use href="#ribs" fill="url(#pnk)" transform="translate(0 -180) scale(1 .955) translate(0 189)"/></g>
+<g id="stalk-center" transform="translate(256 492)"><use href="#stem" fill="url(#red)"/></g>
+<g id="blade-center" transform="translate(256 492)"><use href="#leaf" fill="url(#gc)"/></g>
+<g id="blade-highlights" transform="translate(256 492)" fill="#B9E695" opacity=".55">
+<path d="M-70-262Q-62-294-30-282Q-45-260-70-262ZM-68-335Q-60-375-26-353Q-42-330-68-335ZM-42-405Q-32-448-10-435Q-16-408-42-405ZM24-430Q42-432 44-410Q30-410 24-430Z"/>
+</g>
+<g id="veins-center" transform="translate(256 492)"><use href="#ribs" fill="url(#red)"/></g>
+</svg>

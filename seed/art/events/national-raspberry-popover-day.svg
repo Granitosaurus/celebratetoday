@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0.2"><stop offset="0" stop-color="#FFE09C"/><stop offset=".5" stop-color="#F8C66C"/><stop offset="1" stop-color="#DC953F"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC45A"/><stop offset=".55" stop-color="#EE9E3C"/><stop offset="1" stop-color="#C97426"/></linearGradient>
+<linearGradient id="ho" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF5D4"/><stop offset="1" stop-color="#F8E2AE"/></linearGradient>
+<radialGradient id="rb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF7C9A"/><stop offset=".6" stop-color="#EC3763"/><stop offset="1" stop-color="#C41E4C"/></radialGradient>
+<g id="berry">
+<ellipse cx="0" cy="3" rx="36" ry="39" fill="#B01844"/>
+<g fill="url(#rb)"><circle cx="-19" cy="-22" r="16"/><circle cx="4" cy="-27" r="16"/><circle cx="23" cy="-15" r="15"/><circle cx="-26" cy="1" r="16"/><circle cx="-4" cy="-5" r="17"/><circle cx="22" cy="10" r="16"/><circle cx="-18" cy="23" r="16"/><circle cx="4" cy="18" r="17"/><circle cx="3" cy="35" r="13"/></g>
+</g>
+<g id="shine" fill="#FFBCCB"><circle cx="-20" cy="-25" r="7"/><circle cx="2" cy="-31" r="6"/><circle cx="-8" cy="-9" r="7"/><circle cx="-29" cy="-2" r="5.5"/></g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="stem"><path fill="url(#st)" d="M116 190 L358 190 L330 473 Q327 491 237 492 Q147 491 144 473 Z"/></g>
+<g id="stem-shading"><path fill="#C97A2C" opacity=".4" d="M119 215 Q140 249 182 238 Q205 260 229 241 Q290 265 327 228 Q345 232 355 218 L352 249 Q335 260 323 254 Q285 282 232 265 Q208 278 181 262 Q145 272 123 250 Z"/></g>
+<g id="crown-back" transform="matrix(.93 0 0 .82 16 5)"><path fill="#E0903A" d="M92 188 C62 130 100 80 153 94 C164 45 236 34 270 76 C310 45 374 63 377 116 C425 121 440 180 406 218 L240 240 Z"/></g>
+<g id="hollow-interior" transform="matrix(.93 0 0 .82 16 5)"><path fill="url(#ho)" d="M108 178 C112 125 150 120 175 112 C205 85 245 105 270 98 C310 85 340 112 358 128 C392 140 398 172 390 196 L250 250 Z"/></g>
+<g id="filling-raspberries">
+<use href="#berry" transform="translate(163 138) rotate(-18) scale(.95)"/>
+<use href="#berry" transform="translate(319 136) rotate(20) scale(.95)"/>
+<use href="#berry" transform="translate(240 112) rotate(-3)"/>
+<use href="#berry" transform="translate(249 162) rotate(10) scale(.93)"/>
+</g>
+<g id="crown-front" transform="matrix(.93 0 0 .82 16 5)"><path fill="url(#cr)" d="M92 171 C110 160 124 171 135 189 L162 178 L190 207 L220 199 L247 220 L280 201 L304 209 L334 181 L355 187 C368 155 389 143 406 155 C445 170 450 223 421 252 C402 278 363 283 337 265 C317 305 252 310 223 279 C198 305 144 298 130 265 C87 275 52 243 62 210 C66 189 77 177 92 171 Z"/></g>
+<g id="crown-browned-edges" transform="matrix(.93 0 0 .82 16 5)" fill="none" stroke="#B5621F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+<path d="M95 173 C112 164 124 173 135 189 L162 178 L190 207 L220 199 L247 220 L280 201 L304 209 L334 181 L355 187 C368 156 388 147 404 156"/>
+<path opacity=".65" stroke-width="12" d="M130 265 Q133 245 147 232 M337 265 Q335 250 323 240 M223 279 Q225 263 237 254"/>
+</g>
+<g id="crown-highlights" transform="matrix(.93 0 0 .82 16 5)" fill="#FFDA8A" opacity=".9"><ellipse cx="103" cy="207" rx="26" ry="14" transform="rotate(-30 103 207)"/><ellipse cx="176" cy="240" rx="28" ry="15" transform="rotate(10 176 240)"/><ellipse cx="283" cy="242" rx="25" ry="13" transform="rotate(-12 283 242)"/></g>
+<g id="loose-raspberries">
+<use href="#berry" transform="translate(451 448) rotate(22) scale(1.04)"/>
+<use href="#berry" transform="translate(374 453) rotate(-24) scale(1.04)"/>
+</g>
+<g id="raspberry-highlights">
+<use href="#shine" transform="translate(163 138) rotate(-18) scale(.95)"/>
+<use href="#shine" transform="translate(319 136) rotate(20) scale(.95)"/>
+<use href="#shine" transform="translate(240 112) rotate(-3)"/>
+<use href="#shine" transform="translate(451 448) rotate(22) scale(1.04)"/>
+<use href="#shine" transform="translate(374 453) rotate(-24) scale(1.04)"/>
+</g>
+</svg>

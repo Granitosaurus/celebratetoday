@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="170" cy="100" r="290"><stop offset="0" stop-color="#C2EA72"/><stop offset=".55" stop-color="#9FD650"/><stop offset="1" stop-color="#78B440"/></radialGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#EAF8C4" stop-opacity=".95"/><stop offset="1" stop-color="#D4EE9C" stop-opacity="0"/></radialGradient>
+<linearGradient id="sep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A96C"/><stop offset="1" stop-color="#9C8250"/></linearGradient>
+<radialGradient id="flesh" gradientUnits="userSpaceOnUse" cx="315" cy="310" r="190"><stop offset="0" stop-color="#FFF9DE"/><stop offset="1" stop-color="#F4E8BC"/></radialGradient>
+<radialGradient id="jelly" gradientUnits="userSpaceOnUse" cx="355" cy="355" r="84"><stop offset="0" stop-color="#E2E784"/><stop offset="1" stop-color="#C6D058"/></radialGradient>
+</defs>
+<g id="whole-fruit-body">
+<path transform="translate(230 180) rotate(30)" d="M-195,0C-195,-70 -122,-130 0,-130C118,-130 195,-78 195,0C195,78 118,130 0,130C-122,130 -195,70 -195,0Z" fill="url(#skin)"/>
+</g>
+<g id="whole-fruit-shadow">
+<path transform="translate(230 180) rotate(30)" d="M-188,30C-165,90 -100,130 0,130C118,130 195,78 195,0C170,62 100,95 0,96C-90,97 -155,72 -188,30Z" fill="#54902E" opacity=".75"/>
+<path d="M217,354C217,277 279,213 357,209C375,208 392,211 407,217L402,240C350,215 285,232 250,278C230,304 222,330 217,354Z" fill="#4A822A" opacity=".75"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="180" cy="122" rx="115" ry="62" transform="rotate(12 180 122)" fill="url(#hl)"/>
+</g>
+<g id="sepal-crown">
+<g transform="translate(230 180) rotate(30)">
+<path d="M-188,-22C-196,-40 -212,-60 -232,-58C-240,-44 -220,-22 -190,-8Z" fill="url(#sep)"/>
+<path d="M-192,-13C-206,-24 -232,-33 -245,-21C-238,-7 -214,-4 -190,-1Z" fill="#B59860"/>
+<path d="M-192,13C-206,24 -232,33 -245,21C-238,7 -214,4 -190,1Z" fill="#D3B87E"/>
+<path d="M-188,22C-196,40 -212,60 -232,58C-240,44 -220,22 -190,8Z" fill="url(#sep)"/>
+<ellipse cx="-189" cy="0" rx="10" ry="23" fill="#8A7550"/>
+</g>
+</g>
+<g id="half-skin">
+<circle cx="355" cy="355" r="136" fill="#67A23A"/>
+</g>
+<g id="half-flesh">
+<circle cx="355" cy="355" r="124" fill="url(#flesh)"/>
+</g>
+<g id="jelly-lobes" fill="url(#jelly)">
+<g transform="translate(355 355) rotate(8)">
+<path id="l" d="M0,-10C-9,-18 -22,-30 -34,-48C-48,-70 -26,-84 0,-84C26,-84 48,-70 34,-48C22,-30 9,-18 0,-10Z"/>
+<use href="#l" transform="rotate(90)"/>
+<use href="#l" transform="rotate(180)"/>
+<use href="#l" transform="rotate(270)"/>
+</g>
+</g>
+<g id="seeds" fill="#AD9148">
+<g transform="translate(355 355) rotate(8)">
+<g id="s"><ellipse cx="-19" cy="-57" rx="5.5" ry="7.5" transform="rotate(-25 -19 -57)"/><ellipse cx="0" cy="-67" rx="5.5" ry="7.5"/><ellipse cx="19" cy="-57" rx="5.5" ry="7.5" transform="rotate(25 19 -57)"/><ellipse cx="0" cy="-42" rx="5.5" ry="7.5"/></g>
+<use href="#s" transform="rotate(90)"/>
+<use href="#s" transform="rotate(180)"/>
+<use href="#s" transform="rotate(270)"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFD798"/><stop offset=".55" stop-color="#F8BD6C"/><stop offset="1" stop-color="#EBA24C"/>
+</linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#C77C32"/><stop offset="1" stop-color="#A86122"/>
+</linearGradient>
+<radialGradient id="hl">
+<stop offset="0" stop-color="#FFF6DE"/><stop offset=".6" stop-color="#FFF0CC" stop-opacity=".95"/><stop offset="1" stop-color="#FFF0CC" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="nut" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#CC752E"/><stop offset="1" stop-color="#A9541B"/>
+</linearGradient>
+<!-- pecan half, about 156 x 78 -->
+<g id="nb">
+<path fill="url(#nut)" d="M-78 0C-79-24-58-40-28-39C-6-38 4-35 22-38C52-41 74-24 77-8Q70 0 77 8C74 25 52 41 22 39C4 37-6 38-28 39C-58 40-79 24-78 0Z"/>
+<g fill="#F9B25E"><path d="M-66-13C-62-29-42-33-24-31C-6-29 4-28 22-31C44-33 62-24 66-13C50-9 30-14 10-11C-12-8-40-16-66-13Z"/><path d="M-66 13C-40 16-12 8 10 11C30 14 50 9 66 13C62 25 44 33 22 31C4 28-6 29-24 31C-42 33-62 29-66 13Z"/></g>
+</g>
+<g id="ng" fill="none" stroke-linecap="round">
+<path stroke="#4A230D" stroke-width="13" d="M-64 0C-40-5-20 4 0 0S42-4 64 0"/>
+<path stroke="#A9541B" stroke-width="12" d="M-41-24q12 0 15 11M-5-24q12 0 15 11M31-23q11 0 14 10M-41 24q12 0 15-11M-5 24q12 0 15-11M31 23q11 0 14-10"/>
+</g>
+<path id="patty" d="M466 244Q485 325 378 348Q288 420 177 364Q65 357 60 280Q0 224 67 171Q89 87 208 95Q324 49 396 127Q506 164 466 244Z"/>
+</defs>
+<g id="patty-edge" fill="url(#edge)"><use href="#patty" y="44"/><use href="#patty" y="30"/><use href="#patty" y="15"/></g>
+<g id="patty-top" fill="url(#top)"><use href="#patty"/></g>
+<g id="patty-highlights" fill="url(#hl)">
+<ellipse cx="100" cy="194" rx="58" ry="29" transform="rotate(-38 100 194)"/>
+<ellipse cx="258" cy="105" rx="56" ry="20"/>
+<ellipse cx="220" cy="358" rx="66" ry="22" transform="rotate(5 220 358)"/>
+</g>
+<!-- each nut sits sunk in a slightly darker caramel dimple -->
+<g id="pecan-back-left"><g transform="translate(174 171) rotate(-28)"><ellipse cx="2" cy="9" rx="85" ry="44" fill="#D58932"/><use href="#nb"/></g></g>
+<g id="pecan-back-right"><g transform="translate(340 171) rotate(30)"><ellipse cx="2" cy="9" rx="85" ry="44" fill="#D58932"/><use href="#nb"/></g></g>
+<g id="pecan-front-left"><g transform="translate(150 285) rotate(38)"><ellipse cx="2" cy="9" rx="85" ry="44" fill="#D58932"/><use href="#nb"/></g></g>
+<g id="pecan-center"><g transform="translate(293 265) rotate(-12)"><ellipse cx="2" cy="9" rx="85" ry="44" fill="#D58932"/><use href="#nb"/></g></g>
+<g id="pecan-grooves">
+<use href="#ng" transform="translate(174 171) rotate(-28)"/>
+<use href="#ng" transform="translate(340 171) rotate(30)"/>
+<use href="#ng" transform="translate(150 285) rotate(38)"/>
+<use href="#ng" transform="translate(293 265) rotate(-12)"/>
+</g>
+<g id="loose-pecan"><g transform="translate(406 392) rotate(-48)"><use href="#nb"/><use href="#ng"/></g></g>
+</svg>

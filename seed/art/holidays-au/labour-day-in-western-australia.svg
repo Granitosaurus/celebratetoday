@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="90" y1="60" x2="390" y2="410"><stop offset="0" stop-color="#53687f"/><stop offset=".5" stop-color="#2F3E4E"/><stop offset="1" stop-color="#202b37"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb845"/><stop offset="1" stop-color="#ee9a22"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bdebbd"/><stop offset="1" stop-color="#96d39c"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6caf8"/><stop offset="1" stop-color="#7fabe6"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eba65a"/><stop offset="1" stop-color="#a8622a"/></linearGradient>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="250" y1="-55" x2="310" y2="50"><stop offset="0" stop-color="#cdd8e2"/><stop offset=".5" stop-color="#96a4b2"/><stop offset="1" stop-color="#667482"/></linearGradient>
+</defs>
+<g id="clock-rim"><circle cx="240" cy="232" r="184.5" fill="none" stroke="url(#rim)" stroke-width="41"/></g>
+<g id="sector-work"><path d="M240,232V67A165,165 0 0 1 382.9,314.5Z" fill="url(#w)"/></g>
+<g id="sector-recreation"><path d="M240,232L382.9,314.5A165,165 0 0 1 97.1,314.5Z" fill="url(#p)"/></g>
+<g id="sector-rest"><path d="M240,232L97.1,314.5A165,165 0 0 1 240,67Z" fill="url(#s)"/></g>
+<g id="clock-ticks" stroke="#1E2832" stroke-width="13" stroke-linecap="round">
+<path d="M240,83V103"/>
+<path d="M240,83V103" transform="rotate(30 240 232)"/>
+<path d="M240,83V103" transform="rotate(60 240 232)"/>
+<path d="M240,83V103" transform="rotate(90 240 232)"/>
+<path d="M240,83V103" transform="rotate(120 240 232)"/>
+<path d="M240,83V103" transform="rotate(150 240 232)"/>
+<path d="M240,83V103" transform="rotate(180 240 232)"/>
+<path d="M240,83V103" transform="rotate(210 240 232)"/>
+<path d="M240,83V103" transform="rotate(240 240 232)"/>
+<path d="M240,83V103" transform="rotate(270 240 232)"/>
+<path d="M240,83V103" transform="rotate(300 240 232)"/>
+<path d="M240,83V103" transform="rotate(330 240 232)"/>
+</g>
+<g id="hour-hand"><path d="M240,232L167,274.2" stroke="#1E2832" stroke-width="25" stroke-linecap="round"/></g>
+<g id="minute-hand"><path d="M240,232V117" stroke="#1E2832" stroke-width="18" stroke-linecap="round"/></g>
+<g id="center-pin"><circle cx="240" cy="232" r="22" fill="#1E2832"/><circle cx="236" cy="228" r="8" fill="#c3ced8"/></g>
+<g id="hammer-handle" transform="translate(220 464) rotate(-35)">
+<path d="M16,-18C70,-23 120,-14 180,-15L262,-16V16L180,15C120,14 70,23 16,22C-6,21 -6,-19 16,-18Z" transform="translate(4 9)" fill="#14202c" opacity=".3"/>
+<path d="M16,-21C70,-26 120,-16 180,-17L272,-18V18L180,17C120,16 70,26 16,21C-6,19 -6,-19 16,-21Z" fill="url(#wood)"/>
+</g>
+<g id="hammer-head" transform="translate(220 464) rotate(-35)">
+<path d="M248,-60H312Q317,-49 312,-38L302,-34V-28Q314,-26 314,-14V10C316,48 284,72 230,72C254,57 259,40 250,22V-28L258,-34L248,-38Q243,-49 248,-60Z" transform="translate(-6 8)" fill="#14202c" opacity=".3"/>
+<path d="M248,-60H312Q317,-49 312,-38L302,-34V-28Q314,-26 314,-14V10C316,48 284,72 230,72C254,57 259,40 250,22V-28L258,-34L248,-38Q243,-49 248,-60Z" fill="url(#steel)"/>
+<path d="M249,-57H311Q313,-52 311,-47H249Q247,-52 249,-57Z" fill="#d5dee7"/>
+</g>
+</svg>

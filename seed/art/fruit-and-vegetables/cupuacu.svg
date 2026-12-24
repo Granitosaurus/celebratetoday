@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sh" cx="0.32" cy="0.25" r="0.85">
+<stop offset="0" stop-color="#E8B984"/><stop offset="0.5" stop-color="#C4854C"/><stop offset="1" stop-color="#8A5830"/>
+</radialGradient>
+<linearGradient id="hs" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#B07E4F"/><stop offset="1" stop-color="#704522"/>
+</linearGradient>
+<linearGradient id="lu" x1="0.25" y1="0" x2="0.65" y2="1">
+<stop offset="0" stop-color="#FFFAEA"/><stop offset="0.6" stop-color="#FBF1D4"/><stop offset="1" stop-color="#E3CC92"/>
+</linearGradient>
+<radialGradient id="se" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#C58A52"/><stop offset="1" stop-color="#8C5529"/>
+</radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="whole-fruit-stem">
+<path d="M78 98 L36 68 Q28 58 37 47 Q47 38 57 45 L102 76 Z" fill="#7A522C"/>
+<ellipse cx="45" cy="56" rx="16" ry="11" transform="rotate(-50 45 56)" fill="#D4A870"/>
+</g>
+<g id="whole-fruit-shell">
+<path transform="translate(227 171) rotate(28)" d="M-190 0 C-190 -70 -112 -115 0 -115 C112 -115 190 -70 190 0 C190 70 112 115 0 115 C-112 115 -190 70 -190 0 Z" fill="url(#sh)"/>
+</g>
+<g id="whole-fruit-shading">
+<ellipse cx="170" cy="100" rx="78" ry="36" transform="rotate(22 170 100)" fill="#F0C794" opacity="0.4"/>
+</g>
+<g id="whole-fruit-speckles" fill="#8A5A34">
+<circle cx="90" cy="115" r="6"/><circle cx="124" cy="76" r="5"/><circle cx="132" cy="122" r="6"/><circle cx="173" cy="70" r="6"/><circle cx="178" cy="115" r="5"/><circle cx="220" cy="85" r="6"/><circle cx="225" cy="135" r="6"/><circle cx="268" cy="105" r="5"/><circle cx="273" cy="155" r="6"/><circle cx="315" cy="130" r="6"/><circle cx="325" cy="185" r="5"/><circle cx="360" cy="165" r="6"/><circle cx="388" cy="207" r="6"/><circle cx="100" cy="157" r="5"/><circle cx="398" cy="244" r="5"/><circle cx="165" cy="160" r="5"/>
+<g fill="#F2CD9C"><circle cx="103" cy="90" r="5"/><circle cx="150" cy="98" r="5"/><circle cx="200" cy="65" r="4"/><circle cx="202" cy="112" r="5"/><circle cx="250" cy="130" r="4"/><circle cx="296" cy="107" r="5"/><circle cx="345" cy="142" r="4"/><circle cx="115" cy="145" r="4"/><circle cx="370" cy="195" r="4"/></g>
+</g>
+<g id="half-shell">
+<path d="M82 344 C82 268 164 222 287 222 C410 222 492 268 492 344 C492 431 410 484 287 484 C164 484 82 431 82 344 Z" fill="url(#hs)"/>
+</g>
+<g id="half-rim">
+<path d="M83 345 C83 269 165 222 287 222 C409 222 491 269 491 345 C491 425 409 472 287 472 C165 472 83 425 83 345 Z" fill="#D29C5C"/>
+</g>
+<g id="half-pulp">
+<path d="M105 346 C105 284 178 243 287 243 C396 243 469 284 469 346 C469 412 396 451 287 451 C178 451 105 412 105 346 Z" fill="#EAD9A9"/>
+<!-- outer ring of long lumps following the shell -->
+<g fill="url(#lu)">
+<ellipse cx="142" cy="307" rx="39" ry="24" transform="rotate(-42 142 307)"/>
+<ellipse cx="200" cy="272" rx="43" ry="24" transform="rotate(-18 200 272)"/>
+<ellipse cx="278" cy="265" rx="46" ry="21"/>
+<ellipse cx="362" cy="271" rx="45" ry="23" transform="rotate(14 362 271)"/>
+<ellipse cx="428" cy="307" rx="40" ry="25" transform="rotate(40 428 307)"/>
+<ellipse cx="434" cy="380" rx="38" ry="25" transform="rotate(-42 434 380)"/>
+<ellipse cx="368" cy="422" rx="45" ry="24" transform="rotate(-14 368 422)"/>
+<ellipse cx="284" cy="429" rx="46" ry="21"/>
+<ellipse cx="204" cy="420" rx="44" ry="23" transform="rotate(16 204 420)"/>
+<ellipse cx="141" cy="385" rx="39" ry="25" transform="rotate(42 141 385)"/>
+<ellipse cx="140" cy="346" rx="34" ry="22"/>
+<ellipse cx="236" cy="343" rx="48" ry="25" transform="rotate(-6 236 343)"/>
+<ellipse cx="342" cy="348" rx="48" ry="25" transform="rotate(7 342 348)"/>
+<ellipse cx="433" cy="345" rx="33" ry="22"/>
+</g>
+</g>
+<g id="half-seeds" fill="url(#se)">
+<ellipse cx="185" cy="312" rx="42" ry="27" transform="rotate(-12 185 312)"/>
+<ellipse cx="286" cy="304" rx="42" ry="27" transform="rotate(4 286 304)"/>
+<ellipse cx="386" cy="314" rx="42" ry="27" transform="rotate(15 386 314)"/>
+<ellipse cx="189" cy="380" rx="42" ry="27" transform="rotate(11 189 380)"/>
+<ellipse cx="288" cy="388" rx="42" ry="27" transform="rotate(-4 288 388)"/>
+<ellipse cx="385" cy="382" rx="42" ry="27" transform="rotate(-13 385 382)"/>
+</g>
+<g id="pulp-lumps" fill="url(#lu)">
+<!-- soft folds of pulp wrapping one end of each seed -->
+<path d="M140 318 Q160 298 176 313 Q196 318 192 336 Q170 352 146 340 Z"/>
+<path d="M294 277 Q318 270 334 287 Q342 312 325 332 Q312 318 314 304 Q296 296 294 277 Z"/>
+<path d="M397 286 Q425 288 437 318 Q428 344 395 345 Q384 328 406 320 Q414 302 397 286 Z"/>
+<path d="M142 376 Q160 365 172 381 Q190 387 196 406 Q170 424 146 400 Z"/>
+<path d="M243 379 Q262 372 266 390 Q286 402 302 414 Q270 432 244 412 Z"/>
+<path d="M386 355 Q420 346 434 377 Q428 408 394 411 Q390 395 408 388 Q408 368 386 355 Z"/>
+</g>
+<g id="pulp-highlights" fill="none" stroke="#FFFCF0" stroke-width="9" stroke-linecap="round">
+<path d="M180 270 Q198 260 220 258"/><path d="M256 256 Q278 251 300 256"/><path d="M345 257 Q365 259 383 268"/><path d="M214 340 Q232 331 256 335"/><path d="M320 339 Q342 336 362 344"/><path d="M122 315 Q128 299 143 288"/>
+</g>
+</svg>

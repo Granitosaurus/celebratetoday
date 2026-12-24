@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="0" y1="-128" x2="0" y2="0"><stop offset="0" stop-color="#B0DAFF"/><stop offset=".6" stop-color="#8CC4FA"/><stop offset="1" stop-color="#68A4EA"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" y1="-128" x2="0" y2="0"><stop offset="0" stop-color="#69A6EC"/><stop offset="1" stop-color="#4A86D4"/></linearGradient>
+<radialGradient id="y" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F2BC32"/></radialGradient>
+<radialGradient id="p" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F7BEDA"/><stop offset="1" stop-color="#D973A6"/></radialGradient>
+<path id="pm" d="M0,-6 C-28,-24 -55,-52 -55,-82 C-55,-113 -30,-128 0,-128 C30,-128 55,-113 55,-82 C55,-52 28,-24 0,-6Z" fill="url(#m)"/>
+<path id="pb" d="M0,-6 C-28,-24 -55,-52 -55,-82 C-55,-113 -30,-128 0,-128 C30,-128 55,-113 55,-82 C55,-52 28,-24 0,-6Z" fill="url(#b)"/>
+<ellipse id="w" cy="-53" rx="12" ry="19" fill="#F7FAFF"/>
+<g id="petals-back"><use href="#pb"/><use href="#pb" transform="rotate(72)"/><use href="#pb" transform="rotate(144)"/><use href="#pb" transform="rotate(216)"/><use href="#pb" transform="rotate(288)"/></g>
+<g id="star"><use href="#w"/><use href="#w" transform="rotate(72)"/><use href="#w" transform="rotate(144)"/><use href="#w" transform="rotate(216)"/><use href="#w" transform="rotate(288)"/></g>
+<g id="centre"><circle r="34" fill="url(#y)"/><circle r="15" fill="#8A5A1E"/></g>
+</defs>
+<g id="stems" fill="none" stroke="#74B560" stroke-linecap="round" stroke-width="18">
+<path d="M256 482 C252 400 256 300 256 200"/>
+<path d="M255 420 C230 350 160 310 112 262"/>
+<path d="M256 420 C285 350 350 320 400 268"/>
+<path d="M258 370 C340 260 340 80 420 70 C454 68 470 88 464 116"/>
+<path stroke-width="14" d="M392 80 Q378 70 376 55"/>
+</g>
+<g id="leaf-left" transform="translate(252 478) rotate(210)"><path d="M0 0 C50 -55 175 -58 254 0 C175 58 50 55 0 0Z" fill="#81C267"/><path d="M8 0 C55 -46 170 -48 244 -1 C160 -8 80 -6 8 0Z" fill="#B0E08F"/></g>
+<g id="leaf-right" transform="translate(260 478) rotate(-30)"><path d="M0 0 C50 -55 175 -58 254 0 C175 58 50 55 0 0Z" fill="#70B25C"/><path d="M8 0 C55 -46 170 -48 244 -1 C160 -8 80 -6 8 0Z" fill="#9AD27C"/></g>
+<g id="buds">
+<ellipse cx="374" cy="47" rx="23" ry="27" transform="rotate(-15 374 47)" fill="url(#p)"/>
+<path d="M356 61 Q366 68 372 56 Q382 72 394 56 Q394 80 379 80 Q362 79 356 61Z" fill="#5B9250"/>
+<ellipse cx="463" cy="134" rx="24" ry="29" transform="rotate(-8 463 134)" fill="url(#p)"/>
+<path d="M440 124 Q446 100 463 103 Q482 103 484 122 Q472 113 466 127 Q456 112 440 124Z" fill="#5B9250"/>
+</g>
+<g id="flower-left" transform="translate(107 253) rotate(-12) scale(.667)"><use href="#petals-back"/><use href="#star"/><use href="#centre"/></g>
+<g id="flower-right" transform="translate(405 263) rotate(14) scale(.667)"><use href="#petals-back"/><use href="#star"/><use href="#centre"/></g>
+<g id="flower-main-petals" transform="translate(256 200)"><use href="#pm"/><use href="#pm" transform="rotate(72)"/><use href="#pm" transform="rotate(144)"/><use href="#pm" transform="rotate(216)"/><use href="#pm" transform="rotate(288)"/></g>
+<g id="flower-main-star" transform="translate(256 200)"><use href="#star"/></g>
+<g id="flower-main-centre" transform="translate(256 200)"><use href="#centre"/></g>
+</svg>

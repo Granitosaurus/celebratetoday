@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1f3f5"/><stop offset="1" stop-color="#cdd3d9"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2e7ec"/><stop offset="1" stop-color="#b0bac5"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a5aeb8"/><stop offset="1" stop-color="#6B737B"/></linearGradient>
+<linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a04e"/><stop offset="1" stop-color="#9a6c30"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#fffef8"/><stop offset="1" stop-color="#e3e0d0"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="base-step">
+<path d="M108 430 L404 430 L404 468 Q404 482 390 482 L122 482 Q108 482 108 468Z" fill="url(#stone)"/>
+<path d="M132 408 L380 408 L404 430 L108 430Z" fill="#e0e4e8"/>
+</g>
+<g id="pedestal">
+<path d="M148 188 Q166 220 166 260 L162 418 Q256 436 350 418 L346 260 Q346 220 364 188Z" fill="url(#stone)"/>
+<path d="M150 190 Q256 262 362 190 L352 226 Q256 280 160 226Z" fill="#6B737B" opacity=".55"/>
+</g>
+<g id="dial-edge">
+<path d="M58 154 A198 68 0 0 0 454 154 L454 182 A198 68 0 0 1 58 182Z" fill="url(#edge)"/>
+</g>
+<g id="dial-face">
+<ellipse cx="256" cy="154" rx="198" ry="68" fill="url(#face)"/>
+</g>
+<g id="hour-lines" stroke="#6B737B" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M256 168 L90 158 M256 168 L116 123 M256 168 L178 102 M256 168 L256 99 M256 168 L334 102 M256 168 L396 123 M256 168 L422 158"/>
+</g>
+<g id="gnomon-shadow">
+<path d="M246 166 L276 190 L420 196 Q396 210 372 212Z" fill="#545c65"/>
+</g>
+<g id="gnomon">
+<path d="M186 180 L262 30 Q272 16 274 34 L278 188Z" fill="url(#bronze)"/>
+<path d="M262 30 Q272 16 274 34 L278 188 L258 186Z" fill="#7c5a2e"/>
+</g>
+<g id="lily-stems" fill="none" stroke="#5E7F5A" stroke-width="15" stroke-linecap="round">
+<path d="M130 374 C210 420 300 470 450 456"/>
+<path d="M172 438 C260 466 350 462 456 448"/>
+<path d="M298 390 C340 430 380 448 458 468"/>
+</g>
+<g id="lily-leaves" fill="#5E7F5A">
+<path d="M330 450 Q390 376 486 390 Q430 454 330 450Z"/>
+<path d="M300 458 Q350 512 450 488 Q390 446 300 458Z"/>
+</g>
+<g id="lily-petals" fill="url(#petal)" stroke="#7f8d76" stroke-width="6" stroke-linejoin="round">
+<defs>
+<g id="bloom">
+<path d="M10 6 C-24 -4 -44 -30 -52 -70 C-20 -58 2 -30 10 6Z"/>
+<path d="M10 6 C-30 24 -66 28 -104 12 C-72 -12 -32 -16 10 6Z"/>
+<path d="M10 6 C-10 -26 -52 -56 -106 -52 C-90 -14 -48 8 10 6Z"/>
+<path d="M10 6 C-18 -2 -62 10 -82 54 C-42 62 -6 40 10 6Z"/>
+<path d="M10 6 C-22 -20 -54 -22 -92 -12 C-60 26 -24 30 10 6Z"/>
+</g>
+</defs>
+<use href="#bloom" transform="translate(146 382) rotate(22)"/>
+<use href="#bloom" transform="translate(314 396) rotate(32) scale(.95)"/>
+<use href="#bloom" transform="translate(214 442) rotate(-6)"/>
+</g>
+<g id="lily-centres" stroke="#E0B84C" stroke-width="10" stroke-linecap="round" fill="none">
+<path d="M146 382 L96 362 M146 382 L104 340 M146 382 L104 386"/>
+<path d="M314 396 L268 368 M314 396 L280 350 M314 396 L264 394"/>
+<path d="M214 442 L162 434 M214 442 L170 415 M214 442 L170 456"/>
+<g fill="#c99a2c" stroke="none"><circle cx="96" cy="362" r="9"/><circle cx="104" cy="340" r="9"/><circle cx="104" cy="386" r="9"/><circle cx="268" cy="368" r="9"/><circle cx="280" cy="350" r="9"/><circle cx="264" cy="394" r="9"/><circle cx="162" cy="434" r="9"/><circle cx="170" cy="415" r="9"/><circle cx="170" cy="456" r="9"/></g>
+</g>
+</svg>

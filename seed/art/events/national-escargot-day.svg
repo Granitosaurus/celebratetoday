@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF8F2"/><stop offset="1" stop-color="#E2D9C9"/></linearGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDD3C1"/><stop offset="1" stop-color="#BCAE96"/></linearGradient>
+<linearGradient id="dm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7A990"/><stop offset="1" stop-color="#E2D9C9"/></linearGradient>
+<radialGradient id="bt" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#FBF09A"/><stop offset="1" stop-color="#EBD453"/></radialGradient>
+<radialGradient id="s1" gradientUnits="userSpaceOnUse" cx="-16" cy="16" r="76"><stop offset="0" stop-color="#FFE0AC"/><stop offset=".55" stop-color="#F8BC70"/><stop offset="1" stop-color="#E09448"/></radialGradient>
+<radialGradient id="s2" href="#s1" cx="6" cy="22"/>
+<radialGradient id="s3" href="#s1" cx="22" cy="6"/>
+<radialGradient id="s4" href="#s1" cx="16" cy="-16"/>
+<radialGradient id="s5" href="#s1" cx="-6" cy="-22"/>
+<radialGradient id="s6" href="#s1" cx="-22" cy="-6"/>
+<path id="body" d="M31-34C21-45 7-50-10-49C-35-45-51-24-51 1C-51 29-28 50-1 50C12 50 22 45 29 35C46 43 59 24 59 1C59-24 47-40 31-34Z"/>
+<path id="coil" d="M-17 0A7.5 7.5 0 0 1-2 0A15 15 0 0 1-32 0A22.5 22.5 0 0 1 13 0A30 30 0 0 1-47 0"/>
+<path id="shine" d="M-39-15Q-31-35-10-42"/>
+<ellipse id="mouth" cx="34" cy="0" rx="23" ry="30"/>
+<ellipse id="fill" cx="34" cy="0" rx="18.5" ry="25.5"/>
+<g id="flecks"><ellipse cx="31" cy="-13" rx="6.5" ry="4.5" transform="rotate(30 31 -13)"/><ellipse cx="42" cy="1" rx="4.5" ry="5.5"/><ellipse cx="30" cy="12" rx="6.5" ry="4.5" transform="rotate(-35 30 12)"/></g>
+</defs>
+<g id="plate-handles" fill="url(#rm)"><rect x="14" y="205" width="80" height="102" rx="30"/><rect x="418" y="205" width="80" height="102" rx="30"/></g>
+<g id="plate-base"><circle cx="256" cy="256" r="202" fill="url(#pl)"/></g>
+<g id="plate-rim"><circle cx="256" cy="256" r="196.5" fill="none" stroke="url(#rm)" stroke-width="11"/></g>
+<g id="dimples" fill="url(#dm)">
+<circle cx="256" cy="125" r="60.5"/><circle cx="369.4" cy="190.5" r="60.5"/><circle cx="369.4" cy="321.5" r="60.5"/><circle cx="256" cy="387" r="60.5"/><circle cx="142.6" cy="321.5" r="60.5"/><circle cx="142.6" cy="190.5" r="60.5"/>
+</g>
+<g id="butter-pools" fill="url(#bt)">
+<circle cx="256" cy="125" r="55"/><circle cx="369.4" cy="190.5" r="55"/><circle cx="369.4" cy="321.5" r="55"/><circle cx="256" cy="387" r="55"/><circle cx="142.6" cy="321.5" r="55"/><circle cx="142.6" cy="190.5" r="55"/>
+</g>
+<g id="shells">
+<use href="#body" transform="translate(256 125) rotate(90)" fill="url(#s1)"/>
+<use href="#body" transform="translate(369.4 190.5) rotate(150)" fill="url(#s2)"/>
+<use href="#body" transform="translate(369.4 321.5) rotate(210)" fill="url(#s3)"/>
+<use href="#body" transform="translate(256 387) rotate(270)" fill="url(#s4)"/>
+<use href="#body" transform="translate(142.6 321.5) rotate(330)" fill="url(#s5)"/>
+<use href="#body" transform="translate(142.6 190.5) rotate(30)" fill="url(#s6)"/>
+</g>
+<g id="shell-spirals" fill="none" stroke="#7A431C" stroke-width="10" stroke-linecap="round">
+<use href="#coil" transform="translate(256 125) rotate(90)"/>
+<use href="#coil" transform="translate(369.4 190.5) rotate(150)"/>
+<use href="#coil" transform="translate(369.4 321.5) rotate(210)"/>
+<use href="#coil" transform="translate(256 387) rotate(270)"/>
+<use href="#coil" transform="translate(142.6 321.5) rotate(330)"/>
+<use href="#coil" transform="translate(142.6 190.5) rotate(30)"/>
+</g>
+<g id="shell-highlights" fill="none" stroke="#FBE0B4" stroke-width="9" stroke-linecap="round">
+<use href="#shine" x="256" y="125"/><use href="#shine" x="369.4" y="190.5"/><use href="#shine" x="369.4" y="321.5"/><use href="#shine" x="256" y="387"/><use href="#shine" x="142.6" y="321.5"/><use href="#shine" x="142.6" y="190.5"/>
+</g>
+<g id="shell-openings" fill="#66391A">
+<use href="#mouth" transform="translate(256 125) rotate(90)"/>
+<use href="#mouth" transform="translate(369.4 190.5) rotate(150)"/>
+<use href="#mouth" transform="translate(369.4 321.5) rotate(210)"/>
+<use href="#mouth" transform="translate(256 387) rotate(270)"/>
+<use href="#mouth" transform="translate(142.6 321.5) rotate(330)"/>
+<use href="#mouth" transform="translate(142.6 190.5) rotate(30)"/>
+</g>
+<g id="butter-filling" fill="#F0F76C">
+<use href="#fill" transform="translate(256 125) rotate(90)"/>
+<use href="#fill" transform="translate(369.4 190.5) rotate(150)"/>
+<use href="#fill" transform="translate(369.4 321.5) rotate(210)"/>
+<use href="#fill" transform="translate(256 387) rotate(270)"/>
+<use href="#fill" transform="translate(142.6 321.5) rotate(330)"/>
+<use href="#fill" transform="translate(142.6 190.5) rotate(30)"/>
+</g>
+<g id="parsley-flecks" fill="#3F7D24">
+<use href="#flecks" transform="translate(256 125) rotate(90)"/>
+<use href="#flecks" transform="translate(369.4 190.5) rotate(150)"/>
+<use href="#flecks" transform="translate(369.4 321.5) rotate(210)"/>
+<use href="#flecks" transform="translate(256 387) rotate(270)"/>
+<use href="#flecks" transform="translate(142.6 321.5) rotate(330)"/>
+<use href="#flecks" transform="translate(142.6 190.5) rotate(30)"/>
+</g>
+</svg>

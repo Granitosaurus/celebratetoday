@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="la" gradientUnits="userSpaceOnUse" x1="-98" y1="17" x2="98" y2="-17">
+    <stop offset="0" stop-color="#DDF7A8"/><stop offset=".55" stop-color="#ABE07A"/><stop offset="1" stop-color="#74B855"/>
+  </linearGradient>
+  <linearGradient id="lb" gradientUnits="userSpaceOnUse" x1="17" y1="-98" x2="-17" y2="98">
+    <stop offset="0" stop-color="#D2F29C"/><stop offset=".55" stop-color="#9DD56E"/><stop offset="1" stop-color="#65A84A"/>
+  </linearGradient>
+  <linearGradient id="lc" gradientUnits="userSpaceOnUse" x1="70" y1="70" x2="-70" y2="-70">
+    <stop offset="0" stop-color="#E4FAB2"/><stop offset=".55" stop-color="#B2E480"/><stop offset="1" stop-color="#70B252"/>
+  </linearGradient>
+  <radialGradient id="g" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#DDF08E"/><stop offset="1" stop-color="#93BC45"/></radialGradient>
+  <radialGradient id="h" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#EC819B"/><stop offset="1" stop-color="#B5476A"/></radialGradient>
+  <radialGradient id="r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#843A78"/><stop offset="1" stop-color="#461640"/></radialGradient>
+  <path id="leaf" d="M0,-60 C8,-92 48,-104 76,-79 C96,-60 102,-30 101,-2 C99,54 56,92 0,92 C-56,92 -99,54 -101,-2 C-102,-30 -96,-60 -76,-79 C-48,-104 -8,-92 0,-60Z"/>
+  <g id="veins" fill="none" stroke="#CC3844" stroke-linecap="round">
+    <path stroke-width="14" d="M0,-58 L0,70"/>
+    <path stroke-width="12" d="M0,-48 Q32,-52 68,-42 M0,-48 Q-32,-52 -68,-42 M0,-14 Q38,-8 72,18 M0,-14 Q-38,-8 -72,18 M0,22 Q26,32 48,60 M0,22 Q-26,32 -48,60"/>
+  </g>
+</defs>
+<g id="leaf-left"><use href="#leaf" fill="url(#la)" transform="translate(119 270) rotate(55) scale(1.02)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lb)" transform="translate(393 270) rotate(-55) scale(1.02)"/></g>
+<g id="leaf-top"><use href="#leaf" fill="url(#lc)" transform="translate(256 115) rotate(180) scale(1.02)"/></g>
+<g id="leaf-veins">
+  <use href="#veins" transform="translate(119 270) rotate(55)"/>
+  <use href="#veins" transform="translate(393 270) rotate(-55)"/>
+  <use href="#veins" transform="translate(256 115) rotate(180)"/>
+</g>
+<g id="twig" fill="none" stroke-linecap="round">
+  <path stroke="#8A6A4F" stroke-width="19" d="M168,246 Q212,234 256,238 Q305,244 346,232"/>
+  <path stroke="#B08E6C" stroke-width="6" d="M169,242 Q212,230 256,234 Q305,240 344,229"/>
+</g>
+<g id="leaf-stalks" fill="none" stroke="#8A6A4F" stroke-width="14" stroke-linecap="round">
+  <path d="M213,238 Q194,236 180,227"/>
+  <path d="M300,240 Q318,238 332,227"/>
+  <path d="M256,238 Q252,210 256,177"/>
+</g>
+<g id="fruit-stalk"><path fill="none" stroke="#8A6A4F" stroke-width="13" stroke-linecap="round" d="M256,238 Q254,300 257,360 T258,474"/></g>
+<g id="fruits-unripe" fill="url(#g)">
+  <circle cx="236" cy="418" r="18"/><circle cx="278" cy="421" r="18"/>
+  <circle cx="246" cy="447" r="18"/><circle cx="270" cy="451" r="17"/>
+  <circle cx="257" cy="476" r="17"/>
+</g>
+<g id="fruits-half-ripe" fill="url(#h)">
+  <circle cx="236" cy="360" r="18"/><circle cx="277" cy="363" r="18"/>
+  <circle cx="244" cy="390" r="18"/><circle cx="272" cy="393" r="18"/>
+  <circle cx="258" cy="421" r="17"/>
+</g>
+<g id="fruits-ripe" fill="url(#r)">
+  <circle cx="242" cy="274" r="18"/><circle cx="272" cy="276" r="18"/>
+  <circle cx="236" cy="303" r="18"/><circle cx="276" cy="305" r="18"/><circle cx="257" cy="301" r="18"/>
+  <circle cx="243" cy="332" r="18"/><circle cx="271" cy="334" r="18"/>
+  <circle cx="257" cy="362" r="18"/>
+</g>
+<g id="fruit-highlights" fill="#FFF4EC" opacity=".6">
+  <circle cx="236" cy="268" r="5"/><circle cx="266" cy="270" r="5"/><circle cx="230" cy="297" r="5"/><circle cx="251" cy="295" r="5"/><circle cx="270" cy="299" r="5"/><circle cx="237" cy="326" r="5"/><circle cx="265" cy="328" r="5"/><circle cx="251" cy="356" r="5"/>
+  <circle cx="230" cy="354" r="5"/><circle cx="271" cy="357" r="5"/><circle cx="238" cy="384" r="5"/><circle cx="266" cy="387" r="5"/><circle cx="252" cy="415" r="5"/>
+  <circle cx="230" cy="412" r="5"/><circle cx="272" cy="415" r="5"/><circle cx="240" cy="441" r="5"/><circle cx="264" cy="445" r="5"/><circle cx="251" cy="470" r="5"/>
+</g>
+</svg>

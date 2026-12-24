@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rg" cx="0.34" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#DCF78C"/><stop offset="0.55" stop-color="#A9DF52"/><stop offset="1" stop-color="#7FC03A"/>
+</radialGradient>
+<linearGradient id="sh" x1="0.2" y1="0.1" x2="0.85" y2="0.95">
+<stop offset="0.55" stop-color="#4F8A2B" stop-opacity="0"/><stop offset="1" stop-color="#4F8A2B" stop-opacity="0.8"/>
+</linearGradient>
+<radialGradient id="hl">
+<stop offset="0" stop-color="#EAF7B8" stop-opacity="0.95"/><stop offset="1" stop-color="#EAF7B8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#3E9149"/><stop offset="1" stop-color="#2C6B34"/>
+</linearGradient>
+<radialGradient id="fl" cx="0.4" cy="0.36" r="0.7">
+<stop offset="0" stop-color="#FAE879"/><stop offset="1" stop-color="#EBCF55"/>
+</radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-fruit" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<ellipse cx="208" cy="278" rx="188" ry="174" fill="url(#rg)"/>
+</g>
+<g id="whole-fruit-shade" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<ellipse cx="208" cy="278" rx="188" ry="174" fill="url(#sh)"/>
+</g>
+<g id="whole-fruit-highlight" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<ellipse cx="121" cy="211" rx="70" ry="50" transform="rotate(-35 121 211)" fill="url(#hl)"/>
+</g>
+<g id="stem" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<ellipse cx="208" cy="111" rx="31" ry="13" fill="#35671F"/>
+<path d="M194 111 Q196 88 189 67 Q201 57 216 63 Q224 87 222 111 Q208 119 194 111Z" fill="#6B7A2A"/>
+</g>
+<g id="leaf" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<path d="M208 82 C240 22 340 0 431 57 C378 128 270 138 208 82Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-midrib" transform="translate(172 262) scale(.808) translate(-208 -278)">
+<path d="M208 82 Q300 54 392 61" fill="none" stroke="#C6E68C" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="half-rind" transform="translate(370 360) scale(.808) translate(-340 -340)">
+<circle cx="342" cy="342" r="151" fill="#35671F"/>
+<circle cx="340" cy="340" r="147" fill="#4F8A2B"/>
+</g>
+<g id="half-pith" transform="translate(370 360) scale(.808) translate(-340 -340)">
+<circle cx="340" cy="340" r="137" fill="#F6F3D2"/>
+</g>
+<g id="half-segments" transform="translate(370 360) scale(.808) translate(-340 -340)">
+<g transform="translate(340 340)" fill="#FCE778">
+<path id="w" d="M-5.5 -43 L-30 -118 Q0 -132 30 -118 L5.5 -43 Q0 -37 -5.5 -43Z"/>
+<use href="#w" transform="rotate(36)"/><use href="#w" transform="rotate(72)"/><use href="#w" transform="rotate(108)"/><use href="#w" transform="rotate(144)"/><use href="#w" transform="rotate(180)"/><use href="#w" transform="rotate(216)"/><use href="#w" transform="rotate(252)"/><use href="#w" transform="rotate(288)"/><use href="#w" transform="rotate(324)"/>
+</g>
+</g>
+<g id="half-seeds" transform="translate(370 360) scale(.808) translate(-340 -340)" fill="#E2CF9C" stroke="#B29A52" stroke-width="6">
+<g transform="translate(340 340)">
+<path id="s" d="M0 -16 C5 -28 19 -55 8 -62 C-1 -69 -15 -62 -13 -50 C-11 -38 -4 -28 0 -16Z" transform="rotate(36)"/>
+<use href="#s" transform="rotate(108)"/>
+<use href="#s" transform="rotate(216)"/>
+</g>
+</g>
+</svg>

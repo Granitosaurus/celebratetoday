@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sb" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff8a88"/><stop offset="0.55" stop-color="#f4394c"/><stop offset="1" stop-color="#cc1f36"/></radialGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf6"/><stop offset="0.55" stop-color="#fcebca"/><stop offset="1" stop-color="#d6b073"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#d5eef6"/><stop offset="1" stop-color="#7fbdd4"/></linearGradient>
+<!-- strawberry: width 140, height 156, centred -->
+<path id="berry" d="M0,-70 C38,-82 72,-58 70,-20 C68,20 34,66 12,78 Q0,86 -12,78 C-34,66 -68,20 -70,-20 C-72,-58 -38,-82 0,-70Z"/>
+<path id="cap" fill="#6cbf48" d="M-8,-90 Q0,-100 9,-90 L10,-76 Q30,-90 56,-74 Q38,-66 30,-60 Q34,-46 30,-36 Q14,-46 6,-56 Q0,-44 -8,-38 Q-12,-52 -14,-58 Q-30,-46 -46,-48 Q-38,-60 -34,-66 Q-44,-72 -54,-74 Q-28,-90 -9,-76Z"/>
+<g id="pips" fill="#fbd66b"><ellipse cx="-38" cy="-24" rx="7" ry="9"/><ellipse cx="0" cy="-16" rx="7" ry="9"/><ellipse cx="38" cy="-24" rx="7" ry="9"/><ellipse cx="-20" cy="16" rx="7" ry="9"/><ellipse cx="21" cy="16" rx="7" ry="9"/><ellipse cx="0" cy="49" rx="7" ry="9"/></g>
+</defs>
+<g id="bowl-foot">
+<path fill="url(#gl)" d="M232,438 L280,438 Q282,458 316,466 Q372,470 368,480 Q360,494 256,494 Q152,494 144,480 Q140,470 196,462 Q230,458 232,438Z"/>
+<path fill="#5d9fba" d="M146,478 Q180,490 256,490 Q332,490 366,478 Q362,494 256,494 Q150,494 146,478Z"/>
+</g>
+<g id="bowl-back">
+<path fill="#bfdde8" d="M26,250 C26,224 486,224 486,250 C480,376 390,448 256,448 C122,448 32,376 26,250Z"/>
+</g>
+<g id="cream-inside">
+<path fill="url(#cr)" d="M44,268 Q256,300 468,268 Q452,366 384,408 Q256,462 128,408 Q60,366 44,268Z"/>
+</g>
+<g id="berries-inside" fill="url(#sb)">
+<use xlink:href="#berry" transform="translate(120,328) rotate(52) scale(0.68)"/>
+<use xlink:href="#berry" transform="translate(212,386) rotate(-35) scale(0.7)"/>
+<use xlink:href="#berry" transform="translate(315,378) rotate(28) scale(0.72)"/>
+<use xlink:href="#berry" transform="translate(396,318) rotate(-55) scale(0.68)"/>
+<use xlink:href="#cap" transform="translate(120,328) rotate(52) scale(0.68)"/>
+<use xlink:href="#pips" transform="translate(120,328) rotate(52) scale(0.68)" opacity="0.85"/>
+<use xlink:href="#cap" transform="translate(212,386) rotate(-35) scale(0.7)"/>
+<use xlink:href="#pips" transform="translate(212,386) rotate(-35) scale(0.7)" opacity="0.85"/>
+<use xlink:href="#cap" transform="translate(315,378) rotate(28) scale(0.72)"/>
+<use xlink:href="#pips" transform="translate(315,378) rotate(28) scale(0.72)" opacity="0.85"/>
+<use xlink:href="#cap" transform="translate(396,318) rotate(-55) scale(0.68)"/>
+<use xlink:href="#pips" transform="translate(396,318) rotate(-55) scale(0.68)" opacity="0.85"/>
+</g>
+<g id="berries-back" fill="url(#sb)">
+<use xlink:href="#berry" transform="translate(120,180) rotate(-22) scale(0.96)"/>
+<use xlink:href="#berry" transform="translate(392,180) rotate(22) scale(0.96)"/>
+</g>
+<g id="cream-dollop" transform="translate(0,28) scale(1,0.88)">
+<path fill="url(#cr)" stroke="none" d="M150,212 C132,180 156,152 192,148 C170,122 198,96 230,94 C254,88 270,66 266,36 C300,50 318,76 306,100 C340,104 354,132 328,150 C366,154 384,186 362,212 C340,246 172,246 150,212Z"/>
+</g>
+<g id="cream-shading" fill="#cfa766" transform="translate(0,28) scale(1,0.88)">
+<path d="M192,148 C224,168 290,166 328,144 L330,152 C304,186 222,190 192,148Z"/>
+<path d="M230,94 C248,110 284,110 306,94 L308,102 C292,130 244,130 230,94Z"/>
+<path d="M362,208 C352,234 300,240 262,236 C310,226 346,212 358,184 C368,190 368,200 362,208Z"/>
+</g>
+<g id="berries-front" fill="url(#sb)">
+<use xlink:href="#berry" transform="translate(112,242) rotate(-14)"/>
+<use xlink:href="#berry" transform="translate(400,242) rotate(14)"/>
+<use xlink:href="#berry" transform="translate(256,258) scale(1.02)"/>
+</g>
+<g id="leaves">
+<use xlink:href="#cap" transform="translate(120,180) rotate(-22) scale(0.96)"/>
+<use xlink:href="#cap" transform="translate(392,180) rotate(22) scale(0.96)"/>
+<use xlink:href="#cap" transform="translate(112,242) rotate(-14)"/>
+<use xlink:href="#cap" transform="translate(400,242) rotate(14)"/>
+<use xlink:href="#cap" transform="translate(256,258) scale(1.02)"/>
+</g>
+<g id="seeds">
+<use xlink:href="#pips" transform="translate(112,242) rotate(-14)"/>
+<use xlink:href="#pips" transform="translate(400,242) rotate(14)"/>
+<use xlink:href="#pips" transform="translate(256,262)"/>
+</g>
+<g id="bowl-front">
+<path fill="url(#gl)" opacity="0.28" d="M26,250 C60,302 452,302 486,250 C480,376 390,448 256,448 C122,448 32,376 26,250Z"/>
+<path fill="none" stroke="#6fb0ca" stroke-width="14" d="M26,250 C32,376 122,448 256,448 C390,448 480,376 486,250"/>
+<path fill="none" stroke="#8cc4da" stroke-width="15" stroke-linecap="round" d="M26,250 C60,302 452,302 486,250"/>
+</g>
+<g id="glass-highlight" fill="none" stroke="#ffffff" stroke-linecap="round">
+<path stroke-width="16" opacity="0.85" d="M58,306 Q78,374 134,410"/>
+<path stroke-width="10" opacity="0.8" d="M204,474 Q226,468 236,456"/>
+</g>
+</svg>

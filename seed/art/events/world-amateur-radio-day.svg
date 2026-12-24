@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#8b9ab0"/><stop offset="1" stop-color="#5a6a80"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#e6edf7"/><stop offset="1" stop-color="#c0cee1"/></linearGradient>
+<radialGradient id="lcd" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffaa2a"/></radialGradient>
+<linearGradient id="knob" x1="0.1" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#454e5b"/><stop offset="1" stop-color="#15191f"/></linearGradient>
+<linearGradient id="mic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5361"/><stop offset="0.5" stop-color="#2a3038"/><stop offset="1" stop-color="#1d2229"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#eef2f6"/><stop offset="1" stop-color="#b4bec9"/></linearGradient>
+</defs>
+<g id="feet" fill="#232932">
+<rect x="56" y="306" width="62" height="30" rx="10"/><rect x="394" y="306" width="62" height="30" rx="10"/>
+</g>
+<g id="transceiver-body"><rect x="22" y="104" width="468" height="213" rx="26" fill="url(#body)"/></g>
+<g id="front-panel"><rect x="37" y="119" width="438" height="183" rx="15" fill="url(#panel)"/></g>
+<g id="display">
+<rect x="70" y="128" width="230" height="88" rx="14" fill="#232932"/>
+<rect x="80" y="136" width="210" height="72" rx="8" fill="url(#lcd)"/>
+</g>
+<g id="signal-trace"><path d="M94 191 H108 L124 165 L140 191 H154 L173 148 L192 191 H208 L223 171 L238 191 H246 L258 161 L270 191 H277" fill="none" stroke="#7a3e00" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="buttons" fill="url(#light)">
+<rect x="154" y="268" width="144" height="29" rx="10" fill="#4d5a6d"/>
+<rect x="163" y="274" width="34" height="17" rx="6"/><rect x="209" y="274" width="34" height="17" rx="6"/><rect x="255" y="274" width="34" height="17" rx="6"/>
+</g>
+<g id="small-knobs">
+<g fill="url(#knob)"><circle cx="178" cy="243" r="19"/><circle cx="232" cy="243" r="19"/><circle cx="286" cy="243" r="19"/></g>
+<path d="M178 241 V230 M232 241 L240 233 M286 241 L278 233" stroke="#dce2e9" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="tuning-knob">
+<circle cx="390" cy="196" r="62" fill="#8495ad"/>
+<circle cx="390" cy="196" r="54" fill="url(#knob)"/>
+<circle cx="370" cy="176" r="15" fill="#c9d1da"/>
+<path d="M359 178 A11 11 0 0 1 379 169 A17 17 0 0 0 359 178Z" fill="#7d8896"/>
+</g>
+<g id="mic-socket">
+<circle cx="350" cy="280" r="18" fill="#8495ad"/><circle cx="350" cy="280" r="10" fill="#1d2229"/>
+</g>
+<g id="coiled-cord" fill="none" stroke="#2a3038" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M110 370 C110 394 114 408 128 408
+C158 408 162 354 142 354 C122 354 132 408 162 408
+C192 408 196 354 176 354 C156 354 166 408 196 408
+C226 408 230 354 210 354 C190 354 200 408 230 408
+C260 408 264 354 244 354 C224 354 234 408 264 408
+C294 408 298 354 278 354 C258 354 268 408 298 408
+C328 408 332 354 312 354 C292 354 302 408 332 408
+C372 408 380 330 350 280"/>
+</g>
+<g id="mic-body">
+<path d="M95 358 H125 L121 378 Q110 384 99 378Z" fill="#1d2229"/>
+<path d="M69 236 Q69 206 110 206 Q153 206 153 236 L149 322 Q145 364 110 364 Q75 364 72 322Z" fill="url(#mic)"/>
+<path d="M79 232 Q83 217 110 216" fill="none" stroke="#7d8999" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="mic-grille" fill="#c9d1da">
+<rect x="81" y="233" width="58" height="17" rx="8"/><rect x="81" y="268" width="58" height="17" rx="8"/><rect x="81" y="303" width="58" height="17" rx="8"/>
+</g>
+<g id="ptt-bar"><rect x="46" y="232" width="27" height="86" rx="11" fill="#7586a0"/></g>
+</svg>

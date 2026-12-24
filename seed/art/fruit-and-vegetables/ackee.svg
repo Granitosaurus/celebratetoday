@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="80" y1="100" x2="440" y2="460"><stop offset="0" stop-color="#FF5A48"/><stop offset=".55" stop-color="#E5382C"/><stop offset="1" stop-color="#C02A23"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9DDA9"/><stop offset="1" stop-color="#EDB878"/></linearGradient>
+<radialGradient id="aril" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFCD9"/><stop offset=".6" stop-color="#FDEF9E"/><stop offset="1" stop-color="#F0CB52"/></radialGradient>
+<radialGradient id="seed" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4D4548"/><stop offset=".5" stop-color="#1B1718"/><stop offset="1" stop-color="#0C0A0B"/></radialGradient>
+<radialGradient id="blush"><stop offset="0" stop-color="#FFAC38"/><stop offset=".55" stop-color="#F2933A" stop-opacity=".8"/><stop offset="1" stop-color="#F2933A" stop-opacity="0"/></radialGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A5B84E"/><stop offset="1" stop-color="#6C7D30"/></linearGradient>
+</defs>
+<g id="stem"><path d="M235 110 C238 78 234 54 222 36 Q224 16 250 18 C276 38 284 70 278 110 Z" fill="url(#stem)"/></g>
+<g id="pod-back-lobe">
+<path d="M130 340 C120 420 200 440 256 500 C312 440 392 420 382 340 Z" fill="url(#red)"/>
+<path d="M154 340 C150 408 212 424 256 464 C300 424 362 408 358 340 Z" fill="url(#wall)"/>
+</g>
+<g id="pod-inner-wall"><path d="M256 130 C190 160 70 290 70 370 C110 420 170 400 256 420 C342 400 402 420 442 370 C442 290 322 160 256 130 Z" fill="#C45A2C"/></g>
+<g id="aril-left" fill="url(#aril)" stroke="#B8651F" stroke-width="9"><path d="M230 182 C170 196 100 270 88 340 C80 400 120 428 158 416 C212 394 244 270 230 182 Z"/></g>
+<g id="aril-right" fill="url(#aril)" stroke="#B8651F" stroke-width="9"><path d="M282 182 C342 196 412 270 424 340 C432 400 392 428 354 416 C300 394 268 270 282 182 Z"/></g>
+<g id="aril-center" fill="url(#aril)" stroke="#B8651F" stroke-width="9"><path d="M256 176 C228 206 202 310 202 380 C202 430 226 450 256 450 C286 450 310 430 310 380 C310 310 284 206 256 176 Z"/></g>
+<g id="seed-left"><circle cx="135" cy="370" r="45" fill="url(#seed)"/></g>
+<g id="seed-right"><circle cx="377" cy="370" r="45" fill="url(#seed)"/></g>
+<g id="seed-center"><circle cx="256" cy="403" r="46" fill="url(#seed)"/></g>
+<g id="pod-left-lobe">
+<path d="M262 94 C200 82 144 106 138 164 C132 228 56 270 36 340 C22 390 26 420 16 448 C64 448 100 422 94 374 C86 310 180 216 262 176 Z" fill="url(#wall)"/>
+<path d="M262 94 C200 82 144 106 138 164 C132 228 56 270 36 340 C22 390 26 420 16 448 C44 436 66 410 64 368 C66 280 166 176 262 144 Z" fill="url(#red)"/>
+</g>
+<g id="pod-right-lobe">
+<path d="M250 94 C312 82 368 106 374 164 C380 228 456 270 476 340 C490 390 486 420 496 448 C448 448 412 422 418 374 C426 310 332 216 250 176 Z" fill="url(#wall)"/>
+<path d="M250 94 C312 82 368 106 374 164 C380 228 456 270 476 340 C490 390 486 420 496 448 C468 436 446 410 448 368 C446 280 346 176 250 144 Z" fill="url(#red)"/>
+</g>
+<g id="pod-blush"><ellipse cx="180" cy="142" rx="34" ry="50" transform="rotate(35 180 142)" fill="url(#blush)"/><ellipse cx="410" cy="264" rx="21" ry="48" transform="rotate(-42 410 264)" fill="url(#blush)"/>
+<path d="M256 100 L256 156" stroke="#A8231F" stroke-width="13" stroke-linecap="round" fill="none"/></g>
+<g id="highlights" fill="#fff">
+<ellipse cx="120" cy="353" rx="14" ry="11" transform="rotate(-35 120 353)"/>
+<ellipse cx="362" cy="353" rx="14" ry="11" transform="rotate(-35 362 353)"/>
+<ellipse cx="241" cy="386" rx="14" ry="11" transform="rotate(-35 241 386)"/>
+</g>
+</svg>

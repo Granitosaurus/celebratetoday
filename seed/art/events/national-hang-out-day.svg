@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62DCCC"/><stop offset="1" stop-color="#40C2B2"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CEBDD"/><stop offset="1" stop-color="#4CC9B9"/></linearGradient>
+<linearGradient id="seat" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#CDF8F0"/><stop offset="1" stop-color="#95E6DA"/></linearGradient>
+<linearGradient id="left" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE48C"/><stop offset="1" stop-color="#FFC342"/></linearGradient>
+<linearGradient id="right" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF987A"/><stop offset="1" stop-color="#F26A4E"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4606A"/><stop offset="1" stop-color="#C93442"/></linearGradient>
+<radialGradient id="corn" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFFCEB"/><stop offset="0.6" stop-color="#FFF1C4"/><stop offset="1" stop-color="#F0C662"/></radialGradient>
+</defs>
+<g id="shadow"/>
+<g id="feet" fill="#7A4B2A">
+<path d="M54 380H104L97 408Q95 414 89 414H69Q63 414 61 408Z"/>
+<path d="M408 380H458L451 408Q449 414 443 414H423Q417 414 415 408Z"/>
+</g>
+<g id="backrest"><rect x="56" y="120" width="400" height="220" rx="48" fill="url(#back)"/></g>
+<g id="seat-base"><rect x="60" y="300" width="392" height="88" rx="18" fill="#2A9D8F"/></g>
+<g id="seat-cushions" fill="url(#seat)">
+<rect x="80" y="300" width="171" height="62" rx="22"/>
+<rect x="261" y="300" width="171" height="62" rx="22"/>
+</g>
+<g id="armrests" fill="url(#arm)">
+<path d="M20 271C20 248 34 238 54 238S88 248 88 271V368Q88 388 68 388H40Q20 388 20 368Z"/>
+<path d="M424 271C424 248 438 238 458 238S492 248 492 271V368Q492 388 472 388H444Q424 388 424 368Z"/>
+</g>
+<g id="cushion-left">
+<path transform="rotate(-10 138 240)" d="M90 188Q138 202 186 188Q200 184 196 200Q182 240 196 284Q200 300 184 296Q138 282 92 296Q76 300 80 284Q94 240 80 200Q76 184 90 188Z" fill="url(#left)"/>
+</g>
+<g id="cushion-right">
+<path transform="rotate(10 374 240)" d="M326 188Q374 202 422 188Q436 184 432 200Q418 240 432 284Q436 300 420 296Q374 282 328 296Q312 300 316 284Q330 240 316 200Q312 184 326 188Z" fill="url(#right)"/>
+</g>
+<g id="popcorn" fill="url(#corn)">
+<circle cx="214" cy="273" r="17"/>
+<circle cx="298" cy="273" r="17"/>
+<circle cx="234" cy="260" r="18"/>
+<circle cx="279" cy="259" r="18"/>
+<circle cx="256" cy="249" r="19"/>
+<circle cx="249" cy="274" r="19"/>
+<circle cx="272" cy="274" r="19"/>
+</g>
+<g id="bowl">
+<path d="M197 275H315C313 318 296 346 276 349H236C216 346 199 318 197 275Z" fill="url(#bowl)"/>
+<rect x="193" y="270" width="126" height="16" rx="8" fill="#FF8A8F"/>
+</g>
+</svg>

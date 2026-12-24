@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="fur" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#F4C68C"/><stop offset="1" stop-color="#D59C62"/></radialGradient>
+ <radialGradient id="limb" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#D29A61"/><stop offset="1" stop-color="#A57040"/></radialGradient>
+ <radialGradient id="pale" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FAE5C2"/><stop offset="1" stop-color="#E6C79C"/></radialGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#FFD667" stop-opacity="0.8"/><stop offset="1" stop-color="#FFD667" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#F5EEDC"/><stop offset="0.55" stop-color="#DFCFA8"/><stop offset="1" stop-color="#A38C64"/></linearGradient>
+</defs>
+<g id="ground-shadow"><ellipse cx="256" cy="474" rx="232" ry="18" fill="#6B5748" opacity="0.25"/></g>
+<g id="candle-glow"><circle cx="436" cy="286" r="66" fill="url(#glow)"/></g>
+<g id="candle">
+ <path d="M400 344 Q400 332 436 332 Q472 332 472 344 L472 464 Q472 476 436 476 Q400 476 400 464Z" fill="url(#wax)"/>
+ <ellipse cx="436" cy="343" rx="36" ry="10" fill="#CDBB93"/>
+ <path d="M436 345 L436 324" stroke="#3B2A20" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="flame">
+ <path d="M436 242 C446 265 468 278 468 299 C468 318 454 329 436 329 C418 329 404 318 404 299 C404 278 426 265 436 242Z" fill="#F09A22"/>
+ <path d="M436 275 C443 289 451 296 451 308 C451 318 444 323 436 323 C428 323 421 318 421 308 C421 296 429 289 436 275Z" fill="#FFE27A"/>
+</g>
+<g id="ears" transform="rotate(7 214 250)">
+ <circle cx="128" cy="86" r="42" fill="url(#fur)"/><circle cx="130" cy="89" r="25" fill="url(#pale)"/>
+ <circle cx="300" cy="86" r="42" fill="url(#fur)"/><circle cx="298" cy="89" r="25" fill="url(#pale)"/>
+</g>
+<g id="body"><path d="M214 232 C290 232 318 292 318 360 C318 430 290 458 214 458 C138 458 110 430 110 360 C110 292 138 232 214 232Z" fill="url(#fur)"/></g>
+<g id="arms" fill="url(#limb)">
+ <path d="M140 258 C105 266 64 320 56 368 C50 405 87 417 106 392 C126 363 140 333 162 300Z"/>
+ <path d="M288 258 C323 266 360 318 368 364 C374 401 339 415 320 390 C300 361 288 333 266 300Z"/>
+</g>
+<g id="legs" fill="url(#limb)">
+ <ellipse cx="111" cy="420" rx="80" ry="57" transform="rotate(-12 111 420)"/>
+ <ellipse cx="297" cy="420" rx="75" ry="57" transform="rotate(12 297 420)"/>
+</g>
+<g id="soles" fill="url(#pale)">
+ <ellipse cx="99" cy="424" rx="43" ry="40" transform="rotate(-12 99 424)"/>
+ <ellipse cx="309" cy="424" rx="43" ry="40" transform="rotate(12 309 424)"/>
+</g>
+<g id="patch"><rect x="165" y="315" width="104" height="104" rx="6" fill="#7FA9CC" transform="rotate(-4 217 367)"/></g>
+<g id="stitches" stroke="#3B2A20" stroke-width="12" stroke-linecap="round" fill="none" transform="rotate(-4 217 367)">
+ <path d="M193 304V326M241 304V326M193 408V430M241 408V430M154 343H176M154 391H176M258 343H280M258 391H280"/>
+</g>
+<g id="head" transform="rotate(7 214 250)">
+ <ellipse cx="214" cy="170" rx="116" ry="106" fill="url(#fur)"/>
+ <path d="M214 66 V112" stroke="#3B2A20" stroke-width="7" stroke-linecap="round"/>
+ <path d="M201 79 L227 85 M201 98 L227 104" stroke="#3B2A20" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="muzzle" transform="rotate(7 214 250)"><ellipse cx="214" cy="212" rx="61" ry="48" fill="url(#pale)"/></g>
+<g id="face" transform="rotate(7 214 250)" fill="#3B2A20">
+ <circle cx="162" cy="161" r="17"/><circle cx="266" cy="161" r="17"/>
+ <circle cx="157" cy="155" r="5" fill="#fff"/><circle cx="261" cy="155" r="5" fill="#fff"/>
+ <ellipse cx="214" cy="192" rx="24" ry="16"/>
+ <path d="M214 200V231M197 233H231" stroke="#3B2A20" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3AD72"/><stop offset="1" stop-color="#A87042"/></linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3AD72"/><stop offset="1" stop-color="#A87042"/></linearGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".55" stop-color="#EDB93F"/><stop offset="1" stop-color="#B9801F"/></radialGradient>
+<linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B83258"/><stop offset="1" stop-color="#8C1C3C"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD866"/><stop offset="1" stop-color="#DDA12C"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DC"/><stop offset="1" stop-color="#F1DDB0"/></linearGradient>
+<linearGradient id="steel" gradientUnits="userSpaceOnUse" x1="-36" y1="-126" x2="36" y2="60"><stop offset="0" stop-color="#A2B4C3"/><stop offset="1" stop-color="#748999"/></linearGradient>
+<linearGradient id="iron" gradientUnits="userSpaceOnUse" x1="-20" y1="-125" x2="10" y2="-60"><stop offset="0" stop-color="#65727F"/><stop offset="1" stop-color="#353E48"/></linearGradient>
+</defs>
+<g id="poles" fill="url(#wood)">
+<rect x="73" y="54" width="20" height="438" rx="9"/>
+<rect x="419" y="54" width="20" height="438" rx="9"/>
+</g>
+<g id="crossbar"><rect x="83" y="60" width="346" height="20" fill="url(#bar)"/></g>
+<g id="finials" fill="url(#ball)">
+<circle cx="83" cy="44" r="24"/>
+<circle cx="429" cy="44" r="24"/>
+</g>
+<g id="banner-cloth"><path d="M90 76H422V312Q256 346 90 312Z" fill="url(#cloth)"/></g>
+<g id="gold-border"><path d="M108 90H404V300Q256 328 108 300Z" fill="url(#gold)"/></g>
+<g id="inner-panel"><path d="M121 103H391V289Q256 314 121 289Z" fill="url(#cream)"/></g>
+<g id="fringe">
+<path fill="url(#gold)" d="M90 308Q256 342 422 308V338L408 351L394 342L380 356L366 346L352 360L338 350L324 363L310 352L296 365L282 354L269 366L256 355L243 366L230 354L216 365L202 352L188 363L174 350L160 360L146 346L132 356L118 342L104 351L90 338Z"/>
+<path fill="none" stroke="#B57C1D" stroke-width="5" d="M118 320V340M146 325V345M174 329V349M202 332V352M230 333V353M256 334V354M282 333V353M310 332V352M338 329V349M366 325V345M394 320V340"/>
+</g>
+<g id="spanner" transform="translate(256 199) rotate(45)">
+<path fill="url(#steel)" d="M-14-127V-96Q-14-81 0-81Q14-81 14-96V-127C30-122 40-108 40-92C40-76 29-63 14-58V108A14 14 0 0 1-14 108V-58C-29-63-40-76-40-92C-40-108-30-122-14-127Z"/>
+</g>
+<g id="hammer" transform="translate(256 199) rotate(-45)">
+<rect x="-12" y="-96" width="24" height="220" rx="11" fill="url(#wood)"/>
+<path fill="url(#iron)" d="M48-128V-76H28L22-84H-12C-28-84-38-76-42-64L-48-52L-50-68L-64-59C-68-100-44-124-8-124H22L28-128Z"/>
+</g>
+</svg>

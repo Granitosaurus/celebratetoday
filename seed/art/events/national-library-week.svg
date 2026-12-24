@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB26C"/><stop offset="1" stop-color="#C4813F"/></linearGradient>
+ <linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6D5A2"/><stop offset="1" stop-color="#E9BC80"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A06A37"/><stop offset="1" stop-color="#7E5028"/></linearGradient>
+ <linearGradient id="r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF8A7C"/><stop offset="1" stop-color="#E65A50"/></linearGradient>
+ <linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#78BCF5"/><stop offset="1" stop-color="#4C94D6"/></linearGradient>
+ <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9BE6B8"/><stop offset="1" stop-color="#62C290"/></linearGradient>
+ <linearGradient id="label" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#F8EDD2"/></linearGradient>
+ <radialGradient id="tyre" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#596069"/><stop offset="1" stop-color="#2C3037"/></radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="wheels">
+ <g fill="url(#tyre)"><circle cx="64" cy="458" r="28"/><circle cx="448" cy="458" r="28"/></g>
+ <g fill="#8D96A3"><path d="M44 414H76V426L70 456Q64 464 58 456L44 426Z"/><path d="M436 414H468V426L454 456Q448 464 442 456L436 426Z"/></g>
+ <g fill="#D5DAE1"><circle cx="64" cy="458" r="9"/><circle cx="448" cy="458" r="9"/></g>
+</g>
+<g id="back-panel">
+ <rect x="60" y="126" width="392" height="92" fill="url(#back)"/>
+ <rect x="60" y="126" width="392" height="10" fill="#C98B4E"/>
+ <rect x="60" y="236" width="392" height="154" fill="url(#back)"/>
+</g>
+<g id="lower-shelf">
+ <rect x="60" y="388" width="392" height="26" fill="url(#edge)"/>
+ <rect x="60" y="388" width="392" height="6" fill="#C98B4E"/>
+</g>
+<g id="lower-books">
+ <rect x="70"  y="274" width="56" height="114" rx="7" fill="url(#r)"/>
+ <rect x="132" y="268" width="58" height="120" rx="7" fill="url(#b)"/>
+ <rect x="196" y="278" width="54" height="110" rx="7" fill="url(#g)"/>
+ <rect x="256" y="270" width="60" height="118" rx="7" fill="url(#r)"/>
+ <rect x="322" y="276" width="56" height="112" rx="7" fill="url(#g)"/>
+ <rect x="384" y="270" width="58" height="118" rx="7" fill="url(#b)"/>
+</g>
+<g id="lower-labels" fill="url(#label)">
+ <rect x="77"  y="348" width="42" height="26" rx="4"/>
+ <rect x="139" y="348" width="44" height="26" rx="4"/>
+ <rect x="203" y="348" width="40" height="26" rx="4"/>
+ <rect x="263" y="348" width="46" height="26" rx="4"/>
+ <rect x="329" y="348" width="42" height="26" rx="4"/>
+ <rect x="391" y="348" width="44" height="26" rx="4"/>
+</g>
+<g id="upper-shelf">
+ <rect x="60" y="214" width="392" height="26" fill="url(#edge)"/>
+ <rect x="60" y="214" width="392" height="6" fill="#C98B4E"/>
+</g>
+<g id="upper-books">
+ <rect x="70"  y="88" width="54" height="126" rx="7" fill="url(#b)"/>
+ <rect x="130" y="80" width="54" height="134" rx="7" fill="url(#r)"/>
+ <rect x="190" y="90" width="58" height="124" rx="7" fill="url(#g)"/>
+ <rect x="254" y="82" width="52" height="132" rx="7" fill="url(#b)"/>
+ <rect x="312" y="86" width="54" height="128" rx="7" fill="url(#r)"/>
+</g>
+<g id="leaning-book">
+ <rect x="398" y="88" width="45" height="126" rx="7" fill="url(#g)" transform="rotate(-15 398 214)"/>
+</g>
+<g id="upper-labels" fill="url(#label)">
+ <rect x="77"  y="172" width="40" height="28" rx="4"/>
+ <rect x="137" y="172" width="40" height="28" rx="4"/>
+ <rect x="197" y="172" width="44" height="28" rx="4"/>
+ <rect x="261" y="172" width="38" height="28" rx="4"/>
+ <rect x="319" y="172" width="40" height="28" rx="4"/>
+ <rect x="405" y="174" width="31" height="28" rx="4" transform="rotate(-15 398 214)"/>
+</g>
+<g id="end-panels">
+ <rect x="26" y="44" width="40" height="376" rx="16" fill="url(#wood)"/>
+ <rect x="446" y="44" width="40" height="376" rx="16" fill="url(#wood)"/>
+ <g fill="#8A5A2E"><rect x="58" y="62" width="8" height="356"/><rect x="446" y="62" width="8" height="356"/></g>
+ <g fill="#F8CC8E"><rect x="33" y="54" width="9" height="340" rx="4.5"/><rect x="460" y="54" width="9" height="340" rx="4.5"/></g>
+</g>
+</svg>

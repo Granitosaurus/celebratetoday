@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="l1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDF09E"/><stop offset="1" stop-color="#80BE5C"/></linearGradient>
+<linearGradient id="l2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AEE082"/><stop offset="1" stop-color="#64AA4A"/></linearGradient>
+<linearGradient id="l3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ECB6A"/><stop offset="1" stop-color="#4F8A3C"/></linearGradient>
+<linearGradient id="pf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC8CC4"/><stop offset=".5" stop-color="#C45496"/><stop offset="1" stop-color="#963270"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C25896"/><stop offset="1" stop-color="#7E275C"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3A6EA"/><stop offset="1" stop-color="#A857B8"/></linearGradient>
+<radialGradient id="bp" cx=".4" cy=".35" r=".6"><stop offset="0" stop-color="#FFC4E2" stop-opacity=".75"/><stop offset="1" stop-color="#FFC4E2" stop-opacity="0"/></radialGradient>
+<path id="lf" d="M0,0 C40,-2 60,-40 53,-72 C45,-104 14,-108 0,-136 C-14,-108 -45,-104 -53,-72 C-60,-40 -40,-2 0,0Z"/>
+<path id="vn" d="M-3,-8 Q-2,-65 0,-112 Q3,-65 4,-8Z M0,-40 L29,-65 L31,-60 L1,-32Z M0,-62 L-27,-87 L-29,-82 L0,-53Z"/>
+<path id="fw" d="M0,20 C-14,18 -34,4 -30,-12 C-26,-28 -8,-28 0,-18 C8,-28 26,-28 30,-12 C34,4 14,18 0,20Z"/>
+<path id="fh" d="M-15,3 C-10,-8 10,-8 15,3 C12,19 4,24 0,24 C-4,24 -12,19 -15,3Z"/>
+<path id="fk" d="M-7,11 Q0,18 7,11 Q4,24 0,24 Q-4,24 -7,11Z"/>
+<path id="pod" d="M-14,4 C-12,85 -12,180 2,254 Q8,264 18,252 C56,234 84,192 80,144 C76,90 46,46 14,4 Q0,-6 -14,4Z"/>
+<path id="beak" d="M0,250 C4,264 4,274 -12,284 C8,290 24,276 20,248Z"/>
+<path id="edge" d="M-14,4 C-12,85 -12,180 2,254 L12,252 C2,180 0,85 0,4Z"/>
+<path id="cap" d="M-18,14 Q-18,-8 0,-10 Q18,-8 18,14 L8,10 L0,24 L-8,10Z"/>
+<g id="bumps">
+<ellipse cx="30" cy="74" rx="27" ry="19" fill="url(#bp)"/><ellipse cx="36" cy="119" rx="38" ry="21" fill="url(#bp)"/><ellipse cx="38" cy="165" rx="39" ry="21" fill="url(#bp)"/><ellipse cx="29" cy="209" rx="28" ry="18" fill="url(#bp)"/>
+<path d="M12,94 Q34,104 54,92 Q34,98 12,94Z M12,141 Q40,153 68,136 Q40,146 12,141Z M12,188 Q40,200 66,181 Q40,193 12,188Z" fill="#6A1C4C" stroke="#6A1C4C" stroke-width="3" stroke-linejoin="round" opacity=".3"/>
+</g>
+</defs>
+<g id="leaf">
+<path d="M248,200 Q305,160 372,164" fill="none" stroke="#5C9A45" stroke-width="16" stroke-linecap="round"/>
+<g>
+<use href="#lf" transform="translate(372 164) rotate(-22) translate(0 -12)" fill="url(#l1)"/>
+<use href="#lf" transform="translate(372 164) rotate(122) translate(0 -12)" fill="url(#l1)"/>
+<use href="#lf" transform="translate(372 164) rotate(50) translate(0 -12)" fill="url(#l3)"/>
+</g>
+<path d="M372,164 L368,153 M372,164 L382,156 M372,164 L382,170" stroke="#5C9A45" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="leaf-veins" fill="#E2F7C4" opacity=".85">
+<use href="#vn" transform="translate(372 164) rotate(-22) translate(0 -12)"/>
+<use href="#vn" transform="translate(372 164) rotate(122) translate(0 -12)"/>
+<use href="#vn" transform="translate(372 164) rotate(50) translate(0 -12)"/>
+</g>
+<g id="main-stem"><path d="M205,208 Q235,180 250,190 Q262,194 270,208" fill="none" stroke="#6A3550" stroke-width="24" stroke-linecap="round"/></g>
+<g id="flower-stalk"><path d="M245,192 C232,150 214,110 218,36" fill="none" stroke="#8A4A6A" stroke-width="15" stroke-linecap="round"/></g>
+<g id="flowers">
+<path d="M190,166 L226,178 M254,146 L226,158 M188,117 L226,129 M248,95 L226,107 M196,72 L219,84 M220,46 L219,58" stroke="#8A4A6A" stroke-width="10" stroke-linecap="round"/>
+<g fill="url(#fl)">
+<use href="#fw" transform="translate(190 154) rotate(-35)"/>
+<use href="#fw" transform="translate(254 134) rotate(35)"/>
+<use href="#fw" transform="translate(188 105) rotate(-30) scale(.96)"/>
+<use href="#fw" transform="translate(248 83) rotate(30) scale(.93)"/>
+<use href="#fw" transform="translate(196 60) rotate(-25) scale(.84)"/>
+<use href="#fw" transform="translate(220 34) rotate(4) scale(.66)"/>
+</g>
+</g>
+<g id="flower-highlights">
+<g fill="#EBC4EE">
+<use href="#fh" transform="translate(190 154) rotate(-35)"/>
+<use href="#fh" transform="translate(254 134) rotate(35)"/>
+<use href="#fh" transform="translate(188 105) rotate(-30) scale(.96)"/>
+<use href="#fh" transform="translate(248 83) rotate(30) scale(.93)"/>
+<use href="#fh" transform="translate(196 60) rotate(-25) scale(.84)"/>
+<use href="#fh" transform="translate(220 34) rotate(4) scale(.66)"/>
+</g>
+<g fill="#8E3E9E">
+<use href="#fk" transform="translate(190 154) rotate(-35)"/>
+<use href="#fk" transform="translate(254 134) rotate(35)"/>
+<use href="#fk" transform="translate(188 105) rotate(-30) scale(.96)"/>
+<use href="#fk" transform="translate(248 83) rotate(30) scale(.93)"/>
+<use href="#fk" transform="translate(196 60) rotate(-25) scale(.84)"/>
+<use href="#fk" transform="translate(220 34) rotate(4) scale(.66)"/>
+</g>
+</g>
+<g id="pod-back"><g transform="translate(262 200) rotate(-21)"><use href="#pod" fill="url(#pb)"/><use href="#beak" fill="#5C1845"/></g></g>
+<g id="pod-back-edge"><use href="#edge" transform="translate(262 200) rotate(-21)" fill="#5A1842"/></g>
+<g id="pod-front"><g transform="translate(232 200) rotate(24) scale(-1 1)"><use href="#pod" fill="url(#pf)"/><use href="#beak" fill="#6E2052"/></g></g>
+<g id="pod-front-edge"><use href="#edge" transform="translate(232 200) rotate(24) scale(-1 1)" fill="#6E2052"/></g>
+<g id="seed-bumps">
+<use href="#bumps" transform="translate(262 200) rotate(-21)"/>
+<use href="#bumps" transform="translate(232 200) rotate(24) scale(-1 1)"/>
+</g>
+<g id="pod-highlights">
+<path transform="translate(232 200) rotate(24) scale(-1 1)" d="M30,48 C56,78 72,112 72,150 C72,170 66,190 58,202 C62,160 56,104 30,48Z" fill="#FFCBE6" opacity=".85"/>
+<path transform="translate(262 200) rotate(-21)" d="M30,50 C56,80 72,112 72,150 C68,120 54,86 30,50Z" fill="#EFA2CC" opacity=".85"/>
+</g>
+<g id="pod-caps">
+<use href="#cap" transform="translate(262 200) rotate(-21)" fill="#6A3550"/>
+<use href="#cap" transform="translate(232 200) rotate(24) scale(-1 1)" fill="#7C4262"/>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="coat" gradientUnits="userSpaceOnUse" cx="185" cy="130" r="330"><stop offset="0" stop-color="#FFD077"/><stop offset=".55" stop-color="#F3B046"/><stop offset="1" stop-color="#DC9230"/></radialGradient>
+<linearGradient id="nk" gradientUnits="userSpaceOnUse" x1="0" y1="350" x2="0" y2="490"><stop offset="0" stop-color="#A8661E"/><stop offset=".4" stop-color="#C98428"/><stop offset="1" stop-color="#FFC766"/></linearGradient>
+<linearGradient id="throat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8C3A0"/><stop offset=".6" stop-color="#FBF0DC"/></linearGradient>
+<radialGradient id="muz" gradientUnits="userSpaceOnUse" cx="220" cy="310" r="150"><stop offset="0" stop-color="#FFF8EA"/><stop offset=".6" stop-color="#FBF0DC"/><stop offset="1" stop-color="#E3CDA8"/></radialGradient>
+<radialGradient id="eye" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F4E36A"/><stop offset="1" stop-color="#C2B03A"/></radialGradient>
+<linearGradient id="ns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DD8E7E"/><stop offset="1" stop-color="#B86558"/></linearGradient>
+<g id="r5">
+<circle r="30" fill="#DA9238"/>
+<g transform="scale(1.1)"><path d="M29.8 3.7A30 30 0 0 1 21.9 20.5M2.8 29.9A30 30 0 0 1-9.6 28.4M-26 14.9A30 30 0 0 1-29.3-6.3M-17.7-24.2A30 30 0 0 1-11.8-27.6M12.9-27.1A30 30 0 0 1 24.7-17" fill="none" stroke="#2B1D14" stroke-width="13.5" stroke-linecap="round"/></g>
+</g>
+<g id="r4">
+<circle r="25" fill="#DA9238"/>
+<g transform="scale(1.08)"><path d="M24.8 3A25 25 0 0 1 14.3 20.5M-4.8 24.5A25 25 0 0 1-17.7 17.7M-25-.4A25 25 0 0 1-13.6-21M5.6-24.4A25 25 0 0 1 19.4-15.7" fill="none" stroke="#2B1D14" stroke-width="13" stroke-linecap="round"/></g>
+</g>
+<g id="neckmarks">
+<use href="#r5" transform="translate(120 417) rotate(20)"/>
+<g fill="#2B1D14"><circle cx="113" cy="413" r="7"/><circle cx="128" cy="424" r="6.5"/></g>
+<use href="#r4" transform="translate(178 462) rotate(140)"/>
+<circle cx="178" cy="462" r="7" fill="#2B1D14"/>
+</g>
+<g id="cheekmarks">
+<use href="#r5" transform="translate(102 283) rotate(75) scale(.92)"/>
+<g fill="#2B1D14"><circle cx="96" cy="278" r="6.5"/><circle cx="109" cy="290" r="6"/></g>
+<use href="#r4" transform="translate(135 349) rotate(200) scale(.95)"/>
+<circle cx="135" cy="349" r="6.5" fill="#2B1D14"/>
+</g>
+<g id="ear">
+<circle cx="133" cy="88" r="46" fill="#3A281C"/><circle cx="138" cy="96" r="26" fill="#E0AE70"/><circle cx="143" cy="104" r="13" fill="#8A5A30"/>
+</g>
+<g id="spots" fill="#2B1D14">
+<circle cx="236" cy="99" r="9"/><circle cx="237" cy="130" r="10"/><circle cx="240" cy="161" r="9"/><circle cx="236" cy="190" r="7"/><circle cx="202" cy="108" r="9"/><circle cx="196" cy="142" r="10"/><circle cx="167" cy="126" r="9"/><circle cx="160" cy="162" r="9"/><circle cx="205" cy="172" r="7"/><circle cx="129" cy="156" r="8"/><circle cx="116" cy="197" r="9"/>
+</g>
+<g id="eyeone">
+<path d="M141 221Q174 181 209 224Q177 256 141 221Z" fill="#FBF0DC" stroke="#FBF0DC" stroke-width="12" stroke-linejoin="round"/>
+<path d="M146 220Q175 192 204 223Q176 245 146 220Z" fill="url(#eye)" stroke="#2B1D14" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="175" cy="220" r="11.5" fill="#2B1D14"/><circle cx="170" cy="215" r="4.5" fill="#FFF8EA"/>
+</g>
+<g id="wspots" fill="#2B1D14">
+<circle cx="207" cy="321" r="6"/><circle cx="188" cy="318" r="5.5"/><circle cx="215" cy="339" r="6.5"/><circle cx="195" cy="336" r="6.5"/><circle cx="175" cy="333" r="6"/><circle cx="196" cy="355" r="6"/><circle cx="175" cy="351" r="5.5"/>
+</g>
+<path id="wh" d="M164 335Q115 328 66 348M167 354Q125 362 88 392M188 372Q160 388 140 412" fill="none" stroke="#FFF8EA" stroke-width="5" stroke-linecap="round"/>
+</defs>
+<g id="neck">
+<path d="M94 280C92 350 80 420 62 476Q70 492 100 494H412Q442 492 450 476C432 420 420 350 418 280Z" fill="url(#nk)"/>
+<path d="M186 370C212 400 214 450 210 494H302C298 450 300 400 326 370Z" fill="url(#throat)"/>
+</g>
+<g id="neck-rosettes"><use href="#neckmarks"/><use href="#neckmarks" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="ears"><use href="#ear"/><use href="#ear" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="head"><path d="M256 66C310 66 358 80 390 112C422 144 426 186 434 222C446 250 460 274 456 302C450 346 414 372 374 386C340 400 310 424 256 424C202 424 172 400 138 386C98 372 62 346 56 302C52 274 66 250 78 222C86 186 90 144 122 112C154 80 202 66 256 66Z" fill="url(#coat)"/></g>
+<g id="cheek-rosettes"><use href="#cheekmarks"/><use href="#cheekmarks" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="forehead-spots"><use href="#spots"/><use href="#spots" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="muzzle">
+<path d="M256 262C284 262 290 284 316 294C350 304 366 330 356 356C346 380 320 384 306 386C296 410 278 418 256 418C234 418 216 410 206 386C192 384 166 380 156 356C146 330 162 304 196 294C222 284 228 262 256 262Z" fill="url(#muz)"/>
+<path d="M214 382Q256 370 298 382Q288 390 256 390Q224 390 214 382Z" fill="#C9AE8A"/>
+</g>
+<g id="eyes"><use href="#eyeone"/><use href="#eyeone" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="nose">
+<path d="M213 281Q256 266 299 281Q308 292 292 305L268 325Q256 333 244 325L220 305Q204 292 213 281Z" fill="url(#ns)"/>
+<ellipse cx="229" cy="295" rx="10" ry="6" transform="rotate(28 229 295)" fill="#5A2A22"/>
+<ellipse cx="283" cy="295" rx="10" ry="6" transform="rotate(-28 283 295)" fill="#5A2A22"/>
+</g>
+<g id="mouth"><path d="M256 328V353M256 353Q238 377 205 367M256 353Q274 377 307 367" fill="none" stroke="#2B1D14" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="whisker-spots"><use href="#wspots"/><use href="#wspots" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="whiskers"><use href="#wh"/><use href="#wh" transform="matrix(-1 0 0 1 512 0)"/></g>
+</svg>

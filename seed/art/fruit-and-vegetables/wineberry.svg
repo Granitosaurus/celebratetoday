@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDE884"/><stop offset="1" stop-color="#7CBC58"/></linearGradient>
+<radialGradient id="dg" cx="0.38" cy="0.34" r="0.66"><stop offset="0" stop-color="#FF7670"/><stop offset="0.6" stop-color="#F23542"/><stop offset="1" stop-color="#B41425"/></radialGradient>
+<path id="stemline" d="M222,30 C212,65 214,95 228,122 C256,160 314,160 314,248 M226,118 C180,100 98,105 94,162"/>
+<path id="budshape" d="M94,158 C126,158 146,188 136,220 C126,248 104,258 92,292 C82,258 58,248 50,220 C42,188 62,158 94,158Z"/>
+<path id="L" d="M0,-31 C55,-44 105,-18 158,0 C105,18 55,44 0,31Z"/>
+<path id="S" d="M0,-30 C45,-42 85,-18 138,0 C85,18 45,42 0,30Z"/>
+<circle id="d" r="26" fill="url(#dg)"/>
+</defs>
+<g id="leaf">
+<path d="M226,112 L268,108" stroke="#7CBC58" stroke-width="16" fill="none"/>
+<path fill="url(#lg)" d="M248,108 Q258,86 280,78 L283,86 Q292,58 318,48 L321,58 Q336,32 364,32 L364,43 Q385,24 408,30 L405,43 Q428,31 450,40 L444,52 Q468,48 494,56 Q478,68 468,83 L483,90 Q470,108 448,112 L460,126 Q442,142 418,139 L424,157 Q403,167 380,156 L378,174 Q356,176 338,159 L327,173 Q307,166 298,147 L283,156 Q268,142 268,127Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#4F8A3C" stroke-linecap="round">
+<path stroke-width="12" d="M254,110 Q350,100 462,65"/>
+<path stroke-width="10" d="M310,100 Q325,75 352,58 M315,100 Q340,125 362,147 M370,90 Q390,68 414,54 M372,90 Q402,105 432,120"/>
+</g>
+<g id="stem" fill="none" stroke="#C9474C" stroke-width="20" stroke-linecap="round"><use href="#stemline"/></g>
+<g id="stem-hairs" fill="none">
+<use href="#stemline" stroke="#B23A3F" stroke-width="56" stroke-dasharray="9 11"/>
+<use href="#stemline" stroke="#E0666A" stroke-width="19" stroke-linecap="round"/>
+</g>
+<g id="bud">
+<use href="#budshape" fill="#F28B7E"/>
+</g>
+<g id="bud-hairs">
+<use href="#budshape" fill="none" stroke="#B23A3F" stroke-width="40" stroke-dasharray="10 11" stroke-linejoin="round"/>
+<use href="#budshape" fill="#F59A88"/>
+<path fill="#D9555A" d="M50,220 C58,248 82,258 92,292 C104,258 126,248 136,220 C118,232 104,230 96,166 C86,224 70,236 50,220Z"/>
+</g>
+<g id="calyx" fill="#DCE39A">
+<g transform="translate(314,250)">
+<use href="#L" transform="rotate(172)"/><use href="#L" transform="rotate(8)"/><use href="#S" transform="rotate(218)"/><use href="#S" transform="rotate(324)"/><use href="#S" transform="rotate(272)"/>
+</g>
+</g>
+<g id="calyx-hairs" transform="translate(314,250)">
+<g fill="none" stroke="#B23A3F" stroke-width="38" stroke-dasharray="10 11">
+<use href="#L" transform="rotate(172)"/><use href="#L" transform="rotate(8)"/><use href="#S" transform="rotate(218)"/><use href="#S" transform="rotate(324)"/><use href="#S" transform="rotate(272)"/>
+</g>
+<g stroke="#D4605C" stroke-width="10" fill="#E6ECA8">
+<use href="#L" transform="rotate(172)"/><use href="#L" transform="rotate(8)"/><use href="#S" transform="rotate(218)"/><use href="#S" transform="rotate(324)"/><use href="#S" transform="rotate(272)"/>
+</g>
+<circle r="36" fill="#E6ECA8"/>
+</g>
+<g id="berry-base" transform="translate(14,0)"><path fill="#BC1A2A" d="M300,240 C370,240 414,272 412,328 C410,398 360,450 300,450 C240,450 190,398 188,328 C186,272 230,240 300,240Z"/></g>
+<g id="drupelets" transform="translate(14,0)">
+<use href="#d" x="254" y="428"/><use href="#d" x="346" y="428"/><use href="#d" x="300" y="434"/>
+<use href="#d" x="227" y="390"/><use href="#d" x="373" y="390"/><use href="#d" x="275" y="393"/><use href="#d" x="325" y="393"/>
+<use href="#d" x="208" y="346"/><use href="#d" x="392" y="346"/><use href="#d" x="253" y="350"/><use href="#d" x="347" y="350"/><use href="#d" x="300" y="352"/>
+<use href="#d" x="212" y="300"/><use href="#d" x="388" y="300"/><use href="#d" x="256" y="306"/><use href="#d" x="344" y="306"/><use href="#d" x="300" y="308"/>
+<use href="#d" x="236" y="263"/><use href="#d" x="364" y="263"/><use href="#d" x="278" y="264"/><use href="#d" x="322" y="264"/>
+</g>
+<g id="highlights" fill="#FFC0AE" transform="translate(5,-9)">
+<circle cx="254" cy="428" r="10"/><circle cx="346" cy="428" r="10"/><circle cx="300" cy="434" r="10"/>
+<circle cx="227" cy="390" r="10"/><circle cx="373" cy="390" r="10"/><circle cx="275" cy="393" r="10"/><circle cx="325" cy="393" r="10"/>
+<circle cx="208" cy="346" r="10"/><circle cx="392" cy="346" r="10"/><circle cx="253" cy="350" r="10"/><circle cx="347" cy="350" r="10"/><circle cx="300" cy="352" r="10"/>
+<circle cx="212" cy="300" r="10"/><circle cx="388" cy="300" r="10"/><circle cx="256" cy="306" r="10"/><circle cx="344" cy="306" r="10"/><circle cx="300" cy="308" r="10"/>
+<circle cx="236" cy="263" r="10"/><circle cx="364" cy="263" r="10"/><circle cx="278" cy="264" r="10"/><circle cx="322" cy="264" r="10"/>
+</g>
+</svg>

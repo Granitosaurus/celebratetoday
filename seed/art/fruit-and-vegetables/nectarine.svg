@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="red" cx="0.34" cy="0.28" r="0.8">
+<stop offset="0" stop-color="#FF6A6A"/><stop offset="0.5" stop-color="#EC343C"/><stop offset="1" stop-color="#BC1F33"/>
+</radialGradient>
+<radialGradient id="yel" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFCA4A"/><stop offset="0.55" stop-color="#F9AE3C"/><stop offset="0.8" stop-color="#F48C35" stop-opacity="0.85"/><stop offset="1" stop-color="#E0452F" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="sh" x1="0.25" y1="0.2" x2="0.95" y2="0.95">
+<stop offset="0.55" stop-color="#8A1626" stop-opacity="0"/><stop offset="1" stop-color="#8A1626" stop-opacity="0.85"/>
+</linearGradient>
+<radialGradient id="flesh" cx="0.45" cy="0.42" r="0.62">
+<stop offset="0" stop-color="#FFE27A"/><stop offset="0.7" stop-color="#FFD256"/><stop offset="1" stop-color="#FFBE3C"/>
+</radialGradient>
+<radialGradient id="ring" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0.62" stop-color="#F0564A"/><stop offset="0.8" stop-color="#F4604A"/><stop offset="1" stop-color="#FF8A40" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="pitg" x1="0.2" y1="0.1" x2="0.8" y2="0.95">
+<stop offset="0" stop-color="#EDBC80"/><stop offset="1" stop-color="#BC7C46"/>
+</linearGradient>
+<path id="o" d="M224 92C246 66 282 52 320 58C402 70 454 146 454 241C454 362 362 449 237 449C112 449 22 362 22 241C22 146 74 70 154 58C188 53 207 68 224 92Z"/>
+<clipPath id="c"><path d="M224 92C246 66 282 52 320 58C402 70 454 146 454 241C454 362 362 449 237 449C112 449 22 362 22 241C22 146 74 70 154 58C188 53 207 68 224 92Z"/></clipPath>
+</defs>
+<g id="whole-body" transform="matrix(0.8565 0 0 0.9 1.16 2.8)"><use href="#o" fill="url(#red)"/></g>
+<g id="whole-yellow-patch" transform="matrix(0.8565 0 0 0.9 1.16 2.8)"><g clip-path="url(#c)"><ellipse cx="114" cy="344" rx="148" ry="128" transform="rotate(35 114 344)" fill="url(#yel)"/></g></g>
+<g id="whole-shadow" transform="matrix(0.8565 0 0 0.9 1.16 2.8)"><use href="#o" fill="url(#sh)"/></g>
+<g id="whole-seam"><path fill="#7C1020" d="M192 86C229 118 246 170 243 245C240 310 224 362 196 405C222 379 255 320 260 240C266 160 237 108 201 83Z"/></g>
+<g id="stem-dimple"><path fill="#7C1020" d="M145 66C165 65 182 73 194 87C208 72 225 65 242 62C232 87 214 101 194 101C173 101 154 87 145 66Z"/></g>
+<g id="stem"><path fill="#6B4A23" d="M181 91C181 72 176 56 167 44C166 33 190 24 198 32C210 51 213 71 210 91C204 101 187 101 181 91Z"/><ellipse cx="182" cy="36" rx="16" ry="9" transform="rotate(-24 182 36)" fill="#C79A58"/></g>
+<g id="whole-highlight"><path fill="#FFFAF3" d="M58 200C57 155 84 113 128 100C147 96 154 115 138 123C108 138 90 165 85 202C82 224 59 222 58 200Z"/></g>
+<g id="half-skin"><circle cx="353" cy="353" r="139" fill="#8A1626"/><circle cx="351" cy="351" r="136" fill="#D02A33"/></g>
+<g id="half-flesh"><circle cx="352" cy="352" r="123" fill="url(#flesh)"/></g>
+<g id="half-red-ring"><ellipse cx="352" cy="353" rx="77" ry="95" fill="url(#ring)"/></g>
+<g id="pit"><path fill="url(#pitg)" d="M352 288C365 299 402 317 402 356C402 392 379 418 352 418C325 418 302 392 302 356C302 317 339 299 352 288Z"/></g>
+<g id="pit-grooves" fill="none" stroke="#4A2211" stroke-width="12" stroke-linecap="round">
+<path d="M351 318C341 342 362 366 351 394"/>
+<path d="M327 336C320 352 322 370 330 383"/>
+<path d="M377 336C384 352 382 370 374 383"/>
+</g>
+</svg>

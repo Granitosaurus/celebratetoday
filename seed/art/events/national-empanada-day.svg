@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="c" gradientUnits="userSpaceOnUse" cx="-70" cy="-160" r="300"><stop offset="0" stop-color="#FBD283"/><stop offset=".55" stop-color="#EFAC4C"/><stop offset="1" stop-color="#D58B34"/></radialGradient>
+ <linearGradient id="h" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#F6BE62"/><stop offset="1" stop-color="#D0832F"/></linearGradient>
+ <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE09A"/><stop offset="1" stop-color="#EFB458"/></linearGradient>
+ <radialGradient id="m" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#A4552C"/><stop offset="1" stop-color="#7A3E22"/></radialGradient>
+ <radialGradient id="s"><stop offset="0" stop-color="#B06A28"/><stop offset=".6" stop-color="#B06A28" stop-opacity=".9"/><stop offset="1" stop-color="#B06A28" stop-opacity="0"/></radialGradient>
+ <radialGradient id="w"><stop offset="0" stop-color="#FFE8B0"/><stop offset="1" stop-color="#FFE8B0" stop-opacity="0"/></radialGradient>
+ <g id="fold"><g transform="rotate(38)"><ellipse rx="37" ry="19" fill="#B06A28"/><ellipse cx="-1" cy="-6" rx="34" ry="13" fill="url(#f)"/></g></g>
+</defs>
+<g id="shadow" transform="translate(246 362) rotate(-10)">
+ <path d="M-204 -8Q-208 22 -184 24Q0 31 184 24Q208 22 204 -8Z" fill="#B06A28"/>
+</g>
+<g id="whole-crust" transform="translate(246 362) rotate(-10)">
+ <path d="M-206 -4C-206 -136 -115 -236 0 -236S206 -136 206 -4Q208 14 186 15Q0 22 -186 15Q-208 14 -206 -4Z" fill="url(#c)"/>
+</g>
+<g id="whole-crimp" transform="translate(246 362) rotate(-10)">
+ <path d="M-191 -4C-191 -130 -106 -228 0 -228S191 -130 191 -4" fill="none" stroke="#D08A34" stroke-width="30" stroke-linecap="round"/>
+ <use href="#fold" transform="translate(-190 -20) rotate(-84)"/>
+ <use href="#fold" transform="translate(-180 -76) rotate(-72)"/>
+ <use href="#fold" transform="translate(-159 -127) rotate(-59)"/>
+ <use href="#fold" transform="translate(-127 -170) rotate(-45)"/>
+ <use href="#fold" transform="translate(-89 -202) rotate(-31)"/>
+ <use href="#fold" transform="translate(-46 -222) rotate(-16)"/>
+ <use href="#fold" transform="translate(0 -229)"/>
+ <use href="#fold" transform="translate(46 -222) rotate(16)"/>
+ <use href="#fold" transform="translate(89 -202) rotate(31)"/>
+ <use href="#fold" transform="translate(127 -170) rotate(45)"/>
+ <use href="#fold" transform="translate(159 -127) rotate(59)"/>
+ <use href="#fold" transform="translate(180 -76) rotate(72)"/>
+ <use href="#fold" transform="translate(190 -20) rotate(84)"/>
+</g>
+<g id="whole-toasted-spots" transform="translate(246 362) rotate(-10)" fill="url(#s)">
+ <ellipse cx="-112" cy="-58" rx="36" ry="27"/>
+ <ellipse cx="34" cy="-158" rx="34" ry="23" transform="rotate(14 34 -158)"/>
+ <ellipse cx="-28" cy="-80" rx="24" ry="19"/>
+ <ellipse cx="104" cy="-112" rx="29" ry="22"/>
+</g>
+<g id="whole-highlight" transform="translate(246 362) rotate(-10)">
+ <ellipse cx="-78" cy="-145" rx="72" ry="36" transform="rotate(-40 -78 -145)" fill="url(#w)"/>
+</g>
+<g id="half-crust" transform="matrix(.85 0 0 .85 64 68)">
+ <path d="M204 428C204 358 246 310 302 310C326 294 354 290 381 302C407 300 429 313 442 330C465 343 480 364 480 383C497 400 504 420 496 439C503 460 496 480 466 483L320 496C248 499 204 475 204 428Z" fill="#96521F" opacity=".85"/>
+ <path d="M290 325C390 290 482 370 488 450Q490 474 466 475L330 485Z" fill="url(#f)"/>
+</g>
+<g id="half-crimp" transform="matrix(.85 0 0 .85 64 68)">
+ <path d="M300 322C388 298 472 370 478 458" fill="none" stroke="#C47A2C" stroke-width="24" stroke-linecap="round"/>
+ <use href="#fold" transform="translate(337 315) rotate(3) scale(.8)"/>
+ <use href="#fold" transform="translate(381 325) rotate(22) scale(.8)"/>
+ <use href="#fold" transform="translate(421 350) rotate(39) scale(.8)"/>
+ <use href="#fold" transform="translate(453 386) rotate(55) scale(.8)"/>
+ <use href="#fold" transform="translate(473 431) rotate(74) scale(.8)"/>
+</g>
+<g id="half-cut-pastry" transform="matrix(.85 0 0 .85 64 68)">
+ <path d="M214 428C214 368 250 320 302 320C358 320 396 390 396 442C396 478 358 488 306 488C248 488 214 466 214 428Z" fill="#FCE6B4"/>
+</g>
+<g id="half-filling" transform="matrix(.85 0 0 .85 64 68)">
+ <path d="M233 427C233 380 262 339 302 339C345 339 377 397 377 440C377 464 348 469 306 469C258 469 233 456 233 427Z" fill="url(#m)"/>
+</g>
+<g id="half-filling-bits" transform="matrix(.85 0 0 .85 64 68)">
+ <g fill="#E4432D" stroke="#E4432D" stroke-width="7" stroke-linejoin="round">
+  <path d="M275 366l27-9 8 23-26 10z"/>
+  <path d="M328 416l29 5-7 25-27-9z"/>
+  <path d="M249 428l24-6 9 22-26 8z"/>
+ </g>
+ <g fill="#A8BC3F">
+  <ellipse cx="338" cy="379" rx="19" ry="15" transform="rotate(30 338 379)"/>
+  <ellipse cx="265" cy="401" rx="18" ry="13" transform="rotate(-30 265 401)"/>
+  <ellipse cx="301" cy="447" rx="21" ry="14"/>
+ </g>
+</g>
+</svg>

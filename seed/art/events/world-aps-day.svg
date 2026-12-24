@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5777C"/><stop offset="1" stop-color="#C44F59"/></linearGradient>
+<linearGradient id="i" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEDE7"/><stop offset="1" stop-color="#F9D8CF"/></linearGradient>
+<radialGradient id="c" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#A62438"/><stop offset="1" stop-color="#741222"/></radialGradient>
+<radialGradient id="r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F5666A"/><stop offset="1" stop-color="#D62F3A"/></radialGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CF626B"/><stop offset="1" stop-color="#EE9893"/></linearGradient>
+</defs>
+<g id="vessel-back"><path fill="url(#o)" d="M70 108H442.5A49.5 148 0 0 1 442.5 404H70A50 148 0 0 1 70 108Z"/></g>
+<g id="vessel-opening">
+<ellipse cx="442.5" cy="256" rx="49.5" ry="148" fill="#F2A9A0"/>
+<ellipse cx="444" cy="256" rx="30" ry="111" fill="url(#h)"/>
+</g>
+<g id="vessel-inside"><path fill="url(#i)" d="M37 145H409.8A49.5 148 0 0 0 409.8 367H37A50 148 0 0 1 37 145Z"/></g>
+<g id="clot-base"><path fill="url(#c)" d="M122 372C120 340 130 312 154 302C148 270 172 246 201 252C208 222 249 209 272 236C300 227 323 251 314 281C338 293 341 320 326 336C335 348 334 362 328 372Z"/></g>
+<g id="clot-cells" fill="#AD2B3D">
+<ellipse cx="183" cy="281" rx="22" ry="18"/><ellipse cx="247" cy="255" rx="23" ry="18"/><ellipse cx="284" cy="303" rx="23" ry="20"/><ellipse cx="218" cy="326" rx="25" ry="20"/><ellipse cx="156" cy="340" rx="19" ry="17"/>
+</g>
+<g id="fibrin-threads" fill="none" stroke="#F6E3B8" stroke-width="12.5" stroke-linecap="round">
+<path d="M112 372C145 305 215 265 303 244"/>
+<path d="M139 298C204 298 278 330 332 374"/>
+<path d="M183 248C190 292 194 335 176 374"/>
+<path d="M270 224C248 275 252 330 278 374"/>
+<path d="M162 262C225 264 285 279 337 315"/>
+</g>
+<g id="free-cells" fill="url(#r)"><circle cx="82" cy="206" r="29"/><circle cx="84" cy="313" r="29"/><circle cx="355" cy="201" r="29"/></g>
+<g id="cell-dimples" fill="#A81F2D" stroke="#FF8D8B" stroke-width="6"><ellipse cx="83" cy="207" rx="14" ry="13"/><ellipse cx="85" cy="314" rx="14" ry="13"/><ellipse cx="356" cy="202" rx="14" ry="13"/></g>
+<g id="wall-lower">
+<path fill="url(#o)" d="M37 367H442.5V404H70C56 404 45 390 37 367Z"/>
+<path fill="#F2A9A0" d="M37 367H442.5V385H43Q40 377 37 367Z"/>
+</g>
+<g id="wall-upper">
+<path fill="url(#o)" d="M37 145C45 122 56 108 70 108H442.5V145Z"/>
+<path fill="#F2A9A0" d="M43 130H442.5V145H37Q40 137 43 130Z"/>
+</g>
+<g id="wall-highlight" fill="none" stroke="#F5A5A5" stroke-width="8" stroke-linecap="round"><path d="M76 118H390"/></g>
+</svg>

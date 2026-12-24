@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5BDAD4"/><stop offset="1" stop-color="#2BA6A4"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4DA"/><stop offset="1" stop-color="#EBD6A8"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F6FC"/><stop offset="1" stop-color="#A5DAEC"/></linearGradient>
+<linearGradient id="brown" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#E29655"/><stop offset="1" stop-color="#B5672F"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F4705A"/><stop offset="1" stop-color="#CF3B2E"/></linearGradient>
+<linearGradient id="yellow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDA6A"/><stop offset="1" stop-color="#E9A828"/></linearGradient>
+</defs>
+<g id="road" transform="translate(0 -38)"><rect x="18" y="438" width="476" height="24" rx="10" fill="#3A3F47"/></g>
+<g id="road-dashes" transform="translate(0 -38)" fill="#F3EBD6"><rect x="52" y="444" width="60" height="12" rx="6"/><rect x="172" y="444" width="60" height="12" rx="6"/><rect x="292" y="444" width="60" height="12" rx="6"/><rect x="412" y="444" width="52" height="12" rx="6"/></g>
+<g id="car-body" transform="translate(0 -38)"><path fill="url(#body)" d="M30 402 L30 278 Q32 256 56 256 L312 256 Q328 257 337 270 L370 324 L456 333 Q484 338 486 366 L486 402 Q486 412 474 412 L440 412 C440 351 344 351 344 412 L172 412 C172 351 76 351 76 412 L42 412 Q30 412 30 402 Z"/></g>
+<g id="side-panel" transform="translate(0 -38)"><path fill="url(#panel)" d="M42 346 L474 346 Q482 350 482 362 L482 376 L432 376 C412 348 372 348 352 376 L164 376 C144 348 104 348 84 376 L42 376 Z"/></g>
+<g id="windows" transform="translate(0 -38)" fill="url(#glass)">
+<path d="M52 280 Q52 272 60 272 L120 272 L120 328 L52 328 Z"/>
+<path d="M136 272 L218 272 L218 328 L136 328 Z"/>
+<path d="M234 272 L306 272 Q314 272 319 280 L348 328 L234 328 Z"/>
+</g>
+<g id="door-lines" transform="translate(0 -38)" fill="none" stroke="#1D7675" stroke-width="5" stroke-linecap="round"><path d="M226 332 L226 344 M226 380 L226 406 M340 334 L340 344"/><path d="M194 338 h20 M308 338 h20" stroke="#F6E7C8" stroke-width="8"/></g>
+<g id="bumpers" transform="translate(0 -38)" fill="#AEB8C2"><rect x="18" y="388" width="44" height="22" rx="10"/><rect x="452" y="388" width="42" height="22" rx="10"/></g>
+<g id="headlight" transform="translate(0 -38)"><ellipse cx="473" cy="357" rx="14" ry="17" fill="#F5BE41"/><ellipse cx="470" cy="351" rx="5" ry="6" fill="#FFE59A"/></g>
+<g id="wheels" transform="translate(0 -38)" fill="#3A3F47"><circle cx="124" cy="402" r="39"/><circle cx="392" cy="402" r="39"/></g>
+<g id="hubcaps" transform="translate(0 -38)"><g fill="#DCE1E6"><circle cx="124" cy="402" r="19"/><circle cx="392" cy="402" r="19"/></g><g fill="#98A2AD"><circle cx="124" cy="402" r="7"/><circle cx="392" cy="402" r="7"/></g></g>
+<g id="roof-rack" transform="translate(0 -38)" fill="#4B525C"><rect x="48" y="230" width="272" height="13" rx="6.5"/><rect x="62" y="238" width="13" height="20"/><rect x="177" y="238" width="13" height="20"/><rect x="292" y="238" width="13" height="20"/></g>
+<g id="large-suitcase" transform="translate(0 -38) translate(184 230) scale(0.86) translate(-180 -230)">
+<path d="M92 140 v-10 q0-12 12-12 h36 q12 0 12 12 v10 h-14 v-8 h-32 v8 Z" fill="#7C421C"/>
+<rect x="56" y="138" width="132" height="92" rx="14" fill="url(#brown)"/>
+<g fill="#F0C58C"><rect x="80" y="138" width="14" height="92"/><rect x="150" y="138" width="14" height="92"/></g>
+</g>
+<g id="small-suitcase" transform="translate(0 -38) translate(184 230) scale(0.86) translate(-180 -230)">
+<path d="M224 174 v-8 q0-10 10-10 h22 q10 0 10 10 v8 h-12 v-9 h-18 v9 Z" fill="#8E261E"/>
+<rect x="196" y="171" width="98" height="59" rx="12" fill="url(#red)"/>
+<rect x="196" y="191" width="98" height="12" fill="#FFB7A4"/>
+</g>
+<g id="bedroll" transform="translate(0 -38) translate(184 230) scale(0.86) translate(-180 -230)">
+<!-- rolled on top of red case, end facing viewer -->
+<rect x="190" y="108" width="112" height="60" rx="14" fill="url(#yellow)"/>
+<circle cx="290" cy="136" r="38" fill="#FFE08A"/>
+<path d="M286 138 a8 8 0 0 1 16 0 a20 20 0 0 1 -40 0 a28 28 0 0 1 28 -28" fill="none" stroke="#A96A0C" stroke-width="13" stroke-linecap="round"/>
+<rect x="216" y="108" width="14" height="60" fill="#8E5A2A"/>
+</g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tread" x1="0" x2="1"><stop offset="0" stop-color="#EAE4D7"/><stop offset="1" stop-color="#D6CEBE"/></linearGradient>
+<linearGradient id="riser" x1="0" x2="1"><stop offset="0" stop-color="#B8B0A2"/><stop offset="1" stop-color="#9F9687"/></linearGradient>
+<linearGradient id="stone" x1="0" x2="1"><stop offset="0" stop-color="#F0E7D2"/><stop offset="1" stop-color="#E0D3B7"/></linearGradient>
+<linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#CDC0A5"/><stop offset="1" stop-color="#B7A98D"/></linearGradient>
+<linearGradient id="base" x1="0" x2="1"><stop offset="0" stop-color="#E4DAC6"/><stop offset="1" stop-color="#BBB09B"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EADDC0"/><stop offset="1" stop-color="#C4B392"/></linearGradient>
+<linearGradient id="mane" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2AC84"/><stop offset="1" stop-color="#8F7C5E"/></linearGradient>
+<g id="lion-shape">
+<path d="M28 -36 C48 -30 46 -8 30 -6" fill="none" stroke="#B5A382" stroke-width="10" stroke-linecap="round"/>
+<path d="M-26 -40 C-42 -24 -42 -8 -36 0 H36 C42 -8 42 -24 26 -40Z" fill="url(#body)"/>
+<path d="M0 -90 C10 -91 16 -86 20 -82 C30 -82 34 -73 32 -66 C39 -60 39 -50 33 -45 C37 -36 30 -29 23 -29 C20 -18 9 -16 0 -6 C-9 -16 -20 -18 -23 -29 C-30 -29 -37 -36 -33 -45 C-39 -50 -39 -60 -32 -66 C-34 -73 -30 -82 -20 -82 C-16 -86 -10 -91 0 -90Z" fill="url(#mane)"/>
+<path d="M-18 -68 Q-18 -78 0 -78 Q18 -78 18 -68 L14 -44 Q12 -30 0 -30 Q-12 -30 -14 -44Z" fill="#EFE4CB"/>
+<circle cx="-9" cy="-61" r="4.5" fill="#55482F"/><circle cx="9" cy="-61" r="4.5" fill="#55482F"/>
+<path d="M-5 -63 L-3 -47 H3 L5 -63Z" fill="#D5C4A0"/>
+<path d="M-8 -50 H8 L0 -41Z" fill="#6B5C44"/>
+<path d="M0 -43 V-37 M-8 -35 Q0 -39 8 -35" fill="none" stroke="#6B5C44" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M-28 -24 H-10 V-4 H-28Z M10 -24 H28 V-4 H10Z" fill="#E2D3B4"/>
+<rect x="-33" y="-12" width="27" height="13" rx="6" fill="#F0E6CF"/><rect x="6" y="-12" width="27" height="13" rx="6" fill="#DECFAF"/>
+</g>
+</defs>
+<g id="step-bottom"><path d="M84 448 Q256 440 428 448 V462 Q256 478 84 462Z" fill="url(#tread)"/><path d="M84 462 Q256 478 428 462 V478 Q256 494 84 478Z" fill="url(#riser)"/></g>
+<g id="step-middle"><path d="M94 432 Q256 424 418 432 V446 Q256 462 94 446Z" fill="url(#tread)"/><path d="M94 446 Q256 462 418 446 V461 Q256 477 94 461Z" fill="url(#riser)"/></g>
+<g id="step-top"><path d="M104 414 Q256 406 408 414 V430 Q256 446 104 430Z" fill="url(#tread)"/><path d="M104 430 Q256 446 408 430 V445 Q256 461 104 445Z" fill="url(#riser)"/></g>
+<g id="pillar"><path d="M215 424 L229 40 C230 26 240 20 256 20 C272 20 282 26 283 40 L297 424 Q256 432 215 424Z" fill="url(#stone)"/></g>
+<g id="pillar-shade"><path d="M262 20.5 C275 21.5 282 28 283 40 L297 424 Q284 426 270 427.5Z" fill="url(#shade)"/></g>
+<g id="pillar-relief">
+<path d="M213 232 H299 L303 356 H209Z" fill="#AFA595"/>
+<path d="M213 232 H299 L299.4 244 H212.6Z" fill="#F4EDDC"/>
+<g fill="#D3C8B1">
+<ellipse cx="256" cy="271" rx="11" ry="13"/><path d="M242 350 L244 299 Q245 287 256 287 Q267 287 268 299 L270 350Z"/>
+<ellipse cx="229" cy="297" rx="8" ry="10"/><path d="M218 350 L220 320 Q222 309 230 309 Q238 309 239 320 L240 350Z"/>
+<ellipse cx="283" cy="297" rx="8" ry="10"/><path d="M272 350 L273 320 Q274 309 282 309 Q290 309 292 320 L294 350Z"/>
+</g>
+<path d="M207 350 H305 V363 H207Z" fill="#EFE7D4"/>
+</g>
+<g id="plinth-left" transform="translate(150 0)"><path d="M-46 406 V424 Q0 440 46 424 V406Z" fill="url(#base)"/><ellipse cx="0" cy="406" rx="46" ry="8" fill="#F1EADA"/></g>
+<g id="plinth-right" transform="translate(362 0)"><path d="M-46 406 V424 Q0 440 46 424 V406Z" fill="url(#base)"/><ellipse cx="0" cy="406" rx="46" ry="8" fill="#F1EADA"/></g>
+<g id="lion-left"><use xlink:href="#lion-shape" transform="translate(150 408)"/></g>
+<g id="lion-right"><use xlink:href="#lion-shape" transform="translate(362 408) scale(-1 1)"/></g>
+<g id="wreath-leaves">
+<path fill="#3F7A50" fill-rule="evenodd" d="M256 368 a48 48 0 1 1 -0.1 0Z M256 397 a19 19 0 1 0 0.1 0Z"/>
+<g fill="#4C8C5C">
+<ellipse cx="256" cy="380" rx="14" ry="9" transform="rotate(36 256 416)"/><ellipse cx="256" cy="380" rx="14" ry="9" transform="rotate(108 256 416)"/><ellipse cx="256" cy="380" rx="14" ry="9" transform="rotate(180 256 416)"/><ellipse cx="256" cy="380" rx="14" ry="9" transform="rotate(252 256 416)"/><ellipse cx="256" cy="380" rx="14" ry="9" transform="rotate(324 256 416)"/>
+</g>
+<g fill="#2F5C3D">
+<ellipse cx="256" cy="379" rx="8" ry="14" transform="rotate(20 256 416) rotate(40 256 379)"/><ellipse cx="256" cy="379" rx="8" ry="14" transform="rotate(92 256 416) rotate(40 256 379)"/><ellipse cx="256" cy="379" rx="8" ry="14" transform="rotate(164 256 416) rotate(40 256 379)"/><ellipse cx="256" cy="379" rx="8" ry="14" transform="rotate(236 256 416) rotate(40 256 379)"/><ellipse cx="256" cy="379" rx="8" ry="14" transform="rotate(308 256 416) rotate(40 256 379)"/>
+</g>
+</g>
+<g id="wreath-flowers">
+<g fill="#F7F5EF"><circle cx="256" cy="383" r="12"/><circle cx="287.4" cy="405.8" r="12"/><circle cx="275.4" cy="442.7" r="12"/><circle cx="236.6" cy="442.7" r="12"/><circle cx="224.6" cy="405.8" r="12"/></g>
+<g fill="#C7B16A"><circle cx="256" cy="383" r="4"/><circle cx="287.4" cy="405.8" r="4"/><circle cx="275.4" cy="442.7" r="4"/><circle cx="236.6" cy="442.7" r="4"/><circle cx="224.6" cy="405.8" r="4"/></g>
+</g>
+</svg>

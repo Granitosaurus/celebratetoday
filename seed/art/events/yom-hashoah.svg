@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="sf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3C8CF"/><stop offset="1" stop-color="#ADB2BA"/></linearGradient>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E8EC"/><stop offset="1" stop-color="#D4D7DC"/></linearGradient>
+  <linearGradient id="wx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBF5E6"/><stop offset=".55" stop-color="#EFE6D2"/><stop offset="1" stop-color="#CFC4AC"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE7EC"/><stop offset="1" stop-color="#A9BAC4"/></linearGradient>
+  <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC233"/><stop offset=".6" stop-color="#FFA114"/><stop offset="1" stop-color="#F27F0C"/></linearGradient>
+
+  <!-- one glass: centre x=0, rim at y=0, base at y=125 -->
+  <g id="w1">
+    <path d="M-52 0 L-49 114 C-49 129 49 129 49 114 L52 0 C52 13 -52 13 -52 0Z" fill="url(#gl)"/>
+    <ellipse cx="0" cy="0" rx="52" ry="10" fill="#C3D1D9"/>
+    <path d="M-42 32 L-40 107 C-40 118 40 118 40 107 L42 32Z" fill="url(#wx)"/>
+    <ellipse cx="0" cy="32" rx="42" ry="8" fill="#FFF9EA"/>
+  </g>
+  <g id="g1">
+    <path d="M-52 0 L-49 114 C-49 129 49 129 49 114 L52 0 L42 6 L40 107 C40 118 -40 118 -40 107 L-42 6Z" fill="#8FA5B2"/>
+    <path d="M-46 12 L-44 104" stroke="#F1F7F9" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M-52 0 C-52 -13 52 -13 52 0 C52 13 -52 13 -52 0Z M-45 0 C-45 8 45 8 45 0 C45 -8 -45 -8 -45 0Z" fill="#718996" fill-rule="evenodd"/>
+  </g>
+  <path id="k1" d="M-6 36 L-5 18 C-5 13 5 13 5 18 L6 36 C4 39 -4 39 -6 36Z" fill="#3A3533"/>
+  <path id="f1" d="M1 -44 C6 -28 19 -13 19 2 C19 15 11 23 0 23 C-11 23 -19 15 -19 2 C-19 -13 -4 -26 1 -44Z" fill="url(#fl)"/>
+  <path id="c1" d="M1 -15 C3 -6 10 0 10 9 C10 16 6 20 0 20 C-6 20 -10 16 -10 9 C-10 0 -2 -6 1 -15Z" fill="#FFF0B8"/>
+</defs>
+
+<g id="stone-front">
+  <path d="M20 368 L492 368 L492 394 Q492 404 482 404 L30 404 Q20 404 20 394Z" fill="url(#sf)"/>
+</g>
+<g id="stone-top">
+  <path d="M42 268 L470 268 Q476 268 478 274 L492 370 L20 370 L34 274 Q36 268 42 268Z" fill="url(#st)"/>
+</g>
+<g id="back-wax">
+  <use xlink:href="#w1" x="101" y="154"/><use xlink:href="#w1" x="225" y="154"/><use xlink:href="#w1" x="349" y="154"/>
+</g>
+<g id="back-glasses">
+  <use xlink:href="#g1" x="101" y="154"/><use xlink:href="#g1" x="225" y="154"/><use xlink:href="#g1" x="349" y="154"/>
+</g>
+<g id="back-wicks">
+  <use xlink:href="#k1" x="101" y="154"/><use xlink:href="#k1" x="225" y="154"/><use xlink:href="#k1" x="349" y="154"/>
+</g>
+<g id="back-flames">
+  <use xlink:href="#f1" x="101" y="154"/><use xlink:href="#f1" x="225" y="154"/><use xlink:href="#f1" x="349" y="154"/>
+</g>
+<g id="back-flame-cores">
+  <use xlink:href="#c1" x="101" y="154"/><use xlink:href="#c1" x="225" y="154"/><use xlink:href="#c1" x="349" y="154"/>
+</g>
+<g id="front-wax">
+  <use xlink:href="#w1" x="163" y="237"/><use xlink:href="#w1" x="287" y="237"/><use xlink:href="#w1" x="411" y="237"/>
+</g>
+<g id="front-glasses">
+  <use xlink:href="#g1" x="163" y="237"/><use xlink:href="#g1" x="287" y="237"/><use xlink:href="#g1" x="411" y="237"/>
+</g>
+<g id="front-wicks">
+  <use xlink:href="#k1" x="163" y="237"/><use xlink:href="#k1" x="287" y="237"/><use xlink:href="#k1" x="411" y="237"/>
+</g>
+<g id="front-flames">
+  <use xlink:href="#f1" x="163" y="237"/><use xlink:href="#f1" x="287" y="237"/><use xlink:href="#f1" x="411" y="237"/>
+</g>
+<g id="front-flame-cores">
+  <use xlink:href="#c1" x="163" y="237"/><use xlink:href="#c1" x="287" y="237"/><use xlink:href="#c1" x="411" y="237"/>
+</g>
+</svg>

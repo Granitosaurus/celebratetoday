@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="straw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEBB8"/><stop offset="1" stop-color="#EBCF8A"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4B26A"/><stop offset="1" stop-color="#B8934C"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#35A3A0"/><stop offset="1" stop-color="#1F7275"/></linearGradient>
+<linearGradient id="tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFAF62"/><stop offset="1" stop-color="#F58A3C"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#CDBFA6"/></linearGradient>
+<linearGradient id="lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8389B8"/><stop offset="1" stop-color="#4A4E69"/></linearGradient>
+</defs>
+<g id="hat-brim-underside"><ellipse cx="256" cy="226" rx="234" ry="70" fill="url(#under)"/></g>
+<g id="hat-brim"><ellipse cx="256" cy="210" rx="234" ry="68" fill="url(#straw)"/>
+<ellipse cx="256" cy="207" rx="132" ry="31" fill="#D4B26A" opacity=".55"/></g>
+<g id="hat-crown"><path d="M150 208C150 112 170 62 256 62S362 112 362 208C335 236 177 236 150 208Z" fill="url(#straw)"/></g>
+<g id="hat-band"><path d="M151 167Q256 189 361 167Q362 187 362 208C335 236 177 236 150 208Q150 187 151 167Z" fill="url(#band)"/></g>
+<g id="hat-highlights" fill="none" stroke="#FFF8EC" stroke-linecap="round">
+<path d="M177 136Q188 91 232 81" stroke-width="16" opacity=".85"/>
+<path d="M55 205Q68 180 118 165" stroke-width="13" opacity=".8"/>
+</g>
+<g id="tube-cap"><rect x="397" y="430" width="70" height="46" rx="10" fill="url(#cap)" stroke="#A8977A" stroke-width="5"/></g>
+<g id="tube-body"><path d="M385 270H479L469 424Q468 436 456 436H408Q396 436 395 424Z" fill="url(#tube)"/></g>
+<g id="tube-crimp"><rect x="382" y="254" width="100" height="30" rx="4" fill="#DB6E24"/></g>
+<g id="tube-blank-shape"><rect x="408" y="316" width="48" height="80" rx="20" fill="#FFF8EC"/></g>
+<g id="glasses-frame" fill="#2B2D42">
+<path d="M134 278Q134 264 150 264H228Q244 264 244 280C244 324 224 350 188 350S134 322 134 278Z"/>
+<path d="M268 280Q268 264 284 264H362Q378 264 378 278C378 322 360 350 324 350S268 324 268 280Z"/>
+<path d="M236 274Q256 262 276 274V294Q256 280 236 294Z"/>
+</g>
+<g id="glasses-lenses" fill="url(#lens)">
+<path d="M149 281Q149 278 153 278H225Q229 278 229 282C229 314 214 335 188 335S149 314 149 281Z"/>
+<path d="M283 282Q283 278 287 278H359Q363 278 363 281C363 314 350 335 324 335S283 314 283 282Z"/>
+</g>
+<g id="glasses-glints" fill="none" stroke="#FFF8EC" stroke-width="14" stroke-linecap="round">
+<path d="M167 307L191 289"/><path d="M302 307L326 289"/>
+</g>
+</svg>

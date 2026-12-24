@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E579C"/><stop offset="1" stop-color="#162D5A"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC4FA"/><stop offset="1" stop-color="#5A99E0"/></linearGradient>
+<radialGradient id="glow" cx="256" cy="196" r="160" gradientUnits="userSpaceOnUse"><stop offset="0.5" stop-color="#FFF6CF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFF6CF" stop-opacity="0"/></radialGradient>
+<radialGradient id="glass" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFEA8A"/><stop offset="0.6" stop-color="#FFD54A"/><stop offset="1" stop-color="#F5B82C"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EEF2F6"/><stop offset="0.5" stop-color="#CDD5DF"/><stop offset="1" stop-color="#A5AFBD"/></linearGradient>
+</defs>
+<!-- shield 408 x 490, rim 34 -->
+<g id="shield-rim"><path fill="url(#rim)" d="M52 34Q52 11 76 11H436Q460 11 460 34V220C460 360 370 440 256 501C142 440 52 360 52 220Z"/></g>
+<g id="shield-face"><path fill="url(#face)" d="M86 45H426V220C426 338 354 408 256 462C158 408 86 338 86 220Z"/></g>
+<g id="shield-shade"><path fill="#1F3F77" opacity="0.12" d="M256 45H426V220C426 338 354 408 256 462Z"/></g>
+<g id="bulb-glow"><circle cx="256" cy="196" r="160" fill="url(#glow)"/></g>
+<!-- bulb 72..400 = 328; glass width 206; base width 104, height 82 -->
+<g id="screw-base"><path fill="url(#metal)" d="M204 319H308V370Q308 386 290 388H222Q204 386 204 370Z"/></g>
+<g id="base-grooves" fill="#5C6775"><rect x="204" y="324" width="104" height="12" rx="4"/><rect x="204" y="346" width="104" height="12" rx="4"/><rect x="204" y="368" width="104" height="12" rx="4"/></g>
+<g id="base-tip"><path fill="#5C6775" d="M228 387H284Q278 408 256 408Q234 408 228 387Z"/></g>
+<g id="bulb-glass"><path fill="url(#glass)" d="M208 320C208 280 153 250 153 175C153 118 199 72 256 72C313 72 359 118 359 175C359 250 304 280 304 320Z"/></g>
+<g id="filament" fill="none" stroke="#D9700F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M234 312L226 208C194 194 200 149 229 155C254 161 246 201 226 208C246 220 266 220 286 208C266 201 258 161 283 155C312 149 318 194 286 208L278 312"/></g>
+<g id="glass-highlight"><path fill="none" stroke="#FFF6CF" stroke-width="19" stroke-linecap="round" d="M178 165Q184 114 232 96"/></g>
+</svg>

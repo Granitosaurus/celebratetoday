@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="r" cx="0.35" cy="0.35" r="0.75">
+<stop offset="0" stop-color="#E8F07A"/><stop offset="0.6" stop-color="#D2E352"/><stop offset="1" stop-color="#B0C93E"/>
+</radialGradient>
+<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="345" cy="345" r="110">
+<stop offset="0" stop-color="#F59A96"/><stop offset="1" stop-color="#EC6F78"/>
+</radialGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFBEC"/><stop offset="1" stop-color="#F1E8C6"/>
+</linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#4E9C42"/><stop offset="1" stop-color="#2A602A"/>
+</linearGradient>
+</defs>
+<g id="whole-shade" transform="translate(0 22.7) scale(1 0.95)">
+<path fill="#9CB738" d="M200 62C244 62 262 90 274 128C290 176 382 214 382 318C382 420 302 468 201 468C100 468 20 420 20 318C20 214 110 176 126 128C138 90 156 62 200 62Z"/>
+</g>
+<g id="whole-rind" transform="translate(0 22.7) scale(1 0.95)">
+<path fill="url(#r)" d="M199 62C243 62 259 90 271 128C287 176 374 214 374 312C374 408 298 454 198 454C98 454 20 408 20 312C20 214 110 176 126 128C138 90 155 62 199 62Z"/>
+</g>
+<g id="whole-highlight" transform="translate(0 22.7) scale(1 0.95)">
+<ellipse cx="112" cy="250" rx="42" ry="68" transform="rotate(32 112 250)" fill="#F6F9B4" opacity="0.75"/>
+<ellipse cx="172" cy="112" rx="18" ry="28" transform="rotate(28 172 112)" fill="#F6F9B4" opacity="0.7"/>
+</g>
+<g id="rind-pores" transform="translate(0 22.7) scale(1 0.95)" fill="#94AB3C" opacity="0.7">
+<circle cx="70" cy="330" r="6"/><circle cx="106" cy="378" r="6"/><circle cx="160" cy="412" r="6"/><circle cx="112" cy="320" r="5"/><circle cx="196" cy="182" r="5"/><circle cx="242" cy="214" r="6"/><circle cx="158" cy="220" r="5"/><circle cx="66" cy="380" r="5"/>
+</g>
+<g id="stem" transform="translate(0 20)">
+<path fill="#6E6A2C" d="M188 70L190 34Q201 25 214 32L212 70Q200 76 188 70Z"/>
+</g>
+<g id="leaf" transform="translate(0 20)">
+<path fill="url(#l)" d="M204 48C238 14 312 14 372 80C318 116 238 108 204 48Z"/>
+<path fill="none" stroke="#86BC62" stroke-width="7" stroke-linecap="round" d="M214 51Q272 54 338 77"/>
+</g>
+<g id="half-rind" transform="translate(354 354) scale(0.94) translate(-348 -348)">
+<circle cx="350" cy="350" r="144" fill="#7F982C"/>
+<circle cx="348" cy="348" r="141" fill="#A9BF38"/>
+</g>
+<g id="half-pith" transform="translate(354 354) scale(0.94) translate(-348 -348)">
+<circle cx="348" cy="348" r="133.5" fill="url(#p)"/>
+</g>
+<g id="half-membranes" transform="translate(354 354) scale(0.94) translate(-348 -348)">
+<circle cx="348" cy="348" r="94" fill="#FFE6DC"/>
+</g>
+<g id="half-segments" transform="translate(354 354) scale(0.94) translate(-348 -348)" fill="url(#f)">
+<!-- 11 wedges -->
+<g transform="translate(348 348)" fill="#EC6670">
+<path id="w" d="M-3.5 -31L-17 -80Q-18 -85 -12 -86Q0 -90 12 -86Q18 -85 17 -80L3.5 -31Q0 -26 -3.5 -31Z"/>
+<use href="#w" transform="rotate(32.73)"/><use href="#w" transform="rotate(65.45)"/><use href="#w" transform="rotate(98.18)"/><use href="#w" transform="rotate(130.91)"/><use href="#w" transform="rotate(163.64)"/><use href="#w" transform="rotate(196.36)"/><use href="#w" transform="rotate(229.09)"/><use href="#w" transform="rotate(261.82)"/><use href="#w" transform="rotate(294.55)"/><use href="#w" transform="rotate(327.27)"/>
+</g>
+</g>
+<g id="half-centre" transform="translate(354 354) scale(0.94) translate(-348 -348)">
+<circle cx="348" cy="348" r="17" fill="#FBF1DC"/>
+</g>
+</svg>

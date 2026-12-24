@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F3E5BF"/><stop offset="1" stop-color="#E2CD9C"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#C9B483"/><stop offset="1" stop-color="#B59F70"/></linearGradient>
+<linearGradient id="step" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#F8EDD0"/><stop offset="1" stop-color="#E8D9B2"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0" stop-color="#F4E8C8"/><stop offset="1" stop-color="#E2D2A8"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#BFE28E"/><stop offset="1" stop-color="#9CC76E"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF4A4A"/><stop offset="1" stop-color="#DC1F2E"/></linearGradient>
+</defs>
+<g id="grass"><path d="M20 456 Q20 438 60 436 L452 436 Q492 438 492 456 Q492 474 456 474 L56 474 Q20 474 20 456Z" fill="url(#grass)"/></g>
+<g id="base-steps">
+<rect x="20" y="424" width="472" height="24" rx="3" fill="url(#step)"/>
+<rect x="44" y="402" width="424" height="24" rx="3" fill="url(#step)"/>
+<rect x="68" y="380" width="376" height="24" rx="3" fill="url(#step)"/>
+</g>
+<g id="base-wall"><rect x="94" y="340" width="324" height="42" rx="4" fill="url(#wall)"/></g>
+<g id="step-shadows">
+<rect x="68" y="380" width="376" height="9" rx="2" fill="#BCAA82"/>
+<rect x="44" y="402" width="424" height="9" rx="2" fill="#BCAA82"/>
+<rect x="20" y="424" width="472" height="9" rx="2" fill="#BCAA82"/>
+</g>
+<g id="pylon-left"><path d="M177 342 V88 H187 V66 H202 V46 H224 V60 H236 V342Z" fill="url(#lit)"/></g>
+<g id="pylon-right"><path d="M335 342 V88 H325 V66 H310 V46 H288 V60 H276 V342Z" fill="url(#lit)"/></g>
+<g id="pylon-shading">
+<path d="M215 342 V46 H224 V60 H236 V342Z" fill="url(#shade)"/>
+<path d="M297 342 V46 H288 V60 H276 V342Z" fill="url(#shade)"/>
+<rect x="171" y="328" width="71" height="16" rx="3" fill="#C7B996"/>
+<rect x="270" y="328" width="71" height="16" rx="3" fill="#C7B996"/>
+</g>
+<g id="pylon-top-carvings">
+<path transform="translate(6 8)" d="M180 164 L183 128 Q184 120 189 118 Q184 99 196 99 Q208 99 203 118 Q208 120 209 128 L212 164Z" fill="#8E7A52"/>
+<path d="M180 164 L183 128 Q184 120 189 118 Q184 99 196 99 Q208 99 203 118 Q208 120 209 128 L212 164Z" fill="#FFF8E6"/>
+<path transform="translate(6 8)" d="M300 164 L303 128 Q304 120 309 118 Q304 99 316 99 Q328 99 323 118 Q328 120 329 128 L332 164Z" fill="#8E7A52"/>
+<path d="M300 164 L303 128 Q304 120 309 118 Q304 99 316 99 Q328 99 323 118 Q328 120 329 128 L332 164Z" fill="#FFF8E6"/>
+</g>
+<g id="wreath-leaves" fill="#26382B">
+<circle cx="256" cy="412" r="35" fill="none" stroke="#26382B" stroke-width="22"/>
+<ellipse cx="293" cy="397" rx="17" ry="11" transform="rotate(35 293 397)"/>
+<ellipse cx="271" cy="375" rx="17" ry="11" transform="rotate(-10 271 375)"/>
+<ellipse cx="241" cy="375" rx="17" ry="11" transform="rotate(55 241 375)"/>
+<ellipse cx="219" cy="397" rx="17" ry="11" transform="rotate(10 219 397)"/>
+<ellipse cx="219" cy="427" rx="17" ry="11" transform="rotate(-35 219 427)"/>
+<ellipse cx="241" cy="449" rx="17" ry="11" transform="rotate(10 241 449)"/>
+<ellipse cx="271" cy="449" rx="17" ry="11" transform="rotate(-55 271 449)"/>
+<ellipse cx="293" cy="427" rx="17" ry="11" transform="rotate(-10 293 427)"/>
+</g>
+<g id="wreath-poppies" fill="url(#red)">
+<circle cx="256" cy="377" r="16.5"/><circle cx="280.7" cy="387.3" r="16.5"/><circle cx="291" cy="412" r="16.5"/><circle cx="280.7" cy="436.7" r="16.5"/>
+<circle cx="256" cy="447" r="16.5"/><circle cx="231.3" cy="436.7" r="16.5"/><circle cx="221" cy="412" r="16.5"/><circle cx="231.3" cy="387.3" r="16.5"/>
+</g>
+<g id="poppy-centres" fill="#26382B">
+<circle cx="256" cy="377" r="5.5"/><circle cx="280.7" cy="387.3" r="5.5"/><circle cx="291" cy="412" r="5.5"/><circle cx="280.7" cy="436.7" r="5.5"/>
+<circle cx="256" cy="447" r="5.5"/><circle cx="231.3" cy="436.7" r="5.5"/><circle cx="221" cy="412" r="5.5"/><circle cx="231.3" cy="387.3" r="5.5"/>
+</g>
+</svg>

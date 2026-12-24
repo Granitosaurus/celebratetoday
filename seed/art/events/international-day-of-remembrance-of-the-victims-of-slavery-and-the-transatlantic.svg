@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="gGlow"><stop offset="0.3" stop-color="#FFD66B" stop-opacity="0.75"/><stop offset="1" stop-color="#FFD66B" stop-opacity="0"/></radialGradient>
+  <linearGradient id="gWax" x1="213" x2="299" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F3EBDC"/><stop offset="0.5" stop-color="#E9DCC0"/><stop offset="1" stop-color="#C2AD87"/></linearGradient>
+  <linearGradient id="gFlame" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8741F"/><stop offset="1" stop-color="#F2A33A"/></linearGradient>
+  <linearGradient id="gIronL" x1="21" y1="300" x2="195" y2="490" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#676C77"/><stop offset="0.45" stop-color="#4A4E57"/><stop offset="1" stop-color="#2C2F36"/></linearGradient>
+  <linearGradient id="gIronR" x1="317" y1="300" x2="491" y2="490" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#676C77"/><stop offset="0.45" stop-color="#4A4E57"/><stop offset="1" stop-color="#2C2F36"/></linearGradient>
+</defs>
+<g id="glow"><circle cx="256" cy="108" r="76" fill="url(#gGlow)"/></g>
+<g id="candle-body">
+  <path d="M213 170 C213 156 299 156 299 170 L299 416 C299 434 213 434 213 416 Z" fill="url(#gWax)"/>
+</g>
+<g id="candle-shade">
+  <path d="M277 179 Q292 177 299 170 L299 416 Q295 427 277 429 Z" fill="#B7A17C" opacity="0.6"/>
+  <g transform="translate(0 22)">
+  <ellipse cx="256" cy="148" rx="43" ry="11" fill="#C9B691"/>
+  <path d="M213 148 C213 164 299 164 299 148 L299 164 C299 176 290 178 287 171 C284 160 274 163 266 162 L240 161 C236 162 237 188 228 188 C219 188 225 160 213 160 Z" fill="#F3EBDC"/>
+  </g>
+</g>
+<g id="wick"><path d="M256 172 Q253 154 257 134" fill="none" stroke="#3A3032" stroke-width="10" stroke-linecap="round"/></g>
+<g id="flame-outer" transform="translate(38.4 41.2) scale(0.85)"><path d="M258 24C266 52 292 68 292 92 C292 114 276 128 256 128 C236 128 220 114 220 92 C220 66 250 54 258 24 Z" fill="url(#gFlame)"/></g>
+<g id="flame-core" transform="translate(38.4 41.2) scale(0.85)"><path d="M257 66 C262 82 274 90 274 103 C274 115 266 122 256 122 C246 122 238 115 238 103 C238 90 252 82 257 66 Z" fill="#FFE9A8"/></g>
+<g id="shackle-left">
+  <path d="M46 330 L46 408 C46 491 170 491 170 408 L170 330" fill="none" stroke="url(#gIronL)" stroke-width="33"/>
+  <path fill="url(#gIronL)" fill-rule="evenodd" d="M21 320a25 24 0 1 0 50 0a25 24 0 1 0 -50 0Z M35 318a11 10 0 1 0 22 0a11 10 0 1 0 -22 0Z"/>
+  <path fill="url(#gIronL)" fill-rule="evenodd" d="M145 320a25 24 0 1 0 50 0a25 24 0 1 0 -50 0Z M159 318a11 10 0 1 0 22 0a11 10 0 1 0 -22 0Z"/>
+</g>
+<g id="shackle-right">
+  <path d="M342 330 L342 408 C342 491 466 491 466 408 L466 330" fill="none" stroke="url(#gIronR)" stroke-width="33"/>
+  <path fill="url(#gIronR)" fill-rule="evenodd" d="M317 320a25 24 0 1 0 50 0a25 24 0 1 0 -50 0Z M331 318a11 10 0 1 0 22 0a11 10 0 1 0 -22 0Z"/>
+  <path fill="url(#gIronR)" fill-rule="evenodd" d="M441 320a25 24 0 1 0 50 0a25 24 0 1 0 -50 0Z M455 318a11 10 0 1 0 22 0a11 10 0 1 0 -22 0Z"/>
+</g>
+<g id="chain-left" fill="none" stroke-linecap="round">
+  <ellipse cx="187" cy="399" rx="26" ry="16" transform="rotate(40 187 399)" stroke="#7F8591" stroke-width="15"/>
+  <path transform="translate(216 428) rotate(40)" d="M17 -15 C9 -18 -26 -21 -26 0 C-26 21 9 18 17 15" stroke="#3A3E46" stroke-width="15"/>
+</g>
+<g id="chain-right" fill="none" stroke-linecap="round">
+  <ellipse cx="325" cy="399" rx="26" ry="16" transform="rotate(-40 325 399)" stroke="#7F8591" stroke-width="15"/>
+  <path transform="translate(296 428) rotate(-40)" d="M-17 -15 C-9 -18 26 -21 26 0 C26 21 -9 18 -17 15" stroke="#3A3E46" stroke-width="15"/>
+</g>
+<g id="iron-highlights" fill="none" stroke="#7F8591" stroke-width="9" stroke-linecap="round">
+  <path d="M39 352 L39 408 Q41 442 66 459"/>
+  <path d="M335 352 L335 408 Q337 442 362 459"/>
+  <path d="M30 312 Q36 303 47 302"/><path d="M154 312 Q160 303 171 302"/>
+  <path d="M326 312 Q332 303 343 302"/><path d="M450 312 Q456 303 467 302"/>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#CE757D"/><stop offset="1" stop-color="#B45A64"/>
+  </linearGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#91434F"/><stop offset="1" stop-color="#80404A"/>
+  </linearGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4ECF5"/>
+  </linearGradient>
+  <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#2F6E4E"/><stop offset="1" stop-color="#1A4431"/>
+  </linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#AFDA66"/><stop offset="1" stop-color="#83B946"/>
+  </linearGradient>
+  <linearGradient id="path" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFEBC2"/><stop offset="1" stop-color="#F6D597"/>
+  </linearGradient>
+  <clipPath id="cr"><path d="M200 380 L270 145 Q312 112 348 74 Q355 66 362 75 Q390 128 408 176 Q444 260 488 380 Z"/></clipPath>
+  <clipPath id="cl"><path d="M22 380 Q80 270 110 180 Q140 100 163 40 Q170 29 178 40 Q215 100 270 145 Q310 215 338 270 L410 380 Z"/></clipPath>
+</defs>
+
+<g id="right-peak">
+  <path d="M200 380 L270 145 Q312 112 348 74 Q355 66 362 75 Q390 128 408 176 Q444 260 488 380 Z" fill="url(#rock)"/>
+</g>
+<g id="right-peak-shade">
+  <path d="M355 69 Q359 71 362 75 Q390 128 408 176 Q444 260 488 380 L392 380 Q400 300 376 236 Q384 200 362 158 Q370 120 355 69 Z" fill="url(#shade)"/>
+</g>
+<g id="right-peak-snow" clip-path="url(#cr)">
+  <path d="M280 130 L318 118 L348 120 L394 101 L396 114 L350 134 L320 132 L284 143 Z" fill="url(#snow)"/>
+  <path d="M278 176 L320 167 L342 169 L384 154 L430 146 L428 158 L388 168 L346 183 L322 181 L282 189 Z" fill="url(#snow)"/>
+  <path d="M286 237 L330 229 L372 218 L396 221 L456 204 L456 217 L398 235 L374 232 L334 243 L290 250 Z" fill="url(#snow)"/>
+  <path d="M300 303 L360 289 L404 285 L478 263 L480 277 L408 299 L364 303 L306 316 Z" fill="url(#snow)"/>
+</g>
+
+<g id="left-peak">
+  <path d="M22 380 Q80 270 110 180 Q140 100 163 40 Q170 29 178 40 Q215 100 270 145 Q310 215 338 270 L410 380 Z" fill="url(#rock)"/>
+</g>
+<g id="left-peak-shade">
+  <path d="M170 33 Q175 35 178 40 Q215 100 270 145 Q310 215 338 270 L410 380 L256 380 Q260 310 222 236 Q228 196 195 143 Q202 108 170 33 Z" fill="url(#shade)"/>
+</g>
+<g id="left-peak-snow" clip-path="url(#cl)">
+  <path d="M130 100 L164 93 L182 95 L222 82 L224 95 L184 108 L166 106 L134 113 Z" fill="url(#snow)"/>
+  <path d="M93 163 L135 154 L163 157 L204 142 L272 130 L272 143 L208 155 L167 171 L137 168 L97 176 Z" fill="url(#snow)"/>
+  <path d="M62 232 L112 222 L150 209 L180 213 L232 196 L306 182 L309 195 L236 210 L182 228 L152 224 L116 236 L66 246 Z" fill="url(#snow)"/>
+  <path d="M38 303 L100 291 L134 294 L186 277 L232 278 L290 259 L352 249 L355 263 L294 273 L236 293 L190 292 L138 309 L104 306 L42 318 Z" fill="url(#snow)"/>
+</g>
+
+<g id="evergreens" fill="url(#pine)" stroke="url(#pine)" stroke-width="6" stroke-linejoin="round">
+  <path d="M71 298 L91 332 L82 330 L101 358 L91 356 L110 382 L32 382 L51 356 L41 358 L60 330 L51 332 Z"/>
+  <path d="M137 286 L159 324 L149 322 L169 353 L158 351 L179 382 L95 382 L116 351 L105 353 L125 322 L115 324 Z"/>
+  <path d="M205 302 L224 334 L215 332 L233 359 L224 357 L241 382 L169 382 L186 357 L177 359 L195 332 L186 334 Z"/>
+  <path d="M309 296 L329 330 L320 328 L338 357 L329 355 L347 382 L271 382 L289 355 L280 357 L298 328 L289 330 Z"/>
+  <path d="M376 286 L398 324 L388 322 L408 353 L397 351 L418 382 L334 382 L355 351 L344 353 L364 322 L354 324 Z"/>
+  <path d="M441 300 L460 333 L451 331 L470 358 L461 356 L479 382 L403 382 L421 356 L412 358 L431 331 L422 333 Z"/>
+</g>
+
+<g id="meadow">
+  <path d="M22 390 Q22 370 60 372 Q140 362 256 370 Q370 362 452 370 Q490 370 490 390 Q488 452 440 476 Q380 494 256 493 Q132 494 72 476 Q24 452 22 390 Z" fill="url(#grass)"/>
+</g>
+<g id="trail">
+  <path d="M189 492
+           C236 470 300 462 298 446
+           C296 432 222 430 224 409
+           C226 392 246 384 248 367
+           L274 367
+           C274 386 254 395 256 406
+           C260 419 350 420 352 446
+           C354 468 304 478 293 492
+           Z" fill="url(#path)"/>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8FBDD0"/><stop offset=".25" stop-color="#E0F1F6"/><stop offset=".65" stop-color="#CFE6EE"/><stop offset="1" stop-color="#6F9FB6"/></linearGradient>
+<linearGradient id="dr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFC04A"/><stop offset=".45" stop-color="#FFA62B"/><stop offset="1" stop-color="#F98A16"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F98A16" stop-opacity="0"/><stop offset="1" stop-color="#F98A16"/></linearGradient>
+</defs>
+<g id="foot">
+<ellipse cx="244" cy="478" rx="50" ry="15" fill="#6F9FB6"/>
+<ellipse cx="244" cy="473" rx="50" ry="13" fill="url(#gl)"/>
+</g>
+<g id="stem">
+<path d="M238 322H250V458Q251 468 264 473H224Q237 468 238 458Z" fill="#8FBDD0"/>
+<path d="M238 330H243V462L238 465Z" fill="#CFE6EE"/>
+</g>
+<g id="bowl-back">
+<path d="M204 58C202 100 195 150 196 220C197 290 214 336 244 336C274 336 291 290 292 220C293 150 286 100 284 58Z" fill="url(#gl)"/>
+<ellipse cx="244" cy="58" rx="40" ry="8" fill="#A9CEDC"/>
+</g>
+<g id="drink">
+<path id="liq" d="M205 112C203 145 203 180 204 220C206 284 220 326 244 326C268 326 282 284 284 220C285 180 285 145 283 112Z" fill="url(#dr)"/>
+</g>
+<g id="drink-shade">
+<path d="M205 210L204 220C206 284 220 326 244 326C268 326 282 284 284 220V210Z" fill="url(#sh)"/>
+</g>
+<g id="bubbles" fill="#FFF1C9">
+<circle cx="238" cy="296" r="6"/>
+<circle cx="256" cy="269" r="7"/>
+<circle cx="231" cy="243" r="8"/>
+<circle cx="260" cy="215" r="8.5"/>
+<circle cx="234" cy="188" r="9"/>
+<circle cx="264" cy="163" r="9.5"/>
+<circle cx="238" cy="141" r="10"/>
+</g>
+<g id="foam">
+<path d="M205 110Q215 102 225 107Q235 101 245 106Q256 101 265 106Q275 102 283 110L283 120Q244 128 205 120Z" fill="#FFF1C9"/>
+</g>
+<g id="bowl-front">
+<path d="M204 58C204 68 284 68 284 58" fill="none" stroke="#6F9FB6" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="glass-highlight">
+<path d="M213 74C211 130 206 170 208 220C209 250 213 272 220 290" fill="none" stroke="#F4FCFF" stroke-width="7" stroke-linecap="round" opacity=".85"/>
+</g>
+<g id="orange-peel">
+<circle cx="288" cy="63" r="40" fill="#F27A0A"/>
+</g>
+<g id="orange-pith">
+<circle cx="288" cy="63" r="34.5" fill="#FFF3DC"/>
+</g>
+<g id="orange-segments" fill="#FFB84A" transform="translate(-2 0) translate(290 63) scale(.93) translate(-290 -63)">
+<path id="w" d="M291.4 52L300 31Q290 27 280 31L288.6 52Z"/>
+<use href="#w" transform="rotate(45 290 63)"/>
+<use href="#w" transform="rotate(90 290 63)"/>
+<use href="#w" transform="rotate(135 290 63)"/>
+<use href="#w" transform="rotate(180 290 63)"/>
+<use href="#w" transform="rotate(225 290 63)"/>
+<use href="#w" transform="rotate(270 290 63)"/>
+<use href="#w" transform="rotate(315 290 63)"/>
+</g>
+</svg>

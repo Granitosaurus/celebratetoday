@@ -1,8 +1,8 @@
 """Generate seed/calendars/holidays-<cc>.json: one public holiday calendar per country.
 
-The countries are the ones with their own name day sets. Each spec fills that country's
-calendar (titled with the country's name; `ct curate` adds its national days from the library),
-every holiday tagged `holiday`. Fixed-date holidays are every-year events (`year` null),
+The countries are the ones with their own name day sets, and Australia. Each spec fills that
+country's calendar (titled with the country's name; `ct curate` adds its national days from the
+library), every holiday tagged `holiday`. Fixed-date holidays are every-year events (`year` null),
 movable ones (Easter and the feasts that hang off it, Midsummer, Mother's Day) get one event
 per year asked for. Re-run with a later year and `ct calendar import` the files again to top the
 calendars up; events that already exist are reused.
@@ -11,7 +11,13 @@ Holidays observed in several countries (Easter, Christmas, May Day...) are one s
 so a day page doesn't list twelve copies of Christmas. Where the library already has the
 event (New Year's Day, Christmas Day, All Saints' Day...) it is copied from
 `seed/events.json` as is, so `ct calendar import` reuses it. National days are per country,
-with the name in the country's own language at the start of the description.
+with the name in the country's own language at the start of the description (not where that
+is English).
+
+Australia's states set most of their own holidays: the ones kept by a whole state or territory
+are listed, each saying where it is a day off. Left out: show days of one city or district, the
+Friday before the AFL Grand Final (its date follows the fixture), and the King's Birthday dates
+of Queensland and Western Australia (the June one tells about them).
 
 Sources: each country's holiday law (listed in SOURCES), checked against python-holidays.
 Days off that only move a holiday off a weekend ("observed" days) are left out.
@@ -46,6 +52,7 @@ SOURCES = {
     "GR": "https://www.mfa.gr/uk/public-holidays/",
     "SE": "https://data.riksdagen.se/dokument/sfs-1989-253.html",
     "FI": "https://almanakka.helsinki.fi/en/flag-days-and-holidays",
+    "AU": "https://www.fairwork.gov.au/employment-conditions/public-holidays",
 }
 
 # --------------------------------------------------------------------------- dates
@@ -93,7 +100,7 @@ def orthodox(offset: int):
     return lambda y: orthodox_easter(y) + dt.timedelta(days=offset)
 
 
-SAT, SUN, FRI = 5, 6, 4
+MON, TUE, FRI, SAT, SUN = 0, 1, 4, 5, 6
 
 # --------------------------------------------------------------------------- events
 # An event is a dict: name, emoji, tags, description, scope, and either `date` (month, day,
@@ -236,9 +243,11 @@ S = {
 
 
 def own(cc, lang, native, name, emoji, tags, text, *, date=None, rule=None) -> dict:
-    """A holiday of one country, its own-language name first in the description."""
+    """A holiday of one country, its own-language name (if not English) first in the
+    description."""
+    text = f"{native} in {lang}. {text}" if native else text
     return {"name": name, "emoji": emoji, "scope": cc, "tags": tags,
-            "description": f"{native} in {lang}. {text}", "date": date, "rule": rule}  # fmt: skip
+            "description": text, "date": date, "rule": rule}  # fmt: skip
 
 
 COUNTRIES = {
@@ -442,6 +451,61 @@ COUNTRIES = {
           "and the President's ball is on TV.", date=(12, 6)),
         S["christmas_eve"], S["christmas"], S["christmas_2"],
     ]),
+    "AU": ("Australia", "", "🦘", " Many holidays belong to one state or territory; each says "
+           "where it is a day off.", lambda o: [
+        S["new_year"],
+        # the same text as in seed/wikidata/observances.json, which has it too
+        o("", "Australia Day", "🦘", "history culture community",
+          "Australia's national day, marked with citizenship ceremonies, barbecues and awards; "
+          "for many Indigenous Australians it is also a day of mourning.", date=(1, 26)),
+        o("", "Labour Day in Western Australia", "👷", "work history",
+          "Western Australia remembers the campaign for an eight-hour working day on the first "
+          "Monday of March.", rule=lambda y: nth_weekday(y, 3, MON, 1)),
+        o("", "Labour Day in Victoria", "👷", "work history",
+          "Marks the eight-hour working day, won by Melbourne's stonemasons in 1856. Tasmania "
+          "has the same day off and calls it Eight Hours Day.",
+          rule=lambda y: nth_weekday(y, 3, MON, 2)),
+        o("", "Canberra Day", "🎈", "history culture",
+          "Australia's capital was named on 12 March 1913. Canberra has the second Monday of "
+          "March off, in the season of its hot-air balloon festival.",
+          rule=lambda y: nth_weekday(y, 3, MON, 2)),
+        o("", "Adelaide Cup Day", "🐎", "fitness culture",
+          "South Australia's day off for the Adelaide Cup horse race, in the middle of the "
+          "city's festival season.", rule=lambda y: nth_weekday(y, 3, MON, 2)),
+        S["good_friday"],
+        o("", "Easter Saturday", "🐰", "faith family",
+          "The day between Good Friday and Easter, a public holiday in most of Australia and "
+          "the heart of a four-day weekend.", rule=easter(-1)),
+        S["easter"], S["easter_monday"], lib("Anzac Day", 4, 25),
+        o("", "Labour Day in Queensland", "👷", "work history",
+          "Queensland keeps Labour Day on the first Monday of May, with union marches. The "
+          "Northern Territory has the same day off and calls it May Day.",
+          rule=lambda y: nth_weekday(y, 5, MON, 1)),
+        o("", "Reconciliation Day", "🤝", "history rights community",
+          "A day off in the Australian Capital Territory for respect between Aboriginal and "
+          "Torres Strait Islander peoples and other Australians, on or just after the "
+          "anniversary of the 1967 referendum.", rule=lambda y: weekday_between(y, 5, 27, MON)),
+        o("", "Western Australia Day", "🦢", "history culture community",
+          "Celebrates the people and cultures of Western Australia on the first Monday of June. "
+          "It was called Foundation Day until 2012, after the colony founded in 1829.",
+          rule=lambda y: nth_weekday(y, 6, MON, 1)),
+        o("", "King's Birthday", "👑", "history culture",
+          "The King's official birthday, a long weekend in most of Australia and the "
+          "traditional start of the ski season. Queensland and Western Australia keep it in "
+          "spring.", rule=lambda y: nth_weekday(y, 6, MON, 2)),
+        o("", "Picnic Day", "🧺", "food nature",
+          "The Northern Territory's day off on the first Monday of August, a dry-season long "
+          "weekend for picnics and camping.", rule=lambda y: nth_weekday(y, 8, MON, 1)),
+        o("", "Labour Day in New South Wales", "👷", "work history",
+          "Remembers the campaign for an eight-hour working day on the first Monday of October. "
+          "South Australia and the Australian Capital Territory have the same day off.",
+          rule=lambda y: nth_weekday(y, 10, MON, 1)),
+        o("", "Melbourne Cup Day", "🏇", "fitness culture",
+          "\"The race that stops the nation\", on the first Tuesday of November: a day off in "
+          "Melbourne and most of Victoria, big hats and office sweepstakes everywhere else.",
+          rule=lambda y: nth_weekday(y, 11, TUE, 1)),
+        S["christmas"], lib("Boxing Day", 12, 26),
+    ]),
 }  # fmt: skip
 
 
@@ -476,14 +540,18 @@ def dates_in(cc: str, year: int) -> dict[dt.date, list[str]]:
 
 def check(years: list[int]) -> None:
     """Compare with python-holidays (public, plus Slovakia's working-day state holidays and
-    Sweden's de facto days off)."""
+    Sweden's de facto days off; for Australia, every state's)."""
     import holidays
 
     extra = {"SE": ("public", "de_facto"), "SK": ("public", "workday")}
     for cc in COUNTRIES:
         for y in years:
             cats = extra.get(cc, ("public",))
-            ref = holidays.country_holidays(cc, years=y, language="en_US", categories=cats)
+            ref: dict[dt.date, str] = {}
+            for state in holidays.AU.subdivisions if cc == "AU" else (None,):
+                ref |= holidays.country_holidays(
+                    cc, subdiv=state, years=y, language="en_US", categories=cats
+                )
             ref = {d: n for d, n in ref.items() if "observed" not in n.lower()}
             mine = dates_in(cc, y)
             for d in sorted(ref.keys() - mine.keys()):
@@ -505,11 +573,12 @@ def main(argv: list[str]) -> None:
     span = f"{years[0]}" if len(years) == 1 else f"{years[0]} to {years[-1]}"
     for cc, (country, lang, emoji, note, _build) in COUNTRIES.items():
         events = rows(cc, years)
+        names = f", with their {lang} names, and its" if lang else " and"
         spec = {
             "title": country,
             "country": cc,
-            "blurb": f"Days marked in {country}: its public holidays, with their {lang} names, "
-            f"and its national days. Holidays that move, like Easter, are listed for {span}."
+            "blurb": f"Days marked in {country}: its public holidays{names} national "
+            f"days. Holidays that move, like Easter, are listed for {span}."
             f"{note}",
             "emoji": emoji,
             "events": events,

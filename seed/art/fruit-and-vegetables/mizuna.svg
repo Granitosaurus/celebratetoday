@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2E466"/><stop offset="1" stop-color="#72C040"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#418F31"/><stop offset="1" stop-color="#337729"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CD04E"/><stop offset="1" stop-color="#5DAA3A"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6F8EA"/><stop offset="1" stop-color="#C9DBA6"/></linearGradient>
+<path id="leaf" d="M-7,4 C-10,-20 -28,-34 -48,-70 C-32,-64 -20,-67 -11,-78 C-20,-94 -40,-105 -55,-138 C-38,-129 -23,-129 -12,-138 C-19,-153 -34,-165 -45,-198 C-31,-187 -20,-186 -10,-192 C-19,-218 -10,-237 0,-260 C10,-237 19,-218 10,-192 C20,-186 31,-187 45,-198 C34,-165 19,-153 12,-138 C23,-129 38,-129 55,-138 C40,-105 20,-94 11,-78 C20,-67 32,-64 48,-70 C28,-34 10,-20 7,4 Z"/>
+<path id="rib" d="M-7,6 C-6,-70 -3,-140 0,-220 C3,-140 6,-70 7,6 Z"/>
+<path id="arch" d="M172,346 C160,335 146,336 126,352 C130,330 126,312 120,295 C108,292 94,302 82,328 C80,307 76,291 68,282 C58,284 50,294 42,316 C36,322 28,330 22,336 C20,306 24,282 34,268 C32,256 28,244 24,228 C42,240 54,244 66,243 C72,232 76,222 76,204 C90,224 104,232 116,234 C128,230 140,224 154,208 C152,234 154,254 160,265 C174,282 186,308 186,338 Z"/>
+<path id="archrib" d="M166,343 C146,277 88,226 33,306 C92,254 138,296 180,338 Z"/>
+</defs>
+<g id="back-leaves">
+<g transform="translate(226,268) rotate(-13) scale(.92)"><use href="#leaf" fill="url(#b)"/><use href="#rib" fill="#C9DBA6"/></g>
+<g transform="translate(286,268) rotate(13) scale(.92)"><use href="#leaf" fill="url(#b)"/><use href="#rib" fill="#C9DBA6"/></g>
+</g>
+<g id="back-stalks" fill="none" stroke="#C9DBA6" stroke-width="15" stroke-linecap="round">
+<path d="M243,458 C241,385 236,320 226,266"/><path d="M269,458 C271,385 276,320 286,266"/>
+</g>
+<g id="side-leaves">
+<use href="#arch" fill="url(#s)"/><use href="#archrib" fill="#E3EDC8"/>
+<g transform="matrix(-1 0 0 1 512 0)"><use href="#arch" fill="url(#s)"/><use href="#archrib" fill="#E3EDC8"/></g>
+</g>
+<g id="side-stalks" fill="none" stroke-linecap="round">
+<path d="M222,460 C215,405 199,370 176,343 M290,460 C297,405 313,370 336,343" stroke="#B5CD88" stroke-width="16" stroke-linecap="butt"/>
+<path d="M220,458 C213,405 197,370 173,341 M288,458 C295,405 315,370 339,341" stroke="#E3EDC8" stroke-width="13"/>
+</g>
+<g id="front-leaves" fill="url(#f)">
+<g transform="translate(196,292) rotate(-30) scale(.9)"><use href="#leaf"/></g>
+<g transform="translate(316,292) rotate(30) scale(.9)"><use href="#leaf"/></g>
+<g transform="translate(256,300) scale(1,1.07)"><use href="#leaf"/></g>
+</g>
+<g id="front-stalks" fill="none" stroke-linecap="round">
+<path d="M233,462 C229,395 214,335 196,291 M279,462 C283,395 298,335 316,291 M256,464 L256,298" stroke="#B5CD88" stroke-width="18"/>
+<path d="M231,460 C227,395 213,335 196,292 M277,460 C281,395 297,335 315,292 M253,462 L254,298" stroke="#F3F6E4" stroke-width="11"/>
+</g>
+<g id="midribs" fill="#F3F6E4">
+<g transform="translate(196,292) rotate(-30) scale(.9)"><use href="#rib"/></g>
+<g transform="translate(316,292) rotate(30) scale(.9)"><use href="#rib"/></g>
+<g transform="translate(256,300) scale(1,1.07)"><use href="#rib"/></g>
+</g>
+<g id="leaf-highlights" fill="#D4F29A" opacity=".85">
+<path d="M247,130 C233,115 224,100 218,83 C232,96 244,101 249,108 Z"/>
+<path d="M246,196 C232,186 218,176 208,160 C224,169 238,170 248,178 Z"/>
+<g transform="translate(196,292) rotate(-30) scale(.9)"><path d="M-9,-148 C-20,-160 -30,-171 -36,-184 C-24,-176 -15,-176 -8,-181 Z M-10,-92 C-22,-104 -34,-112 -43,-125 C-29,-120 -18,-120 -9,-126 Z"/></g>
+</g>
+<g id="base">
+<path d="M212,448 C222,430 240,440 256,436 C272,440 290,430 300,448 C308,472 290,492 256,492 C222,492 204,472 212,448 Z" fill="url(#w)"/>
+<path d="M214,468 C230,494 282,494 298,468 C296,498 216,498 214,468 Z" fill="#A9BF7C"/>
+<path d="M235,444 Q239,462 238,478 M256,442 L256,480 M277,444 Q273,462 274,478" fill="none" stroke="#B5CD88" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>
