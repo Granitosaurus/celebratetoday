@@ -133,6 +133,10 @@ process inks, placed on the page with `mix-blend-mode: multiply`) and `static/em
 falls back to the character when no image exists.
 
 - Built in the Dockerfile's `emoji` stage, `press-emoji` in the dev shell (`dev` runs it once).
+- **Print cache** (2026-12-24): both print steps rerun on every release, so `--cache` keeps the
+  prints in a build cache mount, by a hash of the artwork, the print code and the library
+  versions. Unused ones are dropped. On stork it is under /var/tmp/buildah-cache-<uid>; deleting
+  it only costs one slow build.
   Output is gitignored: about 64MB and 11 CPU-minutes, cached until the script, allow-list or lock
   change. Python deps are the `press` dependency group, not runtime ones.
 - The font is Google's v2.051 release file, pinned by sha256 in both flake.nix and the
@@ -640,6 +644,11 @@ that duplicates a worldwide library event (Emancipation Day, May 1) isn't in tha
 calendar.
 
 ## Curated sets (Astronomy, Moon)
+
+**Deploys load them** (2026-12-24): after a restart `tasks.py` runs `ct load-seeds`, which imports
+the specs in `seed/calendars/` that changed since the last time (hashes in
+`data/loaded-seeds.json`), then `seed/translations/*.json` and `ct translate load`. Not included:
+`ct import`, `ct moving import`, `ct wikidata import` and `ct curate`; run those by hand.
 
 A curated set is a listed calendar owned by the site, loaded from `seed/calendars/<name>.json`
 with `ct calendar import <file>` (idempotent). Events that already exist in the library are

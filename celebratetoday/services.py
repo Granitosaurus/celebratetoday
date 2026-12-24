@@ -1967,8 +1967,9 @@ def save_translation(
     reviewed_at = ts if reviewed_by is not None else None
     row = (
         conn.execute(
+            # the IN repeats the partial index's WHERE, or sqlite scans the whole language
             f"SELECT id FROM translations WHERE {column} = ? AND lang = ? AND field = ?"
-            " AND status = ?",
+            " AND status = ? AND status IN ('approved', 'machine')",
             (target_id, code, field, status),
         ).fetchone()
         if status in ("machine", "approved")

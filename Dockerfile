@@ -33,8 +33,10 @@ RUN set -eux; \
     tailwindcss -i assets/app.css -o out/app.css --minify
 
 # ---- Emoji press photos: every Pebble emoji printed as a newsprint halftone ----
-# scripts/press_emoji.py with the `press` dependency group. Only reruns when the script, the
-# allow-list or the lock change. The font is the same file flake.nix pins, checked by sha256.
+# scripts/press_emoji.py with the `press` dependency group. The step reruns on every release (the
+# lock holds the version), so finished prints are kept in a cache mount, which outlives the layers
+# and `podman image prune`: only new or changed ones are printed. The font is the same file
+# flake.nix pins, checked by sha256.
 FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS emoji
 COPY --from=ghcr.io/astral-sh/uv:0.13.4@sha256:9f130421e930bfbdc563c00740466603f8723158e90297d07957c2294640262b /uv /usr/local/bin/uv
 # renovate: datasource=github-tags depName=googlefonts/noto-emoji
@@ -51,7 +53,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --only-group press --no-install-project
 COPY celebratetoday/emoji_allowlist.json ./celebratetoday/
 COPY scripts/press_emoji.py ./scripts/
-RUN .venv/bin/python scripts/press_emoji.py --font /NotoColorEmoji.ttf --out out
+RUN --mount=type=cache,id=celebratetoday-emoji,target=/cache \
+    .venv/bin/python scripts/press_emoji.py --font /NotoColorEmoji.ttf --out out --cache /cache
 
 # ---- Event drawings: printed the same way, from the SVGs in seed/art ----
 FROM emoji AS art
@@ -59,7 +62,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends librsvg2-bin \
     && rm -rf /var/lib/apt/lists/*
 COPY scripts/press_art.py ./scripts/
 COPY seed/art ./seed/art
-RUN .venv/bin/python scripts/press_art.py --out art
+RUN --mount=type=cache,id=celebratetoday-art,target=/cache \
+    .venv/bin/python scripts/press_art.py --out art --cache /cache
 
 # ---- Python runtime ----
 FROM python:3.13-slim@sha256:e48f59cdba69a3cbd9ed2cf0f348d90d45a8d350d98134cf1070bc106ee9ed90 AS runtime

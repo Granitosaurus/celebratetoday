@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -10,6 +11,8 @@ from cyclopts import App
 
 from . import dates, db, emoji, services
 from .config import settings
+
+SEED = Path(__file__).resolve().parent.parent / "seed"
 
 app = App(name="ct", help="celebratetoday.app administration.")
 admin = App(name="admin", help="Admin and ban flags on user accounts.")
@@ -391,6 +394,26 @@ def translations_import(*paths: Path) -> None:
         )
         for name in sorted({(r["name"], r["month"], r["day"]) for r in res["missing"]})[:20]:
             print(f"  missing: {name[0]} ({name[2]}.{name[1]})")
+
+
+@app.command(name="load-seeds")
+def load_seeds(seed: Path = SEED, force: bool = False) -> None:
+    """Bring the database up to date with the curated files the release ships: calendar specs
+    that changed since the last run (--force: all of them), then the trusted names and the
+    machine translations. Every deploy runs it (tasks.py)."""
+    record = settings.data_dir / "loaded-seeds.json"
+    loaded = json.loads(record.read_text()) if record.exists() else {}
+    for path in sorted((seed / "calendars").glob("*.json")):
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        if force or loaded.get(path.name) != digest:
+            calendar_import(path)
+            loaded[path.name] = digest
+            tmp = record.with_suffix(".tmp")
+            tmp.write_text(json.dumps(loaded, indent=1))
+            tmp.replace(record)
+    # Not skipped when unchanged: a new calendar can need names that were already there.
+    translations_import(*sorted((seed / "translations").glob("*.json")))
+    translate_load()
 
 
 # ---------------------------------------------------------------- claims
