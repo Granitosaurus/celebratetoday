@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9474D"/><stop offset="1" stop-color="#A81F29"/></linearGradient>
+<linearGradient id="lp" gradientUnits="userSpaceOnUse" x1="49" y1="0" x2="256" y2="0"><stop offset="0" stop-color="#FFF7E2"/><stop offset=".7" stop-color="#FFF0CC"/><stop offset="1" stop-color="#E3CDA0"/></linearGradient>
+<linearGradient id="rp" gradientUnits="userSpaceOnUse" x1="256" y1="0" x2="463" y2="0"><stop offset="0" stop-color="#DDC592"/><stop offset=".3" stop-color="#FFF0CC"/><stop offset="1" stop-color="#F7E6BD"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5CCB86"/><stop offset="1" stop-color="#35955A"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96DC78"/><stop offset="1" stop-color="#58AC50"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="88"><stop offset="0" stop-color="#C9D99A"/><stop offset=".35" stop-color="#FFFFFF"/><stop offset=".7" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D0D4E8"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BFD593"/></linearGradient>
+<path id="petal" d="M0,0 C-18,-10 -34,-30 -28,-48 C-22,-66 -7,-72 0,-96 C7,-72 22,-66 28,-48 C34,-30 18,-10 0,0Z"/>
+</defs>
+<g id="ribbon"><path fill="url(#rb)" d="M238,375 L272,375 C272,420 284,444 290,476 L269,463 L250,479 C248,446 238,420 238,375Z"/></g>
+<g id="cover"><path fill="url(#cv)" d="M26,142 Q26,133 34,129 C100,100 190,102 256,139 C322,102 412,100 478,129 Q486,133 486,142 L486,374 Q486,388 472,386 C400,372 324,376 284,401 Q256,416 228,401 C188,376 112,372 40,386 Q26,388 26,374Z"/></g>
+<g id="page-edges"><path fill="#D2B57C" d="M47,145 C110,117 196,122 256,159 C316,122 402,117 465,145 L465,367 C394,353 312,360 256,393 C200,360 118,353 47,367Z"/></g>
+<g id="left-page"><path fill="url(#lp)" d="M50,143 C112,115 196,120 256,159 L256,382 C200,348 118,341 50,355Z"/></g>
+<g id="right-page"><path fill="url(#rp)" d="M462,143 C400,115 316,120 256,159 L256,382 C312,348 394,341 462,355Z"/></g>
+<g id="fold-shadow"><path fill="none" stroke="#BFA06A" stroke-width="5" stroke-linecap="round" d="M256,161 L256,380"/></g>
+<g id="lily-stem" fill="none" stroke="#56A84E" stroke-width="14" stroke-linecap="round"><path d="M70,398 C160,346 290,246 370,154"/><path d="M254,262 C280,272 300,272 326,263"/></g>
+<g id="lily-leaves" fill="url(#lf)"><path d="M157,343 C116,320 100,274 108,221 C142,252 167,294 157,343Z"/><path d="M196,316 C241,305 297,322 335,361 C279,372 226,356 196,316Z"/></g>
+<g id="lily-bud"><path fill="url(#bd)" stroke="#7E9C62" stroke-width="6" stroke-linejoin="round" d="M318,264 C335,232 390,224 434,238 C409,275 357,292 318,264Z"/><path fill="#4F9A4A" d="M311,265 C321,247 336,243 352,244 C339,253 339,265 353,279 C335,283 320,278 311,265Z"/></g>
+<g id="lily-petals" stroke="#7F86A8" stroke-width="7" stroke-linejoin="round" fill="url(#pt)">
+<g transform="translate(372 152)">
+<use href="#petal" transform="rotate(-15)"/>
+<use href="#petal" transform="rotate(105)"/>
+<use href="#petal" transform="rotate(225)"/>
+<use href="#petal" transform="rotate(45)"/>
+<use href="#petal" transform="rotate(165)"/>
+<use href="#petal" transform="rotate(285)"/>
+<path fill="none" stroke="#BCC7A4" stroke-width="5" stroke-linecap="round" d="M11,-11 L40,-40 M4,15 L15,56 M-15,-4 L-56,-15"/>
+</g>
+</g>
+<g id="lily-stamens">
+<g fill="none" stroke="#B9902A" stroke-width="5" stroke-linecap="round"><path d="M372,152 Q360,135 347,127"/><path d="M372,152 Q375,130 386,116"/><path d="M372,152 Q395,150 408,165"/></g>
+<g fill="#E9A21F"><ellipse cx="346" cy="126" rx="13" ry="9" transform="rotate(35 346 126)"/><ellipse cx="388" cy="114" rx="13" ry="9" transform="rotate(-55 388 114)"/><ellipse cx="409" cy="167" rx="13" ry="9" transform="rotate(45 409 167)"/></g>
+<circle cx="372" cy="152" r="9" fill="#9DBB55"/>
+</g>
+</svg>

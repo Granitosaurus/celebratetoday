@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE596"/><stop offset="1" stop-color="#EDC25C"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#FBEFD2"/></linearGradient>
+<linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3C6D4"/><stop offset="1" stop-color="#748794"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C3428"/><stop offset="1" stop-color="#6E4E3C"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5709F"/><stop offset="1" stop-color="#FFCADB"/></linearGradient>
+<linearGradient id="petalBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DC4C86"/><stop offset="1" stop-color="#F485AE"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD497"/><stop offset="1" stop-color="#4F9C5F"/></linearGradient>
+<g id="bloom">
+  <!-- pale rim lifts the flower off the wall in print -->
+  <path fill="#FFF7F6" stroke="#FFF7F6" stroke-width="15" stroke-linejoin="round" d="M0,0 C-24,2 -44,-14 -49,-37 L-33,-44 L-31,-66 L-14,-54 L0,-80 L14,-54 L31,-66 L33,-44 L49,-37 C44,-14 24,2 0,0Z"/>
+  <g fill="url(#petalBack)">
+    <path d="M-8,-4 C-24,-4 -43,-16 -49,-37 C-30,-37 -12,-24 -8,-4Z"/>
+    <path d="M8,-4 C24,-4 43,-16 49,-37 C30,-37 12,-24 8,-4Z"/>
+    <path d="M-6,-6 C-30,-18 -37,-44 -31,-66 C-12,-54 -2,-30 -6,-6Z"/>
+    <path d="M6,-6 C30,-18 37,-44 31,-66 C12,-54 2,-30 6,-6Z"/>
+  </g>
+  <path fill="url(#petal)" d="M0,-4 C-26,-26 -20,-58 0,-80 C20,-58 26,-26 0,-4Z"/>
+  <g fill="#FB9DBE">
+    <path d="M0,0 C-24,2 -36,-20 -33,-44 C-12,-38 1,-20 0,0Z"/>
+    <path d="M0,0 C24,2 36,-20 33,-44 C12,-38 -1,-20 0,0Z"/>
+  </g>
+</g>
+</defs>
+
+<g id="ground">
+  <rect x="24" y="390" width="464" height="16" rx="5" fill="#A89C88"/>
+</g>
+
+<g id="side-pavilions">
+  <g fill="url(#wall)">
+    <rect x="24" y="186" width="116" height="208"/>
+    <rect x="372" y="186" width="116" height="208"/>
+  </g>
+  <g fill="url(#trim)">
+    <rect x="20" y="180" width="124" height="16" rx="4"/>
+    <rect x="368" y="180" width="124" height="16" rx="4"/>
+    <rect x="24" y="305" width="116" height="13"/>
+    <rect x="372" y="305" width="116" height="13"/>
+  </g>
+</g>
+
+<g id="side-domes">
+  <g fill="url(#roof)">
+    <path d="M27,182 C27,140 50,124 82,122 C114,124 137,140 137,182Z"/>
+    <path d="M375,182 C375,140 398,124 430,122 C462,124 485,140 485,182Z"/>
+  </g>
+  <g fill="#657783">
+    <path d="M71,126 L75,115 L79,115 L82,106 L85,115 L89,115 L93,126Z"/>
+    <path d="M419,126 L423,115 L427,115 L430,106 L433,115 L437,115 L441,126Z"/>
+  </g>
+</g>
+
+<g id="central-roof">
+  <path fill="url(#roof)" d="M148,190 L166,154 Q168,150 174,150 L338,150 Q344,150 346,154 L364,190Z"/>
+  <path fill="url(#trim)" d="M208,190 L208,165 Q232,159 256,139 Q280,159 304,165 L304,190Z"/>
+  <circle cx="256" cy="171" r="9" fill="#D9A945"/>
+</g>
+
+<g id="central-wall">
+  <rect x="136" y="188" width="240" height="206" fill="url(#wall)"/>
+  <rect x="132" y="184" width="248" height="18" rx="4" fill="url(#trim)"/>
+  <rect x="136" y="202" width="240" height="5" fill="#C99B3F"/>
+</g>
+
+<g id="windows" fill="url(#dark)">
+  <path d="M164,306 V232 a11,13 0 0 1 22,0 V306Z"/>
+  <path d="M204.5,306 V232 a11,13 0 0 1 22,0 V306Z"/>
+  <path d="M245,306 V232 a11,13 0 0 1 22,0 V306Z"/>
+  <path d="M285.5,306 V232 a11,13 0 0 1 22,0 V306Z"/>
+  <path d="M326,306 V232 a11,13 0 0 1 22,0 V306Z"/>
+  <path d="M63,286 V235 a19,21 0 0 1 38,0 V286Z"/>
+  <path d="M411,286 V235 a19,21 0 0 1 38,0 V286Z"/>
+</g>
+
+<g id="columns" fill="url(#trim)">
+  <g id="col"><rect x="144" y="207" width="15" height="101"/><rect x="141" y="207" width="21" height="10" rx="2"/><rect x="141" y="298" width="21" height="10" rx="2"/></g>
+  <use xlink:href="#col" x="40.5"/>
+  <use xlink:href="#col" x="81"/>
+  <use xlink:href="#col" x="121.5"/>
+  <use xlink:href="#col" x="162"/>
+  <use xlink:href="#col" x="202.5"/>
+</g>
+
+<g id="balcony">
+  <rect x="134" y="305" width="244" height="15" rx="3" fill="url(#trim)"/>
+  <rect x="136" y="320" width="240" height="5" fill="#B98C35"/>
+</g>
+
+<g id="arched-doors">
+  <g fill="url(#trim)">
+    <path d="M181,372 V351 a25,25 0 0 1 50,0 V372Z"/>
+    <path d="M231,372 V351 a25,25 0 0 1 50,0 V372Z"/>
+    <path d="M281,372 V351 a25,25 0 0 1 50,0 V372Z"/>
+  </g>
+  <g fill="url(#dark)">
+    <path d="M188,372 V351 a18,19 0 0 1 36,0 V372Z"/>
+    <path d="M238,372 V351 a18,19 0 0 1 36,0 V372Z"/>
+    <path d="M288,372 V351 a18,19 0 0 1 36,0 V372Z"/>
+  </g>
+</g>
+
+<g id="steps">
+  <rect x="164" y="370" width="184" height="13" rx="2" fill="#E4DCCB"/>
+  <rect x="164" y="379" width="184" height="5" fill="#9C907C"/>
+  <rect x="151" y="383" width="210" height="13" rx="2" fill="#DDD4C2"/>
+  <rect x="151" y="392" width="210" height="5" fill="#94876F"/>
+  <rect x="138" y="396" width="236" height="14" rx="3" fill="#D3CAB8"/>
+  <rect x="138" y="406" width="236" height="6" rx="3" fill="#8B7E68"/>
+</g>
+
+<g id="lotus-leaves" fill="url(#leaf)">
+  <path d="M20,408 C24,388 56,388 72,406 C88,388 122,390 126,408 C118,434 30,434 20,408Z"/>
+  <path d="M386,408 C390,390 424,388 440,406 C456,388 488,388 492,408 C482,434 394,434 386,408Z"/>
+</g>
+
+<g id="lotus-flowers">
+  <use xlink:href="#bloom" transform="translate(72,416)"/>
+  <use xlink:href="#bloom" transform="translate(440,416)"/>
+</g>
+</svg>

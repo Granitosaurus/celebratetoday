@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D098"/><stop offset=".5" stop-color="#E8B976"/><stop offset="1" stop-color="#BF8749"/></linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#F6E5C0"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E4A2E"/><stop offset="1" stop-color="#96693F"/></linearGradient>
+<g id="ring">
+ <ellipse cx="0" cy="-65" rx="19" ry="23"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(45)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(90)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(135)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(180)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(225)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(270)"/><ellipse cx="0" cy="-65" rx="19" ry="23" transform="rotate(315)"/>
+</g>
+</defs>
+<g id="shadow" transform="translate(79 285) rotate(-24)">
+ <path d="M10 45C40 50 40 104 112 104C190 110 270 99 340 97L340 60L20 20Z" fill="#9C6C3D"/>
+</g>
+<g id="next-segment-stub" transform="translate(79 285) rotate(-24)">
+ <path d="M4 -40C-12 -44 -18 -58 -40 -56C-60 -49 -66 -25 -64 2C-63 32 -52 52 -32 52C-18 52 -10 42 4 40Z" fill="url(#skin)"/>
+</g>
+<g id="joint" transform="translate(79 285) rotate(-24)">
+ <rect x="-12" y="-46" width="30" height="92" rx="14" fill="#7A5233"/>
+</g>
+<g id="rhizome-body" transform="translate(79 285) rotate(-24)">
+ <path d="M10 -44C38 -46 36 -98 112 -99C190 -104 270 -93 340 -95C375 -95 395 -52 395 0C395 52 375 95 340 95C270 97 190 106 112 100C36 98 38 46 10 44C4 20 4 -20 10 -43Z" fill="url(#skin)"/>
+</g>
+<g id="body-shading" transform="translate(79 285) rotate(-24)">
+ <path d="M55 -57C80 -92 210 -82 290 -80C300 -68 290 -57 270 -58C200 -62 120 -70 55 -57Z" fill="#F6DCAE" opacity=".8"/>
+</g>
+<g id="skin-marks" transform="translate(79 285) rotate(-24)" fill="#8E623B">
+ <path d="M48 -54Q66 0 48 54Q54 0 48 -54Z" stroke="#9A6B40" stroke-width="5" stroke-linejoin="round"/>
+ <ellipse cx="125" cy="28" rx="10" ry="6"/><ellipse cx="190" cy="-30" rx="7" ry="5"/><ellipse cx="222" cy="55" rx="13" ry="6"/><ellipse cx="102" cy="-35" rx="5" ry="4"/>
+</g>
+<g id="cut-face" transform="translate(79 285) rotate(-24)">
+ <ellipse cx="340" cy="0" rx="62" ry="96" fill="#C4945C"/>
+ <ellipse cx="342" cy="0" rx="53" ry="85" fill="url(#flesh)"/>
+</g>
+<g id="cut-face-holes" transform="translate(79 285) rotate(-24)">
+ <g transform="translate(342 0) scale(.57 .9)" fill="url(#hole)"><use href="#ring"/><circle r="12"/></g>
+</g>
+<g id="slice-edge">
+ <ellipse cx="357" cy="366" rx="108" ry="109" fill="#7A5233" opacity=".35"/>
+ <ellipse cx="368" cy="373" rx="107" ry="108" fill="#A87444"/>
+</g>
+<g id="slice-face">
+ <circle cx="378" cy="378" r="105" fill="#CFA063"/>
+ <circle cx="378" cy="378" r="93" fill="url(#flesh)"/>
+</g>
+<g id="slice-holes" transform="translate(378 378) rotate(8)" fill="url(#hole)"><use href="#ring"/></g>
+<g id="slice-center-hole"><circle cx="378" cy="378" r="11" fill="#7C5436"/></g>
+</svg>

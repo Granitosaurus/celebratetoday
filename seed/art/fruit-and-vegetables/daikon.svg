@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" d="M-6,6 L-7,-30 C-16,-31 -30,-37 -33,-50 C-23,-54 -14,-52 -10,-59 C-22,-62 -40,-72 -39,-88 C-27,-91 -16,-84 -11,-93 C-22,-99 -37,-110 -35,-125 C-25,-126 -17,-116 -12,-123 C-25,-142 -18,-164 0,-174 C18,-164 25,-142 12,-123 C17,-116 25,-126 35,-125 C37,-110 22,-99 11,-93 C16,-84 27,-91 39,-88 C40,-72 22,-62 10,-59 C14,-52 23,-54 33,-50 C30,-37 16,-31 7,-30 L6,6Z"/>
+<path id="rib" d="M-7,6 C-6,-50 -4,-100 -2,-146 Q0,-152 2,-146 C4,-100 6,-50 7,6Z"/>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55a844"/><stop offset="1" stop-color="#3f8c36"/></linearGradient>
+<linearGradient id="fa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6e476"/><stop offset="1" stop-color="#70c650"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ed664"/><stop offset="1" stop-color="#5cb046"/></linearGradient>
+<linearGradient id="root" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="40" y2="0"><stop offset="0" stop-color="#fdfcf5"/><stop offset=".5" stop-color="#f3f2e4"/><stop offset="1" stop-color="#d5d8c2"/></linearGradient>
+<linearGradient id="green" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="92"><stop offset="0" stop-color="#9fc95c"/><stop offset=".55" stop-color="#b4d678"/><stop offset="1" stop-color="#BFD98A" stop-opacity="0"/></linearGradient>
+<path id="body" d="M-30,2 C-39,9 -41,24 -41,48 L-40,150 C-40,185 -38,205 -36,222 C-31,265 -17,298 -4,320 Q0,325 4,320 C19,296 32,262 37,222 C40,195 41,170 41,140 L41,48 C41,24 39,9 30,2 Q0,-10 -30,2Z"/>
+</defs>
+<g id="leaves-back" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)" fill="url(#back)">
+<use xlink:href="#leaf" transform="translate(0 6) rotate(-13) scale(.98 1.01)"/>
+<use xlink:href="#leaf" transform="translate(0 6) rotate(14) scale(.98 1.01)"/>
+</g>
+<g id="leaves-front" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<use xlink:href="#leaf" fill="url(#fb)" transform="translate(-3 6) rotate(-28) scale(.84 .91)"/>
+<use xlink:href="#leaf" fill="url(#fb)" transform="translate(3 6) rotate(29) scale(.84 .91)"/>
+<use xlink:href="#leaf" fill="url(#fa)" transform="translate(0 6) rotate(1)"/>
+</g>
+<g id="leaf-midribs" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)" fill="#e6f7bc">
+<use xlink:href="#rib" transform="translate(-3 6) rotate(-28) scale(.95 .9)"/>
+<use xlink:href="#rib" transform="translate(3 6) rotate(29) scale(.95 .9)"/>
+<use xlink:href="#rib" transform="translate(0 6) rotate(1)"/>
+</g>
+<g id="root-tail" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<path d="M-6,312 C-5,328 -4,340 -14,353 Q-13,358 -9,356 C5,343 5,328 6,312Z" fill="#b9bd9f"/>
+</g>
+<g id="root-body" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<use xlink:href="#body" fill="url(#root)"/>
+</g>
+<g id="root-shade" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<path d="M41,48 L41,140 C41,170 40,195 37,222 C32,262 19,296 4,320 Q0,325 -4,320 C10,290 21,255 24,215 C27,170 27,100 26,50 C28,30 34,20 38,16 Q41,28 41,48Z" fill="#C9CDB4"/>
+<path d="M-30,6 C-39,14 -41,28 -41,48 L-40,150 C-40,185 -38,205 -36,222 C-31,265 -17,298 -4,320 C-15,292 -27,260 -30,220 C-33,185 -33,100 -33,48 C-33,30 -32,16 -30,6Z" fill="#cfd2bb"/>
+</g>
+<g id="green-shoulder" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<use xlink:href="#body" fill="url(#green)"/>
+</g>
+<g id="root-marks" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)" fill="none" stroke="#b3b899" stroke-width="7" stroke-linecap="round">
+<path d="M-32,112 q11,4 24,2"/>
+<path d="M6,154 q11,1 24,-4"/>
+<path d="M-30,200 q10,4 22,3"/>
+<path d="M0,250 q9,1 19,-3"/>
+</g>
+<g id="root-highlight" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<path d="M-24,70 C-25,130 -25,180 -20,226" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".85"/>
+</g>
+<g id="crown" transform="translate(256 256) scale(1.04) translate(27 -58) rotate(35)">
+<path d="M-21,4 C-13,-2 -9,-8 -8,-17 L8,-17 C9,-8 13,-2 21,4 Q0,13 -21,4Z" fill="#A9D070"/>
+</g>
+</svg>

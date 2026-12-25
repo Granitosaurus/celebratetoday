@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="o0" gradientUnits="userSpaceOnUse" x1="-170" y1="-170" x2="170" y2="170"><stop offset="0" stop-color="#FF585C"/><stop offset=".5" stop-color="#F4283C"/><stop offset="1" stop-color="#DA1830"/></linearGradient>
+<linearGradient id="o1" href="#o0" x1="-214" y1="109" x2="214" y2="-109"/>
+<linearGradient id="o2" href="#o0" x1="38" y1="237" x2="-38" y2="-237"/>
+<linearGradient id="o3" href="#o0" x1="237" y1="38" x2="-237" y2="-38"/>
+<linearGradient id="o4" href="#o0" x1="109" y1="-214" x2="-109" y2="214"/>
+<path id="barb" d="M-84 126C-62 180 -24 208 0 244C24 208 62 180 84 126Z"/>
+<path id="op" d="M0 0L94 -129C98 -152 100 -170 102 -192C104 -220 84 -237 54 -238C34 -238 14 -235 0 -224C-14 -235 -34 -238 -54 -238C-84 -237 -104 -220 -102 -192C-100 -170 -98 -152 -94 -129Z"/>
+<path id="ip" d="M0 0L66 -91C82 -117 60 -143 30 -143C18 -143 7 -139 0 -132C-7 -139 -18 -143 -30 -143C-60 -143 -82 -117 -66 -91Z"/>
+</defs>
+<g id="barbs" transform="translate(256 256)" fill="#80DC72">
+<use href="#barb"/>
+<use href="#barb" transform="rotate(72)" fill="#74D068"/>
+<use href="#barb" transform="rotate(144)" fill="#98EA88"/>
+<use href="#barb" transform="rotate(216)" fill="#98EA88"/>
+<use href="#barb" transform="rotate(288)" fill="#74D068"/>
+</g>
+<g id="outer-petals" transform="translate(256 256)">
+<use href="#op" fill="url(#o0)"/>
+<use href="#op" fill="url(#o1)" transform="rotate(72)"/>
+<use href="#op" fill="url(#o2)" transform="rotate(144)"/>
+<use href="#op" fill="url(#o3)" transform="rotate(216)"/>
+<use href="#op" fill="url(#o4)" transform="rotate(288)"/>
+</g>
+<g id="outer-petal-folds" transform="translate(256 256)">
+<g stroke="#8A0B1C" stroke-width="10" stroke-linecap="round">
+<path d="M0 0L97 -134"/><path d="M0 0L97 -134" transform="rotate(72)"/><path d="M0 0L97 -134" transform="rotate(144)"/><path d="M0 0L97 -134" transform="rotate(216)"/><path d="M0 0L97 -134" transform="rotate(288)"/>
+</g>
+<g fill="#8A0B1C">
+<use href="#ip" transform="scale(1.1)"/><use href="#ip" transform="rotate(72) scale(1.1)"/><use href="#ip" transform="rotate(144) scale(1.1)"/><use href="#ip" transform="rotate(216) scale(1.1)"/><use href="#ip" transform="rotate(288) scale(1.1)"/>
+</g>
+</g>
+<g id="inner-petals" transform="translate(256 256)" fill="#FF7178">
+<use href="#ip" fill="#FF848A"/>
+<use href="#ip" transform="rotate(72)" fill="#FA6670"/>
+<use href="#ip" transform="rotate(144)" fill="#F45662"/>
+<use href="#ip" transform="rotate(216)"/>
+<use href="#ip" transform="rotate(288)" fill="#FF9094"/>
+</g>
+<g id="inner-petal-folds" transform="translate(256 256)" stroke="#B30F27" stroke-width="9" stroke-linecap="round">
+<path d="M0 0L64 -88"/><path d="M0 0L64 -88" transform="rotate(72)"/><path d="M0 0L64 -88" transform="rotate(144)"/><path d="M0 0L64 -88" transform="rotate(216)"/><path d="M0 0L64 -88" transform="rotate(288)"/>
+</g>
+<g id="centre-disc">
+<circle cx="256" cy="256" r="67" fill="#8A0B1C"/>
+<circle cx="256" cy="256" r="59" fill="#FFD43E"/>
+<circle cx="242" cy="240" r="34" fill="#FFE266"/>
+</g>
+<g id="seeds" transform="translate(256 256)" fill="#B97A0F">
+<circle r="12"/>
+<circle cx="0" cy="-37" r="10"/><circle cx="26.2" cy="-26.2" r="10"/><circle cx="37" cy="0" r="10"/><circle cx="26.2" cy="26.2" r="10"/><circle cx="0" cy="37" r="10"/><circle cx="-26.2" cy="26.2" r="10"/><circle cx="-37" cy="0" r="10"/><circle cx="-26.2" cy="-26.2" r="10"/>
+</g>
+</svg>

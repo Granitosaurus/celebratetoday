@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rind" gradientUnits="userSpaceOnUse" cx="105" cy="205" r="200">
+<stop offset="0" stop-color="#FF9A2A"/><stop offset=".55" stop-color="#F57C14"/><stop offset="1" stop-color="#D95B0B"/></radialGradient>
+<radialGradient id="seg" gradientUnits="userSpaceOnUse" cx="335" cy="285" r="170">
+<stop offset="0" stop-color="#FFB449"/><stop offset=".6" stop-color="#FF9A2E"/><stop offset="1" stop-color="#F17A16"/></radialGradient>
+<linearGradient id="pith" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF1D8"/><stop offset="1" stop-color="#FFDCA6"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3C9140"/><stop offset="1" stop-color="#24682A"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#FA8519"/><stop offset="1" stop-color="#D4560A"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-fruit"><path fill="url(#rind)" d="M152 152C164 143 178 138 196 141C252 150 286 197 286 254C286 327 229 372 153 372C77 372 20 327 20 254C20 197 54 150 110 141C128 138 141 143 152 152Z"/></g>
+<g id="whole-fruit-shade">
+<path fill="#D95B0B" opacity=".55" d="M278 214C296 301 247 369 153 372C99 373 55 351 36 318C68 342 111 353 157 350C233 345 281 292 278 214Z"/>
+<path fill="#C94F08" opacity=".7" d="M118 147Q138 145 152 153Q166 145 186 147Q172 165 152 165Q132 165 118 147Z"/>
+</g>
+<g id="whole-fruit-pores" fill="#D95B0B" opacity=".6">
+<circle cx="62" cy="270" r="3"/><circle cx="90" cy="303" r="3"/><circle cx="128" cy="322" r="3"/><circle cx="106" cy="267" r="2.5"/><circle cx="160" cy="297" r="3"/><circle cx="196" cy="320" r="3"/><circle cx="189" cy="259" r="2.5"/><circle cx="222" cy="226" r="3"/><circle cx="142" cy="236" r="2.5"/><circle cx="57" cy="311" r="2.5"/><circle cx="219" cy="287" r="2.5"/>
+</g>
+<g id="whole-fruit-highlight">
+<path fill="#FFB04D" d="M47 232C49 199 72 172 109 164C128 161 132 177 117 185C93 196 81 209 72 234C65 252 46 250 47 232Z"/>
+<ellipse fill="#FFE0AE" cx="84" cy="191" rx="22" ry="12" transform="rotate(-38 84 191)"/>
+</g>
+<g id="stem"><path fill="#6B7F3A" d="M142 157C144 148 144 141 142 136Q153 129 165 135C161 142 161 150 163 157Q153 163 142 157Z"/></g>
+<g id="leaves" fill="url(#leaf)">
+<path d="M148 140C131 93 80 68 24 80C43 125 93 153 148 140Z"/>
+<path d="M157 138C166 87 214 55 275 61C263 111 216 144 157 138Z"/>
+</g>
+<g id="leaf-midribs" fill="none" stroke="#8DBE62" stroke-width="7" stroke-linecap="round">
+<path d="M143 137Q98 102 46 87"/>
+<path d="M163 134Q204 91 254 72"/>
+</g>
+<g id="peel-flaps-back" transform="translate(366 478) scale(.9) translate(-372 -488)">
+<path fill="#D95B0B" d="M320 378C288 371 254 379 232 401C224 411 230 418 242 418C258 420 262 442 288 449C312 454 340 442 352 425Z"/>
+<path fill="url(#pith)" d="M320 388C291 383 264 389 245 406C265 408 270 431 292 437C312 441 332 432 341 418Z"/>
+<path fill="#C94F08" d="M410 378C446 368 476 377 496 397C505 407 498 415 486 416C472 420 470 443 442 450C416 456 390 442 378 425Z"/>
+<path fill="url(#pith)" d="M410 388C440 381 466 387 483 403C464 406 461 432 438 438C417 442 399 432 389 418Z"/>
+</g>
+<g id="peeled-segments" transform="translate(366 478) scale(.9) translate(-372 -488)">
+<path fill="#FFE9C7" d="M290 398C254 355 263 278 313 263C321 235 356 231 366 253C379 231 413 236 419 263C469 276 478 355 440 398C411 438 319 438 290 398Z"/>
+<g fill="url(#seg)">
+<path d="M308 275C277 283 265 318 272 352Q279 385 305 406C289 362 290 312 308 275Z"/>
+<path d="M356 260C348 241 328 245 323 265C300 309 300 373 328 418Q340 424 352 424C333 374 334 310 356 260Z"/>
+<path d="M366 270C346 312 345 379 366 425Q377 424 385 421C402 374 397 310 366 270Z"/>
+<path d="M376 260C385 242 405 246 409 264C435 310 432 372 401 418Q408 416 415 413C419 364 408 305 376 260Z"/>
+<path d="M424 275C454 283 468 319 461 353Q454 386 428 406C446 361 444 311 424 275Z"/>
+</g>
+</g>
+<g id="segment-lines" transform="translate(366 478) scale(.9) translate(-372 -488)" fill="none" stroke="#FFE9C7" stroke-width="5" stroke-linecap="round">
+<path d="M314 271C290 315 291 368 315 414"/><path d="M361 263C335 312 335 376 359 426"/><path d="M369 265C409 310 411 374 393 422"/><path d="M418 271C449 315 446 370 422 411"/>
+</g>
+<g id="peel-flaps-front" transform="translate(366 478) scale(.9) translate(-372 -488)">
+<path fill="url(#cup)" d="M282 388C306 410 326 397 344 413C357 402 378 402 391 413C408 397 429 410 450 388C445 420 414 439 366 439C318 439 287 420 282 388Z"/>
+<path fill="#D95B0B" d="M322 421C345 431 390 431 412 420C418 442 437 453 434 467C428 480 402 473 385 483Q370 494 354 485C335 472 309 484 300 471C295 458 317 444 322 421Z"/>
+<path fill="url(#pith)" d="M331 436C351 442 383 442 402 435C407 449 418 457 422 464C408 464 394 464 379 474Q370 480 361 475C345 462 328 468 312 466C318 458 328 449 331 436Z"/>
+</g>
+</svg>

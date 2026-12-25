@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" d="M-7,0 C-9,-22 -10,-34 -12,-44 C-34,-40 -46,-62 -27,-73 C-50,-80 -50,-108 -27,-108 C-43,-128 -30,-149 -11,-140 C-10,-164 14,-166 15,-142 C35,-152 48,-128 29,-111 C52,-108 50,-80 28,-75 C46,-62 34,-40 12,-44 C10,-34 9,-22 7,0 Z"/>
+<path id="rib" d="M-8,4 C-7,-45 -5,-90 -2,-134 Q1,-140 3,-134 C5,-90 7,-45 8,4 Z M-3,-62 L-30,-88 Q-28,-96 -20,-93 L2,-76 Z M2,-88 L24,-117 Q33,-115 30,-106 L5,-72 Z"/>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8DCDB0"/><stop offset="1" stop-color="#5C9C86"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0E4C4"/><stop offset="1" stop-color="#72B89A"/></linearGradient>
+<radialGradient id="low" gradientUnits="userSpaceOnUse" cx="208" cy="300" r="190"><stop offset="0" stop-color="#FFEBA8"/><stop offset=".6" stop-color="#F4D47C"/><stop offset="1" stop-color="#D9AA52"/></radialGradient>
+<radialGradient id="top" gradientUnits="userSpaceOnUse" cx="205" cy="240" r="170"><stop offset="0" stop-color="#E39ACB"/><stop offset=".6" stop-color="#BA62A3"/><stop offset="1" stop-color="#8C437C"/></radialGradient>
+<linearGradient id="nk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0D0AA"/><stop offset="1" stop-color="#C29678"/></linearGradient>
+<clipPath id="body"><path id="bodyshape" d="M256,200 C310,198 374,232 374,300 C374,372 322,434 268,440 Q256,443 244,440 C190,434 138,372 138,300 C138,232 202,198 256,200 Z"/></clipPath>
+</defs>
+<g id="leaves-back" fill="url(#lb)" transform="translate(17.9,0) scale(.93,1)">
+<use xlink:href="#leaf" transform="translate(243,184) rotate(-40)"/>
+<use xlink:href="#leaf" transform="translate(269,184) rotate(40)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)" transform="translate(17.9,0) scale(.93,1)">
+<use xlink:href="#leaf" transform="translate(248,182) rotate(-12)"/>
+<use xlink:href="#leaf" transform="translate(265,182) rotate(15) scale(.95)"/>
+</g>
+<g id="leaf-veins" fill="#EEF6D2" transform="translate(17.9,0) scale(.93,1)">
+<use xlink:href="#rib" transform="translate(243,184) rotate(-40)"/>
+<use xlink:href="#rib" transform="translate(269,184) rotate(40)"/>
+<use xlink:href="#rib" transform="translate(248,182) rotate(-12)"/>
+<use xlink:href="#rib" transform="translate(265,182) rotate(15) scale(.95)"/>
+</g>
+<g id="taproot">
+<path d="M241,428 Q256,424 271,428 C268,450 258,466 263,492 C248,474 245,452 241,428 Z" fill="#D3A552"/>
+</g>
+<g id="rootlets" fill="none" stroke="#B98B45" stroke-width="12" stroke-linecap="round">
+<path d="M248,448 Q232,462 214,464"/>
+<path d="M258,458 Q274,472 294,472"/>
+<path d="M212,424 Q200,442 182,444"/>
+</g>
+<g id="root-body"><use xlink:href="#bodyshape" fill="url(#low)"/></g>
+<g id="root-top-purple" clip-path="url(#body)">
+<path d="M120,180 H392 V300 C370,292 362,320 340,312 C322,306 316,336 294,324 C276,314 264,338 244,328 C224,316 214,340 192,320 C172,306 162,326 120,304 Z" fill="url(#top)"/>
+<path d="M138,310 C165,330 180,318 194,329 C214,348 228,326 244,336 C266,348 278,324 294,333 C318,346 324,315 342,321 C354,324 364,308 376,308" fill="none" stroke="#B77A80" stroke-width="10" opacity=".45"/>
+</g>
+<g id="root-shadow" clip-path="url(#body)">
+<path d="M352,230 C384,300 360,390 270,424 C230,436 190,420 166,394 C190,434 222,446 256,446 C330,446 390,380 390,300 C390,265 374,245 352,230 Z" fill="#7C4A38" opacity=".3"/>
+</g>
+<g id="neck" transform="translate(33.3,0) scale(.87,1)">
+<path d="M219,172 Q256,162 293,172 Q301,178 294,184 Q302,190 295,196 Q300,204 303,214 Q256,230 209,214 Q212,204 217,196 Q210,190 218,184 Q211,178 219,172 Z" fill="url(#nk)"/>
+</g>
+<g id="neck-ridges" fill="none" stroke="#6E4A40" stroke-width="7" stroke-linecap="round" transform="translate(33.3,0) scale(.87,1)">
+<path d="M220,184 Q256,193 292,184"/>
+<path d="M219,197 Q256,207 293,197"/>
+<path d="M214,211 Q256,224 298,211"/>
+</g>
+<g id="skin-scars" fill="none" stroke-width="10" stroke-linecap="round">
+<path d="M158,283 Q178,296 204,296" stroke="#66305A"/>
+<path d="M298,238 Q322,242 344,232" stroke="#66305A"/>
+<path d="M272,390 Q302,394 330,378" stroke="#A87A38"/>
+</g>
+<g id="highlight">
+<ellipse cx="200" cy="240" rx="31" ry="16" transform="rotate(-35 200 240)" fill="#F3C9E4" opacity=".45"/>
+<ellipse cx="174" cy="343" rx="11" ry="21" transform="rotate(-22 174 343)" fill="#FFF8D8" opacity=".7"/>
+</g>
+</svg>

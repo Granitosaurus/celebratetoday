@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="b" gradientUnits="userSpaceOnUse" cx="185" cy="230" r="270"><stop offset="0" stop-color="#FFB460"/><stop offset=".6" stop-color="#FB953A"/><stop offset="1" stop-color="#EE802E"/></radialGradient>
+<radialGradient id="s" gradientUnits="userSpaceOnUse" cx="200" cy="240" r="265"><stop offset=".74" stop-color="#C25A1A" stop-opacity="0"/><stop offset="1" stop-color="#C25A1A"/></radialGradient>
+<radialGradient id="h"><stop offset="0" stop-color="#FFE0B8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE0B8" stop-opacity="0"/></radialGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#48506C"/><stop offset=".65" stop-color="#2B3042"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFCD4A"/><stop offset="1" stop-color="#E29C14"/></linearGradient>
+<clipPath id="k"><circle cx="256" cy="282" r="190"/></clipPath>
+</defs>
+<g id="ground-shadow"><ellipse cx="256" cy="474" rx="150" ry="16" fill="#D5D8E0"/></g>
+<g id="ball"><circle cx="256" cy="282" r="190" fill="url(#b)"/></g>
+<g id="ball-shade"><circle cx="256" cy="282" r="190" fill="url(#s)"/></g>
+<g id="ball-seams" clip-path="url(#k)" fill="none" stroke="#3A2418" stroke-width="16" stroke-linecap="round">
+<path d="M256 180V480"/>
+<path d="M60 312Q256 328 452 312"/>
+<path d="M116 144C204 220 204 356 116 430"/>
+<path d="M396 144C308 220 308 356 396 430"/>
+</g>
+<g id="ball-highlight"><ellipse cx="135" cy="248" rx="46" ry="62" fill="url(#h)" transform="rotate(35 135 248)"/></g>
+<g id="cap-band"><path d="M142 120H370V176Q326 204 256 204T142 176Z" fill="#1C2030"/></g>
+<g id="cap-board">
+<path d="M36 100V112Q36 116 44 119L244 186Q256 190 268 186L468 119Q476 116 476 112V100Z" fill="#7C86A8"/>
+<path d="M244 28Q256 24 268 28L468 94Q484 100 468 106L268 172Q256 176 244 172L44 106Q28 100 44 94Z" fill="url(#c)"/>
+</g>
+<g id="cap-button"><ellipse cx="256" cy="98" rx="27" ry="17" fill="url(#g)"/></g>
+<g id="tassel-cord">
+<path d="M256 100Q370 96 456 101Q468 104 468 120V212" fill="none" stroke="url(#g)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="tassel-fringe">
+<path d="M455 214H481L494 284Q495 292 488 290L481 286L475 294L468 287L461 294L455 286L448 290Q441 292 442 284Z" fill="url(#g)"/>
+<rect x="450" y="200" width="36" height="24" rx="9" fill="#D98E0C"/>
+</g>
+</svg>

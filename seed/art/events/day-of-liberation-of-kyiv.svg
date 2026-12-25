@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F4EFE4"/><stop offset=".55" stop-color="#DDD4C0"/><stop offset="1" stop-color="#B5AA92"/></linearGradient>
+<linearGradient id="col" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#E3DBC9"/></linearGradient>
+<linearGradient id="corn" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E4DCCA"/><stop offset="1" stop-color="#A39880"/></linearGradient>
+<radialGradient id="gold" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#FFE48A"/><stop offset=".6" stop-color="#EDBA38"/><stop offset="1" stop-color="#C08A18"/></radialGradient>
+<radialGradient id="p1" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FA5A4E"/><stop offset="1" stop-color="#D3222A"/></radialGradient>
+<radialGradient id="p2" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#E53A36"/><stop offset="1" stop-color="#A9121D"/></radialGradient>
+</defs>
+<g id="tower-tier-1">
+<path d="M125 370H267V492H125Z" fill="url(#wall)"/>
+<path d="M125 402H267V408H125ZM125 434H267V440H125Z" fill="#B3A88F"/>
+<path d="M121 470H271V492H121Z" fill="url(#corn)"/>
+</g>
+<g id="tower-tier-2"><path d="M136 284H256V360H136Z" fill="#A99E87"/></g>
+<g id="tower-tier-3"><path d="M147 212H245V275H147Z" fill="#A99E87"/></g>
+<g id="tower-tier-4"><path d="M157 144H235V203H157Z" fill="#A99E87"/></g>
+<g id="cornices" fill="url(#corn)">
+<rect x="117" y="356" width="158" height="18" rx="4"/>
+<rect x="128" y="271" width="136" height="16" rx="4"/>
+<rect x="139" y="199" width="114" height="16" rx="4"/>
+<rect x="148" y="133" width="96" height="15" rx="4"/>
+<path d="M125 374H267V379H125ZM136 287H256V292H136ZM147 215H245V220H147ZM157 148H235V152H157Z" fill="#8F846D"/>
+</g>
+<g id="columns" fill="url(#col)">
+<path d="M137 290H149V356H137ZM157 290H169V356H157ZM223 290H235V356H223ZM243 290H255V356H243Z"/>
+<path d="M148 218H158V271H148ZM164 218H174V271H164ZM218 218H228V271H218ZM234 218H244V271H234Z"/>
+<path d="M157 150H167V199H157ZM171 150H180V199H171ZM212 150H221V199H212ZM225 150H235V199H225Z"/>
+</g>
+<g id="arched-openings" fill="#5B6475">
+<path d="M178 356V312C178 288 214 288 214 312V356Z"/>
+<path d="M181 271V237C181 217 211 217 211 237V271Z"/>
+<path d="M183 199V170C183 153 209 153 209 170V199Z"/>
+<path d="M177 470V418C177 393 215 393 215 418V470Z"/>
+</g>
+<g id="dome">
+<path d="M155 135C151 110 165 98 180 92C187 89 190 86 191 82H201C202 86 205 89 212 92C227 98 241 110 237 135Z" fill="url(#gold)"/>
+</g>
+<g id="lantern-cross">
+<rect x="184" y="64" width="24" height="24" fill="url(#gold)"/>
+<rect x="192" y="69" width="8" height="17" rx="4" fill="#8A600D"/>
+<path d="M180 66C181 52 190 52 196 45C202 52 211 52 212 66Z" fill="url(#gold)"/>
+<path d="M190 20H202V30H214V41H202V52H190V41H178V30H190Z" fill="#C99420"/>
+</g>
+<g id="poppy-stem">
+<path d="M298 452C332 458 346 474 350 492" fill="none" stroke="#4C7A3D" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g id="poppy-leaf">
+<path d="M341 472C356 440 387 449 423 424C420 447 424 455 407 464C404 488 375 490 345 484Z" fill="#4C7A3D"/>
+<path d="M347 477Q377 470 406 444" fill="none" stroke="#86B062" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="poppy-petals">
+<!-- side petals behind, top and bottom in front -->
+<path d="M278 425C250 377 207 387 210 426C207 466 250 480 278 431Z" fill="url(#p2)"/>
+<path d="M286 425C314 377 357 387 354 426C357 466 314 480 286 431Z" fill="url(#p2)"/>
+<path d="M282 430C224 404 228 361 262 364C273 357 293 357 304 364C338 361 340 404 282 430Z" fill="url(#p1)" stroke="#F4665A" stroke-width="3"/>
+<path d="M282 424C340 446 339 490 303 488C292 496 272 496 261 488C225 490 224 446 282 424Z" fill="url(#p1)" stroke="#F4665A" stroke-width="3"/>
+</g>
+<g id="poppy-centre">
+<circle cx="282" cy="427" r="19" fill="#231F20"/>
+<circle cx="276" cy="421" r="6" fill="#5A5254"/>
+</g>
+</svg>

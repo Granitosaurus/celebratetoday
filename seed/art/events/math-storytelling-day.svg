@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6C8FE6"/><stop offset="1" stop-color="#426AC4"/></linearGradient>
+  <linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF9EA"/><stop offset=".65" stop-color="#FFF6E0"/><stop offset="1" stop-color="#D6C08C"/></linearGradient>
+  <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6C08C"/><stop offset=".35" stop-color="#FFF6E0"/><stop offset="1" stop-color="#F6EACB"/></linearGradient>
+  <radialGradient id="sph" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#A0F4DE"/><stop offset=".55" stop-color="#4FD0B4"/><stop offset="1" stop-color="#2A9C86"/></radialGradient>
+  <linearGradient id="con" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD55E"/><stop offset=".45" stop-color="#F5B82E"/><stop offset="1" stop-color="#D89514"/></linearGradient>
+</defs>
+<g id="book-cover" transform="translate(256 0) scale(.94 1) translate(-256 0)">
+  <path fill="url(#cov)" d="M24 299 Q24 281 44 278 C120 262 205 266 256 298 C307 266 392 262 468 278 Q488 281 488 299 L492 448 Q492 468 472 468 C390 458 320 464 282 486 Q256 496 230 486 C192 464 122 458 40 468 Q20 468 20 448 Z"/>
+</g>
+<g id="page-stack" transform="translate(256 0) scale(.94 1) translate(-256 0)">
+  <path fill="#DCC9A0" d="M46 290 C120 272 210 280 256 314 C302 280 392 272 466 290 L468 446 C390 436 310 442 256 472 C202 442 122 436 44 446 Z"/>
+</g>
+<g id="page-left" transform="translate(256 0) scale(.94 1) translate(-256 0)">
+  <path fill="url(#pl)" d="M48 288 C125 268 212 278 256 314 L256 456 C210 424 125 418 46 430 Z"/>
+  <g fill="none" stroke="#DCC9A0" stroke-width="18" stroke-linecap="round">
+    <path d="M82 332 C128 324 178 328 218 346"/>
+    <path d="M82 378 C128 370 178 374 218 392"/>
+  </g>
+</g>
+<g id="page-right" transform="translate(256 0) scale(.94 1) translate(-256 0)">
+  <path fill="url(#pr)" d="M464 288 C387 268 300 278 256 314 L256 456 C302 424 387 418 466 430 Z"/>
+  <g fill="none" stroke="#DCC9A0" stroke-width="18" stroke-linecap="round">
+    <path d="M430 332 C384 324 334 328 294 346"/>
+    <path d="M430 378 C384 370 334 374 294 392"/>
+  </g>
+</g>
+<g id="page-gutter" transform="translate(256 0) scale(.94 1) translate(-256 0)">
+  <path fill="#BFA772" d="M256 312 Q261 340 262 380 L259 455 L256 458 L253 455 L250 380 Q251 340 256 312 Z"/>
+</g>
+<g id="sphere">
+  <circle cx="412" cy="180" r="61" fill="url(#sph)"/>
+  <ellipse cx="391" cy="158" rx="18" ry="14" transform="rotate(-35 391 158)" fill="#F0FFFA"/>
+</g>
+<g id="cube">
+  <path fill="#FFAC90" d="M39 147 L95 118 L161 137 L105 168 Z"/>
+  <path fill="#F76C4F" d="M39 147 L105 168 L105 245 L39 220 Z"/>
+  <path fill="#C23C2C" d="M105 168 L161 137 L161 213 L105 245 Z"/>
+</g>
+<g id="cone">
+  <path fill="url(#con)" d="M256 34 Q261 34 264 41 L319 146 C319 163 291 172 256 172 C221 172 193 163 193 146 L248 41 Q251 34 256 34 Z"/>
+</g>
+</svg>

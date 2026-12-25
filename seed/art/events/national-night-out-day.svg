@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFE9A3"/><stop offset=".65" stop-color="#FFE9A3"/><stop offset="1" stop-color="#FFE9A3" stop-opacity=".35"/></radialGradient>
+<linearGradient id="wa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3C0EE"/><stop offset="1" stop-color="#668AC6"/></linearGradient>
+<linearGradient id="ro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C66AC"/><stop offset="1" stop-color="#2C3D6C"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5062"/><stop offset=".6" stop-color="#2B2F3A"/></linearGradient>
+<linearGradient id="ya" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE17A"/><stop offset="1" stop-color="#FFC93A"/></linearGradient>
+<radialGradient id="bu"><stop offset=".55" stop-color="#FFF6D0"/><stop offset="1" stop-color="#FFF6D0" stop-opacity=".85"/></radialGradient>
+</defs>
+<g id="glow"><circle cx="180" cy="232" r="160" fill="url(#gl)"/></g>
+<!-- house: total 180..492 = 312 tall; roof half -->
+<g id="house-walls"><path d="M296 320H470V480Q470 492 458 492H308Q296 492 296 480Z" fill="url(#wa)"/></g>
+<g id="house-roof"><path d="M372 174Q383 162 394 174L487 320Q495 338 477 338H289Q271 338 279 320Z" fill="url(#ro)"/></g>
+<g id="house-window"><rect x="314" y="366" width="58" height="58" rx="8" fill="#FFB83D"/></g>
+<g id="house-door"><path d="M394 492V394Q394 368 424 368Q454 368 454 394V492Z" fill="#FFB83D"/><circle cx="438" cy="434" r="7" fill="#27365F"/></g>
+<g id="bracket" fill="none" stroke="url(#fr)" stroke-width="22" stroke-linecap="round">
+<rect x="20" y="42" width="30" height="116" rx="13" fill="#2B2F3A" stroke="none"/><path d="M40 82C64 22 180 18 180 80" stroke="#2B2F3A"/>
+</g>
+<!-- glass: top width 172, height 240, bottom 120 -->
+<g id="lantern-glass"><path d="M94 188H266L240 428H120Z" fill="url(#ya)"/></g>
+<g id="bulb"><path d="M180 262C206 262 220 281 220 302C220 322 201 333 199 350H161C159 333 140 322 140 302C140 281 154 262 180 262Z" fill="url(#bu)"/><rect x="162" y="350" width="36" height="24" rx="5" fill="#8A6A2A"/></g>
+<g id="lantern-bars" stroke="#2B2F3A" stroke-linecap="butt" fill="none">
+<path d="M94 188L120 428M266 188L240 428" stroke-width="18" stroke-linecap="round"/>
+<path d="M131 188L146 428M229 188L214 428" stroke-width="15"/>
+</g>
+<g id="lantern-base" fill="url(#fr)"><path d="M108 418H252Q260 418 258 430L252 444Q250 450 242 450H118Q110 450 108 444L102 430Q100 418 108 418Z"/><path d="M146 446H214Q208 476 180 478Q152 476 146 446Z"/><circle cx="180" cy="483" r="12"/></g>
+<!-- cap: width 224, height 80 + -->
+<g id="lantern-cap"><path d="M180 114C208 146 244 162 288 176Q298 182 292 192Q288 198 278 198H82Q72 198 68 192Q62 182 72 176C116 162 152 146 180 114Z" fill="url(#fr)"/></g>
+<g id="finial" fill="url(#fr)"><rect x="169" y="96" width="22" height="30"/><circle cx="180" cy="92" r="20"/></g>
+</svg>

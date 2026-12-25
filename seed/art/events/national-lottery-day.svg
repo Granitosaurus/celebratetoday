@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#EE626A"/><stop offset="0.5" stop-color="#D63642"/><stop offset="1" stop-color="#B42533"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#CBD8E6"/><stop offset="1" stop-color="#8EA2B9"/></linearGradient>
+<radialGradient id="gl" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#EEF9FE"/><stop offset="0.6" stop-color="#D6EEF8"/><stop offset="1" stop-color="#B4D9EC"/></radialGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96AAC0"/><stop offset="1" stop-color="#566A82"/></linearGradient>
+<radialGradient id="r" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFB0B4"/><stop offset="0.45" stop-color="#F2656F"/><stop offset="1" stop-color="#D03E4C"/></radialGradient>
+<radialGradient id="b" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#A6D4FF"/><stop offset="0.45" stop-color="#4A9BEA"/><stop offset="1" stop-color="#2C74C0"/></radialGradient>
+<radialGradient id="g" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#B4F2CC"/><stop offset="0.45" stop-color="#52C585"/><stop offset="1" stop-color="#34975F"/></radialGradient>
+<radialGradient id="au" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFF0A8"/><stop offset="0.45" stop-color="#F7B92E"/><stop offset="1" stop-color="#D88A0C"/></radialGradient>
+<clipPath id="lip"><path d="M150 300H362V448H336Q256 484 176 448H150Z"/></clipPath>
+</defs>
+<g id="base"><path d="M178 320H334Q346 320 350 332L376 410Q380 428 362 428H150Q132 428 136 410L162 332Q166 320 178 320Z" fill="url(#bg)"/></g>
+<g id="tray" transform="translate(0 -10)">
+<ellipse cx="256" cy="448" rx="92" ry="18" fill="#6E829A"/>
+<path d="M164 448Q256 488 348 448Q348 492 310 492H202Q164 492 164 448Z" fill="url(#tg)"/>
+</g>
+<g id="drum-back"><circle cx="256" cy="182" r="156" fill="url(#gl)"/></g>
+<g id="balls-pile">
+<circle cx="170" cy="255" r="31" fill="url(#b)"/>
+<circle cx="342" cy="255" r="31" fill="url(#b)"/>
+<circle cx="224" cy="288" r="31" fill="url(#r)"/>
+<circle cx="288" cy="288" r="31" fill="url(#g)"/>
+<circle cx="202" cy="235" r="31" fill="url(#g)"/>
+<circle cx="256" cy="239" r="31" fill="url(#b)"/>
+<circle cx="310" cy="235" r="31" fill="url(#r)"/>
+</g>
+<g id="balls-floating">
+<g fill="none" stroke="#6F9CBC" stroke-width="12" stroke-linecap="round">
+<path d="M150 166Q146 132 164 110"/>
+<path d="M362 92Q374 120 362 148"/>
+</g>
+<circle cx="200" cy="140" r="31" fill="url(#r)"/>
+<circle cx="312" cy="112" r="31" fill="url(#b)"/>
+</g>
+<g id="drum-glass"><circle cx="256" cy="182" r="150" fill="#D6EEF8" opacity="0.12"/></g>
+<g id="drum-rim"><circle cx="256" cy="182" r="152" fill="none" stroke="url(#rm)" stroke-width="20"/></g>
+<g id="glass-highlight"><path d="M132 176Q138 90 222 58" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity="0.9"/></g>
+<g id="winning-ball" transform="translate(0 -10)"><g clip-path="url(#lip)">
+<circle cx="256" cy="429" r="39" fill="url(#au)"/>
+<ellipse cx="242" cy="414" rx="13" ry="9" transform="rotate(-35 242 414)" fill="#FFF8D0"/>
+</g></g>
+</svg>

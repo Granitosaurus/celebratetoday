@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B275"/><stop offset=".5" stop-color="#D2985A"/><stop offset="1" stop-color="#BC7D40"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40525A"/><stop offset="1" stop-color="#2B383F"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF5"/><stop offset="1" stop-color="#E9E4D6"/></linearGradient>
+</defs>
+<!-- slate: 360 x 450, bar 36, surface 288 x 378 -->
+<g id="slate-shadow" transform="rotate(8 244 256)">
+<rect x="64" y="39" width="360" height="450" rx="38" fill="#8F5A2B"/>
+</g>
+<g id="wood-frame" transform="rotate(8 244 256)">
+<rect x="64" y="31" width="360" height="448" rx="36" fill="url(#w)"/>
+</g>
+<g id="frame-joints" transform="rotate(8 244 256)" stroke="#8F5A2B" stroke-width="12" stroke-linecap="round">
+<path d="M76 43L102 69M412 43L386 69M76 467L102 441M412 467L386 441"/>
+</g>
+<g id="slate-surface" transform="rotate(8 244 256)">
+<rect x="100" y="67" width="288" height="376" rx="8" fill="#8F5A2B"/>
+<rect x="104" y="73" width="284" height="370" rx="6" fill="url(#s)"/>
+</g>
+<g id="chalk-smudge" transform="rotate(8 244 256)" fill="#52646C">
+<path d="M136 400C150 372 200 364 236 356C270 348 300 356 288 372C276 388 240 388 212 398C180 410 128 418 136 400Z" opacity=".55"/>
+</g>
+<!-- dots d=32, pitch 62: span 218 of 288 -->
+<g id="dots-row-top" transform="rotate(8 244 256)" fill="#F7F4EA">
+<circle cx="150" cy="137" r="18"/><circle cx="214" cy="137" r="18"/><circle cx="278" cy="137" r="18"/><circle cx="342" cy="137" r="18"/>
+</g>
+<g id="dots-row-middle" transform="rotate(8 244 256)" fill="#F7F4EA">
+<circle cx="150" cy="206" r="18"/><circle cx="214" cy="206" r="18"/><circle cx="278" cy="206" r="18"/>
+</g>
+<g id="dots-row-bottom" transform="rotate(8 244 256)" fill="#F7F4EA">
+<circle cx="150" cy="275" r="18"/>
+</g>
+<!-- chalk 150 x 34 -->
+<g id="chalk-shadow" transform="translate(394 394) rotate(-38)">
+<rect x="-77" y="-6" width="164" height="36" rx="12" fill="#5E3815" opacity=".65"/>
+</g>
+<g id="chalk-stick" transform="translate(394 394) rotate(-38)">
+<rect x="-80" y="-18" width="160" height="36" rx="11" fill="url(#c)"/>
+</g>
+<g id="chalk-shading" transform="translate(394 394) rotate(-38)" fill="#D5CFBF">
+<path d="M-79 5H79Q76 18 69 18H-69Q-78 17 -79 5Z"/>
+<ellipse cx="71" cy="0" rx="9" ry="17"/>
+</g>
+</svg>

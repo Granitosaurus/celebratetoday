@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8EFD8"/><stop offset="1" stop-color="#E6D2A4"/></linearGradient>
+<linearGradient id="lo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D9B2"/><stop offset="1" stop-color="#CDB583"/></linearGradient>
+<linearGradient id="sd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4E2B4"/><stop offset="1" stop-color="#E3CB98"/></linearGradient>
+<linearGradient id="wd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A06C37"/><stop offset="1" stop-color="#724721"/></linearGradient>
+</defs>
+<g transform="translate(0,-22)">
+<g id="sand"><path fill="url(#sd)" d="M20 446C60 420 130 414 210 420C300 427 350 405 420 413C455 417 485 431 492 446C470 462 390 464 256 464C110 464 40 462 20 446Z"/></g>
+<g id="ground-shadow"><ellipse cx="240" cy="436" rx="160" ry="11" fill="#A98C55" opacity=".6"/></g>
+<g id="rudders" fill="#D9C394" stroke="#8F7442" stroke-width="7" stroke-linejoin="round">
+<path d="M316 126L339 114V203L316 215Z"/><path d="M356 134L379 122V211L356 223Z"/>
+</g>
+<g id="tail-frame" stroke="#8F5F30" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M270 185L318 136M300 215L318 195M398 208L377 140M380 240L377 200M338 140L357 148M338 190L357 198"/>
+</g>
+<g id="propellers" fill="#9A6633">
+<g transform="translate(190 186) rotate(16)"><path d="M-5 0C-7-20-17-35-14-54C-10-72 12-71 14-52C16-32 6-18 5 0C7 20 17 35 14 54C10 72-12 71-14 52C-16 32-6 18-5 0Z"/><path fill="none" stroke="#D3A56C" stroke-width="7" stroke-linecap="round" d="M-4-56C-7-44 0-32 0-20M4 56C7 44 0 32 0 20"/></g>
+<g transform="translate(424 227) rotate(16)"><path d="M-5 0C-7-20-17-35-14-54C-10-72 12-71 14-52C16-32 6-18 5 0C7 20 17 35 14 54C10 72-12 71-14 52C-16 32-6 18-5 0Z"/><path fill="none" stroke="#D3A56C" stroke-width="7" stroke-linecap="round" d="M-4-56C-7-44 0-32 0-20M4 56C7 44 0 32 0 20"/></g>
+</g>
+<g id="lower-wing">
+<path id="lw" fill="#96794A" transform="translate(0,12)" d="M73 222L478 302Q499 307 488 316L468 326Q456 333 439 329L34 249Q13 244 24 235L44 225Q56 219 73 222Z"/>
+<path fill="url(#lo)" d="M73 222L478 302Q499 307 488 316L468 326Q456 333 439 329L34 249Q13 244 24 235L44 225Q56 219 73 222Z"/>
+<path stroke="#BFA674" stroke-width="5" d="M116 232L82 252M180 244L146 265M372 282L338 303M434 294L400 315"/>
+</g>
+<g id="engine">
+<path fill="#4A4A4D" d="M259 252L298 260Q305 262 305 268V288L266 281Q259 279 259 273Z"/>
+<path stroke="#6D6D73" stroke-width="7" stroke-linecap="round" d="M269 251V262M281 253V264M293 256V267"/>
+</g>
+<g id="rear-struts" stroke="#8F6134" stroke-width="8">
+<path d="M76 145V226M330 195V276M478 224V305"/>
+</g>
+<g id="skids" fill="none" stroke="url(#wd)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="#8F5F30" d="M236 288L128 351Q108 362 97 342M286 308L177 372Q156 384 144 364"/>
+<path stroke="#8F5F30" d="M213 281L204 307M269 299L261 323"/>
+</g>
+<g id="bracing-wires" stroke="#66666B" stroke-width="4.5" fill="none">
+<path d="M35 169L93 260M35 248L93 181M93 181L151 271M93 260L151 192M209 204L265 294M209 283L265 215M265 215L322 305M265 294L322 227M322 227L380 317M322 305L380 238"/>
+</g>
+<g id="front-struts" stroke="#BC8A52" stroke-width="12" stroke-linecap="round">
+<path d="M35 171V248M93 182V260M151 193V271M209 204V283M265 215V294M322 227V305M380 238V317M436 249V328"/>
+</g>
+<g id="upper-wing">
+<path fill="#A58854" transform="translate(0,12)" d="M73 141L478 221Q499 226 488 235L468 245Q456 252 439 248L34 168Q13 163 24 154L44 144Q56 138 73 141Z"/>
+<path fill="url(#up)" d="M73 141L478 221Q499 226 488 235L468 245Q456 252 439 248L34 168Q13 163 24 154L44 144Q56 138 73 141Z"/>
+<path stroke="#CDBB94" stroke-width="5" d="M116 151L82 171M180 163L146 184M244 176L210 197M308 189L274 209M372 201L338 222M434 213L400 234"/>
+</g>
+<g id="elevator-frame" stroke="#8F5F30" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M181 289L120 316M237 300L194 334M181 289L130 358M237 300L204 370M78 301V343M150 315V357M222 329V371"/>
+</g>
+<g id="front-elevator">
+<g id="el1">
+<path fill="#96794A" stroke="#96794A" stroke-width="6" stroke-linejoin="round" d="M91 341L229 368Q241 371 233 376L220 383Q213 387 204 385L71 359Q59 356 67 351L79 344Q84 340 91 341Z"/>
+<path fill="url(#lo)" d="M91 336L229 363Q241 366 233 371L220 378Q213 382 204 380L71 354Q59 351 67 346L79 339Q84 335 91 336Z"/>
+</g>
+<path stroke="#8F5F30" stroke-width="9" d="M78 305V346M150 320V361M222 334V375"/>
+<path fill="#96794A" stroke="#96794A" stroke-width="6" stroke-linejoin="round" d="M91 298L229 325Q241 328 233 333L220 340Q213 344 204 342L71 316Q59 313 67 308L79 301Q84 297 91 298Z"/>
+<path fill="url(#up)" d="M91 293L229 320Q241 323 233 328L220 335Q213 339 204 337L71 311Q59 308 67 303L79 296Q84 292 91 293Z"/>
+</g>
+</g>
+</svg>

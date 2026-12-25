@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="r" cx="0.32" cy="0.28" r="0.85"><stop offset="0" stop-color="#FF958A"/><stop offset="0.5" stop-color="#F0525C"/><stop offset="1" stop-color="#D83A4A"/></radialGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#F58A66"/><stop offset="1" stop-color="#CC4C34"/></linearGradient>
+<radialGradient id="s" cx="0.35" cy="0.4" r="0.8"><stop offset="0" stop-color="#FF5C7E"/><stop offset="1" stop-color="#D81E48"/></radialGradient>
+<path id="t" d="M0,-24C6,-18 20,-7 20,5C20,17 11,23 0,23C-11,23 -20,17 -20,5C-20,-7 -6,-18 0,-24Z"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="crown-back"><path d="M204,112L208,38Q232,56 240,100ZM256,100Q264,56 288,38L292,112Z" fill="#8F1D2E"/></g>
+<g id="fruit-body"><path d="M248,96C300,93 368,106 408,148C440,184 450,232 448,286C446,350 420,414 372,448C336,472 292,478 248,478C204,478 160,472 124,448C76,415 48,350 48,286C47,232 58,184 90,148C130,106 196,93 248,96Z" fill="url(#r)"/></g>
+<g id="body-shadow"><path d="M408,148C440,184 450,232 448,286C446,350 420,414 372,448C336,472 292,478 248,478C204,478 160,472 124,448C180,462 300,460 356,424C410,388 430,320 428,256C427,210 420,174 408,148Z" fill="#A82438" opacity="0.9"/></g>
+<g id="body-highlight"><path d="M88,246C88,190 122,142 182,128C196,126 200,142 186,150C142,170 118,204 110,250C106,272 88,268 88,246Z" fill="#FFB4A4" opacity="0.9"/></g>
+<g id="crown-front"><path d="M198,108C198,86 194,62 181,32C200,40 214,54 223,68C232,54 240,38 248,22C256,38 264,54 273,68C282,54 296,40 315,32C302,62 298,86 298,108C272,124 224,124 198,108Z" fill="url(#c)"/></g>
+<g id="opening-pith"><path d="M194,198C240,174 342,172 400,202C411,264 374,362 300,424C236,374 190,292 194,198Z" fill="#F6E3B8" stroke="#8F1D2E" stroke-width="7" stroke-linejoin="round"/></g>
+<g id="seed-bed"><path d="M212,211C254,192 334,190 384,213C390,266 360,346 300,401C248,356 210,288 212,211Z" fill="#6A0822"/></g>
+<g id="seeds" fill="url(#s)">
+<use href="#t" transform="translate(235 231) rotate(-20)"/>
+<use href="#t" transform="translate(273 228) rotate(8)"/>
+<use href="#t" transform="translate(240 275) rotate(-28)"/>
+<use href="#t" transform="translate(274 272) rotate(14) scale(.95)"/>
+<use href="#t" transform="translate(262 317) rotate(-18)"/>
+<use href="#t" transform="translate(280 356) rotate(-30) scale(.82)"/>
+<use href="#t" transform="translate(324 228) rotate(-8)"/>
+<use href="#t" transform="translate(362 231) rotate(20)"/>
+<use href="#t" transform="translate(323 272) rotate(-14) scale(.95)"/>
+<use href="#t" transform="translate(358 275) rotate(28)"/>
+<use href="#t" transform="translate(337 317) rotate(18)"/>
+<use href="#t" transform="translate(319 356) rotate(30) scale(.82)"/>
+<use href="#t" transform="translate(300 383) scale(.55)"/>
+</g>
+<g id="membranes" fill="none" stroke="#F6E3B8" stroke-width="13" stroke-linecap="round"><path d="M299,200C310,250 290,310 300,360"/></g>
+<g id="seed-glints" fill="#FFC0CA">
+<circle cx="229" cy="230" r="8.5"/><circle cx="267" cy="226" r="8.5"/><circle cx="233" cy="273" r="8.5"/><circle cx="268" cy="269" r="8"/><circle cx="255" cy="315" r="8.5"/><circle cx="274" cy="354" r="7"/>
+<circle cx="318" cy="226" r="8.5"/><circle cx="356" cy="229" r="8.5"/><circle cx="318" cy="269" r="8"/><circle cx="352" cy="273" r="8.5"/><circle cx="331" cy="315" r="8.5"/><circle cx="314" cy="354" r="7"/><circle cx="297" cy="382" r="4.5"/>
+</g>
+<g id="loose-seeds">
+<g fill="url(#s)">
+<use href="#t" transform="translate(64 462) rotate(-55)"/>
+<use href="#t" transform="translate(429 466) rotate(50)"/>
+<use href="#t" transform="translate(474 454) rotate(-25)"/>
+</g>
+<g fill="#FFC0CA"><circle cx="61" cy="465" r="8"/><circle cx="423" cy="466" r="8"/><circle cx="469" cy="458" r="8"/></g>
+</g>
+</svg>

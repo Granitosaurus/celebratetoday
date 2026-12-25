@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bark" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F2B874"/><stop offset=".55" stop-color="#DC9854"/><stop offset="1" stop-color="#B97740"/>
+ </linearGradient>
+ <linearGradient id="cut" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FFF0D2"/><stop offset="1" stop-color="#F6D09A"/>
+ </linearGradient>
+ <linearGradient id="fo" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FF8A1F"/><stop offset="1" stop-color="#F0581A"/>
+ </linearGradient>
+ <linearGradient id="fi" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFE36A"/><stop offset="1" stop-color="#FFD04A"/>
+ </linearGradient>
+ <radialGradient id="berry" cx=".35" cy=".3" r=".75">
+  <stop offset="0" stop-color="#FF8A78"/><stop offset=".5" stop-color="#F5333A"/><stop offset="1" stop-color="#D0282E"/>
+ </radialGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#8BE88F"/><stop offset="1" stop-color="#45BC62"/>
+ </linearGradient>
+</defs>
+
+<g id="flame-outer">
+ <path fill="url(#fo)" d="M130 304
+ C100 270 98 224 126 180 C130 208 142 222 160 228
+ C150 170 180 130 232 92 C248 70 254 46 250 22
+ C300 56 326 100 322 150 C320 176 326 192 336 204
+ C356 188 366 164 362 132 C406 176 416 244 380 304 Z"/>
+</g>
+<g id="flame-inner">
+ <path fill="url(#fi)" d="M170 308
+ C142 288 138 256 146 232 C158 256 176 262 192 260
+ C184 214 208 180 246 150 C256 134 260 118 258 102
+ C296 134 310 176 298 222 C296 236 300 244 308 250
+ C328 240 340 224 342 202 C368 240 364 284 336 308 Z"/>
+</g>
+
+<g id="log-body">
+ <path fill="url(#bark)" d="M62 282
+ C130 270 190 284 260 278 C320 272 370 276 418 274
+ C451 274 478 316 478 369 C478 422 451 464 418 464
+ C350 462 300 470 230 464 C170 460 120 468 64 458
+ C36 452 22 414 22 370 C22 326 36 288 62 282 Z"/>
+</g>
+<g id="bark-grooves" fill="none" stroke="#452815" stroke-width="14" stroke-linecap="round">
+ <path d="M52 320 C90 312 118 322 150 316"/>
+ <path d="M200 308 C250 316 290 300 344 308"/>
+ <path d="M268 352 C300 346 330 356 366 350"/>
+ <path d="M236 398 C280 408 320 392 358 400"/>
+ <path d="M280 440 C310 436 340 444 376 438"/>
+ <path d="M48 434 C68 440 82 436 96 440"/>
+</g>
+
+<g id="cut-face">
+ <ellipse cx="418" cy="369" rx="52" ry="95" fill="url(#cut)" stroke="#8A5530" stroke-width="12"/>
+</g>
+<g id="growth-rings" fill="none" stroke="#C4854A" stroke-width="12">
+ <ellipse cx="418" cy="369" rx="32" ry="63"/>
+ <ellipse cx="418" cy="369" rx="12" ry="29"/>
+</g>
+
+<g id="evergreen-sprig" transform="translate(154 390) scale(.82) translate(-154 -390)">
+ <g fill="none" stroke="#4DB564" stroke-width="14" stroke-linecap="round">
+  <path d="M140 404 C110 420 80 440 40 444"/>
+  <path d="M110 420 L70 408 M90 432 L54 424 M118 418 L100 458 M86 436 L70 468"/>
+  <path d="M170 410 C190 430 215 446 250 454"/>
+  <path d="M192 428 L184 464 M214 442 L214 472 M200 432 L236 428"/>
+ </g>
+</g>
+
+<g id="holly-leaves" transform="translate(154 390) scale(.82) translate(-154 -390)" fill="url(#leaf)" stroke="#D2F5BC" stroke-width="9" stroke-linejoin="round">
+ <path d="M150 392
+ Q132 378 130 350 Q112 366 94 362 Q92 344 76 330 Q68 352 40 354
+ Q52 372 36 392 Q62 392 66 418 Q84 400 100 408 Q108 420 106 436 Q126 414 150 392 Z"/>
+ <path d="M158 392
+ Q176 372 174 346 Q196 362 212 354 Q216 336 236 324 Q242 350 272 352
+ Q258 372 278 392 Q248 394 246 420 Q228 404 210 414 Q200 424 204 440 Q182 416 158 392 Z"/>
+ <path fill="none" stroke="#D2F5BC" stroke-width="7" stroke-linecap="round" d="M136 388 L68 368 M172 388 L240 368"/>
+</g>
+
+<g id="holly-berries" transform="translate(154 390) scale(.82) translate(-154 -390)" fill="url(#berry)" stroke="#FFE3D6" stroke-width="7">
+ <circle cx="135" cy="382" r="27"/>
+ <circle cx="177" cy="386" r="27"/>
+ <circle cx="154" cy="419" r="27"/>
+</g>
+</svg>

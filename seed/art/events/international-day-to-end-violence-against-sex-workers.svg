@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A70"/><stop offset=".55" stop-color="#F4434D"/><stop offset="1" stop-color="#E22C39"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C51E2F"/><stop offset="1" stop-color="#A31525"/></linearGradient>
+<linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="247" y1="0" x2="265" y2="0"><stop offset="0" stop-color="#9BA1AB"/><stop offset="1" stop-color="#5B6068"/></linearGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="206" y1="420" x2="266" y2="492"><stop offset="0" stop-color="#96603A"/><stop offset="1" stop-color="#6B4028"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6EBD3"/><stop offset=".4" stop-color="#E6CF9E"/><stop offset="1" stop-color="#A88450"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFB52E" stop-opacity=".3"/><stop offset=".55" stop-color="#FFB52E" stop-opacity=".1"/><stop offset="1" stop-color="#FFB52E" stop-opacity="0"/></radialGradient>
+<radialGradient id="hi"><stop offset="0" stop-color="#FFB4B6" stop-opacity=".9"/><stop offset="1" stop-color="#FF6A70" stop-opacity="0"/></radialGradient>
+<radialGradient id="shade"><stop offset="0" stop-color="#4A3A30" stop-opacity=".3"/><stop offset="1" stop-color="#4A3A30" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"><ellipse cx="372" cy="489" rx="42" ry="7" fill="url(#shade)"/></g>
+<g id="candle-glow"><circle cx="372" cy="360" r="62" fill="url(#glow)"/></g>
+<g id="umbrella-tip"><rect x="247" y="20" width="18" height="44" rx="9" fill="url(#metal)"/></g>
+<g id="umbrella-shaft"><rect x="247" y="200" width="18" height="232" fill="url(#metal)"/></g>
+<g id="umbrella-handle"><path d="M256 420V462A20 20 0 0 1 216 462V451" fill="none" stroke="url(#wood)" stroke-width="21" stroke-linecap="round"/></g>
+<g id="canopy-base"><path fill="url(#red)" d="M20 262C24 140 128 46 256 46S488 140 492 262Q447 226 397.6 272Q352 231 303.2 278Q256 232 208.8 278Q160 231 114.4 272Q65 226 20 262Z"/></g>
+<g id="canopy-shaded-panels" fill="url(#dark)">
+<path d="M256 46C180 70 118 160 114.4 272Q160 231 208.8 278C208.8 170 228 80 256 46Z"/>
+<path d="M256 46C332 70 394 160 397.6 272Q352 231 303.2 278C303.2 170 284 80 256 46Z"/>
+</g>
+<g id="canopy-seams" fill="none" stroke="#8E1020" stroke-width="7" stroke-linecap="round">
+<path d="M256 49C180 70 118 160 114.4 270M256 49C228 80 208.8 170 208.8 275M256 49C284 80 303.2 170 303.2 275M256 49C332 70 394 160 397.6 270"/>
+</g>
+<g id="canopy-highlight"><ellipse cx="112" cy="145" rx="72" ry="32" transform="rotate(-43 112 145)" fill="url(#hi)"/></g>
+<g id="candle-body">
+<path fill="url(#wax)" d="M353 394Q353 386 372 386T391 394V485Q391 492 372 492T353 485Z"/>
+<ellipse cx="372" cy="394" rx="19" ry="7" fill="#D4B77E"/>
+</g>
+<g id="candle-wick"><path d="M372 395V378" stroke="#3E302A" stroke-width="6" stroke-linecap="round"/></g>
+<g id="candle-flame">
+<path fill="#EE6A0C" d="M372 328C379 346 395 355 395 369C395 381 385 388 372 388S349 381 349 369C349 355 365 346 372 328Z"/>
+<path fill="#FFB52E" d="M372 343C376 355 386 362 386 371C386 379 380 383 372 383S358 379 358 371C358 362 368 355 372 343Z"/>
+<path fill="#FFE68A" d="M372 361C375 368 379 371 379 375Q379 381 372 381T365 375C365 371 369 368 372 361Z"/>
+</g>
+</svg>

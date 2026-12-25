@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="o" d="M134,0C134,68 95,96 0,96C-95,96 -134,68 -134,0C-134,-68 -95,-96 0,-96C95,-96 134,-68 134,0Z"/>
+  <radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="-55" cy="-20" r="210">
+    <stop offset="0" stop-color="#D4545C"/><stop offset=".55" stop-color="#B52F3E"/><stop offset="1" stop-color="#9A2130"/>
+  </radialGradient>
+  <radialGradient id="skinF" gradientUnits="userSpaceOnUse" cx="-55" cy="-50" r="230">
+    <stop offset="0" stop-color="#E8707A"/><stop offset=".5" stop-color="#C83C4A"/><stop offset="1" stop-color="#A32433"/>
+  </radialGradient>
+  <linearGradient id="shL" gradientUnits="userSpaceOnUse" x1="42" y1="-91" x2="-42" y2="91">
+    <stop offset=".5" stop-color="#5E121D" stop-opacity="0"/><stop offset="1" stop-color="#5E121D" stop-opacity=".9"/>
+  </linearGradient>
+  <linearGradient id="shR" gradientUnits="userSpaceOnUse" x1="38" y1="-93" x2="-38" y2="93">
+    <stop offset=".5" stop-color="#5E121D" stop-opacity="0"/><stop offset="1" stop-color="#5E121D" stop-opacity=".9"/>
+  </linearGradient>
+  <linearGradient id="shF" gradientUnits="userSpaceOnUse" x1="-73" y1="-68" x2="73" y2="68">
+    <stop offset=".58" stop-color="#5E121D" stop-opacity="0"/><stop offset="1" stop-color="#5E121D" stop-opacity=".8"/>
+  </linearGradient>
+  <radialGradient id="gl">
+    <stop offset="0" stop-color="#F6C4BE" stop-opacity=".95"/><stop offset=".55" stop-color="#E9A5A0" stop-opacity=".75"/><stop offset="1" stop-color="#E9A5A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<g id="bean-back-left"><use href="#o" fill="url(#skin)" transform="translate(137 196) rotate(-62)"/></g>
+<g id="shade-back-left"><use href="#o" fill="url(#shL)" transform="translate(137 196) rotate(-62)"/></g>
+<g id="hilum-back-left" transform="translate(137 196) rotate(-62)">
+  <rect x="-75" y="-62" width="150" height="40" rx="20" fill="#3F0B13"/>
+  <rect x="-70" y="-57" width="140" height="30" rx="15" fill="#F6EEDC"/>
+</g>
+<g id="highlight-back-left"><ellipse rx="34" ry="19" fill="url(#gl)" transform="translate(152 186) rotate(-62)"/></g>
+
+<g id="bean-back-right"><use href="#o" fill="url(#skin)" transform="translate(364 188) rotate(-28)"/></g>
+<g id="shade-back-right"><use href="#o" fill="url(#shR)" transform="translate(364 188) rotate(-28)"/></g>
+<g id="hilum-back-right" transform="translate(364 188) rotate(-28)">
+  <rect x="-75" y="-62" width="150" height="40" rx="20" fill="#3F0B13"/>
+  <rect x="-70" y="-57" width="140" height="30" rx="15" fill="#F6EEDC"/>
+</g>
+<g id="highlight-back-right"><ellipse rx="34" ry="19" fill="url(#gl)" transform="translate(353 210) rotate(-28)"/></g>
+
+<g id="bean-front"><use href="#o" fill="url(#skinF)" transform="translate(258 342) rotate(10)"/></g>
+<g id="shade-front"><use href="#o" fill="url(#shF)" transform="translate(258 342) rotate(10)"/></g>
+<g id="hilum-front" transform="translate(258 342) rotate(10)">
+  <rect x="-75" y="14" width="150" height="40" rx="20" fill="#3F0B13"/>
+  <rect x="-70" y="19" width="140" height="30" rx="15" fill="#F6EEDC"/>
+</g>
+<g id="highlight-front"><ellipse rx="38" ry="20" fill="url(#gl)" transform="translate(212 301) rotate(-8)"/></g>
+</svg>

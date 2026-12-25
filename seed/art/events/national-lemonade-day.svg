@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F4F8"/><stop offset="1" stop-color="#A9D3E0"/></linearGradient>
+<linearGradient id="le" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEF85"/><stop offset="1" stop-color="#F7D93F"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC3D3"/><stop offset="1" stop-color="#5A95A8"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDC3A"/><stop offset="1" stop-color="#F2B90A"/></linearGradient>
+<!-- 8 wedges: pulp disc cut by 8 pale spokes -->
+<g id="wheel">
+<circle r="47" fill="#F9CB14"/>
+<path d="M0 0L47 0M0 0L33.2 33.2M0 0L0 47M0 0L-33.2 33.2M0 0L-47 0M0 0L-33.2 -33.2M0 0L0 -47M0 0L33.2 -33.2" stroke="#FFFBE6" stroke-width="10.5" fill="none"/>
+<circle r="9" fill="#FFFBE6"/>
+</g>
+</defs>
+<g id="handle" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M360 134 C440 114 486 140 484 210 C482 300 446 368 374 388" fill="none" stroke="url(#hd)" stroke-width="34" stroke-linecap="round"/>
+</g>
+<g id="glass-back" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M156 72 L368 72 C360 140 364 190 380 250 C394 300 400 340 398 390 C396 450 376 488 330 488 L194 488 C148 488 128 450 126 390 C124 340 130 300 144 250 C160 190 164 140 156 72 Z" fill="url(#gl)"/>
+</g>
+<g id="lemonade" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M157 156 L367 156 C368 188 372 220 380 250 C392 298 394 340 392 390 C390 444 372 472 330 472 L194 472 C152 472 134 444 132 390 C130 340 132 298 144 250 C152 220 156 188 157 156 Z" fill="url(#le)"/>
+</g>
+<g id="lemonade-surface" transform="matrix(1 0 0 .93 0 34.2)">
+<ellipse cx="262" cy="156" rx="105" ry="17" fill="#FFF7BF"/>
+<path d="M157 158 C170 180 354 180 367 158" fill="none" stroke="#E9BE1C" stroke-width="7"/>
+</g>
+<g id="lemon-slices" transform="matrix(1 0 0 .93 0 34.2)">
+<g transform="translate(311 269) scale(1 1.075)"><circle r="65" fill="#F0B800"/><circle r="56" fill="#FFFBE6"/><use href="#wheel"/></g>
+<g transform="translate(268 389) scale(1 1.075) rotate(22)"><circle r="65" fill="#F0B800"/><circle r="56" fill="#FFFBE6"/><use href="#wheel"/></g>
+</g>
+<g id="ice-cubes" transform="matrix(1 0 0 .93 0 34.2)">
+<g fill="#F2FBFD" stroke="#8FC4D6" stroke-width="7">
+<rect x="166" y="132" width="58" height="56" rx="15" transform="rotate(-14 195 160)"/>
+<rect x="233" y="139" width="58" height="56" rx="15" transform="rotate(12 262 167)"/>
+<rect x="300" y="129" width="56" height="54" rx="15" transform="rotate(-8 328 156)"/>
+</g>
+<g fill="#B9DFEA">
+<path d="M176 177 Q196 184 219 169 Q222 189 205 191 L188 193 Q176 193 176 177Z"/>
+<path d="M237 177 Q257 193 285 187 Q281 201 268 199 L247 195 Q235 190 237 177Z"/>
+<path d="M305 172 Q325 178 353 165 Q356 182 341 184 L320 187 Q307 186 305 172Z"/>
+</g>
+</g>
+<g id="glass-front" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M126 390 C128 450 148 488 194 488 L330 488 C376 488 396 450 398 390 C386 440 368 466 330 466 L194 466 C156 466 138 440 126 390Z" fill="#8CC3D3"/>
+<path d="M368 72 C360 140 364 190 380 250 C394 300 400 340 398 390 C397 420 390 448 376 466 C382 430 384 390 381 345 C378 300 364 260 354 210 C345 165 346 120 350 76Z" fill="#8CC3D3" opacity=".75"/>
+</g>
+<g id="rim-and-spout" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M88 54 C112 46 140 56 170 55 C200 48 230 48 262 48 C325 48 370 58 370 72 C370 87 322 98 262 98 C210 98 172 91 160 82 C136 90 108 76 88 54Z" fill="#6BA9BC"/>
+<path d="M112 58 C135 60 154 66 174 64 C195 59 228 60 262 60 C312 60 350 66 350 72 C350 79 310 84 262 84 C218 84 188 80 172 74 C150 76 128 70 112 58Z" fill="#E4F4F8"/>
+</g>
+<g id="glass-highlight" transform="matrix(1 0 0 .93 0 34.2)">
+<path d="M178 108 C180 160 176 205 164 252 C152 298 148 340 150 385 C151 408 156 425 165 438" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity=".75"/>
+</g>
+<g id="lemon-half">
+<path d="M122 363 C176 354 202 390 199 426 C198 446 202 451 216 460 C200 467 190 465 182 473 C166 492 142 493 120 488 Z" fill="url(#rd)"/>
+<g transform="translate(108 428)"><ellipse rx="57" ry="61" fill="#F0B800"/><ellipse rx="49" ry="53" fill="#FFFBE6"/><use href="#wheel" transform="scale(.89 .97)"/></g>
+</g>
+</svg>

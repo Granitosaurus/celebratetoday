@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="90" y1="20" x2="370" y2="320">
+    <stop offset="0" stop-color="#FF5A5E"/><stop offset="1" stop-color="#DC2636"/>
+  </linearGradient>
+  <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5434B"/><stop offset="1" stop-color="#D42232"/>
+  </linearGradient>
+  <linearGradient id="yel" gradientUnits="userSpaceOnUse" x1="160" y1="80" x2="310" y2="250">
+    <stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FFC414"/>
+  </linearGradient>
+  <radialGradient id="btn" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#EE4A55"/><stop offset="1" stop-color="#C31D2E"/>
+  </radialGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C9EF8E"/><stop offset="1" stop-color="#8FD05A"/>
+  </linearGradient>
+  <linearGradient id="leafmid" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E2F8A8"/><stop offset="1" stop-color="#B4E475"/>
+  </linearGradient>
+  <path id="leafshape" d="M0 0 Q3 -30 26 -37 L34 -30 L44 -36 L50 -26 L62 -27 L66 -17 L78 -16 L80 -8 L100 0 L80 8 L78 16 L66 17 L62 27 L50 26 L44 36 L34 30 L26 37 Q3 30 0 0 Z"/>
+  <path id="vein" d="M4 0 L74 0 M26 0 L42 -17 M26 0 L42 17 M48 0 L61 -12 M48 0 L61 12" fill="none" stroke-linecap="round"/>
+  <path id="os" d="M0 0 L136 0 Q143 8 140.500 19 Z"/>
+  <path id="is" d="M0 0 L92 0 Q98 6 95.500 14 Z"/>
+</defs>
+
+<g id="birch-twig">
+  <path d="M300 148 Q350 122 394 100 M370 112 L378 82 M372 112 L392 130" fill="none" stroke="#6B4A34" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="birch-leaves">
+  <use href="#leafshape" fill="url(#leaf)" transform="translate(376 90) rotate(-83)"/>
+  <use href="#leafshape" fill="url(#leafmid)" transform="translate(392 101) rotate(-14)"/>
+  <use href="#leafshape" fill="url(#leaf)" transform="translate(385 124) rotate(52)"/>
+</g>
+<g id="leaf-veins" stroke="#4F8C38" stroke-width="5">
+  <use href="#vein" transform="translate(376 90) rotate(-83)"/>
+  <use href="#vein" transform="translate(392 101) rotate(-14)"/>
+  <use href="#vein" transform="translate(385 124) rotate(52)"/>
+</g>
+<g id="tail-left">
+  <path d="M168 240 L244 240 L185 491 L148 453 L107 491 Z" fill="url(#tail)"/>
+</g>
+<g id="tail-right">
+  <path d="M220 240 L296 240 L357 491 L316 453 L279 491 Z" fill="url(#tail)"/>
+</g>
+<g id="tail-stripes" fill="#FFD12E">
+  <path d="M193 240 L220 240 L161 466 L148 453 L137 463 Z"/>
+  <path d="M244 240 L271 240 L327 463 L316 453 L303 466 Z"/>
+</g>
+<g id="outer-pleats">
+  <path fill="url(#red)" transform="translate(232 162)" d="M136 0 Q146 25 127.800 46.500 Q128 74 104.200 87.400 Q95 115 68 117.800 Q51 139 23.600 133.900 Q0 151 -23.600 133.900 Q-51 139 -68 117.800 Q-95 115 -104.200 87.400 Q-128 74 -127.800 46.500 Q-146 25 -136 0 Q-146 -25 -127.800 -46.500 Q-128 -74 -104.200 -87.400 Q-95 -115 -68 -117.800 Q-51 -139 -23.600 -133.900 Q0 -151 23.600 -133.900 Q51 -139 68 -117.800 Q95 -115 104.200 -87.400 Q128 -74 127.800 -46.500 Q146 -25 136 0 Z"/>
+</g>
+<g id="outer-pleat-shadows" fill="#8F1420" transform="translate(232 162)">
+  <use href="#os"/><use href="#os" transform="rotate(20)"/><use href="#os" transform="rotate(40)"/><use href="#os" transform="rotate(60)"/><use href="#os" transform="rotate(80)"/><use href="#os" transform="rotate(100)"/><use href="#os" transform="rotate(120)"/><use href="#os" transform="rotate(140)"/><use href="#os" transform="rotate(160)"/><use href="#os" transform="rotate(180)"/><use href="#os" transform="rotate(200)"/><use href="#os" transform="rotate(220)"/><use href="#os" transform="rotate(240)"/><use href="#os" transform="rotate(260)"/><use href="#os" transform="rotate(280)"/><use href="#os" transform="rotate(300)"/><use href="#os" transform="rotate(320)"/><use href="#os" transform="rotate(340)"/>
+</g>
+<g id="inner-pleats">
+  <path fill="url(#yel)" transform="translate(232 162)" d="M92 0 Q100 17 86.500 31.500 Q87 50 70.500 59 Q64 77 46 79.700 Q34 94 16 90.600 Q0 102 -16 90.600 Q-34 94 -46 79.700 Q-64 77 -70.500 59 Q-87 50 -86.500 31.500 Q-100 17 -92 0 Q-100 -17 -86.500 -31.500 Q-87 -50 -70.500 -59 Q-64 -77 -46 -79.700 Q-34 -94 -16 -90.600 Q0 -102 16 -90.600 Q34 -94 46 -79.700 Q64 -77 70.500 -59 Q87 -50 86.500 -31.500 Q100 -17 92 0 Z"/>
+</g>
+<g id="inner-pleat-shadows" fill="#E8920C" transform="translate(232 162)">
+  <use href="#is"/><use href="#is" transform="rotate(20)"/><use href="#is" transform="rotate(40)"/><use href="#is" transform="rotate(60)"/><use href="#is" transform="rotate(80)"/><use href="#is" transform="rotate(100)"/><use href="#is" transform="rotate(120)"/><use href="#is" transform="rotate(140)"/><use href="#is" transform="rotate(160)"/><use href="#is" transform="rotate(180)"/><use href="#is" transform="rotate(200)"/><use href="#is" transform="rotate(220)"/><use href="#is" transform="rotate(240)"/><use href="#is" transform="rotate(260)"/><use href="#is" transform="rotate(280)"/><use href="#is" transform="rotate(300)"/><use href="#is" transform="rotate(320)"/><use href="#is" transform="rotate(340)"/>
+</g>
+<g id="centre-button">
+  <circle cx="232" cy="162" r="48" fill="url(#btn)"/>
+</g>
+<g id="button-highlight">
+  <ellipse cx="216" cy="144" rx="17" ry="10" transform="rotate(-40 216 144)" fill="#FF8C8F" opacity="0.7"/>
+</g>
+</svg>

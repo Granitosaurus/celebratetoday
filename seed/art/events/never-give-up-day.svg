@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDD6E2"/><stop offset="1" stop-color="#B6C0CE"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBEEF2"/><stop offset="1" stop-color="#D2D8DF"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#62CC6C"/><stop offset="1" stop-color="#40A852"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2F29A"/><stop offset="1" stop-color="#6AD26A"/></linearGradient>
+<radialGradient id="centre" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF08A"/><stop offset="1" stop-color="#FFCB30"/></radialGradient>
+</defs>
+<g id="slab-front">
+<path d="M38 390 L474 390 L470 476 Q469 484 460 484 L52 484 Q43 484 42 476 Z" fill="url(#front)"/>
+</g>
+<g id="slab-top">
+<path d="M80 330 L432 330 L474 390 L38 390 Z" fill="url(#top)" stroke="url(#top)" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="crack">
+<path d="M126 328 L152 328 L180 355 L220 348 L258 352 L300 367 L284 380 L316 394 L292 430 L320 450 L302 485 L278 485 L296 453 L264 433 L288 397 L250 386 L240 376 L208 374 L168 379 L158 357 Z" fill="#3F454F"/>
+</g>
+<g id="stem">
+<path d="M244 370 C239 310 244 220 245 130 L271 130 C269 220 264 310 269 370 Q256 378 244 370 Z" fill="url(#stem)"/>
+</g>
+<g id="leaf-left">
+<path d="M251 288 C218 302 140 298 98 220 C160 190 230 220 251 268 Z" fill="url(#leaf)"/>
+</g>
+<g id="leaf-right">
+<path d="M262 276 C282 224 352 192 416 222 C376 304 296 308 262 296 Z" fill="url(#leaf)"/>
+</g>
+<g id="chip-left">
+<path d="M120 312 L172 325 L213 367 L196 388 L144 372 Z" fill="#8E98A8" stroke="#8E98A8" stroke-width="8" stroke-linejoin="round"/>
+<path d="M120 312 L172 325 L213 367 L162 352 Z" fill="#DDE2E9" stroke="#DDE2E9" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="chip-right">
+<path d="M392 312 L340 325 L299 367 L316 388 L368 372 Z" fill="#8E98A8" stroke="#8E98A8" stroke-width="8" stroke-linejoin="round"/>
+<path d="M392 312 L340 325 L299 367 L350 352 Z" fill="#DDE2E9" stroke="#DDE2E9" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="petals" transform="translate(258 111) scale(.9)">
+<ellipse cy="-54" rx="33" ry="44" fill="#FF83AA"/>
+<ellipse cy="-54" rx="33" ry="44" fill="#FF6F9B" transform="rotate(60)"/>
+<ellipse cy="-54" rx="33" ry="44" fill="#F85C8C" transform="rotate(120)"/>
+<ellipse cy="-54" rx="33" ry="44" fill="#FF6F9B" transform="rotate(180)"/>
+<ellipse cy="-54" rx="33" ry="44" fill="#FF83AA" transform="rotate(240)"/>
+<ellipse cy="-54" rx="33" ry="44" fill="#FF98BA" transform="rotate(300)"/>
+</g>
+<g id="flower-centre">
+<circle cx="258" cy="111" r="33" fill="url(#centre)"/>
+</g>
+</svg>

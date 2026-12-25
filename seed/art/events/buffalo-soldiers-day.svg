@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="felt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2D597"/><stop offset=".5" stop-color="#DDB270"/><stop offset="1" stop-color="#B88C50"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9D1D8"/><stop offset=".5" stop-color="#A3B2C1"/><stop offset="1" stop-color="#617388"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDB83F"/><stop offset="1" stop-color="#A87412"/></linearGradient>
+<path id="blade" d="M-19,-90 C-50,-230 -52,-410 2,-546 C10,-536 8,-520 1,-500 C-14,-390 -14,-240 19,-90 Z" fill="url(#steel)"/>
+<g id="hilt">
+<path d="M-14,-86 L14,-86 L17,-10 L-13,-10 Z" fill="#2B2A2E"/>
+<path d="M-10,-91 C-64,-88 -64,-18 -8,-6" fill="none" stroke="#C98F1E" stroke-width="16" stroke-linecap="round"/>
+<rect x="-28" y="-101" width="54" height="18" rx="9" fill="url(#brass)"/>
+<ellipse cx="2" cy="-6" rx="20" ry="13" fill="url(#brass)"/>
+</g>
+</defs>
+<g id="sabre-left-blade"><use href="#blade" transform="translate(72,484) rotate(46)"/></g>
+<g id="sabre-left-hilt"><use href="#hilt" transform="translate(72,484) rotate(46)"/></g>
+<g id="sabre-right-blade"><use href="#blade" transform="translate(440,484) scale(-1,1) rotate(46)"/></g>
+<g id="sabre-right-hilt"><use href="#hilt" transform="translate(440,484) scale(-1,1) rotate(46)"/></g>
+<g id="hat-brim-back" transform="translate(0,-22)"><ellipse cx="256" cy="191" rx="212" ry="42" fill="#B08A55"/></g>
+<g id="hat-crown" transform="translate(0,-22)"><path d="M150,194 C153,145 158,106 167,80 C178,44 225,48 256,74 C287,48 334,44 345,80 C354,106 359,145 362,194 Q256,218 150,194 Z" fill="url(#felt)"/></g>
+<g id="crown-crease" transform="translate(0,-22)"><path d="M222,57 Q242,62 256,74 Q270,62 290,57 Q268,82 262,128 Q256,142 250,128 Q244,82 222,57 Z" fill="#8A6A3C"/></g>
+<g id="hat-band" transform="translate(0,-22)"><path d="M152,159 Q256,181 360,159 L362,195 Q256,219 150,195 Z" fill="#5E4526"/></g>
+<g id="hat-brim-front" transform="translate(0,-22)"><path d="M44,191 C44,180 90,170 150,166 L150,192 Q256,220 362,192 L362,166 C422,170 468,180 468,191 C470,218 380,240 256,240 C132,240 42,218 44,191 Z" fill="url(#felt)"/></g>
+<g id="hat-cord" transform="translate(0,-22)"><path d="M151,181 Q256,211 361,181" fill="none" stroke="#FFC61A" stroke-width="17" stroke-linecap="round"/></g>
+<g id="cord-tassels" transform="translate(0,-22)">
+<path d="M256,197 Q238,205 228,224 M256,197 Q274,205 284,224" fill="none" stroke="#FFC61A" stroke-width="12" stroke-linecap="round"/>
+<circle cx="256" cy="197" r="12" fill="#FFD447"/>
+<g fill="#FFC61A" stroke="#5E4526" stroke-width="5">
+<path d="M218,218 Q228,208 238,218 L245,252 Q227,262 209,251 Z"/>
+<path d="M274,218 Q284,208 294,218 L303,251 Q285,262 267,252 Z"/>
+</g></g>
+</svg>

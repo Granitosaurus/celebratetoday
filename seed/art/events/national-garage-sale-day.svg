@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6E5C6"/><stop offset="1" stop-color="#DFC295"/></linearGradient>
+<linearGradient id="roofg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9A06C"/><stop offset="1" stop-color="#9C744A"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76839F"/><stop offset="1" stop-color="#59657F"/></linearGradient>
+<linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#DCE2E8"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E39E5E"/><stop offset="1" stop-color="#B26C38"/></linearGradient>
+<radialGradient id="bear" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFD29A"/><stop offset="1" stop-color="#E29E58"/></radialGradient>
+<linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CEBE0"/><stop offset="1" stop-color="#3DB5AC"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#F7B51E"/></linearGradient>
+</defs>
+<g id="garage-wall"><path fill="url(#wall)" d="M26 150 L256 72 L486 150 V474 Q486 488 472 488 H40 Q26 488 26 474Z"/></g>
+<g id="roof"><path fill="url(#roofg)" stroke="url(#roofg)" stroke-width="14" stroke-linejoin="round" d="M20 136 L256 57 L492 136 V164 L256 85 L20 164Z"/></g>
+<g id="garage-interior"><path fill="url(#dark)" d="M62 170 H450 V488 H62Z"/></g>
+<g id="rolled-door">
+<rect x="56" y="160" width="400" height="58" rx="10" fill="url(#door)"/>
+<path fill="#8E9AAB" d="M64 172H448V184H64Z M64 194H448V206H64Z"/>
+<rect x="62" y="218" width="388" height="8" fill="#465069"/>
+</g>
+<g id="table-legs" fill="url(#wood)"><path d="M96 386 H126 L116 488 H86Z"/><path d="M386 386 H416 L426 488 H398Z"/></g>
+<g id="table-top">
+<rect x="72" y="362" width="368" height="38" rx="9" fill="url(#wood)"/>
+<rect x="78" y="364" width="356" height="12" rx="5" fill="#EBAE72"/>
+</g>
+<g id="books" transform="translate(0 -5)">
+<rect x="338" y="338" width="96" height="30" rx="6" fill="url(#teal)"/>
+<rect x="346" y="308" width="84" height="30" rx="6" fill="#F4E7CC"/>
+<rect x="346" y="308" width="20" height="30" rx="5" fill="#D9634C"/>
+<rect x="336" y="278" width="90" height="30" rx="6" fill="#7ADBD0"/>
+<path fill="#EAF2F0" d="M394 346H434V360H394Z M386 286H426V300H386Z"/>
+</g>
+<g id="teddy-bear" fill="url(#bear)" transform="translate(269 364) scale(.75) translate(-269 -376)">
+<circle cx="231" cy="254" r="21"/><circle cx="307" cy="254" r="21"/>
+<ellipse cx="269" cy="335" rx="42" ry="35"/>
+<ellipse cx="228" cy="325" rx="16" ry="30" transform="rotate(28 228 325)"/>
+<ellipse cx="310" cy="325" rx="16" ry="30" transform="rotate(-28 310 325)"/>
+<circle cx="236" cy="355" r="21"/><circle cx="302" cy="355" r="21"/>
+<circle cx="269" cy="283" r="44"/>
+<circle cx="231" cy="254" r="9" fill="#9E6030"/><circle cx="307" cy="254" r="9" fill="#9E6030"/>
+<ellipse cx="269" cy="299" rx="22" ry="17" fill="#FBE0B6"/>
+<circle cx="251" cy="277" r="7" fill="#2B2220"/><circle cx="287" cy="277" r="7" fill="#2B2220"/>
+<ellipse cx="269" cy="292" rx="9" ry="7" fill="#2B2220"/>
+<circle cx="236" cy="357" r="10" fill="#FBE0B6"/><circle cx="302" cy="357" r="10" fill="#FBE0B6"/>
+</g>
+<g id="lamp-base" fill="url(#teal)" transform="translate(139 364) scale(.93) translate(-139 -368)">
+<rect x="132" y="294" width="14" height="50"/>
+<ellipse cx="139" cy="337" rx="27" ry="25"/>
+<rect x="107" y="354" width="64" height="14" rx="6"/>
+</g>
+<g id="lamp-shade" transform="translate(139 364) scale(.93) translate(-139 -368)"><path fill="url(#gold)" d="M112 230 H166 Q173 230 176 237 L198 294 Q200 303 190 303 H88 Q78 303 80 294 L102 237 Q105 230 112 230Z"/></g>
+<g id="price-tag">
+<path fill="none" stroke="#FFF1CF" stroke-width="7" d="M146 394 Q142 418 160 432"/>
+<path fill="url(#gold)" d="M160 415 L189 424 Q194 426 194 432 L192 470 Q191 478 183 477 L139 472 Q132 471 133 463 L137 433Z"/>
+<circle cx="161" cy="432" r="8" fill="#59657F"/>
+<path fill="none" stroke="#FFF1CF" stroke-width="7" stroke-linecap="round" d="M146 394 Q144 420 160 432"/>
+</g>
+</svg>

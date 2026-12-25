@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="222" y1="0" x2="292" y2="0"><stop offset="0" stop-color="#FFF8EC"/><stop offset=".45" stop-color="#EFE3D2"/><stop offset="1" stop-color="#B5A18D"/></linearGradient>
+<radialGradient id="p" gradientUnits="userSpaceOnUse" cx="200" cy="95" r="250"><stop offset="0" stop-color="#FFC6E0"/><stop offset=".5" stop-color="#FFB3D6"/><stop offset="1" stop-color="#F285B8"/></radialGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EAFB"/><stop offset=".5" stop-color="#A9DDF7"/><stop offset="1" stop-color="#70BCE8"/></linearGradient>
+<path id="o" transform="translate(12.8 0) scale(.95 1)" d="M206 52C214 16 272 8 297 41C330 28 370 57 357 94C386 108 389 153 367 173C390 199 376 244 347 247C355 280 322 310 292 296C276 326 232 327 216 301C184 316 147 290 157 258C128 246 121 207 143 186C121 165 123 120 151 109C139 74 172 40 206 52Z"/>
+<clipPath id="k"><use href="#o"/></clipPath>
+</defs>
+<g id="cone"><path d="M220 270H292L291 312L261 486Q256 496 251 486L221 312Z" fill="url(#c)" stroke="#BBA894" stroke-width="5" stroke-linejoin="round"/></g>
+<g id="cone-shadow"><path d="M270 300H290L260 485Q258 489 256 489Z" fill="#C9B9A6"/><path d="M222 305Q256 345 291 305L287 337Q256 355 227 337Z" fill="#B7A28F" opacity=".55"/></g>
+<g id="fluff-back"><use href="#o" fill="#F285B8" transform="translate(4 5)"/></g>
+<g id="fluff-main"><use href="#o" fill="url(#p)"/></g>
+<g id="fluff-blue"><path clip-path="url(#k)" d="M260 0C245 45 290 62 272 100C262 135 298 140 307 168C318 200 355 180 400 205V0Z" fill="url(#b)"/></g>
+<g id="fluff-shadow" clip-path="url(#k)" fill="#F285B8" opacity=".65"><path d="M135 232C160 265 195 245 215 272C240 300 285 260 302 275C325 280 345 255 365 235L372 340H130Z"/></g>
+<g id="fluff-highlight" fill="#FFDCEC"><path d="M160 118C153 82 184 62 211 67C222 39 253 34 272 47C248 55 239 67 234 85C206 77 179 90 160 118Z"/><ellipse cx="160" cy="198" rx="9" ry="17" transform="rotate(30 160 198)"/></g>
+<g id="strands" fill="none" stroke-linecap="round" stroke-width="14">
+<path d="M165 137Q214 100 281 122" stroke="#FFDCEC"/>
+<path d="M283 80Q324 76 351 112" stroke="#EAF8FF"/>
+<path d="M155 171Q237 207 342 146" stroke="#F285B8"/>
+<path d="M170 232Q257 256 356 204" stroke="#FFDCEC"/>
+<path d="M189 271Q251 296 317 260" stroke="#E46AA3"/>
+</g>
+<g id="wisps" fill="none" stroke-linecap="round" stroke-width="15">
+<path d="M154 114C126 106 112 87 121 72C129 61 143 66 142 77" stroke="#F285B8"/>
+<path d="M360 169C387 170 404 156 399 140C394 129 382 131 381 141" stroke="#70BCE8"/>
+<path d="M163 259C146 277 127 278 117 266C111 255 120 247 128 253" stroke="#F285B8"/>
+</g>
+</svg>

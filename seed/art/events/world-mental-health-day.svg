@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bub" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="420" y2="400"><stop offset="0" stop-color="#FFF8E8"/><stop offset="1" stop-color="#FFE9C0"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="80" y1="40" x2="420" y2="440"><stop offset="0" stop-color="#EFC478"/><stop offset="1" stop-color="#D99F45"/></linearGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="180" y1="60" x2="300" y2="440"><stop offset="0" stop-color="#7FE58F"/><stop offset="0.5" stop-color="#52CF6C"/><stop offset="1" stop-color="#40C05F"/></linearGradient>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="260"><stop offset="0" stop-color="#66D77B"/><stop offset="1" stop-color="#2A9647"/></linearGradient>
+</defs>
+<g id="bubble-tail">
+<path d="M70 340 C78 400 68 448 36 484 Q30 494 44 493 C108 488 160 450 196 400 Z" fill="url(#edge)"/>
+</g>
+<g id="bubble-body">
+<rect x="20" y="28" width="472" height="378" rx="140" fill="url(#edge)"/>
+<rect x="34" y="42" width="444" height="350" rx="127" fill="url(#bub)"/>
+<path d="M86 340 C92 400 84 444 57 478 C108 470 146 438 176 389 Z" fill="url(#bub)"/>
+</g>
+<g id="ribbon-loop-inner">
+<path d="M222 154 C221 133 236 120 256 120 C276 120 291 133 290 154 C282 142 270 137 256 137 C242 137 230 142 222 154 Z" fill="#1F7F3A"/>
+</g>
+<g id="ribbon-back-band">
+<path d="M256 48 C192 48 152 92 152 150 C152 204 184 244 217 281 L275 422 L364 452 L295 278 L260 232 C240 206 222 180 222 152 C222 134 236 120 256 120 Z" fill="url(#back)"/>
+</g>
+<g id="ribbon-crossing-shadow">
+<path d="M262 224 L217 281 L198 260 C216 244 232 226 242 208 Z" fill="#1F7F3A"/>
+<path d="M293 278 L254 375 L263 393 L307 296 Z" fill="#17642D"/>
+</g>
+<g id="ribbon-front-band">
+<path d="M256 48 C320 48 360 92 360 150 C360 204 328 244 295 281 L237 422 L148 452 L217 278 L252 232 C272 206 290 180 290 152 C290 134 276 120 256 120 C236 120 222 134 222 152 L152 150 C152 92 192 48 256 48 Z" fill="url(#front)"/>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#D5FADB" stroke-width="15" stroke-linecap="round">
+<path d="M176 132 C186 92 216 70 256 70"/>
+<path d="M262 260 L188 412" stroke="#C4F5CD"/>
+</g>
+</svg>

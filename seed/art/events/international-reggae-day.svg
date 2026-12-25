@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2B172"/><stop offset="1" stop-color="#C27A41"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E382F"/><stop offset="1" stop-color="#35261F"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF0F3"/><stop offset="1" stop-color="#A9ADB6"/></linearGradient>
+<radialGradient id="cone" cx=".6" cy=".62" r=".65"><stop offset="0" stop-color="#2C2C31"/><stop offset="1" stop-color="#111114"/></radialGradient>
+<radialGradient id="cap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D5D8DE"/><stop offset="1" stop-color="#666973"/></radialGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86EE98"/><stop offset="1" stop-color="#3CC062"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE572"/><stop offset="1" stop-color="#F7B820"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9554A"/><stop offset="1" stop-color="#CC2026"/></linearGradient>
+<clipPath id="dome"><path d="M160 170C128 166 106 146 112 112C122 56 182 22 254 22C330 22 390 58 405 126C416 180 414 222 390 226C368 228 366 194 350 172Z"/></clipPath>
+</defs>
+<g id="cabinet"><rect x="136" y="178" width="240" height="312" rx="22" fill="url(#wood)"/></g>
+<g id="front-panel"><rect x="160" y="199" width="192" height="270" rx="12" fill="url(#panel)"/></g>
+<g id="cone-large-rim"><circle cx="256" cy="383" r="78" fill="url(#rim)"/></g>
+<g id="cone-large"><circle cx="256" cy="383" r="62" fill="url(#cone)"/></g>
+<g id="cone-large-cap"><circle cx="256" cy="383" r="27" fill="url(#cap)"/></g>
+<g id="cone-small-rim"><circle cx="256" cy="249" r="40" fill="url(#rim)"/></g>
+<g id="cone-small"><circle cx="256" cy="249" r="27" fill="url(#cone)"/></g>
+<g id="cone-small-cap"><circle cx="256" cy="249" r="13" fill="url(#cap)"/></g>
+<g id="tam-green"><path d="M160 170C128 166 106 146 112 112C122 56 182 22 254 22C330 22 390 58 405 126C416 180 414 222 390 226C368 228 366 194 350 172Z" fill="url(#green)"/></g>
+<g id="tam-gold" clip-path="url(#dome)"><path d="M90 0H430V166C370 112 310 108 250 114C190 120 140 116 90 122Z" fill="url(#gold)"/></g>
+<g id="tam-red" clip-path="url(#dome)"><path d="M90 0H430V100C370 62 310 62 250 68C190 74 150 68 90 82Z" fill="url(#red)"/></g>
+<g id="tam-knit-lines" fill="none" stroke="#3A1408" stroke-opacity=".18" stroke-width="6" stroke-linecap="round" clip-path="url(#dome)">
+<path d="M262 30C214 50 166 100 176 165"/><path d="M262 30C244 60 222 112 224 165"/><path d="M262 30C282 60 296 112 292 165"/><path d="M262 30C316 48 372 104 386 196"/>
+</g>
+<g id="tam-brim"><rect x="154" y="158" width="204" height="32" rx="14" fill="#2B1C1A"/>
+<path d="M178 165v18M204 165v18M230 165v18M256 165v18M282 165v18M308 165v18M334 165v18" stroke="#73524A" stroke-width="8" stroke-linecap="round"/></g>
+</svg>

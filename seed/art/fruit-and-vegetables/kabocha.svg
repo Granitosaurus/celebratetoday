@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" cx="0.32" cy="0.25" r="0.85">
+<stop offset="0" stop-color="#9CDA84"/><stop offset="0.5" stop-color="#64AE60"/><stop offset="1" stop-color="#3D7446"/>
+</radialGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0.6">
+<stop offset="0" stop-color="#F0DDB0"/><stop offset="1" stop-color="#BC9E69"/>
+</linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#FFD04A"/><stop offset="1" stop-color="#F5A01C"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="squash-body" transform="matrix(1 0 0 1.1 0 -27)">
+<path fill="url(#body)" d="M242 133C270 95 340 90 392 114C452 140 482 196 478 254C474 340 420 392 348 394C310 404 270 404 242 398C214 404 170 404 134 392C64 386 20 332 20 254C18 194 50 138 110 113C160 90 214 95 242 133Z"/>
+</g>
+<g id="rib-shadows" transform="matrix(1 0 0 1.1 0 -27)" fill="none" stroke="#2F5236" stroke-width="13" stroke-linecap="round" opacity="0.85">
+<path d="M212 130C140 120 72 160 66 244C62 306 88 356 126 382"/>
+<path d="M224 140C180 162 142 214 144 284C146 340 166 376 190 394"/>
+<path d="M248 144C236 196 234 260 242 394"/>
+<path d="M270 140C314 164 348 214 348 284C348 336 332 372 310 394"/>
+<path d="M280 130C352 118 424 156 436 234C442 290 428 336 404 366"/>
+</g>
+<g id="rind-stripes" transform="matrix(1 0 0 1.1 0 -27)" fill="none" stroke="#D3E6BE" stroke-width="13" stroke-linecap="round">
+<path stroke-dasharray="44 24 22 26 60 24" d="M172 111C90 128 40 186 44 264C46 306 60 336 78 352"/>
+<path stroke-dasharray="36 26 58 24 18 26" d="M208 139C142 150 102 208 104 274C106 326 124 358 142 374"/>
+<path stroke-dasharray="52 26 20 24 48 28" d="M230 154C200 190 188 240 191 296C193 340 202 366 212 382"/>
+<path stroke-dasharray="30 24 56 28 30 24" d="M266 154C290 190 298 240 295 296C293 336 286 362 278 380"/>
+<path stroke-dasharray="56 26 24 24 52 26" d="M286 140C354 148 394 202 394 262C394 290 388 310 380 326"/>
+<path stroke-dasharray="40 26 50 28" d="M320 112C400 118 454 174 456 248"/>
+</g>
+<g id="highlight">
+<ellipse cx="128" cy="154" rx="44" ry="22" transform="rotate(-32 128 154)" fill="#D0ECC2" opacity="0.3"/>
+</g>
+<g id="stem-dip">
+<ellipse cx="244" cy="126" rx="56" ry="18" fill="#2F5236"/>
+</g>
+<g id="stem" transform="translate(0 -3)">
+<path fill="url(#stem)" d="M204 132C214 118 212 92 208 66C224 50 266 48 282 62C272 88 272 112 286 132C270 146 222 148 204 132Z"/>
+<ellipse cx="245" cy="63" rx="36" ry="12" transform="rotate(-4 245 63)" fill="#F4E8C6"/>
+<path fill="none" stroke="#A4854F" stroke-width="9" stroke-linecap="round" d="M232 86Q236 108 232 132M261 88Q257 108 263 132"/>
+</g>
+<g id="wedge-rind" transform="matrix(0.92 0 0 0.8 35 100)">
+<path fill="#F8E7BD" d="M243 355C300 338 432 316 494 278C500 394 447 483 374 489C309 493 252 432 243 355Z"/>
+<path fill="#4F9450" d="M250 360C310 344 430 324 488 290C490 394 442 476 374 482C314 486 261 432 250 360Z"/>
+</g>
+<g id="wedge-flesh" transform="matrix(0.92 0 0 0.8 35 100)">
+<path fill="url(#flesh)" d="M264 363C320 349 420 332 475 307C473 394 432 462 373 468C321 472 277 427 264 363Z"/>
+</g>
+<g id="seed-hollow" transform="matrix(0.92 0 0 0.8 35 100)">
+<path fill="#D97F1A" d="M290 360C336 350 408 338 452 320C445 380 414 417 374 421C334 424 301 398 290 360Z"/>
+</g>
+<g id="seeds" fill="#FFF4D2">
+<path transform="translate(333 402) rotate(-35)" d="M0-20C5-12 13-3 13 6C13 23-13 23-13 6C-13-3-5-12 0-20Z"/>
+<path transform="translate(371 410) rotate(-5)" d="M0-20C5-12 13-3 13 6C13 23-13 23-13 6C-13-3-5-12 0-20Z"/>
+<path transform="translate(406 395) rotate(30)" d="M0-20C5-12 13-3 13 6C13 23-13 23-13 6C-13-3-5-12 0-20Z"/>
+<path transform="translate(431 374) rotate(48)" d="M0-17C5-11 11-3 11 5C11 19-11 19-11 5C-11-3-5-11 0-17Z"/>
+</g>
+</svg>

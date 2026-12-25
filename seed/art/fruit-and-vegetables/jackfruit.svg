@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gStem" gradientUnits="userSpaceOnUse" x1="-26" y1="0" x2="20" y2="0">
+      <stop offset="0" stop-color="#C08F58"/><stop offset=".5" stop-color="#976B3E"/><stop offset="1" stop-color="#7A5530"/>
+    </linearGradient>
+    <radialGradient id="gBody" gradientUnits="userSpaceOnUse" cx="-60" cy="-80" r="290">
+      <stop offset="0" stop-color="#A9AE3F"/><stop offset=".55" stop-color="#8F9836"/><stop offset="1" stop-color="#74802B"/>
+    </radialGradient>
+    <linearGradient id="gShade" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="125" y2="50">
+      <stop offset="0" stop-color="#74802B" stop-opacity="0"/><stop offset="1" stop-color="#74802B"/>
+    </linearGradient>
+    <radialGradient id="gBump" gradientUnits="userSpaceOnUse" cx="-60" cy="-80" r="290">
+      <stop offset="0" stop-color="#DCDC62"/><stop offset=".5" stop-color="#D0D252"/><stop offset="1" stop-color="#B0B642"/>
+    </radialGradient>
+    <radialGradient id="gHi" gradientUnits="userSpaceOnUse" cx="-60" cy="-80" r="270">
+      <stop offset="0" stop-color="#FAF7B4"/><stop offset=".5" stop-color="#EDEB92"/><stop offset="1" stop-color="#DAD878" stop-opacity=".9"/>
+    </radialGradient>
+    <linearGradient id="gRind" gradientUnits="userSpaceOnUse" x1="240" y1="320" x2="450" y2="480">
+      <stop offset="0" stop-color="#8A9634"/><stop offset="1" stop-color="#6E7A29"/>
+    </linearGradient>
+    <linearGradient id="gFib" gradientUnits="userSpaceOnUse" x1="290" y1="300" x2="420" y2="460">
+      <stop offset="0" stop-color="#F6E9BC"/><stop offset="1" stop-color="#F3E3AE"/>
+    </linearGradient>
+    <radialGradient id="gCore">
+      <stop offset="0" stop-color="#FBF4D8"/><stop offset=".6" stop-color="#F8EEC8"/><stop offset="1" stop-color="#DCBF7A"/>
+    </radialGradient>
+    <radialGradient id="gBulb" cx=".55" cy=".45" r=".6">
+      <stop offset="0" stop-color="#FFCD3C"/><stop offset=".7" stop-color="#FBC22E"/><stop offset="1" stop-color="#F3AE1E"/>
+    </radialGradient>
+    <radialGradient id="gSeed" cx=".4" cy=".4" r=".65">
+      <stop offset="0" stop-color="#C08855"/><stop offset="1" stop-color="#A66C3C"/>
+    </radialGradient>
+    <clipPath id="cFruit">
+      <path d="M-8-192C62-194 112-140 124-58C134 14 126 92 92 144C66 180 34 193 2 192C-50 191-94 158-114 98C-132 40-132-34-114-92C-96-152-60-190-8-192Z"/>
+    </clipPath>
+    <clipPath id="cFruitPage">
+      <path transform="translate(173 278) rotate(15)" d="M-8-192C62-194 112-140 124-58C134 14 126 92 92 144C66 180 34 193 2 192C-50 191-94 158-114 98C-132 40-132-34-114-92C-96-152-60-190-8-192Z"/>
+    </clipPath>
+  </defs>
+
+  <g id="stem" transform="translate(173 278) rotate(15)">
+    <path fill="url(#gStem)" d="M-32-178C-21-200-20-226-24-254C-16-263 8-263 14-256C12-228 13-202 26-178Z"/>
+    <ellipse cx="-5" cy="-255" rx="19" ry="7.500" fill="#BE9463"/>
+  </g>
+
+  <g id="fruit-body" transform="translate(173 278) rotate(15)">
+    <path fill="url(#gBody)" d="M-8-192C62-194 112-140 124-58C134 14 126 92 92 144C66 180 34 193 2 192C-50 191-94 158-114 98C-132 40-132-34-114-92C-96-152-60-190-8-192Z"/>
+  </g>
+
+  <g id="fruit-shadow" transform="translate(173 278) rotate(15)">
+    <path fill="url(#gShade)" d="M40-184C82-166 114-122 124-58C134 14 126 92 92 144C66 180 34 193 2 192C-30 191-56 180-78 160C20 160 90 40 40-184Z"/>
+  </g>
+
+  <g id="fruit-bumps" transform="translate(173 278) rotate(15)" fill="none" stroke="url(#gBump)" stroke-width="17" stroke-linecap="round">
+    <g clip-path="url(#cFruit)" stroke-dasharray=".1 19.900">
+      <path d="M-140-215q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0"/>
+      <path d="M-130-197.500q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0"/>
+    </g>
+    <path transform="scale(.975 .983)" stroke-dasharray=".1 18.400" d="M-8-192C62-194 112-140 124-58C134 14 126 92 92 144C66 180 34 193 2 192C-50 191-94 158-114 98C-132 40-132-34-114-92C-96-152-60-190-8-192Z"/>
+  </g>
+
+  <g id="bump-highlights" transform="translate(173 278) rotate(15)" fill="none" stroke="url(#gHi)" stroke-width="10" stroke-linecap="round">
+    <g clip-path="url(#cFruit)" stroke-dasharray=".1 19.900">
+      <path transform="translate(-3.500 -2.500)" d="M-140-215q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0m-280 35q140 30 280 0"/>
+      <path transform="translate(-3.500 -2.500)" d="M-130-197.500q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0m-260 35q130 28 260 0"/>
+    </g>
+  </g>
+
+  <g id="wedge-rind">
+    <g clip-path="url(#cFruitPage)">
+      <path transform="rotate(-6 357 357) translate(-11 -5)" fill="#465217" opacity=".6" d="M240 320C222 400 268 486 357 486C446 486 492 400 474 320L369 288Q357 284 345 288Z"/>
+    </g>
+    <g transform="rotate(-6 357 357)">
+      <path fill="url(#gRind)" d="M240 320C222 400 268 486 357 486C446 486 492 400 474 320L369 288Q357 284 345 288Z"/>
+      <path fill="none" stroke="url(#gRind)" stroke-width="17" stroke-linecap="round" stroke-dasharray=".1 18.300" d="M245 326C229 402 273 482 357 482C441 482 485 402 469 326"/>
+    </g>
+  </g>
+
+  <g id="wedge-fibres" transform="rotate(-6 357 357)">
+    <path fill="#D2AC5B" d="M261 313C248 394 288 467 357 467C426 467 466 394 453 313L369 288Q357 284 345 288Z"/>
+    <path fill="url(#gFib)" d="M261 322C250 396 290 465 357 465C424 465 464 396 453 322L369 297Q357 293 345 297Z"/>
+  </g>
+
+  <g id="wedge-core" transform="rotate(-6 357 357)">
+    <path fill="url(#gCore)" d="M326 326C332 314 344 317 357 312C370 317 382 314 388 326C396 338 390 350 384 360C378 372 366 376 357 376C348 376 336 372 330 360C324 350 318 338 326 326Z"/>
+  </g>
+
+  <g id="flesh-bulbs" transform="rotate(-6 357 357) translate(357 350)" fill="url(#gBulb)">
+    <path transform="rotate(-5) scale(.93)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+    <path transform="rotate(33)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+    <path transform="rotate(71)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+    <path transform="rotate(109)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+    <path transform="rotate(147)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+    <path transform="rotate(185) scale(.93)" d="M28 0C34-12 52-18 70-18C88-18 100-10 100 0C100 10 88 18 70 18C52 18 34 12 28 0Z"/>
+  </g>
+
+  <g id="seeds" transform="rotate(-6 357 357) translate(357 350)" fill="url(#gSeed)">
+    <ellipse transform="rotate(-5)" cx="67" cy="0" rx="13" ry="8"/>
+    <ellipse transform="rotate(33)" cx="73" cy="0" rx="14" ry="8.500"/>
+    <ellipse transform="rotate(71)" cx="73" cy="0" rx="14" ry="8.500"/>
+    <ellipse transform="rotate(109)" cx="73" cy="0" rx="14" ry="8.500"/>
+    <ellipse transform="rotate(147)" cx="73" cy="0" rx="14" ry="8.500"/>
+    <ellipse transform="rotate(185)" cx="67" cy="0" rx="13" ry="8"/>
+  </g>
+</svg>

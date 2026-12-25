@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="case" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C2C470"/><stop offset="1" stop-color="#9A9E4C"/>
+  </linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3C4131"/><stop offset="1" stop-color="#272A1F"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E4E3D4"/><stop offset="1" stop-color="#A3A28E"/>
+  </linearGradient>
+  <linearGradient id="phone" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3B3F35"/><stop offset=".5" stop-color="#1F211C"/><stop offset="1" stop-color="#151612"/>
+  </linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F4F6F8"/><stop offset="1" stop-color="#AEB6BD"/>
+  </linearGradient>
+  <radialGradient id="stone" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#C4FAF5"/><stop offset=".5" stop-color="#52D6CE"/><stop offset="1" stop-color="#2FB5AE"/>
+  </radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="antenna">
+  <rect x="134.4" y="24" width="9.2" height="212" rx="4.6" fill="#77766A"/>
+  <circle cx="139" cy="26" r="6" fill="#77766A"/>
+  <rect x="129" y="212" width="20" height="22" rx="5" fill="url(#metal)"/>
+</g>
+<g id="radio-case">
+  <rect x="108" y="230" width="187" height="262" rx="18" fill="url(#case)"/>
+  <path d="M124 494" fill="none"/>
+  <rect x="118" y="232" width="167" height="7" rx="3.5" fill="#E8F0A8"/>
+</g>
+<g id="case-straps">
+  <rect x="139" y="322" width="24" height="170" fill="#7A8038"/>
+  <rect x="239" y="322" width="24" height="170" fill="#7A8038"/>
+</g>
+<g id="case-latches">
+  <g fill="url(#metal)">
+    <rect x="135" y="325" width="32" height="36" rx="7"/>
+    <rect x="235" y="325" width="32" height="36" rx="7"/>
+  </g>
+  <g fill="#474B2A">
+    <rect x="142" y="340" width="18" height="8" rx="4"/>
+    <rect x="242" y="340" width="18" height="8" rx="4"/>
+  </g>
+</g>
+<g id="control-panel">
+  <rect x="117" y="240" width="169" height="78" rx="11" fill="url(#panel)"/>
+</g>
+<g id="dial">
+  <circle cx="152" cy="279" r="27" fill="url(#metal)"/>
+  <circle cx="152" cy="279" r="14" fill="#77766A"/>
+  <circle cx="149" cy="276" r="9" fill="#D5D4C4"/>
+</g>
+<g id="knobs">
+  <circle cx="204" cy="262" r="15" fill="url(#metal)"/>
+  <circle cx="227" cy="298" r="15" fill="url(#metal)"/>
+</g>
+<g id="cord">
+  <path d="M334 476 C356 490 398 488 396 446 C394 402 398 340 380 298 C360 252 302 250 263 275" fill="none" stroke="#1F211C" stroke-width="11" stroke-linecap="round"/>
+  <path d="M334 476 C356 490 398 488 396 446 C394 402 398 340 380 298 C360 252 302 250 263 275" fill="none" stroke="#1F211C" stroke-width="24" stroke-dasharray="8 6"/>
+  <circle cx="263" cy="276" r="13" fill="#B9B8A6"/>
+  <circle cx="263" cy="276" r="7" fill="#1F211C"/>
+</g>
+<g id="handset">
+  <!-- narrow grip, with earpiece (top) and mouthpiece (bottom) cups turned toward the case -->
+  <path d="M286 342 C286 323 301 315 320 317 C342 319 354 334 353 356 C352 372 345 380 343 392 C341 405 341 412 343 424 C345 436 353 442 353 460 C353 481 340 492 320 492 C300 492 286 483 286 464 C286 451 296 445 309 443 C317 440 319 431 319 408 C319 385 317 372 309 368 C295 366 286 357 286 342 Z" fill="url(#phone)" stroke="#EEF4BC" stroke-width="12" paint-order="stroke"/>
+  <ellipse cx="305" cy="342" rx="10" ry="17" fill="#5A5F50"/>
+  <ellipse cx="305" cy="467" rx="10" ry="16" fill="#5A5F50"/>
+  <path d="M322 326 C337 327 345 336 345 350" fill="none" stroke="#777D6A" stroke-width="7" stroke-linecap="round"/>
+  <path d="M328 385 L328 428" fill="none" stroke="#666B5A" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="concho-disc">
+  <path id="scallop" d="M140 422 Q153 418 158 429 Q171 429 170 442 Q181 448 174 458 Q181 468 170 474 Q171 487 158 487 Q153 498 140 494 Q127 498 122 487 Q109 487 110 474 Q99 468 106 458 Q99 448 110 442 Q109 429 122 429 Q127 418 140 422 Z" fill="url(#silver)" stroke="#59616A" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="140" cy="458" r="25" fill="#BCC3C9"/>
+</g>
+<g id="concho-stone">
+  <ellipse cx="140" cy="458" rx="17" ry="23" fill="url(#stone)"/>
+  <ellipse cx="134" cy="449" rx="5" ry="7" fill="#E4FFFC"/>
+</g>
+</svg>

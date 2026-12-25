@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="eg" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#6E4434"/><stop offset="0.55" stop-color="#3B211A"/><stop offset="1" stop-color="#2A150F"/></radialGradient>
+<radialGradient id="tg" gradientUnits="userSpaceOnUse" cx="225" cy="150" r="125"><stop offset="0" stop-color="#F6D598"/><stop offset="0.6" stop-color="#DCA860"/><stop offset="1" stop-color="#B98243"/></radialGradient>
+<radialGradient id="ag" gradientUnits="userSpaceOnUse" cx="225" cy="265" r="160"><stop offset="0" stop-color="#4A362A"/><stop offset="0.6" stop-color="#2E2019"/><stop offset="1" stop-color="#21150F"/></radialGradient>
+<linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="180" y1="240" x2="340" y2="320"><stop offset="0" stop-color="#FFB83E"/><stop offset="1" stop-color="#EC8E1C"/></linearGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EEF2"/><stop offset="1" stop-color="#B4CAD5"/></linearGradient>
+<path id="lb" d="M284 228 Q325 260 353 330 L355 428 L392 474" fill="none" stroke="#33241C" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="lbt" d="M295 232 C330 238 368 290 373 340 C375 365 350 370 339 348 C325 316 303 272 289 251 Z" fill="#33241C"/>
+<path id="lm" d="M310 180 L400 150 L446 174 L484 188" fill="none" stroke="#33241C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="lf" d="M305 148 L368 108 L374 62 L400 34" fill="none" stroke="#33241C" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<g id="w"><path d="M0 0 C40 -22 130 -46 196 -43 C240 -40 262 -22 260 2 C256 32 214 45 158 42 C93 38 30 18 0 0Z" fill="url(#wg)" fill-opacity="0.93" stroke="#839FAE" stroke-width="6"/></g>
+<g id="v" fill="none" stroke="#4C5C66" stroke-width="7" stroke-linecap="round"><path d="M5 -3 C60 -27 140 -40 220 -33"/><path d="M8 0 C80 -12 160 -12 244 -4"/><path d="M10 3 C70 14 140 18 210 28"/><path d="M132 -12 L147 17"/></g>
+<clipPath id="ac"><path d="M256 222 C303 222 333 240 334 278 C335 338 302 408 256 408 C210 408 177 338 178 278 C179 240 209 222 256 222Z"/></clipPath>
+</defs>
+<g id="legs-back"><use href="#lb"/><use href="#lbt"/><g transform="matrix(-1 0 0 1 512 0)"><use href="#lb"/><use href="#lbt"/></g></g>
+<g id="legs-middle"><use href="#lm"/><use href="#lm" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="legs-front"><use href="#lf"/><use href="#lf" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="abdomen"><path d="M256 222 C303 222 333 240 334 278 C335 338 302 408 256 408 C210 408 177 338 178 278 C179 240 209 222 256 222Z" fill="url(#ag)"/></g>
+<g id="abdomen-patches" clip-path="url(#ac)" fill="url(#pg)">
+<path d="M160 232 L235 236 C231 250 245 265 245 278 C245 292 224 304 218 320 L160 324Z"/>
+<path d="M352 232 L277 236 C281 250 267 265 267 278 C267 292 288 304 294 320 L352 324Z"/></g>
+<g id="abdomen-bands" clip-path="url(#ac)" fill="none" stroke="#EDCF94" stroke-width="12"><path d="M165 325 Q256 347 347 325"/><path d="M175 360 Q256 384 337 360"/><path d="M200 389 Q256 405 312 389"/></g>
+<g id="thorax"><ellipse cx="256" cy="178" rx="78" ry="62" fill="url(#tg)"/></g>
+<g id="thorax-fuzz"><path d="M181 162 L167 169 L180 177 L166 189 L183 193 L174 207 L192 208 L188 222 L207 222 L210 235 L227 229 L237 243 L248 233 L256 245 L264 233 L275 243 L285 229 L302 235 L305 222 L324 222 L320 208 L338 207 L329 193 L346 189 L332 177 L345 169 L331 162 C335 205 300 232 256 232 C212 232 177 205 181 162Z" fill="#CF9A55"/>
+<g stroke="#FBE6B8" stroke-width="7" stroke-linecap="round" fill="none"><path d="M214 148 l-6 12M238 160 l-3 13M274 160 l3 13M298 148 l6 12M218 185 l-6 12M256 182 v14M294 185 l6 12M237 208 l-3 11M275 208 l3 11"/></g></g>
+<g id="wings"><use href="#w" transform="translate(307 175) rotate(45)"/><use href="#w" transform="matrix(-1 0 0 1 512 0) translate(307 175) rotate(45)"/></g>
+<g id="wing-veins"><use href="#v" transform="translate(307 175) rotate(45)"/><use href="#v" transform="matrix(-1 0 0 1 512 0) translate(307 175) rotate(45)"/></g>
+<g id="antennae" stroke="#33241C" stroke-width="12" stroke-linecap="round"><path d="M248 56 L241 42"/><path d="M264 56 L271 42"/></g>
+<g id="head"><path d="M256 49 C305 49 340 66 340 94 C340 119 308 132 256 132 C204 132 172 119 172 94 C172 66 207 49 256 49Z" fill="#E0B272"/></g>
+<g id="eyes" fill="url(#eg)"><path d="M239 56 C213 46 174 65 174 95 C174 121 201 134 222 129 C244 123 243 96 240 79Z"/><path d="M273 56 C299 46 338 65 338 95 C338 121 311 134 290 129 C268 123 269 96 272 79Z"/>
+<g fill="#F4E3D2"><ellipse cx="199" cy="76" rx="11" ry="8" transform="rotate(-35 199 76)"/><ellipse cx="294" cy="73" rx="11" ry="8" transform="rotate(-35 294 73)"/></g></g>
+</svg>

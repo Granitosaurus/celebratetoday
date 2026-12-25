@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fur" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="400" y2="440"><stop offset="0" stop-color="#E39A52"/><stop offset="1" stop-color="#B8662C"/></linearGradient>
+<linearGradient id="farfur" gradientUnits="userSpaceOnUse" x1="200" y1="150" x2="420" y2="460"><stop offset="0" stop-color="#A75C2A"/><stop offset="1" stop-color="#8A4820"/></linearGradient>
+<radialGradient id="bel" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FBE0AE"/><stop offset="1" stop-color="#E8B977"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9835C"/><stop offset="1" stop-color="#7A5A3E"/></linearGradient>
+<linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="420" y2="470"><stop offset="0" stop-color="#4A382F"/><stop offset="1" stop-color="#2A1E19"/></linearGradient>
+<radialGradient id="mask" cx="0.4" cy="0.35" r="0.8"><stop offset="0" stop-color="#F8D6BC"/><stop offset="1" stop-color="#E6B596"/></radialGradient>
+</defs>
+<g id="branch">
+<!-- far side of the tail coil, hidden by the wood -->
+<path d="M396 41 C408 46 404 90 411 93 M431 39 C445 44 438 86 446 92" fill="none" stroke="#9A5426" stroke-width="21" stroke-linecap="round"/>
+<path d="M22 70 C120 52 220 66 310 58 C390 50 440 56 490 46 L492 76 C430 88 380 82 310 90 C220 98 120 84 24 100 Q16 85 22 70Z" fill="url(#wood)"/>
+</g>
+<g id="leaves" fill="#69AD45">
+<path d="M255 66 C262 32 292 18 326 22 C316 52 290 70 255 66Z"/>
+<path d="M234 68 C218 40 190 30 164 36 C178 62 204 76 234 68Z" fill="#549440"/>
+<path d="M448 60 C446 34 464 20 492 20 C494 44 478 62 448 60Z"/>
+</g>
+<g id="tail" fill="none" stroke-linecap="round">
+<path d="M306 303 C356 372 444 340 454 254 C462 188 394 164 375 92" stroke="url(#fur)" stroke-width="26"/>
+<!-- two front coils round the branch, joined behind it -->
+<path d="M375 94 C368 74 376 46 396 41" stroke="#DB8F48" stroke-width="24"/>
+<path d="M411 93 C404 72 412 46 431 39" stroke="#D38641" stroke-width="23"/>
+<path d="M445 90 C443 112 463 120 472 106 C478 95 468 87 461 94" stroke="#C0712F" stroke-width="17"/>
+</g>
+<g id="far-leg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M305 298 Q350 328 392 368 Q386 405 372 443" stroke="url(#farfur)" stroke-width="23"/>
+</g>
+<g id="far-arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M214 224 Q188 263 158 298" stroke="url(#farfur)" stroke-width="22"/>
+<path d="M158 298 Q122 329 88 372" stroke="url(#dark)" stroke-width="20"/>
+</g>
+<g id="torso">
+<path d="M181 214 C194 180 236 180 260 204 C290 232 344 273 340 311 C336 344 297 345 268 323 C232 302 170 252 181 214Z" fill="url(#fur)"/>
+</g>
+<g id="belly">
+<path d="M194 241 C211 225 232 244 253 260 C285 281 310 302 307 325 C295 341 268 323 244 303 C221 286 188 260 194 241Z" fill="url(#bel)"/>
+</g>
+<g id="near-leg" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M312 314 Q286 353 260 387 Q270 424 292 458" stroke="url(#fur)" stroke-width="25"/>
+</g>
+<g id="near-arm" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M211 210 Q180 181 148 156" stroke="url(#fur)" stroke-width="24"/>
+<path d="M148 156 Q121 121 108 80" stroke="url(#dark)" stroke-width="22"/>
+</g>
+<g id="hands-feet" fill="none" stroke="url(#dark)" stroke-linecap="round" stroke-linejoin="round">
+<!-- hand hooked over branch: four fingers -->
+<path d="M108 88 L104 72" stroke-width="30"/>
+<path d="M95 78 C75 66 68 44 77 36 Q84 31 89 40 M104 73 C90 56 87 36 98 30 Q106 27 108 37 M115 73 C108 52 108 34 119 30 Q128 29 128 40 M122 80 C125 59 130 43 140 42 Q149 43 146 54" stroke-width="12"/>
+<!-- dangling hand -->
+<path d="M90 370 L80 384" stroke-width="27"/>
+<path d="M74 376 C52 380 38 396 40 418 M81 385 C65 396 57 416 63 439 M91 389 C83 406 82 427 92 446 M99 385 C103 401 108 419 123 427" stroke-width="12"/>
+<!-- near foot -->
+<path d="M290 455 L297 467" stroke-width="27"/>
+<path d="M298 464 Q318 470 327 484 M293 470 Q303 481 303 492 M289 465 Q280 477 281 489 M297 457 Q320 455 334 466" stroke-width="12"/>
+<!-- far foot -->
+<path d="M374 440 L370 451" stroke-width="24"/>
+<path d="M370 450 Q372 468 385 476 M366 450 Q356 464 360 478 M374 444 Q392 452 405 450" stroke-width="12"/>
+</g>
+<g id="head">
+<path d="M130 228 C126 195 148 174 176 174 C208 175 225 198 221 229 C218 261 197 276 171 275 C146 274 133 255 130 228Z" fill="#EDB36F"/>
+<circle cx="132" cy="225" r="11" fill="#9A572C"/><circle cx="220" cy="227" r="11" fill="#9A572C"/>
+</g>
+<g id="cap">
+<path d="M133 218 C128 189 149 170 177 170 C206 170 224 191 219 219 C207 205 196 201 184 205 L176 214 L168 204 C155 199 143 204 133 218Z" fill="url(#dark)"/>
+</g>
+<g id="face-mask">
+<path d="M176 213 C184 201 207 203 209 222 C210 232 203 238 199 243 C209 255 197 270 175 270 C153 270 141 255 152 242 C146 236 141 230 143 220 C147 202 169 201 176 213Z" fill="url(#mask)"/>
+</g>
+<g id="eyes-muzzle">
+<ellipse cx="160" cy="224" rx="10" ry="11" fill="#17110F"/><ellipse cx="192" cy="225" rx="10" ry="11" fill="#17110F"/>
+<circle cx="157" cy="220" r="3.5" fill="#F4ECE4"/><circle cx="189" cy="221" r="3.5" fill="#F4ECE4"/>
+<ellipse cx="170" cy="246" rx="3.5" ry="4" fill="#17110F"/><ellipse cx="182" cy="246" rx="3.5" ry="4" fill="#17110F"/>
+<path d="M161 258 Q176 264 191 258" fill="none" stroke="#8C5540" stroke-width="4" stroke-linecap="round"/>
+</g>
+</svg>

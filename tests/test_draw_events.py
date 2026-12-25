@@ -43,6 +43,8 @@ def test_backfill_skips_the_done_and_takes_half_done_then_soonest(folders):
 
 
 def test_dry_run_draws_nothing(folders, monkeypatch, capsys):
+    fixed = type("fixed", (date,), {"today": classmethod(lambda cls: TODAY)})
+    monkeypatch.setattr(draw_events, "date", fixed)
     monkeypatch.setattr(draw_events, "make", lambda *a: pytest.fail("it drew"))
     monkeypatch.setattr(sys, "argv", ["draw_events.py", "--backfill", "--dry-run", "--limit", "2"])
     assert draw_events.main() == 0

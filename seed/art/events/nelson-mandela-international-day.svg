@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E58E43"/><stop offset="1" stop-color="#C06A2A"/></linearGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC843B"/><stop offset="1" stop-color="#B46025"/></linearGradient>
+<linearGradient id="trim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD092"/><stop offset="1" stop-color="#F0A95F"/></linearGradient>
+<g id="g">
+<path d="M0,-36 C10,-19 24,-5 24,10 C24,26 13,34 0,34 C-13,34 -24,26 -24,10 C-24,-5 -10,-19 0,-36Z" fill="#FFCB45"/>
+<path d="M0,-17 V22 M0,6 L-11,-4 M0,17 L11,7" fill="none" stroke="#3B2116" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="c">
+<path d="M0,-36 C10,-19 24,-5 24,10 C24,26 13,34 0,34 C-13,34 -24,26 -24,10 C-24,-5 -10,-19 0,-36Z" fill="#FFF0CC"/>
+<path d="M0,-12 V19" stroke="#3B2116" stroke-width="9" stroke-linecap="round"/>
+</g>
+</defs>
+<g id="sleeve-left"><path d="M130,82 C108,88 94,102 86,128 L20,420 L92,438 L124,250 L134,140Z" fill="url(#sl)"/></g>
+<g id="sleeve-right"><path d="M382,82 C404,88 418,102 426,128 L492,420 L420,438 L388,250 L378,140Z" fill="url(#sl)"/></g>
+<g id="cuff-left"><path d="M26,394 L98,412 L90,450 Q88,458 80,456 L24,442 Q16,440 18,432Z" fill="url(#trim)"/></g>
+<g id="cuff-right"><path d="M486,394 L414,412 L422,450 Q424,458 432,456 L488,442 Q496,440 494,432Z" fill="url(#trim)"/></g>
+<g id="shirt-body"><path d="M210,66 L130,82 Q112,88 108,100 C112,130 112,170 106,200 L103,466 Q103,474 111,474 L401,474 Q409,474 409,466 L406,200 C400,170 400,130 404,100 Q400,88 382,82 L302,66 Q256,88 210,66Z" fill="url(#base)"/></g>
+<g id="pattern-sleeves">
+<use href="#g" transform="translate(94,174) rotate(28)"/>
+<use href="#c" transform="translate(76,263) rotate(-155)"/>
+<use href="#g" transform="translate(60,348) rotate(24) scale(.95)"/>
+<use href="#c" transform="translate(418,174) rotate(-28)"/>
+<use href="#g" transform="translate(436,263) rotate(155)"/>
+<use href="#c" transform="translate(452,348) rotate(-24) scale(.95)"/>
+</g>
+<g id="pattern-body">
+<use href="#c" transform="translate(154,136) rotate(35) scale(1.2)"/>
+<use href="#g" transform="translate(203,213) rotate(-35) scale(1.2)"/>
+<use href="#c" transform="translate(148,283) rotate(30) scale(1.2)"/>
+<use href="#g" transform="translate(201,357) rotate(145) scale(1.2)"/>
+<use href="#c" transform="translate(148,429) rotate(-40) scale(1.15)"/>
+<use href="#g" transform="translate(358,136) rotate(-35) scale(1.2)"/>
+<use href="#c" transform="translate(309,213) rotate(150) scale(1.2)"/>
+<use href="#g" transform="translate(364,283) rotate(-25) scale(1.2)"/>
+<use href="#c" transform="translate(311,357) rotate(40) scale(1.2)"/>
+<use href="#g" transform="translate(364,429) rotate(-145) scale(1.15)"/>
+</g>
+<g id="fold-shadows" fill="#5A2F18" opacity=".75">
+<path d="M124,112 C136,160 132,220 124,250 L103,370 L106,200 C114,170 124,140 124,112Z"/>
+<path d="M388,112 C376,160 380,220 388,250 L409,370 L406,200 C398,170 388,140 388,112Z"/>
+</g>
+<g id="button-strip"><path d="M240,100 H272 V474 H240Z" fill="#6B381C"/></g>
+<g id="buttons" fill="#FFF4DA">
+<circle cx="256" cy="159" r="14"/><circle cx="256" cy="226" r="14"/><circle cx="256" cy="293" r="14"/><circle cx="256" cy="360" r="14"/><circle cx="256" cy="427" r="14"/>
+</g>
+<g id="collar-inside"><path d="M208,66 Q212,42 256,42 Q300,42 304,66 L256,110Z" fill="#5A2F18"/></g>
+<g id="collar">
+<path d="M208,54 Q224,76 256,88 L256,106 L222,142 Q215,147 212,138 L194,72 Q194,62 208,54Z" fill="url(#trim)" stroke="#5A2F18" stroke-width="8" stroke-linejoin="round"/>
+<path d="M304,54 Q288,76 256,88 L256,106 L290,142 Q297,147 300,138 L318,72 Q318,62 304,54Z" fill="url(#trim)" stroke="#5A2F18" stroke-width="8" stroke-linejoin="round"/>
+</g>
+</svg>

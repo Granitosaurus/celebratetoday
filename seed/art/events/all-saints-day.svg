@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#FF6A5E"/><stop offset=".5" stop-color="#E53935"/><stop offset="1" stop-color="#C62828"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".45" stop-color="#E3BC4E"/><stop offset="1" stop-color="#B58E30"/></linearGradient>
+<radialGradient id="gw"><stop offset="0" stop-color="#FFE0A0"/><stop offset=".45" stop-color="#FF8A50"/><stop offset="1" stop-color="#FF8A50" stop-opacity="0"/></radialGradient>
+<linearGradient id="pt" x1="0" x2="1"><stop offset="0" stop-color="#D69A6C"/><stop offset="1" stop-color="#A56A44"/></linearGradient>
+<radialGradient id="pe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE766"/><stop offset="1" stop-color="#F2BA22"/></radialGradient>
+<path id="p" d="M0 0C-11-18-14-46-7-55Q0-62 7-55C14-46 11-18 0 0Z"/>
+<g id="bloom">
+<g fill="#D99A14"><use href="#p" transform="rotate(13)"/><use href="#p" transform="rotate(39)"/><use href="#p" transform="rotate(65)"/><use href="#p" transform="rotate(91)"/><use href="#p" transform="rotate(117)"/><use href="#p" transform="rotate(143)"/><use href="#p" transform="rotate(169)"/><use href="#p" transform="rotate(195)"/><use href="#p" transform="rotate(221)"/><use href="#p" transform="rotate(247)"/><use href="#p" transform="rotate(273)"/><use href="#p" transform="rotate(299)"/><use href="#p" transform="rotate(325)"/><use href="#p" transform="rotate(351)"/></g>
+<g fill="url(#pe)" transform="scale(.9)"><use href="#p"/><use href="#p" transform="rotate(26)"/><use href="#p" transform="rotate(52)"/><use href="#p" transform="rotate(78)"/><use href="#p" transform="rotate(104)"/><use href="#p" transform="rotate(130)"/><use href="#p" transform="rotate(156)"/><use href="#p" transform="rotate(182)"/><use href="#p" transform="rotate(208)"/><use href="#p" transform="rotate(234)"/><use href="#p" transform="rotate(260)"/><use href="#p" transform="rotate(286)"/><use href="#p" transform="rotate(312)"/><use href="#p" transform="rotate(338)"/></g>
+</g>
+</defs>
+<g id="ground-shadow"><ellipse cx="260" cy="486" rx="232" ry="10" fill="#5a4a40" opacity=".25"/></g>
+<g id="lantern-base" transform="translate(-18 0) scale(1.08 1)"><path d="M46 446Q46 434 60 434H240Q254 434 254 446L260 476Q260 488 246 488H54Q40 488 40 476Z" fill="url(#gd)"/></g>
+<g id="lantern-glass" transform="translate(-18 0) scale(1.08 1)"><path d="M54 150H246L240 438Q150 452 60 438Z" fill="url(#gl)"/></g>
+<g id="glow" transform="translate(-18 0) scale(1.08 1)"><ellipse cx="148" cy="310" rx="92" ry="122" fill="url(#gw)"/></g>
+<g id="candle" transform="translate(-18 0) scale(1.08 1)"><path d="M112 378Q148 366 184 378V440Q148 448 112 440Z" fill="#FFD0A8"/><rect x="143" y="358" width="10" height="20" rx="4" fill="#5b251b"/></g>
+<g id="flame" transform="translate(-18 0) scale(1.08 1)"><path d="M148 262C158 290 174 310 174 334C174 352 163 364 148 364S122 352 122 334C122 310 138 290 148 262Z" fill="#FFE082"/><ellipse cx="148" cy="340" rx="12" ry="18" fill="#FFF8D6"/></g>
+<g id="glass-highlight" transform="translate(-18 0) scale(1.08 1)"><path d="M72 172Q82 164 92 172L94 404Q85 414 76 404Z" fill="#FFC1B8" opacity=".7"/></g>
+<g id="lantern-lid">
+<path d="M42 118C48 72 90 54 144 54S240 72 246 118Z" fill="url(#gd)"/>
+<circle cx="144" cy="53" r="13" fill="url(#gd)"/>
+<rect x="28" y="112" width="232" height="38" rx="14" fill="url(#gd)"/>
+<path d="M42 150H246Q241 160 229 160H59Q47 160 42 150Z" fill="#A9842C"/></g>
+<g id="vent-holes" fill="#3d2a0c"><ellipse cx="100" cy="90" rx="13" ry="14"/><ellipse cx="144" cy="86" rx="13" ry="14"/><ellipse cx="188" cy="90" rx="13" ry="14"/></g>
+<g id="leaves" fill="#65A047">
+<path d="M298 400C260 408 226 390 208 354C250 342 292 356 316 388Z"/>
+<path d="M424 400C460 406 486 390 498 356C462 350 428 364 408 388Z"/>
+<path d="M332 402Q334 356 364 338Q394 360 390 402Z"/>
+<path d="M294 390L228 362" stroke="#B5DB8E" stroke-width="10" stroke-linecap="round"/>
+<path d="M424 390L478 366" stroke="#B5DB8E" stroke-width="10" stroke-linecap="round"/></g>
+<g id="pot"><path d="M286 414H436L420 476Q418 488 404 488H318Q304 488 302 476Z" fill="url(#pt)"/><rect x="274" y="392" width="174" height="34" rx="10" fill="url(#pt)"/><path d="M284 396H438" stroke="#F0BE92" stroke-width="9" stroke-linecap="round"/></g>
+<g id="chrysanthemums"><use href="#bloom" transform="translate(361 279)"/><use href="#bloom" transform="translate(293 339)"/><use href="#bloom" transform="translate(429 339)"/></g>
+<g id="flower-centres" fill="#A8650F"><circle cx="361" cy="279" r="18"/><circle cx="293" cy="339" r="18"/><circle cx="429" cy="339" r="18"/></g>
+</svg>

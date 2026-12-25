@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBCB78"/><stop offset="1" stop-color="#EDAA46"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C98628"/><stop offset="1" stop-color="#AE701C"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#F8ECCF"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F25566"/><stop offset="1" stop-color="#C9243A"/></linearGradient>
+<radialGradient id="p" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#FFC6DC"/><stop offset="1" stop-color="#F582AC"/></radialGradient>
+</defs>
+<g id="envelope-back">
+<rect x="22" y="237" width="400" height="265" rx="22" fill="url(#b)"/>
+</g>
+<g id="envelope-flap">
+<path d="M26 250L203 56Q222 38 241 56L418 250Z" fill="url(#b)" stroke="url(#b)" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="card">
+<rect x="70" y="18" width="304" height="380" rx="20" fill="url(#c)" stroke="#D9C596" stroke-width="5"/>
+</g>
+<g id="heart">
+<path transform="translate(-8 18)" d="M230 222C205 200 158 171 158 123C158 92 180 73 189 73C210 70 224 84 230 98C236 84 250 70 271 73C285 73 302 92 302 123C302 171 255 200 230 222Z" fill="url(#h)"/>
+</g>
+<g id="envelope-front">
+<path d="M22 243Q22 232 32 239L222 366L412 239Q422 232 422 243V480Q422 502 400 502H44Q22 502 22 480Z" fill="url(#f)"/>
+</g>
+<g id="envelope-folds" fill="none" stroke="#BF7D22" stroke-width="13" stroke-linecap="round">
+<path d="M34 490L222 366"/>
+<path d="M410 490L222 366"/>
+</g>
+<g id="posy-stems" fill="none" stroke="#79CB83" stroke-width="14" stroke-linecap="round">
+<path d="M298 494Q350 462 388 405"/>
+<path d="M298 494Q370 470 446 453"/>
+<path d="M298 494Q390 440 456 373"/>
+</g>
+<g id="posy-leaves" fill="#94DB9C">
+<path d="M340 466Q290 466 277 419Q327 416 340 466Z"/>
+<path d="M352 478Q390 456 429 493Q382 521 352 478Z"/>
+</g>
+<g id="posy-blooms" fill="url(#p)" stroke="#FFF0E8" stroke-width="5">
+<g transform="translate(386 400)"><g id="bl"><ellipse cy="-21" rx="17.5" ry="21" transform="rotate(0)"/><ellipse cy="-21" rx="17.5" ry="21" transform="rotate(72)"/><ellipse cy="-21" rx="17.5" ry="21" transform="rotate(144)"/><ellipse cy="-21" rx="17.5" ry="21" transform="rotate(216)"/><ellipse cy="-21" rx="17.5" ry="21" transform="rotate(288)"/></g></g>
+<use href="#bl" transform="translate(455 368)"/>
+<use href="#bl" transform="translate(447 450)"/>
+</g>
+<g id="bloom-centres" fill="#FFD84D" stroke="#D99A14" stroke-width="3">
+<circle cx="386" cy="400" r="14"/><circle cx="455" cy="368" r="14"/><circle cx="447" cy="450" r="14"/>
+</g>
+</svg>

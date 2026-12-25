@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bark" gradientUnits="userSpaceOnUse" x1="330" y1="150" x2="260" y2="270">
+<stop offset="0" stop-color="#F2B87C"/><stop offset=".55" stop-color="#D99255"/><stop offset="1" stop-color="#B0693A"/>
+</linearGradient>
+<linearGradient id="pbark" gradientUnits="userSpaceOnUse" x1="150" y1="320" x2="180" y2="470">
+<stop offset="0" stop-color="#F5C28C"/><stop offset=".55" stop-color="#C98350"/><stop offset="1" stop-color="#8A4E2B"/>
+</linearGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFCF3"/><stop offset=".55" stop-color="#FBF6E9"/><stop offset="1" stop-color="#E6DCC3"/>
+</linearGradient>
+</defs>
+<g id="root-body">
+<path fill="url(#bark)" d="M92 67C112 46 152 46 188 64C238 89 275 130 319 178C365 228 405 301 450 375C466 402 488 430 492 450C496 468 480 478 466 468C445 455 420 425 388 392C332 335 253 281 184 232C133 196 80 158 73 122C69 101 79 80 92 67Z"/>
+</g>
+<g id="root-shadow">
+<path fill="#8A4E2B" opacity=".75" d="M74 128C87 166 137 205 195 243C270 297 337 345 391 395C423 428 450 462 472 471C455 440 425 412 388 375C332 323 258 275 190 228C137 192 92 160 74 128Z"/>
+</g>
+<g id="root-highlight">
+<path fill="none" stroke="#FBD6A6" stroke-width="22" stroke-linecap="round" d="M137 76C186 87 232 126 285 185C328 234 363 282 395 332"/>
+</g>
+<g id="stem-stub">
+<path fill="#B8905F" d="M96 97L62 68C57 61 62 51 69 44C75 38 83 34 91 39L123 69C124 83 110 97 96 97Z"/>
+<ellipse cx="77" cy="54" rx="21" ry="12" transform="rotate(-48 77 54)" fill="#EFD6A6"/>
+</g>
+<g id="root-bark-lines" fill="none" stroke="#54311D" stroke-width="13" stroke-linecap="round">
+<path d="M170 87Q160 109 141 121"/>
+<path d="M236 134Q226 154 207 164"/>
+<path d="M310 207Q297 228 277 238"/>
+<path d="M378 302Q368 317 353 325"/>
+<path d="M420 378Q411 389 400 393"/>
+</g>
+<g id="piece-bark" transform="translate(14 -44)">
+<path fill="url(#pbark)" d="M108 326L200 307C240 307 267 338 267 377C267 414 246 441 218 447L130 474Z"/>
+<ellipse cx="119" cy="400" rx="68" ry="76" transform="rotate(-10 119 400)" fill="#54311D"/>
+</g>
+<g id="piece-bark-lines" transform="translate(14 -44)" fill="none" stroke="#54311D" stroke-width="12" stroke-linecap="round">
+<path d="M196 330Q209 343 213 359"/>
+<path d="M234 361Q244 374 244 390"/>
+<path d="M205 397Q214 411 212 427"/>
+</g>
+<g id="piece-inner-peel" transform="translate(14 -44)">
+<ellipse cx="119" cy="400" rx="58" ry="66" transform="rotate(-10 119 400)" fill="#F0A995"/>
+</g>
+<g id="piece-flesh" transform="translate(14 -44)">
+<ellipse cx="119" cy="400" rx="44" ry="52" transform="rotate(-10 119 400)" fill="url(#flesh)"/>
+</g>
+<g id="piece-flesh-shadow" transform="translate(14 -44)">
+<path fill="#E6DCC3" d="M161 393C167 423 150 448 125 451C145 438 158 418 161 393Z"/>
+</g>
+<g id="piece-core" transform="translate(14 -44)">
+<ellipse cx="119" cy="400" rx="14" ry="16" fill="#7D6841"/>
+</g>
+</svg>

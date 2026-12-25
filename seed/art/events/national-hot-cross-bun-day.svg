@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="top" cx="0.34" cy="0.28" r="0.8">
+<stop offset="0" stop-color="#F9AE52"/><stop offset="0.6" stop-color="#E99234"/><stop offset="1" stop-color="#D67C27"/>
+</radialGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#FBD99C"/><stop offset="0.6" stop-color="#F3C57E"/><stop offset="1" stop-color="#E2A961"/>
+</linearGradient>
+<linearGradient id="edge" x1="0.2" y1="0" x2="0.7" y2="1">
+<stop offset="0.65" stop-color="#A8561A" stop-opacity="0"/><stop offset="1" stop-color="#A8561A" stop-opacity="0.55"/>
+</linearGradient>
+<clipPath id="dome"><path d="M22 286C22 166 120 82 256 82S490 166 490 286C490 344 390 366 256 366S22 344 22 286Z"/></clipPath>
+</defs>
+<g id="shadow"></g>
+<g id="bun-side"><path fill="url(#side)" d="M22 286C22 190 100 140 256 140S490 190 490 286V332C490 404 400 440 256 440S22 404 22 332Z"/></g>
+<g id="bun-top"><path fill="url(#top)" d="M22 286C22 166 120 82 256 82S490 166 490 286C490 344 390 366 256 366S22 344 22 286Z"/></g>
+<g id="top-shading"><path fill="url(#edge)" d="M22 286C22 166 120 82 256 82S490 166 490 286C490 344 390 366 256 366S22 344 22 286Z"/></g>
+<g id="raisins" fill="#3E1F1A">
+<ellipse cx="180" cy="130" rx="21" ry="16" transform="rotate(-25 180 130)"/>
+<ellipse cx="338" cy="135" rx="21" ry="16" transform="rotate(25 338 135)"/>
+<ellipse cx="80" cy="277" rx="20" ry="16" transform="rotate(-20 80 277)"/>
+<ellipse cx="171" cy="312" rx="21" ry="16" transform="rotate(25 171 312)"/>
+<ellipse cx="353" cy="291" rx="20" ry="16" transform="rotate(-20 353 291)"/>
+<ellipse cx="428" cy="307" rx="20" ry="16" transform="rotate(20 428 307)"/>
+</g>
+<g id="glaze-highlight" fill="#FFD596">
+<ellipse cx="122" cy="141" rx="35" ry="15" transform="rotate(-37 122 141)"/></g>
+<g id="cross-shading" clip-path="url(#dome)" fill="none" stroke="#DDB873" stroke-width="74">
+<path d="M22 172C110 224 190 223 260 221S410 210 498 164"/>
+<path d="M271 62C245 120 243 165 250 220S267 320 261 390"/>
+</g>
+<g id="cross" clip-path="url(#dome)" fill="none" stroke="#FFF3D6" stroke-width="65">
+<path d="M22 167C110 219 190 218 260 216S410 205 498 159"/>
+<path d="M266 60C240 118 238 163 245 218S262 318 256 388"/>
+</g>
+</svg>

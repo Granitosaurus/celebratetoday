@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDC94"/><stop offset="1" stop-color="#F5B960"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDAE5A"/><stop offset="1" stop-color="#D99443"/></linearGradient>
+<linearGradient id="mal" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFCF4"/><stop offset="1" stop-color="#FBEBD0"/></linearGradient>
+<linearGradient id="choc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E3B1E"/><stop offset="1" stop-color="#47230F"/></linearGradient>
+<radialGradient id="toast"><stop offset="0" stop-color="#A85F22"/><stop offset="0.6" stop-color="#C67F3B"/><stop offset="1" stop-color="#E5B06A"/></radialGradient>
+</defs>
+<!-- cracker: top face corners L(26,y) F(330) R(486) B(182) -->
+<g id="cracker-bottom">
+<path d="M32 326 Q22 320 36 314 L170 266 Q182 262 196 264 L474 302 Q492 306 478 314 L350 376 Q338 382 322 380 Z" fill="url(#face)"/>
+</g>
+<g id="cracker-bottom-edge">
+<path d="M26 320 Q28 328 40 330 L326 380 Q340 382 352 376 L480 313 Q488 309 486 306 L486 350 Q486 358 474 364 L352 424 Q340 432 324 429 L42 378 Q26 374 26 362 Z" fill="url(#edge)"/>
+<path d="M336 381 L336 430 Q344 430 352 424 L474 364 Q486 358 486 350 L486 306 Q484 310 476 314 L352 376 Q344 381 336 381Z" fill="#C57F37"/>
+</g>
+<g id="chocolate">
+<path d="M14 288 L180 240 L498 280 L498 312 Q498 320 486 326 L354 390 Q342 396 326 393 L28 339 Q14 336 14 324 Z" fill="url(#choc)"/>
+</g>
+<g id="chocolate-drips">
+<path d="M70 340 L150 355 Q132 360 132 378 L132 386 Q132 404 113 402 Q96 400 97 382 L97 368 Q96 350 70 340Z" fill="#5E3219"/>
+<path d="M248 373 L330 388 L354 385 Q326 394 324 410 L324 420 Q323 440 303 437 Q286 434 287 415 L287 401 Q285 382 248 373Z" fill="#5E3219"/>
+</g>
+<g id="chocolate-highlight">
+<path d="M28 325 L87 336 M160 349 L250 366" stroke="#A8693F" stroke-width="10" stroke-linecap="round" fill="none"/>
+<path d="M108 372 L108 385 M298 405 L298 419" stroke="#A8693F" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="marshmallow">
+<path d="M52 222 C18 226 8 266 26 289 C40 312 76 318 108 308 C126 336 182 346 218 330 C244 358 318 374 350 355 C380 366 420 346 436 325 C478 326 508 296 500 262 C496 236 476 224 456 224 L186 184 Z" fill="url(#mal)"/>
+</g>
+<g id="marshmallow-shadow">
+<path d="M22 281 C38 310 76 318 108 308 C126 336 182 346 218 330 C244 358 318 374 350 355 C380 366 420 346 436 325 C470 326 496 309 501 281 C485 305 456 310 428 303 C412 331 376 345 345 334 C312 351 250 340 222 307 C190 325 132 318 112 287 C78 300 40 299 22 281Z" fill="#E6CBA4"/>
+</g>
+<g id="toasted-patches">
+<ellipse cx="67" cy="274" rx="33" ry="20" fill="url(#toast)" transform="rotate(12 67 274)"/>
+<ellipse cx="260" cy="311" rx="52" ry="24" fill="url(#toast)" transform="rotate(9 260 311)"/>
+<ellipse cx="443" cy="276" rx="35" ry="21" fill="url(#toast)" transform="rotate(-24 443 276)"/>
+</g>
+<g id="cracker-top-edge">
+<path d="M26 182 Q28 190 40 192 L326 242 Q340 244 352 238 L480 175 Q488 171 486 168 L486 212 Q486 220 474 226 L352 286 Q340 294 324 291 L42 240 Q26 236 26 224 Z" fill="url(#edge)"/>
+<path d="M336 243 L336 292 Q344 292 352 286 L474 226 Q486 220 486 212 L486 168 Q484 172 476 176 L352 238 Q344 243 336 243Z" fill="#C57F37"/>
+</g>
+<g id="cracker-top">
+<path d="M32 188 Q18 181 36 175 L170 91 Q182 84 198 86 L474 162 Q494 169 478 176 L352 238 Q340 244 326 242 Z" fill="url(#face)"/>
+</g>
+<g id="cracker-holes" fill="#A8662A">
+<!-- grid: bilinear on top face -->
+<ellipse cx="185" cy="124" rx="19" ry="12"/><ellipse cx="262" cy="142" rx="19" ry="12"/><ellipse cx="339" cy="160" rx="19" ry="12"/>
+<ellipse cx="138" cy="155" rx="20" ry="13"/><ellipse cx="217" cy="173" rx="20" ry="13"/><ellipse cx="296" cy="191" rx="20" ry="13"/>
+</g>
+</svg>

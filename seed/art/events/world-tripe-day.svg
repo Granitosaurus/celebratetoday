@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="tr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF0CF"/><stop offset="1" stop-color="#F0D8A4"/></linearGradient>
+ <linearGradient id="hc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CB9F62"/><stop offset="1" stop-color="#E5C48A"/></linearGradient>
+ <linearGradient id="fd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4DCA8"/><stop offset="1" stop-color="#D2A966"/></linearGradient>
+ <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#EFE4C8"/></linearGradient>
+ <linearGradient id="bw" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#7DB2E0"/><stop offset=".5" stop-color="#4E86BC"/><stop offset="1" stop-color="#3A6894"/></linearGradient>
+ <!-- soft, slightly uneven hexagon: tripe cell, not wax comb -->
+ <path id="c" d="M-3,-22 Q1,-25 6,-22 L17,-15 Q22,-12 21,-6 L19,9 Q20,14 14,16 L4,22 Q0,26 -5,22 L-17,15 Q-22,12 -20,6 L-21,-9 Q-21,-13 -15,-15Z" fill="url(#hc)"/>
+</defs>
+<g id="shadow"><ellipse cx="256" cy="420" rx="150" ry="16" fill="#3A668F" opacity=".18"/></g>
+<g id="bowl-back">
+ <ellipse cx="256" cy="279" rx="236" ry="79" fill="url(#bw)"/>
+ <ellipse cx="256" cy="281" rx="219" ry="68" fill="#3D6C99"/>
+</g>
+<g id="sauce"><ellipse cx="256" cy="285" rx="214" ry="63" fill="url(#mk)"/></g>
+<g id="tripe-fold">
+ <!-- thickness of the piece, seen along its edge -->
+ <path transform="translate(5,7)" d="M112,312 C86,292 128,264 108,238 C86,208 134,198 124,170 C112,136 138,116 164,120 C188,122 178,88 208,86 C234,86 236,110 262,100 C288,88 304,80 324,96 C342,112 376,92 390,122 C400,144 388,162 408,176 C438,196 402,224 418,244 C438,270 404,286 414,312Z" fill="#C59C60"/>
+</g>
+<g id="tripe-body">
+ <path d="M112,312 C86,292 128,264 108,238 C86,208 134,198 124,170 C112,136 138,116 164,120 C188,122 178,88 208,86 C234,86 236,110 262,100 C288,88 304,80 324,96 C342,112 376,92 390,122 C400,144 388,162 408,176 C438,196 402,224 418,244 C438,270 404,286 414,312Z" fill="url(#tr)"/>
+</g>
+<g id="honeycomb-cells">
+ <!-- rows bow and tilt so the surface drapes instead of forming a flat grid -->
+ <use href="#c" transform="translate(179,143) rotate(-12) scale(.95,.92)"/>
+ <use href="#c" transform="translate(232,128) rotate(-4)"/>
+ <use href="#c" transform="translate(287,126) rotate(9) scale(1,.95)"/>
+ <use href="#c" transform="translate(152,189) rotate(-16) scale(.88,.95)"/>
+ <use href="#c" transform="translate(206,179) rotate(-8)"/>
+ <use href="#c" transform="translate(261,171) rotate(1) scale(1.04,1)"/>
+ <use href="#c" transform="translate(316,176) rotate(12)"/>
+ <use href="#c" transform="translate(178,233) rotate(-12)"/>
+ <use href="#c" transform="translate(233,222) scale(1.05,1)"/>
+ <use href="#c" transform="translate(289,220) rotate(7)"/>
+ <use href="#c" transform="translate(344,230) rotate(14)"/>
+ <use href="#c" transform="translate(150,281) rotate(-12)"/>
+ <use href="#c" transform="translate(204,274) rotate(-7) scale(1,.94)"/>
+ <use href="#c" transform="translate(261,267)"/>
+ <use href="#c" transform="translate(317,271) rotate(10)"/>
+ <use href="#c" transform="translate(372,280) rotate(15)"/>
+ <use href="#c" transform="translate(389,234) rotate(18) scale(.65,.85)"/>
+ <!-- curled corner: smooth underside turned over the face -->
+ <path d="M312,95 C332,100 350,95 366,104 C390,118 390,138 398,154 C408,176 436,190 420,218 C402,192 370,204 346,184 C318,162 340,128 312,95Z" transform="translate(-9,9)" fill="#A87C42" opacity=".45"/>
+ <path d="M312,95 C332,100 350,95 366,104 C390,118 390,138 398,154 C408,176 436,190 420,218 C402,192 370,204 346,184 C318,162 340,128 312,95Z" fill="url(#fd)"/>
+ <path d="M330,107 C358,104 382,124 388,152 C394,172 408,180 415,193" fill="none" stroke="#FDF0CF" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="sauce-front">
+ <path d="M70,304 C90,286 118,300 142,294 C172,284 190,306 226,298 C258,290 280,306 312,297 C344,288 366,306 394,296 C416,290 430,296 444,305 C440,332 360,348 256,348 C152,348 72,330 70,304Z" fill="url(#mk)"/>
+ <path d="M118,303 C144,292 170,300 190,305 M250,302 C280,310 300,305 318,302" fill="none" stroke="#E6D6AE" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="onion-rings" fill="none" stroke-linecap="round">
+ <ellipse cx="102" cy="297" rx="38" ry="17" transform="rotate(-10 102 297)" stroke="#A3B055" stroke-width="15"/>
+ <ellipse cx="102" cy="294" rx="38" ry="17" transform="rotate(-10 102 294)" stroke="#D5DF93" stroke-width="12"/>
+ <ellipse cx="370" cy="322" rx="42" ry="17" transform="rotate(7 370 322)" stroke="#A3B055" stroke-width="15"/>
+ <ellipse cx="370" cy="319" rx="42" ry="17" transform="rotate(7 370 319)" stroke="#D5DF93" stroke-width="12"/>
+ <path d="M172,322 C188,343 232,346 256,329" stroke="#A3B055" stroke-width="16"/>
+ <path d="M172,319 C188,340 232,343 256,326" stroke="#D5DF93" stroke-width="12"/>
+</g>
+<g id="parsley" fill="#5E9444">
+ <ellipse cx="143" cy="322" rx="11" ry="6" transform="rotate(25 143 322)"/>
+ <ellipse cx="291" cy="328" rx="12" ry="7" transform="rotate(-20 291 328)"/>
+ <ellipse cx="304" cy="336" rx="8" ry="5" transform="rotate(30 304 336)"/>
+ <ellipse cx="432" cy="286" rx="10" ry="6" transform="rotate(35 432 286)"/>
+</g>
+<g id="bowl-front">
+ <path d="M20,279 C20,323 126,358 256,358 C386,358 492,323 492,279 C488,368 394,436 256,436 C118,436 24,368 20,279Z" fill="url(#bw)"/>
+ <path d="M20,279 C20,323 126,358 256,358 C386,358 492,323 492,279 L470,285 C470,320 374,348 256,348 C138,348 42,320 42,285Z" fill="#95C3E8"/>
+</g>
+<g id="bowl-highlight">
+ <path d="M54,350 C78,386 122,408 168,417" fill="none" stroke="#B9D8F2" stroke-width="15" stroke-linecap="round" opacity=".85"/>
+</g>
+</svg>

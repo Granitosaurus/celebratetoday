@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sk" cx="0.34" cy="0.3" r="0.78">
+<stop offset="0" stop-color="#D6EF86"/><stop offset="0.55" stop-color="#B2DC55"/><stop offset="1" stop-color="#85B93C"/>
+</radialGradient>
+<radialGradient id="bl" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFEE6A"/><stop offset="0.55" stop-color="#F3E866" stop-opacity="0.85"/><stop offset="1" stop-color="#E4E568" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#63B04C"/><stop offset="1" stop-color="#3F8A3A"/>
+</linearGradient>
+<radialGradient id="fl" cx="0.42" cy="0.38" r="0.65">
+<stop offset="0" stop-color="#FFFCEC"/><stop offset="0.7" stop-color="#FDF6DC"/><stop offset="1" stop-color="#F4E9BE"/>
+</radialGradient>
+<radialGradient id="sd" cx="0.38" cy="0.32" r="0.75">
+<stop offset="0" stop-color="#F2DFA8"/><stop offset="0.6" stop-color="#E3C887"/><stop offset="1" stop-color="#C8A35F"/>
+</radialGradient>
+</defs>
+<g id="leaf">
+<path d="M202 70 C248 20 340 18 428 50 C368 110 270 118 202 70Z" fill="url(#lf)"/>
+<path d="M208 70 Q306 58 398 54" fill="none" stroke="#B5E088" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="stem">
+<path d="M177 100 C177 85 182 71 190 60 Q203 53 213 61 C204 74 202 86 203 100Z" fill="#8A6438"/>
+</g>
+<g id="whole-fruit" transform="translate(1.4 0) scale(0.929 1)">
+<path d="M203 90 C214 90 222 78 244 78 C330 78 386 150 386 241 C386 338 307 412 203 412 C99 412 20 338 20 241 C20 150 76 78 162 78 C184 78 192 90 203 90Z" fill="url(#sk)"/>
+</g>
+<g id="whole-fruit-shade" transform="translate(1.4 0) scale(0.929 1)">
+<path d="M20 241 C20 338 99 412 203 412 C307 412 386 338 386 241 C366 324 298 378 208 378 C115 378 42 324 20 241Z" fill="#6A9138" opacity="0.55"/>
+</g>
+<g id="whole-fruit-blush">
+<ellipse cx="115" cy="260" rx="92" ry="112" fill="url(#bl)"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="103" cy="160" rx="45" ry="27" transform="rotate(-38 103 160)" fill="#F4FBC8" opacity="0.85"/>
+</g>
+<g id="half-skin">
+<circle cx="332" cy="332" r="162" fill="#5E8F30"/>
+</g>
+<g id="half-flesh">
+<circle cx="332" cy="332" r="150" fill="url(#fl)"/>
+</g>
+<g id="half-centre">
+<circle cx="332" cy="332" r="12" fill="#F0E2AC"/>
+</g>
+<g id="seeds" fill="url(#sd)" transform="translate(332 332)">
+<!-- plump teardrops, narrow end inward, slightly irregular -->
+<path transform="rotate(-8) scale(0.86 1)" d="M0 -23 C10 -25 33 -62 33 -91 C33 -115 19 -128 0 -128 C-19 -128 -33 -115 -33 -91 C-33 -62 -10 -25 0 -23Z"/>
+<path transform="rotate(68) scale(0.86 1)" d="M0 -23 C10 -25 31 -60 31 -87 C31 -110 18 -122 0 -122 C-18 -122 -31 -110 -31 -87 C-31 -60 -10 -25 0 -23Z"/>
+<path transform="rotate(145) scale(0.86 1)" d="M0 -23 C10 -25 33 -62 33 -91 C33 -115 19 -128 0 -128 C-19 -128 -33 -115 -33 -91 C-33 -62 -10 -25 0 -23Z"/>
+<path transform="rotate(215) scale(0.86 1)" d="M0 -23 C10 -25 31 -60 31 -88 C31 -112 18 -124 0 -124 C-18 -124 -31 -112 -31 -88 C-31 -60 -10 -25 0 -23Z"/>
+<path transform="rotate(285) scale(0.86 1)" d="M0 -23 C10 -25 32 -62 32 -90 C32 -113 18 -126 0 -126 C-18 -126 -32 -113 -32 -90 C-32 -62 -10 -25 0 -23Z"/>
+</g>
+<g id="seed-highlights" fill="#FFF3CC" transform="translate(332 332)">
+<ellipse cx="-24" cy="-96" rx="7" ry="14" transform="rotate(-8 -24 -96)"/>
+<ellipse cx="93" cy="-45" rx="14" ry="8" transform="rotate(-20 93 -45)"/>
+<ellipse cx="50" cy="70" rx="8" ry="14" transform="rotate(-40 50 70)"/>
+<ellipse cx="-66" cy="64" rx="8" ry="14" transform="rotate(36 -66 64)"/>
+<ellipse cx="-97" cy="-36" rx="14" ry="8" transform="rotate(18 -97 -36)"/>
+</g>
+</svg>

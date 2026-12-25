@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4849F"/><stop offset="1" stop-color="#C95F80"/></linearGradient>
+<radialGradient id="body" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FAC6D1"/><stop offset="1" stop-color="#F3A5B6"/></radialGradient>
+<radialGradient id="fol" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFAF5"/><stop offset="1" stop-color="#FFE9DC"/></radialGradient>
+<linearGradient id="under" gradientUnits="userSpaceOnUse" x1="290" y1="200" x2="210" y2="385"><stop offset="0" stop-color="#0B7A78"/><stop offset="0.35" stop-color="#086462"/><stop offset="0.7" stop-color="#0E918D"/><stop offset="1" stop-color="#0E918D"/></linearGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="206" y1="179" x2="306" y2="382"><stop offset="0" stop-color="#0B7A78"/><stop offset="0.22" stop-color="#17B0AA"/><stop offset="1" stop-color="#12A5A0"/></linearGradient>
+</defs>
+<g id="ovary-rim"><ellipse cx="256" cy="256" rx="219" ry="168" fill="url(#rim)"/></g>
+<g id="ovary-body"><ellipse cx="256" cy="256" rx="199" ry="148" fill="url(#body)"/></g>
+<g id="follicles" fill="url(#fol)" stroke="#C95F80" stroke-width="7">
+<circle cx="411" cy="217" r="29"/>
+<circle cx="411" cy="295" r="29"/>
+<circle cx="346" cy="159" r="29"/>
+<circle cx="346" cy="353" r="29"/>
+<circle cx="101" cy="217" r="29"/>
+<circle cx="101" cy="295" r="29"/>
+<circle cx="166" cy="159" r="29"/>
+<circle cx="166" cy="353" r="29"/>
+</g>
+<g id="follicle-highlights" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round">
+<path d="M394 215Q396 202 409 200M394 293Q396 280 409 278M329 157Q331 144 344 142M329 351Q331 338 344 336M84 215Q86 202 99 200M84 293Q86 280 99 278M149 157Q151 144 164 142M149 351Q151 338 164 336"/>
+</g>
+<g id="ribbon-back" fill="none" stroke-width="34">
+<path d="M306 180C306 204 282 222 258 244C236 266 222 326 206 382" stroke="url(#under)"/>
+<path d="M206 181C206 154 228 139 256 139C284 139 306 154 306 181" stroke="#0B7A78"/>
+</g>
+<g id="ribbon-front" fill="none" stroke-width="34">
+<path d="M206 179C206 204 230 222 254 244C276 266 290 326 306 382" stroke="url(#front)"/>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#6FDCD5" stroke-width="7" stroke-linecap="round">
+<path d="M201 196C206 210 224 223 248 245C268 265 281 312 294 358"/>
+</g>
+</svg>

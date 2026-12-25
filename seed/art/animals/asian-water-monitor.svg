@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="100" y1="180" x2="260" y2="390"><stop offset="0" stop-color="#6E6956"/><stop offset=".6" stop-color="#4C4A3E"/><stop offset="1" stop-color="#393830"/></linearGradient>
+<clipPath id="tc"><path d="M350 290C390 290 405 316 432 316C452 316 468 290 468 260C468 232 450 215 427 204C400 190 368 184 352 160C334 132 345 95 376 68C362 90 356 108 365 128C378 160 425 160 462 188C490 210 502 240 500 274C497 325 468 363 432 362C400 362 385 350 350 350Z"/></clipPath>
+<g id="foot" fill="none" stroke-linecap="round">
+<path stroke="#666153" stroke-width="13" d="M0 0Q-22 0-42 12M0 0Q-16 8-27 27M0 0Q-2 14-5 31M0 0Q10 12 18 30M0 0Q22 6 38 21"/>
+</g>
+<g id="claw" fill="none" stroke="#14130F" stroke-width="9" stroke-linecap="round">
+<path d="M-42 12Q-52 17-52 27M-27 27Q-34 34-32 42M-5 31Q-9 39-5 45M18 30Q18 39 25 43M38 21Q45 26 50 34"/>
+</g>
+</defs>
+<g id="far-legs">
+<g fill="none" stroke="#2C2C26" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="30" d="M262 325L296 345L290 370"/>
+<path stroke-width="32" d="M365 325L420 350L436 370"/>
+</g>
+<use xlink:href="#foot" transform="translate(289 369) scale(.8)"/><use xlink:href="#claw" transform="translate(289 369) scale(.8)"/>
+<use xlink:href="#foot" transform="translate(440 372) scale(.8)"/><use xlink:href="#claw" transform="translate(440 372) scale(.8)"/>
+</g>
+<g id="tail">
+<path fill="url(#skin)" d="M350 290C390 290 405 316 432 316C452 316 468 290 468 260C468 232 450 215 427 204C400 190 368 184 352 160C334 132 345 95 376 68C362 90 356 108 365 128C378 160 425 160 462 188C490 210 502 240 500 274C497 325 468 363 432 362C400 362 385 350 350 350Z"/>
+</g>
+<g id="tail-bands" clip-path="url(#tc)" stroke="#EDCB52" fill="none">
+<path stroke-width="24" d="M420 290L406 375"/>
+<path stroke-width="24" d="M445 295L500 350"/>
+<path stroke-width="24" d="M450 251L520 244"/>
+<path stroke-width="24" d="M455 165L420 225"/>
+<path stroke-width="23" d="M390 140L374 200"/>
+<path stroke-width="19" d="M320 130L385 116"/>
+</g>
+<g id="body">
+<path fill="url(#skin)" d="M165 255C195 262 215 280 252 277C285 269 340 269 372 289C390 301 392 340 372 350C345 357 325 356 300 360C270 363 240 357 222 342C200 325 190 298 155 291Z"/>
+</g>
+<g id="belly">
+<path fill="#EEDC9C" d="M135 286C170 289 200 305 225 328C250 348 290 347 320 344C345 342 365 341 380 341C372 355 340 354 300 360C270 363 240 357 222 342C200 325 188 298 135 291Z"/>
+</g>
+<g id="back-spots" fill="#F5D65E">
+<g id="row"><circle cx="253" cy="290" r="9.5"/><circle cx="247" cy="311" r="10.5"/><circle cx="254" cy="331" r="9"/></g>
+<use xlink:href="#row" x="29" y="-4"/><use xlink:href="#row" x="58" y="-3"/><use xlink:href="#row" x="87" y="2"/><use xlink:href="#row" x="115" y="11"/>
+</g>
+<g id="near-hind-leg">
+<path fill="none" stroke="url(#skin)" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M372 340L394 360L380 381"/>
+<use xlink:href="#foot" transform="translate(378 383)"/>
+</g>
+<g id="near-front-leg">
+<path fill="none" stroke="#565346" stroke-width="34" stroke-linecap="round" stroke-linejoin="round" d="M228 326L224 360L197 378"/>
+<circle cx="224" cy="352" r="8" fill="#F5D65E"/>
+<use xlink:href="#foot" transform="translate(194 381)"/>
+</g>
+<g id="claws"><use xlink:href="#claw" transform="translate(378 383)"/><use xlink:href="#claw" transform="translate(194 381)"/></g>
+<g id="tongue">
+<path fill="none" stroke="#7E6C9E" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" d="M82 276Q60 290 42 285Q30 282 20 270M42 285Q32 291 24 303"/>
+</g>
+<g id="neck-head">
+<path fill="url(#skin)" d="M68 270C68 258 82 252 100 249C118 239 142 234 162 240C185 248 205 270 245 281Q232 310 208 315C190 298 175 292 145 293C115 292 85 285 72 279Q68 275 68 270Z"/>
+<path fill="#918E80" d="M68 270C68 258 82 252 101 249Q110 262 100 275L72 278Q68 275 68 270Z"/>
+<path fill="#EEDC9C" d="M72 278C100 280 130 282 160 285C185 290 200 305 215 314L208 316C190 298 175 292 145 293C115 292 85 285 72 279Z"/>
+</g>
+<g id="eye-stripe" fill="none" stroke-linecap="round">
+<path stroke="#F3DC85" stroke-width="12" d="M106 275C135 276 165 275 190 283Q205 289 215 294"/>
+<path stroke="#14130F" stroke-width="14" d="M124 260C145 261 170 260 190 269Q207 277 222 283"/>
+</g>
+<g id="eye"><circle cx="122" cy="257" r="10.5" fill="#D9B84A"/><circle cx="122" cy="257" r="7.5" fill="#14130F"/><circle cx="119.5" cy="254.5" r="2.5" fill="#fff"/></g>
+<g id="nostril"><ellipse cx="82" cy="263" rx="5" ry="3.5" fill="#14130F"/></g>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tray" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#FA6254"/><stop offset=".55" stop-color="#E23530"/><stop offset="1" stop-color="#C92A28"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C12A2A"/><stop offset="1" stop-color="#931A1F"/></linearGradient>
+<radialGradient id="fur" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E6AD6C"/><stop offset=".65" stop-color="#CC8C4C"/><stop offset="1" stop-color="#A96A34"/></radialGradient>
+<radialGradient id="ball" cx=".35" cy=".3" r=".72"><stop offset="0" stop-color="#8a6a3a" stop-opacity="0"/><stop offset=".6" stop-color="#8a6a3a" stop-opacity=".08"/><stop offset="1" stop-color="#6a4a25" stop-opacity=".48"/></radialGradient>
+<radialGradient id="tyre" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4a5058"/><stop offset="1" stop-color="#25282d"/></radialGradient>
+<radialGradient id="hub" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF6E5"/><stop offset="1" stop-color="#DCCBA6"/></radialGradient>
+<clipPath id="bc"><circle cx="100" cy="216" r="62"/></clipPath>
+</defs>
+<g id="ground-shadow"/>
+<g id="handle"><path d="M320 292 L450 137" fill="none" stroke="#2F3338" stroke-width="19" stroke-linecap="round"/></g>
+<g id="handle-grip"><circle cx="463" cy="122" r="19" fill="none" stroke="#2F3338" stroke-width="15"/></g>
+<g id="beach-ball"><circle cx="100" cy="216" r="62" fill="#FFF6E5"/></g>
+<g id="ball-panels">
+<g clip-path="url(#bc)" fill="#3A9DE6">
+<path d="M102 194 Q70 180 40 200 L14 206 L20 290 L84 290 Q70 228 102 194Z"/>
+<path d="M102 194 Q78 184 72 159 L66 130 L134 130 L128 159 Q124 182 102 194Z"/>
+<path d="M102 194 Q134 182 161 201 L186 207 L180 290 L118 290 Q134 228 102 194Z"/>
+</g>
+<circle cx="100" cy="216" r="62" fill="url(#ball)"/>
+<circle cx="100" cy="194" r="9" fill="#2374BC"/>
+</g>
+<g id="teddy-ears">
+<g fill="url(#fur)"><circle cx="208" cy="164" r="18"/><circle cx="280" cy="164" r="18"/></g>
+<g fill="#EBC792"><circle cx="209" cy="165" r="9"/><circle cx="279" cy="165" r="9"/></g>
+</g>
+<g id="teddy-body"><path d="M200 290 Q198 228 244 226 Q290 228 288 290Z" fill="#B9783F"/></g>
+<g id="teddy-head"><ellipse cx="244" cy="199" rx="48" ry="43" fill="url(#fur)"/></g>
+<g id="teddy-face">
+<ellipse cx="244" cy="218" rx="25" ry="19" fill="#F2D3A3"/>
+<g fill="#2a1d16"><circle cx="224" cy="192" r="7.5"/><circle cx="264" cy="192" r="7.5"/><ellipse cx="244" cy="210" rx="11" ry="8"/></g>
+<path d="M244 215 V225" stroke="#2a1d16" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="wagon-tray"><rect x="24" y="237" width="310" height="104" rx="22" fill="url(#tray)"/></g>
+<g id="tray-rim"><rect x="20" y="235" width="318" height="21" rx="10.5" fill="url(#rim)"/></g>
+<g id="wheels" fill="url(#tyre)"><circle cx="86" cy="367" r="52"/><circle cx="272" cy="367" r="52"/></g>
+<g id="wheel-hubs" fill="url(#hub)"><circle cx="86" cy="367" r="23"/><circle cx="272" cy="367" r="23"/></g>
+</svg>

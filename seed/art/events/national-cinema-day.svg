@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="pop" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFF6D2"/><stop offset="0.55" stop-color="#FFEDB3"/><stop offset="0.82" stop-color="#F9D774"/><stop offset="1" stop-color="#DF9E28"/></radialGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="80" y1="160" x2="370" y2="490"><stop offset="0" stop-color="#E8434A"/><stop offset="0.55" stop-color="#D62F36"/><stop offset="1" stop-color="#B2222C"/></linearGradient>
+<linearGradient id="white" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="360" y2="0"><stop offset="0" stop-color="#FFF6E9"/><stop offset="0.6" stop-color="#FFF6E9"/><stop offset="1" stop-color="#E6D3C4"/></linearGradient>
+<linearGradient id="tk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDA78"/><stop offset="0.55" stop-color="#FFBC3C"/><stop offset="1" stop-color="#F5A623"/></linearGradient>
+<path id="k" d="M-18-36C-12-54 20-54 23-34C42-41 57-15 40-2C59 12 46 41 23 35C18 55-15 55-22 36C-44 45-60 17-41 3C-59-13-44-42-18-36Z"/>
+</defs>
+<g id="popcorn-back" fill="url(#pop)">
+<use href="#k" transform="translate(162 98) rotate(-12) scale(1.05)"/>
+<use href="#k" transform="translate(281 96) rotate(16) scale(1.05)"/>
+<use href="#k" transform="translate(221 66) rotate(4) scale(1.02)"/>
+<use href="#k" transform="translate(112 134) rotate(20) scale(.94)"/>
+<use href="#k" transform="translate(329 134) rotate(-18) scale(.94)"/>
+</g>
+<g id="bucket-inner"><path d="M80 164Q220 112 360 164Q220 214 80 164Z" fill="#8E1B24"/></g>
+<g id="popcorn-front" fill="url(#pop)">
+<use href="#k" transform="translate(194 126) rotate(22)"/>
+<use href="#k" transform="translate(262 134) rotate(-8)"/>
+<use href="#k" transform="translate(134 160) rotate(-6) scale(.82)"/>
+<use href="#k" transform="translate(315 164) rotate(10) scale(.82)"/>
+<use href="#k" transform="translate(225 172) rotate(-20) scale(.86)"/>
+</g>
+<g id="bucket-body"><path d="M80 164Q220 208 360 164L318 470Q220 506 122 470Z" fill="url(#white)"/></g>
+<g id="bucket-stripes" fill="url(#red)">
+<path d="M80 164Q100 170.3 120 174.6L150 478.1Q136 475 122 470Z"/>
+<path d="M160 182Q180 185.3 200 185.7L206 487.7Q192 486.800 178 484.1Z"/>
+<path d="M240 185.7Q260 185.3 280 182L262 484.1Q248 486.8 234 487.7Z"/>
+<path d="M320 174.6Q340 170.3 360 164L318 470Q304 475 290 478.1Z"/>
+</g>
+<g id="bucket-rim">
+<path d="M76 154Q220 204 364 154Q372 166 361 176Q220 228 79 176Q68 166 76 154Z" fill="url(#red)"/>
+<path d="M82 160Q220 208 358 160" fill="none" stroke="#F4676B" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="ticket-shadow" transform="translate(342 386) rotate(20)"><path d="M-112-56H112V-20A20 20 0 0 0 112 20V56H-112V20A20 20 0 0 0-112-20Z" fill="#5A1118" opacity="0.35" transform="translate(3 9)"/></g>
+<g id="ticket-body" transform="translate(342 386) rotate(20)"><path d="M-112-56H112V-20A20 20 0 0 0 112 20V56H-112V20A20 20 0 0 0-112-20Z" fill="url(#tk)" stroke="#FFE6A6" stroke-width="9" stroke-linejoin="round"/></g>
+<g id="ticket-border" transform="translate(342 386) rotate(20)"><path d="M-102-46H102V-28.6A30 30 0 0 0 102 28.6V46H-102V28.6A30 30 0 0 0-102-28.6Z" fill="none" stroke="#9C4A12" stroke-width="12" stroke-linejoin="round"/></g>
+<g id="ticket-perforation" transform="translate(342 386) rotate(20)"><path d="M-52-37V38" stroke="#9C4A12" stroke-width="12" stroke-dasharray="17 12"/></g>
+<g id="ticket-star" transform="translate(342 386) rotate(20)"><path d="M25-39L35-13L63-12L41 5L49 32L25 17L1 32L9 5L-13-12L15-13Z" fill="#9C4A12"/></g>
+</svg>

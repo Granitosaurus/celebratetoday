@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6E070"/><stop offset="1" stop-color="#66B848"/></linearGradient>
+<linearGradient id="fr" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FF5A60"/><stop offset=".55" stop-color="#EC1C3A"/><stop offset="1" stop-color="#C40F2C"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#DA1532"/><stop offset="1" stop-color="#AA0C27"/></linearGradient>
+</defs>
+<g id="twig" transform="translate(0 42)">
+<path d="M30 112 Q140 82 256 92 Q380 102 482 72" fill="none" stroke="#96704A" stroke-width="24" stroke-linecap="round"/>
+<circle cx="256" cy="93" r="18" fill="#96704A"/>
+</g>
+<g id="leaf-left" transform="translate(0 42)">
+<path d="M256 90 L225 106" stroke="#86A844" stroke-width="16" stroke-linecap="round"/>
+<path d="M230 102 C212 200 150 305 22 356 C10 225 70 90 230 102Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-right" transform="translate(0 42)">
+<path d="M256 90 L287 106" stroke="#86A844" stroke-width="16" stroke-linecap="round"/>
+<path d="M282 102 C300 200 362 305 490 356 C502 225 442 90 282 102Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-veins" transform="translate(0 42)" fill="none" stroke="#EAF7C8" stroke-linecap="round">
+<g id="v">
+<path d="M228 105 Q126 190 48 320" stroke-width="12"/>
+<g stroke-width="11">
+<path d="M195 135 Q136 115 90 142"/><path d="M155 175 Q94 164 55 204"/><path d="M114 228 Q70 226 45 262"/>
+<path d="M195 135 Q202 192 176 232"/><path d="M155 175 Q168 236 134 280"/><path d="M114 228 Q123 280 92 308"/>
+</g>
+</g>
+<use href="#v" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="stalks" transform="translate(0 42)" fill="none" stroke="#A9C255" stroke-width="16" stroke-linecap="round">
+<path d="M256 98 V196"/>
+<path d="M256 98 Q218 120 190 172"/>
+<path d="M256 98 Q294 120 322 172"/>
+</g>
+<g id="fruit-back" transform="translate(0 42)">
+<rect x="202" y="188" width="108" height="164" rx="52" fill="url(#bk)"/>
+</g>
+<g id="fruit-left" transform="translate(0 42)">
+<rect x="136" y="162" width="108" height="164" rx="52" transform="rotate(20 190 162)" fill="url(#fr)"/>
+</g>
+<g id="fruit-right" transform="translate(0 42)">
+<rect x="268" y="162" width="108" height="164" rx="52" transform="rotate(-20 322 162)" fill="url(#fr)"/>
+</g>
+<g id="fruit-shading" transform="translate(0 42)" fill="none" stroke="#8A0A20" stroke-width="12" stroke-linecap="round" opacity=".55">
+<path d="M224 220 V272 Q222 306 196 313" transform="rotate(20 190 162)"/>
+<path d="M356 220 V272 Q354 306 328 313" transform="rotate(-20 322 162)"/>
+</g>
+<g id="fruit-highlights" transform="translate(0 42)" stroke="#FFB0B2" stroke-width="22" stroke-linecap="round">
+<path d="M164 205 V250" transform="rotate(20 190 162)"/>
+<path d="M296 205 V250" transform="rotate(-20 322 162)"/>
+<path d="M232 286 V316"/>
+</g>
+</svg>

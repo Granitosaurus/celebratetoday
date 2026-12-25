@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset=".5" stop-color="#E0E6EE"/><stop offset="1" stop-color="#D0D9E5"/></linearGradient>
+<radialGradient id="pink" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFC0D5"/><stop offset=".5" stop-color="#F878A6"/><stop offset="1" stop-color="#E4578A"/></radialGradient>
+<radialGradient id="white" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9F1"/></radialGradient>
+<linearGradient id="wrap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4F0EA"/><stop offset=".5" stop-color="#5CDAD2"/><stop offset="1" stop-color="#35BDB6"/></linearGradient>
+<circle id="pocket" r="24.5"/>
+<circle id="pill" r="20"/>
+</defs>
+<g id="blister-shadow"><rect x="26" y="72" width="400" height="267" rx="30" fill="#77869C"/></g>
+<g id="blister-base"><rect x="20" y="62" width="400" height="267" rx="30" fill="url(#foil)"/></g>
+<g id="blister-edge"><path fill="#9AA8BA" fill-rule="evenodd" d="M50 62H390Q420 62 420 92V299Q420 329 390 329H50Q20 329 20 299V92Q20 62 50 62ZM51 71Q29 71 29 93V298Q29 320 51 320H389Q411 320 411 298V93Q411 71 389 71Z"/></g>
+<g id="pill-pockets" fill="#9AA8BA">
+<use href="#pocket" x="114" y="116"/><use href="#pocket" x="167" y="116"/><use href="#pocket" x="220" y="116"/><use href="#pocket" x="273" y="116"/><use href="#pocket" x="326" y="116"/><use href="#pocket" x="379" y="116"/>
+<use href="#pocket" x="61" y="169"/><use href="#pocket" x="114" y="169"/><use href="#pocket" x="167" y="169"/><use href="#pocket" x="220" y="169"/><use href="#pocket" x="273" y="169"/><use href="#pocket" x="326" y="169"/><use href="#pocket" x="379" y="169"/>
+<use href="#pocket" x="61" y="222"/><use href="#pocket" x="114" y="222"/><use href="#pocket" x="167" y="222"/><use href="#pocket" x="220" y="222"/><use href="#pocket" x="273" y="222"/><use href="#pocket" x="326" y="222"/><use href="#pocket" x="379" y="222"/>
+<rect x="33" y="248.5" width="374" height="53" rx="26.5" fill="#8696AE"/>
+<g fill="#66758F"><use href="#pocket" x="61" y="275"/><use href="#pocket" x="114" y="275"/><use href="#pocket" x="167" y="275"/><use href="#pocket" x="220" y="275"/><use href="#pocket" x="273" y="275"/><use href="#pocket" x="326" y="275"/><use href="#pocket" x="379" y="275"/></g>
+</g>
+<g id="pills-active" fill="url(#pink)">
+<use href="#pill" x="113" y="115"/><use href="#pill" x="166" y="115"/><use href="#pill" x="219" y="115"/><use href="#pill" x="272" y="115"/><use href="#pill" x="325" y="115"/><use href="#pill" x="378" y="115"/>
+<use href="#pill" x="60" y="168"/><use href="#pill" x="113" y="168"/><use href="#pill" x="166" y="168"/><use href="#pill" x="219" y="168"/><use href="#pill" x="272" y="168"/><use href="#pill" x="325" y="168"/><use href="#pill" x="378" y="168"/>
+<use href="#pill" x="60" y="221"/><use href="#pill" x="113" y="221"/><use href="#pill" x="166" y="221"/><use href="#pill" x="219" y="221"/><use href="#pill" x="272" y="221"/><use href="#pill" x="325" y="221"/><use href="#pill" x="378" y="221"/>
+</g>
+<g id="pills-last-row" fill="url(#white)">
+<use href="#pill" x="60" y="274"/><use href="#pill" x="113" y="274"/><use href="#pill" x="166" y="274"/><use href="#pill" x="219" y="274"/><use href="#pill" x="272" y="274"/><use href="#pill" x="325" y="274"/><use href="#pill" x="378" y="274"/>
+</g>
+<g id="empty-pocket">
+<circle cx="61" cy="116" r="27" fill="#5E6C84"/>
+<path fill="#2C3444" d="M42 103L55 105L63 91L70 106L85 108L76 120L82 134L66 130L54 141L51 126L37 122L47 114Z"/>
+<path fill="#F4F7FA" d="M42 103L55 105L64 119L47 114ZM82 134L66 130L64 119L76 120Z"/>
+</g>
+<g id="wrapper-shadow"><rect x="-100" y="-90" width="200" height="190" rx="6" fill="#56657D" opacity=".35" transform="translate(368 330) rotate(12)"/></g>
+<g transform="translate(373 322) rotate(12)">
+<g id="wrapper-base"><rect x="-100" y="-88" width="200" height="176" fill="url(#wrap)"/></g>
+<g id="wrapper-serrations">
+<path fill="#7FE5DE" d="M-100-86V-88L-87.5-102L-75-88L-62.5-102L-50-88L-37.5-102L-25-88L-12.5-102L0-88L12.5-102L25-88L37.5-102L50-88L62.5-102L75-88L87.5-102L100-88V-86Z"/>
+<path fill="#35BDB6" d="M-100 86V88L-87.5 102L-75 88L-62.5 102L-50 88L-37.5 102L-25 88L-12.5 102L0 88L12.5 102L25 88L37.5 102L50 88L62.5 102L75 88L87.5 102L100 88V86Z"/>
+<path fill="#1FA6A0" d="M-100-86H100V-74H-100ZM-100 74H100V86H-100Z"/>
+</g>
+<g id="wrapper-ring">
+<circle r="67" fill="#0F6F73"/>
+<circle r="45" fill="#B5F3EE"/>
+<path fill="none" stroke="#E4FFFC" stroke-width="7" stroke-linecap="round" d="M-53 19A56 56 0 0 1 19-53"/>
+</g>
+<g id="wrapper-highlight" fill="#E4FFFC">
+<path d="M-92-66H-52Q-78-46-92-12Z"/>
+<path opacity=".7" d="M92 34V66H56Q80 54 92 34Z"/>
+</g>
+</g>
+</svg>

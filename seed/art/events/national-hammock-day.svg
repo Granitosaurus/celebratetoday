@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F4644A"/><stop offset="1" stop-color="#D63E2C"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFEDBC"/><stop offset="1" stop-color="#FFD77E"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5382A"/><stop offset="1" stop-color="#8E281F"/></linearGradient>
+<linearGradient id="trunk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDA070"/><stop offset="1" stop-color="#B0744A"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#A6E58A"/><stop offset="1" stop-color="#5DBB62"/></linearGradient>
+<linearGradient id="pil" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#E8D9BC"/></linearGradient>
+<linearGradient id="rope" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F6DA9C"/><stop offset="1" stop-color="#CFA25C"/></linearGradient>
+</defs>
+<g id="ground"></g>
+<g id="trunk-left"><path d="M26,62 Q46,50 66,62 L68,446 Q69,474 80,492 L12,492 Q23,474 24,446Z" fill="url(#trunk)"/></g>
+<g id="trunk-right"><path d="M446,62 Q466,50 486,62 L488,446 Q489,474 500,492 L432,492 Q443,474 444,446Z" fill="url(#trunk)"/></g>
+<g id="leaves">
+<path d="M24,108 C6,90 12,56 40,54 C38,24 82,10 104,34 C132,24 160,48 146,74 C162,98 130,124 106,108 C90,128 56,124 52,106 C44,116 32,116 24,108Z" fill="url(#leaf)"/>
+<path d="M488,108 C506,90 500,56 472,54 C474,24 430,10 408,34 C380,24 352,48 366,74 C350,98 382,124 406,108 C422,128 456,124 460,106 C468,116 480,116 488,108Z" fill="url(#leaf)"/>
+</g>
+<g id="hammock-inside">
+<path d="M116,246 C180,258 332,258 396,246 C336,306 176,306 116,246Z" fill="url(#in)"/>
+<path d="M116,246 C180,258 332,258 396,246" fill="none" stroke="#D9503C" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="pillow"><g transform="rotate(17 188 263)"><path d="M152,242 Q188,250 224,242 Q216,264 224,288 Q188,280 152,288 Q160,264 152,242Z" fill="url(#pil)" stroke="#EFE3CA" stroke-width="8" stroke-linejoin="round"/></g></g>
+<g id="book"><g transform="rotate(-12 312 268)">
+<path d="M278,248 Q296,240 312,251 Q328,240 346,248 L346,290 Q328,283 312,294 Q296,283 278,290Z" fill="#3D78B8" stroke="#3D78B8" stroke-width="6" stroke-linejoin="round"/>
+<path d="M283,249 Q298,244 309,254 L309,286 Q298,278 283,282Z M341,249 Q326,244 315,254 L315,286 Q326,278 341,282Z" fill="#FFF8EA"/>
+</g></g>
+<g id="hammock-cloth"><path d="M116,246 C176,306 336,306 396,246 L382,280 C334,422 178,422 130,280Z" fill="url(#red)" stroke="#E8503A" stroke-width="4" stroke-linejoin="round"/></g>
+<g id="stripes">
+<path d="M118.8,252.8 C176.4,329.2 335.6,329.2 393.2,252.8 L390.4,259.6 C335.2,352.4 176.8,352.4 121.6,259.6Z" fill="url(#cream)"/>
+<path d="M124.4,266.4 C177.2,375.6 334.8,375.6 387.6,266.4 L384.8,273.2 C334.4,398.8 177.6,398.8 127.2,273.2Z" fill="url(#cream)"/>
+</g>
+<g id="cords-left">
+<path d="M68,224 Q96,230 122,246 M68,224 L128,265 M68,224 Q86,258 136,283" fill="none" stroke="#C29048" stroke-width="10" stroke-linecap="round"/>
+<path d="M50,178 L68,224" stroke="#BC8C48" stroke-width="13" stroke-linecap="round"/><circle cx="68" cy="224" r="12" fill="#C9A063"/>
+</g>
+<g id="cords-right">
+<path d="M444,224 Q416,230 390,246 M444,224 L384,265 M444,224 Q426,258 376,283" fill="none" stroke="#C29048" stroke-width="10" stroke-linecap="round"/>
+<path d="M462,178 L444,224" stroke="#BC8C48" stroke-width="13" stroke-linecap="round"/><circle cx="444" cy="224" r="12" fill="#C9A063"/>
+</g>
+<g id="rope-loops">
+<path d="M20,162 Q46,174 72,162 L72,186 Q46,198 20,186Z" fill="url(#rope)"/>
+<path d="M440,162 Q466,174 492,162 L492,186 Q466,198 440,186Z" fill="url(#rope)"/>
+</g>
+</svg>

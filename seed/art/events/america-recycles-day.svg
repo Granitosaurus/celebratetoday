@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#62BDFA"/><stop offset="1" stop-color="#2A8ADA"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1C6FB8"/><stop offset="1" stop-color="#155A9C"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDC08A"/><stop offset="1" stop-color="#CF975C"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#86E48C"/><stop offset="1" stop-color="#3FA34D"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4EAEF"/><stop offset="0.35" stop-color="#F6F8FA"/><stop offset="1" stop-color="#8D9AA6"/></linearGradient>
+</defs>
+<g id="bin-inside"><path d="M94 192 L104 164 Q106 156 118 156 L394 156 Q406 156 408 164 L418 192 Z" fill="#0E3F70"/></g>
+<g id="cardboard">
+<path d="M97 72 L187 52 Q194 51 196 58 L232 220 L128 240 Z" fill="url(#card)"/>
+<path d="M97 72 L187 52 Q194 51 196 58 L201 82 L103 104 Z" fill="#F6D7A8"/>
+<path d="M105 92 L116 80 L127 87 L138 75 L149 82 L160 70 L171 77 L182 65 L195 71" fill="none" stroke="#9A6536" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="bottle"><g transform="rotate(3 258 190)">
+<path d="M240 40 L276 40 L276 80 C276 100 304 108 304 140 L304 220 L212 220 L212 140 C212 108 240 100 240 80 Z" fill="url(#glass)"/>
+<rect x="234" y="22" width="48" height="26" rx="7" fill="#2E8B42"/>
+</g></g>
+<g id="bottle-highlight"><g transform="rotate(3 258 190)"><path d="M229 182 L229 142 C230 122 244 112 251 100" fill="none" stroke="#E4FBE6" stroke-width="18" stroke-linecap="round"/></g></g>
+<g id="can"><g transform="rotate(10 355 170)">
+<path d="M312 98 Q312 90 320 84 L390 84 Q398 90 398 98 L398 224 L312 224 Z" fill="url(#metal)"/>
+<path d="M312 102 Q355 116 398 102 L398 114 Q355 128 312 114 Z" fill="#7F8D9A"/>
+</g></g>
+<g id="can-top"><g transform="rotate(10 355 170)">
+<ellipse cx="355" cy="84" rx="37" ry="12" fill="#C9D1D8" stroke="#6F7E8C" stroke-width="7"/>
+<ellipse cx="361" cy="84" rx="13" ry="5" fill="#64727F"/>
+</g></g>
+<g id="bin-body"><path d="M100 208 L412 208 L382 468 Q379 492 355 492 L157 492 Q133 492 130 468 Z" fill="url(#body)"/></g>
+<g id="bin-shading">
+<path d="M100 218 L412 218 L410 236 L102 236 Z" fill="#155A9C" opacity="0.55"/>
+<path d="M376 236 L410 236 L382 468 Q379 492 355 492 L350 492 Q364 488 366 468 Z" fill="#155A9C" opacity="0.35"/>
+</g>
+<g id="bin-rim">
+<rect x="82" y="180" width="348" height="42" rx="15" fill="url(#rim)"/>
+<rect x="96" y="184" width="320" height="9" rx="4.5" fill="#7CC4F5"/>
+</g>
+<g id="recycling-arrows"><g transform="translate(256 366) scale(0.88)" fill="#FFFFFF">
+<g id="a"><path d="M-33 -34.8 L0 -92 L19 -59.1" fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linejoin="round"/><path d="M42.4 -72.6 L36 -29.7 L-4.4 -45.6 Z"/></g>
+<use href="#a" transform="rotate(120)"/>
+<use href="#a" transform="rotate(240)"/>
+</g></g>
+</svg>

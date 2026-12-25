@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="crumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE5AE"/><stop offset="1" stop-color="#F2CF8F"/></linearGradient>
+<linearGradient id="toast" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC56E"/><stop offset="1" stop-color="#EDA44C"/></linearGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9843A"/><stop offset="1" stop-color="#C0702C"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9772F"/><stop offset="1" stop-color="#A8622A"/></linearGradient>
+<linearGradient id="dishg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC4E8"/><stop offset="1" stop-color="#3C94BC"/></linearGradient>
+<linearGradient id="rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFDFD"/><stop offset="1" stop-color="#C4D9DE"/></linearGradient>
+<linearGradient id="sage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4DC7E"/><stop offset="1" stop-color="#7FA05A"/></linearGradient>
+<!-- cube variants: light top, mid left, dark right -->
+<g id="cubeA" stroke-linejoin="round">
+<path d="M-29-15L4-29L30-12L28 17L-3 29L-28 12Z" fill="#C0702C" stroke="#C0702C" stroke-width="13"/>
+<path d="M-29-15L-3 3L-3 29L-28 12Z" fill="#F0AC55" stroke="#F0AC55" stroke-width="6"/>
+<path d="M-29-15L4-29L30-12L-3 3Z" fill="url(#crumb)" stroke="#FCE0A6" stroke-width="7"/>
+</g>
+<g id="cubeB" stroke-linejoin="round">
+<path d="M-29-15L4-29L30-12L28 17L-3 29L-28 12Z" fill="#C0702C" stroke="#C0702C" stroke-width="13"/>
+<path d="M-29-15L-3 3L-3 29L-28 12Z" fill="#FFE2A8" stroke="#FFE2A8" stroke-width="6"/>
+<path d="M-29-15L4-29L30-12L-3 3Z" fill="url(#toast)" stroke="#FAB860" stroke-width="7"/>
+</g>
+</defs>
+<g id="shadow"></g>
+<g id="dish-handles" fill="none" stroke-linecap="round">
+<path d="M70 272C14 260 10 320 82 320" stroke="#5AB0D6" stroke-width="26"/>
+<path d="M442 272C498 260 502 320 430 320" stroke="#4AA2C9" stroke-width="26"/>
+</g>
+<g id="dish-back-rim"><ellipse cx="256" cy="268" rx="200" ry="48" fill="#245971" stroke="#D3E3E6" stroke-width="18"/></g>
+<g id="stuffing-base"><path d="M76 274C86 234 130 205 165 208C185 165 225 146 270 146C325 146 350 180 362 202C405 204 434 240 438 274C400 325 112 325 76 274Z" fill="url(#base)"/></g>
+<g id="bread-cubes-back">
+<use href="#cubeB" transform="translate(150 232) rotate(-18)"/>
+<use href="#cubeA" transform="translate(206 190) rotate(14) scale(1.03)"/>
+<use href="#cubeB" transform="translate(271 174) rotate(-8) scale(1.04)"/>
+<use href="#cubeA" transform="translate(332 197) rotate(24)"/>
+<use href="#cubeB" transform="translate(380 238) rotate(-12) scale(.98)"/>
+<use href="#cubeB" transform="translate(236 233) rotate(36)"/>
+<use href="#cubeA" transform="translate(308 236) rotate(-28)"/>
+</g>
+<g id="bread-cubes-front">
+<use href="#cubeA" transform="translate(112 272) rotate(12)"/>
+<use href="#cubeB" transform="translate(175 278) rotate(-24) scale(1.08)"/>
+<use href="#cubeA" transform="translate(248 288) rotate(10) scale(1.08)"/>
+<use href="#cubeB" transform="translate(320 282) rotate(-15) scale(1.08)"/>
+<use href="#cubeA" transform="translate(393 278) rotate(24)"/>
+</g>
+<g id="celery-bits" fill="#B5D581" stroke="#B5D581" stroke-width="7" stroke-linejoin="round">
+<path transform="translate(176 235) rotate(-30)" d="M-17-4Q0-17 17-4L14 9Q0-2-14 9Z"/>
+<path transform="translate(347 241) rotate(30)" d="M-17-4Q0-17 17-4L14 9Q0-2-14 9Z"/>
+<path transform="translate(212 290) rotate(14)" d="M-17-4Q0-17 17-4L14 9Q0-2-14 9Z"/>
+<path transform="translate(356 298) rotate(-20)" d="M-17-4Q0-17 17-4L14 9Q0-2-14 9Z"/>
+</g>
+<g id="cranberries">
+<circle cx="138" cy="250" r="18" fill="#B3263A"/><circle cx="132" cy="244" r="5" fill="#EE7F8B"/>
+<circle cx="272" cy="250" r="18" fill="#B3263A"/><circle cx="266" cy="244" r="5" fill="#EE7F8B"/>
+<circle cx="354" cy="268" r="18" fill="#B3263A"/><circle cx="348" cy="262" r="5" fill="#EE7F8B"/>
+</g>
+<g id="dish-body">
+<path d="M56 268A200 48 0 0 0 456 268C454 340 428 385 398 399C350 421 162 421 114 399C84 385 58 340 56 268Z" fill="url(#dishg)"/>
+<path d="M84 328C92 358 108 378 130 388" fill="none" stroke="#BDE6F6" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="dish-front-rim"><path d="M56 268A200 48 0 0 0 456 268" fill="none" stroke="url(#rimg)" stroke-width="22" stroke-linecap="round"/></g>
+<g id="sage-sprig" transform="translate(260 162) scale(.7) translate(-260 -158)">
+<path transform="translate(260 158) rotate(-162)" d="M0 0C18-30 68-30 92 0C68 26 18 26 0 0Z" fill="url(#sage)"/>
+<path transform="translate(260 158) rotate(-20)" d="M0 0C18-30 68-30 92 0C68 26 18 26 0 0Z" fill="url(#sage)"/>
+<path transform="translate(260 158) rotate(-92)" d="M0 0C12-28 52-28 72 0C52 24 12 24 0 0Z" fill="#96BC68"/>
+<path d="M248 154L198 139M272 153L322 135M259 147L258 111" fill="none" stroke="#CFE3B3" stroke-width="5" stroke-linecap="round"/>
+<circle cx="260" cy="158" r="9" fill="#4F7438"/>
+</g>
+</svg>

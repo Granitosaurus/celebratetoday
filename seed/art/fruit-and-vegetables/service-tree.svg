@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2E874"/><stop offset="1" stop-color="#93C94C"/></linearGradient>
+<linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DD050"/><stop offset="1" stop-color="#70A83C"/></linearGradient>
+<radialGradient id="fb" cx=".32" cy=".35" r=".8"><stop offset="0" stop-color="#FFF59A"/><stop offset=".55" stop-color="#F5E058"/><stop offset="1" stop-color="#C9C13C"/></radialGradient>
+<radialGradient id="bl"><stop offset="0" stop-color="#E4492A"/><stop offset=".55" stop-color="#E05A32" stop-opacity=".9"/><stop offset="1" stop-color="#C4512D" stop-opacity="0"/></radialGradient>
+<path id="lf" d="M0 0C10-9 26-13 43-13L57-17L56-10L70-14L68-7L82-9L79-3L96 0L79 3L82 9L68 7L70 14L56 10L57 17L43 13C26 13 10 9 0 0Z"/>
+<path id="fr" d="M0 0C14 0 22 14 30 30C40 48 52 58 52 78C52 108 28 125 0 125C-28 125-52 108-52 78C-52 58-40 48-30 30C-22 14-14 0 0 0Z"/>
+<path id="cx" d="M0-10L5-5L14-7L10 1L14 9L5 7L0 13L-5 7L-14 9L-10 1L-14-7L-5-5Z"/>
+<clipPath id="cf"><use href="#fr"/></clipPath>
+</defs>
+<g id="leaf-midrib"><path d="M192 112C204 108 214 107 222 105C340 70 430 190 401 402" fill="none" stroke="#A9C46C" stroke-width="12" stroke-linecap="round"/></g>
+<g id="leaflets">
+<g fill="url(#lu)">
+<use href="#lf" transform="translate(264 101) rotate(-60) scale(.86)"/>
+<use href="#lf" transform="translate(322 120) rotate(-36) scale(.93)"/>
+<use href="#lf" transform="translate(366 159) rotate(-17)"/>
+<use href="#lf" transform="translate(393 216) rotate(1)"/>
+<use href="#lf" transform="translate(406 282) rotate(21)"/>
+<use href="#lf" transform="translate(407 349) rotate(40) scale(.96)"/>
+<use href="#lf" transform="translate(401 396) rotate(99) scale(.98)"/>
+</g>
+<g fill="url(#ld)">
+<use href="#lf" transform="translate(264 101) rotate(68) scale(.8)"/>
+<use href="#lf" transform="translate(322 120) rotate(94) scale(.86)"/>
+<use href="#lf" transform="translate(366 159) rotate(112) scale(.93)"/>
+<use href="#lf" transform="translate(393 216) rotate(129)"/>
+<use href="#lf" transform="translate(406 282) rotate(146)"/>
+<use href="#lf" transform="translate(407 349) rotate(155) scale(.96)"/>
+</g>
+</g>
+<g id="leaflet-veins" stroke="#E4F5B0" stroke-width="4" stroke-linecap="round" fill="none">
+<path d="M264 101l30-52M322 120l54-40M366 159l67-20M393 216h70M406 282l65 25M407 349l52 43M401 396l-10 66"/>
+<path d="M264 101l21 51M322 120l-4 57M366 159l-25 61M393 216l-44 54M406 282l-56 38M407 349l-61 29"/>
+</g>
+<g id="twig" fill="none" stroke-linecap="round">
+<path d="M30 130C80 108 130 122 175 117S225 100 252 80" stroke="#7C5736" stroke-width="22"/>
+<path d="M78 115Q68 96 56 88" stroke="#7C5736" stroke-width="13"/>
+<path d="M34 124C80 104 130 116 175 111" stroke="#B08A62" stroke-width="6"/>
+</g>
+<g id="fruit-stalks" fill="none" stroke="#7C5736" stroke-width="10.5" stroke-linecap="round">
+<path d="M175 118Q132 135 122 184M175 118Q184 160 178 208M175 118Q220 135 230 184"/>
+</g>
+<g id="fruit-back">
+<g transform="translate(178 203) rotate(-2) scale(1.04)"><use href="#fr" fill="url(#fb)"/><use href="#fr" fill="#8A7418" opacity=".36"/></g>
+</g>
+<g id="fruit-left"><use href="#fr" fill="url(#fb)" transform="translate(122 177) rotate(17) scale(1.04)"/></g>
+<g id="fruit-right"><use href="#fr" fill="url(#fb)" transform="translate(231 177) rotate(-16) scale(1.04)"/></g>
+<g id="fruit-blush">
+<g transform="translate(178 203) rotate(-2) scale(1.04)" clip-path="url(#cf)"><ellipse cx="24" cy="90" rx="40" ry="54" fill="url(#bl)"/></g>
+<g transform="translate(122 177) rotate(17) scale(1.04)" clip-path="url(#cf)"><ellipse cx="32" cy="82" rx="50" ry="66" fill="url(#bl)"/></g>
+<g transform="translate(231 177) rotate(-16) scale(1.04)" clip-path="url(#cf)"><ellipse cx="32" cy="82" rx="50" ry="66" fill="url(#bl)"/></g>
+</g>
+<g id="fruit-speckles" fill="#9A6A30">
+<g transform="translate(122 177) rotate(17)"><circle cx="-24" cy="86" r="4"/><circle cx="-6" cy="104" r="3.5"/><circle cx="4" cy="68" r="3.5"/><circle cx="24" cy="94" r="4"/></g>
+<g transform="translate(231 177) rotate(-16)"><circle cx="-22" cy="90" r="4"/><circle cx="-2" cy="68" r="3.5"/><circle cx="8" cy="106" r="4"/><circle cx="28" cy="80" r="3.5"/></g>
+<g transform="translate(178 203)"><circle cx="-6" cy="112" r="3.5"/><circle cx="14" cy="98" r="3.5"/></g>
+</g>
+<g id="calyxes" fill="#4A3320">
+<use href="#cx" transform="translate(178 203) rotate(-2) scale(1.04) translate(0 122)"/>
+<use href="#cx" transform="translate(122 177) rotate(17) scale(1.04) translate(0 122)"/>
+<use href="#cx" transform="translate(231 177) rotate(-16) scale(1.04) translate(0 122)"/>
+</g>
+<g id="fruit-highlights" fill="#FFFBD6" opacity=".85">
+<ellipse cx="-24" cy="62" rx="9" ry="17" transform="translate(122 177) rotate(17) rotate(25 -24 62)"/>
+<ellipse cx="-24" cy="62" rx="9" ry="17" transform="translate(231 177) rotate(-16) rotate(25 -24 62)"/>
+</g>
+</svg>

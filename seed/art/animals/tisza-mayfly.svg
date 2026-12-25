@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="gw" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#CDEEF3"/><stop offset="1" stop-color="#8CC6D8"/></radialGradient>
+  <linearGradient id="gf" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="480" y2="160"><stop offset="0" stop-color="#FCE8C6"/><stop offset="1" stop-color="#EDCB9F"/></linearGradient>
+  <linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9AC7A"/><stop offset="1" stop-color="#C79766"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A4C24"/><stop offset="1" stop-color="#4E2E14"/></linearGradient>
+</defs>
+
+<g id="water">
+  <ellipse cx="256" cy="267" rx="178" ry="138" fill="url(#gw)"/>
+</g>
+
+<g id="ripples" fill="none" stroke="#F0FAFB" stroke-linecap="round">
+  <ellipse cx="256" cy="267" rx="146" ry="108" stroke-width="11"/>
+  <ellipse cx="256" cy="267" rx="102" ry="70" stroke-width="7" opacity="0.8"/>
+</g>
+
+<g id="tail-filaments" fill="#B57A30">
+  <path d="M248 186 C230 278 188 392 118 488 C115 495 128 500 133 492 C207 394 246 286 263 190 Z"/>
+  <path d="M264 186 C282 278 324 392 394 488 C397 495 384 500 379 492 C305 394 266 286 249 190 Z"/>
+</g>
+
+<g id="legs" fill="none" stroke="#B9853F" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M240 60 L214 40 L212 22"/>
+  <path d="M272 60 L298 40 L300 22"/>
+  <path d="M242 96 L214 136 L216 172"/>
+  <path d="M270 96 L298 136 L296 172"/>
+</g>
+
+<g id="hindwings" fill="url(#gh)">
+  <path d="M240 82 C206 90 148 108 142 147 C138 178 169 189 194 173 C219 157 235 123 246 101 Z"/>
+  <path d="M272 82 C306 90 364 108 370 147 C374 178 343 189 318 173 C293 157 277 123 266 101 Z"/>
+</g>
+
+<g id="forewings" fill="url(#gf)">
+  <path d="M242 62 C195 36 122 20 68 28 C40 32 34 57 47 79 C67 112 95 143 121 145 C156 141 208 112 244 94 Z"/>
+  <path d="M270 62 C317 36 390 20 444 28 C472 32 478 57 465 79 C445 112 417 143 391 145 C356 141 304 112 268 94 Z"/>
+</g>
+
+<g id="wing-veins" fill="#A07853">
+  <path id="v" d="
+    M240 66 C187 46 126 34 66 38 C60 39 60 45 66 46 C126 45 185 57 238 73 Z
+    M239 71 C181 58 117 55 55 63 C49 65 50 72 57 72 C117 66 178 68 238 77 Z
+    M239 75 C186 72 126 79 70 99 C64 102 67 109 74 107 C128 89 186 80 239 82 Z
+    M239 80 C192 84 142 99 94 126 C89 130 94 137 100 134 C147 109 194 93 240 87 Z
+    M240 85 C204 94 165 111 118 137 C114 141 118 147 124 144 C169 121 207 104 242 92 Z"/>
+  <use href="#v" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+
+<g id="abdomen">
+  <path d="M234 90 C230 114 235 152 242 186 C246 199 266 199 270 186 C277 152 282 114 278 90 Z" fill="#FFCB45"/>
+</g>
+
+<g id="abdomen-segments" fill="url(#gb)">
+  <path d="M244 96 Q256 92 268 96 L268 104 Q256 108 244 104 Z"/>
+  <path d="M243 110 Q256 106 269 110 L268 117 Q256 122 244 117 Z"/>
+  <path d="M244 123 Q256 119 268 123 L267 130 Q256 135 245 130 Z"/>
+  <path d="M245 136 Q256 132 267 136 L266 143 Q256 148 246 143 Z"/>
+  <path d="M246 149 Q256 145 266 149 L265 155 Q256 160 247 155 Z"/>
+  <path d="M247 161 Q256 157 265 161 L264 167 Q256 172 248 167 Z"/>
+  <path d="M248 173 Q256 169 264 173 L263 178 Q256 183 249 178 Z"/>
+  <path d="M249 185 Q256 181 263 185 Q263 193 256 193 Q249 193 249 185 Z"/>
+</g>
+
+<g id="thorax">
+  <ellipse cx="256" cy="74" rx="27" ry="24" fill="url(#gb)"/>
+  <ellipse cx="248" cy="68" rx="9" ry="12" fill="#B9854A" opacity="0.85"/>
+</g>
+
+<g id="head">
+  <ellipse cx="256" cy="44" rx="22" ry="15" fill="#96663A"/>
+</g>
+
+<g id="eyes">
+  <ellipse cx="235" cy="41" rx="14" ry="16" fill="#1F1A18"/>
+  <ellipse cx="277" cy="41" rx="14" ry="16" fill="#1F1A18"/>
+  <circle cx="231" cy="35" r="4.5" fill="#E9E2D8"/>
+  <circle cx="273" cy="35" r="4.5" fill="#E9E2D8"/>
+</g>
+
+<g id="antennae" fill="none" stroke="#553418" stroke-width="5" stroke-linecap="round">
+  <path d="M250 31 L246 17"/>
+  <path d="M262 31 L266 17"/>
+</g>
+</svg>

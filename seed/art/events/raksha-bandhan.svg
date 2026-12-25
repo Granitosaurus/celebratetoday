@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset=".5" stop-color="#FFD24A"/><stop offset="1" stop-color="#F2B632"/></linearGradient>
+<radialGradient id="disc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFAC55"/><stop offset="1" stop-color="#F57C1F"/></radialGradient>
+<radialGradient id="gm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#43CDB4"/><stop offset=".55" stop-color="#1E9E8A"/><stop offset="1" stop-color="#0D6657"/></radialGradient>
+<radialGradient id="pearl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".45" stop-color="#FFEDC2"/><stop offset="1" stop-color="#96683A"/></radialGradient>
+<radialGradient id="gb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE99A"/><stop offset=".55" stop-color="#F2B632"/><stop offset="1" stop-color="#A86E0A"/></radialGradient>
+</defs>
+<g id="thread-left"><path d="M236 232C170 244 100 232 66 254C46 270 44 292 44 320" fill="none" stroke="#C8202F" stroke-width="28" stroke-linecap="round"/></g>
+<g id="thread-right"><path d="M276 232C342 244 412 232 446 254C466 270 468 292 468 320" fill="none" stroke="#C8202F" stroke-width="28" stroke-linecap="round"/></g>
+<g id="thread-twist" stroke="#F2B632" stroke-width="11" stroke-linecap="round">
+<path d="M55 250L63 269M40 272L57 281M35 296L53 302M457 250L449 269M472 272L455 281M477 296L459 302"/>
+</g>
+<g id="tassel-left">
+<path fill="#C8202F" d="M32 328Q22 360 18 398L28 388L34 404L42 390L48 405L55 390L63 402L70 394Q66 358 56 328Z"/>
+<path d="M36 354L32 383M52 354L55 383" stroke="#8A1322" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="44" cy="322" r="18" fill="url(#gb)"/>
+<rect x="29" y="335" width="30" height="11" rx="5" fill="#8A1322"/>
+</g>
+<g id="tassel-right">
+<path fill="#C8202F" d="M480 328Q490 360 494 398L484 388L478 404L470 390L464 405L457 390L449 402L442 394Q446 358 456 328Z"/>
+<path d="M476 354L480 383M460 354L457 383" stroke="#8A1322" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="468" cy="322" r="18" fill="url(#gb)"/>
+<rect x="453" y="335" width="30" height="11" rx="5" fill="#8A1322"/>
+</g>
+<g id="beads-left"><circle cx="128" cy="240" r="25" fill="url(#gb)"/><circle cx="80" cy="246" r="24" fill="url(#pearl)"/></g>
+<g id="beads-right"><circle cx="384" cy="240" r="25" fill="url(#gb)"/><circle cx="432" cy="246" r="24" fill="url(#pearl)"/></g>
+<g id="medallion-petals">
+<circle cx="256" cy="232" r="82" fill="#8A1322"/>
+<g fill="#FF6FA0">
+<path id="p" d="M240 162C228 140 234 120 256 120C278 120 284 140 272 162Z"/>
+<use href="#p" transform="rotate(30 256 232)"/><use href="#p" transform="rotate(60 256 232)"/><use href="#p" transform="rotate(90 256 232)"/><use href="#p" transform="rotate(120 256 232)"/><use href="#p" transform="rotate(150 256 232)"/><use href="#p" transform="rotate(180 256 232)"/><use href="#p" transform="rotate(210 256 232)"/><use href="#p" transform="rotate(240 256 232)"/><use href="#p" transform="rotate(270 256 232)"/><use href="#p" transform="rotate(300 256 232)"/><use href="#p" transform="rotate(330 256 232)"/>
+</g>
+<g fill="#FFD3E0">
+<circle id="d" cx="256" cy="135" r="9"/>
+<use href="#d" transform="rotate(30 256 232)"/><use href="#d" transform="rotate(60 256 232)"/><use href="#d" transform="rotate(90 256 232)"/><use href="#d" transform="rotate(120 256 232)"/><use href="#d" transform="rotate(150 256 232)"/><use href="#d" transform="rotate(180 256 232)"/><use href="#d" transform="rotate(210 256 232)"/><use href="#d" transform="rotate(240 256 232)"/><use href="#d" transform="rotate(270 256 232)"/><use href="#d" transform="rotate(300 256 232)"/><use href="#d" transform="rotate(330 256 232)"/>
+</g>
+</g>
+<g id="medallion-rim"><circle cx="256" cy="232" r="80" fill="url(#gold)"/></g>
+<g id="medallion-disc"><circle cx="256" cy="232" r="66" fill="#8A1322"/><circle cx="256" cy="232" r="60" fill="url(#disc)"/></g>
+<g id="gem-ring"><circle cx="256" cy="232" r="47" fill="url(#gold)"/></g>
+<g id="gem"><circle cx="256" cy="232" r="35" fill="url(#gm)"/></g>
+<g id="gem-highlight"><ellipse cx="243" cy="219" rx="12" ry="9" transform="rotate(-40 243 219)" fill="#FFF6E0"/></g>
+</svg>

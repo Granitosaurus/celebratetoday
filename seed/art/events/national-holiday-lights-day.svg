@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="halo"><stop offset="0.5" stop-color="#FFE9A3"/><stop offset="0.8" stop-color="#FFE9A3" stop-opacity="0.75"/><stop offset="1" stop-color="#FFE9A3" stop-opacity="0"/></radialGradient>
+<radialGradient id="g-red" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFA8A0"/><stop offset="0.55" stop-color="#FF5A55"/><stop offset="1" stop-color="#E5383B"/></radialGradient>
+<radialGradient id="g-yellow" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF3B0"/><stop offset="0.55" stop-color="#FFDA48"/><stop offset="1" stop-color="#FFC52E"/></radialGradient>
+<radialGradient id="g-green" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#D4FAD6"/><stop offset="0.55" stop-color="#76E68C"/><stop offset="1" stop-color="#42C865"/></radialGradient>
+<radialGradient id="g-blue" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#CDE8FF"/><stop offset="0.55" stop-color="#6CB4FF"/><stop offset="1" stop-color="#3D8CF5"/></radialGradient>
+<radialGradient id="g-orange" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFD59E"/><stop offset="0.55" stop-color="#FFA045"/><stop offset="1" stop-color="#FF8A2A"/></radialGradient>
+<linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#34805A"/><stop offset="0.45" stop-color="#1F5B3A"/><stop offset="1" stop-color="#17462D"/></linearGradient>
+<path id="glass" d="M-22 38C-36 44-43 58-42 78C-41 112-20 148-7 166Q0 176 7 166C20 148 41 112 42 78C43 58 36 44 22 38Z"/>
+</defs>
+<g id="glow-halos" fill="url(#halo)">
+<ellipse cy="103" rx="55" ry="88" transform="translate(90 167) rotate(18) scale(0.93)"/>
+<ellipse cy="103" rx="55" ry="88" transform="translate(173 222) rotate(10) scale(0.93)"/>
+<ellipse cy="103" rx="55" ry="88" transform="translate(256 240) scale(0.93)"/>
+<ellipse cy="103" rx="55" ry="88" transform="translate(339 222) rotate(-10) scale(0.93)"/>
+<ellipse cy="103" rx="55" ry="88" transform="translate(422 167) rotate(-18) scale(0.93)"/>
+</g>
+<g id="wire"><path d="M26 100Q256 380 486 100" fill="none" stroke="#1F5B3A" stroke-width="12" stroke-linecap="round"/></g>
+<g id="bulb-red"><use href="#glass" fill="url(#g-red)" transform="translate(90 167) rotate(18) scale(0.93)"/></g>
+<g id="bulb-yellow"><use href="#glass" fill="url(#g-yellow)" transform="translate(173 222) rotate(10) scale(0.93)"/></g>
+<g id="bulb-green"><use href="#glass" fill="url(#g-green)" transform="translate(256 240) scale(0.93)"/></g>
+<g id="bulb-blue"><use href="#glass" fill="url(#g-blue)" transform="translate(339 222) rotate(-10) scale(0.93)"/></g>
+<g id="bulb-orange"><use href="#glass" fill="url(#g-orange)" transform="translate(422 167) rotate(-18) scale(0.93)"/></g>
+<g id="sockets" fill="url(#sk)">
+<rect x="-22" y="-10" width="44" height="52" rx="10" transform="translate(90 167) rotate(18) scale(0.93)"/>
+<rect x="-22" y="-10" width="44" height="52" rx="10" transform="translate(173 222) rotate(10) scale(0.93)"/>
+<rect x="-22" y="-10" width="44" height="52" rx="10" transform="translate(256 240) scale(0.93)"/>
+<rect x="-22" y="-10" width="44" height="52" rx="10" transform="translate(339 222) rotate(-10) scale(0.93)"/>
+<rect x="-22" y="-10" width="44" height="52" rx="10" transform="translate(422 167) rotate(-18) scale(0.93)"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round">
+<path d="M-24 64C-29 78-28 96-20 112" transform="translate(90 167) rotate(18) scale(0.93)"/>
+<path d="M-24 64C-29 78-28 96-20 112" transform="translate(173 222) rotate(10) scale(0.93)"/>
+<path d="M-24 64C-29 78-28 96-20 112" transform="translate(256 240) scale(0.93)"/>
+<path d="M-24 64C-29 78-28 96-20 112" transform="translate(339 222) rotate(-10) scale(0.93)"/>
+<path d="M-24 64C-29 78-28 96-20 112" transform="translate(422 167) rotate(-18) scale(0.93)"/>
+</g>
+</svg>

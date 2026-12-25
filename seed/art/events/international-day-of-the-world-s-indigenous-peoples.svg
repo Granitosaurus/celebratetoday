@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sea" cx="0.32" cy="0.25" r="0.85"><stop offset="0" stop-color="#8fd4f5"/><stop offset="0.55" stop-color="#5dbcea"/><stop offset="1" stop-color="#3E9BD0"/></radialGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d2f095"/><stop offset="1" stop-color="#98d066"/></linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="-20" y1="-80" x2="20" y2="0"><stop offset="0" stop-color="#6cc95c"/><stop offset="1" stop-color="#3c9845"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#ad6d42"/><stop offset="1" stop-color="#8a522e"/></linearGradient>
+<linearGradient id="lt" gradientUnits="userSpaceOnUse" x1="240" y1="190" x2="300" y2="320"><stop offset="0" stop-color="#eab57e"/><stop offset="1" stop-color="#c9894f"/></linearGradient>
+<path id="lf" d="M0 0C28-17 28-55 0-87C-28-55-28-17 0 0Z"/>
+<g id="five">
+<use xlink:href="#lf" fill="url(#leaf)" transform="translate(159 418) rotate(-81)"/>
+<use xlink:href="#lf" fill="url(#leaf)" transform="translate(93 356) rotate(-7)"/>
+<use xlink:href="#lf" fill="url(#leaf)" transform="translate(62 264) rotate(-26)"/>
+<use xlink:href="#lf" fill="url(#leaf)" transform="translate(77 174) rotate(47)"/>
+<use xlink:href="#lf" fill="url(#leaf)" transform="translate(105 128) rotate(50)"/>
+</g>
+<path id="rib" d="M0-4V-62" fill="none" stroke="#1E5629" stroke-width="6" stroke-linecap="round"/>
+<g id="ribs">
+<use xlink:href="#rib" transform="translate(159 418) rotate(-81)"/>
+<use xlink:href="#rib" transform="translate(93 356) rotate(-7)"/>
+<use xlink:href="#rib" transform="translate(62 264) rotate(-26)"/>
+<use xlink:href="#rib" transform="translate(77 174) rotate(47)"/>
+<use xlink:href="#rib" transform="translate(105 128) rotate(50)"/>
+</g>
+<path id="stem" d="M304 470Q282 445 256 444A194 194 0 0 1 105 128" fill="none" stroke="#1E5629" stroke-width="13" stroke-linecap="round"/>
+<g id="four">
+<rect x="206" y="220" width="62" height="23" rx="11.5" transform="rotate(-22 256 222)"/>
+<rect x="220" y="243" width="62" height="23" rx="11.5" transform="rotate(-22 270 245)"/>
+<rect x="234" y="266" width="62" height="23" rx="11.5" transform="rotate(-22 284 268)"/>
+<rect x="248" y="289" width="62" height="23" rx="11.5" transform="rotate(-22 298 291)"/>
+</g>
+<path id="th" d="M214 204C232 184 266 180 288 193L318 214C332 224 329 241 315 243C307 245 299 239 291 232C277 220 262 214 240 222Z"/>
+</defs>
+<g id="globe-base"><circle cx="256" cy="250" r="170" fill="url(#sea)"/></g>
+<g id="hills"><path d="M91 209C125 180 160 169 195 186C225 160 285 156 320 185C355 167 392 180 420 206A170 170 0 0 1 405 328C370 352 320 358 270 343C220 366 155 357 108 330A170 170 0 0 1 91 209Z" fill="url(#hill)"/></g>
+<g id="stem-left"><use xlink:href="#stem"/></g>
+<g id="stem-right"><use xlink:href="#stem" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leaves-left"><use xlink:href="#five"/></g>
+<g id="leaves-right"><use xlink:href="#five" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="leaf-midribs"><use xlink:href="#ribs"/><use xlink:href="#ribs" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="hand-left"><path d="M90 213C130 213 162 206 190 196C220 184 262 190 285 210L325 285C325 308 300 322 270 318C230 314 190 294 150 292C128 291 108 292 91 293A170 170 0 0 1 90 213Z" fill="url(#dk)"/></g>
+<g id="hand-right"><path d="M422 213C385 213 355 204 330 195C305 186 275 188 248 205L307 300C316 312 335 307 350 299C370 290 395 292 421 293A170 170 0 0 0 422 213Z" fill="url(#lt)"/></g>
+<g id="fingers"><use xlink:href="#four" fill="url(#lt)"/></g>
+<g id="thumb"><use xlink:href="#th" fill="url(#dk)"/></g>
+<g id="hand-outlines" fill="none" stroke="#4A2816" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#four"/><use xlink:href="#th"/>
+</g>
+</svg>

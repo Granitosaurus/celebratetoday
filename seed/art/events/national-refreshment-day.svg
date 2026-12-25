@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F5FB"/><stop offset="1" stop-color="#B4DDEC"/></linearGradient>
+  <linearGradient id="lm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE466"/><stop offset="1" stop-color="#FFD02E"/></linearGradient>
+  <linearGradient id="ls" x1="0" y1="0" x2="1" y2="0"><stop offset="0.45" stop-color="#F5B82E" stop-opacity="0"/><stop offset="1" stop-color="#EFA21C"/></linearGradient>
+  <linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#F2FBFF"/><stop offset="1" stop-color="#BFE3EE"/></linearGradient>
+  <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE033"/><stop offset="1" stop-color="#FFC71A"/></linearGradient>
+</defs>
+<g id="glass-back">
+  <path d="M148.5 140 L175.5 468 C177 490 335 490 336.5 468 L363.5 140 C360 112 152 112 148.5 140Z" fill="url(#gb)"/>
+  <ellipse cx="256" cy="140" rx="103" ry="19" fill="#D8F0F8"/>
+  <path d="M148.500 140 C152 111 360 111 363.500 140" fill="none" stroke="#8CC6DD" stroke-width="12"/>
+</g>
+<g id="lemonade">
+  <path d="M157 192 L178 436 C182 460 330 460 334 436 L355 192Z" fill="url(#lm)"/>
+</g>
+<g id="lemonade-shade">
+  <path d="M157 192 L178 436 C182 460 330 460 334 436 L355 192Z" fill="url(#ls)"/>
+</g>
+<g id="straw">
+  <path d="M216 430 L366 34" stroke="#C48E90" stroke-width="23" stroke-linecap="round" fill="none"/>
+  <path d="M216 430 L366 34" stroke="#F8E4E0" stroke-width="17" stroke-linecap="round" fill="none"/>
+  <path d="M216 430 L366 34" stroke="#E8504A" stroke-width="23" stroke-dasharray="30 28" stroke-dashoffset="-10" fill="none"/>
+  <ellipse cx="366" cy="34" rx="11.500" ry="6" transform="rotate(21 366 34)" fill="#B8332F"/>
+</g>
+<g id="ice-cubes">
+  <rect x="264" y="250" width="72" height="70" rx="17" transform="rotate(16 300 285)" fill="url(#ic)" stroke="#A9D6E6" stroke-width="6" opacity="0.95"/>
+  <rect x="180" y="300" width="74" height="72" rx="17" transform="rotate(-14 217 336)" fill="url(#ic)" stroke="#A9D6E6" stroke-width="6" opacity="0.95"/>
+  <rect x="196" y="164" width="76" height="72" rx="18" transform="rotate(-12 234 200)" fill="url(#ic)" stroke="#A9D6E6" stroke-width="6"/>
+</g>
+<g id="drink-surface">
+  <path d="M157 192 C160 218 352 218 355 192 C352 209 160 209 157 192Z" fill="#FFF09A"/>
+  <path d="M157 192 C162 220 350 220 355 192" fill="none" stroke="#FFF3A8" stroke-width="10" stroke-linecap="round"/>
+  <!-- top of the floating cube, standing proud of the surface -->
+  <path d="M197 207 L191 185 C188 174 193 168 204 165 L249 156 C260 154 267 159 269 170 L274 198 C250 212 220 215 197 207Z" fill="url(#ic)" stroke="#8FC8DC" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="glass-front">
+  <path d="M148.500 140 L175.500 468 C177 490 335 490 336.500 468 L363.500 140 L350 146 L325 444 C318 464 194 464 187 444 L162 146Z" fill="#9CD0E4" opacity="0.8"/>
+  <path d="M180 449 C205 467 307 467 332 449 L330.500 467 C322 486 190 486 181.500 467Z" fill="#CFEBF5"/>
+  <path d="M184 470 C212 482 300 482 328 470" fill="none" stroke="#72B5D0" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="glass-rim">
+  <path d="M148.500 140 C152 169 360 169 363.500 140" fill="none" stroke="#74B6D1" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="lemon-slice">
+  <circle cx="153" cy="132" r="60" fill="#F2B600"/>
+  <circle cx="153" cy="132" r="50" fill="#FFFBE0"/>
+  <circle cx="153" cy="132" r="46" fill="url(#fl)"/>
+  <path d="M153 84 V180 M105 132 H201 M119 98 L187 166 M187 98 L119 166" stroke="#FFFBE0" stroke-width="11" fill="none"/>
+  <circle cx="153" cy="132" r="10" fill="#FFFBE0"/>
+  <!-- rim passing in front: the slice is slotted onto it -->
+  <path d="M151 145 C156 152 169 156 186 158.500" fill="none" stroke="#74B6D1" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="droplets">
+  <path d="M320 221 C323 232 334 238 334 246 A14 14 0 0 1 306 246 C306 238 317 232 320 221Z" fill="#D5F0F8"/>
+  <path d="M334 246 A14 14 0 0 1 306 246 C312 258 328 258 334 246Z" fill="#4C9DBE"/>
+  <path d="M194 246 C197 256 206 261 206 268 A12 12 0 0 1 182 268 C182 261 191 256 194 246Z" fill="#D5F0F8"/>
+  <path d="M206 268 A12 12 0 0 1 182 268 C187 279 201 279 206 268Z" fill="#4C9DBE"/>
+  <path d="M308 345 C311 357 323 363 323 372 A15 15 0 0 1 293 372 C293 363 305 357 308 345Z" fill="#D5F0F8"/>
+  <path d="M323 372 A15 15 0 0 1 293 372 C299 385 317 385 323 372Z" fill="#4C9DBE"/>
+  <path d="M212 388 C215 397 223 402 223 408 A11 11 0 0 1 201 408 C201 402 209 397 212 388Z" fill="#D5F0F8"/>
+  <path d="M223 408 A11 11 0 0 1 201 408 C206 418 218 418 223 408Z" fill="#4C9DBE"/>
+  <path d="M268 410 C270 418 278 422 278 428 A10 10 0 0 1 258 428 C258 422 266 418 268 410Z" fill="#D5F0F8"/>
+  <path d="M278 428 A10 10 0 0 1 258 428 C262 437 274 437 278 428Z" fill="#4C9DBE"/>
+  <g fill="#FFFFFF"><circle cx="315" cy="242" r="4.500"/><circle cx="190" cy="265" r="4"/><circle cx="303" cy="368" r="5"/><circle cx="208" cy="405" r="3.500"/><circle cx="265" cy="425" r="3"/></g>
+</g>
+<g id="highlight">
+  <path d="M171 218 L185 385" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M188 414 L189 426" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" fill="none" opacity="0.85"/>
+</g>
+</svg>

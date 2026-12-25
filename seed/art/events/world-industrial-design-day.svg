@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="370" cy="232" r="210">
+<stop offset="0" stop-color="#FFD95A" stop-opacity=".95"/><stop offset=".6" stop-color="#FFD95A" stop-opacity=".55"/><stop offset="1" stop-color="#FFD95A" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="394" y1="70" x2="334" y2="250">
+<stop offset="0" stop-color="#FF7A6C"/><stop offset=".6" stop-color="#EE5046"/><stop offset="1" stop-color="#D93D35"/>
+</linearGradient>
+<linearGradient id="bs" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#E2453C"/><stop offset="1" stop-color="#B02E2B"/>
+</linearGradient>
+<radialGradient id="bu" cx=".4" cy=".35" r=".7">
+<stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#FFE57E"/>
+</radialGradient>
+</defs>
+<g transform="translate(256 262) scale(1.08) translate(-256 -272)">
+<g id="light-glow">
+<path d="M295 190 L434 238 L490 440 Q390 500 262 450 Z" fill="url(#gl)"/>
+</g>
+<g id="base">
+<path d="M76 470 V456 C80 434 118 424 170 424 C222 424 260 434 264 456 V470 Q264 476 258 476 H82 Q76 476 76 470 Z" fill="url(#bs)"/>
+</g>
+<g id="base-joint">
+<circle cx="170" cy="420" r="25" fill="#2B333B"/><circle cx="165" cy="415" r="8" fill="#AEB8C1"/>
+</g>
+<g id="lower-arm">
+<path d="M161 400 L74 209" stroke="#4A5560" stroke-width="23" stroke-linecap="butt" fill="none"/>
+</g>
+<g id="springs" fill="none" stroke="#98A4AF" stroke-linecap="round" stroke-linejoin="round">
+<!-- two coils either side of the lower arm, drawn in arm-local coordinates -->
+<g transform="translate(170 420) rotate(-114.3)">
+<path d="M26 0 L46 -37 H140 L160 0" stroke="#98A4AF" stroke-width="12"/>
+<path d="M52 -52 L62 -22 M78 -52 L88 -22 M104 -52 L114 -22 M128 -52 L138 -22" stroke="#AEB8C1" stroke-width="14"/>
+<path d="M26 0 L46 37 H140 L160 0" stroke="#98A4AF" stroke-width="12"/>
+<path d="M52 22 L62 52 M78 22 L88 52 M104 22 L114 52 M128 22 L138 52" stroke="#AEB8C1" stroke-width="14"/>
+</g>
+</g>
+<g id="upper-arm">
+<path d="M74 209 L285 114" stroke="#4A5560" stroke-width="23" stroke-linecap="round" fill="none"/>
+</g>
+<g id="elbow-joint">
+<circle cx="74" cy="209" r="29" fill="#2B333B"/><circle cx="68" cy="203" r="9" fill="#AEB8C1"/>
+</g>
+<g id="bulb">
+<circle cx="366" cy="220" r="37" fill="url(#bu)" stroke="#FFC928" stroke-width="7"/>
+</g>
+<g id="shade">
+<!-- axis points down-right; local +y is toward the opening -->
+<g transform="translate(310 130) rotate(-32)">
+<path d="M-31 -8 Q-31 -24 0 -24 Q31 -24 31 -8 C34 34 54 66 80 94 Q60 112 0 112 Q-60 112 -80 94 C-54 66 -34 34 -31 -8 Z" fill="url(#sh)"/>
+<path d="M-80 94 Q0 76 80 94 Q60 112 0 112 Q-60 112 -80 94 Z" fill="#B02E2B"/>
+</g>
+</g>
+<g id="shade-highlight">
+<g transform="translate(310 130) rotate(-32)">
+<path d="M-17 2 C-20 32 -34 56 -52 77" stroke="#FFB4A8" stroke-width="13" stroke-linecap="round" fill="none"/>
+</g>
+</g>
+<g id="shade-joint">
+<circle cx="290" cy="112" r="24" fill="#2B333B"/><circle cx="285" cy="107" r="8" fill="#AEB8C1"/>
+</g>
+</g>
+</svg>

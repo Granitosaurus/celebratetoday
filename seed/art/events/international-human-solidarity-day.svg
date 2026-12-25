@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gT" gradientUnits="userSpaceOnUse" x1="0" y1="178" x2="0" y2="104"><stop offset="0" stop-color="#9c643c"/><stop offset="1" stop-color="#7a4a2a"/></linearGradient>
+<linearGradient id="gR" gradientUnits="userSpaceOnUse" x1="0" y1="178" x2="0" y2="104"><stop offset="0" stop-color="#ffd589"/><stop offset="1" stop-color="#f2b65c"/></linearGradient>
+<linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="178"><stop offset="0" stop-color="#ffe8d2"/><stop offset="1" stop-color="#f8d0ac"/></linearGradient>
+<linearGradient id="gL" gradientUnits="userSpaceOnUse" x1="0" y1="104" x2="0" y2="178"><stop offset="0" stop-color="#e8ae7c"/><stop offset="1" stop-color="#d29262"/></linearGradient>
+<linearGradient id="c1" gradientUnits="userSpaceOnUse" x1="0" y1="98" x2="0" y2="182"><stop offset="0" stop-color="#8ae8da"/><stop offset="1" stop-color="#40b8a8"/></linearGradient>
+<linearGradient id="c2" gradientUnits="userSpaceOnUse" x1="0" y1="182" x2="0" y2="98"><stop offset="0" stop-color="#8ae8da"/><stop offset="1" stop-color="#40b8a8"/></linearGradient>
+<radialGradient id="bread" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ffd070"/><stop offset="0.6" stop-color="#efac48"/><stop offset="1" stop-color="#cc8530"/></radialGradient>
+<path id="arm" d="M60 106 C150 106 240 110 300 110 L372 110 Q392 110 392 140 Q392 170 372 170 L300 170 C240 170 150 174 60 174 Z"/>
+<path id="hand" d="M290 110 C312 108 322 99 344 99 L408 99 C421 99 421 119 403 119.5 C427 119 427 140 407 140 C427 140 427 161 403 160.5 C421 161 420 181 407 181 L346 181 C324 181 312 172 290 170 Z"/>
+<path id="sh" d="M342 99 L408 99 C421 99 421 119 403 119.5 C427 119 427 140 407 140 C427 140 427 161 403 160.5 C421 161 420 181 407 181 L342 181 Z"/>
+<g id="lines" fill="none" stroke-linecap="round" stroke-width="10"><path d="M347 119.5 H412"/><path d="M343 140 H418"/><path d="M347 160.5 H412"/></g>
+<g id="cuff1"><rect x="20" y="98" width="62" height="84" rx="16" fill="url(#c1)"/><rect x="64" y="98" width="18" height="84" rx="9" fill="#2a9d8f"/></g>
+<g id="cuff2"><rect x="20" y="98" width="62" height="84" rx="16" fill="url(#c2)"/><rect x="64" y="98" width="18" height="84" rx="9" fill="#2a9d8f"/></g>
+</defs>
+<g id="loaf"><circle cx="256" cy="256" r="67" fill="url(#bread)"/></g>
+<g id="loaf-scores" fill="none" stroke="#fff0cc" stroke-width="16" stroke-linecap="round"><path d="M221 221 Q264 248 291 291"/><path d="M291 221 Q248 248 221 291"/></g>
+<g id="arm-top"><use href="#arm" fill="url(#gT)" transform="rotate(90 256 256)"/></g>
+<g id="arm-right"><use href="#arm" fill="url(#gR)" transform="rotate(180 256 256)"/></g>
+<g id="arm-bottom"><use href="#arm" fill="url(#gB)" transform="rotate(270 256 256)"/></g>
+<g id="arm-left"><use href="#arm" fill="url(#gL)"/></g>
+<g id="cuffs">
+<use href="#cuff1"/>
+<use href="#cuff2" transform="rotate(90 256 256)"/>
+<use href="#cuff2" transform="rotate(180 256 256)"/>
+<use href="#cuff1" transform="rotate(270 256 256)"/>
+</g>
+<g id="hand-top"><g transform="rotate(90 256 256)"><use href="#sh" x="7" y="-6" fill="#2a1508" opacity="0.4"/><use href="#hand" fill="url(#gT)"/></g></g>
+<g id="hand-right"><g transform="rotate(180 256 256)"><use href="#sh" x="-6" y="-8" fill="#2a1508" opacity="0.4"/><use href="#hand" fill="url(#gR)"/></g></g>
+<g id="hand-bottom"><g transform="rotate(270 256 256)"><use href="#sh" x="-8" y="6" fill="#2a1508" opacity="0.4"/><use href="#hand" fill="url(#gB)"/></g></g>
+<g id="hand-left"><use href="#sh" x="6" y="8" fill="#2a1508" opacity="0.4"/><use href="#hand" fill="url(#gL)"/></g>
+<g id="finger-lines">
+<use href="#lines" stroke="#3d1f0d" transform="rotate(90 256 256)"/>
+<use href="#lines" stroke="#8f5218" transform="rotate(180 256 256)"/>
+<use href="#lines" stroke="#b9774c" transform="rotate(270 256 256)"/>
+<use href="#lines" stroke="#6c3814"/>
+</g>
+</svg>

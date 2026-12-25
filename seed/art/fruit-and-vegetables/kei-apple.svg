@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.33" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFDA5C"/><stop offset="0.55" stop-color="#F8B62C"/><stop offset="1" stop-color="#DB8A1C"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86D45C"/><stop offset="1" stop-color="#48A63E"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3C9A6"/><stop offset="1" stop-color="#BC9E7E"/></linearGradient>
+<radialGradient id="flesh" cx="0.4" cy="0.38" r="0.65"><stop offset="0" stop-color="#FFF0A6"/><stop offset="0.7" stop-color="#FFDF66"/><stop offset="1" stop-color="#FFCB45"/></radialGradient>
+</defs>
+<g id="twig">
+<path d="M24 98 C110 74 190 88 260 78 C340 66 410 44 486 42 C500 43 500 66 486 69 C414 78 350 104 266 114 C190 123 110 110 30 126 C16 126 12 101 24 98Z" fill="url(#wood)"/>
+</g>
+<g id="thorns" fill="#A88A6C">
+<path d="M292 88 L352 8 L318 84Z"/>
+<path d="M392 62 L494 164 L418 56Z"/>
+</g>
+<g id="leaves-back" fill="url(#leaf)">
+<path d="M150 92 C95 100 40 60 36 30 C40 8 100 10 130 36 C148 52 154 75 150 92Z"/>
+<path d="M172 92 C150 60 170 20 224 16 C250 18 250 50 230 70 C214 86 192 94 172 92Z"/>
+<path d="M367 76 C366 30 405 8 450 14 C470 26 452 62 420 74 C400 82 380 82 367 76Z"/>
+<g stroke="#D2F0A8" stroke-width="9" stroke-linecap="round" fill="none"><path d="M141 80 Q100 48 57 33"/><path d="M181 80 Q197 48 227 34"/><path d="M377 68 Q406 40 440 28"/></g>
+</g>
+<g id="fruit-stalk">
+<path d="M186 96 L214 96 L214 160 L188 160Z" fill="#9C846C"/>
+</g>
+<g id="fruit-whole">
+<circle cx="196" cy="278" r="138" fill="url(#skin)"/>
+</g>
+<g id="fruit-shading">
+<path d="M321 220 C350 310 290 402 196 406 C150 408 110 390 86 362 C112 399 152 416 196 416 C272 416 334 354 334 278 C334 257 329 238 321 220Z" fill="#DB8A1C" opacity="0.7"/>
+</g>
+<g id="fruit-highlight">
+<ellipse cx="135" cy="220" rx="42" ry="28" transform="rotate(-40 135 220)" fill="#FFF0A8" opacity="0.85"/>
+</g>
+<g id="leaves-front">
+<path d="M174 108 C160 150 112 176 74 160 C60 138 96 106 130 102 C148 100 164 102 174 108Z" fill="url(#leaf)"/>
+<path d="M164 111 Q122 122 88 150" stroke="#D2F0A8" stroke-width="9" stroke-linecap="round" fill="none"/>
+</g>
+<g id="half-skin">
+<circle cx="366" cy="376" r="118" fill="#C97712"/>
+<circle cx="363" cy="373" r="112" fill="#F5A623"/>
+</g>
+<g id="half-flesh">
+<circle cx="363" cy="373" r="98" fill="url(#flesh)"/>
+<circle cx="363" cy="373" r="20" fill="#FFF0AC"/>
+</g>
+<g id="half-seeds" fill="#8A5A2B">
+<path id="s" d="M363 302 C376 315 381 329 376 337 C370 346 356 346 350 337 C345 329 350 315 363 302Z" transform="rotate(180 363 326)"/>
+<use href="#s" transform="rotate(51.43 363 373)"/>
+<use href="#s" transform="rotate(102.86 363 373)"/>
+<use href="#s" transform="rotate(154.29 363 373)"/>
+<use href="#s" transform="rotate(205.71 363 373)"/>
+<use href="#s" transform="rotate(257.14 363 373)"/>
+<use href="#s" transform="rotate(308.57 363 373)"/>
+</g>
+</svg>

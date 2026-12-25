@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55BCB6"/><stop offset="1" stop-color="#37968F"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ADDD5"/><stop offset="1" stop-color="#3A9D99"/></linearGradient>
+<linearGradient id="seat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4F0EA"/><stop offset="1" stop-color="#8AD6CE"/></linearGradient>
+<linearGradient id="blk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDA75"/><stop offset="1" stop-color="#F4B942"/></linearGradient>
+<linearGradient id="mugg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF9EC"/><stop offset="1" stop-color="#EAD6B0"/></linearGradient>
+<linearGradient id="slip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9F95"/><stop offset="1" stop-color="#E8736C"/></linearGradient>
+</defs>
+<g id="chair-feet" fill="#7A4B2A">
+<path d="M80 422h48l-8 40q-2 8-10 8H98q-8 0-10-8z"/>
+<path d="M384 422h48l-8 40q-2 8-10 8h-12q-8 0-10-8z"/>
+</g>
+<g id="chair-back">
+<path d="M112 330V112C112 58 160 34 256 34S400 58 400 112V330Z" fill="url(#body)"/>
+</g>
+<g id="chair-base">
+<rect x="70" y="300" width="372" height="134" rx="30" fill="#2A807D"/>
+</g>
+<g id="seat-cushion">
+<rect x="116" y="294" width="280" height="80" rx="32" fill="url(#seat)"/>
+</g>
+<g id="chair-arms" fill="url(#arm)">
+<path d="M38 278C38 242 62 226 82 226H92C118 226 134 244 134 278V408Q134 434 108 434H68Q38 434 38 404Z"/>
+<path d="M474 278C474 242 450 226 430 226H420C394 226 378 244 378 278V408Q378 434 404 434H444Q474 434 474 404Z"/>
+</g>
+<g id="blanket">
+<path d="M32 262C36 230 58 216 88 216C118 216 140 230 148 262L154 338Q126 350 92 340Q62 332 30 344Z" fill="url(#blk)"/>
+<path d="M31 297Q60 285 92 294T151 291L153 313Q124 325 92 316T30 319Z" fill="#FFF4E0"/>
+</g>
+<g id="blanket-fringe" fill="#F4B942">
+<path d="M34 337h19l3 39q-12 8-25 0z"/>
+<path d="M64 332h19l3 41q-12 8-25 0z"/>
+<path d="M94 336h19l3 40q-12 8-25 0z"/>
+<path d="M124 340h19l3 37q-12 8-25 0z"/>
+</g>
+<g id="mug">
+<path d="M456 180c34-4 34 46-4 44" fill="none" stroke="#D9BC88" stroke-width="15" stroke-linecap="round"/>
+<path d="M384 160H462V214Q462 236 438 236H408Q384 236 384 214Z" fill="url(#mugg)"/>
+<ellipse cx="423" cy="161" rx="39" ry="9" fill="#FFF4E0"/>
+<ellipse cx="423" cy="162" rx="30" ry="5" fill="#7A4B2A"/>
+</g>
+<g id="steam" fill="none" stroke="#B9AFA3" stroke-width="14" stroke-linecap="round">
+<path d="M406 137C388 116 424 104 406 76"/>
+<path d="M444 137C426 116 462 104 444 76"/>
+</g>
+<g id="slippers">
+<g id="s"><path d="M206 372C232 372 240 390 242 418C247 436 248 450 244 462C238 488 174 488 168 462C164 450 165 436 170 418C172 390 180 372 206 372Z" fill="url(#slip)" stroke="#A8403C" stroke-width="5"/></g>
+<use href="#s" x="100"/>
+</g>
+<g id="slipper-linings">
+<g id="l"><ellipse cx="206" cy="409" rx="30" ry="30" fill="#FFF4E0"/><ellipse cx="206" cy="414" rx="19" ry="21" fill="#B9605A"/>
+<path d="M169 433Q206 405 243 433C248 447 247 456 244 462C238 488 174 488 168 462C165 454 164 445 169 433Z" fill="url(#slip)"/>
+<path d="M170 432Q206 405 242 432" fill="none" stroke="#FFF4E0" stroke-width="13" stroke-linecap="round"/></g>
+<use href="#l" x="100"/>
+</g>
+</svg>

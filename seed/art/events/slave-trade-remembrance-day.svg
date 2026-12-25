@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="glow" cx="256" cy="72" r="100" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD36A" stop-opacity=".75"/><stop offset="1" stop-color="#FFD36A" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x1="202" y1="0" x2="310" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#E6DAC2"/><stop offset=".3" stop-color="#F7F1E5"/><stop offset="1" stop-color="#D3C5AD"/></linearGradient>
+<linearGradient id="iron" x1="0" y1="310" x2="90" y2="490" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#666D77"/><stop offset=".5" stop-color="#4A4F57"/><stop offset="1" stop-color="#2C3036"/></linearGradient>
+<linearGradient id="iron2" x1="330" y1="310" x2="440" y2="490" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#666D77"/><stop offset=".5" stop-color="#4A4F57"/><stop offset="1" stop-color="#2C3036"/></linearGradient>
+</defs>
+<g id="candle-glow"><circle cx="256" cy="72" r="100" fill="url(#glow)"/></g>
+<g id="candle-body"><path d="M202 132C202 111 310 111 310 132V378C310 400 202 400 202 378Z" fill="url(#wax)"/><ellipse cx="256" cy="132" rx="54" ry="15" fill="#F3EBDC"/></g>
+<g id="candle-shadow" fill="#BBA988"><path d="M288 145Q302 142 310 133V378Q308 388 288 393Z" opacity=".8"/><ellipse cx="256" cy="133" rx="35" ry="8" opacity=".75"/><path d="M202 370C204 394 308 394 310 370V378C310 400 202 400 202 378Z"/></g>
+<g id="wick"><path d="M256 134V106" stroke="#2C3036" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<g id="flame-outer"><path d="M256 20C267 44 283 58 283 82C283 100 271 112 256 112C241 112 229 100 229 82C229 58 245 44 256 20Z" fill="#F2A33A"/></g>
+<g id="flame-core"><path d="M256 56C262 70 270 77 270 89C270 99 264 105 256 105C248 105 242 99 242 89C242 77 250 70 256 56Z" fill="#FFE9A8"/></g>
+<g id="shackle-left" fill="none" stroke="url(#iron)">
+<path d="M113.5 330.2A68.5 68.5 0 1 1 53.1 352.2" stroke-width="28"/>
+<path d="M111.700 343.500L116.300 311M62 360.500L39 339.500" stroke-width="20" stroke-linecap="round"/>
+</g>
+<g id="shackle-right" fill="none" stroke="url(#iron2)">
+<path d="M398.5 330.2A68.5 68.5 0 1 0 458.9 352.2" stroke-width="28"/>
+<path d="M400.3 343.5L395.7 311M450 360.5L473 339.500" stroke-width="20" stroke-linecap="round"/>
+</g>
+<g id="chain-left" fill="none" stroke-linecap="round">
+<path d="M226 422H208C179 422 179 466 208 466H226" stroke="#4A4F57" stroke-width="19"/>
+<path d="M153 444H190" stroke="#2C3036" stroke-width="19"/>
+</g>
+<g id="chain-right" fill="none" stroke-linecap="round">
+<path d="M286 422H304C333 422 333 466 304 466H286" stroke="#4A4F57" stroke-width="19"/>
+<path d="M359 444H322" stroke="#2C3036" stroke-width="19"/>
+</g>
+<g id="iron-highlights" fill="none" stroke="#8C939D" stroke-width="8" stroke-linecap="round">
+<path d="M42 383C33 408 41 435 60 452"/>
+<path d="M346 383C337 408 345 435 364 452"/>
+<path d="M155 440H184M327 440H353"/>
+<path d="M209 421H224M288 421H303"/>
+</g>
+</svg>

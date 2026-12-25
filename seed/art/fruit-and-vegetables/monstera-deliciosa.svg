@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86D66E"/><stop offset="1" stop-color="#43A24C"/></linearGradient>
+<linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="316" y1="0" x2="388" y2="0"><stop offset="0" stop-color="#F2FC9C"/><stop offset="1" stop-color="#C3E255"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFBE4"/><stop offset="1" stop-color="#F5DF96"/></linearGradient>
+<mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<rect width="512" height="512" fill="#fff"/>
+<g fill="#000">
+<path d="M0,162 L167,154 Q184,160 170,170 L0,212Z"/>
+<path d="M0,255 L169,228 Q187,232 174,244 L0,306Z"/>
+<path d="M0,348 L172,300 Q191,303 179,317 L20,400Z"/>
+<path d="M40,448 L177,366 Q196,366 187,382 L84,480Z"/>
+<path d="M512,162 L335,154 Q318,160 332,170 L512,212Z"/>
+<path d="M512,255 L333,228 Q315,232 328,244 L512,306Z"/>
+<path d="M512,350 L325,300 Q306,303 318,317 L490,405Z"/>
+<path d="M460,458 L305,368 Q286,368 295,384 L415,488Z"/>
+<ellipse cx="214" cy="170" rx="23" ry="14" transform="rotate(-18 214 170)"/>
+<ellipse cx="214" cy="240" rx="24" ry="14" transform="rotate(-18 214 240)"/>
+<ellipse cx="209" cy="309" rx="22" ry="13" transform="rotate(-22 209 309)"/>
+<ellipse cx="291" cy="170" rx="22" ry="14" transform="rotate(18 291 170)"/>
+<ellipse cx="288" cy="240" rx="23" ry="14" transform="rotate(18 288 240)"/>
+<ellipse cx="277" cy="311" rx="21" ry="13" transform="rotate(22 277 311)"/>
+</g>
+</mask>
+<clipPath id="sc"><path d="M316,192 C316,164 331,150 352,150 C373,150 388,164 388,192 L388,346 L374,362 L360,346 L346,358 L332,342 L316,354Z"/></clipPath>
+<path id="h" d="M0,-20 L17.5,-10 V10 L0,20 L-17.5,10 V-10Z"/>
+<path id="c" d="M0,-24.25 L21,-12.1 V12.1 L0,24.25 L-21,12.1 V-12.1Z"/>
+</defs>
+<g id="leaf-stalk"><path d="M250,108 C247,75 252,45 266,27" fill="none" stroke="#5E9440" stroke-width="24" stroke-linecap="round"/></g>
+<g id="leaf-blade"><path mask="url(#cut)" fill="url(#lg)" d="M250,95 C280,42 378,30 437,88 C494,145 500,245 466,324 C432,402 330,420 262,450 C240,462 228,478 210,493 C208,470 200,455 178,443 C128,415 76,390 44,318 C10,232 16,138 74,84 C132,34 222,42 250,95Z"/></g>
+<g id="leaf-holes" fill="none" stroke="#2E7D43" stroke-width="3">
+<ellipse cx="214" cy="170" rx="23" ry="14" transform="rotate(-18 214 170)"/><ellipse cx="214" cy="240" rx="24" ry="14" transform="rotate(-18 214 240)"/><ellipse cx="209" cy="309" rx="22" ry="13" transform="rotate(-22 209 309)"/><ellipse cx="291" cy="170" rx="22" ry="14" transform="rotate(18 291 170)"/><ellipse cx="288" cy="240" rx="23" ry="14" transform="rotate(18 288 240)"/><ellipse cx="277" cy="311" rx="21" ry="13" transform="rotate(22 277 311)"/>
+</g>
+<g id="leaf-midrib"><path d="M250,96 C264,220 253,365 213,480" fill="none" stroke="#D2F2AE" stroke-width="15" stroke-linecap="round"/></g>
+<g id="leaf-side-veins" fill="none" stroke="#C6EDA2" stroke-width="11" stroke-linecap="round" mask="url(#cut)">
+<path d="M253,136 Q170,100 65,126"/><path d="M256,200 Q180,188 45,238"/><path d="M255,272 Q180,262 52,325"/><path d="M249,342 Q190,330 82,390"/><path d="M234,410 Q205,400 165,425"/>
+<path d="M253,136 Q330,100 440,126"/><path d="M256,200 Q320,188 465,238"/><path d="M255,272 Q320,262 455,327"/><path d="M249,342 Q305,330 420,395"/>
+</g>
+<g id="fruit-stalk"><path d="M352,440 Q352,465 359,478" fill="none" stroke="#5E9440" stroke-width="34" stroke-linecap="round"/></g>
+<g id="fruit-flesh"><path fill="url(#fg)" d="M320,325 L384,325 L384,428 Q384,454 352,454 Q320,454 320,428Z"/></g>
+<g id="flesh-lines" fill="none" stroke="#D9B65E" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+<path d="M323,401 L337,393 L352,401 L367,393 L381,401 M337,393 V376 M367,393 V376 M352,401 V420 L337,429 V443 M352,420 L367,429 V443 M323,429 L337,420 M381,429 L367,420"/>
+</g>
+<g id="fruit-scales"><path clip-path="url(#sc)" fill="url(#sg)" d="M310,145 H394 V370 H310Z"/></g>
+<g id="scale-lines" clip-path="url(#sc)" fill="none" stroke="#62892F" stroke-width="10" stroke-linejoin="round">
+<use href="#c" x="331" y="164"/><use href="#c" x="373" y="164"/>
+<use href="#c" x="310" y="200.4"/><use href="#c" x="352" y="200.4"/><use href="#c" x="394" y="200.4"/>
+<use href="#c" x="331" y="236.8"/><use href="#c" x="373" y="236.8"/>
+<use href="#c" x="310" y="273.2"/><use href="#c" x="352" y="273.2"/><use href="#c" x="394" y="273.2"/>
+<use href="#c" x="331" y="309.6"/><use href="#c" x="373" y="309.6"/>
+<use href="#c" x="310" y="346"/><use href="#c" x="352" y="346"/><use href="#c" x="394" y="346"/>
+</g>
+<g id="loose-scales" fill="#D8F070" stroke="#62892F" stroke-width="7" stroke-linejoin="round">
+<use href="#h" transform="translate(314 378) rotate(-28)"/>
+<use href="#h" transform="translate(392 388) rotate(32)"/>
+<use href="#h" transform="translate(357 368) rotate(14) scale(.85)"/>
+</g>
+<g id="fruit-highlight"><path d="M325,310 V190 Q326,170 340,161" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="8" stroke-linecap="round"/></g>
+</svg>

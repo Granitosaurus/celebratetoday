@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".55" stop-color="#FFD760"/><stop offset="1" stop-color="#EBB138"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDA033"/><stop offset="1" stop-color="#B57A1C"/></linearGradient>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFE092"/><stop offset="1" stop-color="#E5B552"/></linearGradient>
+  <linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#E4DCCB"/></linearGradient>
+  <linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0363C"/><stop offset="1" stop-color="#A81C27"/></linearGradient>
+  <radialGradient id="fl" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#B4D4FF"/><stop offset="1" stop-color="#5B8FDB"/></radialGradient>
+
+  <!-- one rye ear: top at 0,0, hanging downwards, two rows of grains -->
+  <g id="ear" transform="scale(.86 1)">
+    <path d="M-8 30 L8 30 L5 126 L-5 126 Z"/>
+    <ellipse cx="-11" cy="97" rx="10.5" ry="20" transform="rotate(-27 -11 97)"/>
+    <ellipse cx="11" cy="97" rx="10.5" ry="20" transform="rotate(27 11 97)"/>
+    <ellipse cx="-11" cy="73" rx="11" ry="21" transform="rotate(-27 -11 73)"/>
+    <ellipse cx="11" cy="73" rx="11" ry="21" transform="rotate(27 11 73)"/>
+    <ellipse cx="-10.5" cy="49" rx="11" ry="21" transform="rotate(-26 -10.5 49)"/>
+    <ellipse cx="10.5" cy="49" rx="11" ry="21" transform="rotate(26 10.5 49)"/>
+    <ellipse cx="0" cy="23" rx="11" ry="23"/>
+  </g>
+  <g id="groove" fill="none" stroke="#A96F19" stroke-width="7" stroke-linecap="round">
+    <path d="M0 42 L0 116"/>
+  </g>
+  <path id="awn" fill="#B97F22" d="M-7 34 Q-15 0 -20 -40 Q-6 -8 2 30 Z M-5 22 Q-3 -15 0 -51 Q4 -15 5 22 Z M7 34 Q15 0 20 -40 Q6 -8 -2 30 Z"/>
+  <path id="petal" d="M0 -3 C-8 -9 -18 -20 -15 -28 C-12 -36 12 -36 15 -28 C18 -20 8 -9 0 -3 Z"/>
+  <g id="flower">
+    <circle r="17" fill="#3F74CC"/>
+    <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+  </g>
+</defs>
+
+<g id="stalks-lower">
+  <path fill="#CE9833" d="M204 310 L308 310 C312 390 330 445 357 492 L155 492 C182 445 200 390 204 310 Z"/>
+  <path fill="url(#st)" d="M206 310 L224 310 C220 390 200 450 182 492 L155 492 C182 445 202 390 206 310 Z"/>
+  <path fill="#F0C665" d="M234 310 L252 310 C252 390 236 450 229 492 L201 492 C218 445 232 390 234 310 Z"/>
+  <path fill="#E8BA56" d="M262 310 L280 310 C282 390 296 450 307 492 L272 492 C268 445 262 390 262 310 Z"/>
+  <path fill="#DCAA48" d="M290 310 L306 310 C310 390 330 445 357 492 L329 492 C310 450 292 390 290 310 Z"/>
+</g>
+
+<g id="stalks-upper">
+  <path fill="#D9A440" d="M204 302 C202 270 192 245 176 222 L256 190 L336 222 C320 245 310 270 308 302 Z"/>
+  <g fill="none" stroke="#F4C65C" stroke-width="13" stroke-linecap="round">
+    <path d="M214 302 Q208 255 164 196"/>
+    <path d="M228 302 Q224 250 196 188"/>
+    <path d="M242 302 Q240 240 228 180"/>
+    <path d="M256 302 L256 170"/>
+    <path d="M270 302 Q272 240 284 180"/>
+    <path d="M284 302 Q288 250 316 188"/>
+    <path d="M298 302 Q304 255 348 196"/>
+  </g>
+</g>
+
+<g id="ears-back">
+  <g fill="url(#gb)">
+    <use href="#ear" transform="translate(256 340) rotate(-36) translate(0 -225)"/>
+    <use href="#ear" transform="translate(256 340) rotate(36) translate(0 -225)"/>
+    <use href="#ear" transform="translate(256 340) rotate(-12) translate(0 -255)"/>
+    <use href="#ear" transform="translate(256 340) rotate(12) translate(0 -255)"/>
+  </g>
+</g>
+
+<g id="ears-front">
+  <g fill="url(#gf)">
+    <use href="#ear" transform="translate(256 340) rotate(-24) translate(0 -242)"/>
+    <use href="#ear" transform="translate(256 340) rotate(24) translate(0 -242)"/>
+    <use href="#ear" transform="translate(256 340) rotate(0) translate(0 -270)"/>
+  </g>
+  <use href="#groove" transform="translate(256 340) rotate(-24) translate(0 -242)"/>
+  <use href="#groove" transform="translate(256 340) rotate(24) translate(0 -242)"/>
+  <use href="#groove" transform="translate(256 340) translate(0 -270)"/>
+</g>
+
+<g id="ear-awns">
+  <use href="#awn" transform="translate(256 340) rotate(-36) translate(0 -225)"/>
+  <use href="#awn" transform="translate(256 340) rotate(36) translate(0 -225)"/>
+  <use href="#awn" transform="translate(256 340) rotate(-24) translate(0 -242)"/>
+  <use href="#awn" transform="translate(256 340) rotate(24) translate(0 -242)"/>
+  <use href="#awn" transform="translate(256 340) rotate(-12) translate(0 -255)"/>
+  <use href="#awn" transform="translate(256 340) rotate(12) translate(0 -255)"/>
+  <use href="#awn" transform="translate(256 340) translate(0 -269)"/>
+</g>
+
+<g id="belt-ends">
+  <path fill="url(#bw)" stroke="#A8864A" stroke-width="4" d="M238 328 L260 340 L216 430 L180 414 Z"/>
+  <path fill="url(#bw)" stroke="#A8864A" stroke-width="4" d="M274 328 L252 340 L296 430 L332 414 Z"/>
+  <path fill="#C4262E" d="M194 386 L231 401 L225 414 L187 399 Z M318 386 L281 401 L287 414 L325 399 Z"/>
+</g>
+
+<g id="belt-tassels" fill="url(#rd)">
+  <path d="M181 412 L217 428 L209 463 L198 453 L190 465 L181 450 L166 454 Z"/>
+  <path d="M331 412 L295 428 L303 463 L314 453 L322 465 L331 450 L346 454 Z"/>
+</g>
+
+<g id="belt-band">
+  <path fill="url(#bw)" d="M198 281 Q256 291 314 281 Q320 303 314 326 Q256 338 198 326 Q192 303 198 281 Z"/>
+  <path fill="none" stroke="#C9B994" stroke-width="5" d="M198 324 Q256 336 314 324"/>
+  <rect x="236" y="323" width="40" height="27" rx="11" fill="url(#bw)" stroke="#A8864A" stroke-width="4"/>
+</g>
+
+<g id="belt-pattern" fill="url(#rd)">
+  <path d="M220 290 L235 307 L220 324 L205 307 Z"/>
+  <path d="M256 293 L271 310 L256 327 L241 310 Z"/>
+  <path d="M292 290 L307 307 L292 324 L277 307 Z"/>
+</g>
+
+<g id="flax-petals" fill="url(#fl)" stroke="#3A6CBC" stroke-width="3">
+  <g transform="translate(207 254) rotate(-14) scale(.92)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+  <g transform="translate(305 254) rotate(14) scale(.92)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+  <g transform="translate(256 247)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+</g>
+
+<g id="flax-centres" fill="#F6E08A">
+  <circle cx="207" cy="254" r="9"/>
+  <circle cx="305" cy="254" r="9"/>
+  <circle cx="256" cy="247" r="10"/>
+</g>
+</svg>
