@@ -1,0 +1,13 @@
+{# What "Add events" on one's own calendar page found: a line per event with a button that puts it
+   into this calendar or takes it out. Part of calendar.html, and on its own what app.js fetches
+   from /calendars/<id>/find while one types. Each is a form to /clip without JavaScript. #}
+{% for e in found.events %}{% set on = e.id in found.has %}<li id="event-{{ e.id }}">
+  <a class="lbl muted" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>
+  {{ event_img(e, 'flat') if e.emoji else '<span class="emoji-flat"></span>' | safe }}
+  <a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }} title="{{ e.name }}">{{ e.name }}</a>
+  <form method="post" action="/clip" data-add-event="/api/events/{{ e.id }}/clip">
+    {{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" /><input type="hidden" name="calendar_id" value="{{ found.calendar }}" /><input type="hidden" name="on" value="{{ '0' if on else '1' }}" />
+    <button class="find-add" type="submit" aria-pressed="{{ 'true' if on else 'false' }}" aria-label="{{ t('In this calendar: {name}', name=e.name) }}" data-on="✓ {{ t('Added') }}" data-off="+ {{ t('Add') }}">{% if on %}✓ {{ t('Added') }}{% else %}+ {{ t('Add') }}{% endif %}</button>
+  </form>
+</li>{% else %}<li class="find-none">{{ t('No events match.') }}</li>{% endfor %}
+{% if found.next %}<li class="find-none"><a class="more lbl mt-0" rel="nofollow" href="?{{ found.next | urlencode }}#add-events" data-find-more="{{ found.next | urlencode }}">{{ t('More events →') }}</a></li>{% endif %}
