@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="peel" gradientUnits="userSpaceOnUse" cx="180" cy="200" r="310">
+  <stop offset="0" stop-color="#FFD473"/><stop offset=".5" stop-color="#FFB536"/><stop offset="1" stop-color="#FA9A20"/>
+ </radialGradient>
+ <radialGradient id="hl"><stop offset="0" stop-color="#FFD98E"/><stop offset="1" stop-color="#FFBE55" stop-opacity="0"/></radialGradient>
+ <linearGradient id="flesh" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#FFBC48"/><stop offset="1" stop-color="#FF9F2E"/>
+ </linearGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="fruit-body">
+ <path fill="url(#peel)" d="M247 104C368 100 468 166 468 290C468 410 372 480 247 480C122 480 26 410 26 290C26 166 126 100 247 104Z"/>
+</g>
+<g id="fruit-shade">
+ <path fill="#F08A14" opacity=".55" d="M443 214C462 238 468 262 468 290C468 410 372 480 247 480C163 480 93 448 55 397C105 433 176 451 251 446C373 437 450 355 443 214Z"/>
+</g>
+<g id="neck">
+ <path fill="url(#peel)" d="M134 124C164 110 172 100 175 80C179 45 204 32 247 32C290 32 315 45 319 80C322 100 332 110 362 125C320 150 174 150 134 124Z"/>
+</g>
+<g id="neck-creases" fill="none" stroke="#C9620C" stroke-width="14" stroke-linecap="round">
+ <path d="M198 79Q196 112 156 141"/>
+ <path d="M234 93Q238 118 225 150"/>
+ <path d="M274 90Q269 120 287 148"/>
+ <path d="M303 77Q302 112 346 140"/>
+</g>
+<g id="peel-pores">
+ <circle cx="93" cy="243" r="11" fill="#FFCB6C"/><circle cx="93" cy="238" r="11" fill="#C9620C"/>
+ <circle cx="167" cy="210" r="11" fill="#FFCB6C"/><circle cx="167" cy="205" r="11" fill="#C9620C"/>
+ <circle cx="255" cy="205" r="11" fill="#FFCB6C"/><circle cx="255" cy="200" r="11" fill="#C9620C"/>
+ <circle cx="337" cy="212" r="11" fill="#FFCB6C"/><circle cx="337" cy="207" r="11" fill="#C9620C"/>
+ <circle cx="408" cy="251" r="11" fill="#FFCB6C"/><circle cx="408" cy="246" r="11" fill="#C9620C"/>
+ <circle cx="74" cy="319" r="11" fill="#FFCB6C"/><circle cx="74" cy="314" r="11" fill="#C9620C"/>
+ <circle cx="150" cy="289" r="11" fill="#FFCB6C"/><circle cx="150" cy="284" r="11" fill="#C9620C"/>
+ <circle cx="236" cy="277" r="11" fill="#FFCB6C"/><circle cx="236" cy="272" r="11" fill="#C9620C"/>
+ <circle cx="328" cy="286" r="11" fill="#FFCB6C"/><circle cx="328" cy="281" r="11" fill="#C9620C"/>
+ <circle cx="108" cy="387" r="11" fill="#FFCB6C"/><circle cx="108" cy="382" r="11" fill="#C9620C"/>
+ <circle cx="198" cy="359" r="11" fill="#FFCB6C"/><circle cx="198" cy="354" r="11" fill="#C9620C"/>
+ <circle cx="282" cy="377" r="11" fill="#FFCB6C"/><circle cx="282" cy="372" r="11" fill="#C9620C"/>
+ <circle cx="206" cy="439" r="11" fill="#FFCB6C"/><circle cx="206" cy="434" r="11" fill="#C9620C"/>
+ <circle cx="398" cy="329" r="11" fill="#FFCB6C"/><circle cx="398" cy="324" r="11" fill="#C9620C"/>
+</g>
+<g id="fruit-highlight">
+ <ellipse cx="140" cy="220" rx="105" ry="74" transform="rotate(-35 140 220)" fill="url(#hl)"/>
+ <ellipse cx="213" cy="65" rx="28" ry="30" fill="url(#hl)"/>
+</g>
+<g id="stem-button">
+ <path fill="#6F8A3A" d="M211 40Q227 42 235 31Q248 15 261 31Q269 42 285 40Q280 58 265 58Q248 71 231 58Q216 58 211 40Z"/>
+ <circle cx="248" cy="43" r="10" fill="#80652F"/>
+</g>
+<g id="segment-membrane">
+ <path fill="#FFECCB" stroke="#B85808" stroke-width="7" stroke-linejoin="round" d="M314 381C350 405 436 405 472 362Q486 351 489 368C492 433 452 484 394 484C342 484 305 446 301 395Q300 375 314 381Z"/>
+</g>
+<g id="segment-flesh">
+ <path fill="url(#flesh)" d="M320 409C361 431 432 427 471 392C466 433 436 464 394 464C357 464 328 442 320 409Z"/>
+</g>
+<g id="segment-highlight">
+ <path fill="none" stroke="#FFD27A" stroke-width="13" stroke-linecap="round" d="M344 435Q361 448 385 449M411 444Q431 437 443 422"/>
+</g>
+</svg>

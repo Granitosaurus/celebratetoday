@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="fo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA030"/><stop offset="1" stop-color="#F47A20"/></linearGradient>
+<linearGradient id="fi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE06A"/><stop offset="1" stop-color="#FFC93A"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="300" y1="270" x2="330" y2="300"><stop offset="0" stop-color="#AD7E54"/><stop offset="1" stop-color="#86593A"/></linearGradient>
+<!-- in marshmallow local frame: y negative = upper side -->
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="0" y1="-112" x2="0" y2="112">
+<stop offset="0" stop-color="#DDAE6C"/><stop offset="0.17" stop-color="#F8E2B6"/><stop offset="0.27" stop-color="#FFF3DC"/><stop offset="0.4" stop-color="#FFE6B4"/><stop offset="0.55" stop-color="#F5BE5C"/><stop offset="1" stop-color="#E5A550"/></linearGradient>
+<linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="-35" x2="0" y2="60">
+<stop offset="0" stop-color="#F7B84E" stop-opacity="0"/><stop offset="0.45" stop-color="#F2AE45"/><stop offset="1" stop-color="#E5983C"/></linearGradient>
+<linearGradient id="brown" gradientUnits="userSpaceOnUse" x1="0" y1="24" x2="0" y2="112">
+<stop offset="0" stop-color="#E08A34" stop-opacity="0"/><stop offset="0.4" stop-color="#D27D2F"/><stop offset="1" stop-color="#BD6C28"/></linearGradient>
+<linearGradient id="end" gradientUnits="userSpaceOnUse" x1="0" y1="-105" x2="0" y2="105">
+<stop offset="0" stop-color="#F6E2BC"/><stop offset="0.5" stop-color="#F3CC82"/><stop offset="1" stop-color="#C27A35"/></linearGradient>
+<clipPath id="clip"><path d="M-92,-108 L92,-108 C125,-108 140,-70 140,0 C140,70 125,108 92,108 L-92,108 C-125,108 -140,70 -140,0 C-140,-70 -125,-108 -92,-108 Z"/></clipPath>
+</defs>
+<g id="flame-outer" transform="translate(75.8 49.6) scale(.9)"><path fill="url(#fo)" d="M122,343 C128,375 172,390 180,432 C188,475 156,496 118,496 C78,496 48,472 54,432 C57,410 70,398 76,382 C84,392 88,400 90,408 C98,388 122,378 122,343 Z"/></g>
+<g id="flame-inner" transform="translate(75.8 49.6) scale(.9)"><path fill="url(#fi)" d="M118,405 C124,430 150,440 150,463 C150,483 135,492 117,492 C98,492 84,481 85,462 C86,445 100,440 102,428 C107,433 110,437 110,442 C116,432 120,420 118,405 Z"/></g>
+<g id="stick-back"><path stroke="url(#st)" stroke-width="27" stroke-linecap="round" fill="none" d="M112,122 L150,153"/></g>
+<!-- marshmallow axis: centre (222,215), rotated 39 deg -->
+<g id="marshmallow-body" transform="translate(209 200) rotate(39) scale(.92)"><path fill="url(#body)" d="M-92,-108 L92,-108 C125,-108 140,-70 140,0 C140,70 125,108 92,108 L-92,108 C-125,108 -140,70 -140,0 C-140,-70 -125,-108 -92,-108 Z"/></g>
+<g id="toasted-golden" transform="translate(209 200) rotate(39) scale(.92)"><g clip-path="url(#clip)"><path fill="url(#gold)" d="M-150,-20 C-90,-42 -40,-18 10,-30 C60,-42 100,-22 150,-34 L150,120 L-150,120 Z"/></g></g>
+<g id="toasted-brown" transform="translate(209 200) rotate(39) scale(.92)"><g clip-path="url(#clip)"><path fill="url(#brown)" d="M-150,40 C-100,20 -60,48 -10,32 C40,18 90,46 150,26 L150,120 L-150,120 Z"/></g></g>
+<g id="char-spots" transform="translate(209 200) rotate(39) scale(.92)" fill="#5A2E17">
+<path d="M-80,68 C-70,54 -52,60 -47,70 C-39,76 -48,90 -62,86 C-74,92 -90,80 -80,68 Z"/>
+<path d="M-12,83 C-4,72 12,77 15,85 C20,95 6,100 -3,95 C-13,97 -19,89 -12,83 Z"/>
+<path d="M34,57 C45,46 68,50 67,63 C75,73 60,82 49,75 C37,79 26,67 34,57 Z"/>
+<path d="M82,83 C91,77 102,82 100,90 C98,99 85,100 80,94 C75,90 77,86 82,83 Z"/>
+</g>
+<g id="marshmallow-end" transform="translate(209 200) rotate(39) scale(.92)"><path fill="url(#end)" d="M104,-96 C128,-86 134,-48 134,0 C134,48 128,86 104,96 C86,86 78,48 78,0 C78,-48 86,-86 104,-96 Z" opacity="0"/>
+<ellipse cx="-109" cy="0" rx="25" ry="91" fill="url(#end)"/></g>
+<g id="highlight" transform="translate(209 200) rotate(39) scale(.92)"><path fill="#FFFDF6" opacity="0.8" d="M-62,-86 C-20,-94 40,-94 80,-86 C96,-80 90,-66 74,-68 C30,-74 -20,-74 -58,-66 C-78,-64 -80,-82 -62,-86 Z"/></g>
+<g id="stick-front" stroke="url(#st)" stroke-width="27" stroke-linecap="round" fill="none"><path d="M131,137 L90,104"/><path d="M302,276 L489,427"/></g>
+</svg>

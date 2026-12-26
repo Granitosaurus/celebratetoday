@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="brick" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0725A"/><stop offset="1" stop-color="#D0462F"/></linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AABC6"/><stop offset="1" stop-color="#6C7A96"/></linearGradient>
+  <linearGradient id="trim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset="1" stop-color="#EBDDBF"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDC60"/><stop offset="1" stop-color="#EBA51C"/></linearGradient>
+  <radialGradient id="light" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#FFF3BC"/><stop offset="1" stop-color="#FFD462"/></radialGradient>
+  <linearGradient id="door" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74C6E6"/><stop offset="1" stop-color="#4598B8"/></linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A2DC74"/><stop offset="1" stop-color="#74B94E"/></linearGradient>
+</defs>
+<g id="grass"><rect x="30" y="456" width="452" height="32" rx="16" fill="url(#grass)"/></g>
+<g id="tower"><rect x="208" y="60" width="96" height="134" fill="url(#trim)"/></g>
+<g id="tower-arch"><path d="M220 138V108C220 60 292 60 292 108V138Z" fill="#414B60"/></g>
+<g id="bell">
+  <rect x="250" y="70" width="12" height="16" fill="#F2B632"/>
+  <path d="M256 79C238 79 236 97 235 109C234 118 228 119 227 128H285C284 119 278 118 277 109C276 97 274 79 256 79Z" fill="url(#gold)"/>
+  <circle cx="256" cy="129" r="8" fill="#F2B632"/>
+</g>
+<g id="tower-cap"><path d="M256 22L320 56Q330 68 316 68H196Q182 68 192 56Z" fill="url(#roof)"/></g>
+<g id="walls"><path d="M82 232L256 150L430 232V460H82Z" fill="url(#brick)"/></g>
+<g id="gable-roof">
+  <path d="M256 138L460 234Q472 240 466 252L462 262Q457 272 446 267L256 178L66 267Q55 272 50 262L46 252Q40 240 52 234Z" fill="url(#roof)"/>
+  <path d="M256 178L446 267L440 280L256 194L72 280L66 267Z" fill="url(#trim)"/>
+</g>
+<g id="windows">
+  <g fill="url(#trim)"><rect x="92" y="308" width="72" height="114" rx="6"/><rect x="348" y="308" width="72" height="114" rx="6"/></g>
+  <g fill="#FFC53D">
+    <path d="M104 320h18v39h-18zM134 320h18v39h-18zM104 371h18v39h-18zM134 371h18v39h-18z"/>
+    <path d="M360 320h18v39h-18zM390 320h18v39h-18zM360 371h18v39h-18zM390 371h18v39h-18z"/>
+  </g>
+</g>
+<g id="doorway-light"><rect x="210" y="308" width="92" height="140" fill="url(#light)"/></g>
+<g id="door-frame"><path d="M196 448V300Q196 292 204 292H308Q316 292 316 300V448H302V308H210V448Z" fill="url(#trim)"/></g>
+<g id="door-left"><path d="M210 308L172 326V460L210 448Z" fill="url(#door)"/><circle cx="183" cy="394" r="6" fill="#FFD35A"/></g>
+<g id="door-right"><path d="M302 308L340 326V460L302 448Z" fill="url(#door)"/><circle cx="329" cy="394" r="6" fill="#FFD35A"/></g>
+<g id="steps">
+  <rect x="206" y="446" width="100" height="14" rx="3" fill="#F4E8CC"/>
+  <rect x="188" y="460" width="136" height="16" rx="4" fill="#DDD0B4"/>
+</g>
+</svg>

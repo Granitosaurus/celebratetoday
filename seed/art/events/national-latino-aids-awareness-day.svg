@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="op" d="M0 0 L-45 -158 C-58 -188 -32 -198 -18 -184 Q0 -206 18 -184 C32 -198 58 -188 45 -158 Z"/>
+  <path id="ip" d="M0 0 L-44 -108 C-54 -134 -30 -142 -17 -128 Q0 -150 17 -128 C30 -142 54 -134 44 -108 Z"/>
+  <radialGradient id="o1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="195"><stop offset=".55" stop-color="#F28C1B"/><stop offset="1" stop-color="#FFAC40"/></radialGradient>
+  <radialGradient id="o2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="195"><stop offset=".55" stop-color="#CC6209"/><stop offset="1" stop-color="#EC8014"/></radialGradient>
+  <radialGradient id="i1" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="140"><stop offset=".45" stop-color="#FFC233"/><stop offset="1" stop-color="#FFE270"/></radialGradient>
+  <radialGradient id="i2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="140"><stop offset=".45" stop-color="#F2A31A"/><stop offset="1" stop-color="#FFC233"/></radialGradient>
+  <radialGradient id="c" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E07A1E"/><stop offset="1" stop-color="#C9600F"/></radialGradient>
+  <linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="150" y1="30" x2="360" y2="240"><stop offset="0" stop-color="#E62535"/><stop offset=".58" stop-color="#D7182A"/><stop offset="1" stop-color="#C01425"/></linearGradient>
+  <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="270" y1="220" x2="160" y2="480"><stop offset="0" stop-color="#7E0815"/><stop offset=".4" stop-color="#9E0F1F"/><stop offset="1" stop-color="#B01223"/></linearGradient>
+  <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="225" y1="195" x2="350" y2="480"><stop offset="0" stop-color="#D5182A"/><stop offset=".4" stop-color="#E21F30"/><stop offset="1" stop-color="#C81627"/></linearGradient>
+</defs>
+<g id="outer-petals" transform="translate(256 256)">
+  <use href="#op" fill="url(#o1)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(30)"/>
+  <use href="#op" fill="url(#o1)" transform="rotate(60)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(90)"/>
+  <use href="#op" fill="url(#o1)" transform="rotate(120)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(150)"/>
+  <use href="#op" fill="url(#o1)" transform="rotate(180)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(210)"/>
+  <use href="#op" fill="url(#o1)" transform="rotate(240)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(270)"/>
+  <use href="#op" fill="url(#o1)" transform="rotate(300)"/>
+  <use href="#op" fill="url(#o2)" transform="rotate(330)"/>
+</g>
+<g id="inner-petals" transform="translate(256 256)">
+  <circle r="120" fill="#B9560A" opacity=".6"/>
+  <use href="#ip" fill="url(#i1)" transform="rotate(22.5)"/>
+  <use href="#ip" fill="url(#i2)" transform="rotate(67.5)"/>
+  <use href="#ip" fill="url(#i1)" transform="rotate(112.5)"/>
+  <use href="#ip" fill="url(#i2)" transform="rotate(157.5)"/>
+  <use href="#ip" fill="url(#i1)" transform="rotate(202.5)"/>
+  <use href="#ip" fill="url(#i2)" transform="rotate(247.5)"/>
+  <use href="#ip" fill="url(#i1)" transform="rotate(292.5)"/>
+  <use href="#ip" fill="url(#i2)" transform="rotate(337.5)"/>
+</g>
+<g id="flower-centre">
+  <circle cx="256" cy="256" r="74" fill="url(#c)"/>
+</g>
+<g id="ribbon-back-tail">
+  <path fill="url(#back)" d="M216 214 L298 246 L226 456 L126 492 Z"/>
+</g>
+<g id="ribbon-loop">
+  <path fill="none" stroke="url(#loop)" stroke-width="84" stroke-linejoin="round" d="M256 232 C228 190 166 170 166 116 C166 80 206 62 256 62 C306 62 346 80 346 116 C346 170 284 190 256 232"/>
+</g>
+<g id="ribbon-front-tail">
+  <path fill="url(#front)" d="M253 167 C272 183 289 200 297 221 L386 492 L286 456 L214 246 C210 239 204 233 197 229 Z"/>
+</g>
+<g id="ribbon-highlight" fill="none" stroke="#F0525C" stroke-width="16" stroke-linecap="round">
+  <path d="M148 118 C148 70 194 43 254 43"/>
+  <path d="M278 254 L350 470" stroke-width="13" opacity=".8"/>
+</g>
+</svg>

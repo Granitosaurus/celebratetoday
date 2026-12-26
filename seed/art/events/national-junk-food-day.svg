@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA6260"/><stop offset="1" stop-color="#DA363C"/></linearGradient>
+<linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF5B8"/><stop offset="1" stop-color="#FFD252"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDE2E9"/><stop offset="1" stop-color="#9AA3B2"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE978"/><stop offset="1" stop-color="#FFCB28"/></linearGradient>
+<linearGradient id="candy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6F4EA"/><stop offset="1" stop-color="#38C2BA"/></linearGradient>
+<g id="chipshape">
+<path d="M58 0C60 9 49 12 47 20C43 29 32 27 24 34C16 42 8 36 0 39C-9 44 -17 36 -26 35C-36 34 -36 25 -46 21C-55 17 -52 8 -59 0C-60 -9 -49 -12 -47 -20C-43 -29 -32 -27 -24 -34C-16 -42 -8 -36 0 -39C9 -44 17 -36 26 -35C36 -34 36 -25 46 -21C55 -17 52 -8 58 0Z" fill="url(#chip)" stroke="#CB7D1F" stroke-width="12" stroke-linejoin="round"/>
+<path d="M-32 -7Q-16 -23 0 -13T31 -13M-29 17Q-13 3 3 13T32 11" fill="none" stroke="#EEAA34" stroke-width="9" stroke-linecap="round"/>
+</g>
+</defs>
+<g id="bag-inside" transform="translate(-18 0)"><path d="M118 150L116 94L137 112L156 92L178 114L204 100L232 121L258 102L282 122L312 100L334 114L352 90L366 110L372 92L362 156L340 185L140 185Z" fill="url(#in)"/></g>
+<g id="chips-back" transform="translate(-18 0)">
+<use href="#chipshape" transform="translate(171 114) rotate(-58)"/>
+<use href="#chipshape" transform="translate(249 82) rotate(-83)"/>
+<use href="#chipshape" transform="translate(325 112) rotate(60)"/>
+</g>
+<g id="chips-front" transform="translate(-18 0)">
+<use href="#chipshape" transform="translate(205 147) rotate(22)"/>
+<use href="#chipshape" transform="translate(289 145) rotate(-24)"/>
+</g>
+<g id="bag-body" transform="translate(-18 0)"><path d="M118 147L139 166L158 146L181 172L204 153L226 178L250 156L272 176L296 152L317 171L340 147L362 156C364 200 376 250 375 314C374 380 363 430 362 468L118 468C117 430 106 380 105 314C104 250 116 200 118 147Z" fill="url(#red)"/></g>
+<g id="bag-shade" transform="translate(-18 0)"><path d="M362 156C364 200 376 250 375 314C374 380 363 430 362 468L322 468C340 410 346 360 345 300C344 240 336 195 329 158L340 147Z" fill="#B3262E"/></g>
+<g id="bag-band" transform="translate(-18 0)"><path d="M106 275Q240 299 374 275Q376 310 374 344Q240 368 106 344Q104 310 106 275Z" fill="url(#band)"/></g>
+<g id="bag-bottom-seal" transform="translate(-18 0)">
+<path d="M118 456H362V479L350 492L338 478L325 492L313 478L301 492L289 478L277 492L264 478L252 492L240 478L228 492L216 478L203 492L191 478L179 492L167 478L155 492L142 478L130 492L118 478Z" fill="#B3262E"/>
+<path d="M138 465V477M170 465V477M202 465V477M234 465V477M266 465V477M298 465V477M330 465V477" stroke="#F27A78" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="bag-highlight" transform="translate(-18 0)"><path d="M136 195C128 218 123 238 123 258M123 366C125 392 130 417 133 434" fill="none" stroke="#FFAAA4" stroke-width="15" stroke-linecap="round"/></g>
+<g id="candy-wrapper-ends" transform="translate(-18 0)">
+<g transform="translate(372 422) rotate(-16)">
+<path d="M-34 -8L-78 -34Q-70 -17 -79 0Q-70 17 -78 34L-34 8ZM34 -8L78 -34Q70 -17 79 0Q70 17 78 34L34 8Z" fill="#FFF4E2" stroke="#FFF4E2" stroke-width="26" stroke-linejoin="round"/>
+<circle r="53" fill="#FFF4E2"/>
+<path d="M-34 -9L-78 -34Q-70 -17 -79 0Q-70 17 -78 34L-34 9ZM34 -9L78 -34Q70 -17 79 0Q70 17 78 34L34 9Z" fill="url(#candy)" stroke="#38C2BA" stroke-width="8" stroke-linejoin="round"/>
+</g>
+</g>
+<g id="candy-center" transform="translate(-18 0)"><circle cx="372" cy="422" r="42" fill="url(#candy)"/></g>
+<g id="candy-stripes" transform="translate(-18 0)"><path transform="translate(372 422) rotate(-16)" d="M-19 -29Q-3 0 -19 29M13 -33Q30 0 13 33" fill="none" stroke="#F2FFFD" stroke-width="15" stroke-linecap="round"/></g>
+</svg>

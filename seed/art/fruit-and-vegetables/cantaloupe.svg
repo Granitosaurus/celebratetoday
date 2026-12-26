@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rind" cx="0.32" cy="0.27" r="0.8"><stop offset="0" stop-color="#F3D995"/><stop offset="0.6" stop-color="#E6C378"/><stop offset="1" stop-color="#C5A05C"/></radialGradient>
+<radialGradient id="shade" cx="0.34" cy="0.3" r="0.72"><stop offset="0.6" stop-color="#80602C" stop-opacity="0"/><stop offset="1" stop-color="#80602C" stop-opacity="0.3"/></radialGradient>
+<radialGradient id="flesh" gradientUnits="userSpaceOnUse" cx="310" cy="305" r="175"><stop offset="0" stop-color="#FFC478"/><stop offset="1" stop-color="#FFA64C"/></radialGradient>
+<radialGradient id="hollow" cx="0.55" cy="0.6" r="0.6"><stop offset="0" stop-color="#E2691A"/><stop offset="1" stop-color="#F27E28"/></radialGradient>
+<clipPath id="mc"><ellipse cx="192" cy="208" rx="172" ry="176"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-melon-rind"><ellipse cx="192" cy="208" rx="172" ry="176" fill="url(#rind)"/></g>
+<g id="whole-melon-shading"><ellipse cx="192" cy="208" rx="172" ry="176" fill="url(#shade)"/></g>
+<g id="whole-melon-netting" clip-path="url(#mc)" fill="none" stroke="#FCF3D6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M12 130 Q50 118 72 134 T134 122 Q160 100 196 112 T262 98 Q300 108 330 90 T380 96"/>
+<path d="M10 196 Q40 210 68 194 T128 200 Q158 180 190 188 T252 170 Q290 182 318 164 T380 172"/>
+<path d="M14 268 Q48 256 78 272 T142 264 Q170 284 204 272 T268 280"/>
+<path d="M40 330 Q72 342 100 328 T164 340 Q196 328 230 348"/>
+<path d="M80 74 Q108 62 134 74 T196 62 Q230 76 258 60 T320 62"/>
+<path d="M88 30 Q70 62 82 90 T66 148 Q48 172 62 206 T52 268 Q68 296 66 320 T90 370"/>
+<path d="M152 32 Q138 56 152 78 T132 134 Q146 168 128 198 T136 258 Q120 290 140 320 T132 384"/>
+<path d="M228 30 Q244 56 226 84 T236 144 Q214 168 224 200 T204 256 Q220 292 202 318 T216 384"/>
+<path d="M290 40 Q280 70 300 94 T292 152 Q312 182 298 208 T308 250"/>
+<path d="M340 70 Q334 98 356 122 T352 190 L366 222"/>
+<path d="M20 164 L62 156 M82 134 L112 166 L128 200 M140 232 L78 238 L54 240 M184 110 L174 150 L190 188 M230 144 L268 128 L292 152 M82 272 L104 306 L100 328 M204 272 L164 302 L136 300"/>
+</g>
+<g id="stem-scar"><ellipse cx="192" cy="47" rx="23" ry="15" fill="#8A6B34"/><ellipse cx="192" cy="45" rx="11" ry="6" fill="#D9BF80"/></g>
+<g id="half-rind">
+<g clip-path="url(#mc)"><circle cx="326" cy="326" r="163" fill="#80602C" opacity="0.38"/></g>
+<circle cx="338" cy="336" r="150" fill="#CFA95F"/>
+<circle cx="338" cy="336" r="143.5" fill="none" stroke="#FCF0C8" stroke-width="7" stroke-linecap="round" stroke-dasharray="7 13 2 11 12 15"/>
+</g>
+<g id="half-green-line"><circle cx="338" cy="336" r="137" fill="#BCD56A"/></g>
+<g id="half-flesh"><circle cx="338" cy="336" r="125" fill="url(#flesh)"/></g>
+<g id="half-seed-hollow"><path d="M338 272 C362 270 372 284 387 294 C404 308 402 326 401 340 C404 366 388 374 378 386 C364 402 348 398 334 400 C310 402 302 388 290 378 C272 364 276 346 274 332 C272 310 288 300 297 289 C310 274 324 274 338 272 Z" fill="url(#hollow)"/></g>
+<g id="half-seeds" fill="#FFF0C4">
+<defs><path id="s" d="M0 -15 C3 -8 9 -2 9 5 C9 11 5 14 0 14 C-5 14 -9 11 -9 5 C-9 -2 -3 -8 0 -15 Z"/></defs>
+<use href="#s" transform="translate(326 292) rotate(62)"/>
+<use href="#s" transform="translate(354 290) rotate(-48)"/>
+<use href="#s" transform="translate(377 310) rotate(20)"/>
+<use href="#s" transform="translate(304 308) rotate(-150)"/>
+<use href="#s" transform="translate(335 317) rotate(-20)"/>
+<use href="#s" transform="translate(294 339) rotate(12)"/>
+<use href="#s" transform="translate(381 343) rotate(-165)"/>
+<use href="#s" transform="translate(353 336) rotate(130)"/>
+<use href="#s" transform="translate(321 347) rotate(48)"/>
+<use href="#s" transform="translate(308 374) rotate(-55)"/>
+<use href="#s" transform="translate(367 369) rotate(38)"/>
+<use href="#s" transform="translate(339 378) rotate(100)"/>
+<use href="#s" transform="translate(347 360) rotate(-110) scale(0.9)"/>
+</g>
+<g id="highlights" fill="#FFF8E0"><ellipse cx="108" cy="102" rx="46" ry="28" transform="rotate(-42 108 102)" opacity="0.3"/><path d="M233 312 C241 276 270 243 305 233" fill="none" stroke="#FFDDA6" stroke-width="12" stroke-linecap="round"/></g>
+</svg>

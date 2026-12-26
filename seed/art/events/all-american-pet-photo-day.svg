@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5D8E0"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A5DCF6"/><stop offset="1" stop-color="#5FB2DE"/></linearGradient>
+<radialGradient id="fur" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#FFCB7E"/><stop offset="1" stop-color="#E59C4A"/></radialGradient>
+<linearGradient id="ear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B06C34"/><stop offset="1" stop-color="#874C23"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset="1" stop-color="#F6DFBC"/></linearGradient>
+<linearGradient id="cam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A5264"/><stop offset="1" stop-color="#262A34"/></linearGradient>
+<radialGradient id="glass" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#C4EAFF"/><stop offset=".5" stop-color="#55A8DC"/><stop offset="1" stop-color="#2A5580"/></radialGradient>
+</defs>
+<!-- print 372 x 450; sides 28, bottom 60 -->
+<g id="print-border">
+<rect x="32" y="22" width="372" height="450" rx="14" fill="#9298A8"/>
+<rect x="38" y="28" width="360" height="438" rx="10" fill="url(#paper)"/>
+</g>
+<g id="photo-background"><rect x="62" y="52" width="312" height="354" fill="url(#sky)"/></g>
+<g id="dog-chest">
+<path d="M122 406C126 340 156 294 218 290C280 294 310 340 314 406Z" fill="url(#fur)"/>
+<path d="M172 406C170 356 186 320 218 316C250 320 266 356 264 406Z" fill="url(#cream)"/>
+</g>
+<g id="collar"><path d="M148 310Q218 366 288 310L297 340Q218 402 139 340Z" fill="#E8566B"/></g>
+<!-- head about 196 x 192 -->
+<g id="dog-head"><path d="M218 92C280 92 316 132 316 190C316 260 278 298 218 298C158 298 120 260 120 190C120 132 156 92 218 92Z" fill="url(#fur)"/></g>
+<g id="ears">
+<path d="M164 102C126 98 102 132 92 180C84 218 90 240 108 240C130 240 138 206 144 172C150 144 164 124 184 110C178 104 172 102 164 102Z" fill="url(#ear)"/>
+<path d="M272 102C310 98 334 132 344 180C352 218 346 240 328 240C306 240 298 206 292 172C286 144 272 124 252 110C258 104 264 102 272 102Z" fill="url(#ear)"/>
+</g>
+<g id="muzzle"><path d="M218 196C254 196 270 222 270 248C270 278 248 294 218 294C188 294 166 278 166 248C166 222 182 196 218 196Z" fill="url(#cream)"/></g>
+<g id="tongue">
+<path d="M196 260H240V296C240 326 196 326 196 296Z" fill="#E8566B"/>
+<path d="M218 272V298" stroke="#C23C55" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M180 251Q196 272 218 260Q240 272 256 251" stroke="#5A3420" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</g>
+<g id="nose">
+<path d="M218 207C236 207 248 213 246 223C244 235 228 244 218 244C208 244 192 235 190 223C188 213 200 207 218 207Z" fill="#2F3440"/>
+<path d="M218 240V258" stroke="#5A3420" stroke-width="11" fill="none"/>
+<ellipse cx="208" cy="216" rx="9" ry="4" fill="#8B93A6"/></g>
+<g id="eyes">
+<circle cx="177" cy="175" r="18" fill="#2F3440"/><circle cx="259" cy="175" r="18" fill="#2F3440"/>
+<circle cx="171" cy="169" r="6.5" fill="#fff"/><circle cx="253" cy="169" r="6.5" fill="#fff"/>
+</g>
+<!-- camera 176 x 124 -->
+<g id="camera-body">
+<path d="M340 370L351 350Q354 344 362 344H408Q416 344 419 350L430 370Z" fill="#3B4252" stroke="#F4F1EA" stroke-width="10" stroke-linejoin="round"/>
+<rect x="320" y="368" width="170" height="120" rx="22" fill="url(#cam)" stroke="#F4F1EA" stroke-width="10"/>
+<path d="M346 369L355 353H415L424 369Z" fill="#3B4252"/>
+</g>
+<g id="camera-flash"><rect x="445" y="382" width="32" height="22" rx="6" fill="#FFF1B8"/></g>
+<g id="camera-lens">
+<circle cx="396" cy="432" r="37" fill="#E4E8F0"/>
+<circle cx="396" cy="432" r="24" fill="url(#glass)"/>
+<circle cx="388" cy="424" r="8" fill="#fff"/>
+</g>
+</svg>

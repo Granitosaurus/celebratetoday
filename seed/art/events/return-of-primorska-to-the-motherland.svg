@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="frame"><rect x="20" y="40" width="472" height="440" rx="70"/></clipPath>
+<linearGradient id="sk" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#E4F4FB"/><stop offset="1" stop-color="#BBE0F2"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#CDEEA2"/><stop offset="1" stop-color="#A4D57E"/></linearGradient>
+<linearGradient id="rv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#66EBC8"/><stop offset="1" stop-color="#38CDAE"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DB858"/><stop offset="1" stop-color="#5B9448"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="60" y1="200" x2="420" y2="370"><stop offset="0" stop-color="#FAF0D9"/><stop offset="1" stop-color="#DECDAB"/></linearGradient>
+<linearGradient id="op" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6F7A58"/><stop offset="1" stop-color="#8E9E70"/></linearGradient>
+</defs>
+<g id="sky" clip-path="url(#frame)"><rect x="20" y="40" width="472" height="440" fill="url(#sk)"/></g>
+<g id="hills" clip-path="url(#frame)">
+<path d="M20 172C62 128 108 120 154 156C190 184 214 200 250 190C300 176 340 110 400 112C444 114 468 146 492 160V370H20Z" fill="url(#hl)"/>
+</g>
+<g id="river" clip-path="url(#frame)"><path d="M20 344H492V480H20Z" fill="url(#rv)"/></g>
+<g id="river-highlights" clip-path="url(#frame)" fill="#DCFFF5">
+<path d="M146 388Q200 372 260 388Q200 402 146 388Z"/>
+<path d="M258 422Q318 406 380 422Q318 437 258 422Z"/>
+<path d="M122 451Q170 437 220 451Q170 464 122 451Z"/>
+</g>
+<g id="riverbanks" clip-path="url(#frame)" fill="url(#bk)">
+<path d="M20 318C56 308 94 324 108 350C112 362 98 374 82 386C64 402 58 440 20 450Z"/>
+<path d="M492 318C456 308 418 324 404 350C400 362 414 374 430 386C448 402 454 440 492 450Z"/>
+</g>
+<g id="approach-piers" fill="url(#st)">
+<path d="M20 210H101V350L94 340C78 320 48 312 20 318Z"/>
+<path d="M492 210H411V350L418 340C434 320 464 312 492 318Z"/>
+</g>
+<g id="main-arch">
+<path d="M94 210H418V350H411A194.5 194.5 0 0 0 101 350H94Z" fill="url(#st)"/>
+<path d="M94 350V342L101 335A210 210 0 0 1 411 335L418 342V350H411A194.5 194.5 0 0 0 101 350Z" fill="#FFF6E2"/>
+<path d="M101 335A210 210 0 0 1 411 335" fill="none" stroke="#B5A58C" stroke-width="5"/>
+</g>
+<g id="small-arches-left" fill="url(#op)">
+<path d="M100 316V236a11 11 0 0 1 22 0V297Q111 305 100 316Z"/>
+<path d="M135 287V236a11 11 0 0 1 22 0V273Q146 279 135 287Z"/>
+<path d="M170 267V236a11 11 0 0 1 22 0V259Q181 262 170 267Z"/>
+<path d="M205 255V236a11 11 0 0 1 22 0V251Q216 252 205 255Z"/>
+</g>
+<g id="small-arches-right" fill="url(#op)">
+<path d="M412 316V236a11 11 0 0 0-22 0V297Q401 305 412 316Z"/>
+<path d="M377 287V236a11 11 0 0 0-22 0V273Q366 279 377 287Z"/>
+<path d="M342 267V236a11 11 0 0 0-22 0V259Q331 262 342 267Z"/>
+<path d="M307 255V236a11 11 0 0 0-22 0V251Q296 252 307 255Z"/>
+</g>
+<g id="arch-shadow">
+<path d="M101 350A194.5 194.5 0 0 1 411 350H396C366 307 314 286 256 286S146 307 116 350Z" fill="#AD9773"/>
+</g>
+<g id="deck">
+<path d="M20 200H492V210H20Z" fill="#FFF6E2"/>
+<path d="M20 208H492V216H20Z" fill="#A8977A"/>
+</g>
+</svg>

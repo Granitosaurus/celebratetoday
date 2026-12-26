@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDE4EA"/><stop offset="1" stop-color="#A9B4BE"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF1F4"/><stop offset=".5" stop-color="#C5CED6"/><stop offset="1" stop-color="#A9B4BE"/></linearGradient>
+<linearGradient id="oil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FADA6A"/><stop offset="1" stop-color="#E9B53C"/></linearGradient>
+<linearGradient id="fish" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3F6"/><stop offset=".65" stop-color="#D3DEE6"/><stop offset="1" stop-color="#AFC0CD"/></linearGradient>
+<linearGradient id="roll" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#97A5B1"/><stop offset=".35" stop-color="#E3E9ED"/><stop offset=".65" stop-color="#C5CED6"/><stop offset="1" stop-color="#7F8D9A"/></linearGradient>
+<!-- fish: 320 long, 68 deep, origin at tail tip/midline -->
+<g id="f">
+<path fill="url(#fish)" d="M0-28Q18-20 44-10C90-27 140-34 205-34C260-33 300-21 319-4Q323 1 318 6C298 24 255 34 200 34C135 34 85 22 44 10Q18 20 0 28Q12 0 0-28Z"/>
+<path fill="#3776A3" d="M0-28Q18-20 44-10C90-27 140-34 205-34C260-33 300-21 319-4C290-12 270-14 245-14C170-13 100-11 44-4L10 0Q10-14 0-28Z"/>
+<path fill="none" stroke="#8FA4B5" stroke-width="6" stroke-linecap="round" d="M256-8Q240 9 256 28"/>
+<path fill="none" stroke="#4A6478" stroke-width="5" stroke-linecap="round" d="M319 4Q309 9 299 8"/>
+</g>
+</defs>
+<g id="tin-shadow"><rect x="24" y="106" width="470" height="316" rx="64" fill="#8996A2"/></g>
+<g id="tin-body"><rect x="20" y="96" width="472" height="314" rx="63" fill="url(#wall)"/></g>
+<g id="tin-inside"><rect x="50" y="124" width="414" height="258" rx="40" fill="#8493A0"/></g>
+<g id="oil"><rect x="56" y="132" width="402" height="244" rx="34" fill="url(#oil)"/></g>
+<g id="sardine-top"><use href="#f" transform="translate(108 172)"/></g>
+<g id="sardine-middle"><use href="#f" transform="translate(108 254)"/></g>
+<g id="sardine-bottom"><use href="#f" transform="translate(108 336)"/></g>
+<g id="flank-spots" fill="#1E2F3D">
+<g><circle cx="178" cy="180" r="8"/><circle cx="212" cy="179" r="8"/><circle cx="246" cy="179" r="8"/><circle cx="280" cy="179" r="8"/><circle cx="314" cy="179" r="8"/></g>
+<g><circle cx="178" cy="262" r="8"/><circle cx="212" cy="261" r="8"/><circle cx="246" cy="261" r="8"/><circle cx="280" cy="261" r="8"/><circle cx="314" cy="261" r="8"/></g>
+<g><circle cx="178" cy="344" r="8"/><circle cx="212" cy="343" r="8"/><circle cx="246" cy="343" r="8"/><circle cx="280" cy="343" r="8"/><circle cx="314" cy="343" r="8"/></g>
+</g>
+<g id="eyes">
+<g fill="#F6F1DC"><circle cx="391" cy="170" r="18"/><circle cx="391" cy="252" r="18"/><circle cx="391" cy="334" r="18"/></g>
+<g fill="#1E2F3D"><circle cx="394" cy="170" r="9"/><circle cx="394" cy="252" r="9"/><circle cx="394" cy="334" r="9"/></g>
+</g>
+<g id="oil-shine" fill="none" stroke="#FFF0B8" stroke-width="7" stroke-linecap="round"><path d="M434 148Q446 158 448 180"/><path d="M106 214h34"/></g>
+<g id="tin-rim"><path fill="url(#rim)" fill-rule="evenodd" d="M83 96H429A63 63 0 0 1 492 159V347A63 63 0 0 1 429 410H83A63 63 0 0 1 20 347V159A63 63 0 0 1 83 96ZM90 124A40 40 0 0 0 50 164V342A40 40 0 0 0 90 382H424A40 40 0 0 0 464 342V164A40 40 0 0 0 424 124Z"/></g>
+<g id="rolled-lid">
+<rect x="44" y="124" width="60" height="264" rx="14" fill="#5F6D7A" opacity=".35"/>
+<rect x="38" y="120" width="58" height="264" rx="16" fill="url(#roll)"/>
+<ellipse cx="67" cy="132" rx="27" ry="11" fill="#E3E9ED"/>
+<path fill="none" stroke="#7F8D9A" stroke-width="5" stroke-linecap="round" d="M79 132C79 125 55 125 55 132C55 137 69 137 69 132"/>
+</g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="rock" d="M-181-12Q-182-50-166-72L-128-108Q-108-118-72-121Q-48-122-16-103Q8-88 32-87Q52-89 74-95L126-91Q146-82 168-56Q182-34 180-4L167 48Q150 72 122 89Q96 98 70 94Q48 88 28 90Q8 96-20 111L-78 121Q-108 118-137 100L-172 56Q-184 24-181-12Z"/>
+<clipPath id="clip"><use href="#rock"/></clipPath>
+<linearGradient id="body" gradientUnits="userSpaceOnUse" x1="-62" y1="-132" x2="52" y2="112">
+<stop offset="0" stop-color="#EBDAC2"/><stop offset=".48" stop-color="#D0B698"/><stop offset="1" stop-color="#AA907A"/>
+</linearGradient>
+</defs>
+<g id="stars" fill="#F4D35E">
+<path d="M80 52Q85 77 110 82Q85 87 80 112Q75 87 50 82Q75 77 80 52Z"/>
+<path d="M254 32Q258 51 277 55Q258 59 254 78Q250 59 231 55Q250 51 254 32Z"/>
+<path d="M428 396Q433 421 458 426Q433 431 428 456Q423 431 398 426Q423 421 428 396Z"/>
+<path d="M126 418Q130 434 146 438Q130 442 126 458Q122 442 106 438Q122 434 126 418Z"/>
+</g>
+<g id="orbit-back" transform="translate(256 256) rotate(8)">
+<path d="M-236 0A236 82 0 0 1 236 0" fill="none" stroke="#5FA8D3" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="asteroid-body" transform="translate(256 256) rotate(-20)">
+<use href="#rock" fill="url(#body)"/>
+</g>
+<g id="asteroid-shadow" transform="translate(256 256) rotate(-20)">
+<g clip-path="url(#clip)"><path d="M192-30L146 6L130 44L76 52L38 46L-6 78L-58 82L-112 98L-160 72L-200 130L200 140Z" fill="#7A6A5E" opacity=".75"/></g>
+</g>
+<g id="asteroid-highlight" transform="translate(256 256) rotate(-20)">
+<g clip-path="url(#clip)" fill="#F3E7D4" opacity=".85">
+<path d="M-184-20L-166-74L-128-110L-72-124L-20-106L-64-94L-112-88L-148-58Z"/>
+<path d="M48-84L74-96L128-93L154-72L112-72L78-72Z"/>
+</g>
+</g>
+<g id="craters-small" transform="translate(256 256) rotate(-20)" fill="#4A413C">
+<ellipse cx="4" cy="-48" rx="16" ry="14"/>
+<ellipse cx="-122" cy="51" rx="16" ry="15"/>
+<ellipse cx="98" cy="52" rx="15" ry="14"/>
+</g>
+<g id="craters-medium" transform="translate(256 256) rotate(-20)" fill="#4A413C">
+<ellipse cx="14" cy="27" rx="31" ry="27"/>
+<ellipse cx="113" cy="-27" rx="29" ry="27"/>
+</g>
+<g id="crater-large" transform="translate(256 256) rotate(-20)">
+<ellipse cx="-82" cy="-25" rx="47" ry="43" fill="#4A413C"/>
+</g>
+<g id="crater-rims" transform="translate(256 256) rotate(-20)" fill="#F6ECDB">
+<path d="M-38-44C-20 4-48 32-84 32Q-110 32-126 8C-90 24-46 8-38-44Z"/>
+<path d="M42 11C58 42 37 68 11 68Q-8 68-19 47C9 60 41 45 42 11Z"/>
+<path d="M138-44C157-14 137 14 110 15Q93 14 81-6C108 7 137-10 138-44Z"/>
+</g>
+<g id="orbit-front" transform="translate(256 256) rotate(8)">
+<path d="M-236 0A236 82 0 0 0 236 0" fill="none" stroke="#5FA8D3" stroke-width="13" stroke-linecap="round"/>
+</g>
+</svg>

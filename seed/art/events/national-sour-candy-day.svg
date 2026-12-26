@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="40" y1="30" x2="470" y2="420">
+    <stop offset="0" stop-color="#fff" stop-opacity=".3"/>
+    <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+    <stop offset="1" stop-color="#5a1040" stop-opacity=".18"/>
+  </linearGradient>
+  <linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="0" y1="165" x2="0" y2="276">
+    <stop offset="0" stop-color="#4a0c30" stop-opacity="0"/>
+    <stop offset=".5" stop-color="#4a0c30" stop-opacity=".2"/>
+    <stop offset="1" stop-color="#4a0c30" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="rind" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F9BC00"/>
+    <stop offset="1" stop-color="#E89600"/>
+  </linearGradient>
+  <radialGradient id="flesh" gradientUnits="userSpaceOnUse" cx="-45" cy="10" r="140">
+    <stop offset="0" stop-color="#FFF59C"/>
+    <stop offset="1" stop-color="#FFE556"/>
+  </radialGradient>
+  <g id="grain">
+    <path d="M-11 1 L-1 -11 L11 -3 L5 10 Z" fill="#c9a57c" transform="translate(2 3)"/>
+    <path d="M-11 1 L-1 -11 L11 -3 L5 10 Z" fill="#FFFFFF"/>
+  </g>
+</defs>
+
+<g id="belt-back-fold" fill="none" stroke-width="120">
+  <path transform="translate(10 14)" d="M106 370 V165 A75 75 0 0 1 256 165 V277" stroke="#9c2b4c"/>
+  <path d="M106 370 V165 A75 75 0 0 1 256 165 V277" stroke="#F0433A"/>
+</g>
+<g id="belt-front-fold" fill="none" stroke-width="120">
+  <path transform="translate(10 14)" d="M256 275 A75 75 0 0 0 406 275 V80" stroke="#2467a8"/>
+  <path d="M256 275 A75 75 0 0 0 406 275 V80" stroke="#3FA9F5"/>
+</g>
+<g id="belt-stripes" fill="none" stroke-width="30.6">
+  <path d="M61 370 V165 A120 120 0 0 1 301 165 V275 A30 30 0 0 0 361 275 V80" stroke="#F0433A"/>
+  <path d="M91 370 V165 A90 90 0 0 1 271 165 V275 A60 60 0 0 0 391 275 V80" stroke="#FF9A2E"/>
+  <path d="M121 370 V165 A60 60 0 0 1 241 165 V275 A90 90 0 0 0 421 275 V80" stroke="#7ED03B"/>
+  <path d="M151 370 V165 A30 30 0 0 1 211 165 V275 A120 120 0 0 0 451 275 V80" stroke="#3FA9F5"/>
+</g>
+<g id="belt-shading" fill="none">
+  <path d="M106 370 V165 A75 75 0 0 1 256 165 V275 A75 75 0 0 0 406 275 V80" stroke="url(#shade)" stroke-width="120"/>
+  <path d="M256 165 V276" stroke="url(#mid)" stroke-width="120"/>
+  <path d="M84 280 V165 A97 97 0 0 1 181 68" stroke="#fff" stroke-opacity=".35" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="belt-sugar">
+  <use href="#grain" x="62" y="356"/>
+  <use href="#grain" x="128" y="330"/>
+  <use href="#grain" x="47" y="260"/>
+  <use href="#grain" x="103" y="233"/>
+  <use href="#grain" x="152" y="276"/>
+  <use href="#grain" x="78" y="172"/>
+  <use href="#grain" x="88" y="90"/>
+  <use href="#grain" x="135" y="130"/>
+  <use href="#grain" x="183" y="31"/>
+  <use href="#grain" x="201" y="85"/>
+  <use href="#grain" x="279" y="92"/>
+  <use href="#grain" x="243" y="164"/>
+  <use href="#grain" x="313" y="190"/>
+  <use href="#grain" x="220" y="247"/>
+  <use href="#grain" x="276" y="282"/>
+  <use href="#grain" x="237" y="342"/>
+  <use href="#grain" x="300" y="362"/>
+  <use href="#grain" x="370" y="100"/>
+  <use href="#grain" x="434" y="135"/>
+  <use href="#grain" x="398" y="191"/>
+  <use href="#grain" x="465" y="234"/>
+  <use href="#grain" x="375" y="269"/>
+  <use href="#grain" x="427" y="82"/>
+</g>
+<g id="lemon-rind" transform="translate(352 373) rotate(-15)">
+  <path transform="translate(5 9)" d="M-121 0 H121 A121 121 0 0 1 -121 0 Z" fill="#b96d00" stroke="#b96d00" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M-121 0 H121 A121 121 0 0 1 -121 0 Z" fill="url(#rind)" stroke="url(#rind)" stroke-width="14" stroke-linejoin="round"/>
+</g>
+<g id="lemon-flesh" transform="translate(352 373) rotate(-15)">
+  <path d="M-100 5 H100 A100 100 0 0 1 -100 5 Z" fill="url(#flesh)" stroke="url(#flesh)" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="lemon-segment-lines" transform="translate(352 373) rotate(-15)" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" fill="none">
+  <path d="M0 18 V92 M-12 16 L-67 71 M12 16 L67 71"/>
+</g>
+<g id="lemon-highlight" transform="translate(352 373) rotate(-15)" fill="none" stroke="#fff" stroke-linecap="round">
+  <path d="M-108 1 H-25" stroke-width="10" stroke-opacity=".7"/>
+  <path d="M-112 23 A114 114 0 0 0 -70 90" stroke-width="11" stroke-opacity=".55"/>
+</g>
+<g id="lemon-sugar" transform="translate(352 373) rotate(-15)">
+  <use href="#grain" x="-72" y="-5"/>
+  <use href="#grain" x="14" y="-4"/>
+  <use href="#grain" x="87" y="0"/>
+  <use href="#grain" x="-68" y="31"/>
+  <use href="#grain" x="69" y="30"/>
+  <use href="#grain" x="-92" y="86"/>
+  <use href="#grain" x="-22" y="124"/>
+  <use href="#grain" x="62" y="109"/>
+  <use href="#grain" x="120" y="42"/>
+</g>
+</svg>

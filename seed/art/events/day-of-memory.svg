@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="gl"><stop offset="0" stop-color="#FFC23D" stop-opacity=".6"/><stop offset=".55" stop-color="#FFC23D" stop-opacity=".25"/><stop offset="1" stop-color="#FFC23D" stop-opacity="0"/></radialGradient>
+ <linearGradient id="gb" x1="0" x2="1"><stop offset="0" stop-color="#F4694A"/><stop offset="1" stop-color="#C22430"/></linearGradient>
+ <linearGradient id="gf" x1="0" x2="1"><stop offset="0" stop-color="#FF6A50" stop-opacity=".5"/><stop offset=".55" stop-color="#EE3B3C" stop-opacity=".4"/><stop offset="1" stop-color="#B3202C" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="wx" x1="0" x2="1"><stop offset="0" stop-color="#FFFDF2"/><stop offset="1" stop-color="#F9E8BC"/></linearGradient>
+ <linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F9781A"/><stop offset=".6" stop-color="#FFB52D"/><stop offset="1" stop-color="#FF9A1F"/></linearGradient>
+ <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4FA9E"/><stop offset="1" stop-color="#9AD65A"/></linearGradient>
+ <path id="leaf" d="M0 27C3 8 11-2 23 0L32-4L34 3L46 3L46 11L57 15L53 22L63 31L55 36L61 48L52 51L55 64L45 65L44 78L34 77L31 89L21 87L17 97L10 95Q5 103 0 118Q-5 103-10 95L-17 97L-21 87L-31 89L-34 77L-44 78L-45 65L-55 64L-52 51L-61 48L-55 36L-63 31L-53 22L-57 15L-46 11L-46 3L-34 3L-32-4L-23 0C-11-2-3 8 0 27Z"/>
+ <g id="veins" fill="none" stroke="#3B7430" stroke-linecap="round">
+  <path d="M0 30Q3 65 0 101" stroke-width="8"/>
+  <path d="M1 42Q22 37 41 18M2 61Q23 57 45 40M2 80Q17 76 32 65M1 42Q-20 37-41 18M2 61Q-19 57-44 40M2 80Q-13 76-30 65" stroke-width="5.5"/>
+ </g>
+ <g id="bloom">
+  <g fill="#FFF2A6" stroke="#B9871F" stroke-width="3">
+   <circle cy="-9" r="8.5"/><circle cx="9" cy="-3" r="8.5"/><circle cx="5" cy="8" r="8.5"/><circle cx="-5" cy="8" r="8.5"/><circle cx="-9" cy="-3" r="8.5"/>
+  </g>
+  <circle r="9" fill="#F2DE8A"/><circle r="5.5" fill="#D9941E"/>
+ </g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="glow"><circle cx="210" cy="112" r="108" fill="url(#gl)"/></g>
+<g id="glass-back">
+ <path d="M95 175V466C95 493 325 493 325 466V175Z" fill="url(#gb)"/>
+ <ellipse cx="210" cy="175" rx="115" ry="21" fill="#B3202C"/>
+</g>
+<g id="wax">
+ <path d="M124 218V448C124 468 296 468 296 448V218Z" fill="url(#wx)"/>
+ <ellipse cx="210" cy="218" rx="86" ry="13" fill="#FFFFF6"/>
+</g>
+<g id="wick"><path d="M210 219Q207 180 210 142" fill="none" stroke="#3A2A24" stroke-width="10" stroke-linecap="round"/></g>
+<g id="flame"><path d="M212 34C218 62 244 84 244 112C244 135 229 149 210 149C191 149 176 135 176 112C176 86 206 66 212 34Z" fill="url(#fl)"/></g>
+<g id="flame-core"><path d="M211 82C216 99 227 110 227 124C227 136 220 143 210 143C200 143 193 136 193 124C193 109 207 100 211 82Z" fill="#FFF0A8"/></g>
+<g id="glass-front">
+ <path d="M95 175C95 203 325 203 325 175V466C325 493 95 493 95 466Z" fill="url(#gf)"/>
+ <path d="M95 175C95 203 325 203 325 175" fill="none" stroke="#FF8A6A" stroke-width="10"/>
+ <path d="M101 463C110 488 310 488 319 463" fill="none" stroke="#B3202C" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="glass-highlight">
+ <path d="M115 218V370" stroke="#FFE3D4" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+ <path d="M308 222V330" stroke="#FF9C7C" stroke-width="8" stroke-linecap="round" opacity=".7"/>
+</g>
+<g id="sprig-stem" fill="none" stroke="#3B7430" stroke-linecap="round">
+ <path d="M172 408C205 392 235 398 270 402S355 398 394 421" stroke-width="12"/>
+ <path d="M188 401L203 413M305 401L318 420M379 414L392 429" stroke-width="10"/>
+</g>
+<g id="linden-leaves" fill="url(#lf)">
+ <use xlink:href="#leaf" transform="translate(203 405) rotate(48) scale(.92)"/>
+ <use xlink:href="#leaf" transform="translate(318 412) rotate(-28) scale(.89)"/>
+ <use xlink:href="#leaf" transform="translate(392 424) rotate(-80) scale(.9)"/>
+</g>
+<g id="leaf-veins">
+ <use xlink:href="#veins" transform="translate(203 405) rotate(48) scale(.92)"/>
+ <use xlink:href="#veins" transform="translate(318 412) rotate(-28) scale(.89)"/>
+ <use xlink:href="#veins" transform="translate(392 424) rotate(-80) scale(.9)"/>
+</g>
+<g id="linden-bract">
+ <path d="M262 401C248 408 228 422 213 443C204 457 207 469 217 467C232 461 249 432 265 406Z" fill="#E6F4B4"/>
+ <path d="M260 406Q235 430 216 459" fill="none" stroke="#86A84A" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="linden-blossom">
+ <path d="M262 401Q264 422 258 438M258 436L241 456M258 436L272 450M258 436Q258 458 261 476M258 436Q288 444 291 469" fill="none" stroke="#A9C75E" stroke-width="7" stroke-linecap="round"/>
+ <use xlink:href="#bloom" x="237" y="460"/>
+ <use xlink:href="#bloom" x="275" y="450"/>
+ <use xlink:href="#bloom" x="260" y="481"/>
+ <use xlink:href="#bloom" x="296" y="473"/>
+</g>
+</svg>

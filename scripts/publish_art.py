@@ -67,15 +67,32 @@ def manifest(art: Path) -> dict[str, list[str]]:
     return dict(sorted(out.items()))
 
 
+def drop_unused(art: Path, entries: dict[str, list[str]]) -> int:
+    """Take out drawings no event shows: a holiday calendar's copy of a library event, or an
+    event without an emoji to stand in for."""
+    used = {name for name, _ in entries.values()}
+    unused = [
+        svg
+        for folder in draw_events.drawn_calendars(art)
+        for svg in folder.glob("*.svg")
+        if f"{folder.name}/{svg.stem}" not in used
+    ]
+    for svg in unused:
+        svg.unlink()
+    return len(unused)
+
+
 def main() -> int:
     copied, removed = collect(draw_events.OUT, SEED_ART, draw_events.load_choices())
     entries = manifest(SEED_ART)
+    unused = drop_unused(SEED_ART, entries)
     lines = ",\n".join(
         f"{json.dumps(k)}: {json.dumps(v, ensure_ascii=False)}" for k, v in entries.items()
     )
     MANIFEST.write_text("{\n" + lines + "\n}\n")
     printed, total = press_art.print_all(SEED_ART, ROOT / "celebratetoday" / "static" / "art")
     print(f"{copied} drawings added or changed, {removed} taken out, {total} published")
+    print(f"{unused} left out because no event would show them")
     print(f"{len(entries)} events show one; {printed} images printed. Restart the dev server.")
     return 0
 

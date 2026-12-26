@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="leaf" d="M-18 0C-32-28-43-50-45-72Q-63-84-50-100Q-68-118-51-133Q-64-153-44-164Q-52-190-28-192Q-30-218-7-210Q5-232 18-211Q42-216 36-192Q60-186 47-163Q67-149 51-131Q68-113 50-99Q63-82 44-71C42-48 32-28 18 0Z"/>
+  <path id="heart" d="M-15 0C-24-40-34-64-31-90Q-42-106-32-122Q-42-144-25-154Q-27-178-8-178Q3-200 14-180Q32-182 27-158Q43-146 31-126Q43-108 31-94C34-64 24-40 15 0Z"/>
+  <path id="rib" d="M-13 0C-9-60-7-130-4-182Q0-190 4-182C7-130 9-60 13 0Z"/>
+  <linearGradient id="outB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83CC55"/><stop offset="1" stop-color="#5FAA42"/></linearGradient>
+  <linearGradient id="outF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2DE60"/><stop offset="1" stop-color="#6DBA48"/></linearGradient>
+  <linearGradient id="inB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BCE676"/><stop offset="1" stop-color="#94CE58"/></linearGradient>
+  <linearGradient id="inF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCF298"/><stop offset="1" stop-color="#B4DE6E"/></linearGradient>
+  <linearGradient id="bowl" x1="0" y1="0" x2="1" y2="0.700"><stop offset="0" stop-color="#F4FAFD"/><stop offset="0.550" stop-color="#DEEAF1"/><stop offset="1" stop-color="#ACC4D5"/></linearGradient>
+</defs>
+<g id="bowl-inside">
+  <ellipse cx="256" cy="262" rx="234" ry="34" fill="#9DB6C8"/>
+  <ellipse cx="256" cy="267" rx="216" ry="26" fill="#7F99AD"/>
+</g>
+<g id="leaves-back">
+  <use href="#leaf" fill="url(#outB)" transform="translate(180 300) rotate(-27) scale(1.020)"/>
+  <use href="#heart" fill="url(#inB)" transform="translate(180 300) rotate(-27) scale(1.020)"/>
+  <use href="#leaf" fill="url(#outB)" transform="translate(332 300) rotate(27) scale(1.020)"/>
+  <use href="#heart" fill="url(#inB)" transform="translate(332 300) rotate(27) scale(1.020)"/>
+  <use href="#leaf" fill="url(#outF)" transform="translate(254 298) rotate(-1) scale(1.070)"/>
+  <use href="#heart" fill="url(#inF)" transform="translate(254 298) rotate(-1) scale(1.070)"/>
+</g>
+<g id="leaves-middle">
+  <use href="#leaf" fill="url(#outF)" transform="translate(192 300) rotate(-59) scale(0.900)"/>
+  <use href="#heart" fill="url(#inF)" transform="translate(192 300) rotate(-59) scale(0.900)"/>
+  <use href="#leaf" fill="url(#outF)" transform="translate(320 300) rotate(59) scale(0.900)"/>
+  <use href="#heart" fill="url(#inF)" transform="translate(320 300) rotate(59) scale(0.900)"/>
+</g>
+<g id="leaves-front">
+  <use href="#leaf" fill="url(#outB)" transform="translate(217 312) rotate(-16) scale(0.840)"/>
+  <use href="#heart" fill="url(#inF)" transform="translate(217 312) rotate(-16) scale(0.840)"/>
+  <use href="#leaf" fill="url(#outB)" transform="translate(301 312) rotate(19) scale(0.840)"/>
+  <use href="#heart" fill="url(#inF)" transform="translate(301 312) rotate(19) scale(0.840)"/>
+</g>
+<g id="leaf-ribs" fill="#F3F9DA">
+  <use href="#rib" transform="translate(180 300) rotate(-27) scale(1.020)"/>
+  <use href="#rib" transform="translate(332 300) rotate(27) scale(1.020)"/>
+  <use href="#rib" transform="translate(254 298) rotate(-1) scale(1.070)"/>
+  <use href="#rib" transform="translate(192 300) rotate(-59) scale(0.900)"/>
+  <use href="#rib" transform="translate(320 300) rotate(59) scale(0.900)"/>
+  <use href="#rib" transform="translate(217 312) rotate(-16) scale(0.840)"/>
+  <use href="#rib" transform="translate(301 312) rotate(19) scale(0.840)"/>
+</g>
+<g id="dressing" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M103 209C138 160 164 232 205 204S262 160 296 200S368 228 412 184" stroke="#D6C58C" stroke-width="21" transform="translate(2 5)"/>
+  <path d="M103 209C138 160 164 232 205 204S262 160 296 200S368 228 412 184" stroke="#FFF6DF" stroke-width="19"/>
+</g>
+<g id="croutons" stroke-width="7" stroke-linejoin="round">
+  <defs>
+    <g id="cube">
+      <path d="M-28-15L-12-29L30-25L15-10Z" fill="#FFD482" stroke="#FFD482"/>
+      <path d="M15-10L30-25L29 15L14 30Z" fill="#B06A24" stroke="#B06A24"/>
+      <path d="M-28-15L15-10L14 30L-27 25Z" fill="#EDA844" stroke="#EDA844"/>
+    </g>
+  </defs>
+  <use href="#cube" transform="translate(108 248) rotate(-10)"/>
+  <use href="#cube" transform="translate(197 244) rotate(9)"/>
+  <use href="#cube" transform="translate(299 236) rotate(-18)"/>
+  <use href="#cube" transform="translate(400 244) rotate(12)"/>
+  <use href="#cube" transform="translate(300 148) rotate(16)"/>
+</g>
+<g id="parmesan">
+  <defs>
+    <g id="shave" stroke-linejoin="round">
+      <path d="M-44 8Q-30-16-2-14Q24-22 45-7Q36-2 39 9Q16 3 2 11Q-22 22-44 8Z" fill="#FBE7A4" stroke="#D2AA4C" stroke-width="4"/>
+      <path d="M-44 8Q-30-16-2-14Q-22-4-24 6Q-30 12-44 8Z" fill="#FFF5CC"/>
+    </g>
+  </defs>
+  <use href="#shave" transform="translate(166 172) rotate(-24) scale(1.050)"/>
+  <use href="#shave" transform="translate(247 122) rotate(10)"/>
+  <use href="#shave" transform="translate(360 184) rotate(32) scale(1.050)"/>
+  <use href="#shave" transform="translate(249 231) rotate(-12) scale(0.950)"/>
+</g>
+<g id="bowl-front">
+  <path d="M22 262C22 281 127 296 256 296S490 281 490 262C486 345 420 415 326 431Q256 440 186 431C92 415 26 345 22 262Z" fill="url(#bowl)"/>
+  <path d="M25 264C36 282 135 296 256 296S476 282 487 264" fill="none" stroke="#FAFDFF" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="bowl-foot">
+  <path d="M180 429Q256 442 332 429L337 448Q338 456 326 458Q256 467 186 458Q174 456 175 448Z" fill="#A3BACB"/>
+</g>
+<g id="bowl-highlight">
+  <path d="M55 309C73 353 108 386 153 404" fill="none" stroke="#FFFFFF" stroke-width="17" stroke-linecap="round"/>
+</g>
+</svg>

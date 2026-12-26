@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="220" y2="330"><stop offset="0" stop-color="#FFD7B4"/><stop offset="1" stop-color="#F2B98A"/></linearGradient>
+<linearGradient id="env" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C67E"/><stop offset="1" stop-color="#D9A866"/></linearGradient>
+<linearGradient id="note" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8AD590"/><stop offset="1" stop-color="#68B873"/></linearGradient>
+<linearGradient id="suit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34578C"/><stop offset="1" stop-color="#1B3054"/></linearGradient>
+<linearGradient id="cuff" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CBD4E4"/></linearGradient>
+<clipPath id="body"><path d="M-144-103L0-62L144-103V89Q144 103 130 103H-130Q-144 103-144 89Z"/></clipPath>
+</defs>
+<g transform="translate(256 256) scale(1.04) translate(-251 -257)">
+<g id="envelope-flap" transform="translate(326 302) rotate(15)">
+<path d="M-144-103L-16-224Q0-238 16-224L144-103Z" fill="#C8975A"/>
+</g>
+<g id="envelope-back" transform="translate(326 302) rotate(15)">
+<path d="M-144-103H144V0H-144Z" fill="#A87838"/>
+</g>
+<g id="banknote-back" transform="translate(326 302) rotate(15)">
+<g transform="rotate(-7 -50 -90)">
+<rect x="-116" y="-186" width="126" height="180" rx="9" fill="#5FA868"/>
+<rect x="-106" y="-176" width="106" height="160" rx="6" fill="#86CC8C"/>
+<circle cx="-57" cy="-139" r="27" fill="#EAF8E4"/>
+</g>
+</g>
+<g id="banknote-front" transform="translate(326 302) rotate(15)">
+<g transform="rotate(7 55 -90)">
+<rect x="-2" y="-181" width="126" height="180" rx="9" fill="#C4EBBF"/>
+<rect x="8" y="-171" width="106" height="160" rx="6" fill="url(#note)"/>
+<circle cx="61" cy="-134" r="27" fill="#EAF8E4"/>
+</g>
+</g>
+<g id="envelope-front" transform="translate(326 302) rotate(15)">
+<path d="M-144-103L0-62L144-103V89Q144 103 130 103H-130Q-144 103-144 89Z" fill="url(#env)"/>
+</g>
+<g id="envelope-folds" transform="translate(326 302) rotate(15)">
+<g clip-path="url(#body)">
+<path d="M-144 103L0 8L144 103Z" fill="#FAD596"/>
+<path d="M-144-103L0 20L144-103" fill="none" stroke="#A87838" stroke-width="15" stroke-linejoin="round"/>
+<g transform="rotate(-15) translate(-326 -302)" fill="#8A5A22" opacity=".35">
+<rect x="70" y="180" width="164" height="150" rx="45"/>
+<rect x="182" y="112" width="47" height="130" rx="23" transform="rotate(7 205 230)"/>
+</g>
+</g>
+</g>
+<g id="sleeve">
+<path d="M87 350H201L213 446Q214 458 201 458H83Q70 458 72 446Z" fill="url(#suit)"/>
+</g>
+<g id="shirt-cuff">
+<rect x="78" y="319" width="132" height="39" rx="9" fill="url(#cuff)"/>
+</g>
+<g id="hand-palm">
+<path d="M72 198Q74 184 90 184H202Q217 186 216 204V252C216 286 204 305 194 325H94C90 310 72 290 72 262Z" fill="url(#skin)"/>
+</g>
+<g id="hand-fingers" fill="url(#skin)">
+<path d="M72 215L61 97Q60 80 75 79Q91 78 94 94L106 215Z"/>
+<path d="M108 215L108 71Q108 55 124 55Q140 55 140 71L142 215Z"/>
+<path d="M145 215L154 85Q156 69 171 70Q187 71 186 87L179 215Z"/>
+<path d="M182 220L198 122Q201 106 215 108Q230 111 228 127L216 225Z"/>
+</g>
+<g id="hand-thumb">
+<path d="M106 318C75 308 57 280 46 250L26 207Q20 190 35 183Q50 177 59 192L80 232Q90 245 108 242Z" fill="url(#skin)"/>
+</g>
+<g id="hand-creases" fill="none" stroke="#CF8A5B" stroke-linecap="round">
+<path d="M167 248C143 251 118 244 101 226" stroke-width="9"/>
+<path d="M97 312C92 283 98 259 117 244" stroke-width="10"/>
+<path d="M82 197H95M117 195H135M155 197H171M190 206H203" stroke-width="7"/>
+</g>
+</g>
+</svg>

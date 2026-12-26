@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E2A5A"/><stop offset=".7" stop-color="#3A519A"/></linearGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset=".45" stop-color="#F08A5D"/><stop offset="1" stop-color="#F08A5D" stop-opacity="0"/></radialGradient>
+<linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE27A"/><stop offset="1" stop-color="#FFB534"/></linearGradient>
+<linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F9FF"/><stop offset="1" stop-color="#CFDFF3"/></linearGradient>
+<radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset=".3" stop-color="#FFE38A" stop-opacity=".8"/><stop offset="1" stop-color="#FFE38A" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9C80"/><stop offset=".45" stop-color="#F25C4C"/><stop offset="1" stop-color="#D23C3A"/></linearGradient>
+<clipPath id="disc"><circle cx="256" cy="256" r="236"/></clipPath>
+</defs>
+<g id="night-sky"><circle cx="256" cy="256" r="236" fill="url(#sky)"/></g>
+<g id="stars" fill="#FFF6D0">
+<path d="M150 72Q155 91 174 96Q155 101 150 120Q145 101 126 96Q145 91 150 72Z"/>
+<path d="M265 46Q269 62 285 66Q269 70 265 86Q261 70 245 66Q261 62 265 46Z"/>
+<path d="M409 122Q413 137 428 141Q413 145 409 160Q405 145 390 141Q405 137 409 122Z"/>
+<path d="M80 160Q83 173 96 176Q83 179 80 192Q77 179 64 176Q77 173 80 160Z"/>
+</g>
+<g id="horizon-glow" clip-path="url(#disc)"><ellipse cx="190" cy="342" rx="180" ry="125" fill="url(#glow)"/></g>
+<g id="sun-rays" stroke="#FFC845" stroke-width="19" stroke-linecap="round">
+<path d="M87 310L51 297M118 260L92 232M190 236V196M262 260L288 232M293 310L322 299"/>
+</g>
+<g id="half-sun"><path d="M105 342A85 85 0 0 1 275 342V370H105Z" fill="url(#sun)"/></g>
+<g id="snow-hill" clip-path="url(#disc)"><path d="M0 374C60 368 110 338 190 338C270 338 300 362 370 358C430 355 460 334 512 330V512H0Z" fill="url(#snow)"/></g>
+<g id="snow-shadow" clip-path="url(#disc)">
+<path d="M0 420Q110 385 230 425Q330 455 512 405V512H0Z" fill="#B5C9E6"/>
+<ellipse cx="362" cy="445" rx="64" ry="14" fill="#8FA9D2"/>
+</g>
+<g id="candle-glow"><circle cx="362" cy="228" r="78" fill="url(#cg)"/></g>
+<g id="candle-body">
+<path d="M329 271Q329 260 362 260Q395 260 395 271V438Q395 451 362 451Q329 451 329 438Z" fill="url(#wax)"/>
+<ellipse cx="362" cy="271" rx="33" ry="11" fill="#FFB7A0"/>
+</g>
+<g id="wick"><path d="M362 272V254" stroke="#3A2420" stroke-width="10" stroke-linecap="round"/></g>
+<g id="flame">
+<path d="M362 198C369 216 385 226 385 241C385 254 375 262 362 262C349 262 339 254 339 241C339 226 355 216 362 198Z" fill="#FFE38A"/>
+<path d="M362 228C365 236 372 241 372 248C372 253 368 257 362 257C356 257 352 253 352 248C352 241 359 236 362 228Z" fill="#FFB534"/>
+</g>
+</svg>

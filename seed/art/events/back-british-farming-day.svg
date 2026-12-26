@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5C98C"/><stop offset="1" stop-color="#DDA262"/>
+  </linearGradient>
+  <linearGradient id="grain" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFD95C"/><stop offset="1" stop-color="#D99A1E"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#B8D8E2"/><stop offset="1" stop-color="#638D9D"/>
+  </linearGradient>
+  <linearGradient id="milkg" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFFEF8"/><stop offset=".65" stop-color="#FAF7EC"/><stop offset="1" stop-color="#D9D8CF"/>
+  </linearGradient>
+  <linearGradient id="foil" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C5D0DC"/><stop offset="1" stop-color="#66758A"/>
+  </linearGradient>
+  <radialGradient id="red" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#F4695A"/><stop offset=".55" stop-color="#D5372B"/><stop offset="1" stop-color="#9E2119"/>
+  </radialGradient>
+  <linearGradient id="orange" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFC266"/><stop offset="1" stop-color="#F5861F"/>
+  </linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#76BC4C"/><stop offset="1" stop-color="#397A2D"/>
+  </linearGradient>
+  <g id="ear" fill="url(#grain)">
+    <path d="M-5 0H5V-100H-5Z" fill="#B87D14"/>
+    <ellipse cx="-12" cy="-22" rx="11.5" ry="22" transform="rotate(-30 -12 -22)"/>
+    <ellipse cx="12" cy="-22" rx="11.5" ry="22" transform="rotate(30 12 -22)"/>
+    <ellipse cx="-12" cy="-54" rx="11.5" ry="22" transform="rotate(-30 -12 -54)"/>
+    <ellipse cx="12" cy="-54" rx="11.5" ry="22" transform="rotate(30 12 -54)"/>
+    <ellipse cx="-11" cy="-85" rx="11" ry="21" transform="rotate(-28 -11 -85)"/>
+    <ellipse cx="11" cy="-85" rx="11" ry="21" transform="rotate(28 11 -85)"/>
+    <ellipse cx="0" cy="-106" rx="11" ry="20"/>
+  </g>
+</defs>
+
+<g id="crate-back">
+  <path d="M76 288Q76 282 82 282H430Q436 282 436 288V330H76Z" fill="#6E4524"/>
+  <path d="M76 288Q76 282 82 282H430Q436 282 436 288V294H76Z" fill="#A87340"/>
+</g>
+
+<g id="wheat-stalks" fill="none" stroke="#C99222" stroke-width="13" stroke-linecap="round" transform="translate(8 0)">
+  <path d="M325 320C315 270 300 240 204 193"/>
+  <path d="M315 320C308 260 295 220 250 161"/>
+  <path d="M305 320V147"/>
+  <path d="M295 320C302 260 315 220 360 161"/>
+  <path d="M285 320C295 270 310 240 406 193"/>
+  <path d="M278 228Q305 240 332 228" stroke="#94601A" stroke-width="18"/>
+</g>
+
+<g id="wheat-ears">
+  <use href="#ear" transform="translate(313 400) rotate(-26) translate(0 -230)"/>
+  <use href="#ear" transform="translate(313 400) rotate(26) translate(0 -230)"/>
+  <use href="#ear" transform="translate(313 400) rotate(-13) translate(0 -245)"/>
+  <use href="#ear" transform="translate(313 400) rotate(13) translate(0 -245)"/>
+  <use href="#ear" transform="translate(313 400) translate(0 -253)"/>
+</g>
+
+<g id="milk-bottle" transform="translate(-13 0)">
+  <path d="M108 98H162V146C162 168 189 172 189 204V332Q189 344 177 344H93Q81 344 81 332V204C81 172 108 168 108 146Z" fill="url(#glass)"/>
+</g>
+
+<g id="milk" transform="translate(-13 0)">
+  <path d="M118 122H152V148C152 176 179 180 179 206V334H91V206C91 180 118 176 118 148Z" fill="url(#milkg)"/>
+  <path d="M97 208Q98 194 108 186V300Q103 308 97 300Z" fill="#FFFFFF"/>
+</g>
+
+<g id="bottle-cap" transform="translate(-13 0)">
+  <path d="M103 90Q103 80 114 80H156Q167 80 167 90V108Q167 112 162 112H108Q103 112 103 108Z" fill="url(#foil)"/>
+  <path d="M106 91Q106 84 115 84H155Q164 84 164 91Z" fill="#DCE4EC"/>
+</g>
+
+<g id="carrot-tops" fill="url(#leaf)">
+  <path d="M345 260C335 240 312 232 318 210C330 208 334 218 338 224C332 200 342 186 352 184C366 196 360 214 354 226C364 214 374 214 376 222C374 240 356 240 352 260Z"/>
+  <path d="M382 258C374 232 360 214 370 195C381 196 382 205 383 210C382 190 391 176 400 172C413 186 408 202 400 214C408 205 418 205 420 213C415 232 394 236 390 258Z"/>
+  <path d="M420 262C416 242 408 228 411 212C422 208 427 218 428 224C430 205 442 193 454 196C460 212 448 224 438 231C449 227 458 232 457 240C449 252 434 244 428 262Z"/>
+</g>
+
+<g id="carrots">
+  <g fill="url(#orange)" stroke="none">
+    <path d="M325 270C325 252 336 246 347 246C359 246 370 254 368 272L356 350H340Z"/>
+    <path d="M365 267C365 249 376 243 387 243C399 243 410 251 408 269L394 350H378Z"/>
+    <path d="M404 272C405 254 416 249 427 249C439 250 448 258 445 275L430 350H415Z"/>
+  </g>
+  <g fill="none" stroke="#BC520A" stroke-width="6" stroke-linecap="round">
+    <path d="M331 281h15M372 290h15M426 285h14"/>
+  </g>
+</g>
+
+<g id="apple" transform="translate(-11 0)">
+  <path d="M268 232C285 217 325 224 325 270C325 305 302 338 284 335Q275 332 268 332Q261 332 252 335C234 338 211 305 211 270C211 224 251 217 268 232Z" fill="url(#red)"/>
+  <path d="M302 240C320 250 323 282 307 305C291 310 281 295 286 276C290 258 290 243 302 240Z" fill="#A5C842"/>
+  <path d="M268 237Q266 215 278 201" fill="none" stroke="#6E4524" stroke-width="12" stroke-linecap="round"/>
+  <ellipse cx="237" cy="253" rx="10" ry="16" transform="rotate(35 237 253)" fill="#FF9C8C"/>
+</g>
+
+<g id="apple-leaf" transform="translate(-11 0)">
+  <path d="M270 217C262 196 240 193 224 200C232 218 252 227 270 217Z" fill="url(#leaf)"/>
+</g>
+
+<g id="crate-front">
+  <rect x="66" y="312" width="380" height="180" rx="10" fill="#6E4524"/>
+</g>
+
+<g id="crate-slats">
+  <rect x="66" y="312" width="380" height="78" rx="9" fill="url(#wood)"/>
+  <rect x="66" y="414" width="380" height="78" rx="9" fill="url(#wood)"/>
+  <path d="M70 318Q72 314 78 314H434Q440 314 442 318V325H70Z" fill="#F6CE94"/>
+  <path d="M70 420Q72 416 78 416H434Q440 416 442 420V427H70Z" fill="#F6CE94"/>
+  <g fill="#C58B50">
+    <rect x="86" y="312" width="30" height="180" rx="4"/>
+    <rect x="396" y="312" width="30" height="180" rx="4"/>
+  </g>
+  <g fill="#5E3A1D">
+    <circle cx="101" cy="352" r="7"/><circle cx="411" cy="352" r="7"/>
+    <circle cx="101" cy="454" r="7"/><circle cx="411" cy="454" r="7"/>
+  </g>
+</g>
+</svg>

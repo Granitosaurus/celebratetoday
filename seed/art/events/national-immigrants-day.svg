@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="case" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBD73"/><stop offset="1" stop-color="#E08F47"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70401F"/><stop offset="1" stop-color="#502C14"/></linearGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF09A"/><stop offset="1" stop-color="#F5C53C"/></linearGradient>
+<linearGradient id="trunkg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B07C4E"/><stop offset="1" stop-color="#80542F"/></linearGradient>
+<radialGradient id="leaf" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#B4EC8C"/><stop offset="1" stop-color="#63BC55"/></radialGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C29A78"/><stop offset="1" stop-color="#A07A5C"/></linearGradient>
+</defs>
+<g id="soil-mound"><path fill="url(#soil)" d="M22 492C24 456 48 434 92 426C130 412 180 440 256 440C332 440 382 412 420 426C464 434 488 456 490 492Z"/></g>
+<g id="trunk"><path fill="url(#trunkg)" d="M326 232C338 208 336 180 332 140H372C368 180 366 208 380 232Z"/></g>
+<g id="crown"><path fill="url(#leaf)" d="M248 154C214 154 204 116 228 96C214 62 248 36 280 45C296 14 362 10 386 40C424 28 464 58 450 94C482 112 470 164 432 162C422 186 384 192 362 174C340 192 306 190 294 170C276 180 254 174 248 154Z"/></g>
+<g id="blossoms" fill="#FFA3B8">
+<defs><g id="b"><circle cx="0" cy="-13" r="13"/><circle cx="12.4" cy="-4" r="13"/><circle cx="7.6" cy="10.5" r="13"/><circle cx="-7.6" cy="10.5" r="13"/><circle cx="-12.4" cy="-4" r="13"/><circle r="9" fill="#FFE9A0"/></g></defs>
+<use href="#b" x="256" y="103"/><use href="#b" x="325" y="54"/><use href="#b" x="423" y="86"/><use href="#b" x="340" y="128"/><use href="#b" x="419" y="143"/>
+</g>
+<g id="suitcase-body"><rect x="71" y="222" width="370" height="246" rx="30" fill="url(#case)"/></g>
+<g id="corner-caps" fill="url(#dark)">
+<path d="M71 284V252Q71 222 101 222H133Q130 281 71 284Z"/>
+<path d="M441 284V252Q441 222 411 222H379Q382 281 441 284Z"/>
+<path d="M71 406V438Q71 468 101 468H133Q130 409 71 406Z"/>
+<path d="M441 406V438Q441 468 411 468H379Q382 409 441 406Z"/>
+</g>
+<g id="straps" fill="url(#dark)"><rect x="135" y="222" width="34" height="246"/><rect x="343" y="222" width="34" height="246"/></g>
+<g id="buckles" fill="none" stroke="url(#brass)" stroke-width="16" stroke-linejoin="round">
+<rect x="123" y="310" width="58" height="52" rx="10"/><path d="M152 312V340" stroke-linecap="round"/>
+<rect x="331" y="310" width="58" height="52" rx="10"/><path d="M360 312V340" stroke-linecap="round"/>
+</g>
+<g id="handle"><path fill="url(#dark)" d="M204 230V210Q204 186 230 186H282Q308 186 308 210V230H282V212Q282 206 274 206H238Q230 206 230 212V230Z"/></g>
+</svg>

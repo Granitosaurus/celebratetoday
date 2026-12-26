@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="95" cy="160" r="300" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#57a878"/><stop offset=".55" stop-color="#367d57"/><stop offset="1" stop-color="#245c41"/></radialGradient>
+<linearGradient id="rib" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99dcae"/><stop offset=".85" stop-color="#5aa878" stop-opacity=".25"/></linearGradient>
+<radialGradient id="patch"><stop offset="0" stop-color="#ffb445"/><stop offset=".75" stop-color="#f29530"/><stop offset="1" stop-color="#E8892B" stop-opacity="0"/></radialGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dcc97e"/><stop offset="1" stop-color="#8f7a42"/></linearGradient>
+<linearGradient id="rind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F7A55"/><stop offset="1" stop-color="#1b432f"/></linearGradient>
+<radialGradient id="flesh" cx="320" cy="270" r="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe283"/><stop offset=".6" stop-color="#fdd060"/><stop offset="1" stop-color="#f4b843"/></radialGradient>
+<linearGradient id="hollow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bd6c1c"/><stop offset="1" stop-color="#e49832"/></linearGradient>
+<clipPath id="body"><path d="M172 108C190 82 236 82 254 104C298 106 322 166 322 230C322 320 248 393 190 434Q172 448 154 434C96 393 22 320 22 230C22 166 46 106 90 104C108 82 154 82 172 108Z"/></clipPath>
+</defs>
+<g id="ground-shadow"/>
+<g id="whole-body"><path fill="url(#skin)" d="M172 108C190 82 236 82 254 104C298 106 322 166 322 230C322 320 248 393 190 434Q172 448 154 434C96 393 22 320 22 230C22 166 46 106 90 104C108 82 154 82 172 108Z"/></g>
+<g id="whole-ribs" fill="url(#rib)" clip-path="url(#body)">
+<path d="M80 108C38 130 22 190 24 235C26 280 40 310 58 335C48 270 50 170 80 108Z"/>
+<path d="M135 98C90 100 66 170 66 240C66 290 75 330 95 370C95 290 90 160 135 98Z"/>
+<path d="M165 110C130 130 116 180 116 240C116 310 135 380 160 420C160 330 140 190 165 110Z"/>
+<path d="M192 100C180 130 176 180 176 240C176 310 176 370 174 420C205 340 225 150 192 100Z"/>
+<path d="M230 98C225 130 235 170 237 240C270 190 262 110 230 98Z"/>
+</g>
+<g id="whole-grooves" fill="#0e2e20" clip-path="url(#body)">
+<path d="M172 108C95 110 50 165 50 240C50 330 100 395 172 442C115 385 70 320 70 240C70 165 105 119 172 108Z"/>
+<path d="M172 108C130 125 100 175 100 240C100 320 130 395 172 442C143 385 120 315 120 240C120 175 139 130 172 108Z"/>
+<path d="M172 108C162 140 160 185 160 240C160 320 165 390 172 442C180 390 180 320 180 240C180 185 179 140 172 108Z"/>
+<path d="M172 108C200 130 220 175 220 240C220 320 200 390 172 442C213 395 240 320 240 240C240 175 216 125 172 108Z"/>
+<path d="M172 108C232 120 275 165 275 240C275 320 235 390 172 442C250 397 295 325 295 240C295 160 245 110 172 108Z"/>
+</g>
+<g id="orange-patch" clip-path="url(#body)">
+<ellipse cx="100" cy="326" rx="56" ry="80" transform="rotate(-32 100 326)" fill="url(#patch)"/>
+<g fill="#b35a1c"><path d="M58 280C68 318 88 350 118 386C86 362 60 325 52 284Z"/><path d="M102 270C106 312 118 350 138 390C112 356 97 315 94 275Z"/></g>
+</g>
+<g id="whole-highlights" fill="#c4efd0" opacity=".8">
+<ellipse cx="83" cy="170" rx="10" ry="36" transform="rotate(25 83 170)"/>
+<ellipse cx="139" cy="163" rx="10" ry="34" transform="rotate(16 139 163)"/>
+</g>
+<g id="whole-stem"><path fill="url(#stem)" d="M149 116Q154 107 155 97L152 70Q153 63 162 61L187 57Q196 58 193 66Q188 78 190 97Q193 108 203 114Q188 109 181 122Q172 110 162 121Q159 111 149 116Z"/></g>
+<g id="half-rind"><path fill="url(#rind)" d="M368 222C385 204 426 204 443 219C475 229 492 266 492 314C492 385 425 442 383 478Q368 492 353 478C311 442 244 385 244 314C244 266 261 229 293 219C310 204 351 204 368 222Z"/></g>
+<g id="half-flesh"><path fill="url(#flesh)" d="M368 236C385 221 418 219 436 233C464 241 477 273 477 314C477 376 418 427 376 463Q368 471 360 463C318 427 259 376 259 314C259 273 272 241 300 233C318 219 351 221 368 236Z"/></g>
+<g id="half-hollow"><path fill="url(#hollow)" d="M368 254C404 254 431 287 431 330C431 375 392 401 368 421C344 401 305 375 305 330C305 287 332 254 368 254Z"/></g>
+<g id="half-fibres" fill="none" stroke="#f3aa45" stroke-width="6" stroke-linecap="round">
+<path d="M368 262Q352 300 370 335T368 410"/><path d="M335 278Q320 320 345 350T364 405"/><path d="M400 278Q420 325 390 350T373 405"/>
+</g>
+<g id="half-seeds" fill="#FCF0CC">
+<path transform="translate(347 289) rotate(-28)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(391 297) rotate(38)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(365 324) rotate(8)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(329 332) rotate(-14)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(404 340) rotate(62)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(348 368) rotate(-52)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+<path transform="translate(385 371) rotate(20)" d="M0-20C4-10 13-1 13 7C13 15 7 19 0 19C-7 19-13 15-13 7C-13-1-4-10 0-20Z"/>
+</g>
+<g id="half-stem"><path fill="url(#stem)" d="M347 226Q355 218 355 205L352 184Q354 178 361 177L381 174Q387 175 385 182Q381 195 382 206Q384 219 392 225Q381 222 376 232L368 236L360 231Q356 223 347 226Z"/></g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="s" d="M112 284C98 283 94 272 96 260L108 190C76 180 66 134 108 108C146 86 205 90 234 118C263 90 326 84 364 106C408 132 398 180 364 192L378 260C380 274 374 285 360 285Z"/>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F7FA"/><stop offset="1" stop-color="#DAE4EE"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="380" y2="290"><stop offset="0" stop-color="#FFEA9E"/><stop offset="1" stop-color="#FFC954"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="80" y1="0" x2="400" y2="0"><stop offset="0" stop-color="#E8A24A"/><stop offset="1" stop-color="#C47A2C"/></linearGradient>
+<linearGradient id="syr" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="300" y2="340"><stop offset="0" stop-color="#99420A"/><stop offset="1" stop-color="#7A3208"/></linearGradient>
+<radialGradient id="ber" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F8606A"/><stop offset=".6" stop-color="#D32F3F"/><stop offset="1" stop-color="#A8172C"/></radialGradient>
+</defs>
+<g id="plate">
+<ellipse cx="256" cy="387" rx="235" ry="94" fill="#9DB0C5"/>
+<ellipse cx="256" cy="375" rx="235" ry="94" fill="url(#pl)"/>
+</g>
+<g id="plate-rim">
+<ellipse cx="256" cy="375" rx="205" ry="76" fill="none" stroke="#BFCEDD" stroke-width="12"/>
+</g>
+<g id="slice-bottom">
+<use href="#s" transform="translate(48 70)" fill="#FFDD80"/>
+</g>
+<g id="slice-bottom-crust" fill="url(#side)">
+<g transform="translate(48 76)"><use href="#s" y="52"/><use href="#s" y="44"/><use href="#s" y="36"/><use href="#s" y="28"/><use href="#s" y="20"/><use href="#s" y="12"/></g>
+<use href="#s" transform="translate(48 80)" fill="#FFD36C"/>
+</g>
+<g id="slice-top-crust" fill="url(#side)">
+<g transform="translate(10 0)"><use href="#s" y="58"/><use href="#s" y="50"/><use href="#s" y="42"/><use href="#s" y="34"/><use href="#s" y="26"/><use href="#s" y="18"/><use href="#s" y="9"/></g>
+</g>
+<g id="slice-top-face">
+<use href="#s" x="10" fill="#A45C1E"/>
+<path transform="translate(10 0)" fill="url(#face)" d="M119 270C112 270 109 265 110 258L123 180C90 174 83 137 116 120C148 101 202 105 234 137C266 105 322 99 356 119C390 138 385 172 349 181L364 259C365 267 361 271 354 271Z"/>
+</g>
+<g id="browned-patches" fill="#D98C2C">
+<path d="M132 130C150 116 184 118 188 134C192 150 166 148 154 156C138 166 118 144 132 130Z"/>
+<path d="M135 215C152 204 164 218 160 232C156 250 130 254 128 238C126 228 127 220 135 215Z"/>
+<path d="M316 225C338 214 362 228 356 244C350 260 332 248 320 256C304 262 298 236 316 225Z"/>
+<path d="M238 140C248 128 270 130 268 143C266 154 236 154 238 140Z"/>
+</g>
+<g id="syrup-pool">
+<path fill="url(#syr)" d="M160 180C172 148 225 150 255 160C290 164 308 188 290 208C274 224 290 246 284 270L284 286L178 286C180 258 196 244 180 232C152 222 150 200 160 180Z"/>
+</g>
+<g id="syrup-drips" fill="url(#syr)">
+<path d="M172 276L294 276C294 290 286 294 284 304L284 338C284 356 258 356 258 338L258 308C258 296 244 296 242 308L242 367C242 388 212 388 212 367L212 312C212 298 202 298 200 308L200 320C200 338 176 338 176 320L176 292C176 284 174 282 172 276Z"/>
+</g>
+<g id="butter">
+<path fill="#EDB432" d="M178 182L178 204Q180 210 188 212L236 224Q244 225 250 220L280 196L280 174L242 200Z"/>
+<path fill="#FFD455" d="M178 182L242 199L242 224L188 212Q178 210 178 204Z"/>
+<path fill="#FFF09A" d="M180 178L214 153Q219 150 226 152L276 165Q284 169 278 175L247 197Q242 201 234 199L183 186Q175 183 180 178Z"/>
+</g>
+<g id="berries">
+<g fill="url(#ber)" stroke="#FFF6CC" stroke-width="10"><circle cx="329" cy="139" r="30"/><circle cx="369" cy="185" r="30"/><circle cx="312" cy="197" r="30"/></g>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<g stroke="#FFFBE0" stroke-width="9"><path d="M203 173L222 160"/></g>
+<g stroke="#F6AC62" stroke-width="10"><path d="M168 199Q168 212 182 219"/><path d="M222 320V362"/><path d="M266 318V334"/></g>
+<g stroke="#FFE3E5" stroke-width="13"><path d="M317 132l7-6"/><path d="M357 178l7-6"/><path d="M300 190l7-6"/></g>
+<path stroke="#FFFFFF" stroke-width="10" d="M48 370Q56 336 92 317"/>
+</g>
+</svg>

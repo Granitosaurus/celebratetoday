@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wick" gradientUnits="userSpaceOnUse" x1="70" y1="120" x2="250" y2="440"><stop offset="0" stop-color="#F8C683"/><stop offset=".55" stop-color="#E3A05A"/><stop offset="1" stop-color="#C68343"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAB775"/><stop offset="1" stop-color="#B87638"/></linearGradient>
+ <linearGradient id="in" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3F2210"/><stop offset="1" stop-color="#5E371E"/></linearGradient>
+ <linearGradient id="grain" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD765"/><stop offset="1" stop-color="#D4961F"/></linearGradient>
+ <radialGradient id="gr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E0B2F2"/><stop offset=".45" stop-color="#AD6AC8"/><stop offset="1" stop-color="#80429C"/></radialGradient>
+ <radialGradient id="ap" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#FF9A78"/><stop offset=".5" stop-color="#EE4A38"/><stop offset="1" stop-color="#C62D27"/></radialGradient>
+ <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4DA62"/><stop offset="1" stop-color="#86992F"/></linearGradient>
+ <clipPath id="horn"><path d="M333 227C265 215 205 268 150 250C110 235 100 192 116 170C127 155 145 156 166 180C186 145 168 102 120 102C65 104 36 165 38 240C42 362 140 446 257 433Z"/></clipPath>
+ <g id="ear">
+  <path d="M0 0V-190" stroke="#B98523" stroke-width="13" stroke-linecap="round" fill="none"/>
+  <g fill="url(#grain)">
+   <ellipse cx="-16" cy="-97" rx="13" ry="26" transform="rotate(-30 -16 -97)"/><ellipse cx="16" cy="-97" rx="13" ry="26" transform="rotate(30 16 -97)"/>
+   <ellipse cx="-16" cy="-133" rx="13" ry="26" transform="rotate(-30 -16 -133)"/><ellipse cx="16" cy="-133" rx="13" ry="26" transform="rotate(30 16 -133)"/>
+   <ellipse cx="-16" cy="-169" rx="13" ry="26" transform="rotate(-30 -16 -169)"/><ellipse cx="16" cy="-169" rx="13" ry="26" transform="rotate(30 16 -169)"/>
+   <ellipse cx="-14" cy="-204" rx="12" ry="24" transform="rotate(-27 -14 -204)"/><ellipse cx="14" cy="-204" rx="12" ry="24" transform="rotate(27 14 -204)"/>
+   <ellipse cx="0" cy="-229" rx="11" ry="24"/>
+  </g>
+ </g>
+</defs>
+<g transform="translate(-8 -14)">
+<g id="ground-shadow"></g>
+<g id="horn-tail"><path fill="url(#wick)" d="M150 250C110 235 100 192 116 170C127 155 145 156 166 180C186 145 168 102 120 102C65 104 36 165 38 240C39 265 44 288 53 308Z"/></g>
+<g id="horn-body"><path fill="url(#wick)" d="M333 227C265 215 205 268 150 250L53 308C86 385 165 440 257 433Z"/></g>
+<g id="horn-weave" clip-path="url(#horn)" fill="none" stroke="#7E4A24" stroke-linecap="round">
+ <path d="M296 212Q185 300 220 448" stroke-width="20"/>
+ <path d="M233 225Q124 305 160 440" stroke-width="19"/>
+ <path d="M175 250Q80 300 100 415" stroke-width="18"/>
+ <path d="M135 236Q65 240 36 312" stroke-width="16"/>
+ <path d="M116 178Q75 160 30 196" stroke-width="14"/>
+</g>
+<g id="horn-inside"><ellipse cx="295" cy="330" rx="57" ry="108" transform="rotate(20 295 330)" fill="url(#in)"/></g>
+<g id="horn-rim"><ellipse cx="295" cy="330" rx="57" ry="108" transform="rotate(20 295 330)" fill="none" stroke="#7E4A24" stroke-width="36"/><ellipse cx="295" cy="330" rx="57" ry="108" transform="rotate(20 295 330)" fill="none" stroke="url(#rim)" stroke-width="22"/></g>
+<g id="wheat-ears">
+ <use href="#ear" transform="translate(302 335) rotate(20)"/>
+ <use href="#ear" transform="translate(302 350) rotate(54) scale(.94)"/>
+</g>
+<g id="leaf"><path fill="url(#lf)" d="M298 339C282 290 236 278 199 293C213 303 211 312 205 321C225 323 228 334 228 345C253 337 275 352 298 339Z"/></g>
+<g id="grapes" fill="url(#gr)">
+ <circle cx="280" cy="347" r="22"/><circle cx="314" cy="343" r="22"/><circle cx="348" cy="346" r="22"/><circle cx="381" cy="353" r="22"/>
+ <circle cx="297" cy="381" r="22"/><circle cx="331" cy="378" r="22"/><circle cx="364" cy="383" r="22"/>
+ <circle cx="314" cy="415" r="22"/><circle cx="348" cy="415" r="22"/>
+ <circle cx="333" cy="450" r="22"/>
+</g>
+<g id="apple"><path fill="url(#ap)" d="M436 377C453 362 494 368 495 411C496 446 473 473 455 473C446 473 443 468 436 468C429 468 426 473 417 473C399 473 376 446 377 411C378 368 419 362 436 377Z"/></g>
+<g id="apple-stem"><path d="M436 380Q434 355 450 342" fill="none" stroke="#6B3F1E" stroke-width="13" stroke-linecap="round"/></g>
+<g id="highlights" fill="none" stroke-linecap="round">
+ <path d="M58 188Q70 130 115 118" stroke="#FFDCA6" stroke-width="10" opacity=".7"/>
+ <path d="M260 262Q272 236 300 226" stroke="#D99A5C" stroke-width="9" opacity=".8"/>
+ <path d="M394 410Q395 390 413 383" stroke="#FFC0AA" stroke-width="11" opacity=".85"/>
+</g>
+</g>
+</svg>

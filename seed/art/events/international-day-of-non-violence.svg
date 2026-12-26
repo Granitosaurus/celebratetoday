@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="m" gradientUnits="userSpaceOnUse" x1="150" y1="100" x2="400" y2="340"><stop offset="0" stop-color="#8faab8"/><stop offset="1" stop-color="#587282"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9e7ed"/><stop offset=".45" stop-color="#abc3ce"/><stop offset="1" stop-color="#728c99"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0a06a"/><stop offset="1" stop-color="#a86c42"/></linearGradient>
+<path id="s0" d="M238 232C290 232 360 244 400 228"/>
+<path id="s2" d="M390 145C340 141 304 165 304 208C304 248 326 270 358 270"/>
+<path id="s4" d="M358 270C389 270 386 242 390 216C396 178 428 154 458 124"/>
+<path id="all" d="M238 232C290 232 360 244 400 228C452 208 455 145 390 145C340 141 304 165 304 208C304 248 326 270 358 270C389 270 386 242 390 216C396 178 428 154 458 124"/>
+<clipPath id="k1"><circle cx="309" cy="235" r="35"/></clipPath><clipPath id="k2"><circle cx="388" cy="232" r="33"/></clipPath><clipPath id="k3"><circle cx="425" cy="157" r="35"/></clipPath>
+<clipPath id="w1"><circle cx="309" cy="235" r="42"/></clipPath><clipPath id="w2"><circle cx="388" cy="232" r="41"/></clipPath><clipPath id="w3"><circle cx="425" cy="157" r="42"/></clipPath>
+<mask id="h" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="309" cy="235" r="30"/><circle cx="388" cy="232" r="30"/><circle cx="425" cy="157" r="30"/></mask>
+</defs>
+<g id="grip"><path d="M94 255C86 285 72 298 58 330C44 365 30 390 32 405C34 424 82 436 100 424C112 414 112 384 122 352C130 325 140 312 162 300L150 260Z" fill="url(#g)"/></g>
+<g id="grip-highlight"><path d="M88 300C76 325 62 355 52 392" fill="none" stroke="#f4c599" stroke-width="20" stroke-linecap="round"/></g>
+<g id="hammer"><path d="M128 190C112 180 100 168 88 154C78 144 60 148 56 160C54 169 64 172 74 171C86 180 88 200 96 222L132 214Z" fill="#708c9a"/></g>
+<g id="trigger-guard"><path d="M141 300C136 388 247 388 241 298" fill="none" stroke="#718d9b" stroke-width="17" stroke-linecap="round"/></g>
+<g id="trigger"><path d="M192 300C195 324 188 342 172 350" fill="none" stroke="#3d4b53" stroke-width="16" stroke-linecap="round"/></g>
+<g id="frame"><path d="M104 188Q116 180 136 180H244Q258 182 262 198L268 208V262L256 270V298Q254 312 238 312H148Q126 313 112 328L84 290Q94 272 93 236Q92 202 104 188Z" fill="url(#m)"/></g>
+<g id="cylinder"><rect x="121" y="201" width="130" height="90" rx="17" fill="url(#c)" stroke="#44545d" stroke-width="7"/></g>
+<g id="cylinder-flutes" fill="#2E373C"><rect x="150" y="219" width="91" height="17" rx="8.5"/><rect x="150" y="254" width="91" height="18" rx="9"/></g>
+<g id="barrel-base"><rect x="250" y="208" width="26" height="48" rx="6" fill="#708c9a"/></g>
+<g id="knot-back" fill="none" stroke="url(#m)" stroke-width="35" stroke-linejoin="round"><use href="#all"/></g>
+<g id="knot-front" fill="none">
+<g clip-path="url(#k1)"><use href="#s2" stroke="#dce9ee" stroke-width="53"/></g><g clip-path="url(#w1)"><use href="#s2" stroke="url(#m)" stroke-width="35"/></g>
+<g clip-path="url(#k2)"><use href="#s0" stroke="#dce9ee" stroke-width="53"/></g><g clip-path="url(#w2)"><use href="#s0" stroke="url(#m)" stroke-width="35"/></g>
+<g clip-path="url(#k3)"><use href="#s4" stroke="#dce9ee" stroke-width="53"/></g><g clip-path="url(#w3)"><use href="#s4" stroke="url(#m)" stroke-width="35"/></g>
+</g>
+<g id="muzzle" transform="translate(458 124) rotate(-45)"><path d="M-8-23H12Q22-23 22 0T12 23H-8Q-14 23-14 17V-17Q-14-23-8-23Z" fill="#7f9aa7"/><ellipse cx="13" cy="0" rx="13" ry="24" fill="#c6d8df"/><ellipse cx="14" cy="0" rx="8" ry="17" fill="#141a1d"/></g>
+<g id="barrel-highlight" fill="none" stroke="#bfd4de" stroke-width="9" stroke-linecap="round">
+<g mask="url(#h)"><use href="#all" transform="translate(-4 -7)"/></g>
+<g clip-path="url(#w1)"><use href="#s2" transform="translate(-4 -7)"/></g>
+<g clip-path="url(#w2)"><use href="#s0" transform="translate(-4 -7)"/></g>
+<g clip-path="url(#w3)"><use href="#s4" transform="translate(-4 -7)"/></g>
+<path d="M119 191H236"/>
+</g>
+</svg>

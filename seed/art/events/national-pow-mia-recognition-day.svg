@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0ae83"/><stop offset="1" stop-color="#bd8760"/></linearGradient>
+<linearGradient id="cloth" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#fafaf8"/><stop offset="0.55" stop-color="#eff1f5"/><stop offset="1" stop-color="#d3d9e3"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e5e9"/></linearGradient>
+<linearGradient id="vaseg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d2e4f0"/><stop offset="1" stop-color="#7b9db8"/></linearGradient>
+<linearGradient id="glassg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe6f2"/><stop offset="1" stop-color="#7fa9c4"/></linearGradient>
+<radialGradient id="red" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#ff6a72"/><stop offset="1" stop-color="#d42032"/></radialGradient>
+</defs>
+<g id="ground-shadow"><ellipse cx="256" cy="486" rx="200" ry="9" fill="#6b7080" opacity="0.18"/></g>
+<g id="chair-back" fill="url(#wood)">
+<rect x="160" y="70" width="26" height="200" rx="8"/>
+<rect x="326" y="70" width="26" height="200" rx="8"/>
+<path d="M243 90h26l5 180h-36z"/>
+<rect x="175" y="150" width="162" height="20"/>
+<path d="M154 68Q154 56 168 54Q256 36 344 54Q358 56 358 68V92Q358 102 346 100Q256 84 166 100Q154 102 154 92Z"/>
+</g>
+<g id="tablecloth-drape"><path d="M66 240C64 320 54 410 46 476Q78 498 116 482Q154 466 190 484Q222 498 256 484Q292 468 326 484Q362 500 396 482Q434 466 466 478C458 410 448 320 446 240Z" fill="url(#cloth)"/></g>
+<g id="cloth-folds" fill="#b4bccb">
+<path d="M122 270Q122 380 98 484Q108 485 118 481Q146 384 122 270Z"/>
+<path d="M206 278Q214 386 190 484Q204 491 220 490Q232 386 206 278Z"/>
+<path d="M312 278Q298 388 326 484Q338 490 350 491Q314 388 312 278Z"/>
+<path d="M392 270Q390 376 425 475Q443 470 466 478C460 425 453 370 450 320Q430 290 392 270Z" opacity="0.75"/>
+<path d="M66 240C74 280 190 288 256 288S440 280 446 240V256C430 296 330 300 256 300S82 296 66 260Z" opacity="0.65"/>
+</g>
+<g id="tabletop"><ellipse cx="256" cy="240" rx="190" ry="38" fill="url(#top)"/>
+<path d="M66 240C66 261 151 278 256 278S446 261 446 240C438 258 360 269 256 269S74 258 66 240Z" fill="#c5cbd6"/>
+<ellipse cx="203" cy="253" rx="34" ry="8" fill="#bcc3cf"/><ellipse cx="318" cy="254" rx="52" ry="10" fill="#bcc3cf"/>
+</g>
+<g id="vase"><path d="M184 154H212Q214 160 210 164Q208 186 219 208Q232 236 218 250Q198 261 178 250Q164 236 177 208Q188 186 186 164Q182 160 184 154Z" fill="url(#vaseg)"/>
+<path d="M180 218Q172 234 180 244" fill="none" stroke="#e8f3fa" stroke-width="8" stroke-linecap="round"/></g>
+<g id="rose-stem"><path d="M198 162Q200 110 158 68" fill="none" stroke="#3f7636" stroke-width="13" stroke-linecap="round"/></g>
+<g id="rose-leaves" fill="#74b85c">
+<path d="M192 126Q160 108 132 130Q162 156 192 126Z"/>
+<path d="M189 112Q200 78 240 80Q232 120 189 112Z" fill="#57984a"/>
+</g>
+<g id="rose-bloom" transform="translate(-48 0)">
+<path d="M164 42Q165 24 182 28Q200 10 220 26Q239 23 238 44Q245 75 219 87Q201 97 183 87Q158 74 164 42Z" fill="url(#red)"/>
+<path d="M169 49Q180 77 207 77Q229 73 235 51Q239 83 209 90Q176 91 169 49Z" fill="#9d1221"/>
+<path d="M186 44Q201 26 219 40Q224 58 205 62Q190 61 193 49Q201 40 210 48" fill="none" stroke="#8e0e1d" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="ribbon" fill="url(#red)">
+<path d="M195 186Q170 160 156 174Q150 194 165 202Q180 202 195 186Z"/>
+<path d="M201 186Q226 160 240 174Q246 194 231 202Q216 202 201 186Z"/>
+<path d="M192 188L167 225L181 222L187 233L202 192Z"/>
+<path d="M204 188L229 225L215 222L209 233L194 192Z"/>
+<rect x="185" y="176" width="26" height="22" rx="8"/>
+</g>
+<g id="inverted-glass">
+<path d="M312 148h14l2 52h-18z" fill="#86adc6"/>
+<ellipse cx="319" cy="147" rx="34" ry="10" fill="#7da5bf"/><ellipse cx="319" cy="143" rx="34" ry="9" fill="#bcdaea"/>
+<path d="M309 192H329Q360 205 360 253Q319 270 278 253Q278 205 309 192Z" fill="url(#glassg)"/>
+<path d="M278 253Q319 270 360 253" fill="none" stroke="#5e89a6" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="glass-highlight" fill="none" stroke="#f4fbff" stroke-linecap="round"><path d="M304 206Q291 220 291 243" stroke-width="10"/><path d="M317 158V188" stroke-width="5"/></g>
+</svg>

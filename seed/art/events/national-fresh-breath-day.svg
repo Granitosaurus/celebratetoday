@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4F0A4"/><stop offset="1" stop-color="#55C86C"/></linearGradient>
+<linearGradient id="wrap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8F1FA"/><stop offset="1" stop-color="#96CBE1"/></linearGradient>
+<radialGradient id="white" gradientUnits="userSpaceOnUse" cx="214" cy="262" r="180"><stop offset="0" stop-color="#F5E6E7"/><stop offset=".55" stop-color="#FAEDEB"/><stop offset="1" stop-color="#DCC3CA"/></radialGradient>
+<radialGradient id="red" gradientUnits="userSpaceOnUse" cx="214" cy="262" r="180"><stop offset="0" stop-color="#FF5A68"/><stop offset=".55" stop-color="#EC2F42"/><stop offset="1" stop-color="#C72034"/></radialGradient>
+<path id="blade" d="M0 0C14 -6 28 -18 34 -32Q44 -42 47 -57L37 -60Q47 -70 46 -86L35 -87Q43 -98 40 -112L29 -112Q34 -124 28 -137L18 -135Q18 -151 0 -168Q-18 -151 -18 -135L-28 -137Q-34 -124 -29 -112L-40 -112Q-43 -98 -35 -87L-46 -86Q-47 -70 -37 -60L-47 -57Q-44 -42 -34 -32C-28 -18 -14 -6 0 0Z"/>
+<path id="veins" fill="none" stroke="#1F7A40" stroke-linecap="round" d="M0 -20V-146M0 -56Q12 -66 29 -73M0 -56Q-12 -66 -29 -73M0 -85Q12 -95 28 -102M0 -85Q-12 -95 -28 -102M0 -114Q8 -122 18 -128M0 -114Q-8 -122 -18 -128"/>
+<path id="fan" d="M152 290C130 294 112 272 30 246Q19 243 22 255Q42 272 24 288Q44 306 24 324Q42 340 22 357Q19 369 30 366C112 340 130 318 152 322Z"/>
+</defs>
+<g id="mint-leaf-left"><use href="#blade" fill="url(#leaf)" transform="translate(256 306) rotate(-33) translate(0 -75)"/></g>
+<g id="mint-leaf-right"><use href="#blade" fill="url(#leaf)" transform="translate(256 306) rotate(33) translate(0 -75)"/></g>
+<g id="leaf-veins" stroke-width="10">
+<use href="#veins" transform="translate(256 306) rotate(-33) translate(0 -75)"/>
+<use href="#veins" transform="translate(256 306) rotate(33) translate(0 -75)"/>
+</g>
+<g id="wrapper-left"><use href="#fan" fill="url(#wrap)"/></g>
+<g id="wrapper-right"><use href="#fan" fill="url(#wrap)" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="wrapper-folds" fill="#6FAFCB">
+<path id="folds" d="M134 297Q90 282 36 264Q86 295 134 303ZM134 303Q90 301 34 306Q90 317 134 309ZM134 309Q86 318 36 348Q92 335 134 315Z"/>
+<use href="#folds" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="candy-base"><circle cx="256" cy="306" r="118" fill="url(#white)"/></g>
+<g id="candy-swirl" fill="url(#red)">
+<g transform="translate(256 306)">
+<path transform="translate(0 0)" d="M0 0Q56.3 -32.5 118 0A118 118 0 0 1 102.2 59Q65 0 0 0Z"/>
+</g>
+<path d="M256 306Q312.3 338.5 315 408.2A118 118 0 0 1 256 424Q288.5 362.3 256 306Z"/>
+<path d="M256 306Q256 371 197 408.2A118 118 0 0 1 153.8 365Q223.5 362.3 256 306Z"/>
+<path d="M256 306Q199.7 338.5 138 306A118 118 0 0 1 153.8 247Q191 306 256 306Z"/>
+<path d="M256 306Q199.7 273.5 197 203.8A118 118 0 0 1 256 188Q223.5 249.7 256 306Z"/>
+<path d="M256 306Q256 241 315 203.8A118 118 0 0 1 358.2 247Q288.5 249.7 256 306Z"/>
+</g>
+<g id="candy-edge"><circle cx="256" cy="306" r="114" fill="none" stroke="#B51C2E" stroke-width="9" opacity=".75"/></g>
+<g id="highlight"><path d="M168 302C167 260 201 221 249 215" fill="none" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round"/></g>
+</svg>

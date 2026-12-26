@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C4EC86"/><stop offset="1" stop-color="#92D062"/>
+  </linearGradient>
+  <linearGradient id="scaleG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F58C52"/><stop offset="1" stop-color="#D65A32"/>
+  </linearGradient>
+  <radialGradient id="shade" cx="0.34" cy="0.3" r="0.75">
+    <stop offset="0.5" stop-color="#3A0F08" stop-opacity="0"/><stop offset="1" stop-color="#3A0F08" stop-opacity="0.3"/>
+  </radialGradient>
+  <radialGradient id="pulpG" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#FFC247"/><stop offset="1" stop-color="#F5921E"/>
+  </radialGradient>
+  <radialGradient id="seedG" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#E6C292"/><stop offset="1" stop-color="#B98552"/>
+  </radialGradient>
+  <clipPath id="wc"><ellipse cx="164" cy="358" rx="110" ry="132"/></clipPath>
+  <path id="seg" d="M0,0 C-8,-50 -24,-115 -21,-160 C-18,-192 -7,-214 0,-234 C7,-214 18,-192 21,-160 C24,-115 8,-50 0,0Z"/>
+  <path id="fold" d="M0,0 C8,-50 24,-115 21,-160 C18,-192 7,-214 0,-234 Z"/>
+  <g id="sc">
+    <path d="M0,-25 Q14,-15 23,0 Q13,15 0,25 Q-13,15 -23,0 Q-14,-15 0,-25Z" fill="#54190F"/>
+    <path d="M0,-23 Q11,-15 19,-2 Q10,11 0,18 Q-10,11 -19,-2 Q-11,-15 0,-23Z" fill="url(#scaleG)"/>
+    <path d="M-13,-4 Q-10,-13 0,-19 Q-2,-8 -13,-4Z" fill="#FFC08A"/>
+  </g>
+</defs>
+
+<g id="leaf-stalk">
+  <path d="M248,258 L264,258 L270,420 L242,420Z" fill="#4C8C3A"/>
+</g>
+
+<g id="leaf-fan" fill="url(#leafG)">
+  <g transform="translate(256,262)">
+    <use href="#seg" transform="rotate(-90) scale(.88)"/>
+    <use href="#seg" transform="rotate(90) scale(.88)"/>
+    <use href="#seg" transform="rotate(-72) scale(.91)"/>
+    <use href="#seg" transform="rotate(72) scale(.91)"/>
+    <use href="#seg" transform="rotate(-54) scale(.95)"/>
+    <use href="#seg" transform="rotate(54) scale(.95)"/>
+    <use href="#seg" transform="rotate(-36) scale(.98)"/>
+    <use href="#seg" transform="rotate(36) scale(.98)"/>
+    <use href="#seg" transform="rotate(-18)"/>
+    <use href="#seg" transform="rotate(18)"/>
+    <use href="#seg"/>
+    <circle r="62"/>
+  </g>
+</g>
+
+<g id="leaf-folds" fill="#55A044">
+  <g transform="translate(256,262)">
+    <use href="#fold" transform="rotate(-90) scale(.88)"/>
+    <use href="#fold" transform="rotate(-72) scale(.91)"/>
+    <use href="#fold" transform="rotate(-54) scale(.95)"/>
+    <use href="#fold" transform="rotate(-36) scale(.98)"/>
+    <use href="#fold" transform="rotate(-18)"/>
+    <use href="#fold"/>
+    <use href="#fold" transform="rotate(18)"/>
+    <use href="#fold" transform="rotate(36) scale(.98)"/>
+    <use href="#fold" transform="rotate(54) scale(.95)"/>
+    <use href="#fold" transform="rotate(72) scale(.91)"/>
+    <use href="#fold" transform="rotate(90) scale(.88)"/>
+    <circle r="16"/>
+  </g>
+</g>
+
+<g id="whole-fruit-body">
+  <ellipse cx="164" cy="358" rx="110" ry="132" fill="#6A2114"/>
+</g>
+
+<g id="whole-fruit-scales" clip-path="url(#wc)">
+  <!-- bottom rows first, so each upper row overlaps the one below -->
+  <g transform="translate(164,358)">
+    <g transform="translate(0,122) scale(.64)"><use href="#sc" x="-138"/><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/><use href="#sc" x="138"/></g>
+    <g transform="translate(0,107) scale(.76)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,90) scale(.86)"><use href="#sc" x="-138"/><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/><use href="#sc" x="138"/></g>
+    <g transform="translate(0,70) scale(.93)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,48) scale(.98)"><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/></g>
+    <g transform="translate(0,25)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,2)"><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/></g>
+    <g transform="translate(0,-21)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,-44) scale(.97)"><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/></g>
+    <g transform="translate(0,-66) scale(.92)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,-86) scale(.84)"><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/></g>
+    <g transform="translate(0,-104) scale(.74)"><use href="#sc" x="-115"/><use href="#sc" x="-69"/><use href="#sc" x="-23"/><use href="#sc" x="23"/><use href="#sc" x="69"/><use href="#sc" x="115"/></g>
+    <g transform="translate(0,-119) scale(.62)"><use href="#sc" x="-92"/><use href="#sc" x="-46"/><use href="#sc"/><use href="#sc" x="46"/><use href="#sc" x="92"/></g>
+  </g>
+</g>
+
+<g id="whole-fruit-highlight">
+  <ellipse cx="164" cy="358" rx="110" ry="132" fill="url(#shade)"/>
+  <ellipse cx="121" cy="297" rx="21" ry="36" transform="rotate(35 121 297)" fill="#FFC9A0" opacity="0.5"/>
+</g>
+
+<g id="fruit-stalk" transform="translate(165 234) scale(1.35 1.18) translate(-165 -234)">
+  <path d="M146,235 C150,221 150,211 145,199 Q163,187 182,196 C178,209 179,222 184,235 Q165,243 146,235Z" fill="#6A2114"/>
+  <path d="M150,233 C153,221 153,211 150,201 Q163,194 177,199 C174,210 175,222 180,233 Q165,239 150,233Z" fill="#E8BC74"/>
+  <ellipse cx="163.5" cy="200.5" rx="13.5" ry="5.5" transform="rotate(-6 163.5 200.5)" fill="#FBE3B0"/>
+</g>
+
+<g id="half-fruit-shell">
+  <ellipse cx="348" cy="358" rx="110" ry="132" fill="#C65A35"/>
+  <ellipse cx="350" cy="359" rx="107" ry="130" fill="#6E2013"/>
+</g>
+
+<g id="half-fruit-pulp">
+  <ellipse cx="348" cy="358" rx="96" ry="118" fill="url(#pulpG)"/>
+</g>
+
+<g id="half-fruit-seed">
+  <ellipse cx="348" cy="360" rx="66" ry="84" fill="#83522A"/>
+  <ellipse cx="348" cy="360" rx="53" ry="70" fill="url(#seedG)"/>
+</g>
+</svg>

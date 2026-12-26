@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2DCAE"/><stop offset="1" stop-color="#D9BC8C"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BE9963"/><stop offset="1" stop-color="#93703F"/></linearGradient>
+<radialGradient id="shell" gradientUnits="userSpaceOnUse" cx="160" cy="160" r="290"><stop offset="0" stop-color="#FFCB8A"/><stop offset="1" stop-color="#D08A4E"/></radialGradient>
+<path id="outline" d="M366.9 399.9Q414.9 339 406.2 262Q397.9 192 342.9 148.1Q292.6 108.4 229 115.6Q171.2 122.5 135 168Q102.2 209.5 108.1 262Q113.8 309.7 151.4 339.6Q185.6 366.7 229 361.8Q268.4 357.1 293.1 326.1Z"/>
+<path id="rib" d="M101 3Q142 22 188 3" fill="none"/>
+</defs>
+<g id="slab-edge"><path fill="url(#edge)" d="M70 66L300 51L452 88L492 250L466 420L300 461L80 444L20 300L30 140Z"/></g>
+<g id="slab-face"><path fill="url(#face)" d="M70 66L300 51L444 84L468 244L446 400L296 434L90 420L20 300L30 140Z"/></g>
+<g id="slab-cracks" fill="none" stroke="#A98555" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M444 86L420 112L425 134"/><path d="M24 298L60 311L72 338"/><path d="M118 419L128 397"/></g>
+<g id="shell-recess" transform="translate(0 -10)">
+<use href="#outline" fill="#BD9A68" stroke="#BD9A68" stroke-width="42" stroke-linejoin="round"/>
+<use href="#outline" fill="none" stroke="#72502C" stroke-width="18" stroke-linejoin="round"/>
+</g>
+<g id="shell-base" transform="translate(0 -10)"><use href="#outline" fill="url(#shell)"/></g>
+<g id="shell-highlight" transform="translate(0 -10)" fill="none" stroke="#FFE0AE" stroke-linecap="round">
+<path transform="translate(229 262) scale(.76) translate(-229 -262)" stroke-width="40" opacity=".85" d="M151.4 339.6Q113.8 309.7 108.1 262Q102.2 209.5 135 168Q171.2 122.5 229 115.6Q292.6 108.4 342.9 148.1"/>
+<path transform="translate(229 262) scale(.75) translate(-229 -262)" stroke-width="24" opacity=".7" d="M192.9 298.1Q175.4 284.2 172.7 262Q170.1 237.6 185.2 218.2Q202.1 197.1 229 193.9Q258.6 190.5 282 209"/>
+</g>
+<g id="spiral-groove" transform="translate(0 -10)" fill="none" stroke="#54331F" stroke-linecap="round">
+<path stroke-width="14" d="M293.1 326.1Q315.4 297.8 311.4 262Q307.5 229.5 282 209Q258.6 190.5 229 193.9Q202.1 197.1 185.2 218.2Q170.1 237.6 172.7 262Q175.4 284.2 192.9 298.1Q208.8 310.7 229 308.5"/>
+<path stroke-width="11" d="M229 308.5Q247.3 306.3 258.8 291.8Q269.2 278.6 267.4 262Q265.6 246.8 253.7 237.3Q242.8 228.7 229 230.3Q216.5 231.8 208.6 241.6Q201.6 250.6 202.8 262Q204.1 272.3 212.2 278.8Q219.6 284.6 229 283.6Q237.5 282.6 242.9 275.9"/>
+</g>
+<g id="shell-ribs" transform="translate(0 -10)" stroke="#54331F" stroke-linecap="round">
+<g transform="translate(229 262)">
+<g stroke-width="12">
+<use href="#rib" transform="rotate(25) scale(.958)"/><use href="#rib" transform="rotate(10) scale(.928)"/><use href="#rib" transform="rotate(-5) scale(.899)"/><use href="#rib" transform="rotate(-20) scale(.871)"/><use href="#rib" transform="rotate(-35) scale(.844)"/><use href="#rib" transform="rotate(-50) scale(.817)"/><use href="#rib" transform="rotate(-65) scale(.792)"/>
+</g>
+<g stroke-width="13.5">
+<use href="#rib" transform="rotate(-80) scale(.767)"/><use href="#rib" transform="rotate(-95) scale(.743)"/><use href="#rib" transform="rotate(-110) scale(.719)"/><use href="#rib" transform="rotate(-125) scale(.697)"/><use href="#rib" transform="rotate(-140) scale(.675)"/><use href="#rib" transform="rotate(-155) scale(.654)"/><use href="#rib" transform="rotate(-170) scale(.633)"/>
+</g>
+<g stroke-width="16">
+<use href="#rib" transform="rotate(-185) scale(.613)"/><use href="#rib" transform="rotate(-200) scale(.594)"/><use href="#rib" transform="rotate(-215) scale(.575)"/><use href="#rib" transform="rotate(-230) scale(.557)"/><use href="#rib" transform="rotate(-245) scale(.54)"/>
+</g>
+<g stroke-width="17">
+<use href="#rib" transform="rotate(-260) scale(.523)"/><use href="#rib" transform="rotate(-275) scale(.507)"/><use href="#rib" transform="rotate(-290) scale(.491)"/><use href="#rib" transform="rotate(-305) scale(.475)"/><use href="#rib" transform="rotate(-320) scale(.461)"/>
+</g>
+<g stroke-width="17" opacity=".65">
+<use href="#rib" transform="rotate(0) scale(.418)"/><use href="#rib" transform="rotate(-30) scale(.392)"/><use href="#rib" transform="rotate(-60) scale(.368)"/><use href="#rib" transform="rotate(-90) scale(.345)"/><use href="#rib" transform="rotate(-120) scale(.324)"/><use href="#rib" transform="rotate(-150) scale(.304)"/><use href="#rib" transform="rotate(-180) scale(.285)"/><use href="#rib" transform="rotate(-210) scale(.268)"/><use href="#rib" transform="rotate(-240) scale(.251)"/><use href="#rib" transform="rotate(-270) scale(.236)"/>
+</g>
+</g>
+</g>
+<g id="shell-centre" transform="translate(0 -10)"><circle cx="229" cy="262" r="16" fill="#54331F"/><circle cx="225" cy="258" r="5" fill="#B98256"/></g>
+<g id="shell-opening" transform="translate(0 -10)">
+<g transform="translate(330 363) rotate(45)">
+<ellipse rx="58" ry="28" fill="#FFD9A6"/>
+<ellipse cx="1" cy="1" rx="43" ry="16" fill="#54331F"/>
+</g>
+</g>
+</svg>

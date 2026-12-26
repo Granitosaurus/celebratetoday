@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#DCEBF0"/><stop offset="1" stop-color="#93B7C6"/></linearGradient>
+<linearGradient id="be" x1="0" x2="1"><stop offset="0" stop-color="#FFD062"/><stop offset=".55" stop-color="#FFAE38"/><stop offset="1" stop-color="#E8892A"/></linearGradient>
+<linearGradient id="fo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset=".5" stop-color="#FFF0CF"/><stop offset="1" stop-color="#DDB66E"/></linearGradient>
+<linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#83B236"/><stop offset=".45" stop-color="#C2E362"/><stop offset="1" stop-color="#F0FBB4"/></linearGradient>
+<linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7AAA34"/><stop offset=".5" stop-color="#ADD552"/><stop offset="1" stop-color="#E4F796"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78BE58"/><stop offset="1" stop-color="#4C9A42"/></linearGradient>
+<path id="sc" d="M-25,-20 C-12,-30 12,-30 25,-20 C25,-3 13,7 0,19 C-13,7 -25,-3 -25,-20Z"/>
+</defs>
+<g transform="translate(-20,0)">
+<g id="shadow"></g>
+<g id="glass-back"><path d="M88,76 L332,76 L295,472 Q294,486 278,486 L142,486 Q126,486 125,472Z" fill="url(#gl)"/></g>
+<g id="beer"><path d="M100,96 L320,96 L286,456 Q210,466 134,456Z" fill="url(#be)"/></g>
+<g id="beer-shade"><path d="M284,100 L320,96 L286,456 L256,460Z" fill="#D9822B" opacity=".7"/><path d="M101,104 Q210,134 319,104 L317,126 Q210,154 103,126Z" fill="#D9822B" opacity=".5"/></g>
+<g id="bubbles" fill="#FFF0B8"><circle cx="171" cy="398" r="10"/><circle cx="192" cy="342" r="8"/><circle cx="163" cy="279" r="9"/><circle cx="246" cy="231" r="10"/><circle cx="232" cy="178" r="7"/></g>
+<g id="foam">
+<path d="M87,78 C78,60 91,45 111,50 C117,30 144,26 160,39 C172,19 208,17 223,34 C241,23 269,27 278,44 C295,35 319,43 317,57 C335,57 341,70 332,82 L329,108 C318,122 301,119 292,111 C280,123 261,123 249,113 C235,124 213,124 201,113 C188,123 168,123 156,112 C143,122 124,121 115,111 C106,117 94,113 91,104Z" fill="url(#fo)" stroke="#E4C485" stroke-width="5"/>
+<path d="M92,93 C110,108 135,95 157,99 C185,110 215,94 245,100 C275,108 300,93 329,90 L329,108 C318,122 301,119 292,111 C280,123 261,123 249,113 C235,124 213,124 201,113 C188,123 168,123 156,112 C143,122 124,121 115,111 C106,117 94,113 91,104Z" fill="#E0BA70"/>
+</g>
+<g id="glass-base"><path d="M122.5,450 Q210,466 297.5,450 L295,472 Q294,486 278,486 L142,486 Q126,486 125,472Z" fill="#B9D7E1"/><path d="M139,468 Q210,478 281,468 L280,475 Q210,484 140,475Z" fill="#F4FBFC"/><path d="M123,452 Q210,468 297,452" fill="none" stroke="#7FA9BA" stroke-width="7"/></g>
+<g id="glass-highlight" fill="#FFF8E6"><path d="M111,134 Q120,128 128,135 L153,420 Q147,430 139,422Z" opacity=".75"/></g>
+<g id="hop-leaf">
+<path d="M0,0 L-18,-6 L-30,4 L-35,-12 L-54,-8 L-55,-24 L-76,-26 L-70,-40 L-92,-56 L-68,-57 L-66,-70 L-50,-65 L-42,-74 L-27,-58 L-32,-76 L-22,-84 L-31,-96 L-17,-101 L-22,-117 L-8,-121 L0,-154 L8,-121 L22,-117 L17,-101 L31,-96 L22,-84 L32,-76 L27,-58 L42,-74 L50,-65 L66,-70 L68,-57 L92,-56 L70,-40 L76,-26 L55,-24 L54,-8 L35,-12 L30,4 L18,-6Z" transform="translate(375,334) rotate(40)" fill="url(#lf)" stroke="url(#lf)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M377,332 L450,245 M387,320 L377,270 M389,318 L443,326" fill="none" stroke="#D2EE9C" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="hop-stem" fill="none" stroke="#6F9E36" stroke-width="14" stroke-linecap="round"><path d="M309,346 Q335,314 374,335 Q392,343 390,355"/></g>
+<g id="hop-cone-back" transform="translate(429,388) rotate(-42)">
+<path d="M0,-66 C34,-64 52,-30 48,0 C44,34 20,60 0,72 C-20,60 -44,34 -48,0 C-52,-30 -34,-64 0,-66Z" fill="#6F9E30" stroke="#F4FAD8" stroke-width="10"/>
+<g fill="url(#s2)">
+<use href="#sc" transform="translate(0,53)"/>
+<use href="#sc" transform="translate(-19,32)"/><use href="#sc" transform="translate(19,32)"/>
+<use href="#sc" transform="translate(-28,4)"/><use href="#sc" transform="translate(28,4)"/><use href="#sc" transform="translate(0,9)"/>
+<use href="#sc" transform="translate(-22,-22)"/><use href="#sc" transform="translate(22,-22)"/>
+<use href="#sc" transform="translate(-19,-45) scale(.9)"/><use href="#sc" transform="translate(19,-45) scale(.9)"/><use href="#sc" transform="translate(0,-37)"/>
+</g></g>
+<g id="hop-cone-front" transform="translate(327,408) rotate(-24)">
+<path d="M0,-66 C34,-64 53,-30 49,0 C45,34 20,60 0,73 C-20,60 -45,34 -49,0 C-53,-30 -34,-64 0,-66Z" fill="#8DB843" stroke="#F4FAD8" stroke-width="8"/>
+<g fill="url(#s1)">
+<use href="#sc" transform="translate(0,54)"/>
+<use href="#sc" transform="translate(-20,32)"/><use href="#sc" transform="translate(20,32)"/>
+<use href="#sc" transform="translate(-28,4)"/><use href="#sc" transform="translate(28,4)"/><use href="#sc" transform="translate(0,9)"/>
+<use href="#sc" transform="translate(-22,-22)"/><use href="#sc" transform="translate(22,-22)"/>
+<use href="#sc" transform="translate(-19,-45) scale(.9)"/><use href="#sc" transform="translate(19,-45) scale(.9)"/><use href="#sc" transform="translate(0,-37)"/>
+</g></g>
+</g>
+</svg>

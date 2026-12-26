@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="blade" d="M0,-6C8,24 42,46 72,33C102,18 109,-40 101,-88C90,-158 56,-228 17,-270Q0,-288 -17,-270C-56,-228 -90,-158 -101,-88C-109,-40 -102,18 -72,33C-42,46 -8,24 0,-6Z"/>
+  <g id="vein" fill="none" stroke-linecap="round">
+    <path d="M0,-4Q4,-118 0,-236" stroke-width="17"/>
+    <path d="M1,-42Q28,-52 66,-84M1,-42Q-28,-52 -66,-84M2,-102Q24,-114 54,-148M2,-102Q-24,-114 -54,-148M1,-162Q14,-174 31,-206M1,-162Q-14,-174 -31,-206" stroke-width="13"/>
+  </g>
+  <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#94E05A"/><stop offset="1" stop-color="#55B640"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6FC846"/><stop offset="1" stop-color="#409C39"/>
+  </linearGradient>
+  <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#358737"/><stop offset="1" stop-color="#22642D"/>
+  </linearGradient>
+  <linearGradient id="stalk" gradientUnits="userSpaceOnUse" x1="200" y1="280" x2="310" y2="460">
+    <stop offset="0" stop-color="#D6F29E"/><stop offset="1" stop-color="#A5D66C"/>
+  </linearGradient>
+  <radialGradient id="root" cx=".35" cy=".3" r=".85">
+    <stop offset="0" stop-color="#F3A6B2"/><stop offset="1" stop-color="#C65C74"/>
+  </radialGradient>
+  <mask id="behind" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <g fill="#000">
+      <use href="#blade" transform="translate(256 292) scale(1.04 .97)"/>
+      <use href="#blade" transform="translate(184 391) rotate(-62) scale(.71)"/>
+      <use href="#blade" transform="translate(328 391) rotate(62) scale(.71)"/>
+    </g>
+  </mask>
+</defs>
+<g id="back-leaf-left"><use href="#blade" fill="url(#back)" transform="translate(170 275) rotate(-34) scale(.82)"/></g>
+<g id="back-leaf-right"><use href="#blade" fill="url(#back)" transform="translate(342 275) rotate(34) scale(.82)"/></g>
+<g id="stalks" fill="none" stroke="url(#stalk)" stroke-linecap="round">
+  <path d="M248,458C228,398 204,336 170,275M264,458C284,398 308,336 342,275" stroke-width="17"/>
+  <path d="M248,460C236,425 215,404 184,391M264,460C276,425 297,404 328,391" stroke-width="18"/>
+  <path d="M256,460Q253,375 256,288" stroke-width="22"/>
+</g>
+<g id="side-leaf-left"><use href="#blade" fill="url(#side)" transform="translate(184 391) rotate(-62) scale(.71)"/></g>
+<g id="side-leaf-right"><use href="#blade" fill="url(#side)" transform="translate(328 391) rotate(62) scale(.71)"/></g>
+<g id="center-leaf"><use href="#blade" fill="url(#front)" transform="translate(256 292) scale(1.04 .97)"/></g>
+<g id="leaf-veins">
+  <g mask="url(#behind)">
+    <use href="#vein" stroke="#99CF70" transform="translate(170 275) rotate(-34) scale(.95 .9)"/>
+    <use href="#vein" stroke="#99CF70" transform="translate(342 275) rotate(34) scale(.95 .9)"/>
+  </g>
+  <use href="#vein" stroke="#D4F2A4" transform="translate(184 391) rotate(-62) scale(.79)"/>
+  <use href="#vein" stroke="#D4F2A4" transform="translate(328 391) rotate(62) scale(.79)"/>
+  <use href="#vein" stroke="#E9FBC2" transform="translate(256 292)"/>
+</g>
+<g id="leaf-highlights" fill="#C2F08A" opacity=".55">
+  <path d="M232,58C198,100 174,150 167,204C190,168 214,128 238,102C246,84 244,62 232,58Z"/>
+  <path d="M54,304C80,293 108,297 132,312C106,308 80,306 54,304Z"/>
+  <path d="M388,305C410,292 434,287 458,292C434,296 412,300 388,305Z"/>
+</g>
+<g id="root-crown">
+  <path d="M232,450Q256,436 280,450C284,466 272,478 264,482Q258,496 252,492Q250,484 244,480C232,474 228,462 232,450Z" fill="url(#root)"/>
+</g>
+</svg>

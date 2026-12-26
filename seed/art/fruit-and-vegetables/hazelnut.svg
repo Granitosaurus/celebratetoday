@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="shell" cx="0.32" cy="0.42" r="0.75"><stop offset="0" stop-color="#FAD29A"/><stop offset="0.55" stop-color="#E49F58"/><stop offset="1" stop-color="#B36E31"/></radialGradient>
+<radialGradient id="shine"><stop offset="0" stop-color="#FFF0D2"/><stop offset="1" stop-color="#FFF0D2" stop-opacity="0"/></radialGradient>
+<linearGradient id="husk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F6A0"/><stop offset="1" stop-color="#ACD05C"/></linearGradient>
+<linearGradient id="leafg" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#72C052"/><stop offset="1" stop-color="#4C983A"/></linearGradient>
+</defs>
+<g id="leaf"><path transform="translate(244 198) rotate(-32)" fill="url(#leafg)" d="M4,0 C-24,-16 -34,-62 -6,-84 L4,-104 L20,-94 Q28,-108 46,-121 L58,-106 Q72,-118 94,-128 L104,-112 Q122,-120 144,-122 L148,-105 Q166,-110 188,-106 L188,-90 Q208,-90 228,-80 L224,-65 Q242,-60 260,-48 L254,-35 Q268,-24 296,0 Q268,24 254,35 L260,48 Q242,60 224,65 L228,80 Q208,90 188,90 L188,106 Q166,110 148,105 L144,122 Q122,120 104,112 L94,128 Q72,118 58,106 L46,121 Q28,108 20,94 L4,104 L-6,84 C-34,62 -24,16 4,0Z"/></g>
+<g id="leaf-veins" transform="translate(244 198) rotate(-32)" fill="none" stroke="#C4E896" stroke-linecap="round"><path stroke-width="12" d="M0,0 Q130,-8 262,0"/><path stroke-width="9" d="M36,-3 Q60,-44 70,-88M94,-5 Q122,-40 138,-86M160,-5 Q188,-28 210,-60M36,0 Q60,44 70,88M94,-2 Q122,40 138,86M160,-2 Q188,28 210,60"/></g>
+<g id="twig" fill="none" stroke="#8C6842" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><path d="M246,197 Q260,212 256,234 Q225,232 188,258M256,234 Q287,232 324,258"/></g>
+<g id="husk-back-left"><path transform="translate(156 368) rotate(14)" fill="#739A3E" d="M-16,-118 C-62,-108 -100,-66 -108,8 Q-86,-6 -76,-30 L76,-30 Q86,-6 108,8 C100,-66 62,-108 16,-118Z"/></g>
+<g id="husk-back-right"><path transform="translate(356 368) rotate(-14)" fill="#739A3E" d="M-16,-118 C-62,-108 -100,-66 -108,8 Q-86,-6 -76,-30 L76,-30 Q86,-6 108,8 C100,-66 62,-108 16,-118Z"/></g>
+<g id="nut-left"><path transform="translate(156 368) rotate(14)" fill="url(#shell)" d="M0,-97 C52,-97 89,-60 89,-8 C89,42 56,74 22,87 Q10,91 6,97 Q0,103 -6,97 Q-10,91 -22,87 C-56,74 -89,42 -89,-8 C-89,-60 -52,-97 0,-97Z"/></g>
+<g id="nut-right"><path transform="translate(356 368) rotate(-14)" fill="url(#shell)" d="M0,-97 C52,-97 89,-60 89,-8 C89,42 56,74 22,87 Q10,91 6,97 Q0,103 -6,97 Q-10,91 -22,87 C-56,74 -89,42 -89,-8 C-89,-60 -52,-97 0,-97Z"/></g>
+<g id="shell-lines" fill="none" stroke="#A8652C" stroke-width="11" stroke-linecap="round">
+<path transform="translate(156 368) rotate(14)" d="M-54,-20 C-62,22 -42,58 -12,81M-12,-10 C-16,26 -10,56 -2,80M28,-14 C34,22 26,54 10,79M62,-18 C72,16 58,50 28,72"/>
+<path transform="translate(356 368) rotate(-14)" d="M-62,-18 C-72,16 -58,50 -28,72M-28,-14 C-34,22 -26,54 -10,79M12,-10 C16,26 10,56 2,80M54,-20 C62,22 42,58 12,81"/>
+</g>
+<g id="shell-highlights" fill="url(#shine)">
+<ellipse transform="translate(156 368) rotate(14) translate(-37 30) rotate(25)" rx="24" ry="38"/>
+<ellipse transform="translate(356 368) rotate(-14) translate(-47 28) rotate(25)" rx="24" ry="38"/>
+</g>
+<g id="husk-front-left" transform="translate(156 368) rotate(14)"><path fill="url(#husk)" d="M-15,-122 C-60,-116 -98,-72 -106,-6 Q-83,-16 -74,-38 Q-66,-12 -52,4 Q-40,-16 -36,-34 Q-24,-10 -12,0 Q-2,-18 2,-37 Q14,-12 30,6 Q38,-16 40,-33 Q52,-12 66,-2 Q70,-20 74,-36 Q86,-14 106,-4 C98,-72 60,-116 15,-122Z"/><path fill="none" stroke="#86AC48" stroke-width="10" stroke-linecap="round" d="M-22,-94 Q-46,-66 -52,-22M0,-92 Q-8,-62 -12,-24M20,-94 Q34,-64 31,-20"/></g>
+<g id="husk-front-right" transform="translate(356 368) rotate(-14)"><path fill="url(#husk)" d="M-15,-122 C-60,-116 -98,-72 -106,-6 Q-86,-14 -74,-36 Q-70,-20 -66,-2 Q-52,-12 -40,-33 Q-38,-16 -30,6 Q-14,-12 -2,-37 Q2,-18 12,0 Q24,-10 36,-34 Q40,-16 52,4 Q66,-12 74,-38 Q83,-16 106,-6 C98,-72 60,-116 15,-122Z"/><path fill="none" stroke="#86AC48" stroke-width="10" stroke-linecap="round" d="M-20,-94 Q-34,-64 -31,-20M0,-92 Q8,-62 12,-24M22,-94 Q46,-66 52,-22"/></g>
+</svg>

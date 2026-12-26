@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7F6F2"/><stop offset=".5" stop-color="#E6E7E4"/><stop offset="1" stop-color="#CDD0D1"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEB3B7"/><stop offset="1" stop-color="#8F959A"/></linearGradient>
+<linearGradient id="ring" gradientUnits="userSpaceOnUse" x1="-90" y1="-90" x2="90" y2="90"><stop offset="0" stop-color="#62BC76"/><stop offset="1" stop-color="#459A5C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4404C"/><stop offset="1" stop-color="#D42235"/></linearGradient>
+<linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BEDC85"/><stop offset="1" stop-color="#97BA62"/></linearGradient>
+<path id="out" d="M-24,-99 Q-12,-108 -7,-123 Q0,-113 3,-108 Q9,-113 17,-118 Q16,-106 22,-99 Z"/>
+<path id="in" d="M-18,-68 Q-7,-60 -5,-45 Q3,-54 6,-58 Q11,-55 17,-52 Q13,-62 17,-68 Z"/>
+<path id="sprig" d="M-20,-86 Q-6,-90 0,-107 Q3,-97 7,-93 Q12,-98 20,-99 Q14,-90 18,-83 Q8,-84 3,-72 Q-1,-82 -6,-80 Q-11,-84 -20,-86Z"/>
+</defs>
+<g id="grass-back"><path fill="#A9CC74" d="M40,472 Q50,458 70,460 L76,442 L88,458 L104,448 L112,460 L400,460 L410,446 L420,459 L436,443 L442,460 Q464,460 472,472 Z"/></g>
+<g id="headstone-edge"><path fill="url(#edge)" d="M115,55 Q256,-15 397,55 L397,470 L115,470 Z"/></g>
+<g id="headstone-face"><path fill="url(#face)" d="M115,55 Q249,-12 381,47 L381,470 L115,470 Z"/></g>
+<g id="wreath-shadow"><circle cx="265" cy="348" r="84" fill="none" stroke="#8C9499" stroke-opacity=".5" stroke-width="66"/></g>
+<g id="wreath-base" transform="translate(256 340)">
+<path fill="url(#ring)" fill-rule="evenodd" d="M0,-106 A106,106 0 1 1 0,106 A106,106 0 1 1 0,-106Z M0,-62 A62,62 0 1 0 0,62 A62,62 0 1 0 0,-62Z"/>
+<g fill="#5CB472"><use href="#out"/><use href="#out" transform="rotate(22.5)"/><use href="#out" transform="rotate(45)"/><use href="#out" transform="rotate(67.5)"/></g>
+<g fill="#4FA466"><use href="#out" transform="rotate(90)"/><use href="#out" transform="rotate(112.5)"/><use href="#out" transform="rotate(135)"/><use href="#out" transform="rotate(157.5)"/><use href="#out" transform="rotate(180)"/><use href="#out" transform="rotate(202.5)"/></g>
+<g fill="#60B876"><use href="#out" transform="rotate(225)"/><use href="#out" transform="rotate(247.5)"/><use href="#out" transform="rotate(270)"/><use href="#out" transform="rotate(292.5)"/><use href="#out" transform="rotate(315)"/><use href="#out" transform="rotate(337.5)"/></g>
+<g fill="#52A86A"><use href="#in"/><use href="#in" transform="rotate(30)"/><use href="#in" transform="rotate(60)"/><use href="#in" transform="rotate(90)"/><use href="#in" transform="rotate(120)"/><use href="#in" transform="rotate(150)"/><use href="#in" transform="rotate(180)"/><use href="#in" transform="rotate(210)"/><use href="#in" transform="rotate(240)"/><use href="#in" transform="rotate(270)"/><use href="#in" transform="rotate(300)"/><use href="#in" transform="rotate(330)"/></g>
+</g>
+<g id="wreath-needles" transform="translate(256 340)">
+<g fill="#B4EAA8"><use href="#sprig" transform="rotate(-80)"/><use href="#sprig" transform="rotate(-50)"/><use href="#sprig" transform="rotate(-20)"/><use href="#sprig" transform="rotate(20)"/></g>
+<g fill="#9ADC96"><use href="#sprig" transform="rotate(55)"/><use href="#sprig" transform="rotate(90)"/><use href="#sprig" transform="rotate(-115)"/><use href="#sprig" transform="rotate(-150)"/></g>
+<g fill="#7CC886"><use href="#sprig" transform="rotate(125)"/><use href="#sprig" transform="rotate(160)"/><use href="#sprig" transform="rotate(195)"/></g>
+</g>
+<g id="bow-tails">
+<path fill="url(#red)" d="M236,240 Q212,272 182,312 L200,310 L208,330 Q232,288 260,252 Z"/>
+<path fill="#C81F31" d="M276,240 Q300,272 330,312 L312,310 L304,330 Q280,288 252,252 Z"/>
+</g>
+<g id="bow-loops">
+<path fill="url(#red)" d="M248,232 C222,196 190,188 190,222 C188,258 220,266 250,248 Z"/>
+<path fill="url(#red)" d="M264,232 C290,196 322,188 322,222 C324,258 292,266 262,248 Z"/>
+<path fill="#8E1420" d="M242,236 C224,218 206,214 206,228 C208,242 224,246 242,242 Z"/>
+<path fill="#8E1420" d="M270,236 C288,218 306,214 306,228 C304,242 288,246 270,242 Z"/>
+</g>
+<g id="bow-knot"><rect x="237" y="221" width="38" height="36" rx="12" fill="url(#red)" stroke="#8E1420" stroke-width="4"/></g>
+<g id="grass-front"><path fill="url(#grass)" d="M40,476 Q48,466 68,468 L78,452 L90,468 L122,466 L132,450 L142,466 L180,468 L192,454 L202,468 L245,464 L256,450 L266,466 L312,468 L322,453 L334,467 L372,466 L384,449 L394,466 L424,468 L436,454 L444,468 Q466,466 472,476 Q470,492 448,492 L64,492 Q42,492 40,476Z"/></g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="dough" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDAA5C"/><stop offset="1" stop-color="#C9803A"/></linearGradient>
+<linearGradient id="pchoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77452C"/><stop offset="1" stop-color="#4E2A1A"/></linearGradient>
+<radialGradient id="flesh" cx=".3" cy=".15" r=".8"><stop offset="0" stop-color="#FF7C70"/><stop offset="1" stop-color="#EC3A44"/></radialGradient>
+<linearGradient id="schoc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B3A24"/><stop offset=".5" stop-color="#4E2A1A"/><stop offset="1" stop-color="#3A1D10"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD259"/><stop offset="1" stop-color="#4FA03C"/></linearGradient>
+<clipPath id="right"><path d="M344 0H512V512H344Z"/></clipPath>
+<path id="pz" d="M300 300C250 270 208 230 208 170C208 112 244 80 284 82C330 84 346 130 362 178C376 222 398 256 430 290M388 300C438 270 480 230 480 170C480 112 444 80 404 82C358 84 342 130 326 178C312 222 290 256 258 290M258 290C300 344 388 344 430 290"/>
+</defs>
+<g id="pretzel-dough" transform="translate(-44 -32) scale(1.08)" fill="none" stroke="url(#dough)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+<use href="#pz"/>
+</g>
+<g id="pretzel-chocolate" transform="translate(-44 -32) scale(1.08)">
+<g clip-path="url(#right)"><use href="#pz" fill="none" stroke="url(#pchoc)" stroke-width="52" stroke-linecap="round"/></g>
+</g>
+<g id="pretzel-highlight" transform="translate(-44 -32) scale(1.08)" fill="none" stroke-linecap="round" stroke-width="12">
+<path d="M224 164C225 126 246 101 275 98" stroke="#FBD092"/>
+<path d="M412 96C440 100 460 120 465 150" stroke="#9C6745"/>
+</g>
+<g id="strawberry-flesh" transform="translate(-14.8 39.4) scale(.92)">
+<path d="M180 160C222 140 312 152 324 232C336 312 250 446 208 482C194 494 174 494 160 482C112 442 30 320 40 234C50 154 138 140 180 160Z" fill="url(#flesh)"/>
+</g>
+<g id="strawberry-seeds" transform="translate(-14.8 39.4) scale(.92)" fill="#F9D77E">
+<ellipse cx="73" cy="227" rx="9" ry="13" transform="rotate(18 73 227)"/>
+<ellipse cx="117" cy="243" rx="9" ry="13" transform="rotate(8 117 243)"/>
+<ellipse cx="122" cy="204" rx="9" ry="13"/>
+<ellipse cx="238" cy="206" rx="9" ry="13"/>
+<ellipse cx="241" cy="246" rx="9" ry="13" transform="rotate(-8 241 246)"/>
+<ellipse cx="291" cy="224" rx="9" ry="13" transform="rotate(-18 291 224)"/>
+</g>
+<g id="strawberry-chocolate" transform="translate(-14.8 39.4) scale(.92)">
+<path d="M40 263C62 250 82 258 94 278C108 304 134 304 146 278C158 254 188 254 201 278C216 312 246 312 259 280C270 256 298 252 325 263C316 345 248 451 209 484C195 496 173 496 159 484C116 448 49 351 40 263Z" fill="url(#schoc)"/>
+</g>
+<g id="chocolate-drizzle" transform="translate(-14.8 39.4) scale(.92)" fill="none" stroke="#FFF3DF" stroke-width="14" stroke-linecap="round">
+<path d="M78 346Q166 364 290 312"/>
+<path d="M103 392Q174 406 262 364"/>
+<path d="M137 438Q184 446 228 418"/>
+</g>
+<g id="chocolate-highlight" transform="translate(-14.8 39.4) scale(.92)">
+<path d="M68 298C72 313 78 325 86 337" fill="none" stroke="#B57B56" stroke-width="19" stroke-linecap="round"/>
+</g>
+<g id="strawberry-leaves" transform="translate(-14.8 39.4) scale(.92)">
+<g transform="translate(0 40) scale(1 .76)">
+<path d="M170 160C168 138 170 120 180 106L204 114C196 126 193 140 195 156Z" fill="#3F8C30"/>
+<path d="M182 146C202 132 244 118 290 132C268 143 262 156 244 166C266 170 278 186 282 206C248 204 226 190 208 178C209 196 200 213 182 228C164 213 155 196 156 178C138 190 116 204 82 206C86 186 98 170 120 166C102 156 96 143 74 132C120 118 162 132 182 146Z" fill="url(#leaf)" stroke="url(#leaf)" stroke-width="6" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

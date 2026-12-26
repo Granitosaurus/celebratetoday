@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="disc"><circle cx="256" cy="342" r="150"/></clipPath>
+<clipPath id="behind"><path clip-rule="evenodd" d="M0 0H512V512H0Z M106 342a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z"/></clipPath>
+<clipPath id="bill"><path d="M296 63C345 51 405 63 420 101C423 112 416 115 408 110C385 101 340 108 298 104Z"/></clipPath>
+<linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC6F0"/><stop offset="1" stop-color="#4A9BD4"/></linearGradient>
+<linearGradient id="band" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset="1" stop-color="#FFD15C"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4CCB70"/><stop offset="1" stop-color="#32AA56"/></linearGradient>
+<radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="205" cy="285" r="215"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b2a55" stop-opacity=".18"/></radialGradient>
+<linearGradient id="black" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a414c"/><stop offset=".5" stop-color="#1F2328"/><stop offset="1" stop-color="#1a1d22"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#d3dde8"/></linearGradient>
+<linearGradient id="orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFA633"/><stop offset="1" stop-color="#EE7610"/></linearGradient>
+</defs>
+<g id="globe-ocean"><circle cx="256" cy="342" r="150" fill="url(#sea)"/></g>
+<g id="globe-land" clip-path="url(#disc)" fill="#CBE5BE">
+<path d="M100 230C130 205 175 207 200 220C222 232 205 246 188 248C180 260 170 252 158 262C150 275 160 284 172 290L150 290C130 276 105 270 100 260Z"/>
+<path d="M285 285C280 262 297 255 315 254C312 236 332 222 352 224C375 215 405 235 420 270L420 285Z"/>
+<path d="M164 398L212 398C206 420 190 430 184 448C180 466 184 480 172 486C162 462 166 430 164 398Z"/>
+<path d="M314 398L378 398C376 420 362 428 358 448C352 468 330 472 324 452C320 432 320 418 314 398Z"/>
+</g>
+<g id="tropical-band" clip-path="url(#disc)"><rect x="100" y="282" width="312" height="120" fill="url(#band)"/></g>
+<g id="tropical-land" clip-path="url(#disc)" fill="url(#green)">
+<path d="M150 282L176 282C186 296 205 290 218 298C224 310 238 310 254 318C268 328 260 342 248 350C240 358 243 372 232 384C224 390 220 396 219 402L188 402C188 386 184 374 168 364C152 354 134 346 138 330C140 320 150 316 148 306C146 298 146 290 150 282Z"/>
+<path d="M285 282L406 282L412 326C396 328 388 338 392 352C396 366 380 380 378 402L314 402C310 386 324 370 316 354C310 342 300 346 286 344C268 340 260 326 268 314C276 306 286 298 285 282Z"/>
+</g>
+<g id="band-edges" clip-path="url(#disc)" fill="#E9801C"><rect x="100" y="277" width="312" height="10"/><rect x="100" y="397" width="312" height="10"/></g>
+<g id="globe-shading"><circle cx="256" cy="342" r="150" fill="url(#shade)"/></g>
+<g id="toucan-tail" clip-path="url(#behind)"><path d="M208 140L236 174L186 225C178 233 169 232 163 226C157 220 157 211 163 204Z" fill="url(#black)"/></g>
+<g id="toucan-body"><path d="M268 44C292 44 307 62 306 84C306 100 303 110 304 125C306 160 286 182 256 184C232 186 208 176 204 164C200 148 216 126 228 108C232 98 231 90 231 81C231 60 247 44 268 44Z" fill="url(#black)"/></g>
+<g id="toucan-chest"><path d="M300 97C290 100 275 98 263 93C252 104 250 123 256 141C262 158 277 166 291 162C301 152 306 138 304 123C302 113 302 106 300 97Z" fill="url(#white)"/></g>
+<g id="toucan-wing"><path d="M238 108C258 112 266 132 262 150C256 170 232 176 196 190C204 170 207 150 218 130C223 118 229 110 238 108Z" fill="#3b4350"/><path d="M237 118C251 123 255 135 250 145C243 134 232 130 222 132C226 124 231 119 237 118Z" fill="#596473"/></g>
+<g id="toucan-feet" fill="none" stroke="#475569" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M240 178L238 192L224 197M238 192L254 195"/><path d="M270 178L272 192L260 197M272 192L289 197"/></g>
+<g id="toucan-bill" transform="translate(298 0) scale(.9 1) translate(-298 0)"><path d="M296 63C345 51 405 63 420 101C423 112 416 115 408 110C385 101 340 108 298 104Z" fill="url(#orange)"/><path d="M305 66C340 59 372 63 392 75C365 70 335 70 305 75Z" fill="#FFC766"/><path d="M300 90C340 88 375 88 405 101" fill="none" stroke="#C95D0A" stroke-width="4" stroke-linecap="round"/></g>
+<g id="toucan-bill-tip" transform="translate(298 0) scale(.9 1) translate(-298 0)" clip-path="url(#bill)"><ellipse cx="410" cy="100" rx="18" ry="25" transform="rotate(-38 410 100)" fill="#1F2328"/></g>
+<g id="toucan-eye"><circle cx="275" cy="74" r="20" fill="#FF9526"/><circle cx="277" cy="74" r="10" fill="#14171b"/><circle cx="274" cy="70" r="3.5" fill="#fff"/></g>
+</svg>

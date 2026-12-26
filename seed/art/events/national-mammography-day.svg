@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FBF9FC"/><stop offset="1" stop-color="#D6D1E0"/></linearGradient>
+<linearGradient id="col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4E0F0"/><stop offset="0.5" stop-color="#D3CEE4"/><stop offset="1" stop-color="#B6AFCB"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3BDD3"/><stop offset="1" stop-color="#A39CB8"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FBF9FC"/><stop offset="1" stop-color="#E9E5F0"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62627A"/><stop offset="1" stop-color="#36364A"/></linearGradient>
+</defs>
+<!-- height 472 (20..492), width 295 -->
+<g id="floor-base">
+<path d="M195 492 L195 476 Q197 456 232 454 L378 454 Q403 456 405 476 L405 492 Z" fill="url(#base)"/>
+</g>
+<g id="column">
+<rect x="300" y="50" width="84" height="412" rx="22" fill="url(#col)"/>
+</g>
+<g id="c-arm">
+<path d="M190 66 L292 66 Q350 66 350 122 L350 280 Q350 336 292 336 L190 336 L190 296 L278 296 Q294 296 294 278 L294 166 Q294 150 278 150 L190 150 Z" fill="url(#arm)" stroke="#A59EBB" stroke-width="7"/>
+</g>
+<g id="detector-plate">
+<rect x="108" y="290" width="194" height="54" rx="14" fill="url(#plate)"/>
+<rect x="116" y="294" width="178" height="12" rx="6" fill="#77778F"/>
+</g>
+<g id="compression-paddle">
+<rect x="272" y="204" width="36" height="66" rx="10" fill="#9D96B3"/>
+<path d="M112 216 Q112 208 122 208 L136 208 Q142 208 143 214 L146 232 L292 232 L292 262 L136 262 Q121 262 119 250 Z" fill="#7FD3EA" fill-opacity="0.85"/>
+<rect x="144" y="232" width="148" height="9" rx="3" fill="#C8EEF7"/>
+<rect x="128" y="250" width="164" height="13" rx="5" fill="#2FA6C9"/>
+</g>
+<g id="tube-head">
+<path d="M108 58 Q108 20 150 20 L282 20 Q326 22 326 68 L326 104 Q326 128 298 128 L132 128 Q108 128 108 104 Z" fill="url(#body)"/>
+<path d="M108 102 L326 102 L326 104 Q326 128 298 128 L132 128 Q108 128 108 104 Z" fill="#AFA8C4"/>
+</g>
+<g id="accent-stripe">
+<rect x="108" y="84" width="218" height="18" fill="#EC5F9A"/>
+</g>
+<g id="ribbon-tails">
+<path d="M328 392 L372 448" fill="none" stroke="#C23C78" stroke-width="19"/>
+<path d="M356 392 L312 448" fill="none" stroke="#EC5F9A" stroke-width="19"/>
+</g>
+<g id="ribbon-loop">
+<path d="M328 393 C312 374 310 354 342 354 C374 354 372 374 356 393" fill="none" stroke="#EC5F9A" stroke-width="18" stroke-linejoin="round"/>
+</g>
+</svg>

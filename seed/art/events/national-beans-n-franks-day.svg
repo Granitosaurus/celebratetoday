@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#A4DCEA"/><stop offset=".5" stop-color="#79C3D7"/><stop offset="1" stop-color="#549DB3"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0F6FA"/><stop offset="1" stop-color="#A8DAE6"/></linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9501C"/><stop offset="1" stop-color="#AC3C12"/></linearGradient>
+<linearGradient id="bean" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FFD07A"/><stop offset="1" stop-color="#F2A048"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFCFC0"/><stop offset="1" stop-color="#F8AA98"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C24A36"/><stop offset="1" stop-color="#932E1F"/></linearGradient>
+<path id="b" d="M-25 0C-25-12-13-18 0-13C13-18 25-12 25 1C25 12 13 17 0 16C-14 17-25 12-25 0Z" fill="url(#bean)"/>
+<ellipse id="h" cx="-8" cy="-7" rx="10" ry="4.5" fill="#FFF0CF"/>
+<path id="side" d="M-47 0V18A47 31 0 0 0 47 18V0Z" fill="url(#skin)"/>
+<g id="f"><ellipse rx="47" ry="31" fill="#B03A2A"/><ellipse cy="-1" rx="36" ry="21.5" fill="url(#face)"/></g>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-foot"><path d="M150 368L156 402C180 420 332 420 356 402L362 368Z" fill="#4E93A9"/></g>
+<g id="bowl-body"><path d="M20 210C24 305 82 376 158 393C210 404 302 404 354 393C430 376 488 305 492 210Z" fill="url(#body)"/></g>
+<g id="bowl-shade">
+<path d="M492 210C488 305 430 376 354 393C320 400 285 402 250 401C370 382 462 312 492 210Z" fill="#3F8298" opacity=".5"/>
+<path d="M50 254C64 302 96 340 140 362C100 348 62 312 50 254Z" fill="#D2F0F6"/>
+</g>
+<g id="bowl-rim"><ellipse cx="256" cy="210" rx="236" ry="100" fill="url(#rim)"/><ellipse cx="256" cy="211" rx="211" ry="86" fill="#5AA3B8"/></g>
+<g id="sauce"><ellipse cx="256" cy="214" rx="203" ry="81" fill="url(#sauce)"/></g>
+<g id="beans-back">
+<use href="#b" transform="translate(208 155) rotate(20)"/>
+<use href="#b" transform="translate(339 156) rotate(12)"/>
+<use href="#b" transform="translate(154 156) rotate(-18)"/>
+<use href="#b" transform="translate(390 164) rotate(30)"/>
+<use href="#b" transform="translate(100 183) rotate(-35)"/>
+<use href="#b" transform="translate(432 194) rotate(65)"/>
+<use href="#b" transform="translate(217 193) rotate(-25)"/>
+<use href="#b" transform="translate(312 201) rotate(38)"/>
+<use href="#b" transform="translate(84 221) rotate(75)"/>
+<use href="#b" transform="translate(268 212) rotate(-8)"/>
+</g>
+<g id="beans-front">
+<use href="#b" transform="translate(132 237) rotate(30)"/>
+<use href="#b" transform="translate(435 231) rotate(-40)"/>
+<use href="#b" transform="translate(262 243) rotate(70)"/>
+<use href="#b" transform="translate(385 251) rotate(-15)"/>
+<use href="#b" transform="translate(143 265) rotate(15)"/>
+<use href="#b" transform="translate(196 278) rotate(-8)"/>
+<use href="#b" transform="translate(255 277) rotate(10)"/>
+<use href="#b" transform="translate(355 273) rotate(-28)"/>
+</g>
+<g id="bean-highlights">
+<use href="#h" x="208" y="155"/><use href="#h" x="339" y="156"/><use href="#h" x="154" y="156"/><use href="#h" x="390" y="164"/><use href="#h" x="102" y="182"/><use href="#h" x="432" y="194"/><use href="#h" x="217" y="193"/><use href="#h" x="312" y="201"/><use href="#h" x="86" y="217"/><use href="#h" x="268" y="212"/><use href="#h" x="132" y="237"/><use href="#h" x="435" y="231"/><use href="#h" x="263" y="241"/><use href="#h" x="385" y="251"/><use href="#h" x="143" y="265"/><use href="#h" x="196" y="278"/><use href="#h" x="255" y="277"/><use href="#h" x="355" y="273"/>
+</g>
+<g id="frank-sides">
+<use href="#side" transform="translate(269 149) rotate(5)"/>
+<use href="#side" transform="translate(157 195) rotate(-10)"/>
+<use href="#side" transform="translate(376 196) rotate(11)"/>
+<use href="#side" transform="translate(205 243) rotate(7)"/>
+<use href="#side" transform="translate(314 236) rotate(-8)"/>
+</g>
+<g id="frank-faces">
+<use href="#f" transform="translate(269 149) rotate(5)"/>
+<use href="#f" transform="translate(157 195) rotate(-10)"/>
+<use href="#f" transform="translate(376 196) rotate(11)"/>
+<use href="#f" transform="translate(205 243) rotate(7)"/>
+<use href="#f" transform="translate(314 236) rotate(-8)"/>
+</g>
+<g id="frank-highlights" fill="none" stroke="#FFF0EA" stroke-width="7" stroke-linecap="round">
+<path d="M245 145Q251 136 266 135"/><path d="M132 193Q136 184 150 180"/><path d="M352 188Q360 181 375 181"/><path d="M181 236Q188 229 203 228"/><path d="M289 233Q293 224 307 221"/>
+</g>
+</svg>

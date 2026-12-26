@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="dg" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="430"><stop offset="0" stop-color="#7DBBDD"/><stop offset="1" stop-color="#4F86A6"/></linearGradient>
+<linearGradient id="ig" gradientUnits="userSpaceOnUse" x1="90" y1="90" x2="420" y2="430"><stop offset="0" stop-color="#D0EAF6"/><stop offset="1" stop-color="#B5D8EA"/></linearGradient>
+<radialGradient id="tg" gradientUnits="userSpaceOnUse" cx="180" cy="170" r="330"><stop offset="0" stop-color="#FFE8AE"/><stop offset=".55" stop-color="#FFD683"/><stop offset="1" stop-color="#F6BD62"/></radialGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="410" y2="420"><stop offset="0" stop-color="#FFE9B8" stop-opacity=".8"/><stop offset=".5" stop-color="#E9A445" stop-opacity="0"/><stop offset="1" stop-color="#A8622A" stop-opacity=".5"/></linearGradient>
+<path id="rim" d="M156.8-75.5L180.2-86.8A32 32 0 0 1 195-44.5A32 32 0 0 1 200 0A32 32 0 0 1 195 44.5A32 32 0 0 1 180.2 86.8L156.8 75.5A174 174 0 0 0 156.8-75.5Z" fill="#E9A445"/>
+<path id="crimp" d="M181-41L194-44M185 0H199M181 41L194 44" stroke="#A8622A" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g id="vent"><path d="M74 0C94-8 104-24 123-24C139-24 148-13 148 0C148 13 139 24 123 24C104 24 94 8 74 0Z" fill="#BC2231" stroke="#D9923B" stroke-width="7" stroke-linejoin="round"/><ellipse cx="127" cy="-7" rx="12" ry="8" fill="#E04A4F"/></g>
+</defs>
+<g id="dish"><circle cx="253" cy="259" r="227" fill="url(#dg)"/></g>
+<g id="dish-inside"><circle cx="253" cy="259" r="212" fill="url(#ig)"/></g>
+<g id="pie-filling"><path d="M253 259L311.1 92.9A176 176 0 1 0 419.1 200.9Z" fill="#BC2231"/></g>
+<g id="pie-top-crust"><path d="M231.8 280.2L298.8 88.6A176 176 0 1 0 423.4 213.2Z" fill="url(#tg)"/></g>
+<g id="pie-rim">
+<g transform="translate(253 259)"><use href="#rim" transform="rotate(-96.43)"/><use href="#rim" transform="rotate(-147.86)"/><use href="#rim" transform="rotate(-199.29)"/><use href="#rim" transform="rotate(-250.71)"/><use href="#rim" transform="rotate(-302.14)"/><use href="#rim" transform="rotate(-353.57)"/></g>
+<path d="M312.4 89.2A180 180 0 1 0 422.9 199.6" fill="none" stroke="url(#sh)" stroke-width="20"/>
+</g>
+<g id="rim-crimps"><g transform="translate(253 259)"><use href="#crimp" transform="rotate(-96.43)"/><use href="#crimp" transform="rotate(-147.86)"/><use href="#crimp" transform="rotate(-199.29)"/><use href="#crimp" transform="rotate(-250.71)"/><use href="#crimp" transform="rotate(-302.14)"/><use href="#crimp" transform="rotate(-353.57)"/></g></g>
+<g id="cut-lines"><path d="M253 259L145.5 88M253 259L52.3 236.4M253 259L110.2 401.8M253 259L275.6 459.7M253 259L424 366.5" stroke="#9C2A26" stroke-width="12" stroke-linecap="round" fill="none"/></g>
+<g id="crust-vents"><g transform="translate(253 259)"><use href="#vent" transform="rotate(-96.43)"/><use href="#vent" transform="rotate(-147.86)"/><use href="#vent" transform="rotate(-199.29)"/><use href="#vent" transform="rotate(-250.71)"/><use href="#vent" transform="rotate(-302.14)"/><use href="#vent" transform="rotate(-353.57)"/></g></g>
+<g id="slice-filling"><path transform="translate(295.4 216.6) rotate(-45)" d="M0 0L158.6-76.4A176 176 0 0 1 158.6 76.4Z" fill="#BC2231"/></g>
+<g id="slice-top-crust"><path d="M316.6 195.4L365.8 54.7A176 176 0 0 1 457.3 146.2Z" fill="url(#tg)"/></g>
+<g id="slice-rim"><use href="#rim" transform="translate(295.4 216.6) rotate(-45)"/><path d="M354.9 46.7A180 180 0 0 1 465.3 157.1" fill="none" stroke="url(#sh)" stroke-width="20"/><use href="#crimp" transform="translate(295.4 216.6) rotate(-45)"/></g>
+<g id="slice-vent"><use href="#vent" transform="translate(295.4 216.6) rotate(-45)"/></g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c580"/><stop offset="1" stop-color="#dc9f58"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dca05c"/><stop offset="1" stop-color="#a86f36"/></linearGradient>
+<radialGradient id="dr" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#9a68b8"/><stop offset=".45" stop-color="#552d6a"/><stop offset="1" stop-color="#2c1438"/></radialGradient>
+<radialGradient id="nut" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e09a55"/><stop offset=".55" stop-color="#b86a30"/><stop offset="1" stop-color="#8c4a20"/></radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4e47c"/><stop offset="1" stop-color="#6cae4a"/></linearGradient>
+<g id="berry" fill="url(#dr)">
+<circle cx="-17" cy="-28" r="20"/><circle cx="17" cy="-28" r="20"/>
+<circle cx="-31" cy="1" r="20"/><circle cx="31" cy="1" r="20"/>
+<circle cx="-17" cy="28" r="20"/><circle cx="17" cy="28" r="20"/>
+<circle cx="0" cy="-4" r="22"/><circle cx="0" cy="34" r="17"/>
+<g fill="#b98ad2"><circle cx="-23" cy="-35" r="6"/><circle cx="11" cy="-35" r="6"/><circle cx="-37" cy="-6" r="6"/><circle cx="25" cy="-6" r="6"/><circle cx="-7" cy="-12" r="7"/><circle cx="-23" cy="21" r="6"/><circle cx="11" cy="21" r="6"/></g>
+</g>
+<g id="hazel">
+<path d="M0 -52C10 -46 50 -34 50 4C50 34 28 50 0 50C-28 50 -50 34 -50 4C-50 -34 -10 -46 0 -52Z" fill="url(#nut)"/>
+<path d="M-44 25Q-22 13 0 17Q22 13 44 25C36 42 20 50 0 50C-20 50 -36 42 -44 25Z" fill="#efd3a6"/>
+</g>
+<clipPath id="body"><path d="M72 267Q256 323 440 267L406 440Q398 472 366 477Q256 497 146 477Q114 472 106 440Z"/></clipPath>
+</defs>
+<g id="handle"><path d="M88 274C88 -36 424 -36 424 274" fill="none" stroke="url(#hd)" stroke-width="33" stroke-linecap="round"/></g>
+<g id="basket-inside"><path d="M72 267C100 228 412 228 440 267Q256 323 72 267Z" fill="#a8723c"/></g>
+<g id="hazelnut-left"><use href="#hazel" transform="translate(180 176) rotate(135)"/></g>
+<g id="hazelnut-right"><use href="#hazel" transform="translate(332 176) rotate(-135)"/></g>
+<g id="blackberry-left"><use href="#berry" transform="translate(128 236) rotate(-12)"/></g>
+<g id="blackberry-right"><use href="#berry" transform="translate(384 236) rotate(12)"/></g>
+<g id="blackberry-center"><use href="#berry" transform="translate(256 232)"/></g>
+<g id="basket-body"><path d="M72 267Q256 323 440 267L406 440Q398 472 366 477Q256 497 146 477Q114 472 106 440Z" fill="url(#bk)"/></g>
+<g id="basket-weave" clip-path="url(#body)" fill="none" stroke="#8A5A2B" stroke-width="44">
+<path d="M58 320Q256 376 454 320" stroke-dasharray="46 46"/>
+<path d="M58 368Q256 424 454 368" stroke-dasharray="46 46" stroke-dashoffset="46"/>
+<path d="M58 416Q256 472 454 416" stroke-dasharray="46 46"/>
+<path d="M58 464Q256 520 454 464" stroke-dasharray="46 46" stroke-dashoffset="46"/>
+</g>
+<g id="basket-rim" fill="none" stroke-linecap="round">
+<path d="M80 271Q256 327 432 271" stroke="#8A5A2B" stroke-width="35"/>
+<path d="M80 267Q256 323 432 267" stroke="#edbb76" stroke-width="28"/>
+</g>
+<g id="leaf">
+<path d="M322 285Q350 270 372 288L395 282L399 303L424 307L418 329L440 343L425 359L438 388Q405 392 392 381L382 398L364 379L345 383L344 360L323 351L334 331L317 315L332 303Z" fill="url(#lf)" stroke="url(#lf)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M324 284Q376 320 420 375" fill="none" stroke="#e0f5b8" stroke-width="9" stroke-linecap="round"/>
+</g>
+</svg>

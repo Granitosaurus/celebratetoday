@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D59762"/><stop offset="1" stop-color="#AD6C3E"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFEFA"/><stop offset="1" stop-color="#EEEBE0"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3CFDA"/><stop offset="1" stop-color="#718293"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E3E9EF"/></linearGradient>
+<radialGradient id="dg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#53688A"/><stop offset="1" stop-color="#243044"/></radialGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9B9C8"/><stop offset="1" stop-color="#566A7F"/></linearGradient>
+</defs>
+<g id="board"><rect x="72" y="50" width="324" height="438" rx="30" fill="url(#bg)"/></g>
+<g id="paper"><rect x="102" y="92" width="264" height="368" rx="10" fill="url(#pg)"/></g>
+<g id="pulse-line"><path d="M122 186H184L201 167L220 196L244 123L270 222L287 186H346" fill="none" stroke="#E0454F" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="check-rows">
+<g fill="none" stroke="#1FA39A" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+<path d="M126 256l15 15 28-31"/><path d="M126 312l15 15 28-31"/>
+</g>
+<g fill="#AEB4BA"><rect x="190" y="246" width="150" height="22" rx="11"/><rect x="190" y="302" width="78" height="22" rx="11"/></g>
+</g>
+<g id="clip">
+<path d="M169 56Q169 46 181 46H204Q207 22 234 22T264 46H287Q299 46 299 56V98Q299 108 289 108H179Q169 108 169 98Z" fill="url(#mg)"/>
+<circle cx="234" cy="48" r="10" fill="#566779"/>
+<rect x="184" y="80" width="100" height="13" rx="6" fill="#DCE4EB"/>
+</g>
+<g id="tube"><path d="M112 468C125 495 205 496 240 466C274 436 260 392 300 370" fill="none" stroke="#2F3E52" stroke-width="22" stroke-linecap="round"/></g>
+<g id="bulb">
+<g transform="rotate(-12 100 412)">
+<path d="M100 348C122 348 139 388 139 422C139 454 122 472 100 472C78 472 61 454 61 422C61 388 78 348 100 348Z" fill="url(#dg)"/>
+<ellipse cx="83" cy="400" rx="9" ry="23" transform="rotate(14 83 400)" fill="#8497B5" opacity="0.8"/>
+</g>
+</g>
+<g id="gauge-rim"><circle cx="358" cy="360" r="90" fill="url(#rg)"/></g>
+<g id="gauge-face"><circle cx="358" cy="360" r="71" fill="url(#fg)"/></g>
+<g id="gauge-ticks" stroke="#3D4B5E" stroke-width="10" stroke-linecap="round">
+<path d="M325.5 392.5L315 403M313.7 367.8L299 370.4M316.3 340.6L302.7 334.3M332 322.300L324 310M358 314V299M384 322.3L392 310M399.7 340.6L413.3 334.3M402.3 367.8L417 370.4M390.5 392.5L401 403"/>
+</g>
+<g id="gauge-needle"><path d="M350 355L400 320L366 367Z" fill="#E0454F" stroke="#E0454F" stroke-width="7" stroke-linejoin="round"/><circle cx="358" cy="361" r="15" fill="#E0454F"/></g>
+</svg>

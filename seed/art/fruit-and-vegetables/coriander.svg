@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CE66A"/><stop offset="1" stop-color="#55B83C"/></linearGradient>
+<radialGradient id="sg" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFEDBE"/><stop offset="0.6" stop-color="#F5CF88"/><stop offset="1" stop-color="#D5A45A"/></radialGradient>
+<path id="leaf" d="M0 4 C-18 -18 -55 -40 -88 -54 C-108 -54 -114 -82 -96 -88 C-116 -98 -108 -126 -88 -118 C-90 -138 -64 -142 -40 -98 C-48 -112 -60 -128 -62 -142 C-72 -166 -42 -182 -28 -166 C-22 -192 22 -192 28 -166 C42 -182 72 -166 62 -142 C60 -128 48 -112 40 -98 C64 -142 90 -138 88 -118 C108 -126 116 -98 96 -88 C114 -82 108 -54 88 -54 C55 -40 18 -18 0 4Z"/>
+<g id="veins" fill="none" stroke="#DCF7B4" stroke-width="12" stroke-linecap="round"><path d="M0 -8 L0 -138"/><path d="M0 -36 Q-30 -76 -74 -90"/><path d="M0 -36 Q30 -76 74 -90"/></g>
+<path id="ribs" fill="none" stroke="#A9793A" stroke-width="6" stroke-linecap="round" d="M0 -23 L0 26 M0 -23 C-13 -14 -15 10 -10 25 M0 -23 C13 -14 15 10 10 25 M0 -23 C-25 -20 -28 3 -22 17 M0 -23 C25 -20 28 3 22 17"/>
+<path id="seed" d="M0 -41 C3 -35 6 -32 10 -30 C23 -26 31 -14 31 0 C31 17 17 31 0 31 C-17 31 -31 17 -31 0 C-31 -14 -23 -26 -10 -30 C-6 -32 -3 -35 0 -41Z"/>
+</defs>
+<g id="main-stem"><path d="M256 206 C258 290 252 390 254 482" fill="none" stroke="#86C452" stroke-width="13" stroke-linecap="round"/></g>
+<g id="side-stems" fill="none" stroke="#86C452" stroke-width="12" stroke-linecap="round"><path d="M254 364 C246 328 224 308 190 290"/><path d="M254 398 C264 362 288 342 324 324"/></g>
+<g id="leaf-left"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(192 292) rotate(-55) scale(.865)"/></g>
+<g id="leaf-right"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(322 326) rotate(55) scale(.865)"/></g>
+<g id="leaf-top"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(256 220) scale(1.04)"/></g>
+<g id="leaf-veins">
+<use xlink:href="#veins" transform="translate(192 292) rotate(-55) scale(.865)"/>
+<use xlink:href="#veins" transform="translate(322 326) rotate(55) scale(.865)"/>
+<use xlink:href="#veins" transform="translate(256 220) scale(1.04)"/>
+</g>
+<g id="seed-back"><use xlink:href="#seed" fill="url(#sg)" transform="translate(309 408)"/></g>
+<g id="seed-left"><use xlink:href="#seed" fill="url(#sg)" transform="translate(275 460)"/></g>
+<g id="seed-right"><use xlink:href="#seed" fill="url(#sg)" transform="translate(343 457)"/></g>
+<g id="seed-ribs">
+<use xlink:href="#ribs" transform="translate(309 408)"/>
+<use xlink:href="#ribs" transform="translate(275 460)"/>
+<use xlink:href="#ribs" transform="translate(343 457)"/>
+</g>
+<g id="seed-highlights" fill="#FBEBC4"><ellipse cx="297" cy="396" rx="6" ry="8" transform="rotate(40 297 396)"/><ellipse cx="263" cy="448" rx="6" ry="8" transform="rotate(40 263 448)"/><ellipse cx="331" cy="445" rx="6" ry="8" transform="rotate(40 331 445)"/></g>
+</svg>

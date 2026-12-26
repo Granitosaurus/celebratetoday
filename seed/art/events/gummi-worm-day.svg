@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <path id="c1" pathLength="528" d="M128 64C99 90 80 117 80 143C80 181 122 218 168 256C214 294 256 331 256 369C256 395 237 422 208 448"/>
+  <path id="c2" pathLength="528" d="M304 64C275 90 256 117 256 143C256 181 298 218 344 256C390 294 432 331 432 369C432 395 413 422 384 448"/>
+  <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="292">
+    <stop offset="0" stop-color="#FF4A57"/><stop offset="1" stop-color="#FFD23A"/>
+  </linearGradient>
+  <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="292">
+    <stop offset="0" stop-color="#8BE254"/><stop offset="1" stop-color="#FF9A2E"/>
+  </linearGradient>
+  <linearGradient id="r1" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="292">
+    <stop offset="0" stop-color="#B5182B"/><stop offset="1" stop-color="#E58A0C"/>
+  </linearGradient>
+  <linearGradient id="r2" gradientUnits="userSpaceOnUse" x1="0" y1="220" x2="0" y2="292">
+    <stop offset="0" stop-color="#2F8527"/><stop offset="1" stop-color="#B5182B"/>
+  </linearGradient>
+</defs>
+<g id="worm-two-body" fill="none" stroke="url(#g2)" stroke-linecap="round">
+  <use xlink:href="#c2" stroke-width="78"/>
+  <use xlink:href="#c2" stroke-width="90" stroke-dasharray="0 44"/>
+</g>
+<g id="worm-two-ridges" fill="none" stroke="url(#r2)">
+  <use xlink:href="#c2" stroke-width="78" stroke-dasharray="13 31" stroke-dashoffset="-15.5" opacity="0.8"/>
+  <use xlink:href="#c2" stroke="#FFF6E0" stroke-width="30" stroke-linecap="round" opacity="0.2"/>
+</g>
+<g id="worm-two-highlight" fill="none" stroke="#FFF6E0" stroke-width="16" stroke-linecap="round">
+  <path transform="translate(-19 -5)" pathLength="528" stroke-dasharray="76 30 30 62 100 30 44 40 70 80" stroke-dashoffset="-18" d="M304 64C275 90 256 117 256 143C256 181 298 218 344 256C390 294 432 331 432 369C432 395 413 422 384 448"/>
+</g>
+<g id="worm-one-body" fill="none" stroke="url(#g1)" stroke-linecap="round">
+  <use xlink:href="#c1" stroke-width="78"/>
+  <use xlink:href="#c1" stroke-width="90" stroke-dasharray="0 44"/>
+</g>
+<g id="worm-one-ridges" fill="none" stroke="url(#r1)">
+  <use xlink:href="#c1" stroke-width="78" stroke-dasharray="13 31" stroke-dashoffset="-15.5" opacity="0.8"/>
+  <use xlink:href="#c1" stroke="#FFF6E0" stroke-width="30" stroke-linecap="round" opacity="0.2"/>
+</g>
+<g id="worm-one-highlight" fill="none" stroke="#FFF6E0" stroke-width="16" stroke-linecap="round">
+  <path transform="translate(-19 -5)" pathLength="528" stroke-dasharray="76 30 30 62 100 30 44 40 70 80" stroke-dashoffset="-18" d="M128 64C99 90 80 117 80 143C80 181 122 218 168 256C214 294 256 331 256 369C256 395 237 422 208 448"/>
+</g>
+</svg>

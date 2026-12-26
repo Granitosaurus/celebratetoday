@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DBA62"/><stop offset="1" stop-color="#449049"/></linearGradient>
+<radialGradient id="fg" cx="0.34" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFD45E"/><stop offset="0.55" stop-color="#FFB534"/><stop offset="1" stop-color="#F6A62B"/></radialGradient>
+<radialGradient id="bg" cx="0.4" cy="0.55" r="0.65"><stop offset="0" stop-color="#E58A20"/><stop offset="1" stop-color="#C26A16"/></radialGradient>
+<path id="leaf" d="M0 0C40 -10 85 -45 142 -46L174 -55L170 -43L200 -49L195 -36L224 -39L217 -26L245 -24L237 -14L266 0L237 14L245 24L217 26L224 39L195 36L200 49L170 43L174 55L142 46C85 45 40 10 0 0Z"/>
+<path id="veins" d="M10 -5L230 -2L252 0L230 2L10 5ZM48 -3L78 -27L84 -22L62 0ZM80 -3L111 -39L119 -34L94 0ZM113 -3L144 -40L152 -35L127 0ZM146 -3L175 -38L183 -33L160 0ZM179 -3L205 -32L212 -26L192 0ZM48 3L78 27L84 22L62 0ZM80 3L111 39L119 34L94 0ZM113 3L144 40L152 35L127 0ZM146 3L175 38L183 33L160 0ZM179 3L205 32L212 26L192 0Z"/>
+<path id="fruit" d="M0 -89C40 -89 66 -50 73 -5C81 50 48 89 0 89C-48 89 -81 50 -73 -5C-66 -50 -40 -89 0 -89Z"/>
+<path id="star" d="M0 -21L5 -7L20 -6.500L9 3L12.500 17L0 9L-12.500 17L-9 3L-20 -6.500L-5 -7Z" stroke="#5E3B1E" stroke-width="4" stroke-linejoin="round"/>
+</defs>
+<g id="leaf-left"><use href="#leaf" fill="url(#lg)" transform="translate(256 170) scale(-1 1) rotate(-27)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lg)" transform="translate(256 170) rotate(-27)"/></g>
+<g id="leaf-veins" fill="#D6ECAE" stroke="#D6ECAE" stroke-width="4" stroke-linejoin="round">
+<use href="#veins" transform="translate(256 170) scale(-1 1) rotate(-27)"/>
+<use href="#veins" transform="translate(256 170) rotate(-27)"/>
+</g>
+<g id="stem"><path d="M250 112Q266 102 276 114Q266 148 272 190Q256 206 240 190Q246 150 250 112Z" fill="#9A7048" stroke="#9A7048" stroke-width="5" stroke-linejoin="round"/><ellipse cx="263" cy="112" rx="13" ry="8" fill="#C59C6C" transform="rotate(15 263 112)"/></g>
+<g id="stalks" fill="none" stroke="#8A6440" stroke-width="24" stroke-linecap="round">
+<path d="M254 178Q205 180 184 224"/><path d="M258 178Q307 180 328 224"/><path d="M256 180V312"/>
+</g>
+<g id="fruit-back"><use href="#fruit" fill="url(#bg)" transform="translate(256 390)"/></g>
+<g id="fruit-left"><g transform="translate(179 304) rotate(7)"><use href="#fruit" fill="url(#fg)"/><path d="M72 -5C77 46 46 84 0 85C-22 85 -40 80 -53 68" fill="none" stroke="#FFDC80" stroke-width="8" stroke-linecap="round"/></g></g>
+<g id="fruit-right"><g transform="translate(333 304) rotate(-7)"><use href="#fruit" fill="url(#fg)"/><path d="M-72 -5C-77 46 -46 84 0 85C22 85 40 80 53 68" fill="none" stroke="#FFDC80" stroke-width="8" stroke-linecap="round"/></g></g>
+<g id="fruit-shading" fill="#DB7F1C" opacity="0.75">
+<path d="M222 353C213 376 190 392 158 390C188 383 209 370 222 353Z"/>
+<path d="M397 320C396 362 366 394 326 393C365 380 389 355 397 320Z"/>
+<path d="M322 420C312 458 282 480 247 478C284 468 309 448 322 420Z" fill="#B96315"/>
+</g>
+<g id="fruit-highlights" fill="#FFD06B">
+<ellipse cx="145" cy="265" rx="19" ry="31" transform="rotate(32 145 265)"/>
+<ellipse cx="302" cy="262" rx="18" ry="29" transform="rotate(30 302 262)"/>
+<ellipse cx="218" cy="405" rx="12" ry="21" transform="rotate(25 218 405)" opacity="0.8"/>
+</g>
+<g id="blossom-ends" fill="#5E3B1E">
+<use href="#star" transform="translate(172 367) rotate(7) scale(1 0.9)"/>
+<use href="#star" transform="translate(340 367) rotate(-7) scale(1 0.9)"/>
+<use href="#star" transform="translate(256 453) scale(1 0.9)"/>
+</g>
+</svg>

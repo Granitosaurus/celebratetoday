@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFC94D" stop-opacity=".55"/><stop offset="1" stop-color="#FFC94D" stop-opacity="0"/></radialGradient>
+<linearGradient id="wax" x1="0" x2="1"><stop offset="0" stop-color="#F6EBD3"/><stop offset=".45" stop-color="#F3E6CC"/><stop offset="1" stop-color="#D9C4A0"/></linearGradient>
+<linearGradient id="side" x1="0" x2="1"><stop offset="0" stop-color="#D9C4A0" stop-opacity="0"/><stop offset="1" stop-color="#B89A6C"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB845"/><stop offset="1" stop-color="#E9801F"/></linearGradient>
+<linearGradient id="strap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC0EE"/><stop offset="1" stop-color="#5E94C6"/></linearGradient>
+<linearGradient id="inner" x1="0" x2="1"><stop offset="0" stop-color="#D3E8FA"/><stop offset="1" stop-color="#ACCDEC"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D477"/><stop offset=".5" stop-color="#D4A94A"/><stop offset="1" stop-color="#A67C27"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="flame-glow"><circle cx="156" cy="80" r="80" fill="url(#glow)"/></g>
+<g id="candle-body"><path d="M82 136V418C82 430 115 439 156 439S230 430 230 418V136Z" fill="url(#wax)"/></g>
+<g id="candle-shade">
+<path d="M182 151Q230 146 230 136V418Q230 432 182 438Z" fill="url(#side)"/>
+<path d="M82 136V418Q82 424 93 429V147Q82 142 82 136Z" fill="#D9C4A0"/>
+</g>
+<g id="candle-top">
+<ellipse cx="156" cy="136" rx="74" ry="18" fill="#C9AE80"/>
+<ellipse cx="156" cy="136" rx="58" ry="11" fill="#E9D5AE"/>
+</g>
+<g id="wick"><path d="M156 138Q154 124 157 108" fill="none" stroke="#4A3B32" stroke-width="12" stroke-linecap="round"/></g>
+<g id="flame-outer"><path d="M158 18C164 45 185 63 185 88C185 106 172 119 156 119S127 106 127 89C127 66 151 48 158 18Z" fill="url(#fl)"/></g>
+<g id="flame-core"><path d="M157 62C161 76 171 85 171 97C171 107 164 113 156 113S142 107 142 97C142 85 153 77 157 62Z" fill="#FFF1B0"/></g>
+<g id="collar-back">
+<path fill="url(#inner)" d="M195 388C195 360 249 338 315 338S435 360 435 388L407 388C404 374 364 363 315 363S226 374 223 388Z"/>
+<path fill="none" stroke="#5B8DBE" stroke-width="7" d="M198.500 388C198.500 362 251 341.500 315 341.500S431.500 362 431.500 388"/>
+</g>
+<g id="collar-front">
+<path fill="url(#strap)" d="M195 388C199 373 213 373 223 385C227 396 266 405 315 405S403 396 407 385C417 373 431 373 435 388C435 418 381 442 315 442S195 418 195 388Z"/>
+<path fill="none" stroke="#C4E0F8" stroke-width="5" stroke-linecap="round" d="M225 394C242 403 276 408 315 408S390 403 406 393"/>
+</g>
+<g id="collar-holes" fill="#172539">
+<circle cx="273" cy="421" r="7"/><circle cx="299" cy="425" r="7"/><circle cx="325" cy="426" r="7"/>
+</g>
+<g id="buckle">
+<g transform="rotate(20 235 411)">
+<rect x="214" y="386" width="42" height="50" rx="9" fill="none" stroke="url(#gold)" stroke-width="12"/>
+<path d="M235 411H262" stroke="#F6D477" stroke-width="10" stroke-linecap="round"/>
+</g>
+</g>
+<g id="tag-ring"><circle cx="355" cy="445" r="11" fill="none" stroke="#A67C27" stroke-width="9"/></g>
+<g id="bone-tag" fill="url(#gold)">
+<path d="M333 462C329 448 309 448 311 463Q311 469 316 472Q311 475 311 481C309 496 329 496 333 482H377C381 496 401 496 399 481Q399 475 394 472Q399 469 399 463C401 448 381 448 377 462Z"/>
+<circle cx="355" cy="463" r="5" fill="#8A651C"/>
+</g>
+</svg>

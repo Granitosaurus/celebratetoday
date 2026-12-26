@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#626d80"/><stop offset="1" stop-color="#373d49"/></linearGradient>
+<linearGradient id="tri" gradientUnits="userSpaceOnUse" x1="30" y1="300" x2="290" y2="480"><stop offset="0" stop-color="#98a2b3"/><stop offset="1" stop-color="#657080"/></linearGradient>
+<linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#626d80"/><stop offset="1" stop-color="#373d49"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3F0"/><stop offset="1" stop-color="#d4f1fb"/></linearGradient>
+<radialGradient id="muff" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d5d8de"/><stop offset=".6" stop-color="#a9adb7"/><stop offset="1" stop-color="#7f838e"/></radialGradient>
+<radialGradient id="glass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b4dcff"/><stop offset=".55" stop-color="#5c99e0"/><stop offset="1" stop-color="#3563a3"/></radialGradient>
+</defs>
+<g id="tripod-legs" stroke="url(#tri)" stroke-width="30" stroke-linecap="round" fill="none">
+<path d="M148 414L36 475"/><path d="M162 414L274 475"/><path d="M155 414V479"/>
+</g>
+<g id="tripod-grip"><rect x="127" y="288" width="56" height="140" rx="20" fill="url(#tri)"/><rect x="111" y="286" width="88" height="28" rx="11" fill="#aab3c2"/></g>
+<g id="screen-hinge" fill="#aab3c2"><rect x="274" y="139" width="54" height="34" rx="9"/><rect x="274" y="215" width="54" height="34" rx="9"/></g>
+<g id="screen-frame"><rect x="311" y="118" width="184" height="152" rx="20" fill="url(#frame)"/></g>
+<g id="screen-picture">
+<rect x="325" y="132" width="156" height="124" rx="8" fill="url(#sky)"/>
+<circle cx="450" cy="163" r="17" fill="#ffd34d"/>
+<path d="M325 225Q370 165 422 213Q450 193 481 207V248Q481 256 473 256H333Q325 256 325 248Z" fill="#76c655"/>
+</g>
+<g id="camera-body"><rect x="20" y="98" width="270" height="194" rx="34" fill="url(#body)"/></g>
+<g id="microphone-mount"><rect x="131" y="80" width="48" height="24" rx="5" fill="#4B515C"/></g>
+<g id="wind-muff">
+<path d="M90 63L80 52L97 48L93 33L113 36L118 21L135 30L147 16L160 29L176 18L184 32L204 27L203 43L224 46L213 57L229 68L211 73L215 87L196 84L187 96L172 86L157 97L144 86L126 95L119 83L99 86L101 72L83 72Z" fill="url(#muff)" stroke="url(#muff)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M113 52l15-10M146 40l16-6M117 73l15-5M185 45l15 5M184 72l17 3" stroke="#eceef2" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="lens-ring"><circle cx="138" cy="197" r="68" fill="#14171C" stroke="#c3cad6" stroke-width="12"/><circle cx="138" cy="197" r="50" fill="#2a303a"/></g>
+<g id="lens-glass"><circle cx="138" cy="197" r="41" fill="url(#glass)"/></g>
+<g id="lens-highlight" fill="#fff"><ellipse cx="122" cy="181" rx="17" ry="12" transform="rotate(-40 122 181)"/><circle cx="157" cy="216" r="7" opacity=".85"/></g>
+<g id="record-light"><circle cx="249" cy="137" r="22" fill="#ff474a"/><circle cx="242" cy="130" r="6" fill="#ffb0aa"/></g>
+</svg>

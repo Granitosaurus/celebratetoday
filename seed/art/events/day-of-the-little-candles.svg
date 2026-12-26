@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBC58"/><stop offset="1" stop-color="#FF9E36"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#DC6A2C"/><stop offset="1" stop-color="#BC4A1C"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF656C"/><stop offset="1" stop-color="#E83A48"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6CACF8"/><stop offset="1" stop-color="#3C82D8"/></linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFDF5"/><stop offset="1" stop-color="#EADDC4"/></linearGradient>
+<radialGradient id="halo"><stop offset=".55" stop-color="#FFD45A" stop-opacity=".65"/><stop offset="1" stop-color="#FFD45A" stop-opacity="0"/></radialGradient>
+<radialGradient id="lit" gradientUnits="userSpaceOnUse" cx="256" cy="184" r="185"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFD466" stop-opacity=".7"/><stop offset="1" stop-color="#FFC050" stop-opacity="0"/></radialGradient>
+<radialGradient id="star" gradientUnits="userSpaceOnUse" cx="246" cy="172" r="100"><stop offset="0" stop-color="#FFFEF6"/><stop offset="1" stop-color="#FFF0AE"/></radialGradient>
+</defs>
+<g id="glow"><ellipse cx="256" cy="220" rx="232" ry="214" fill="url(#halo)"/></g>
+<g id="ground"></g>
+<g id="lantern-body">
+<path d="M102 52 L122 26 H390 L410 52 Z" fill="#FFE08A"/>
+<rect x="102" y="50" width="308" height="402" rx="6" fill="url(#paper)"/>
+<rect x="102" y="50" width="308" height="402" rx="6" fill="url(#lit)"/>
+</g>
+<g id="lantern-edges">
+<path d="M100 56 L118 24 Q120 20 126 20 H386 Q392 20 394 24 L412 56 H390 L378 36 H134 L122 56 Z" fill="url(#edge)"/>
+<path fill="url(#edge)" fill-rule="evenodd" d="M108 46 H404 Q412 46 412 54 V446 Q412 454 404 454 H108 Q100 454 100 446 V54 Q100 46 108 46 Z M120 66 V434 H392 V66 Z"/>
+</g>
+<g id="lantern-cutouts">
+<path d="M256 80 L284.8 144.4 L354.9 151.9 L302.6 199.1 L317.1 268.1 L256 233 L194.9 268.1 L209.4 199.1 L157.1 151.9 L227.2 144.4 Z" fill="url(#star)" stroke="#CC5420" stroke-width="11" stroke-linejoin="round"/>
+<g fill="#FFF0AE">
+<path d="M150 80 L168 103 L150 126 L132 103Z"/>
+<path d="M362 80 L380 103 L362 126 L344 103Z"/>
+<path d="M150 230 L168 253 L150 276 L132 253Z"/>
+<path d="M362 230 L380 253 L362 276 L344 253Z"/>
+</g>
+<g fill="#FFF6C8">
+<ellipse cx="186.5" cy="320" rx="34" ry="48"/><ellipse cx="325.5" cy="320" rx="34" ry="48"/>
+</g>
+</g>
+<g id="candles">
+<path d="M25 365 Q25 357 34 357 H61 Q70 357 70 365 V484 Q70 490 64 490 H31 Q25 490 25 484Z" fill="url(#red)"/>
+<rect x="32" y="362" width="10" height="116" rx="5" fill="#FF9A9C"/>
+<path d="M164 365 Q164 357 173 357 H200 Q209 357 209 365 V484 Q209 490 203 490 H170 Q164 490 164 484Z" fill="url(#white)" stroke="#9C3A14" stroke-width="6"/>
+<path d="M303 365 Q303 357 312 357 H339 Q348 357 348 365 V484 Q348 490 342 490 H309 Q303 490 303 484Z" fill="url(#blue)" stroke="#1F5398" stroke-width="4"/>
+<rect x="310" y="362" width="10" height="116" rx="5" fill="#A8D0FF"/>
+<path d="M442 365 Q442 357 451 357 H478 Q487 357 487 365 V484 Q487 490 481 490 H448 Q442 490 442 484Z" fill="url(#red)"/>
+<rect x="449" y="362" width="10" height="116" rx="5" fill="#FF9A9C"/>
+</g>
+<g id="wicks" fill="#5A2A16">
+<rect x="43.5" y="344" width="8" height="17" rx="3"/>
+<rect x="182.5" y="344" width="8" height="17" rx="3"/>
+<rect x="321.5" y="344" width="8" height="17" rx="3"/>
+<rect x="460.5" y="344" width="8" height="17" rx="3"/>
+</g>
+<g id="flames">
+<defs>
+<path id="f" d="M0 282 C5 300 20 312 20 329 C20 342 12 350 0 350 C-12 350 -20 342 -20 329 C-20 312 -5 300 0 282Z"/>
+</defs>
+<g fill="#FFC52E" stroke="#D84A14" stroke-width="7" stroke-linejoin="round">
+<use href="#f" x="47.5"/><use href="#f" x="186.5"/><use href="#f" x="325.5"/><use href="#f" x="464.5"/>
+</g>
+<g fill="#FFF6C4">
+<path d="M47.5 311 C51.5 320 57 326 57 334 C57 345 38 345 38 334 C38 326 43.5 320 47.5 311Z"/>
+<path d="M186.5 311 C190.5 320 196 326 196 334 C196 345 177 345 177 334 C177 326 182.5 320 186.5 311Z"/>
+<path d="M325.5 311 C329.5 320 335 326 335 334 C335 345 316 345 316 334 C316 326 321.5 320 325.5 311Z"/>
+<path d="M464.5 311 C468.5 320 474 326 474 334 C474 345 455 345 455 334 C455 326 460.5 320 464.5 311Z"/>
+</g>
+</g>
+</svg>

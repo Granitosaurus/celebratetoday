@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx="0.35" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#8CE0FF"/><stop offset="0.6" stop-color="#55C4F0"/><stop offset="1" stop-color="#36A9DC"/>
+</radialGradient>
+<linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFB066"/><stop offset="1" stop-color="#F2803A"/>
+</linearGradient>
+<linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#66737F"/><stop offset="1" stop-color="#3A444E"/>
+</linearGradient>
+<clipPath id="bc"><path id="o" d="M230 44C344 44 436 133 436 244C436 355 344 444 270 448C250 449 210 449 190 448C116 444 24 355 24 244C24 133 116 44 230 44Z"/></clipPath>
+</defs>
+<g id="floor-shadow"><ellipse cx="256" cy="450" rx="234" ry="24" fill="#C9D3DA"/></g>
+<g id="ball"><path d="M230 44C344 44 436 133 436 244C436 355 344 444 270 448C250 449 210 449 190 448C116 444 24 355 24 244C24 133 116 44 230 44Z" fill="url(#bg)"/></g>
+<g id="ball-shade" clip-path="url(#bc)"><path d="M436 210C440 360 350 452 230 452C150 452 80 420 50 362C100 405 170 424 240 414C350 397 420 320 436 210Z" fill="#2A8FC2" opacity="0.8"/></g>
+<g id="ball-ridges" clip-path="url(#bc)" fill="none" stroke="#17608A" stroke-width="14">
+<path d="M10 104Q230 148 450 104"/>
+<path d="M10 164Q230 224 450 164"/>
+<path d="M10 228Q230 298 450 228"/>
+<path d="M10 294Q230 368 450 294"/>
+<path d="M10 362Q230 432 450 362"/>
+</g>
+<g id="ball-highlight"><ellipse cx="128" cy="130" rx="62" ry="38" transform="rotate(-40 128 130)" fill="#D4F2FD"/></g>
+<g id="dumbbell-handle"><rect x="300" y="395" width="140" height="30" fill="url(#bar)"/></g>
+<g id="dumbbell-heads" fill="url(#hg)">
+<rect x="266" y="369" width="55" height="83" rx="20"/>
+<rect x="421" y="369" width="55" height="83" rx="20"/>
+</g>
+<g id="dumbbell-highlight" fill="#FFDDBD">
+<rect x="277" y="380" width="14" height="32" rx="7"/>
+<rect x="432" y="380" width="14" height="32" rx="7"/>
+</g>
+</svg>

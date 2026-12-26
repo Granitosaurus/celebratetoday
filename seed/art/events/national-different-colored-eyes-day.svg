@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="fur" cx="0.36" cy="0.28" r="0.8"><stop offset="0" stop-color="#FDFBF7"/><stop offset="0.6" stop-color="#F3EFE8"/><stop offset="1" stop-color="#C6BEB5"/></radialGradient>
+<linearGradient id="ear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4DFD7"/><stop offset="1" stop-color="#B9B2AA"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8B9BF"/><stop offset="1" stop-color="#EC8F99"/></linearGradient>
+<radialGradient id="blue" cx="0.45" cy="0.55" r="0.6"><stop offset="0" stop-color="#8FD6FF"/><stop offset="1" stop-color="#2F9BEA"/></radialGradient>
+<radialGradient id="amber" cx="0.45" cy="0.55" r="0.6"><stop offset="0" stop-color="#FFD45C"/><stop offset="1" stop-color="#F2A01E"/></radialGradient>
+</defs>
+<g id="ears" fill="url(#ear)">
+<path d="M48 250 L56 46 Q58 18 82 32 L214 140 Z"/>
+<path d="M464 250 L456 46 Q454 18 430 32 L298 140 Z"/>
+</g>
+<g id="inner-ears" fill="url(#pink)">
+<path d="M80 184 L82 70 Q83 58 93 66 L172 134 Q115 146 80 184 Z"/>
+<path d="M432 184 L430 70 Q429 58 419 66 L340 134 Q397 146 432 184 Z"/>
+</g>
+<g id="head">
+<path fill="url(#fur)" d="M256 108 C400 108 492 184 492 310 C492 428 388 492 256 492 C124 492 20 428 20 310 C20 184 112 108 256 108 Z"/>
+</g>
+<g id="cheek-shading" fill="none" stroke="#B9B2AA" stroke-linecap="round">
+<path stroke-width="12" opacity="0.35" d="M82 430 Q146 478 256 480 Q366 478 430 430"/>
+</g>
+<g id="eye-outlines" fill="#554C56">
+<circle cx="135" cy="279" r="65"/>
+<circle cx="377" cy="279" r="65"/>
+</g>
+<g id="iris-blue"><circle cx="135" cy="279" r="57" fill="url(#blue)"/></g>
+<g id="iris-amber"><circle cx="377" cy="279" r="57" fill="url(#amber)"/></g>
+<g id="pupils" fill="#2B2530">
+<ellipse cx="135" cy="279" rx="18" ry="42"/>
+<ellipse cx="377" cy="279" rx="18" ry="42"/>
+</g>
+<g id="eye-highlights" fill="#FFFFFF">
+<circle cx="117" cy="255" r="16"/>
+<circle cx="359" cy="255" r="16"/>
+</g>
+<g id="nose">
+<path fill="#E87F8D" d="M238 354 Q256 348 274 354 Q281 359 275 367 L264 380 Q256 388 248 380 L237 367 Q231 359 238 354 Z"/>
+</g>
+<g id="mouth" fill="none" stroke="#2B2530" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 384 L256 405 Q240 428 214 414 M256 405 Q272 428 298 414"/>
+</g>
+<g id="whiskers" fill="none" stroke="#BBB3AA" stroke-width="8" stroke-linecap="round">
+<path d="M150 382 Q100 372 48 374 M152 408 Q105 410 62 428"/>
+<path d="M362 382 Q412 372 464 374 M360 408 Q407 410 450 428"/>
+</g>
+</svg>

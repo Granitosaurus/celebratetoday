@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6D0E4"/><stop offset="1" stop-color="#7FAFC8"/></linearGradient>
+<linearGradient id="lid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCF0F8"/><stop offset="1" stop-color="#B4D6E6"/></linearGradient>
+<radialGradient id="cloth" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBEBC4"/><stop offset="1" stop-color="#E3C384"/></radialGradient>
+<linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D96C34"/><stop offset="1" stop-color="#9C3F18"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF3B8"/><stop offset=".6" stop-color="#FFEC9E" stop-opacity=".5"/><stop offset="1" stop-color="#FFEC9E" stop-opacity="0"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE6A12"/><stop offset="1" stop-color="#FFB62A"/></linearGradient>
+</defs>
+<g id="ground-shadow"><ellipse cx="222" cy="424" rx="204" ry="10" fill="#4A4038" opacity=".22"/><ellipse cx="434" cy="488" rx="60" ry="9" fill="#4A4038" opacity=".25"/></g>
+<g id="trunk-body"><rect x="24" y="190" width="396" height="234" rx="14" fill="url(#body)"/></g>
+<g id="trunk-lid"><rect x="18" y="176" width="408" height="66" rx="12" fill="url(#lid)"/><rect x="22" y="236" width="400" height="15" fill="#2F3B43"/></g>
+<g id="trunk-corners" fill="#2F3B43">
+<path d="M18 188Q18 176 30 176H86Q80 228 18 236Z"/>
+<path d="M426 188Q426 176 414 176H358Q364 228 426 236Z"/>
+<path d="M24 410Q24 424 38 424H90Q86 368 24 360Z"/>
+<path d="M420 410Q420 424 406 424H354Q358 368 420 360Z"/>
+</g>
+<g id="trunk-latch"><rect x="190" y="222" width="64" height="76" rx="12" fill="#2F3B43"/><circle cx="222" cy="270" r="12" fill="#DCF0F8"/></g>
+<g id="bundle-body"><path d="M92 180C78 146 100 96 152 78C182 66 200 64 222 64C244 64 262 66 292 78C344 96 366 146 352 180Q342 192 312 190H132Q102 192 92 180Z" fill="url(#cloth)"/></g>
+<g id="bundle-folds" fill="none" stroke="#B89458" stroke-width="13" stroke-linecap="round">
+<path d="M206 76Q150 104 134 164"/><path d="M238 76Q294 104 310 164"/><path d="M222 84Q214 118 222 148"/>
+</g>
+<g id="bundle-knot">
+<path d="M210 56C182 50 142 52 116 20C158 14 202 24 228 48Z" fill="#F3DDAE"/>
+<path d="M234 56C262 50 302 52 328 20C286 14 242 24 216 48Z" fill="#D6B572"/>
+<ellipse cx="222" cy="60" rx="34" ry="26" fill="#EBD096"/>
+<path d="M196 76Q222 92 248 76" fill="none" stroke="#A8854E" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="diya-glow"><circle cx="440" cy="390" r="68" fill="url(#glow)"/></g>
+<g id="diya-bowl"><path d="M386 442Q438 427 480 438L496 432Q490 490 440 490Q390 490 386 442Z" fill="url(#clay)"/><path d="M390 442Q438 430 480 440Q466 458 436 458Q404 458 390 442Z" fill="#F4A261"/></g>
+<g id="diya-flame"><path d="M442 336C450 372 478 386 478 416C478 438 462 450 440 450C420 450 406 437 406 416C406 388 436 372 442 336Z" fill="url(#fl)"/><ellipse cx="441" cy="420" rx="19" ry="27" fill="#FFF8D0"/></g>
+</svg>

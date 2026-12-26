@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="26" y1="86" x2="484" y2="267"><stop offset="0" stop-color="#FFEBC4"/><stop offset="1" stop-color="#FAD596"/></linearGradient>
+ <linearGradient id="front" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6BE6C"/><stop offset="1" stop-color="#E8A652"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C07C34"/><stop offset="1" stop-color="#A8682A"/></linearGradient>
+ <radialGradient id="nut" cx="0.35" cy="0.25" r="0.8"><stop offset="0" stop-color="#FFF9E2"/><stop offset="0.6" stop-color="#FDE8B0"/><stop offset="1" stop-color="#EBC478"/></radialGradient>
+</defs>
+<g id="ground-shadow" fill="#8A5A2A" opacity="0.3">
+ <path d="M30 392H214L258 354V362L216 402H32Z"/>
+ <path d="M252 392H436L480 354V362L438 402H254Z"/>
+</g>
+<g id="fudge-bottom-left" stroke-width="12" stroke-linejoin="round">
+ <path fill="url(#side)" stroke="#B4722F" d="M212 267L262 221V348L212 394Z"/>
+ <path fill="url(#top)" stroke="#FCDDA6" d="M26 267L76 221H262L212 267Z"/>
+ <path fill="url(#front)" stroke="#EFB25F" d="M26 267H212V394H26Z"/>
+</g>
+<g id="fudge-bottom-right" stroke-width="12" stroke-linejoin="round">
+ <path fill="url(#side)" stroke="#B4722F" d="M434 267L484 221V348L434 394Z"/>
+ <path fill="url(#top)" stroke="#FCDDA6" d="M248 267L298 221H484L434 267Z"/>
+ <path fill="url(#front)" stroke="#EFB25F" d="M248 267H434V394H248Z"/>
+</g>
+<g id="fudge-top" stroke-width="12" stroke-linejoin="round">
+ <path fill="#A8682A" opacity="0.55" d="M145 254H343L392 212L400 228L352 268H150Z"/>
+ <path fill="url(#side)" stroke="#B4722F" d="M338 130L386 86V210L338 254Z"/>
+ <path fill="url(#top)" stroke="#FFE4B4" d="M150 130L198 86H386L338 130Z"/>
+ <path fill="url(#front)" stroke="#EFB25F" d="M150 130H338V254H150Z"/>
+</g>
+<g id="fudge-highlights" fill="none" stroke="#FFF0D0" stroke-width="12" stroke-linecap="round">
+ <path d="M157 130H329"/>
+ <path d="M32 267H204"/>
+ <path d="M256 267H426"/>
+</g>
+<g id="peanut-shell" transform="translate(374 368) rotate(-42)">
+ <path fill="#9A5E24" opacity="0.75" transform="translate(-2 5) scale(1.05)" d="M-95 0C-95-28-73-48-47-48C-24-48-15-36 0-36C15-36 24-48 47-48C73-48 95-28 95 0C95 28 73 48 47 48C24 48 15 36 0 36C-15 36-24 48-47 48C-73 48-95 28-95 0Z"/>
+ <path fill="url(#nut)" d="M-95 0C-95-28-73-48-47-48C-24-48-15-36 0-36C15-36 24-48 47-48C73-48 95-28 95 0C95 28 73 48 47 48C24 48 15 36 0 36C-15 36-24 48-47 48C-73 48-95 28-95 0Z"/>
+</g>
+<g id="peanut-lines" transform="translate(374 368) rotate(-42)" fill="none" stroke="#C69452" stroke-width="11.5" stroke-linecap="round">
+ <path d="M-72-23C-52-31-30-27 0-20C30-13 52-32 72-23"/>
+ <path d="M-77 1C-52-3-28 3 0 1C28-1 52 3 77 0"/>
+ <path d="M-72 25C-52 33-30 28 0 21C30 14 52 33 72 24"/>
+ <path d="M-42-22V0M42 2V23"/>
+</g>
+</svg>

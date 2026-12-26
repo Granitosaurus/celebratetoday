@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stop-color="#FA5A6C"/><stop offset="0.6" stop-color="#E0223C"/><stop offset="1" stop-color="#AC102C"/></radialGradient>
+<linearGradient id="leafA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#85CC80"/><stop offset="1" stop-color="#46904C"/></linearGradient>
+<linearGradient id="leafB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CA864"/><stop offset="1" stop-color="#2F6B3A"/></linearGradient>
+<radialGradient id="flesh" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFEDEA"/><stop offset="1" stop-color="#F9D5D3"/></radialGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C24658"/><stop offset="1" stop-color="#E58F98"/></linearGradient>
+<clipPath id="back"><ellipse cx="158" cy="262" rx="98" ry="113" transform="rotate(-8 158 262)"/><ellipse cx="354" cy="262" rx="98" ry="113" transform="rotate(8 354 262)"/></clipPath>
+</defs>
+<g id="stem"><path d="M256 300C250 240 254 170 263 114" fill="none" stroke="#8A5630" stroke-width="14" stroke-linecap="round"/></g>
+<g id="leaves">
+<path transform="translate(254 174) rotate(200)" d="M0 0C18-4 26-23 60-23C86-23 102-13 102 0C102 13 86 23 60 23C26 23 18 4 0 0Z" fill="url(#leafA)"/>
+<path transform="translate(256 158) rotate(-14)" d="M0 0C18-4 26-23 60-23C86-23 102-13 102 0C102 13 86 23 60 23C26 23 18 4 0 0Z" fill="url(#leafB)"/>
+<path transform="translate(257 138) rotate(220)" d="M0 0C18-4 26-23 60-23C86-23 102-13 102 0C102 13 86 23 60 23C26 23 18 4 0 0Z" fill="url(#leafB)"/>
+<path transform="translate(261 126) rotate(-40)" d="M0 0C18-4 26-23 60-23C86-23 102-13 102 0C102 13 86 23 60 23C26 23 18 4 0 0Z" fill="url(#leafA)"/>
+<path transform="translate(263 117) rotate(-89)" d="M0 0C18-4 26-23 60-23C86-23 102-13 102 0C102 13 86 23 60 23C26 23 18 4 0 0Z" fill="url(#leafA)"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#C4E8B4" stroke-width="6" stroke-linecap="round">
+<path transform="translate(254 174) rotate(200)" d="M16 0H76"/>
+<path transform="translate(256 158) rotate(-14)" d="M16 0H76"/>
+<path transform="translate(257 138) rotate(220)" d="M16 0H76"/>
+<path transform="translate(261 126) rotate(-40)" d="M16 0H76"/>
+<path transform="translate(263 117) rotate(-89)" d="M16 0H76"/>
+</g>
+<g id="berry-left"><ellipse cx="158" cy="262" rx="98" ry="113" transform="rotate(-8 158 262)" fill="url(#skin)"/></g>
+<g id="berry-right"><ellipse cx="354" cy="262" rx="98" ry="113" transform="rotate(8 354 262)" fill="url(#skin)"/></g>
+<g id="berry-shading"><g clip-path="url(#back)"><circle cx="256" cy="370" r="117" fill="#7E0A20"/></g></g>
+<g id="blossom-dimple"><ellipse cx="108" cy="303" rx="13" ry="12" fill="#5C0617"/></g>
+<g id="berry-highlights" fill="#F58A93">
+<ellipse cx="111" cy="207" rx="36" ry="21" transform="rotate(-40 111 207)"/>
+<ellipse cx="332" cy="190" rx="33" ry="19" transform="rotate(-30 332 190)"/>
+</g>
+<g id="half-berry-skin"><circle cx="258" cy="376" r="103" fill="#9C0E28"/><circle cx="256" cy="372" r="101" fill="#E8304A"/></g>
+<g id="half-berry-flesh"><circle cx="256" cy="372" r="76" fill="url(#flesh)"/></g>
+<g id="air-chambers" fill="url(#hole)">
+<path d="M256 362C243 355 232 334 236 321C241 302 271 302 276 321C280 334 269 355 256 362Z"/>
+<path transform="rotate(90 256 372)" d="M256 362C243 355 232 334 236 321C241 302 271 302 276 321C280 334 269 355 256 362Z"/>
+<path transform="rotate(180 256 372)" d="M256 362C243 355 232 334 236 321C241 302 271 302 276 321C280 334 269 355 256 362Z"/>
+<path transform="rotate(270 256 372)" d="M256 362C243 355 232 334 236 321C241 302 271 302 276 321C280 334 269 355 256 362Z"/>
+</g>
+<g id="seeds" fill="#6E3814">
+<ellipse cx="249" cy="325" rx="6.5" ry="10" transform="rotate(-25 249 325)"/>
+<ellipse cx="263" cy="339" rx="6.5" ry="10" transform="rotate(20 263 339)"/>
+<ellipse cx="300" cy="374" rx="10" ry="7" transform="rotate(20 300 374)"/>
+<ellipse cx="253" cy="418" rx="7" ry="10" transform="rotate(30 253 418)"/>
+<ellipse cx="218" cy="365" rx="10" ry="6.5" transform="rotate(35 218 365)"/>
+<ellipse cx="205" cy="379" rx="10" ry="6.5" transform="rotate(-20 205 379)"/>
+</g>
+</svg>

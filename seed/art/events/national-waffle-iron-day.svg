@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4E9ED"/><stop offset=".5" stop-color="#C9D0D6"/><stop offset="1" stop-color="#8E99A3"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDE3E8"/><stop offset=".4" stop-color="#C4CDD4"/><stop offset="1" stop-color="#8E99A3"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#495059"/><stop offset="1" stop-color="#30353B"/></linearGradient>
+<linearGradient id="waf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD375"/><stop offset=".6" stop-color="#F5B64A"/><stop offset="1" stop-color="#E69D36"/></linearGradient>
+<clipPath id="lc"><ellipse cx="256" cy="173" rx="160" ry="124"/></clipPath>
+</defs>
+<g id="lid-housing"><ellipse cx="256" cy="198" rx="192" ry="161" fill="url(#steel)"/></g>
+<g id="lid-handle"><rect x="180" y="18" width="152" height="42" rx="20" fill="#24282D"/><rect x="202" y="25" width="90" height="9" rx="4.5" fill="#59616A"/></g>
+<g id="lid-plate"><ellipse cx="256" cy="173" rx="160" ry="124" fill="url(#plate)"/></g>
+<g id="lid-grid" clip-path="url(#lc)" stroke="#AEB8C1" stroke-width="17" fill="none">
+<path d="M160 40V310M224 40V310M288 40V310M352 40V310M80 100H432M80 164H432M80 228H432"/>
+</g>
+<g id="hinge"><rect x="166" y="244" width="180" height="40" rx="15" fill="#8E99A3"/><path d="M214 244V272M298 244V272" stroke="#24282D" stroke-width="12"/></g>
+<g id="feet" fill="#24282D"><rect x="104" y="440" width="60" height="50" rx="15"/><rect x="348" y="440" width="60" height="50" rx="15"/></g>
+<g id="base-housing">
+<path d="M64 334V404A192 74 0 0 0 448 404V334Z" fill="url(#wall)"/>
+<ellipse cx="256" cy="334" rx="192" ry="74" fill="url(#steel)"/>
+</g>
+<g id="base-plate"><ellipse cx="256" cy="334" rx="177" ry="64" fill="url(#plate)"/></g>
+<g id="waffle">
+<path d="M106 324V338A150 52 0 0 0 406 338V324Z" fill="#C67A26"/>
+<ellipse cx="256" cy="324" rx="150" ry="52" fill="url(#waf)"/>
+</g>
+<g id="waffle-pockets" fill="#C0701F" transform="translate(256 324) scale(150 52)">
+<path d="M-.53-.66h.3v.36h-.3zM-.15-.68h.3v.38h-.3zM.23-.66h.3v.36h-.3zM-.82-.19h.21v.38h-.21zM-.49-.19h.3v.38h-.3zM-.11-.19h.3v.38h-.3zM.27-.19h.3v.38h-.3zM.65-.19h.19v.38h-.19zM-.53.3h.3v.36h-.3zM-.15.3h.3v.38h-.3zM.23.3h.3v.36h-.3z"/>
+</g>
+<g id="indicator-light"><circle cx="256" cy="444" r="18" fill="#4A525B"/><circle cx="256" cy="444" r="11" fill="#F2542D"/></g>
+</svg>

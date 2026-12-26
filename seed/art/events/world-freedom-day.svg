@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="sky" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#D6F0FD"/><stop offset="1" stop-color="#BFE6FA"/></radialGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E8EB"/><stop offset="1" stop-color="#CBCFD4"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3D6D9"/><stop offset=".35" stop-color="#E6E8EB"/><stop offset="1" stop-color="#8F949B"/></linearGradient>
+<linearGradient id="gnd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3DCD0"/><stop offset="1" stop-color="#C9C1B4"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9AEB4"/><stop offset="1" stop-color="#6E737A"/></linearGradient>
+</defs>
+<g id="sky-glow"><path fill="url(#sky)" d="M178 70 H340 V100 L366 120 V446 H148 V120 L178 100 Z"/></g>
+<g id="ground"><rect x="20" y="440" width="472" height="32" rx="12" fill="url(#gnd)"/></g>
+<g id="wall-left"><path fill="url(#face)" d="M32 100 H180 L160 160 L199 214 L174 278 L212 338 L191 392 L210 448 H32 Z"/></g>
+<g id="wall-right"><path fill="url(#face)" d="M480 100 H338 L354 154 L315 214 L340 280 L302 336 L325 394 L304 448 H480 Z"/></g>
+<g id="panel-seams" fill="#A4A9AF"><rect x="96" y="110" width="9" height="338"/><rect x="408" y="110" width="9" height="338"/></g>
+<g id="graffiti-left">
+<path fill="#F0518A" d="M50 200 C40 160 88 135 112 166 C130 190 168 172 164 208 C160 245 126 222 108 252 C88 285 36 250 50 200 Z"/>
+<path fill="#FFD033" d="M42 340 L86 288 L104 326 L162 306 L134 352 L172 384 L112 380 L84 424 L78 372 Z"/>
+<path fill="none" stroke="#3AA0EA" stroke-width="22" stroke-linecap="round" d="M52 424 C90 390 126 455 178 414"/>
+</g>
+<g id="graffiti-right">
+<path fill="#3AA0EA" d="M356 200 C368 150 420 188 440 158 C470 132 482 200 462 232 C440 270 420 232 390 256 C354 280 342 240 356 200 Z"/>
+<path fill="none" stroke="#FFD033" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M350 320 L382 286 L406 324 L438 284 L462 318"/>
+<path fill="#F0518A" d="M346 400 C340 360 390 350 410 372 C440 345 478 372 458 404 C478 436 420 446 402 420 C378 448 334 434 346 400 Z"/>
+</g>
+<g id="pipe-cap-left"><path fill="url(#cap)" d="M46 67 H180 L192 80 L178 90 L188 116 H46 C9 116 9 67 46 67 Z"/></g>
+<g id="pipe-cap-right"><path fill="url(#cap)" d="M466 67 H336 L346 82 L328 94 L334 116 H466 C503 116 503 67 466 67 Z"/></g>
+<g id="broken-edges" fill="#858A91">
+<path d="M180 116 L160 160 L199 214 L174 278 L212 338 L191 392 L210 448 L196 448 L178 392 L198 340 L160 278 L184 215 L146 160 L164 116 Z"/>
+<path d="M338 116 L354 154 L315 214 L340 280 L302 336 L325 394 L304 448 L318 448 L339 394 L317 338 L355 280 L330 216 L369 154 L353 116 Z"/>
+</g>
+<g id="rubble">
+<path fill="url(#rock)" d="M188 462 L200 414 L236 397 L264 424 L256 464 Z"/>
+<path fill="url(#rock)" d="M268 465 L276 432 L307 420 L332 446 L322 468 Z"/>
+<path fill="url(#rock)" d="M144 468 L156 438 L184 444 L192 468 Z"/>
+<path fill="url(#rock)" d="M338 468 L352 440 L374 450 L380 468 Z"/>
+<path fill="#E9EBED" d="M200 414 L236 397 L264 424 L228 430 Z M276 432 L307 420 L332 446 L300 440 Z"/>
+</g>
+</svg>

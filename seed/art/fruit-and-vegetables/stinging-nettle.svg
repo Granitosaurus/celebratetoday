@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="30" y1="-35" x2="60" y2="35"><stop offset="0" stop-color="#94DA68"/><stop offset="1" stop-color="#60BB49"/></linearGradient>
+<linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="30" y1="-35" x2="60" y2="35"><stop offset="0" stop-color="#84D05C"/><stop offset="1" stop-color="#55AF44"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="249" y1="0" x2="263" y2="0"><stop offset="0" stop-color="#9ACB68"/><stop offset="1" stop-color="#679A43"/></linearGradient>
+<path id="leaf" d="M0 0C-17-3-17-27 4-24Q10-25 18-35L16-25Q23-28 32-38L30-27Q37-29 47-36L44-26Q50-26 60-31L56-21Q63-21 73-25L68-15Q75-14 85-16L80-8Q91-6 106 0Q91 6 80 8L85 16Q75 14 68 15L73 25Q63 21 56 21L60 31Q50 26 44 26L47 36Q37 29 30 27L32 38Q23 28 16 25L18 35Q10 25 4 24C-17 27-17 3 0 0Z"/>
+<path id="shade" d="M0 0Q50 3 106 0Q91 6 80 8L85 16Q75 14 68 15L73 25Q63 21 56 21L60 31Q50 26 44 26L47 36Q37 29 30 27L32 38Q23 28 16 25L18 35Q10 25 4 24C-17 27-17 3 0 0Z"/>
+<g id="veins" fill="none" stroke="#CDEB9E" stroke-linecap="round"><path stroke-width="4.5" d="M1 0Q45 2 91 0"/><path stroke-width="3" d="M6-1Q20-8 27-22M24 0Q39-7 46-22M45 1Q58-4 64-14M6 1Q20 8 27 22M24 1Q39 8 46 22M45 1Q58 5 64 14"/></g>
+<g id="hair"><path fill="#9BBB68" stroke="#9BBB68" stroke-width="2" stroke-linejoin="round" d="M0-5.5L25 0L0 5.5Z"/><path stroke="#E6F0CF" stroke-width="3" stroke-linecap="round" d="M1 0H13"/></g>
+</defs>
+<g id="flower-strings">
+ <g id="fs" fill="none" stroke-linecap="round">
+  <path stroke="#8FA54A" stroke-width="8" d="M254 372C225 375 213 405 212 468M254 247C228 248 213 270 209 322"/>
+  <path stroke="#A3B756" stroke-width="18" stroke-dasharray="0.1 15" d="M229 378C218 394 213 420 212 468M229 252C218 265 212 285 209 322"/>
+  <path stroke="#D2E095" stroke-width="8" stroke-dasharray="0.1 15" d="M228 376C217 392 212 418 211 466M228 250C217 263 211 283 208 320"/>
+ </g>
+ <use href="#fs" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="stem"><path fill="url(#st)" d="M249 492Q248 280 252 90Q256 80 260 90Q264 280 263 492Q256 496 249 492Z"/></g>
+<g id="leaf-stalks" fill="none" stroke="#7FB352" stroke-linecap="round">
+ <path stroke-width="11" d="M256 372Q235 353 214 356M256 372Q277 353 298 356"/>
+ <path stroke-width="10" d="M256 247Q242 232 226 234M256 247Q270 232 286 234"/>
+ <path stroke-width="9" d="M256 156Q248 147 239 147M256 156Q264 147 273 147"/>
+</g>
+<g id="leaves-bottom">
+ <use href="#leaf" fill="url(#gl)" transform="matrix(-1 0 0 1 512 0) translate(297 356) rotate(19) scale(1.55 1.45)"/>
+ <use href="#leaf" fill="url(#gr)" transform="translate(297 356) rotate(19) scale(1.55 1.45)"/>
+</g>
+<g id="leaves-middle">
+ <use href="#leaf" fill="url(#gl)" transform="matrix(-1 0 0 1 512 0) translate(285 234) rotate(11) scale(1.12 1.06)"/>
+ <use href="#leaf" fill="url(#gr)" transform="translate(285 234) rotate(11) scale(1.12 1.06)"/>
+</g>
+<g id="leaves-top">
+ <use href="#leaf" fill="url(#gl)" transform="matrix(-1 0 0 1 512 0) translate(272 147) rotate(-8) scale(.66 .64)"/>
+ <use href="#leaf" fill="url(#gr)" transform="translate(272 147) rotate(-8) scale(.66 .64)"/>
+</g>
+<g id="leaf-shade" fill="#3D9A3C" opacity=".75">
+ <use href="#shade" transform="matrix(-1 0 0 1 512 0) translate(297 356) rotate(19) scale(1.55 1.45)"/>
+ <use href="#shade" transform="translate(297 356) rotate(19) scale(1.55 1.45)"/>
+ <use href="#shade" transform="matrix(-1 0 0 1 512 0) translate(285 234) rotate(11) scale(1.12 1.06)"/>
+ <use href="#shade" transform="translate(285 234) rotate(11) scale(1.12 1.06)"/>
+ <use href="#shade" transform="matrix(-1 0 0 1 512 0) translate(272 147) rotate(-8) scale(.66 .64)"/>
+ <use href="#shade" transform="translate(272 147) rotate(-8) scale(.66 .64)"/>
+</g>
+<g id="leaf-veins">
+ <use href="#veins" transform="matrix(-1 0 0 1 512 0) translate(297 356) rotate(19) scale(1.55 1.45)"/>
+ <use href="#veins" transform="translate(297 356) rotate(19) scale(1.55 1.45)"/>
+ <use href="#veins" transform="matrix(-1 0 0 1 512 0) translate(285 234) rotate(11) scale(1.12 1.06)"/>
+ <use href="#veins" transform="translate(285 234) rotate(11) scale(1.12 1.06)"/>
+ <use href="#veins" transform="matrix(-1 0 0 1 512 0) translate(272 147) rotate(-8) scale(.66 .64)"/>
+ <use href="#veins" transform="translate(272 147) rotate(-8) scale(.66 .64)"/>
+</g>
+<g id="tip-tuft">
+ <use href="#leaf" fill="#74C44F" transform="translate(259 101) rotate(-44) scale(.52 .48)"/>
+ <use href="#leaf" fill="#8CD462" transform="translate(253 101) rotate(-136) scale(.52 .48)"/>
+ <use href="#leaf" fill="#A0DF72" transform="translate(256 94) rotate(-90) scale(.68 .6)"/>
+ <path d="M256 98V42" stroke="#DCF2B4" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="stinging-hairs">
+  <use href="#hair" transform="translate(261 481) rotate(-4)"/>
+  <use href="#hair" transform="translate(261 452) rotate(-22)"/>
+  <use href="#hair" transform="translate(261 425) rotate(-8)"/>
+  <use href="#hair" transform="translate(261 398) rotate(-24)"/>
+  <use href="#hair" transform="translate(260 329) rotate(-6)"/>
+  <use href="#hair" transform="translate(260 302) rotate(-22)"/>
+  <use href="#hair" transform="translate(260 275) rotate(-8)"/>
+  <use href="#hair" transform="translate(259 209) rotate(-22)"/>
+  <use href="#hair" transform="translate(259 184) rotate(-4)"/>
+  <use href="#hair" transform="translate(258 124) rotate(-18)"/>
+  <use href="#hair" transform="translate(251 469) rotate(-166)"/>
+  <use href="#hair" transform="translate(251 440) rotate(-178)"/>
+  <use href="#hair" transform="translate(251 412) rotate(-160)"/>
+  <use href="#hair" transform="translate(252 341) rotate(-172)"/>
+  <use href="#hair" transform="translate(252 316) rotate(-158)"/>
+  <use href="#hair" transform="translate(252 289) rotate(-174)"/>
+  <use href="#hair" transform="translate(252 263) rotate(-160)"/>
+  <use href="#hair" transform="translate(253 197) rotate(-174)"/>
+  <use href="#hair" transform="translate(253 172) rotate(-160)"/>
+  <use href="#hair" transform="translate(254 115) rotate(-168)"/>
+</g>
+</svg>

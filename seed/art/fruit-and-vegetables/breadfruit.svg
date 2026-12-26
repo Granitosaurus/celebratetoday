@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gLeaf" gradientUnits="userSpaceOnUse" x1="70" y1="-240" x2="-60" y2="0"><stop offset="0" stop-color="#5DB557"/><stop offset=".5" stop-color="#368941"/><stop offset="1" stop-color="#2F7A3A"/></linearGradient>
+<linearGradient id="gStalk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE88A"/><stop offset=".55" stop-color="#C5D66B"/><stop offset="1" stop-color="#8CAA38"/></linearGradient>
+<radialGradient id="gBody" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#EDF5A4"/><stop offset=".5" stop-color="#D6E777"/><stop offset="1" stop-color="#B2CE48"/></radialGradient>
+<radialGradient id="gShade" cx=".36" cy=".32" r=".75"><stop offset=".6" stop-color="#6B8A2A" stop-opacity="0"/><stop offset="1" stop-color="#6B8A2A" stop-opacity=".5"/></radialGradient>
+<radialGradient id="gHi"><stop offset="0" stop-color="#E9F3A6" stop-opacity=".75"/><stop offset="1" stop-color="#C5D66B" stop-opacity="0"/></radialGradient>
+<linearGradient id="gRind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B8A2A"/><stop offset="1" stop-color="#4F6E1E"/></linearGradient>
+<radialGradient id="gFlesh" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FCF5D6"/><stop offset=".65" stop-color="#F6EBC1"/><stop offset="1" stop-color="#EEDDA2"/></radialGradient>
+<linearGradient id="gCore" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC58A"/><stop offset="1" stop-color="#CDAF6A"/></linearGradient>
+<clipPath id="cFruit"><path d="M245 203C318 203 369 266 369 348C369 428 314 488 245 488C176 488 121 428 121 348C121 266 172 203 245 203Z"/></clipPath>
+</defs>
+<g id="leaf" transform="translate(234 207) rotate(-52) scale(.95)">
+<path fill="url(#gLeaf)" d="M0 0C34 -6 78 -24 82 -78C64 -74 24 -62 24 -82C24 -100 86 -88 93 -152C72 -140 24 -126 24 -146C24 -166 76 -156 76 -222C58 -204 20 -186 20 -204C20 -224 36 -232 0 -282C-36 -232 -20 -224 -20 -204C-20 -186 -58 -204 -76 -222C-76 -156 -24 -166 -24 -146C-24 -126 -72 -140 -93 -152C-86 -88 -24 -100 -24 -82C-24 -62 -64 -74 -82 -78C-78 -24 -34 -6 0 0Z"/>
+<path fill="#8FD07A" opacity=".38" d="M0 0C34 -6 78 -24 82 -78C64 -74 24 -62 24 -82C24 -100 86 -88 93 -152C72 -140 24 -126 24 -146C24 -166 76 -156 76 -222C58 -204 20 -186 20 -204C20 -224 36 -232 0 -282Z"/>
+</g>
+<g id="leaf-veins" transform="translate(234 207) rotate(-52) scale(.95)">
+<path fill="#B9D37A" d="M-7 0L-5 -150Q-3 -230 0 -262Q3 -230 5 -150L7 0Z"/>
+<path fill="none" stroke="#B9D37A" stroke-width="8" stroke-linecap="round" d="M0 -22Q44 -34 66 -62M0 -22Q-44 -34 -66 -62M0 -92Q48 -106 78 -136M0 -92Q-48 -106 -78 -136M0 -158Q40 -170 63 -203M0 -158Q-40 -170 -63 -203"/>
+</g>
+<g id="stalk">
+<path fill="url(#gStalk)" d="M230 150Q245 142 260 150C259 175 261 192 270 216L220 216C229 192 231 175 230 150Z"/>
+<ellipse cx="245" cy="151" rx="15" ry="6" fill="#DDE79A"/>
+</g>
+<g id="fruit-body"><path fill="url(#gBody)" d="M245 203C318 203 369 266 369 348C369 428 314 488 245 488C176 488 121 428 121 348C121 266 172 203 245 203Z"/></g>
+<g id="fruit-shadow"><path fill="url(#gShade)" d="M245 203C318 203 369 266 369 348C369 428 314 488 245 488C176 488 121 428 121 348C121 266 172 203 245 203Z"/></g>
+<g id="fruit-tiles" clip-path="url(#cFruit)">
+<path fill="none" stroke="#6B8A2A" stroke-width="12" stroke-linejoin="round" d="
+M137 240L155 226L173 239L190 225L209 240L227 224L245 239L263 226L282 238L300 225L317 240L335 226L353 239
+M111 283L123 270L143 282L163 268L184 284L203 269L225 283L245 270L266 283L287 268L307 284L327 270L347 282L367 269L379 283
+M105 315L117 329L138 316L159 330L180 314L201 328L223 315L245 330L267 316L289 328L310 314L331 330L352 316L373 329L385 315
+M105 375L117 361L138 374L159 360L180 376L201 362L223 375L245 360L267 374L289 362L310 376L331 360L352 374L373 361L385 375
+M111 407L123 421L143 408L163 422L184 406L203 420L225 407L245 422L266 408L287 420L307 406L327 421L347 408L367 421
+M137 451L155 465L173 450L190 466L209 452L227 464L245 450L263 466L282 452L300 464L317 450L335 465
+M190 225L200 198M227 224L231 198M263 226L259 198M300 225L290 198
+M137 240L123 270M173 239L163 268M209 240L203 269M245 239V270M282 238L287 268M317 240L327 270M353 239L367 269
+M143 282L138 316M184 284L180 314M225 283L223 315M266 283L267 316M307 284L310 314M347 282L352 316
+M117 329V361M159 330V360M201 328V362M245 330V360M289 328V362M331 330V360M373 329V361
+M138 374L143 408M180 376L184 406M223 375L225 407M267 374L266 408M310 376L307 406M352 374L347 408
+M123 421L137 451M163 422L173 450M203 420L209 452M245 422V450M287 420L282 452M327 421L317 450
+M190 466L198 492M227 464L230 492M263 466L260 492M300 464L292 492"/>
+</g>
+<g id="fruit-highlight"><ellipse cx="190" cy="274" rx="58" ry="50" transform="rotate(-40 190 274)" fill="url(#gHi)"/></g>
+<g id="half-rind"><path fill="url(#gRind)" d="M396 274C450 274 488 322 488 383C488 443 447 488 396 488C345 488 304 443 304 383C304 322 342 274 396 274Z"/></g>
+<g id="half-flesh"><path fill="url(#gFlesh)" d="M396 286C443 286 476 329 476 383C476 436 440 476 396 476C352 476 316 436 316 383C316 329 349 286 396 286Z"/></g>
+<g id="half-core"><path fill="url(#gCore)" d="M396 304C408 322 419 350 419 382C419 412 409 434 396 447C383 434 373 412 373 382C373 350 384 322 396 304Z"/></g>
+</svg>

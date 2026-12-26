@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="-95" x2="0" y2="95">
+<stop offset="0" stop-color="#FFF0BF"/><stop offset=".5" stop-color="#F9E29C"/><stop offset="1" stop-color="#EFCB72"/>
+</linearGradient>
+<linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="0" y1="-18" x2="0" y2="18">
+<stop offset="0" stop-color="#B4A362"/><stop offset="1" stop-color="#8A7A46"/>
+</linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFFBE8"/><stop offset="1" stop-color="#FFF3CC" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="stem" transform="rotate(-25 256 256) translate(256 256)">
+<path d="M178,-21 C192,-19 198,-14 208,-15 L227,-18 Q234,-17 233,-9 L232,11 Q232,18 225,17 L207,14 C197,14 192,19 178,21 Z" fill="url(#wood)"/>
+<path d="M180,5 C196,3 210,5 232,6 L232,11 Q232,18 225,17 L207,14 C197,14 192,19 180,21 Z" fill="#6F6238"/>
+<ellipse cx="228" cy="0" rx="5" ry="15" fill="#6F6238"/>
+</g>
+<g id="body" transform="rotate(-25 256 256) translate(256 256)">
+<path id="outline" d="M-216,-48 C-206,-78 -186,-92 -148,-93 C-80,-95 40,-90 112,-85 C150,-81 172,-66 180,-42 C200,-38 200,-16 176,-13 C199,-11 199,11 176,13 C200,16 200,38 180,42 C172,66 150,81 112,85 C40,90 -80,95 -148,93 C-186,92 -206,78 -216,48 C-239,46 -239,23 -213,19 C-241,16 -241,-16 -213,-19 C-239,-23 -239,-46 -216,-48 Z" fill="url(#skin)"/>
+</g>
+<g id="body-shadow" transform="rotate(-25 256 256) translate(256 256)">
+<path d="M-216,48 C-206,78 -186,92 -148,93 C-80,95 40,90 112,85 C150,81 172,66 180,42 C158,58 135,62 100,65 C20,72 -80,75 -150,72 C-185,70 -206,63 -216,48 Z" fill="#E3BC62" opacity=".85"/>
+</g>
+<g id="ridges" transform="rotate(-25 256 256) translate(256 256)" fill="none" stroke="#E3BC62" stroke-width="24" stroke-linecap="round" opacity=".5">
+<path d="M-205,-50 C-165,-77 125,-76 167,-44"/>
+<path d="M-202,-20 C-165,-28 125,-27 164,-14"/>
+<path d="M-202,20 C-165,28 125,27 164,14"/>
+<path d="M-205,50 C-165,77 125,76 167,44"/>
+</g>
+<g id="stripes" transform="rotate(-25 256 256) translate(256 256)" fill="none" stroke="#3F7038" stroke-linecap="round">
+<path stroke-width="13" d="M-210,-48 C-165,-77 125,-77 173,-41"/>
+<path stroke-width="13" d="M-207,-19 C-165,-29 125,-28 170,-13"/>
+<path stroke-width="13" d="M-207,19 C-165,29 125,28 170,13"/>
+<path stroke-width="13" d="M-210,48 C-165,77 125,77 173,41"/>
+</g>
+<g id="stripe-flecks" transform="rotate(-25 256 256) translate(256 256)" fill="none" stroke="#6E9A4C" stroke-width="5" stroke-linecap="round">
+<path stroke-dasharray="1 37 7 53 2 29" d="M-200,-57 C-150,-76 110,-76 165,-50"/>
+<path stroke-dasharray="6 47 1 31 3 59" d="M-200,-21 C-150,-28 110,-27 165,-16"/>
+<path stroke-dasharray="2 29 1 43 8 51" d="M-195,22 C-150,28 110,27 165,16"/>
+<path stroke-dasharray="7 55 2 33 1 41" d="M-190,61 C-150,75 110,75 160,52"/>
+</g>
+<g id="highlight" transform="rotate(-25 256 256) translate(256 256)">
+<ellipse cx="-75" cy="-47" rx="115" ry="17" fill="url(#glow)"/>
+<ellipse cx="-95" cy="-1" rx="85" ry="13" fill="url(#glow)" opacity=".8"/>
+</g>
+</svg>

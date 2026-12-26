@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="g" cx="0.36" cy="0.32" r="0.72">
+<stop offset="0" stop-color="#FFD85A"/>
+<stop offset="0.6" stop-color="#F7BC34"/>
+<stop offset="1" stop-color="#E09C1C"/>
+</radialGradient>
+<linearGradient id="i" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5A616C"/>
+<stop offset="1" stop-color="#30343B"/>
+</linearGradient>
+</defs>
+<!-- ball diameter 164; centres (135,234) (313,234) (224,386) -->
+<g id="wall-plate" transform="matrix(1.044 0 0 1.044 2.3 -0.8)">
+<rect x="20" y="20" width="42" height="200" rx="14" fill="url(#i)"/>
+<circle cx="41" cy="42" r="8" fill="#8A919C"/>
+<circle cx="41" cy="198" r="8" fill="#8A919C"/>
+</g>
+<g id="bracket-arm" transform="matrix(1.044 0 0 1.044 2.3 -0.8)">
+<rect x="48" y="82" width="402" height="30" rx="14" fill="url(#i)"/>
+<circle cx="447" cy="97" r="20" fill="#34383F"/>
+<rect x="66" y="85" width="364" height="7" rx="3.5" fill="#6B727D"/>
+</g>
+<g id="bracket-scroll" transform="matrix(1.044 0 0 1.044 2.3 -0.8)" fill="none" stroke="#34383F" stroke-width="16" stroke-linecap="round">
+<path d="M54 34C90 34 100 82 160 86C220 90 236 42 204 32C176 25 164 56 188 62"/>
+</g>
+<g id="hangers" transform="matrix(1.044 0 0 1.044 2.3 -0.8)" stroke="#34383F" stroke-width="18" stroke-linecap="round" fill="none">
+<path d="M135 104V164M313 104V164M224 104V316"/>
+<g fill="#34383F" stroke="none">
+<rect x="112" y="141" width="46" height="20" rx="8"/>
+<rect x="290" y="141" width="46" height="20" rx="8"/>
+<rect x="201" y="293" width="46" height="20" rx="8"/>
+</g>
+</g>
+<g id="ball-left" transform="matrix(1.044 0 0 1.044 2.3 -0.8)"><circle cx="135" cy="238" r="82" fill="url(#g)"/></g>
+<g id="ball-right" transform="matrix(1.044 0 0 1.044 2.3 -0.8)"><circle cx="313" cy="238" r="82" fill="url(#g)"/></g>
+<g id="ball-bottom" transform="matrix(1.044 0 0 1.044 2.3 -0.8)"><circle cx="224" cy="390" r="82" fill="url(#g)"/></g>
+<g id="ball-shadows" transform="matrix(1.044 0 0 1.044 2.3 -0.8)" fill="#C27F14">
+<path d="M209 204C228 260 188 320 135 320C105 320 79 306 66 284C90 298 123 302 152 292C192 278 213 242 209 204Z"/>
+<path d="M387 204C406 260 366 320 313 320C283 320 257 306 244 284C270 298 301 302 330 292C370 278 391 242 387 204Z"/>
+<path d="M298 356C317 412 277 472 224 472C194 472 168 458 155 436C179 450 212 454 241 444C281 430 302 394 298 356Z"/>
+</g>
+<g id="ball-highlights" transform="matrix(1.044 0 0 1.044 2.3 -0.8)" fill="#FFF3C4">
+<ellipse cx="105" cy="206" rx="27" ry="19" transform="rotate(-40 105 206)"/>
+<ellipse cx="283" cy="206" rx="27" ry="19" transform="rotate(-40 283 206)"/>
+<ellipse cx="194" cy="358" rx="27" ry="19" transform="rotate(-40 194 358)"/>
+</g>
+</svg>

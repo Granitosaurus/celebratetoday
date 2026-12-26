@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="cov" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6BBBF5"/><stop offset="1" stop-color="#3C8FD6"/></linearGradient>
+  <linearGradient id="pl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFEF9"/><stop offset=".8" stop-color="#FFFDF5"/><stop offset="1" stop-color="#DDD8CC"/></linearGradient>
+  <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDD8CC"/><stop offset=".2" stop-color="#FFFDF5"/><stop offset="1" stop-color="#F8F4E8"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4585A"/><stop offset="1" stop-color="#DF3136"/></linearGradient>
+  <linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A68"/><stop offset=".45" stop-color="#E5383B"/><stop offset="1" stop-color="#C92B30"/></linearGradient>
+</defs>
+<g id="cover">
+  <rect x="10" y="80" width="492" height="352" rx="24" fill="url(#cov)"/>
+</g>
+<g id="left-page">
+  <path d="M28 98 Q140 86 256 104 L256 414 Q140 398 28 412 Z" fill="url(#pl)"/>
+</g>
+<g id="right-page">
+  <path d="M484 98 Q372 86 256 104 L256 414 Q372 398 484 412 Z" fill="url(#pr)"/>
+</g>
+<g id="center-fold">
+  <path d="M256 103 V415" stroke="#77736E" stroke-width="7" fill="none"/>
+</g>
+<g id="butterfly-outline" fill="none" stroke="#2B2B33" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M132 221 C110 162 48 148 45 190 C43 232 80 260 132 250 Z"/>
+  <path d="M152 221 C174 162 236 148 239 190 C241 232 204 260 152 250 Z"/>
+  <path d="M132 258 C92 254 60 285 76 316 C94 346 128 316 135 278"/>
+  <path d="M152 258 C192 254 224 285 208 316 C190 346 156 316 149 278"/>
+  <path d="M138 205 Q132 172 112 154 M146 205 Q152 172 172 154"/>
+  <rect x="132" y="205" width="20" height="104" rx="10" stroke-width="11"/>
+</g>
+<g id="color-fills">
+  <g fill="url(#red)" transform="translate(370 192) scale(.94) translate(-370 -208)">
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-90 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-150 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-30 370 208)"/>
+  </g>
+  <path d="M368 320 C350 280 310 272 280 282 C290 322 332 338 368 320 Z" fill="#6FD673"/>
+</g>
+<g id="flower-outline" fill="none" stroke="#2B2B33" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M370 232 V372"/>
+  <path d="M368 320 C350 280 310 272 280 282 C290 322 332 338 368 320 Z"/>
+  <path d="M372 326 C390 288 428 280 460 290 C450 328 408 344 372 326 Z"/>
+  <g transform="translate(370 192) scale(.94) translate(-370 -208)">
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-30 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(30 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(90 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(150 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-150 370 208)"/>
+    <ellipse cx="370" cy="153" rx="31" ry="44" transform="rotate(-90 370 208)"/>
+  </g>
+  <circle cx="370" cy="192" r="31" fill="#FFC933"/>
+</g>
+<g id="crayon-shadow">
+  <path transform="translate(382 394) rotate(29)" d="M-122 4 L-72 -16 H118 Q134 -16 134 0 V18 Q134 34 118 34 H-72 L-122 18 Z" fill="#2B2B33" opacity=".13"/>
+</g>
+<g id="crayon-body" transform="translate(378 386) rotate(29)">
+  <rect x="-76" y="-22" width="204" height="44" rx="9" fill="url(#cr)"/>
+</g>
+<g id="crayon-wrapper" transform="translate(378 386) rotate(29)">
+  <rect x="-58" y="-23" width="168" height="46" fill="url(#cr)"/>
+  <rect x="-44" y="-23" width="20" height="46" fill="#8E1B22"/>
+  <rect x="76" y="-23" width="20" height="46" fill="#8E1B22"/>
+</g>
+<g id="crayon-tip" transform="translate(378 386) rotate(29)">
+  <path d="M-75 -19 L-119 -9 Q-128 0 -119 9 L-75 19 Z" fill="url(#cr)"/>
+</g>
+</svg>

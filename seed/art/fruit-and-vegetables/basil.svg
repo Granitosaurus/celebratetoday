@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" d="M14 0C14-48 56-80 112-78C170-76 212-42 226-12Q233-3 246 0Q233 3 226 12C212 42 170 76 112 78C56 80 14 48 14 0Z"/>
+<path id="halfTop" d="M14 0C14-48 56-80 112-78C170-76 212-42 226-12Q233-3 246 0Z"/>
+<path id="halfBot" d="M14 0C14 48 56 80 112 78C170 76 212 42 226 12Q233 3 246 0Z"/>
+<g id="veins" fill="none" stroke="#2C722A" stroke-linecap="round">
+<path d="M4 0Q105 5 208 0" stroke-width="13"/>
+<path stroke-width="11" d="M52 2Q73-16 80-50M100 3Q124-15 135-51M148 2Q168-11 180-33M52 2Q73 20 80 50M100 3Q124 21 135 51M148 2Q168 15 180 33"/>
+</g>
+<linearGradient id="low" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86DB5C"/><stop offset="1" stop-color="#58BA40"/></linearGradient>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0EC78"/><stop offset="1" stop-color="#7FCF55"/></linearGradient>
+<linearGradient id="young" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6FAB6"/><stop offset="1" stop-color="#B4E572"/></linearGradient>
+<linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C0E488"/><stop offset="1" stop-color="#84B452"/></linearGradient>
+<radialGradient id="gloss"><stop offset="0" stop-color="#F6FFDC"/><stop offset=".65" stop-color="#E0F8AE"/><stop offset="1" stop-color="#C4EC88" stop-opacity=".2"/></radialGradient>
+</defs>
+<g id="stem"><path fill="url(#stemG)" d="M248 150H264L268 486Q267 494 257 494Q247 494 245 488Z"/></g>
+<g id="lower-leaf-left">
+<g transform="translate(256 372) rotate(200)"><path d="M0-8L30-5V5L0 8Z" fill="#A9D46E"/><use href="#leaf" fill="url(#low)"/><use href="#halfTop" fill="#2A7429" opacity=".3"/></g>
+</g>
+<g id="lower-leaf-right">
+<g transform="translate(256 372) rotate(-20)"><path d="M0-8L30-5V5L0 8Z" fill="#A9D46E"/><use href="#leaf" fill="url(#low)"/><use href="#halfBot" fill="#2A7429" opacity=".36"/></g>
+</g>
+<g id="lower-leaf-veins">
+<use href="#veins" transform="translate(256 372) rotate(200)"/>
+<use href="#veins" transform="translate(256 372) rotate(-20)"/>
+</g>
+<g id="lower-leaf-highlights" fill="url(#gloss)">
+<ellipse cx="125" cy="334" rx="48" ry="23" transform="rotate(24 125 334)"/>
+<ellipse cx="372" cy="306" rx="50" ry="24" transform="rotate(-20 372 306)"/>
+</g>
+<g id="upper-leaf-left">
+<g transform="translate(256 250) rotate(218) scale(.89)"><path d="M0-9L30-6V6L0 9Z" fill="#A9D46E"/><use href="#leaf" fill="url(#up)"/><use href="#halfTop" fill="#3F9B35" opacity=".3"/></g>
+</g>
+<g id="upper-leaf-right">
+<g transform="translate(256 250) rotate(-38) scale(.89)"><path d="M0-9L30-6V6L0 9Z" fill="#A9D46E"/><use href="#leaf" fill="url(#up)"/><use href="#halfBot" fill="#3F9B35" opacity=".36"/></g>
+</g>
+<g id="upper-leaf-veins">
+<use href="#veins" transform="translate(256 250) rotate(218) scale(.89)"/>
+<use href="#veins" transform="translate(256 250) rotate(-38) scale(.89)"/>
+</g>
+<g id="upper-leaf-highlights" fill="url(#gloss)">
+<ellipse cx="135" cy="158" rx="40" ry="20" transform="rotate(34 135 158)"/>
+<ellipse cx="368" cy="145" rx="42" ry="21" transform="rotate(-34 368 145)"/>
+</g>
+<g id="top-cluster" stroke="#6DB846" stroke-width="5" stroke-linejoin="round">
+<path transform="translate(254 176) rotate(204) scale(.85)" d="M0 0C14-38 66-44 106 0C66 44 14 38 0 0Z" fill="#A6DE68"/>
+<path transform="translate(258 176) rotate(-24) scale(.85)" d="M0 0C14-38 66-44 106 0C66 44 14 38 0 0Z" fill="#94D458"/>
+<path transform="translate(255 180) rotate(-108)" d="M0 0C24-50 100-58 154 0C100 52 24 46 0 0Z" fill="url(#young)"/>
+<path transform="translate(258 180) rotate(-64)" d="M0 0C20-42 82-48 128 0C82 44 20 40 0 0Z" fill="url(#young)"/>
+<path fill="none" stroke="#62A83E" stroke-width="10" stroke-linecap="round" d="M254 172Q240 112 224 72M260 172Q276 132 294 100"/>
+</g>
+</svg>

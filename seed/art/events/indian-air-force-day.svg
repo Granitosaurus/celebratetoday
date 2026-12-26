@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="-70" y1="60" x2="70" y2="180">
+    <stop offset="0" stop-color="#FF6468"/><stop offset=".5" stop-color="#EC2C3A"/><stop offset="1" stop-color="#D3202E"/>
+  </linearGradient>
+  <linearGradient id="saf" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFB45C"/><stop offset=".5" stop-color="#FF9933"/><stop offset="1" stop-color="#E97F17"/>
+  </linearGradient>
+  <linearGradient id="wht" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A9B7C5"/><stop offset=".3" stop-color="#F4F6F8"/><stop offset=".55" stop-color="#DCE3EA"/><stop offset="1" stop-color="#8395A9"/>
+  </linearGradient>
+  <linearGradient id="grn" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#5CD046"/><stop offset=".5" stop-color="#2FAE1C"/><stop offset="1" stop-color="#138808"/>
+  </linearGradient>
+  <!-- one jet: nose at 0,0, length 200, span 160 -->
+  <g id="airframe" fill="url(#red)">
+    <path d="M8 82 L78 125 Q81 127 81 131 L81 141 Q81 145 76 144 L8 136 Z"/>
+    <path d="M-8 82 L-78 125 Q-81 127 -81 131 L-81 141 Q-81 145 -76 144 L-8 136 Z"/>
+    <path d="M6 157 L35 180 Q37 182 37 185 L37 193 Q37 196 33 196 L6 191 Z"/>
+    <path d="M-6 157 L-35 180 Q-37 182 -37 185 L-37 193 Q-37 196 -33 196 L-6 191 Z"/>
+    <path d="M0 0 C6 10 13 33 13.5 60 L14 125 C14 150 10 180 8 197 Q0 202 -8 197 C-10 180 -14 150 -14 125 L-13.5 60 C-13 33 -6 10 0 0 Z"/>
+    <path d="M0 150 Q4 160 4 195 L-4 195 Q-4 160 0 150 Z" fill="#8E101C"/>
+  </g>
+  <g id="bands" fill="#FFFFFF">
+    <path d="M13 96 L72 132 L72 143.5 L48 141.5 L13 120 Z"/>
+    <path d="M-13 96 L-72 132 L-72 143.5 L-48 141.5 L-13 120 Z"/>
+    <path d="M15 165 L32 178 L32 195.5 L15 193 Z"/>
+    <path d="M-15 165 L-32 178 L-32 195.5 L-15 193 Z"/>
+  </g>
+  <g id="canopy">
+    <path d="M0 29 C7 34 9.5 48 9.5 63 L8.5 88 Q7 97 0 98 Q-7 97 -8.5 88 L-9.5 63 C-9.5 48 -7 34 0 29 Z" fill="#22364F"/>
+    <path d="M-2 40 Q-6 49 -5.5 66" fill="none" stroke="#7FA6CF" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</defs>
+
+<g id="smoke-saffron">
+  <path fill="url(#saf)" d="M94 312 L118 312 C121 340 130 352 128 370 C137 386 134 402 138 418 C147 436 142 452 144 462 C148 482 130 493 106 492 C82 493 64 482 68 462 C70 452 65 436 74 418 C78 402 75 386 84 370 C82 352 91 340 94 312 Z"/>
+</g>
+<g id="smoke-white">
+  <path fill="url(#wht)" d="M244 212 L268 212 C269 248 276 262 275 288 C283 308 279 330 285 350 C293 372 287 394 292 414 C298 436 292 452 294 464 C298 482 280 493 256 492 C232 493 214 482 218 464 C220 452 214 436 220 414 C225 394 219 372 227 350 C233 330 229 308 237 288 C236 262 243 248 244 212 Z"/>
+</g>
+<g id="smoke-green">
+  <path fill="url(#grn)" d="M394 312 L418 312 C421 340 430 352 428 370 C437 386 434 402 438 418 C447 436 442 452 444 462 C448 482 430 493 406 492 C382 493 364 482 368 462 C370 452 365 436 374 418 C378 402 375 386 384 370 C382 352 391 340 394 312 Z"/>
+</g>
+<g id="jet-left"><use xlink:href="#airframe" transform="translate(106 120)"/></g>
+<g id="jet-right"><use xlink:href="#airframe" transform="translate(406 120)"/></g>
+<g id="jet-lead"><use xlink:href="#airframe" transform="translate(256 20)"/></g>
+<g id="wing-bands">
+  <use xlink:href="#bands" transform="translate(106 120)"/>
+  <use xlink:href="#bands" transform="translate(406 120)"/>
+  <use xlink:href="#bands" transform="translate(256 20)"/>
+</g>
+<g id="canopies">
+  <use xlink:href="#canopy" transform="translate(106 120)"/>
+  <use xlink:href="#canopy" transform="translate(406 120)"/>
+  <use xlink:href="#canopy" transform="translate(256 20)"/>
+</g>
+</svg>

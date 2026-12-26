@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="red" gradientUnits="userSpaceOnUse" cx="185" cy="220" r="290">
+<stop offset="0" stop-color="#FF7A58"/><stop offset="0.55" stop-color="#EC4630"/><stop offset="1" stop-color="#C92E20"/>
+</radialGradient>
+<radialGradient id="blk" gradientUnits="userSpaceOnUse" cx="200" cy="85" r="170">
+<stop offset="0" stop-color="#43363A"/><stop offset="1" stop-color="#1E1719"/>
+</radialGradient>
+<radialGradient id="hl">
+<stop offset="0" stop-color="#FFB09A" stop-opacity="0.85"/><stop offset="1" stop-color="#DB5140" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="legs" fill="none" stroke="#8A3420" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 170 L74 154 L60 122"/><path d="M386 170 L438 154 L452 122"/>
+<path d="M98 278 L52 280 L36 310"/><path d="M414 278 L460 280 L476 310"/>
+<path d="M118 385 L76 410 L70 444"/><path d="M394 385 L436 410 L442 444"/>
+</g>
+<g id="antennae" stroke="#8A3420" stroke-width="13" fill="#8A3420" stroke-linecap="round">
+<path d="M206 58 Q180 40 160 42" fill="none"/><path d="M306 58 Q332 40 352 42" fill="none"/>
+<ellipse cx="158" cy="43" rx="14" ry="10" stroke="none"/><ellipse cx="354" cy="43" rx="14" ry="10" stroke="none"/>
+</g>
+<g id="head">
+<path d="M188 100 C186 56 216 34 256 34 C296 34 326 56 324 100 Z" fill="url(#blk)"/>
+</g>
+<g id="pronotum">
+<path d="M119 170 C119 112 154 74 196 68 C228 80 284 80 316 68 C358 74 393 112 393 170 C350 186 162 186 119 170 Z" fill="url(#blk)"/>
+</g>
+<g id="pronotum-side-patches" fill="#F25A3C">
+<path d="M122 165 C123 122 145 90 182 75 C199 90 204 112 194 132 C184 156 156 170 122 165 Z"/>
+<path d="M390 165 C389 122 367 90 330 75 C313 90 308 112 318 132 C328 156 356 170 390 165 Z"/>
+</g>
+<g id="wing-cases">
+<path d="M256 162 C310 162 358 147 378 154 C420 180 440 235 438 295 C434 400 350 488 256 492 C162 488 78 400 74 295 C72 235 92 180 134 154 C154 147 202 162 256 162 Z" fill="url(#red)"/>
+</g>
+<g id="seam-stripe" fill="#1E1719">
+<path d="M246 163 L266 163 C266 250 269 330 278 390 C287 440 290 470 284 490 Q270 493 256 493 Q242 493 228 490 C222 470 225 440 234 390 C243 330 246 250 246 163 Z"/>
+</g>
+<g id="front-patches" fill="#1E1719">
+<path id="f" d="M205 195 C187 188 158 194 137 214 C115 237 106 270 113 297 C118 312 135 312 141 298 C142 280 146 266 158 257 C168 251 180 256 194 249 C213 241 226 224 222 211 C221 202 214 197 205 195 Z"/>
+<use href="#f" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="rear-patches" fill="#1E1719">
+<path id="r" d="M167 337 C182 327 202 334 209 351 C213 364 207 373 208 388 C209 406 195 421 176 417 C163 414 160 403 148 396 C133 389 130 371 140 360 C149 350 154 346 167 337 Z"/>
+<use href="#r" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="highlight">
+<ellipse cx="126" cy="205" rx="44" ry="20" fill="url(#hl)" transform="rotate(-52 126 205)"/>
+<ellipse cx="220" cy="272" rx="20" ry="42" fill="url(#hl)" opacity="0.6" transform="rotate(18 220 272)"/>
+</g>
+<g id="fine-hairs" stroke="#E9C3B0" stroke-width="5" stroke-linecap="round" opacity="0.7">
+<path d="M104 326l-3 12M118 363l2 11M230 278l-2 12M221 318l-2 12M181 299l-3 11M145 327l-2 11M237 443l-2 11M191 445l-3 10M408 326l3 12M394 363l-2 11M282 278l2 12M291 318l2 12M331 299l3 11M367 327l2 11M275 443l2 11M321 445l3 10"/>
+</g>
+</svg>

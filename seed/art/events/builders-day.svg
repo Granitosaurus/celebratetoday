@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="br" gradientUnits="userSpaceOnUse" x1="26" y1="250" x2="486" y2="466"><stop offset="0" stop-color="#F58262"/><stop offset="1" stop-color="#E26548"/></linearGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="140" y1="70" x2="340" y2="240"><stop offset="0" stop-color="#FFDA55"/><stop offset=".5" stop-color="#FFC421"/><stop offset="1" stop-color="#F4AE08"/></linearGradient>
+<linearGradient id="rd" gradientUnits="userSpaceOnUse" x1="140" y1="46" x2="360" y2="250"><stop offset="0" stop-color="#F2B211"/><stop offset="1" stop-color="#C98500"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="-50" y1="-140" x2="40" y2="-40"><stop offset="0" stop-color="#E1E9EE"/><stop offset="1" stop-color="#9DADB9"/></linearGradient>
+<linearGradient id="wd" gradientUnits="userSpaceOnUse" x1="-4" y1="0" x2="42" y2="0"><stop offset="0" stop-color="#99602f"/><stop offset=".5" stop-color="#6e401f"/><stop offset="1" stop-color="#4a2812"/></linearGradient>
+</defs>
+<g id="wall-mortar">
+<path fill="#E3D8C8" d="M100 251H486V466H26V318H100Z"/>
+</g>
+<g id="wall-bricks" fill="url(#br)">
+<path d="M100 263h57v54h-57zM171 263h137v54H171zM322 263h152v54H322z"/>
+<path d="M38 331h53v53H38zM105 331h127v53H105zM246 331h139v53H246zM399 331h75v53h-75z"/>
+<path d="M38 398h120v55H38zM172 398h136v55H172zM322 398h152v55H322z"/>
+</g>
+<g id="brick-shading" fill="#B84934">
+<path d="M100 303h57v14h-57zM171 303h137v14H171zM322 303h152v14H322z"/>
+<path d="M38 370h53v14H38zM105 370h127v14H105zM246 370h139v14H246zM399 370h75v14h-75z"/>
+<path d="M38 439h120v14H38zM172 439h136v14H172zM322 439h152v14H322z"/>
+</g>
+<g id="hat-shell">
+<path fill="url(#sh)" d="M112 232C110 146 160 82 232 82C304 82 354 144 354 232Z"/>
+</g>
+<g id="hat-shading">
+<path fill="#E09A00" opacity=".55" d="M298 101C336 128 354 174 354 232H318C322 178 316 135 298 101Z"/>
+</g>
+<g id="hat-ridge">
+<path fill="url(#rd)" d="M135 134L138 100Q140 90 150 82C172 57 200 46 233 46C268 46 298 58 320 82Q330 90 331 100L336 136Q327 144 318 134C300 108 270 95 232 95C198 95 171 108 152 135Q143 143 135 134Z"/>
+<path fill="none" stroke="#FFDF66" stroke-width="10" stroke-linecap="round" d="M160 90C178 68 202 57 233 57C260 57 284 66 302 82"/>
+</g>
+<g id="hat-brim">
+<path fill="#E09A00" d="M100 228Q100 217 112 217L346 212C368 215 392 225 406 236Q414 250 397 251L112 251Q100 251 100 240Z"/>
+<path fill="#FFCB35" d="M102 224Q105 217 112 217L346 212C368 215 392 225 406 236L346 230L102 233Z"/>
+</g>
+<g id="hat-highlight">
+<path fill="none" stroke="#FFF0AE" stroke-width="19" stroke-linecap="round" d="M140 188C143 153 156 128 175 112"/>
+</g>
+<g id="trowel-blade" transform="translate(312 464) rotate(30)">
+<path fill="#667783" d="M0 2L51-108Q55-120 44-127L17-153H-17L-44-127Q-55-120-51-108Z"/>
+<path fill="url(#st)" d="M0-10L42-111Q45-117 39-121L14-145H-14L-39-121Q-45-117-42-111Z"/>
+</g>
+<g id="trowel-neck" transform="translate(312 464) rotate(30)">
+<path fill="none" stroke="#61717d" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" d="M0-122V-164L18-178V-198"/>
+</g>
+<g id="trowel-handle" transform="translate(312 464) rotate(30)">
+<rect x="-4" y="-292" width="44" height="100" rx="20" fill="url(#wd)"/>
+<rect x="1" y="-202" width="34" height="17" rx="5" fill="#C5D0D8"/>
+<path stroke="#C08750" stroke-width="9" stroke-linecap="round" d="M8-270V-216"/>
+</g>
+</svg>

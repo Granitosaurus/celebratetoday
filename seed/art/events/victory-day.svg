@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#D0AC7C"/><stop offset="1" stop-color="#B48F63"/></linearGradient>
+<linearGradient id="tower" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE6BC"/><stop offset="1" stop-color="#E3C394"/></linearGradient>
+<linearGradient id="body" x1="0.3" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#E8EFF5"/><stop offset="1" stop-color="#98B0C8"/></linearGradient>
+<linearGradient id="near" x1="0" y1="0" x2="1" y2="0.8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.5" stop-color="#E6EEF5"/><stop offset="1" stop-color="#A6BBD0"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3D4E4"/><stop offset="1" stop-color="#849FBB"/></linearGradient>
+</defs>
+<g id="wall-left">
+<path fill="url(#wall)" d="M20 416L164 386V492H20Z"/>
+<path fill="url(#wall)" d="M20 388L48 382V414L20 420ZM70 377L98 372V403L70 409ZM120 367L148 361V393L120 399Z"/>
+<path fill="#F0D6A8" d="M20 416L164 386V400L20 430Z"/>
+</g>
+<g id="wall-right">
+<path fill="url(#wall)" d="M492 416L348 386V492H492Z"/>
+<path fill="url(#wall)" d="M492 388L464 382V414L492 420ZM442 377L414 372V403L442 409ZM392 367L364 361V393L392 399Z"/>
+<path fill="#F0D6A8" d="M492 416L348 386V400L492 430Z"/>
+</g>
+<g id="tower-body">
+<path fill="url(#tower)" d="M157 312H355L360 492H152Z"/>
+<path fill="#9A7854" d="M153 470H359L360 492H152Z"/>
+</g>
+<g id="tower-ledge">
+<rect x="150" y="308" width="212" height="22" rx="4" fill="#9A7854"/>
+</g>
+<g id="tower-battlements">
+<path fill="url(#tower)" d="M156 276H190V310H156ZM210 276H244V310H210ZM268 276H302V310H268ZM322 276H356V310H322Z"/>
+</g>
+<g id="tower-windows" fill="#4A3A2E">
+<path d="M177 418V372a19 19 0 0 1 38 0V418ZM237 418V372a19 19 0 0 1 38 0V418ZM297 418V372a19 19 0 0 1 38 0V418Z"/>
+</g>
+<g id="dove-far-wing">
+<path fill="url(#far)" d="M205 200C170 160 140 95 150 22C172 40 185 46 196 50C196 62 202 70 214 74C213 87 220 96 234 101C232 114 240 124 254 132C262 155 262 185 250 205Z"/>
+</g>
+<g id="dove-tail">
+<path fill="url(#far)" d="M290 204C322 200 350 182 381 166Q395 182 378 193Q399 207 380 218Q391 238 367 240C345 238 318 240 288 235Z"/>
+<path stroke="#E8EFF5" stroke-width="7" stroke-linecap="round" fill="none" d="M320 214L371 189M322 221L373 217"/>
+</g>
+<g id="dove-body">
+<path fill="url(#body)" d="M142 183C145 160 163 148 184 151C206 154 216 174 235 185C264 195 292 199 320 208Q330 222 316 232C288 252 252 260 216 252C180 243 162 222 154 205C145 199 141 192 142 183Z"/>
+</g>
+<g id="dove-near-wing">
+<path fill="#849FBB" d="M213 214C212 150 260 60 364 20C368 46 362 62 350 72C360 82 354 101 336 108C343 121 334 137 315 142C318 157 309 170 292 174C294 196 282 218 256 228C238 234 218 228 213 214Z" transform="translate(5 4)"/>
+<path fill="url(#near)" d="M213 214C212 150 260 60 364 20C368 46 362 62 350 72C360 82 354 101 336 108C343 121 334 137 315 142C318 157 309 170 292 174C294 196 282 218 256 228C238 234 218 228 213 214Z"/>
+<path fill="none" stroke="#A9BDD1" stroke-width="7" stroke-linecap="round" d="M346 73Q316 90 291 122M330 108Q305 122 281 153M309 141Q288 154 268 182"/>
+</g>
+<g id="olive-sprig">
+<path fill="none" stroke="#6FA63F" stroke-width="12" stroke-linecap="round" d="M144 188Q108 196 74 226"/>
+<g fill="#6FA63F">
+<path d="M122 192Q112 160 82 158Q88 192 122 192Z"/>
+<path d="M95 209Q73 185 44 193Q62 222 95 209Z"/>
+<path d="M78 223Q52 218 34 244Q66 252 78 223Z"/>
+<path d="M118 196Q128 228 108 251Q92 219 118 196Z"/>
+<path d="M92 214Q93 244 69 262Q62 228 92 214Z"/>
+</g>
+</g>
+<g id="dove-beak">
+<path fill="#E8963A" d="M148 172Q132 174 118 191Q135 193 150 190Z"/>
+</g>
+<g id="dove-eye">
+<circle cx="169" cy="174" r="8" fill="#25272D"/>
+<circle cx="166.5" cy="171.500" r="2.5" fill="#FFFFFF"/>
+</g>
+</svg>

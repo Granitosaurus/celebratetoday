@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="pop" cx="0.4" cy="0.35" r="0.66">
+    <stop offset="0" stop-color="#FFF8D2"/><stop offset="0.55" stop-color="#FFE695"/><stop offset="0.82" stop-color="#FFD86E"/><stop offset="1" stop-color="#D4962A"/>
+  </radialGradient>
+  <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="180" y1="40" x2="330" y2="220">
+    <stop offset="0" stop-color="#D2F58A"/><stop offset="0.55" stop-color="#ADE060"/><stop offset="1" stop-color="#86C248"/>
+  </linearGradient>
+  <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="124" y1="240" x2="388" y2="490">
+    <stop offset="0" stop-color="#E23440"/><stop offset="0.5" stop-color="#C8202F"/><stop offset="1" stop-color="#9C1523"/>
+  </linearGradient>
+  <linearGradient id="white" gradientUnits="userSpaceOnUse" x1="124" y1="0" x2="388" y2="0">
+    <stop offset="0" stop-color="#FFF9EF"/><stop offset="0.55" stop-color="#FFF4E3"/><stop offset="1" stop-color="#DCC7AA"/>
+  </linearGradient>
+  <!-- popcorn pieces: one rounded, lobed kernel each -->
+  <g id="k" fill="url(#pop)">
+    <circle cx="-14" cy="6" r="17"/><circle cx="15" cy="8" r="16"/><circle cx="-7" cy="-12" r="16"/><circle cx="12" cy="-10" r="17"/><circle cx="1" cy="9" r="15"/>
+  </g>
+</defs>
+
+<g id="popcorn-back">
+  <use xlink:href="#k" x="156" y="223"/>
+  <use xlink:href="#k" x="356" y="223"/>
+  <use xlink:href="#k" x="190" y="203"/>
+  <use xlink:href="#k" x="322" y="202"/>
+  <use xlink:href="#k" x="228" y="214"/>
+  <use xlink:href="#k" x="284" y="214"/>
+</g>
+
+<g id="wrist">
+  <path fill="url(#skin)" d="M224 250 C226 220 226 190 219 158 L293 158 C286 190 286 220 289 250 Z"/>
+</g>
+
+<g id="palm">
+  <path fill="url(#skin)" d="M210 112 C226 96 288 96 305 118 C310 140 302 165 290 180 C270 190 240 190 223 180 C208 165 204 135 210 112 Z"/>
+</g>
+
+<g id="thumb" fill="none" stroke="url(#skin)" stroke-linecap="round" stroke-linejoin="round">
+  <path stroke-width="30" d="M230 168 C202 164 180 148 179 114"/>
+</g>
+
+<g id="fingers" fill="none" stroke="url(#skin)" stroke-linecap="round">
+  <path stroke-width="27" d="M224 122 C213 100 202 88 204 66"/>
+  <path stroke-width="28" d="M247 118 C244 92 240 74 246 52"/>
+  <path stroke-width="28" d="M271 118 C277 94 288 80 286 58"/>
+  <path stroke-width="25" d="M292 130 C304 108 322 104 324 82"/>
+  <!-- knuckle shading -->
+  <g stroke="#34552B" stroke-width="7" opacity="0.45">
+    <path d="M200 87 Q209 90 217 84"/><path d="M234 82 Q243 86 253 82"/><path d="M274 83 Q283 89 293 85"/><path d="M307 102 Q313 111 323 110"/>
+  </g>
+</g>
+
+<g id="claws" fill="#2B2233">
+  <path d="M165 118 C160 98 165 83 182 74 C179 87 190 100 193 116 C185 108 174 109 165 118 Z"/>
+  <path d="M192 68 C190 47 197 32 214 26 C208 40 217 53 216 69 C209 63 200 62 192 68 Z"/>
+  <path d="M233 52 C233 33 243 20 262 17 C253 29 260 41 259 55 C252 49 241 47 233 52 Z"/>
+  <path d="M273 55 C278 36 290 27 309 29 C297 37 300 50 298 63 C292 56 283 53 273 55 Z"/>
+  <path d="M313 77 C320 61 332 55 348 59 C337 66 339 76 336 88 C331 81 322 77 313 77 Z"/>
+</g>
+
+<g id="stitches" fill="none" stroke="#34552B" stroke-linecap="round">
+  <path stroke-width="10" d="M222 171 Q256 158 292 150"/>
+  <g stroke-width="11">
+    <path d="M229 153 L241 183"/><path d="M251 146 L263 176"/><path d="M273 141 L285 171"/>
+  </g>
+</g>
+
+<g id="popcorn-front">
+  <use xlink:href="#k" x="148" y="244"/>
+  <use xlink:href="#k" x="364" y="244"/>
+  <use xlink:href="#k" x="186" y="232"/>
+  <use xlink:href="#k" x="326" y="232"/>
+  <use xlink:href="#k" x="226" y="232"/>
+  <use xlink:href="#k" x="288" y="234"/>
+  <use xlink:href="#k" x="257" y="242"/>
+</g>
+
+<g id="bucket-body">
+  <path fill="url(#white)" d="M124 256 L388 256 L349 478 Q347 492 330 492 L182 492 Q165 492 163 478 Z"/>
+</g>
+
+<g id="bucket-stripes" fill="url(#red)">
+  <path d="M124 256 L161.7 256 L190.3 492 L182 492 Q165 492 163 478 Z"/>
+  <path d="M199.4 256 L237.1 256 L242.9 492 L216.6 492 Z"/>
+  <path d="M274.9 256 L312.6 256 L295.4 492 L269.1 492 Z"/>
+  <path d="M350.3 256 L388 256 L349 478 Q347 492 330 492 L321.7 492 Z"/>
+</g>
+
+<g id="bucket-rim">
+  <rect x="116" y="251" width="280" height="28" rx="14" fill="url(#red)"/>
+  <path d="M132 259 L300 259" stroke="#F4727A" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+</svg>

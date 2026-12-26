@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leafL" gradientUnits="userSpaceOnUse" x1="60" y1="180" x2="220" y2="400"><stop offset="0" stop-color="#8FDD6C"/><stop offset="1" stop-color="#4FAE48"/></linearGradient>
+<linearGradient id="leafR" gradientUnits="userSpaceOnUse" x1="300" y1="200" x2="450" y2="380"><stop offset="0" stop-color="#76CC5B"/><stop offset="1" stop-color="#439E42"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6E98C"/><stop offset="1" stop-color="#96C862"/></linearGradient>
+<radialGradient id="petal" gradientUnits="userSpaceOnUse" cx="-8" cy="-10" r="46"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCE8E1"/></radialGradient>
+<linearGradient id="bulbg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FBF5E4"/><stop offset=".45" stop-color="#F3EBD6"/><stop offset="1" stop-color="#C9B380"/></linearGradient>
+<path id="p" d="M0,0 C-8,-7 -12,-22 0,-42 C12,-22 8,-7 0,0Z"/>
+<g id="star"><use href="#p"/><use href="#p" transform="rotate(60)"/><use href="#p" transform="rotate(120)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(240)"/><use href="#p" transform="rotate(300)"/></g>
+<g id="flower"><g transform="scale(.8)"><use href="#star" fill="#9DBCAF" stroke="#9DBCAF" stroke-width="8" stroke-linejoin="round"/><use href="#star" fill="url(#petal)"/></g></g>
+<g id="eye"><circle r="8" fill="#A9C25D"/><circle cx="-2" cy="-2" r="3.5" fill="#D3E490"/></g>
+</defs>
+<g id="roots" fill="none" stroke="#B29660" stroke-width="10" stroke-linecap="round">
+<path d="M249,468 Q238,482 220,485"/><path d="M256,470 Q259,480 255,490"/><path d="M263,468 Q275,481 293,483"/>
+</g>
+<g id="bulb"><path d="M248,400 C248,416 237,428 238,448 C239,464 247,474 256,474 C265,474 274,464 275,448 C276,428 264,416 264,400 Z" fill="url(#bulbg)" stroke="#B29660" stroke-width="5"/></g>
+<g id="leaf-left">
+<path d="M254,420 C248,400 240,386 230,378 C150,372 40,232 22,166 C110,170 250,262 230,378 C246,388 258,402 262,420 Z" fill="url(#leafL)"/>
+</g>
+<g id="leaf-right">
+<path d="M258,420 C264,400 272,386 282,378 C362,372 472,232 490,166 C402,170 262,262 282,378 C266,388 254,402 250,420 Z" fill="url(#leafR)"/>
+</g>
+<g id="leaf-veins" fill="#2A6B34">
+<path d="M252,416 C242,390 226,370 208,348 C160,286 96,222 36,177 C108,218 172,280 220,340 C244,370 258,394 262,416 Z"/>
+<path d="M260,416 C270,390 286,370 304,348 C352,286 416,222 476,177 C404,218 340,280 292,340 C268,370 254,394 250,416 Z"/>
+</g>
+<g id="flower-stalk"><path d="M250,416 C247,340 250,270 250,196 L262,196 C264,270 260,340 262,416 Z" fill="url(#stem)"/></g>
+<g id="flower-stalklets" fill="none" stroke="#96C862" stroke-width="10" stroke-linecap="round">
+<path d="M256,200 Q252,130 256,50"/>
+<path d="M256,200 Q225,140 201,72"/>
+<path d="M256,200 Q287,140 311,71"/>
+<path d="M256,200 Q225,170 195,135"/>
+<path d="M256,200 Q287,170 317,134"/>
+<path d="M256,200 Q238,160 230,109"/>
+<path d="M256,200 Q275,160 283,107"/>
+<circle cx="256" cy="200" r="5" fill="#96C862"/>
+</g>
+<g id="flowers-back">
+<use href="#flower" transform="translate(256 50)"/>
+<use href="#flower" transform="translate(201 72) rotate(-18)"/>
+<use href="#flower" transform="translate(311 71) rotate(16)"/>
+</g>
+<g id="flowers-front">
+<use href="#flower" transform="translate(195 135) rotate(-10)"/>
+<use href="#flower" transform="translate(317 134) rotate(12)"/>
+<use href="#flower" transform="translate(230 109) rotate(28)"/>
+<use href="#flower" transform="translate(283 107) rotate(-26)"/>
+</g>
+<g id="flower-centres">
+<use href="#eye" x="256" y="50"/><use href="#eye" x="201" y="72"/><use href="#eye" x="311" y="71"/><use href="#eye" x="195" y="135"/><use href="#eye" x="317" y="134"/><use href="#eye" x="230" y="109"/><use href="#eye" x="283" y="107"/>
+</g>
+</svg>

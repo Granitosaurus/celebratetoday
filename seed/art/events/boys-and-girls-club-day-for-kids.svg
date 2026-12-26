@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE7B6"/><stop offset="1" stop-color="#E3BC76"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78BBF7"/><stop offset="1" stop-color="#3F84CE"/></linearGradient>
+<radialGradient id="g" cx=".5" cy=".65" r=".7"><stop offset="0" stop-color="#FFF3B5"/><stop offset="1" stop-color="#FFD155"/></radialGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FD6C4"/><stop offset="1" stop-color="#27998B"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFC874"/><stop offset=".65" stop-color="#FFA23E"/><stop offset="1" stop-color="#EE8420"/></radialGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC5F59"/><stop offset="1" stop-color="#C0353D"/></linearGradient>
+</defs>
+<g id="ground-shadow" fill="#8A7450" opacity=".2"><ellipse cx="256" cy="459" rx="232" ry="10"/></g>
+<g id="wall"><rect x="61" y="180" width="390" height="260" rx="8" fill="url(#w)"/></g>
+<g id="roof">
+<path d="M242 56Q256 46 270 56L486 172Q497 179 493 188Q490 196 478 196H34Q22 196 19 188Q15 179 26 172Z" fill="url(#r)"/>
+</g>
+<g id="windows">
+<g fill="#A8733F"><rect x="70" y="216" width="70" height="72" rx="10"/><rect x="372" y="216" width="70" height="72" rx="10"/></g>
+<g fill="#BFE6F7"><rect x="82" y="228" width="46" height="48" rx="3"/><rect x="384" y="228" width="46" height="48" rx="3"/></g>
+</g>
+<g id="doorway-glow">
+<path d="M180 440V265Q180 253 192 253H320Q332 253 332 265V440Z" fill="#A8733F"/>
+<rect x="194" y="267" width="124" height="173" fill="url(#g)"/>
+</g>
+<g id="door-left"><path d="M194 267L148 251Q142 250 142 257V450Q142 457 148 455L194 440Z" fill="url(#d)"/><circle cx="180" cy="357" r="7" fill="#FFE08A"/></g>
+<g id="door-right"><path d="M318 267L364 251Q370 250 370 257V450Q370 457 364 455L318 440Z" fill="url(#d)"/><circle cx="332" cy="357" r="7" fill="#FFE08A"/></g>
+<g id="basketball"><circle cx="94" cy="394" r="68" fill="url(#b)"/></g>
+<g id="ball-seams" fill="none" stroke="#4A2C1A" stroke-width="9" stroke-linecap="round">
+<path d="M94 329V459M29 394H159"/>
+<path d="M48 347C83 368 83 420 48 441M140 347C105 368 105 420 140 441"/>
+</g>
+<g id="book-bottom">
+<rect x="349" y="425" width="140" height="37" rx="7" fill="url(#k)"/>
+<path d="M481 434H373Q366 443.5 373 453H481Z" fill="#F4EFE2"/>
+</g>
+<g id="book-top">
+<rect x="355" y="388" width="126" height="37" rx="7" fill="#E4524F"/>
+<path d="M473 397H379Q372 406.5 379 416H473Z" fill="#FFF8E8"/>
+<rect x="355" y="421" width="126" height="5" fill="#8F222B"/>
+</g>
+</svg>

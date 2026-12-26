@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#e6dac2"/><stop offset="1" stop-color="#c2b49c"/></linearGradient>
+<linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#655c4f"/><stop offset="1" stop-color="#85796a"/></linearGradient>
+<linearGradient id="scute" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#cdbda4"/><stop offset="1" stop-color="#a0907a"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddcfb8"/><stop offset="1" stop-color="#bcad96"/></linearGradient>
+<radialGradient id="shine"><stop offset="0" stop-color="#fbf0d4" stop-opacity=".9"/><stop offset="1" stop-color="#fbf0d4" stop-opacity="0"/></radialGradient>
+<clipPath id="dome"><path d="M180 264C188 180 246 110 334 110C426 110 488 196 488 298C488 318 470 328 440 333C380 345 286 345 234 334C214 329 205 300 180 264Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="far-legs" fill="url(#far)">
+<path d="M252 310L308 310C304 350 300 390 304 424Q304 434 292 434L254 434Q240 434 244 420C250 390 254 350 252 310Z"/>
+<path d="M356 310L414 310C408 350 404 390 408 424Q408 434 396 434L358 434Q344 434 348 420C354 390 356 350 356 310Z"/>
+</g>
+<g id="tail"><path d="M462 300C480 306 492 324 492 346C478 344 464 336 452 324Z" fill="#a89b86"/></g>
+<g id="neck">
+<path d="M82 135C108 132 126 150 140 180C156 214 172 240 214 250L250 320L206 330C158 312 132 260 112 215C103 194 94 184 80 178Z" fill="url(#skin)"/>
+<path d="M118 196Q132 196 142 188M133 231Q149 231 162 222" fill="none" stroke="#8a7f6d" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="head"><path d="M28 154C28 132 48 119 74 119C100 119 116 134 116 154C116 176 100 187 80 185C62 184 46 181 36 176C30 171 28 164 28 154Z" fill="url(#skin)"/></g>
+<g id="eye"><circle cx="64" cy="142" r="11" fill="#1c1a18"/><circle cx="60.5" cy="138.5" r="3.5" fill="#fbf6ea"/></g>
+<g id="beak"><path d="M29 159Q36 167 46 164L74 165" fill="none" stroke="#4a443b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="near-legs" fill="url(#skin)">
+<path d="M204 292C232 286 264 292 274 310C266 350 264 396 272 432Q274 448 256 448L204 448Q188 448 192 430C200 396 200 340 204 292Z"/>
+<path d="M398 296C424 286 462 294 470 312C460 348 456 394 466 432Q470 448 452 448L400 448Q384 448 388 430C396 394 390 340 398 296Z"/>
+<path d="M214 365q22 10 44 0M213 392q22 10 45 0M405 365q21 10 42 0M406 392q21 10 43 0" fill="none" stroke="#8a7f6d" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="claws" fill="#f4ead2" stroke="#5c5448" stroke-width="3">
+<path d="M194 432q-12 6-10 18q14 2 20-9zM213 437q-7 8-3 17q13-2 14-14zM236 438q-4 9 2 17q11-5 9-16z"/>
+<path d="M390 432q-12 6-10 18q14 2 20-9zM409 437q-7 8-3 17q13-2 14-14zM432 438q-4 9 2 17q11-5 9-16z"/>
+</g>
+<g id="shell-base"><path d="M180 264C188 180 246 110 334 110C426 110 488 196 488 298C488 318 470 328 440 333C380 345 286 345 234 334C214 329 205 300 180 264Z" fill="#4a4339"/></g>
+<g id="shell-scutes" clip-path="url(#dome)" fill="url(#scute)" stroke="#4a4339" stroke-width="12" stroke-linejoin="round">
+<path d="M160 100L250 100L256 196L170 244Z"/>
+<path d="M250 100L322 100L326 184L256 196Z"/>
+<path d="M322 100L396 100L396 190L326 184Z"/>
+<path d="M396 100L500 100L500 250L456 226L396 190Z"/>
+<path d="M170 244L220 208L256 196L272 244L256 310L200 300Z"/>
+<path d="M256 196L326 184L346 232L336 312L256 310L272 244Z"/>
+<path d="M326 184L396 190L422 238L412 307L336 312L346 232Z"/>
+<path d="M396 190L456 226L500 250L500 294L412 307L422 238Z"/>
+</g>
+<g id="shell-rim" clip-path="url(#dome)" fill="url(#rim)" stroke="#4a4339" stroke-width="9" stroke-linejoin="round">
+<path d="M170 252L208 292L200 345L160 300Z"/>
+<path d="M208 292L248 307L244 350L200 345Z"/>
+<path d="M248 307L292 312L292 350L244 350Z"/>
+<path d="M292 312L338 312L340 350L292 350Z"/>
+<path d="M338 312L384 309L390 350L340 350Z"/>
+<path d="M384 309L428 305L438 350L390 350Z"/>
+<path d="M428 305L464 299L482 345L438 350Z"/>
+<path d="M464 299L500 290L500 345L482 345Z"/>
+</g>
+<g id="nuchal-scute"><path d="M183 251L168 270Q175 282 192 280Z" fill="#f0dfbb" stroke="#4a4339" stroke-width="5" stroke-linejoin="round"/></g>
+<g id="shell-highlight" clip-path="url(#dome)"><ellipse cx="274" cy="162" rx="84" ry="54" fill="url(#shine)" transform="rotate(-28 274 162)"/></g>
+</svg>

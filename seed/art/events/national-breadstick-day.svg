@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="bread" gradientUnits="userSpaceOnUse" x1="-54" y1="0" x2="54" y2="0">
+    <stop offset="0" stop-color="#FBE3AE"/><stop offset=".25" stop-color="#FFD57A"/><stop offset=".55" stop-color="#FFC052"/><stop offset=".85" stop-color="#F5AE45"/><stop offset="1" stop-color="#FACB7C"/>
+  </linearGradient>
+  <linearGradient id="brown" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="54" y2="0">
+    <stop offset="0" stop-color="#D88A30" stop-opacity="0"/><stop offset="1" stop-color="#C87828" stop-opacity=".85"/>
+  </linearGradient>
+  <linearGradient id="bowl" x1="0" y1="0" x2="1" y2=".5">
+    <stop offset="0" stop-color="#F4F1EA"/><stop offset=".5" stop-color="#E8E5DF"/><stop offset="1" stop-color="#BBB6B8"/>
+  </linearGradient>
+  <radialGradient id="sauce" cx=".35" cy=".35" r=".75">
+    <stop offset="0" stop-color="#FF6444"/><stop offset=".6" stop-color="#EA3C24"/><stop offset="1" stop-color="#C82A18"/>
+  </radialGradient>
+  <clipPath id="behind"><path d="M0 0H512V350H436A180 45 0 0 0 76 350H0Z"/></clipPath>
+  <clipPath id="notcenter"><path clip-rule="evenodd" d="M0 0H512V512H0Z M202 78A54 54 0 0 1 310 78V420A54 54 0 0 1 202 420Z"/></clipPath>
+</defs>
+<g id="bowl-back-rim">
+  <ellipse cx="256" cy="350" rx="180" ry="46" fill="#BDB6B2"/>
+</g>
+<g id="marinara">
+  <ellipse cx="256" cy="353" rx="162" ry="39" fill="url(#sauce)"/>
+</g>
+<g id="breadstick-left" clip-path="url(#behind)">
+  <rect transform="translate(87 124) rotate(-25)" x="-54" y="-54" width="108" height="446" rx="54" fill="url(#bread)"/>
+</g>
+<g id="breadstick-right" clip-path="url(#behind)">
+  <rect transform="translate(425 124) rotate(25)" x="-54" y="-54" width="108" height="446" rx="54" fill="url(#bread)"/>
+</g>
+<g id="breadstick-center" clip-path="url(#behind)">
+  <rect transform="translate(256 78)" x="-54" y="-54" width="108" height="450" rx="54" fill="url(#bread)"/>
+</g>
+<g id="browned-shading" clip-path="url(#behind)">
+  <g clip-path="url(#notcenter)">
+    <rect transform="translate(87 124) rotate(-25)" x="-54" y="-54" width="108" height="446" rx="54" fill="url(#brown)"/>
+  </g>
+  <rect transform="translate(425 124) rotate(25)" x="-54" y="-54" width="108" height="446" rx="54" fill="url(#brown)"/>
+  <rect transform="translate(256 78)" x="-54" y="-54" width="108" height="450" rx="54" fill="url(#brown)"/>
+</g>
+<g id="butter-shine" fill="none" stroke="#FFF0C2" stroke-width="22" stroke-linecap="round">
+  <path transform="translate(87 124) rotate(-25)" d="M-24 120C-28 70 -30 30 -24 -2Q-18 -26 2 -31"/>
+  <path transform="translate(425 124) rotate(25)" d="M-24 120C-28 70 -30 30 -24 -2Q-18 -26 2 -31"/>
+  <path transform="translate(256 78)" d="M-24 180C-28 110 -30 40 -24 -2Q-18 -26 2 -31"/>
+</g>
+<g id="parsley-flecks" fill="#3F7A2E">
+  <g transform="translate(87 124) rotate(-25)">
+    <ellipse cx="12" cy="-12" rx="12" ry="8" transform="rotate(30 12 -12)"/>
+    <ellipse cx="4" cy="42" rx="9" ry="12" transform="rotate(35 4 42)"/>
+    <ellipse cx="27" cy="76" rx="11" ry="7" transform="rotate(-20 27 76)"/>
+    <ellipse cx="-4" cy="122" rx="12" ry="8" transform="rotate(-40 -4 122)"/>
+    <ellipse cx="14" cy="166" rx="8" ry="11" transform="rotate(20 14 166)"/>
+  </g>
+  <g transform="translate(425 124) rotate(25)">
+    <ellipse cx="-2" cy="-20" rx="9" ry="12" transform="rotate(-30 -2 -20)"/>
+    <ellipse cx="23" cy="22" rx="11" ry="7" transform="rotate(40 23 22)"/>
+    <ellipse cx="-1" cy="70" rx="12" ry="8" transform="rotate(-25 -1 70)"/>
+    <ellipse cx="17" cy="122" rx="8" ry="11" transform="rotate(45 17 122)"/>
+    <ellipse cx="-14" cy="162" rx="11" ry="7" transform="rotate(15 -14 162)"/>
+  </g>
+  <g transform="translate(256 78)">
+    <ellipse cx="15" cy="-14" rx="12" ry="8" transform="rotate(-35 15 -14)"/>
+    <ellipse cx="-1" cy="40" rx="9" ry="12" transform="rotate(40 -1 40)"/>
+    <ellipse cx="24" cy="86" rx="11" ry="7" transform="rotate(25 24 86)"/>
+    <ellipse cx="-3" cy="140" rx="12" ry="8" transform="rotate(-30 -3 140)"/>
+    <ellipse cx="17" cy="192" rx="8" ry="11" transform="rotate(-40 17 192)"/>
+  </g>
+</g>
+<g id="bowl-front">
+  <path d="M76 350A180 45 0 0 0 436 350C436 440 372 490 256 490S76 440 76 350Z" fill="url(#bowl)"/>
+  <path d="M84 352A172 43 0 0 0 428 352" fill="none" stroke="#F4F1EA" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="bowl-highlight">
+  <path d="M110 411Q127 448 172 465" fill="none" stroke="#FFFDF8" stroke-width="18" stroke-linecap="round"/>
+</g>
+</svg>

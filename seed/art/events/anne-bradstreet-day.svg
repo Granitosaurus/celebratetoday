@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bc7444"/><stop offset="1" stop-color="#864524"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b86f40"/><stop offset="1" stop-color="#7A4326"/></linearGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e9c6"/><stop offset="1" stop-color="#e4cf9d"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7b94c"/><stop offset="1" stop-color="#a67622"/></linearGradient>
+<linearGradient id="pw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dce8f0"/><stop offset="0.45" stop-color="#a9bdcb"/><stop offset="1" stop-color="#718390"/></linearGradient>
+<linearGradient id="qv" gradientUnits="userSpaceOnUse" x1="-36" y1="0" x2="36" y2="0"><stop offset="0" stop-color="#F7F3E8"/><stop offset="0.5" stop-color="#e9e8e2"/><stop offset="1" stop-color="#b4bac6"/></linearGradient>
+</defs>
+<g id="shadow"></g>
+<g id="back-cover"><path d="M122 474H406Q416 474 416 482Q416 490 406 490H122Z" fill="#6c381e"/></g>
+<g id="page-block">
+<path d="M130 398H404Q397 437 404 476H130Z" fill="url(#pg)"/>
+<path d="M130 398H403L402 408H130Z" fill="#b99d6c"/>
+</g>
+<g id="page-lines" stroke="#c3a875" stroke-width="5" fill="none" stroke-linecap="round"><path d="M144 426H396M144 448H396"/></g>
+<g id="front-cover">
+<path d="M128 366H394L416 386H112Z" fill="#c58050"/>
+<path d="M112 385H416V392Q416 400 406 400H112Z" fill="url(#lea)"/>
+<ellipse cx="262" cy="378" rx="66" ry="7" fill="#4E2816" opacity="0.6"/>
+</g>
+<g id="spine"><path d="M148 366H128Q92 376 92 428Q92 484 124 490H148Q138 482 138 474V400Q138 392 148 386Z" fill="url(#sp)"/></g>
+<g id="spine-bands" fill="#4E2816">
+<rect x="84" y="387" width="56" height="16" rx="8"/>
+<rect x="82" y="420" width="58" height="16" rx="8"/>
+<rect x="84" y="453" width="56" height="16" rx="8"/>
+</g>
+<g id="clasps">
+<g id="clasp1"><path d="M163 383H193V462Q193 488 178 488Q163 488 163 462Z" fill="url(#br)"/><rect x="159" y="447" width="38" height="24" rx="8" fill="url(#br)"/><circle cx="178" cy="459" r="7" fill="#6e4a14"/></g>
+<use href="#clasp1" x="178"/>
+</g>
+<g id="quill-shaft" transform="translate(256 292) rotate(30)">
+<path d="M-10 6L-8 -110H8L10 6Z" fill="#d9c48f"/><path d="M1 6V-110H8L10 6Z" fill="#8d7445"/>
+</g>
+<g id="quill-vane" transform="translate(256 292) rotate(30) scale(0.9 1)">
+<path d="M-4 -74C-24 -88 -36 -115 -37 -150L-37 -169L-13 -168L-37 -192C-37 -240 -24 -281 5 -306C27 -282 37 -245 35 -213L13 -189L35 -186C36 -140 24 -100 4 -74Z" fill="url(#qv)" stroke="#8f929e" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-6 -72Q-2 -180 4 -290Q7 -180 6 -72Z" fill="#a39474" stroke="#a39474" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="inkwell-body">
+<path d="M228 292H284V304C302 310 310 325 308 345Q307 359 300 364Q311 370 311 376C311 387 201 387 201 376Q201 370 212 364Q205 359 204 345C202 325 210 310 228 304Z" fill="url(#pw)"/>
+<path d="M212 364Q256 376 300 364" stroke="#48545e" stroke-width="6" fill="none" stroke-linecap="round"/>
+<ellipse cx="227" cy="332" rx="8" ry="17" transform="rotate(20 227 332)" fill="#e3ebf0" opacity="0.8"/>
+</g>
+<g id="inkwell-rim"><ellipse cx="256" cy="292" rx="42" ry="17" fill="#d3e0e8"/></g>
+<g id="ink">
+<ellipse cx="256" cy="292" rx="31" ry="11" fill="#1E2230"/>
+<g transform="translate(256 292) rotate(30)"><path d="M-10 0L-9.3 -40H9.3L10 0Z" fill="#d9c48f"/><path d="M1 0V-40H9.3L10 0Z" fill="#8d7445"/></g>
+</g>
+</svg>

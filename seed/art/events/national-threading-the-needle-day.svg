@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="n" gradientUnits="userSpaceOnUse" x1="237" y1="217" x2="275" y2="255">
+<stop offset="0" stop-color="#9AA9B8"/><stop offset=".25" stop-color="#D3DCE5"/><stop offset=".5" stop-color="#B4BEC9"/><stop offset="1" stop-color="#98A5B2"/>
+</linearGradient>
+<linearGradient id="t" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="460">
+<stop offset="0" stop-color="#EC4A50"/><stop offset="1" stop-color="#D9363E"/>
+</linearGradient>
+</defs>
+<!-- needle drawn along x axis: tip at x=0, head end at x=600, rotated -45deg -->
+<g id="thread-back" fill="none" stroke="url(#t)" stroke-width="21" stroke-linecap="round">
+<path d="M378 136 C350 122 310 120 300 90 C292 66 300 48 316 36"/>
+</g>
+<g id="needle-body">
+<path transform="translate(34 478) rotate(-45)" fill="url(#n)" fill-rule="evenodd" d="M0 0 C70 -10 140 -21 210 -26 L440 -29 C480 -34 500 -34 565 -34 C595 -34 612 -18 612 0 C612 18 595 34 565 34 C500 34 480 34 440 29 L210 26 C140 21 70 10 0 0 Z M446 0 C446 -11 462 -18 512 -18 C562 -18 580 -11 580 0 C580 11 562 18 512 18 C462 18 446 11 446 0 Z"/>
+</g>
+<g id="needle-shade">
+<path transform="translate(34 478) rotate(-45)" fill="#76838F" fill-opacity=".9" d="M0 0 C90 3 160 9 230 10 L430 14 C460 28 555 32 592 16 L609 11 C604 26 588 34 565 34 C500 34 480 34 440 29 L210 26 C140 21 70 10 0 0 Z"/>
+</g>
+<g id="needle-highlight">
+<path transform="translate(34 478) rotate(-45)" fill="#EEF3F7" d="M50 -4 C110 -13 170 -20 230 -21 L430 -22 C440 -21 440 -12 430 -12 L230 -11 C170 -10 110 -7 50 -4 Z"/>
+</g>
+<g id="eye-rim">
+<path transform="translate(34 478) rotate(-45)" fill="none" stroke="#76838F" stroke-width="4" d="M446 0 C446 -11 462 -18 512 -18 C562 -18 580 -11 580 0 C580 11 562 18 512 18 C462 18 446 11 446 0 Z"/>
+</g>
+<g id="thread-front" fill="none" stroke="url(#t)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round">
+<path d="M376 135 C410 148 460 190 440 245 C415 310 325 290 298 348 C272 410 345 456 456 438"/>
+</g>
+<g id="thread-shade" fill="none" stroke="#A3222B" stroke-width="7" stroke-linecap="round">
+<path d="M423 169 C450 195 454 218 442 246"/>
+<path d="M300 362 C293 412 355 448 450 440"/>
+</g>
+</svg>

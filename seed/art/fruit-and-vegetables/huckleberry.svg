@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" transform="scale(0.92 1)" d="M-4 -12 L-22 -24 L-21 -30 L-36 -42 L-34 -49 L-48 -63 L-43 -69 L-54 -86 L-48 -91 L-55 -109 L-48 -113 L-51 -131 L-43 -134 L-41 -151 L-33 -153 L-28 -169 L-21 -169 L-14 -184 L-8 -186 L0 -204 L8 -186 L14 -184 L21 -169 L28 -169 L33 -153 L41 -151 L43 -134 L51 -131 L48 -113 L55 -109 L48 -91 L54 -86 L43 -69 L48 -63 L34 -49 L36 -42 L21 -30 L22 -24 L4 -12 Z"/>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4F28C"/><stop offset="1" stop-color="#96D254"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E46C"/><stop offset="1" stop-color="#7CBC46"/></linearGradient>
+<radialGradient id="bg" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#6C2C6C"/><stop offset="0.55" stop-color="#3B1743"/><stop offset="1" stop-color="#220C2B"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#A52E64"/><stop offset="0.5" stop-color="#7A2452" stop-opacity="0.85"/><stop offset="1" stop-color="#7A2452" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="twig" fill="none" stroke="#8A5A3A" stroke-linecap="round">
+<path d="M26 213 C130 180 300 192 420 260" stroke-width="20"/>
+</g>
+<g id="leaves-back">
+<g transform="translate(180 196) rotate(4)"><path d="M0 4 V-30" stroke="#8A5A3A" stroke-width="12"/><use href="#leaf" fill="url(#lb)"/></g>
+<g transform="translate(402 250) rotate(38) scale(0.86)"><path d="M0 4 V-30" stroke="#8A5A3A" stroke-width="13"/><use href="#leaf" fill="url(#lb)"/></g>
+</g>
+<g id="berry-stalks" fill="none" stroke="#8A5A3A" stroke-width="14" stroke-linecap="round">
+<path d="M122 196 C105 225 104 270 108 320"/>
+<path d="M248 199 C268 235 260 290 254 346"/>
+<path d="M370 232 C400 252 405 290 402 330"/>
+</g>
+<g id="berry-left"><ellipse cx="108" cy="377" rx="66" ry="64" fill="url(#bg)"/></g>
+<g id="berry-right"><ellipse cx="402" cy="385" rx="66" ry="64" fill="url(#bg)"/></g>
+<g id="berry-center"><ellipse cx="254" cy="411" rx="68" ry="66" fill="url(#bg)"/></g>
+<g id="berry-shading" fill="url(#glow)">
+<ellipse cx="135" cy="394" rx="37" ry="44"/>
+<ellipse cx="429" cy="402" rx="37" ry="44"/>
+<ellipse cx="282" cy="428" rx="38" ry="46"/>
+</g>
+<g id="berry-rings" fill="#1A0820" stroke="#C684BC" stroke-width="12">
+<ellipse cx="112" cy="414" rx="17" ry="11"/>
+<ellipse cx="402" cy="422" rx="17" ry="11"/>
+<ellipse cx="256" cy="449" rx="17.5" ry="11.5"/>
+</g>
+<g id="berry-highlights" fill="#EBD5EE">
+<ellipse cx="82" cy="351" rx="20" ry="13" transform="rotate(-35 82 351)"/>
+<ellipse cx="376" cy="359" rx="20" ry="13" transform="rotate(-35 376 359)"/>
+<ellipse cx="227" cy="384" rx="21" ry="14" transform="rotate(-35 227 384)"/>
+</g>
+<g id="leaves-front">
+<g transform="translate(78 199) rotate(-20) scale(0.94)"><path d="M0 4 V-30" stroke="#8A5A3A" stroke-width="12"/><use href="#leaf" fill="url(#lf)"/></g>
+<g transform="translate(294 210) rotate(30)"><path d="M0 4 V-30" stroke="#8A5A3A" stroke-width="12"/><use href="#leaf" fill="url(#lf)"/></g>
+</g>
+<g id="leaf-veins" fill="none" stroke="#3C6E2A" stroke-linecap="round" stroke-width="7">
+<g transform="translate(78 199) rotate(-20) scale(0.94)"><path d="M0 -18 Q4 -100 0 -178 M1 -55 L-27 -82 M2 -75 L29 -102 M2 -102 L-25 -129 M1 -122 L22 -147"/></g>
+<g transform="translate(180 196) rotate(4)"><path d="M0 -18 Q4 -100 0 -178 M1 -55 L-27 -82 M2 -75 L29 -102 M2 -102 L-25 -129 M1 -122 L22 -147"/></g>
+<g transform="translate(294 210) rotate(30)"><path d="M0 -18 Q-4 -100 0 -178 M-1 -55 L27 -82 M-2 -75 L-29 -102 M-2 -102 L25 -129 M-1 -122 L-22 -147"/></g>
+<g transform="translate(402 250) rotate(38) scale(0.86)"><path d="M0 -18 Q-4 -100 0 -178 M-1 -55 L27 -82 M-2 -75 L-29 -102 M-2 -102 L25 -129 M-1 -122 L-22 -147"/></g>
+</g>
+</svg>
