@@ -2919,6 +2919,166 @@ def revoke_watch_link(conn: sqlite3.Connection, user: dict, link_id: int) -> Non
     conn.execute("DELETE FROM watch_links WHERE id = ? AND user_id = ?", (link_id, user["id"]))
 
 
+# ---------------------------------------------------------------- access tokens
+# Personal access tokens for scripts and AI agents (/api/v1 and the MCP endpoint at /mcp).
+# They read what their owner could read when logged in, but never as an admin.
+
+TOKEN_PREFIX = "ctp_"
+TOKEN_NAME_MAX = 60
+MAX_ACCESS_TOKENS = 10
+TOKEN_TRUST = ("standard", "trusted")
+TOKEN_RATE_DEFAULT = 60  # requests per minute
+TOKEN_RATE_MAX = 600  # what an admin may set; everyone else gets the default
+TOKEN_TOUCH_EVERY = timedelta(minutes=5)  # how stale last_used_at may get (saves writes)
+
+
+def user_access_tokens(conn: sqlite3.Connection, user_id: int) -> list[dict]:
+    return conn.execute(
+        "SELECT id, name, prefix, trust, rate_limit, created_at, last_used_at"
+        " FROM access_tokens WHERE user_id = ? ORDER BY created_at DESC, id DESC",
+        (user_id,),
+    ).fetchall()
+
+
+def create_access_token(
+    conn: sqlite3.Connection,
+    user: dict,
+    name: object,
+    trust: str = "standard",
+    rate_limit: object = None,
+) -> tuple[dict, str]:
+    """A new token for `user`. Returns (row, token); the token itself is shown once and only
+    its hash is kept. Only admins may make a trusted token or pick the rate limit."""
+    name = clean_text(name, TOKEN_NAME_MAX)
+    if not name:
+        raise InputError("Give the token a name, so you can tell it apart later.")
+    if trust not in TOKEN_TRUST:
+        raise InputError("Unknown trust level.")
+    if trust == "trusted" and not is_admin(user):
+        raise InputError("Only admins can make a trusted token.")
+    rate = TOKEN_RATE_DEFAULT
+    if rate_limit not in (None, "") and is_admin(user):
+        try:
+            rate = int(str(rate_limit))
+        except ValueError:
+            raise InputError("The rate limit must be a whole number.") from None
+        if not 1 <= rate <= TOKEN_RATE_MAX:
+            raise InputError(
+                "The rate limit must be between 1 and {max} a minute.", max=TOKEN_RATE_MAX
+            )
+    n = conn.execute(
+        "SELECT COUNT(*) AS n FROM access_tokens WHERE user_id = ?", (user["id"],)
+    ).fetchone()["n"]
+    if n >= MAX_ACCESS_TOKENS:
+        raise InputError("You can have at most {n} tokens. Revoke one first.", n=MAX_ACCESS_TOKENS)
+    token = TOKEN_PREFIX + secrets.token_urlsafe(32)
+    cur = conn.execute(
+        "INSERT INTO access_tokens (user_id, name, prefix, token_hash, trust, rate_limit,"
+        " created_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (user["id"], name, token[:12], _token_hash(token), trust, rate, db.iso(db.now())),
+    )
+    row = conn.execute(
+        "SELECT id, name, prefix, trust, rate_limit, created_at, last_used_at"
+        " FROM access_tokens WHERE id = ?",
+        (cur.lastrowid,),
+    ).fetchone()
+    return row, token
+
+
+def revoke_access_token(conn: sqlite3.Connection, user: dict, token_id: int) -> None:
+    conn.execute("DELETE FROM access_tokens WHERE id = ? AND user_id = ?", (token_id, user["id"]))
+
+
+def user_for_access_token(conn: sqlite3.Connection, token: str) -> dict | None:
+    """The account a token belongs to, as a minimal viewer: never an admin, so it reads what
+    the owner sees logged in minus admin powers. `trust` counts as trusted only while the
+    owner is still an admin."""
+    if not token or not token.startswith(TOKEN_PREFIX) or len(token) > 100:
+        return None
+    row = conn.execute(
+        "SELECT t.id, t.name, t.trust, t.rate_limit, t.last_used_at, u.id AS uid, u.acct,"
+        " u.is_admin FROM access_tokens t JOIN users u ON u.id = t.user_id"
+        " WHERE t.token_hash = ? AND u.banned = 0",
+        (_token_hash(token),),
+    ).fetchone()
+    if not row:
+        return None
+    trust = "trusted" if row["trust"] == "trusted" and row["is_admin"] else "standard"
+    return {
+        "id": row["uid"],
+        "acct": row["acct"],
+        "is_admin": 0,
+        "banned": 0,
+        "token_id": row["id"],
+        "token_name": row["name"],
+        "trust": trust,
+        "rate_limit": row["rate_limit"],
+        "last_used_at": row["last_used_at"],
+    }
+
+
+def access_token_needs_touch(viewer: dict) -> bool:
+    last = db.parse_iso(viewer.get("last_used_at"))
+    return last is None or db.now() - last >= TOKEN_TOUCH_EVERY
+
+
+def token_actor(conn: sqlite3.Connection, viewer: dict) -> tuple[dict, bool]:
+    """Who a token's write acts as, and whether it is trusted. A trusted token (only an
+    admin's, and only while they stay admin) acts as its owner, the admin; any other token
+    acts as its viewer, which is never an admin."""
+    if viewer.get("trust") == "trusted":
+        owner = get_user(conn, viewer["id"])
+        if is_admin(owner) and not owner["banned"]:
+            return {**owner, "token_id": viewer.get("token_id"), "trust": "trusted"}, True
+    return viewer, False
+
+
+def propose_event(conn: sqlite3.Connection, viewer: dict, data: dict) -> dict:
+    """A new event from a token, submitted to the public library: it waits in the admin
+    review queue, or joins the library at once from a trusted token. The event is the token
+    owner's, like one they made on the site."""
+    actor, trusted = token_actor(conn, viewer)
+    e = create_event(conn, actor, data)
+    e = submit_event(conn, actor, e["id"])
+    if trusted:
+        e = review_event(conn, actor, e["id"], True)
+    return e
+
+
+def shown_translations(conn: sqlite3.Connection, kind: str, target_id: int) -> dict:
+    """{lang: {field: {"text", "status"}}} with the text each language shows now: approved
+    beats machine."""
+    column = "event_id" if kind == "event" else "calendar_id"
+    out: dict[str, dict] = {}
+    for t in conn.execute(
+        f"SELECT lang, field, text, status FROM translations WHERE {column} = ?"
+        f" AND status IN ('approved', 'machine') ORDER BY lang, field",
+        (target_id,),
+    ):
+        have = out.setdefault(t["lang"], {}).get(t["field"])
+        if have is None or t["status"] == "approved":
+            out[t["lang"]][t["field"]] = {"text": t["text"], "status": t["status"]}
+    return out
+
+
+def approved_event_ids(conn: sqlite3.Connection, ids: list[int], lang: str) -> set[int]:
+    """Of these events, the ones whose name has an approved translation in `lang`."""
+    return {
+        r["event_id"]
+        for r in conn.execute(
+            "SELECT DISTINCT event_id FROM translations WHERE lang = ? AND field = 'name'"
+            " AND status = 'approved' AND event_id IN (SELECT value FROM json_each(?))",
+            (lang, json.dumps(ids)),
+        )
+    }
+
+
+def touch_access_token(conn: sqlite3.Connection, token_id: int) -> None:
+    conn.execute(
+        "UPDATE access_tokens SET last_used_at = ? WHERE id = ?", (db.iso(db.now()), token_id)
+    )
+
+
 # ----------------------------------------------------------------------- claims
 
 CLAIM_KINDS = {

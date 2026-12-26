@@ -213,7 +213,7 @@ nothing under `/static` was cached until now.
 | `/card/...jpg`, robots.txt, sitemap.xml | `public, max-age=3600` |
 | `/today.json`, public export.json | `max-age=300`, `public` only with the language in the URL |
 | pages | `private, no-cache` |
-| HTML error pages, `/mytoday.json`, private exports | `no-store` |
+| HTML error pages, `/mytoday.json`, private exports, `/api/v1/*` | `no-store` |
 
 - **`shared_cache_middleware`** (`app.py`, from sticker.homes) drops Set-Cookie from every
   `public` response. So never mark something `public` that depends on who asks.
@@ -645,6 +645,33 @@ lighting effect.
 - Deploy: stork units, compose, `PROJECTS.md` in /etc/nixos (the old celebratetoday units there
   are dormant; reuse the sticker.homes recipe).
 - Edit suggestions on public events (v1: owner/admin edit, everyone else submits their own).
+
+## Access tokens and MCP (`routes/agent.py`, `mcp.py`)
+
+Personal access tokens (`access_tokens`, hash only, `ctp_` prefix so they can't be mixed up
+with watch tokens) authenticate `/api/v1/*` and `/mcp`. A token's viewer is never an admin;
+`trust` is `trusted` only for an admin's token and only while they stay admin: its proposals
+are approved on the spot (`auto_approves_translation`; `token_actor` makes a trusted
+token's new event act as the admin), every other token's land in the normal review queues. The rate limit is per token per minute, in memory (`TokenRateLimiter`;
+fine because `ct serve` is always one worker). `last_used_at` is written at most every 5
+minutes so reads don't take the write lock each time.
+
+litestar-mcp (pinned, pre-1.0) turns the routes marked `mcp_tool=` into tools and runs each
+call through Litestar's pipeline: route guards run, route middleware does not. So
+`require_token` is both the `/api/v1` router guard and the `/mcp` endpoint guard; it stores the
+viewer in `scope["state"]`, which the tool dispatch inherits, so a tool call counts once.
+Quirks of 0.23: tools register twice per Router (log quieted in `mcp.py`); its CLI import
+fires a Click DeprecationWarning (silenced at import); `sync_to_thread` hides the docstring,
+so the `tool()` helper passes it as the route `description`. `/api/v1` and `/mcp` answer JSON
+errors (`json_error`), not the login redirect, and are excluded from CSRF (bearer only, and
+litestar-mcp rejects cross-origin `Origin` headers on `/mcp`).
+
+Propose tools are `POST` routes with `mcp_tool=` and a dataclass body, which litestar-mcp
+exposes as one `data` object argument. `propose_translation` calls the same
+`services.propose_translation` as the web form (rows tagged `token_id`, `origin='api'`, the
+same daily and open-proposal limits); `propose_event` creates the owner's event and submits
+it to the library. Not built yet: fact fixes to existing events, which need an edit-suggestion
+queue (see Follow-ups).
 
 ## Pebble watch linking
 
