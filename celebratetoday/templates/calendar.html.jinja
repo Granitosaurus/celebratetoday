@@ -22,10 +22,11 @@
       <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
       {% if can_edit %}{{ calendar_badge(c) }}{% endif %}
     </p>
-    <p class="card-actions mt-3">
+    {# a div: the follow button is a form, which would close a p early #}
+    <div class="card-actions mt-3">
       {% if can_subscribe or not user %}{{ follow_button(c, subscribed) }}{% endif %}
       {{ like_button('/api/calendars/%d/like' % c.id, liked, c.likes, user, c.owner_id) }}
-    </p>
+    </div>
     {% if c.hidden %}<div role="alert" class="alert alert-error mt-3">{{ t('This calendar was taken down.') }}</div>{% endif %}
     <div class="flex flex-wrap gap-2 mt-4">
       {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Copy to mine') }}</button></form>{% endif %}
