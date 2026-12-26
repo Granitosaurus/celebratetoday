@@ -183,7 +183,7 @@ def test_front_page_falls_back_to_the_visitors_country(client):
         services.fill_site_calendars(conn)
         lt = services.import_calendar_spec(conn, LT_SPEC)[0]
         front = services.front_page(conn, None, 12, 13, 2026, "en")
-        assert front["lead"]["name"] == "National Cocoa Day"
+        assert front["lead"]["name"] == "Cocoa Day"
         assert front["stories_calendar"]["slug"] == "united-states"
         assert "united-states" not in [r["calendar"]["slug"] for r in front["row"]]
         # Lithuanian visitors get Lithuania; with nothing there, the first country in the row
@@ -195,7 +195,11 @@ def test_front_page_falls_back_to_the_visitors_country(client):
         front = services.front_page(conn, None, 7, 20, 2026, "en")
         assert front["stories_calendar"] is None and front["lead"]["name"] == "Chess Day"
     page = client.get("/?date=12-13").text
-    assert 'href="/calendar/united-states"' in page and "National Cocoa Day" in page
+    assert (
+        'href="/calendar/united-states"' in page
+        and "Cocoa Day" in page
+        and "National Cocoa" not in page
+    )
 
 
 def test_short_country_row_is_filled_with_invitations(client):
@@ -281,3 +285,23 @@ def test_a_single_story_has_no_arrows_or_list(client):
     lead = client.get("/?date=10-01").text.split('id="lead"')[1].split("</section>")[0]
     assert "Tea Day" in lead
     assert "data-cycle-step" not in lead and "data-cycle-pick" not in lead
+
+
+def test_shown_name_drops_national():
+    from celebratetoday import services
+
+    def shown(name, scope="US", status="public"):
+        return services.shown_name({"name": name, "scope": scope, "status": status})
+
+    assert shown("National Pizza Day") == "Pizza Day"
+    assert shown("National Day of Mourning", "DE") == "Day of Mourning"
+    assert shown("National Holiday Lights Day") == "Holiday Lights Day"
+    assert shown("National do a Grouch a Favor Day") == "Do a Grouch a Favor Day"
+    assert shown("National National Boss/Employee Exchange Day") == "Boss/Employee Exchange Day"
+    for name, scope in (
+        ("National Day", "SG"), ("National Day (Brunei)", "BN"), ("National Day of Monaco", "MC"),
+        ("National Anthem Day", "US"), ("National Geographic Day", "WW"), ("National park", "WW"),
+        ("International Chess Day", "WW"), ("Sami National Day", "NO"),
+    ):  # fmt: skip
+        assert shown(name, scope) == name
+    assert shown("National Pizza Day", status="private") == "National Pizza Day"  # as typed
