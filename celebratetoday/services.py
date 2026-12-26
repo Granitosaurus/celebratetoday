@@ -1570,6 +1570,16 @@ def calendar_event_ids(conn: sqlite3.Connection, calendar_ids: list[int]) -> dic
     return out
 
 
+def events_in_calendar(conn: sqlite3.Connection, calendar_id: int, ids: list[int]) -> set[int]:
+    """Which of these events the calendar holds."""
+    rows = conn.execute(
+        "SELECT event_id FROM calendar_events WHERE calendar_id = ?"
+        " AND event_id IN (SELECT value FROM json_each(?))",
+        (calendar_id, json.dumps(ids)),
+    ).fetchall()
+    return {r["event_id"] for r in rows}
+
+
 def _touch_calendar(conn: sqlite3.Connection, calendar_id: int) -> None:
     conn.execute(
         "UPDATE calendars SET updated_at = ? WHERE id = ?", (db.iso(db.now()), calendar_id)
