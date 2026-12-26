@@ -79,7 +79,7 @@
           <ul tabindex="0" class="dropdown-content menu w-60">
             <li class="menu-title truncate">@{{ user.acct }}</li>
             <li><a href="/my#today">{{ t('My today') }}</a></li>
-            <li><a href="/my#my-cals">{{ t('My calendars') }}</a></li>
+            <li><a href="/calendars?tab=mine">{{ t('My calendars') }}</a></li>
             <li><a href="/my/translations">{{ t('My translations') }}</a></li>
             <li><a rel="nofollow" href="/events?tab=mine">{{ t('My events') }}</a></li>
             <li><a href="/user/{{ user.acct }}">{{ t('My public page') }}</a></li>
@@ -94,13 +94,42 @@
   </header>
 
   <main class="sheet w-full flex-1 {% block main_class %}py-6{% endblock %}">
+    {# Messages float over the top of the page. app.js adds more (a clip), closes the good
+       news after a while and leaves errors up. Without JavaScript they sit here, above the page. #}
+    <div class="toasts" data-toasts aria-live="polite" data-clipped="{{ t('Clipped to {title}.') }}" data-unclipped="{{ t('Taken out of {title}.') }}" data-undo="{{ t('Undo') }}" data-other="{{ t('Other calendar…') }}" data-dismiss="{{ t('Close') }}">
     {% for f in flashes %}
-    <div role="alert" class="alert alert-{{ f.kind if f.kind in ['success','error','warning'] else 'info' }} mb-4">
-      <span>{{ f.message }}</span>
-    </div>
+      {% set kind = f.kind if f.kind in ['success','error','warning'] else 'info' %}
+      <div{% if kind in ['error', 'warning'] %} role="alert"{% endif %} class="toast alert alert-{{ kind }}" data-toast="{{ kind }}"><span class="toast-text">{{ f.message }}</span></div>
     {% endfor %}
+    </div>
     {% block content %}{% endblock %}
   </main>
+
+  {% if not user %}
+  {# What Clip is for, shown when a visitor presses it. The link is the pressed button's own. #}
+  <dialog id="clip-intro" aria-labelledby="clip-intro-title">
+    <p class="lbl kicker">✂ <span data-clip-name></span></p>
+    <h2 class="headline headline-lg" id="clip-intro-title">{{ t('Start your own clippings') }}</h2>
+    <p>{{ t('Keep the days you like in a calendar of your own. They show up on your page when the day comes, and on your phone or Pebble watch if you link one.') }}</p>
+    <p class="mt-2">{{ t('Log in with Bluesky or Mastodon and this one is clipped for you.') }}</p>
+    <div class="flex flex-wrap gap-2 mt-4">
+      <a class="btn btn-primary" data-clip-login href="/auth/login">{{ t('Log in and clip') }}</a>
+      <button type="button" class="btn" data-close>{{ t('Not now') }}</button>
+    </div>
+  </dialog>
+  {% endif %}
+
+  {% if clip_to %}
+  {# One menu for every clip button on the page: app.js moves it to the one pressed and ticks the
+     calendars that hold the event. #}
+  <div id="clip-menu" class="clip-menu" role="group" aria-label="{{ t('Choose a calendar') }}" data-title="{{ t('Clip to {title}') }}" hidden>
+    <ul class="menu">
+      <li class="menu-title" aria-hidden="true">{{ t('Clip to') }}</li>
+      {% for c in clip_to.choices %}<li><button type="button" data-clip-calendar="{{ c.id }}" aria-pressed="false"><span class="clip-tick" aria-hidden="true"></span>{{ c.title or t('Clippings') }}</button></li>{% endfor %}
+      <li><a href="/calendars?tab=mine#new-calendar"><span class="clip-tick" aria-hidden="true">+</span>{{ t('New calendar') }}</a></li>
+    </ul>
+  </div>
+  {% endif %}
 
   <footer class="sheet w-full">
     <div class="colophon">

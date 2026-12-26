@@ -9,7 +9,7 @@
   <p class="text-sm text-base-content/60"><a class="link" href="/events?view=day&amp;day={{ key }}">{{ t('browse, filter and sort') }}</a></p>
 </header>
 <div class="grid xl:grid-cols-2 gap-3">
-  {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user) }}{% else %}
+  {% for e in events %}{{ event_card(e, e.id in liked, clipped, user) }}{% else %}
   <div class="panel p-6 xl:col-span-2">{{ t('Nothing here yet.') }} {% if user %}<a class="link" href="/events/new?date={{ key }}">{{ t('Add the first event.') }}</a>{% endif %}</div>{% endfor %}
 </div>
 {% endblock %}

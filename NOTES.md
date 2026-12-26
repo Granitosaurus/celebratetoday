@@ -448,6 +448,37 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - The interface language of a page is the visitor's language even if the page has no content
   (login, forms): `render()` uses `request_lang` when the handler passes no `content_lang`.
 
+### Clippings and toasts (schema v11, 2026-12-26)
+
+- **Clippings** is everyone's default calendar (`calendars.clippings = 1`, one per owner), where
+  the Clip button puts events. `services.set_clip` makes it on the first clip, so there are no
+  empty ones: private, followed (clips show on My today), named in the visitor's language. It can
+  be renamed and shared like any calendar but not deleted, and isn't held to `MAX_CALENDARS`.
+- **Clip**: `POST`/`DELETE /api/events/<id>/clip[?calendar=<id>]` from app.js, the form to `/clip`
+  without JavaScript. With only Clippings it is a toggle.
+- **Several calendars**: Clip goes to the one last clipped into (`calendars.clipped_at`, set by
+  clips only, not by bulk adds or copies; at first Clippings), and ▾ or the toast's "Other
+  calendar…" opens a menu with a tick per calendar (`services.clip_choices`, one `#clip-menu` per
+  page). "✓ Clipped" and the dashed line mean "in any of my calendars"; pressing it opens the menu
+  and never removes by itself, since it may be a calendar built with care. Id 0 (`clip_id`) is
+  Clippings, which may not exist yet. Without JavaScript the choice is on the event's page.
+- **Logged out**, Clip is a link to `/auth/login?next=...&clip=<event id>`; app.js first explains
+  it in a dialog (`#clip-intro`, base.html). The id travels in the login's session entry and
+  `_log_in` clips it. Opening that link while logged in changes nothing, as it is a GET.
+- **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed at the top, centred. Success and
+  info close after 7 seconds, not while hovered or focused; errors and warnings stay. Without
+  scripting they sit in the page. Form errors (`error=`) and standing notices stay inline.
+- **Add events** on one's own calendar page (`#add-events`, `?add=1&find=&tag=&p=`): a small
+  /events in place. `GET /calendars/<id>/find` is its list alone (`_find_events.html.jinja`), which
+  app.js fetches while one types; adding uses the clip API with `calendar=<id>`, so this calendar
+  is then where Clip goes. An empty calendar opens it by itself. The days below are fetched again
+  after each change, the carousel only on the next visit. Each of those lines has a ✕ for the
+  owner (`data-remove-event`, `/clip` with `on=0`); Undo adds the event back, without the emoji it
+  may have had of its own in this calendar.
+- **/calendars** has tabs like /events: Public (listed) and Mine (`?tab=mine`: everything the
+  viewer made, Clippings first, and the new-calendar form, both moved from /my). A visitor's Mine
+  says what clippings are for.
+
 ### Language selection (phase 1b, 2026-12-19)
 
 - **`/lt/...` URLs**: `i18n.install_url_prefix` wraps the app's top-level ASGI handler (not
@@ -571,11 +602,11 @@ lighting effect.
 - **CSS** (`assets/app.css`): daisyUI is gone. Our own components keep daisyUI's class names
   (`btn`, `badge`, `input`, `menu`, `dropdown`, `tabs`, ...) so pages not yet redrawn still work;
   Tailwind stays only for layout utilities. Newspaper pieces: `.story` (a front-page entry;
-  `.clipped` when it is in one of the viewer's calendars, lifted off the page with tape),
+  `.clipped` when it is in one of the viewer's calendars: the dashed cut line stays),
   `.headline` + `.hl` (headline links get a highlighter sweep), `.photo` (a press photo),
   `.box`, `.ad` (classified ad; calendar cards), `.xword` (the month as a crossword), `.lbl`
   (labels), `.more` ("→" links). Clicking conventions: headline = the event's page, a kicker
-  naming a calendar = that calendar, blue "→" = go elsewhere, "✂ Clip" = add to a calendar.
+  naming a calendar = that calendar, blue "→" = go elsewhere, "✂ Clip" = into my calendar.
 - **Fonts** are self-hosted (`static/fonts/`, latin + latin-ext, OFL) because the CSP allows
   only 'self'. Thai falls back to the system's Noto Thai. The paper is a baked tile
   (`static/paper.webp`, `scripts/paper_texture.py`), not a live shader.

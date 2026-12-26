@@ -159,6 +159,272 @@
     });
   }
 
+  // Toasts: the server's messages and those made here. Good news closes by itself, unless the
+  // pointer or the focus is on it; errors stay until closed.
+  const toasts = document.querySelector("[data-toasts]");
+  const TOAST_MS = 7000;
+  const armToast = toast => {
+    const close = document.createElement("button");
+    close.type = "button"; close.className = "toast-close"; close.textContent = "✕";
+    close.setAttribute("aria-label", toasts.dataset.dismiss);
+    close.addEventListener("click", () => toast.remove());
+    toast.append(close);
+    if (["error", "warning"].includes(toast.dataset.toast)) return;
+    let timer;
+    const start = () => { clearTimeout(timer); timer = setTimeout(() => toast.remove(), TOAST_MS); };
+    const hold = () => clearTimeout(timer);
+    toast.addEventListener("mouseenter", hold);
+    toast.addEventListener("focusin", hold);
+    toast.addEventListener("mouseleave", start);
+    toast.addEventListener("focusout", start);
+    start();
+  };
+  for (const toast of toasts.querySelectorAll("[data-toast]")) armToast(toast);
+  // `text` may hold {title}, which becomes a link to `calendar`. One clip toast at a time.
+  const clipToast = (text, calendar, actions) => {
+    toasts.querySelector("[data-toast-clip]")?.remove();
+    const toast = document.createElement("div");
+    toast.className = "toast alert alert-success";
+    toast.dataset.toast = "success"; toast.dataset.toastClip = "";
+    const link = document.createElement("a");
+    link.className = "link"; link.href = calendar.url; link.textContent = calendar.title;
+    const words = document.createElement("span");
+    words.className = "toast-text";
+    const [before, after = ""] = text.split("{title}");
+    words.append(before, link, after);
+    toast.append(words, ...actions);
+    toasts.append(toast);
+    armToast(toast);
+  };
+
+  // Clip buttons: forms to /clip; with JS they go to the API and flip in place, with a toast
+  // to undo it. An event can be on the page twice, so every button for it follows.
+  const clipForms = [...document.querySelectorAll("form[data-clip]")];
+  const clipMenu = document.getElementById("clip-menu");  // only with several calendars
+  const clipIn = f => f.dataset.in.split(" ").filter(Boolean);
+  const showClip = (url, now) => {
+    const on = now.length > 0;
+    for (const f of clipForms) {
+      if (f.dataset.clip !== url) continue;
+      const b = f.querySelector("button.clip");
+      f.dataset.in = now.join(" ");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector("[data-clip-mark]").textContent = on ? "✓" : "✂";
+      b.querySelector("[data-clip-label]").textContent = on ? b.dataset.on : b.dataset.off;
+      f.elements.on.value = on ? "0" : "1";
+      f.closest(".story, .event-card")?.classList.toggle("clipped", on);
+    }
+  };
+  // `calendar` is an id (0: Clippings); without one it is the calendar last clipped into.
+  const sendClip = async (f, on, calendar) => {
+    const b = f.querySelector("button.clip");
+    b.disabled = true;
+    try {
+      const r = await fetch(f.dataset.clip + (calendar === undefined ? "" : `?calendar=${calendar}`), {
+        method: on ? "POST" : "DELETE",
+        headers: {"x-csrftoken": csrf()},
+        credentials: "same-origin",
+      }).catch(() => null);
+      // let the server explain: a full calendar, or logged out meanwhile (sent to the login page)
+      if (!r?.ok || r.redirected) {
+        if (calendar !== undefined) {
+          const pick = document.createElement("input");
+          pick.type = "hidden"; pick.name = "calendar_id"; pick.value = calendar;
+          f.append(pick);
+        }
+        f.elements.on.value = on ? "1" : "0";
+        f.submit();
+        return;
+      }
+      const d = await r.json();
+      showClip(f.dataset.clip, d.in);
+      if (!d.calendar) return;
+      const actions = [];
+      const action = (text, run) => {
+        const a = document.createElement("button");
+        a.type = "button"; a.className = "toast-action"; a.textContent = text;
+        a.addEventListener("click", run);
+        actions.push(a);
+      };
+      if (on) {
+        if (clipMenu) for (const c of clipForms) c.querySelector("button.clip").title = clipMenu.dataset.title.replace("{title}", () => d.calendar.title);
+        action(toasts.dataset.undo, () => { b.focus({ preventScroll: true }); sendClip(f, false, d.calendar.id); });
+        if (clipMenu) action(toasts.dataset.other, () => openClipMenu(f));
+      }
+      clipToast(on ? toasts.dataset.clipped : toasts.dataset.unclipped, d.calendar, actions);
+    } finally { b.disabled = false; }
+  };
+  const closeClipMenu = refocus => {
+    if (!clipMenu || clipMenu.hidden) return;
+    clipMenu.hidden = true;
+    if (refocus) clipMenu.closest("form")?.querySelector("button.clip").focus({ preventScroll: true });
+  };
+  const openClipMenu = f => {
+    const now = clipIn(f);
+    for (const c of clipMenu.querySelectorAll("[data-clip-calendar]")) {
+      const on = now.includes(c.dataset.clipCalendar);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+      c.querySelector(".clip-tick").textContent = on ? "✓" : "";
+    }
+    f.append(clipMenu);
+    clipMenu.hidden = false;
+    clipMenu.style.left = "0";
+    const over = clipMenu.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) clipMenu.style.left = `${-over}px`;
+    clipMenu.querySelector("button").focus();
+  };
+  if (clipMenu) {
+    clipMenu.addEventListener("click", e => {
+      const c = e.target.closest("[data-clip-calendar]");
+      if (!c) return;
+      const f = clipMenu.closest("form");
+      closeClipMenu(true);
+      sendClip(f, c.getAttribute("aria-pressed") !== "true", c.dataset.clipCalendar);
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!clipMenu.contains(e.target) && !e.target.closest("[data-clip-more], .clip")) closeClipMenu(false);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeClipMenu(true); });
+    clipMenu.addEventListener("focusout", e => {
+      if (e.relatedTarget && !clipMenu.closest("form").contains(e.relatedTarget)) closeClipMenu(false);
+    });
+  }
+  for (const f of clipForms) {
+    const toggleMenu = () => { if (!clipMenu.hidden && f.contains(clipMenu)) closeClipMenu(true); else openClipMenu(f); };
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const on = f.elements.on.value === "1";
+      if (!on && clipMenu) toggleMenu(); else { closeClipMenu(false); sendClip(f, on); }
+    });
+    f.querySelector("[data-clip-more]")?.addEventListener("click", e => {
+      if (!clipMenu || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      toggleMenu();
+    });
+  }
+  // "Add events" on one's own calendar page: opens in place, searches as one types, and each
+  // line's button adds the event here or takes it out. The days below are then fetched again.
+  const adder = document.getElementById("add-events");
+  if (adder) {
+    const search = adder.querySelector("form[data-find]");
+    const results = adder.querySelector("[data-find-results]");
+    const toggle = document.querySelector("[data-add-toggle]");
+    let asked = 0, typing, refreshing;
+    const find = async (query, more) => {
+      const mine = ++asked;  // a slow answer to an older search is dropped
+      results.setAttribute("aria-busy", "true");
+      const r = await fetch(`${search.dataset.find}?${query}`, { credentials: "same-origin" }).catch(() => null);
+      if (mine !== asked) return;
+      results.setAttribute("aria-busy", "false");
+      if (!r?.ok || r.redirected) { search.submit(); return; }  // the page itself says what is wrong
+      const html = await r.text();
+      if (mine !== asked) return;
+      if (more) { more.closest("li").remove(); results.insertAdjacentHTML("beforeend", html); }
+      else results.innerHTML = html;
+    };
+    const searchNow = () => { clearTimeout(typing); find(new URLSearchParams(new FormData(search))); };
+    search.addEventListener("submit", e => { e.preventDefault(); searchNow(); });
+    search.elements.find.addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(searchNow, 250); });
+    search.elements.tag.addEventListener("change", searchNow);
+    toggle.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      adder.hidden = !adder.hidden;
+      toggle.setAttribute("aria-expanded", adder.hidden ? "false" : "true");
+      if (adder.hidden) return;
+      if (!results.children.length) searchNow();
+      search.elements.find.focus({ preventScroll: true });
+      adder.scrollIntoView({ block: "nearest" });
+    });
+    const refresh = async () => {
+      const mine = ++refreshing;
+      const u = new URL(location.href);
+      for (const k of ["add", "find", "tag", "p", "story"]) u.searchParams.delete(k);
+      const r = await fetch(u, { credentials: "same-origin" }).catch(() => null);
+      if (!r?.ok || mine !== refreshing) return;
+      const page = new DOMParser().parseFromString(await r.text(), "text/html");
+      const days = page.getElementById("calendar-days");
+      if (!days || mine !== refreshing) return;
+      document.getElementById("calendar-days").replaceWith(days);
+      const count = page.querySelector("[data-cal-count]").textContent;
+      for (const c of document.querySelectorAll("[data-cal-count]")) c.textContent = count;
+    };
+    refreshing = 0;
+    results.addEventListener("click", e => {
+      const more = e.target.closest("[data-find-more]");
+      if (!more || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      find(more.dataset.findMore, more);
+    });
+    // Put an event into this calendar or take it out: false if the server should explain instead.
+    const send = async (url, calendar, on) => {
+      const r = await fetch(`${url}?calendar=${calendar}`, {
+        method: on ? "POST" : "DELETE",
+        headers: {"x-csrftoken": csrf()},
+        credentials: "same-origin",
+      }).catch(() => null);
+      if (!r?.ok || r.redirected) return false;
+      const d = await r.json();
+      for (const f of results.querySelectorAll("form[data-add-event]")) {
+        if (f.dataset.addEvent !== url) continue;
+        const b = f.querySelector("button");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = on ? b.dataset.on : b.dataset.off;
+        f.elements.on.value = on ? "0" : "1";
+      }
+      showClip(url, d.in);
+      return d;
+    };
+    results.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-add-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button");
+      if (b.getAttribute("aria-busy") === "true") return;  // not disabled: that would drop the focus
+      b.setAttribute("aria-busy", "true");
+      if (!await send(f.dataset.addEvent, f.elements.calendar_id.value, f.elements.on.value === "1")) { f.submit(); return; }
+      b.removeAttribute("aria-busy");
+      refresh();
+    });
+    // The ✕ on each line below. The lines are replaced by refresh(), so this listens above them.
+    const removers = () => [...document.querySelectorAll("form[data-remove-event] button")];
+    document.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-remove-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button"), at = removers().indexOf(b);
+      if (b.getAttribute("aria-busy") === "true") return;
+      b.setAttribute("aria-busy", "true");
+      const url = f.dataset.removeEvent, calendar = f.elements.calendar_id.value;
+      const d = await send(url, calendar, false);
+      if (!d) { f.submit(); return; }
+      const undo = document.createElement("button");
+      undo.type = "button"; undo.className = "toast-action"; undo.textContent = toasts.dataset.undo;
+      undo.addEventListener("click", async () => {
+        undo.closest(".toast").remove();
+        if (await send(url, calendar, true)) refresh(); else location.reload();
+      });
+      clipToast(toasts.dataset.unclipped, d.calendar, [undo]);
+      const held = document.activeElement === b;
+      f.closest("li").remove();
+      await refresh();
+      if (held) (removers()[at] || removers().at(-1))?.focus({ preventScroll: true });
+    });
+  }
+  // Logged out: say what clipping is before the login page.
+  const intro = document.getElementById("clip-intro");
+  if (intro) {
+    for (const a of document.querySelectorAll("a[data-clip-intro]")) {
+      a.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        intro.querySelector("[data-clip-name]").textContent = a.dataset.clipIntro;
+        intro.querySelector("[data-clip-login]").href = a.href;
+        intro.showModal();
+      });
+    }
+  }
+
   // Follow buttons: forms to /mytoday/(un)subscribe; with JS they go to the API and flip in place.
   for (const f of document.querySelectorAll("form[data-follow]")) {
     f.addEventListener("submit", async e => {

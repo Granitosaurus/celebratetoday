@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import calendar_card with context %}
+{% from "_macros.html.jinja" import calendar_card, visibility_picker, emoji_field with context %}
 {% block title %}{{ t('Calendars') }} · {{ site_name }}{% endblock %}
 {% block description %}{{ t('A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.') }}{% endblock %}
 {% block ears %}
@@ -10,14 +10,53 @@
 {% block content %}
 <header class="flex flex-wrap items-center gap-3 mb-5">
   <h1 class="font-display text-3xl flex-1">{{ t('Calendars') }}</h1>
-  <form method="get"><select name="sort" class="select select-sm" data-autosubmit aria-label="{{ t('Sort') }}">
-    {% for k, n in [('likes',t('Most liked')),('newest',t('Newest')),('events',t('Most events'))] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}</select></form>
-  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/my#new-calendar">{{ t('Make your own') }}</a>{% endif %}
+  {% if tab == 'public' %}<form method="get"><select name="sort" class="select select-sm" data-autosubmit aria-label="{{ t('Sort') }}">
+    {% for k, n in [('likes',t('Most liked')),('newest',t('Newest')),('events',t('Most events'))] %}<option value="{{ k }}" {{ 'selected' if sort == k }}>{{ n }}</option>{% endfor %}</select></form>{% endif %}
+  {% if user %}<a class="btn btn-sm btn-pop btn-primary" href="/calendars?tab=mine#new-calendar">{{ t('Make your own') }}</a>{% endif %}
 </header>
+
+<div role="tablist" class="tabs tabs-box mb-4 w-fit">
+  <a role="tab" class="tab {{ 'tab-active' if tab == 'public' }}" aria-selected="{{ 'true' if tab == 'public' else 'false' }}" href="/calendars">{{ t('Public') }}</a>
+  <a rel="nofollow" role="tab" class="tab {{ 'tab-active' if tab == 'mine' }}" aria-selected="{{ 'true' if tab == 'mine' else 'false' }}" href="/calendars?tab=mine">{{ t('Mine') }}</a>
+</div>
+
+{% if tab == 'public' %}
 <p class="text-sm text-base-content/70 mb-5">{{ t('A calendar is a hand-picked set of days. Load one on your Pebble watch, or copy it and make it yours.') }}</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   {% if intl %}{{ calendar_card(intl, covers, liked, followed) }}{% endif %}
   {% for c in calendars %}{{ calendar_card(c, covers, liked, followed) }}{% else %}
   <div class="panel p-6 sm:col-span-2">{{ t('No listed calendars yet. Publish yours with “Public and listed”.') }}</div>{% endfor %}
 </div>
+{% elif user %}
+{# Everything they made, private or not, Clippings first: a card for it even before the first clip. #}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+  {% if not calendars or not calendars[0].clippings %}
+  <article class="ad cal-card">
+    <strong><a class="cal-link" href="/events">{{ t('Clippings') }}</a></strong>
+    <span class="block">{{ t('Press ✂ Clip on any event and it is kept here, in a private calendar that is already yours.') }}</span>
+    <span class="owner"><span></span><span class="go" aria-hidden="true">{{ t('Find something to clip →') }}</span></span>
+  </article>
+  {% endif %}
+  {% for c in calendars %}{{ calendar_card(c, covers, liked, followed, mine=true) }}{% endfor %}
+</div>
+
+<form method="post" action="/my/calendars" id="new-calendar" class="box mt-10 max-w-xl space-y-4">
+  {{ csrf_input | safe }}
+  <h2 class="section-title">{{ t('New calendar') }}</h2>
+  <label class="floating-label"><span>{{ t('Title') }}</span><input name="title" class="input w-full" required maxlength="60" placeholder="{{ t('Food days') }}" /></label>
+  {{ emoji_field('', required=false) }}
+  <label class="floating-label"><span>{{ t('About it (optional)') }}</span><textarea name="blurb" class="textarea w-full" rows="2" maxlength="500"></textarea></label>
+  <fieldset class="space-y-1"><legend class="fieldset-legend mb-1">{{ t('Start from') }}</legend>
+    <label class="flex items-center gap-2"><input type="radio" name="start" value="" class="radio radio-sm" checked /> {{ t('Empty') }}</label>
+    <label class="flex items-center gap-2"><input type="radio" name="start" value="international" class="radio radio-sm" /> {{ t('A copy of International Days') }}</label></fieldset>
+  {{ visibility_picker('private') }}
+  <button class="btn btn-primary">{{ t('Create') }}</button>
+</form>
+{% else %}
+<div class="panel p-6 max-w-xl">
+  <h2 class="headline headline-lg">{{ t('Start your own clippings') }}</h2>
+  <p>{{ t('Keep the days you like in a calendar of your own. They show up on your page when the day comes, and on your phone or Pebble watch if you link one.') }}</p>
+  <p class="mt-4"><a class="btn btn-primary" rel="nofollow" href="/auth/login?{{ {'next': '/calendars?tab=mine'} | urlencode }}">{{ t('Log in to start') }}</a></p>
+</div>
+{% endif %}
 {% endblock %}

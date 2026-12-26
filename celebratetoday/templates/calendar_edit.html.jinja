@@ -13,12 +13,12 @@
     {{ visibility_picker(calendar_visibility(c), c) }}
     {% if unreviewed %}<p class="text-xs text-warning">{{ tn('{n} of your own events aren\'t in the library; an admin looks at those before listing.', '{n} of your own events aren\'t in the library; an admin looks at those before listing.', unreviewed.count) }}</p>{% endif %}
     <button class="btn btn-primary btn-pop w-full">{{ t('Save') }}</button>
-    {% if c.owner_id %}<button class="btn btn-outline btn-error btn-sm w-full" formaction="/calendars/{{ c.id }}/delete">{{ t('Delete calendar') }}</button>{% endif %}
+    {% if c.owner_id and not c.clippings %}<button class="btn btn-outline btn-error btn-sm w-full" formaction="/calendars/{{ c.id }}/delete">{{ t('Delete calendar') }}</button>{% endif %}
   </form>
   <section>
     <div class="flex items-center gap-3 mb-3">
       <h2 class="font-display text-2xl flex-1">{{ t('Events') }}</h2>
-      <a class="btn btn-sm btn-pop btn-primary" href="/events">{{ t('Add from the library') }}</a>
+      <a class="btn btn-sm btn-pop btn-primary" href="{{ (calendar_url(c) ~ '?add=1#add-events') if c.owner_id == user.id else '/events' }}">{{ t('Add from the library') }}</a>
     </div>
     <p class="text-xs text-base-content/60 mb-3">{{ t("Each event can use a different emoji in this calendar than the library's. Leave it empty to use the library emoji.") }}</p>
     {% for m, items in by_month.items() %}

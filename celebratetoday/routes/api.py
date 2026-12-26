@@ -17,7 +17,7 @@ from litestar.params import Body, FromPath, FromQuery, QueryParameter
 
 from .. import dates, db, i18n, services
 from ..config import settings
-from ..web import require_login, write_rate_limit
+from ..web import clippings_name, require_login, write_rate_limit
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 
@@ -33,6 +33,50 @@ def _like_event(user: dict, event_id: int, liked: bool) -> Response:
     except services.InputError as exc:
         return err(str(exc), 404)
     return Response({"liked": liked, "count": e["likes"]})
+
+
+def _clip_event(
+    request: Request, user: dict, event_id: int, on: bool, calendar: int | None
+) -> Response:
+    """Clip an event into one of the person's calendars, or take it out. `calendar` (an id, 0 for
+    Clippings) defaults to the one last clipped into. Answers with that calendar, which the toast
+    names, and `in`: every calendar of theirs that now holds the event."""
+    try:
+        with db.connect() as conn:
+            c = services.set_clip(
+                conn, user, event_id, on, calendar, **clippings_name(request, user)
+            )
+            now_in = services.clipped_events(conn, user, [event_id]).get(event_id, [])
+    except services.InputError as exc:
+        return err(str(exc), 404 if str(exc).startswith("No such") else 400)
+    shown = c and {
+        "id": services.clip_id(c), "title": c["title"], "url": services.calendar_url(c)
+    }  # fmt: skip
+    return Response({"in": now_in, "calendar": shown})
+
+
+@post(
+    "/api/events/{event_id:int}/clip", sync_to_thread=True, guards=[require_login], status_code=200
+)
+def event_clip(
+    request: Request,
+    user: NamedDependency[dict | None],
+    event_id: FromPath[int],
+    calendar: FromQuery[int | None] = None,
+) -> Response:
+    return _clip_event(request, user, event_id, True, calendar)
+
+
+@delete(
+    "/api/events/{event_id:int}/clip", sync_to_thread=True, guards=[require_login], status_code=200
+)
+def event_unclip(
+    request: Request,
+    user: NamedDependency[dict | None],
+    event_id: FromPath[int],
+    calendar: FromQuery[int | None] = None,
+) -> Response:
+    return _clip_event(request, user, event_id, False, calendar)
 
 
 def _like_calendar(user: dict, calendar_id: int, liked: bool) -> Response:
@@ -346,6 +390,8 @@ def pebble_me(data: Form) -> Response:
 router = Router(
     path="/",
     route_handlers=[
+        event_clip,
+        event_unclip,
         event_like,
         event_unlike,
         calendar_like,

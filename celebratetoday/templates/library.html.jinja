@@ -64,10 +64,10 @@
 
     {# The events listed below, one at a time, as on the front page. #}
     {% set n = events | length %}{% set shown = story_shown if story_shown < n else 0 %}
-    {{ browse_cycle(events, shown, 0, n, events_url(base, page=page, story=(shown - 1) % n) if n, events_url(base, page=page, story=(shown + 1) % n) if n, liked, my_calendars, in_calendar, user, show_date=(view == 'all')) }}
+    {{ browse_cycle(events, shown, 0, n, events_url(base, page=page, story=(shown - 1) % n) if n, events_url(base, page=page, story=(shown + 1) % n) if n, liked, clipped, user, show_date=(view == 'all')) }}
 
     <div class="grid xl:grid-cols-2 gap-3">
-      {% for e in events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_date=(view == 'all'), selectable=(user and my_calendars)) }}{% else %}
+      {% for e in events %}{{ event_card(e, e.id in liked, clipped, user, show_date=(view == 'all'), selectable=(user and my_calendars)) }}{% else %}
       <div class="panel p-6 xl:col-span-2">{{ t('No events match on {day}.', day=day_label) if view == 'day' else t('No events match.') }}
         {% if user %}<a class="link" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">{{ t('Add one.') }}</a>{% endif %}</div>{% endfor %}
     </div>
