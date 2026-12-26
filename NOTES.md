@@ -468,6 +468,9 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed at the top, centred. Success and
   info close after 7 seconds, not while hovered or focused; errors and warnings stay. Without
   scripting they sit in the page. Form errors (`error=`) and standing notices stay inline.
+- **/calendars** has tabs like /events: Public (listed) and Mine (`?tab=mine`: everything the
+  viewer made, Clippings first, and the new-calendar form, both moved from /my). A visitor's Mine
+  says what clippings are for.
 
 ### Language selection (phase 1b, 2026-12-19)
 

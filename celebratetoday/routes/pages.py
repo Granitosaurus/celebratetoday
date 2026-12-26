@@ -604,23 +604,39 @@ def event_action(
 # --------------------------------------------------------------------- calendars
 
 
+MY_CALENDARS = "/calendars?tab=mine"
+NEW_CALENDAR = MY_CALENDARS + "#new-calendar"
+
+
 @get("/calendars", sync_to_thread=True)
 def calendars(
-    request: Request, user: NamedDependency[dict | None], sort: FromQuery[str] = "likes"
+    request: Request,
+    user: NamedDependency[dict | None],
+    sort: FromQuery[str] = "likes",
+    tab: FromQuery[str] = "public",
 ) -> Template:
+    """Two tabs, as on /events: the listed calendars, and "mine", everything the viewer made
+    (private or not) with the form for a new one. A visitor's "mine" says why to log in."""
     lang = i18n.request_lang(request, user)
+    mine = tab == "mine"
+    intl = None
     with db.read() as conn:
-        rows = services.listed_calendars(conn, sort=sort, limit=96)
-        intl = services.international_calendar(conn)
-        services.translate_calendars(conn, [*rows, *([intl] if intl else [])], lang)
-        covers = services.cover_events(conn, [c["id"] for c in [*rows, *([intl] if intl else [])]])
-        liked = services.liked_calendar_ids(
-            conn, user, [c["id"] for c in [*rows, *([intl] if intl else [])]]
-        )
+        if mine:
+            rows = services.user_calendars(conn, user["id"]) if user else []
+        else:
+            rows = services.listed_calendars(conn, sort=sort, limit=96)
+            intl = services.international_calendar(conn)
+        shown = [*rows, *([intl] if intl else [])]
+        if not mine:  # one's own stay as written
+            services.translate_calendars(conn, shown, lang)
+        ids = [c["id"] for c in shown]
+        covers = services.cover_events(conn, ids)
+        liked = services.liked_calendar_ids(conn, user, ids)
         followed = _followed(conn, user)
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
         liked=liked, followed=followed, intl=intl, sort=sort, content_lang=lang,
+        tab="mine" if mine else "public", noindex=mine,
     )  # fmt: skip
 
 
@@ -728,7 +744,7 @@ def mytoday_subscribe(
 
 @get("/my/calendars", sync_to_thread=False)
 def my_calendars_moved() -> Redirect:
-    return Redirect("/my#my-cals", status_code=301)
+    return Redirect(MY_CALENDARS, status_code=301)
 
 
 @get("/my", guards=[require_login], sync_to_thread=True)
@@ -737,8 +753,8 @@ def mine(
 ) -> Template:
     """Everything that's yours, top to bottom: today in the calendars you follow (like /today,
     the server renders UTC's day and app.js swaps in the browser's own with `?day=mm-dd`), the
-    calendars you follow, the two ways to add more, then every event and calendar you made with
-    where it stands."""
+    calendars you follow, the two ways to add more, then every event you made with where it
+    stands. The calendars you made are on /calendars?tab=mine."""
     now = dates.today()
     md = dates.parse_key(day)
     if md == (2, 29) and not dates.is_leap(now.year):
@@ -770,7 +786,7 @@ def mine(
         today=payload, followed_calendars=followed, by_id={c["id"]: c for c in followed},
         choices=list({c["id"]: c for c in choices}.values()),
         key=dates.key(month, dom), nudge=md is None, now_key=dates.key(now.month, now.day),
-        calendars=rows, events=events, in_review=in_review, visibility="private",
+        calendars=rows, events=events, in_review=in_review,
         new_event_key=dates.key(month, dom), content_lang=lang,
     )  # fmt: skip
 
@@ -790,7 +806,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
                 services.add_calendar_events(conn, user, c["id"], ids)
     except services.InputError as exc:
         flash(request, exc, "error")
-        return Redirect("/my#new-calendar")
+        return Redirect(NEW_CALENDAR)
     flash(request, "Calendar created. Add events from the library.", "success")
     return Redirect(services.calendar_url(c) + "/edit")
 
@@ -940,7 +956,7 @@ def calendar_action(
     data: Form,
 ) -> Redirect:
     """Form posts from the calendar pages and the event cards (add to calendar)."""
-    fallback = "/my#my-cals"
+    fallback = MY_CALENDARS
     try:
         with db.connect() as conn:
             if action == "settings":
@@ -970,7 +986,7 @@ def calendar_action(
             elif action == "delete":
                 services.delete_calendar(conn, user, calendar_id)
                 flash(request, "Calendar deleted.", "success")
-                return Redirect("/my#new-calendar")
+                return Redirect(NEW_CALENDAR)
             elif action == "clone":
                 new, skipped = services.clone_calendar(conn, user, calendar_id)
                 flash(request, "Copied to your calendars.", "success")
@@ -998,7 +1014,7 @@ def clip(request: Request, user: NamedDependency[dict | None], data: Form) -> Re
     eid = (_ids(data) or [0])[0]
     on = data.get("on") != "0"
     cid = int(v) if re.fullmatch(r"[0-9]{1,18}", v := data.get("calendar_id", "")) else None
-    back = _back(request, "/my#my-cals").split("#")[0] + (f"#event-{eid}" if eid else "")
+    back = _back(request, MY_CALENDARS).split("#")[0] + (f"#event-{eid}" if eid else "")
     if not user:
         return Redirect(_login_url(back, eid if on else 0))
     try:
@@ -1054,7 +1070,7 @@ def calendar_add(request: Request, user: NamedDependency[dict | None], data: For
             exc if isinstance(exc, services.InputError) else "Pick a calendar.",
             "error",
         )
-    return Redirect(_back(request, "/my#my-cals"))
+    return Redirect(_back(request, MY_CALENDARS))
 
 
 def _matching_ids(conn, user: dict, data: dict) -> list[int]:
