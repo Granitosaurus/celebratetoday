@@ -56,7 +56,7 @@ def ics_years(today: date) -> tuple[int, ...]:
 
 def ics(c: dict, events: list[dict]) -> str:
     """`events` for `ics_years`. A fixed day is one yearly event; a moving one is an event per
-    year; one of a single year stands alone."""
+    date; one of a single year stands alone."""
     lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
@@ -68,8 +68,12 @@ def ics(c: dict, events: list[dict]) -> str:
         "REFRESH-INTERVAL;VALUE=DURATION:P1D",
         "X-PUBLISHED-TTL:P1D",
     ]
+    seen: set[str] = set()
     for e in events:
         uid = f"event-{e['id']}-{e['year']}" if e["moves"] else f"event-{e['id']}"
+        if uid in seen:  # another date in the same year
+            uid += f"-{e['month']:02}{e['day']:02}"
+        seen.add(uid)
         url = settings.url(services.event_url(e))
         about = f"{e['description']}\n\n{url}" if e["description"] else url
         stamp = db.parse_iso(e["updated_at"])

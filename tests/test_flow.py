@@ -264,7 +264,7 @@ def test_new_event_form_prefills_today_and_tag_picker(client):
     login_as(client, make_user())
     page = client.get("/events/new").text
     assert "data-prefill-today" in page and "data-tag-picker" in page
-    assert "Same date every year" not in page and "<details" in page  # year is tucked away
+    assert 'value="yearly" class="radio radio-sm" checked' in page  # the usual kind of day
     explicit = client.get("/events/new?date=03-04").text
     assert "data-prefill-today" not in explicit
 

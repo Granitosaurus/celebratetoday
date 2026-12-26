@@ -21,6 +21,8 @@ from ..web import clippings_name, flash, render, require_login, write_rate_limit
 from .auth import _login_url, _safe_next
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
+# A form with fields that can be there several times (countries, dates, links): then a list.
+ListForm = Annotated[dict[str, str | list[str]], Body(media_type=RequestEncodingType.URL_ENCODED)]
 PAGE = 60
 FIND = 24  # events per page of "Add events" on a calendar page
 BROWSE_EACH_WAY = 30  # stories sent on either side of the one a calendar page shows
@@ -431,8 +433,15 @@ def _event_data(data: dict) -> dict:
     return data
 
 
-def _form_context(data: dict | None = None) -> dict:
+def _form_context(data: dict | None = None, event: dict | None = None) -> dict:
+    """What the event form shows: `data` as an event row or as just posted. `event` is the one
+    being edited. Fields with several boxes always have one to show."""
     form = dict(data or {})
+    if "also_in" in form:  # a row
+        form["scope"], form["url"] = services.countries_of(form), services.links_of(form)
+    for field in ("scope", "date", "url"):
+        v = form.get(field) or []
+        form[field] = [x for x in ([v] if isinstance(v, str) else v) if x] or [""]
     if isinstance(form.get("tags"), list):
         form["tags"] = " ".join(form["tags"])
     return {
@@ -441,6 +450,11 @@ def _form_context(data: dict | None = None) -> dict:
         "tags": services.TAGS,
         "month_names": dates.MONTH_NAMES,
         "max_tags": services.MAX_TAGS,
+        "max_links": services.MAX_LINKS,
+        "max_countries": services.MAX_COUNTRIES,
+        "max_dates": services.MAX_DATES,
+        "years": (services.YEAR_MIN, services.YEAR_MAX),
+        "dates_locked": bool(event) and services.dates_locked(event),
     }
 
 
@@ -468,7 +482,7 @@ def event_new(
 
 @post("/events/new", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True)
 def event_create(
-    request: Request, user: NamedDependency[dict | None], data: Form
+    request: Request, user: NamedDependency[dict | None], data: ListForm
 ) -> Template | Redirect:
     data = _event_data(data)
     try:
@@ -515,6 +529,10 @@ def event_page(
         homes = services.translate_calendars(
             conn, services.event_home_calendars(conn, e["id"]), lang
         )
+        sources = services.event_sources(conn, e)
+        # A person's own list of dates; a library day's come from a rule nobody needs listed.
+        own = services.event_dates(conn, e) if e["moves"] and e["owner_id"] is not None else []
+    page_lang = ui.page_lang(lang, "event.html.jinja")
     return render(
         request,
         "event.html.jinja",
@@ -522,11 +540,15 @@ def event_page(
         e=e,
         also=also,
         homes=homes,
+        sources=sources,
+        own_dates=[
+            (dates.key(d.month, d.day), dates.label(d.month, d.day, page_lang), d.year) for d in own
+        ],
         day_key=dates.key(e["month"], e["day"]),
         dateline_day=_shown_date(e["month"], e["day"], e["year"] or dates.today().year),
         dateline_href=f"/{dates.key(e['month'], e['day'])}",
         can_edit=services.can_edit_event(e, user),
-        label=dates.label(e["month"], e["day"], ui.page_lang(lang, "event.html.jinja")),
+        label=dates.label(e["month"], e["day"], page_lang),
         countries=services.COUNTRIES,
         tags=services.TAGS,
         noindex=e["status"] != "public",
@@ -542,16 +564,18 @@ def event_edit(
 ) -> Template:
     with db.read() as conn:
         e = _event_or_404(conn, slug, user)
+        on = services.event_dates(conn, e)
     if not services.can_edit_event(e, user):
         raise NotFoundException()
-    return render(request, "event_form.html.jinja", user=user, event=e, **_form_context(dict(e)))
+    form = {**e, "repeat": "dates" if on else "yearly", "date": [d.isoformat() for d in on]}
+    return render(request, "event_form.html.jinja", user=user, event=e, **_form_context(form, e))
 
 
 @post(
     "/e/{slug:str}/edit", guards=[require_login], middleware=write_rate_limit, sync_to_thread=True
 )
 def event_update(
-    request: Request, user: NamedDependency[dict | None], slug: FromPath[str], data: Form
+    request: Request, user: NamedDependency[dict | None], slug: FromPath[str], data: ListForm
 ) -> Template | Redirect:
     data = _event_data(data)
     with db.connect() as conn:
@@ -564,7 +588,7 @@ def event_update(
         except services.InputError as exc:
             return render(
                 request, "event_form.html.jinja", status_code=400, user=user, event=e,
-                error=exc, **_form_context(data),
+                error=exc, **_form_context(data, e),
             )  # fmt: skip
     if was == "public" and e["status"] == "pending":
         flash(

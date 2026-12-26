@@ -524,6 +524,33 @@
   // Tag picker: type to find a tag from the fixed vocabulary, Enter/click adds it as a chip.
   // The real value lives in a hidden `tags` field (space separated); without JS the box
   // itself is submitted as `tag_entry` and the server splits it.
+  // Fields that can be there several times (dates, countries, links): add a row, remove a row.
+  for (const list of document.querySelectorAll("[data-rows]")) {
+    const more = list.querySelector("[data-row-add]");
+    const blank = list.querySelector("[data-row-blank]").content.firstElementChild;
+    const rows = () => [...list.querySelectorAll("[data-row]")];
+    const focus = row => row.querySelector("input, select").focus();
+    const sync = () => {
+      const all = rows();
+      more.hidden = all.length >= Number(list.dataset.max);
+      for (const r of all) r.querySelector("[data-row-remove]").hidden = all.length < 2;
+    };
+    more.addEventListener("click", () => {
+      const row = blank.cloneNode(true);
+      rows().at(-1).after(row);
+      sync();
+      focus(row);
+    });
+    list.addEventListener("click", e => {
+      const gone = e.target.closest("[data-row-remove]");
+      if (!gone) return;
+      gone.closest("[data-row]").remove();
+      sync();
+      focus(rows().at(-1));
+    });
+    sync();
+  }
+
   for (const picker of document.querySelectorAll("[data-tag-picker]")) {
     const hidden = picker.querySelector("input[type=hidden]");
     const entry = picker.querySelector("[data-tag-entry]");

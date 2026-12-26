@@ -32,6 +32,7 @@ uv run ct curate
 for f in seed/calendars/*.json; do uv run ct calendar import "$f"; done
 uv run ct wikidata import seed/wikidata/observances.json
 uv run ct curate
+uv run ct sources import seed/sources.json
 uv run ct translations import seed/translations/*.json
 uv run ct translate load
 ```

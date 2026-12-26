@@ -401,6 +401,11 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .tomorrow em { font-family: var(--font-display); font-style: italic; font-size: 1.15rem; }
 .tomorrow em a { color: inherit; text-decoration: none; }
 .tomorrow em a:hover { background: var(--color-marker); }
+/* The event form: fields with a row per value, and the half of "When is it?" that applies. */
+.field-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+[data-rows] [hidden] { display: none; }
+.event-when:has([value="dates"]:checked) .when-yearly,
+.event-when:has([value="yearly"]:checked) .when-dates { display: none; }
 .briefs { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.2rem; }
 @media (max-width: 900px) {
   .front { grid-template-columns: minmax(0, 1fr); }

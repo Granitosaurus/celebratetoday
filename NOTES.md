@@ -48,9 +48,20 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   - `events.month/day` of a moving event is only its key, the date in `seed/events.json`. Read
     the **`occurrences`** view (one row per event and date) for anything about dates, always
     filtered by year. It is fast by date, slow for a whole calendar: `calendar_events(years=)`.
+  - **People's own** events (2026-12-26): the form asks "Same date every year" or "Only on
+    certain dates", a date box each, several in one year allowed. One date is a plain `year`
+    event, more make it a moving one with rows in `event_dates`. Only the owner's events can be
+    re-dated this way: a library event that moves keeps its seed's dates (`dates_locked`).
   - `events.year` alone still means "that year only" (an eclipse, a country's bridge day).
   - A calendar spec's rows may carry `rule`/`dates` too. A country spec's "Easter 2027" finds
     the library's moving Easter (`find_duplicate`), so import moving days before calendars.
+- **Several countries** (schema v13, 2026-12-26): `events.scope` is the first (or `WW`) and
+  `events.also_in` the rest, so the watch export and the API's `scope` stay one code. Read them
+  with `services.countries_of`. `ct curate` files the event in each country's calendar and the
+  country filter finds it under each. An import row or the form gives them as one `scope`
+  ("LT LV", or a list); naming a country beats Worldwide.
+- **Several source links**: `events.url` is the first, `events.links` the rest
+  (`services.links_of`). They are the person's, apart from the curated `event_sources`.
 - **Public calendars show everything in them**, the owner's unreviewed private events
   included (`can_view_event` encodes this), as with sticker.homes' homes. Cloning skips
   events the cloner can't use, so private events don't spread.
@@ -674,11 +685,25 @@ Gaps: Kosovo (XK) isn't in `countries.json`, so its holidays were dropped; a cou
 that duplicates a worldwide library event (Emancipation Day, May 1) isn't in that country's
 calendar.
 
+### Sources (`ct sources import`, schema v12, 2026-12-26)
+
+An event page lists **Sources** in the side column: the rows of `event_sources`, then the event's
+own `url` unless it is one of them. `seed/sources.json` is the truth for the curated ones (an
+event that isn't in it loses its rows), found by name and date like translations; `calendars`
+gives one list to everything in a site calendar (name days). To add or fix one, edit the file;
+every deploy loads it (`ct load-seeds`).
+It was filled from Wikidata sitelinks and official websites (only those that answered; un.org
+blocks scripts, so its links weren't checked), and by matching names to Wikipedia articles, with
+the library's matches read through and corrected by hand. A food or fun day without an article of
+its own links to its subject ("National Ravioli Day" to Ravioli). About 150 invented days
+("National Goof Off Day") have no source rather than a far-fetched one.
+`events.source` is only which import a row came from (code depends on it) and is never shown.
+
 ## Curated sets (Astronomy, Moon)
 
 **Deploys load them** (2026-12-24): after a restart `tasks.py` runs `ct load-seeds`, which imports
 the specs in `seed/calendars/` that changed since the last time (hashes in
-`data/loaded-seeds.json`), then `seed/translations/*.json` and `ct translate load`. Not included:
+`data/loaded-seeds.json`), then `seed/sources.json`, `seed/translations/*.json` and `ct translate load`. Not included:
 `ct import`, `ct moving import`, `ct wikidata import` and `ct curate`; run those by hand.
 
 A curated set is a listed calendar owned by the site, loaded from `seed/calendars/<name>.json`

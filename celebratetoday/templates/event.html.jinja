@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import status_badge, like_button, clip, kicker_for with context %}
+{% from "_macros.html.jinja" import status_badge, like_button, clip, kicker_for, places with context %}
 {% block title %}{{ e.name }} · {{ label }} · {{ site_name }}{% endblock %}
 {% block description %}{{ e.description or t('{name} on {date}', name=e.name, date=label) }}{% endblock %}
 {% block ears %}
@@ -13,14 +13,13 @@
   <article class="article-main">
     <span class="lbl kicker">{{ kicker_for(e) }}</span>
     <h1 class="headline headline-page"{{ lang_attrs(e, 'name') }}>{{ e.name }}</h1>
-    <p class="deck"><a class="link" href="/{{ day_key }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% endif %}{% if e.moves %}, {{ t('on another date each year') }}{% elif not e.year %}, {{ t('every year') }}{% endif %} · {{ country_name(e.scope, countries[e.scope]) }}</p>
+    <p class="deck"><a class="link" href="/{{ day_key }}">{{ label }}</a>{% if e.year %} {{ e.year }}{% endif %}{% if e.moves %}, {{ t('on several dates') if own_dates else t('on another date each year') }}{% elif not e.year %}, {{ t('every year') }}{% endif %} · {{ places(e) }}</p>
     <div class="meta">{{ status_badge(e) }}{% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}" title="{{ tag_name(tags[tag]) }}">{{ tag_name(tag) }}</a>{% endfor %}</div>
 
     <div class="article-body">
       <figure class="photo square"><div class="plate">{{ event_img(e, 'press', alt=t('{name}, its key emoji', name=e.name)) }}</div></figure>
       <div>
         {% if e.description %}<p class="dropcap"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
-        {% if e.url %}<p class="mt-2"><a class="more lbl" href="{{ e.url }}" rel="noopener nofollow ugc">{{ t('Source ↗') }}</a></p>{% endif %}
         <div class="byline">
           {{ clip(e, clipped, user) }}
           {{ like_button('/api/events/%d/like' % e.id, e.id in liked, e.likes, user, e.owner_id) }}
@@ -33,7 +32,7 @@
         </noscript>
         {% endif %}
         <p class="meta lbl mt-3">
-          {% if e.owner_acct %}<span>{% set owner %}<a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a>{% endset %}{{ th('by {owner}', owner=owner) }}</span>{% elif e.source %}<span>{{ t('source: {source}', source=e.source) }}</span>{% endif %}
+          {% if e.owner_acct %}<span>{% set owner %}<a class="link" href="/user/{{ e.owner_acct }}">@{{ e.owner_acct }}</a>{% endset %}{{ th('by {owner}', owner=owner) }}</span>{% endif %}
           <a class="link" rel="nofollow" href="/translate/event/{{ e.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>
           <a class="link" href="/claims?target={{ (base_url ~ path) | urlencode }}">{{ t('Report') }}</a>
         </p>
@@ -61,6 +60,22 @@
       <span class="lbl">{{ t('In these calendars') }}</span>
       <ul class="briefs mt-2">
         {% for c in homes %}<li class="flex gap-2 items-center">{{ emoji_img(c.emoji, 'flat', 'emoji-flat') if c.emoji }}<a class="link" href="{{ calendar_url(c) }}"{{ lang_attrs(c, 'title') }}>{{ c.title }}</a></li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if own_dates %}
+    <section class="box">
+      <span class="lbl">{{ t('Dates') }}</span>
+      <ul class="briefs mt-2">
+        {% for key, day, year in own_dates %}<li><a class="link" href="/{{ key }}">{{ day }}</a> {{ year }}</li>{% endfor %}
+      </ul>
+    </section>
+    {% endif %}
+    {% if sources %}
+    <section class="box">
+      <span class="lbl">{{ t('Sources') }}</span>
+      <ul class="briefs mt-2">
+        {% for s in sources %}<li><a class="link" href="{{ s.url }}" rel="noopener{{ '' if s.curated else ' nofollow ugc' }}">{% if s.title %}<span lang="{{ s.lang }}">{{ s.title }}</span> · {% endif %}{{ s.site }} ↗</a></li>{% endfor %}
       </ul>
     </section>
     {% endif %}

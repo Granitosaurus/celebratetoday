@@ -1,6 +1,19 @@
 {% extends "base.html.jinja" %}
 {% from "_macros.html.jinja" import emoji_field with context %}
 {% block title %}{{ t('Edit event') if event else t('New event') }} · {{ site_name }}{% endblock %}
+{# A field that can be there several times: a row each, added and removed by app.js. Without
+   JavaScript a few spare rows are there instead; empty ones are ignored. #}
+{% macro rows(values, max, add, row) %}
+<div data-rows data-max="{{ max }}">
+  {% for v in values %}<div data-row class="field-row">{{ row(v, loop.first) }}<button type="button" class="btn btn-sm btn-ghost" data-row-remove hidden aria-label="{{ t('Remove') }}">×</button></div>{% endfor %}
+  <template data-row-blank><div data-row class="field-row">{{ row('', false) }}<button type="button" class="btn btn-sm btn-ghost" data-row-remove aria-label="{{ t('Remove') }}">×</button></div></template>
+  <noscript>{% for _ in range(3) %}<div class="field-row">{{ row('', false) }}</div>{% endfor %}</noscript>
+  <button type="button" class="btn btn-sm btn-ghost mt-2" data-row-add hidden>+ {{ add }}</button>
+</div>
+{% endmacro %}
+{% macro country_row(v, first) %}<select name="scope" class="select w-full" aria-label="{{ t('Country') }}">{% if first %}<option value="WW">{{ t('Worldwide') }}</option>{% else %}<option value="">{{ t('Pick a country') }}</option>{% endif %}{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if v == code }}>{{ country_name(code, name) }}</option>{% endfor %}</select>{% endmacro %}
+{% macro date_row(v, first) %}<input name="date" type="date" class="input w-full" min="{{ years[0] }}-01-01" max="{{ years[1] }}-12-31" value="{{ v }}" aria-label="{{ t('Date') }}" />{% endmacro %}
+{% macro link_row(v, first) %}<input name="url" class="input w-full" maxlength="500" value="{{ v }}" placeholder="https://" aria-label="{{ t('Source link') }}" />{% endmacro %}
 {% block content %}
 <div class="max-w-xl mx-auto panel p-6 space-y-4">
   <h1 class="font-display text-3xl">{{ t('Edit event') if event else t('Add an event') }}</h1>
@@ -11,19 +24,28 @@
       <input name="name" class="input w-full" required maxlength="80" value="{{ form.name or '' }}" placeholder="{{ t('International Chess Day') }}" /></label>
     {{ emoji_field(form.emoji) }}
     <p class="text-xs text-base-content/60 -mt-2">{{ t('One emoji, no flags or skin tones (the watch draws those all the same). Search the {count} the Pebble can draw.', count=num(1300)) }}</p>
-    <div class="grid grid-cols-2 gap-3">
-      <label class="floating-label"><span>{{ t('Month') }}</span>
-        <select name="month" class="select w-full" required>{% for n in month_names %}<option value="{{ loop.index }}" {{ 'selected' if form.month | string == loop.index | string }}>{{ month_title(loop.index) }}</option>{% endfor %}</select></label>
-      <label class="floating-label"><span>{{ t('Day') }}</span>
-        <input name="day" type="number" min="1" max="31" class="input w-full" required value="{{ form.day or '' }}" /></label>
-    </div>
-    {% if form.moves %}<p class="text-xs text-base-content/60 -mt-2">{{ t('This day falls on another date each year, so its date can’t be changed here.') }}</p>{% endif %}
-    <details class="text-sm" {{ 'open' if form.year }}>
-      <summary class="cursor-pointer text-base-content/70">{{ t('Only for one specific year? (floating days)') }}</summary>
-      <label class="floating-label mt-2 w-40"><span>{{ t('Year') }}</span><input name="year" type="number" min="2000" max="2100" class="input input-sm w-full" value="{{ form.year or '' }}" /></label>
-    </details>
-    <label class="floating-label"><span>{{ t('Where is it observed?') }}</span>
-      <select name="scope" class="select w-full"><option value="WW">{{ t('Worldwide') }}</option>{% for code, name in countries.items() if code != 'WW' %}<option value="{{ code }}" {{ 'selected' if form.scope == code }}>{{ country_name(code, name) }}</option>{% endfor %}</select></label>
+    {% if dates_locked %}<p class="text-xs text-base-content/60">{{ t('This day falls on another date each year, so its date can’t be changed here.') }}</p>
+    {% else %}
+    <fieldset class="space-y-2 event-when">
+      <legend class="text-sm font-semibold">{{ t('When is it?') }}</legend>
+      <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="repeat" value="yearly" class="radio radio-sm"{{ ' checked' if form.repeat != 'dates' }} />{{ t('Same date every year') }}</label>
+      <label class="flex items-center gap-2 text-sm cursor-pointer"><input type="radio" name="repeat" value="dates" class="radio radio-sm"{{ ' checked' if form.repeat == 'dates' }} />{{ t('Only on certain dates') }}</label>
+      <div class="when-yearly grid grid-cols-2 gap-3">
+        <label class="floating-label"><span>{{ t('Month') }}</span>
+          <select name="month" class="select w-full">{% for n in month_names %}<option value="{{ loop.index }}" {{ 'selected' if form.month | string == loop.index | string }}>{{ month_title(loop.index) }}</option>{% endfor %}</select></label>
+        <label class="floating-label"><span>{{ t('Day') }}</span>
+          <input name="day" type="number" min="1" max="31" class="input w-full" value="{{ form.day or '' }}" /></label>
+      </div>
+      <div class="when-dates">
+        <p class="text-xs text-base-content/60">{{ t('For a day that moves from year to year, or one with several dates: add each date.') }}</p>
+        {{ rows(form.date, max_dates, t('Add a date'), date_row) }}
+      </div>
+    </fieldset>
+    {% endif %}
+    <fieldset>
+      <legend class="text-sm font-semibold">{{ t('Where is it observed?') }}</legend>
+      {{ rows(form.scope, max_countries, t('Add a country'), country_row) }}
+    </fieldset>
     <div data-tag-picker data-max="{{ max_tags }}" data-remove="{{ t('Remove') }}" data-invalid="{{ t('Pick a tag from the list') }}">
       <span class="text-sm font-semibold">{{ t('Tags') }}</span>
       <input type="hidden" name="tags" value="{{ form.tags or '' }}" />
@@ -34,8 +56,10 @@
     </div>
     <label class="floating-label"><span>{{ t('Description (optional)') }}</span>
       <textarea name="description" class="textarea w-full" rows="2" maxlength="300">{{ form.description or '' }}</textarea></label>
-    <label class="floating-label"><span>{{ t('Source link (optional, https://)') }}</span>
-      <input name="url" class="input w-full" maxlength="500" value="{{ form.url or '' }}" /></label>
+    <fieldset>
+      <legend class="text-sm font-semibold">{{ t('Source links (optional, https://)') }}</legend>
+      {{ rows(form.url, max_links, t('Add a link'), link_row) }}
+    </fieldset>
     {% if not event %}
     <fieldset class="space-y-2">
       <label class="flex items-start gap-3 p-3 rounded-xl bg-base-200 cursor-pointer"><input type="radio" name="visibility" value="private" class="radio radio-sm radio-primary mt-0.5" checked /><span class="text-sm">{% set lbl %}<strong>{{ t('Private') }}</strong>{% endset %}{{ th('{label}: only you, for your own calendars.', label=lbl) }}</span></label>

@@ -65,11 +65,13 @@ CREATE TABLE IF NOT EXISTS events (
     day          INTEGER NOT NULL,
     year         INTEGER,
     moves        INTEGER NOT NULL DEFAULT 0,    -- 1: dated per year in event_dates
-    scope        TEXT NOT NULL DEFAULT 'WW',  -- 'WW' or ISO 3166-1 alpha-2
+    scope        TEXT NOT NULL DEFAULT 'WW',  -- 'WW' or ISO 3166-1 alpha-2: the (first) country
+    also_in      TEXT NOT NULL DEFAULT '',    -- further countries, space separated
     tags         TEXT NOT NULL DEFAULT '',    -- space separated, from services.TAGS
     description  TEXT NOT NULL DEFAULT '',
     url          TEXT NOT NULL DEFAULT '',    -- https:// source / official page
-    source       TEXT NOT NULL DEFAULT 'user',  -- 'user' | 'un' | 'thereisadayforthat' | ...
+    links        TEXT NOT NULL DEFAULT '',    -- further ones, one per line
+    source       TEXT NOT NULL DEFAULT 'user',  -- which import it came from; never shown
     source_lang  TEXT NOT NULL DEFAULT 'en',    -- language name/description are written in
     popularity   INTEGER NOT NULL DEFAULT 0,    -- Wikipedias covering it; ranks after likes
     wikidata     TEXT,                          -- Wikidata item (Q...) it was imported from
@@ -86,16 +88,28 @@ CREATE INDEX IF NOT EXISTS events_date ON events (month, day);
 CREATE INDEX IF NOT EXISTS events_owner ON events (owner_id);
 CREATE INDEX IF NOT EXISTS events_status ON events (status);
 
--- When a moving event (events.moves) falls, one row per year. A year without a row is one it
--- isn't shown in. Written by `ct moving import` and `ct calendar import` (see moving.py).
+-- When a moving event (events.moves) falls: usually a date per year, but a person's event may
+-- have several in one. A year without a row is one it isn't shown in. Written by the event form,
+-- `ct moving import` and `ct calendar import` (see moving.py).
 CREATE TABLE IF NOT EXISTS event_dates (
     event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
     year     INTEGER NOT NULL,
     month    INTEGER NOT NULL,
     day      INTEGER NOT NULL,
-    PRIMARY KEY (event_id, year)
+    PRIMARY KEY (event_id, year, month, day)
 ) WITHOUT ROWID;
 CREATE INDEX IF NOT EXISTS event_dates_date ON event_dates (month, day, year);
+
+-- Where to read more about an event: its Wikipedia article, the day's own website. Shown in
+-- this order under "Sources" on its page, after which comes `events.url`. Curated: written only
+-- by `ct sources import` from seed/sources.json.
+CREATE TABLE IF NOT EXISTS event_sources (
+    event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+    position INTEGER NOT NULL,
+    title    TEXT NOT NULL,
+    url      TEXT NOT NULL,
+    PRIMARY KEY (event_id, position)
+) WITHOUT ROWID;
 
 -- Full-text index over name/tags/description (trigram: matches inside words).
 CREATE VIRTUAL TABLE IF NOT EXISTS events_fts USING fts5(
@@ -278,7 +292,7 @@ CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, cre
 CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 13
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -337,6 +351,15 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
         cols = {r[1] for r in conn.execute("PRAGMA table_info(calendars)")}
         if "clipped_at" not in cols:
             conn.execute("ALTER TABLE calendars ADD COLUMN clipped_at TEXT")
+    if version < 12:
+        pass  # v12: event_sources, created by SCHEMA above
+    if version < 13:
+        # v13: more countries and links per event, and more than one date in a year.
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(events)")}
+        for col in ("also_in", "links"):
+            if col not in cols:
+                conn.execute(f"ALTER TABLE events ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
+        _widen_event_dates(conn)
     conn.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS calendars_clippings ON calendars (owner_id)"
         " WHERE clippings = 1"
@@ -352,9 +375,33 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
     )
 
 
+def _widen_event_dates(conn: sqlite3.Connection) -> None:
+    """Rebuild `event_dates` with the whole date in its key (it was one date per year)."""
+    keys = [r[1] for r in conn.execute("PRAGMA table_info(event_dates)") if r[5]]
+    if "month" in keys:
+        return
+    conn.execute("DROP VIEW IF EXISTS occurrences")  # it reads the table; made again after this
+    conn.execute(
+        """CREATE TABLE event_dates_new (
+               event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+               year     INTEGER NOT NULL,
+               month    INTEGER NOT NULL,
+               day      INTEGER NOT NULL,
+               PRIMARY KEY (event_id, year, month, day)
+           ) WITHOUT ROWID"""
+    )
+    conn.execute(
+        "INSERT INTO event_dates_new (event_id, year, month, day)"
+        " SELECT event_id, year, month, day FROM event_dates"
+    )
+    conn.execute("DROP TABLE event_dates")
+    conn.execute("ALTER TABLE event_dates_new RENAME TO event_dates")
+    conn.execute("CREATE INDEX event_dates_date ON event_dates (month, day, year)")
+
+
 def _create_occurrences(conn: sqlite3.Connection) -> None:
     """`occurrences`: events with the date each falls on. One row per event, except a moving
-    one has a row per year with that year's month, day and year. Its columns are the events
+    one has a row per date with that date's month, day and year. Its columns are the events
     table's, so it is made again whenever that changes."""
     cols = [r[1] for r in conn.execute("PRAGMA table_info(events)")]
     plain = ", ".join(f"e.{c}" for c in cols)

@@ -31,7 +31,7 @@
     <div class="meta mt-1 text-xs">
       {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}{% if cal %}<a class="event-cal" href="{{ calendar_url(cal) }}" title="{{ cal.title }}"{{ lang_attrs(cal, 'title') }}>{{ cal.title }}</a>{% endif %}
       {% if show_date %}<a class="link lbl" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(e.month) }} {{ e.day }}</a>{% endif %}
-      <span class="badge badge-ghost badge-sm" title="{{ country_name(e.scope, countries[e.scope] if countries else '') }}">{{ e.scope }}</span>
+      <span class="badge badge-ghost badge-sm" title="{{ places(e) }}">{{ e.scope }}{% if e.also_in %} +{{ e.also_in.split() | length }}{% endif %}</span>
       {% if e.year and not e.moves %}<span class="badge badge-ghost badge-sm">{{ t('{year} only', year=e.year) }}</span>{% endif %}
       {{ status_badge(e) }}
       {% for tag in e.tags.split() %}<a rel="nofollow" class="tag-chip" href="/events?tag={{ tag }}">{{ tag_name(tag) }}</a>{% endfor %}
@@ -119,10 +119,18 @@
      'Last quarter': t('Last quarter'), 'Waning crescent': t('Waning crescent')}.get(name, name) -}}
 {%- endmacro %}
 
+{# Where an event is observed: "Worldwide", or its countries; past `most` they are counted. #}
+{% macro places(e, most=99) -%}
+{%- set codes = [e.scope] + (e.also_in or '').split() if e.scope and e.scope != 'WW' else [] -%}
+{%- set names = [] -%}
+{%- for c in codes[:most] -%}{%- set _ = names.append(country_name(c, countries[c] if countries else '')) -%}{%- endfor -%}
+{{- names | join(', ') if codes else t('Worldwide') -}}{%- if codes | length > most %} +{{ codes | length - most }}{% endif -%}
+{%- endmacro %}
+
 {# The section label over a story: where the event is from and what it's about. #}
 {% macro kicker_for(e) -%}
 {%- set bits = [] -%}
-{%- if e.scope and e.scope != 'WW' -%}{%- set _ = bits.append(country_name(e.scope, countries[e.scope] if countries else '')) -%}{%- else -%}{%- set _ = bits.append(t('Worldwide')) -%}{%- endif -%}
+{%- set _ = bits.append(places(e, 2)) -%}
 {%- for tag in e.tags.split()[:2] -%}{%- set _ = bits.append(tag_name(tag)) -%}{%- endfor -%}
 {{- bits | join(' · ') -}}
 {%- endmacro %}
