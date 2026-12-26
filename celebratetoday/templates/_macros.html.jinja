@@ -1,12 +1,16 @@
-{# The clip action: one press puts the event into the viewer's Clippings (their default
-   calendar, made on the first clip), another takes it out. A form to /clip without JavaScript;
-   app.js sends it to the API and flips it in place. For visitors it leads to the login page,
-   which clips the event once they are in; app.js first says what clipping is (#clip-intro). #}
+{# The clip action: one press puts the event into the calendar the viewer last clipped into, at
+   first their Clippings (made on the first clip). With only Clippings, another press takes it
+   out. With more calendars (`clip_to`) there is a ▾ beside it to pick one, and "✓ Clipped", in
+   any of them, opens that menu too. `clipped` is services.clipped_events. A form to /clip without
+   JavaScript, where ▾ leads to the list on the event's page; app.js sends it to the API and flips
+   it in place. For visitors it leads to the login page, which clips the event once they are in;
+   app.js first says what clipping is (#clip-intro). #}
 {% macro clip(e, clipped, user) -%}
 {% if user %}{% set on = e.id in clipped %}
-<form method="post" action="/clip" class="clip-form" data-clip="/api/events/{{ e.id }}/clip">
+<form method="post" action="/clip" class="clip-form" data-clip="/api/events/{{ e.id }}/clip" data-in="{{ clipped.get(e.id, []) | join(' ') }}">
   {{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" /><input type="hidden" name="on" value="{{ '0' if on else '1' }}" />
-  <button class="clip" type="submit" aria-pressed="{{ 'true' if on else 'false' }}" data-on="{{ t('Clipped') }}" data-off="{{ t('Clip') }}"><span data-clip-mark aria-hidden="true">{{ '✓' if on else '✂' }}</span><span data-clip-label>{{ t('Clipped') if on else t('Clip') }}</span></button>
+  <button class="clip" type="submit" aria-pressed="{{ 'true' if on else 'false' }}" data-on="{{ t('Clipped') }}" data-off="{{ t('Clip') }}"{% if clip_to %} title="{{ t('Clip to {title}', title=clip_to.target or t('Clippings')) }}"{% endif %}><span data-clip-mark aria-hidden="true">{{ '✓' if on else '✂' }}</span><span data-clip-label>{{ t('Clipped') if on else t('Clip') }}</span></button>
+  {% if clip_to %}<a class="clip-more" href="{{ event_url(e) }}#add-to" data-clip-more aria-label="{{ t('Choose a calendar') }}" title="{{ t('Choose a calendar') }}">▾</a>{% endif %}
 </form>
 {% else %}
 <a class="clip" rel="nofollow" href="/auth/login?{{ {'next': lang_next ~ '#event-' ~ e.id, 'clip': e.id} | urlencode }}" data-clip-intro="{{ e.name }}" title="{{ t('Log in to keep events in your own calendars') }}"><span aria-hidden="true">✂</span><span>{{ t('Clip') }}</span></a>

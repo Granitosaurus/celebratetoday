@@ -199,10 +199,15 @@
 
   // Clip buttons: forms to /clip; with JS they go to the API and flip in place, with a toast
   // to undo it. An event can be on the page twice, so every button for it follows.
-  const showClip = (url, on) => {
-    for (const f of document.querySelectorAll("form[data-clip]")) {
+  const clipForms = [...document.querySelectorAll("form[data-clip]")];
+  const clipMenu = document.getElementById("clip-menu");  // only with several calendars
+  const clipIn = f => f.dataset.in.split(" ").filter(Boolean);
+  const showClip = (url, now) => {
+    const on = now.length > 0;
+    for (const f of clipForms) {
       if (f.dataset.clip !== url) continue;
-      const b = f.querySelector("button");
+      const b = f.querySelector("button.clip");
+      f.dataset.in = now.join(" ");
       b.setAttribute("aria-pressed", on ? "true" : "false");
       b.querySelector("[data-clip-mark]").textContent = on ? "✓" : "✂";
       b.querySelector("[data-clip-label]").textContent = on ? b.dataset.on : b.dataset.off;
@@ -210,37 +215,92 @@
       f.closest(".story, .event-card")?.classList.toggle("clipped", on);
     }
   };
-  const sendClip = async (f, on) => {
-    const b = f.querySelector("button");
+  // `calendar` is an id (0: Clippings); without one it is the calendar last clipped into.
+  const sendClip = async (f, on, calendar) => {
+    const b = f.querySelector("button.clip");
     b.disabled = true;
     try {
-      const r = await fetch(f.dataset.clip, {
+      const r = await fetch(f.dataset.clip + (calendar === undefined ? "" : `?calendar=${calendar}`), {
         method: on ? "POST" : "DELETE",
         headers: {"x-csrftoken": csrf()},
         credentials: "same-origin",
       }).catch(() => null);
       // let the server explain: a full calendar, or logged out meanwhile (sent to the login page)
-      if (!r?.ok || r.redirected) { f.submit(); return; }
+      if (!r?.ok || r.redirected) {
+        if (calendar !== undefined) {
+          const pick = document.createElement("input");
+          pick.type = "hidden"; pick.name = "calendar_id"; pick.value = calendar;
+          f.append(pick);
+        }
+        f.elements.on.value = on ? "1" : "0";
+        f.submit();
+        return;
+      }
       const d = await r.json();
-      showClip(f.dataset.clip, d.clipped);
+      showClip(f.dataset.clip, d.in);
       if (!d.calendar) return;
       const actions = [];
+      const action = (text, run) => {
+        const a = document.createElement("button");
+        a.type = "button"; a.className = "toast-action"; a.textContent = text;
+        a.addEventListener("click", run);
+        actions.push(a);
+      };
       if (on) {
-        const undo = document.createElement("button");
-        undo.type = "button"; undo.className = "toast-action"; undo.textContent = toasts.dataset.undo;
-        undo.addEventListener("click", () => { b.focus({ preventScroll: true }); sendClip(f, false); });
-        actions.push(undo);
-        if (d.add_url) {
-          const other = document.createElement("a");
-          other.className = "toast-action"; other.href = d.add_url; other.textContent = toasts.dataset.other;
-          actions.push(other);
-        }
+        if (clipMenu) for (const c of clipForms) c.querySelector("button.clip").title = clipMenu.dataset.title.replace("{title}", () => d.calendar.title);
+        action(toasts.dataset.undo, () => { b.focus({ preventScroll: true }); sendClip(f, false, d.calendar.id); });
+        if (clipMenu) action(toasts.dataset.other, () => openClipMenu(f));
       }
       clipToast(on ? toasts.dataset.clipped : toasts.dataset.unclipped, d.calendar, actions);
     } finally { b.disabled = false; }
   };
-  for (const f of document.querySelectorAll("form[data-clip]")) {
-    f.addEventListener("submit", e => { e.preventDefault(); sendClip(f, f.elements.on.value === "1"); });
+  const closeClipMenu = refocus => {
+    if (!clipMenu || clipMenu.hidden) return;
+    clipMenu.hidden = true;
+    if (refocus) clipMenu.closest("form")?.querySelector("button.clip").focus({ preventScroll: true });
+  };
+  const openClipMenu = f => {
+    const now = clipIn(f);
+    for (const c of clipMenu.querySelectorAll("[data-clip-calendar]")) {
+      const on = now.includes(c.dataset.clipCalendar);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+      c.querySelector(".clip-tick").textContent = on ? "✓" : "";
+    }
+    f.append(clipMenu);
+    clipMenu.hidden = false;
+    clipMenu.style.left = "0";
+    const over = clipMenu.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) clipMenu.style.left = `${-over}px`;
+    clipMenu.querySelector("button").focus();
+  };
+  if (clipMenu) {
+    clipMenu.addEventListener("click", e => {
+      const c = e.target.closest("[data-clip-calendar]");
+      if (!c) return;
+      const f = clipMenu.closest("form");
+      closeClipMenu(true);
+      sendClip(f, c.getAttribute("aria-pressed") !== "true", c.dataset.clipCalendar);
+    });
+    document.addEventListener("pointerdown", e => {
+      if (!clipMenu.contains(e.target) && !e.target.closest("[data-clip-more], .clip")) closeClipMenu(false);
+    });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeClipMenu(true); });
+    clipMenu.addEventListener("focusout", e => {
+      if (e.relatedTarget && !clipMenu.closest("form").contains(e.relatedTarget)) closeClipMenu(false);
+    });
+  }
+  for (const f of clipForms) {
+    const toggleMenu = () => { if (!clipMenu.hidden && f.contains(clipMenu)) closeClipMenu(true); else openClipMenu(f); };
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const on = f.elements.on.value === "1";
+      if (!on && clipMenu) toggleMenu(); else { closeClipMenu(false); sendClip(f, on); }
+    });
+    f.querySelector("[data-clip-more]")?.addEventListener("click", e => {
+      if (!clipMenu || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      toggleMenu();
+    });
   }
   // Logged out: say what clipping is before the login page.
   const intro = document.getElementById("clip-intro");

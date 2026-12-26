@@ -64,7 +64,8 @@ def _decorate(conn, user, events: list[dict], lang: str) -> dict:
     return {
         "liked": services.liked_event_ids(conn, user, ids),
         "my_calendars": mine,
-        "clipped": services.clipped_event_ids(conn, user, ids),
+        "clipped": services.clipped_events(conn, user, ids),
+        "clip_to": services.clip_choices(conn, user, mine),
         "event_cal": services.event_calendars(conn, ids, lang),
     }
 
@@ -510,7 +511,6 @@ def event_page(
         also = [a for a in also if a["id"] != e["id"]][:6]
         services.translate_events(conn, [e, *also], lang)
         ctx = _decorate(conn, user, [e], lang)
-        in_calendar = services.calendar_event_ids(conn, [c["id"] for c in ctx["my_calendars"]])
         homes = services.translate_calendars(
             conn, services.event_home_calendars(conn, e["id"]), lang
         )
@@ -521,7 +521,6 @@ def event_page(
         e=e,
         also=also,
         homes=homes,
-        in_calendar=in_calendar,
         day_key=dates.key(e["month"], e["day"]),
         dateline_day=_shown_date(e["month"], e["day"], e["year"] or dates.today().year),
         dateline_href=f"/{dates.key(e['month'], e['day'])}",
@@ -830,6 +829,7 @@ def _browse(
         "browse_next": (at + 1) % total if total else 0,
         "liked_events": ctx["liked"],
         "clipped": ctx["clipped"],
+        "clip_to": ctx["clip_to"],
         "countries": services.COUNTRIES,
     }
 
@@ -992,16 +992,23 @@ def calendar_action(
 @post("/clip", sync_to_thread=True)
 def clip(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
     """The Clip button without JavaScript (app.js uses /api/events/<id>/clip): `event_id` goes
-    into the person's Clippings, or out with `on=0`. Back to the same place on the page.
-    Someone whose login ran out goes to log in, and the clip happens after it."""
+    into the calendar last clipped into, or the one named by `calendar_id`, and out with `on=0`.
+    Someone with several calendars picks on the event's page which one to take it out of.
+    Back to the same place on the page. If the login ran out, the clip happens after it."""
     eid = (_ids(data) or [0])[0]
     on = data.get("on") != "0"
+    cid = int(v) if re.fullmatch(r"[0-9]{1,18}", v := data.get("calendar_id", "")) else None
     back = _back(request, "/my#my-cals").split("#")[0] + (f"#event-{eid}" if eid else "")
     if not user:
         return Redirect(_login_url(back, eid if on else 0))
     try:
         with db.connect() as conn:
-            c = services.set_clip(conn, user, eid, on, **clippings_name(request, user))
+            if not on and cid is None:
+                mine = services.user_calendars(conn, user["id"])
+                e = services.get_event(conn, eid)
+                if e and services.clip_choices(conn, user, mine):
+                    return Redirect(services.event_url(e) + "#add-to")
+            c = services.set_clip(conn, user, eid, on, cid, **clippings_name(request, user))
         if on:
             flash(request, "Clipped to {title}.", "success", title=c["title"])
         elif c:

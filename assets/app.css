@@ -147,7 +147,7 @@ a.kicker:hover { text-decoration-style: solid; }
 /* ------------------------------------------------------------------ newspaper pieces */
 
 /* A story: a printed entry you can clip out. Pointing at it shows the dashed line to cut along;
-   on a clipped one (in your Clippings) the line stays, fainter. */
+   on a clipped one (in a calendar of yours) the line stays, fainter. */
 .story { position: relative; padding: 0.9rem; margin: -0.9rem; }
 .story::after, .event-card::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color 0.2s; }
 .event-card::after { inset-inline: -0.2rem; }
@@ -230,8 +230,14 @@ span.emoji-mark { font-size: 2rem; line-height: 2.75rem; text-align: center; }
   cursor: pointer; padding: 0.15rem 0; display: inline-flex; gap: 0.35rem; align-items: center; text-decoration: none;
 }
 .clip:hover { background: var(--color-marker); }
-.clip-form { display: inline-flex; gap: 0.5rem; align-items: center; }
-.clip-form select { font-family: var(--font-label); font-size: 0.75rem; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--rule); max-width: 11rem; padding: 0.1rem 0; }
+.clip-form { display: inline-flex; gap: 0.35rem; align-items: center; position: relative; }
+/* With several calendars: ▾ beside Clip opens the menu that picks one. */
+.clip-more { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; color: var(--color-ink-soft); font-size: 0.8rem; line-height: 1; text-decoration: none; }
+.clip-more:hover { background: var(--color-marker); color: var(--color-ink); }
+.clip-menu { position: absolute; top: calc(100% + 0.3rem); left: 0; z-index: 30; width: max-content; min-width: 12rem; max-width: min(18rem, calc(100vw - 1rem)); text-align: left; }
+.clip-menu .menu { max-height: 16rem; overflow-y: auto; }
+.clip-menu .menu li > :is(a, button) { display: flex; gap: 0.4rem; overflow-wrap: anywhere; }
+.clip-tick { flex: none; width: 1rem; color: var(--color-press-blue); }
 .clip[aria-pressed="true"] { border-bottom-color: transparent; color: var(--color-press-blue); }
 
 /* Like: a real button, "♡ 12", that fills red once liked. Big enough to hit on a phone. */

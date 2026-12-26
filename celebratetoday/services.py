@@ -1660,19 +1660,46 @@ def _create_clippings(conn: sqlite3.Connection, user: dict, title: str, lang: st
     return get_calendar(conn, cur.lastrowid)
 
 
+CLIPPINGS_ID = 0  # how the clip menu, form and API name the Clippings, which may not exist yet
+
+
+def clip_id(c: dict) -> int:
+    return CLIPPINGS_ID if c["clippings"] else c["id"]
+
+
+def _clip_calendar(conn: sqlite3.Connection, user: dict, cid: int | None) -> dict | None:
+    """The person's own calendar `cid` (a `clip_id`); None: the one they last clipped into,
+    at first their Clippings. Returns None for Clippings that aren't there yet."""
+    if cid is None:
+        last = conn.execute(
+            CALENDAR_SELECT + " WHERE c.owner_id = ? AND c.clipped_at IS NOT NULL"
+            " ORDER BY c.clipped_at DESC, c.clippings DESC LIMIT 1",
+            (user["id"],),
+        ).fetchone()
+        return last or clippings_calendar(conn, user)
+    if cid == CLIPPINGS_ID:
+        return clippings_calendar(conn, user)
+    c = get_calendar(conn, cid)
+    if not c or c["owner_id"] != user["id"]:  # an admin may edit others', but clips to their own
+        raise InputError("No such calendar.")
+    return c
+
+
 def set_clip(
     conn: sqlite3.Connection,
     user: dict,
     event_id: int,
     on: bool,
+    calendar_id: int | None = None,
     *,
     title: str = "Clippings",
     lang: str = i18n.SOURCE_LANG,
 ) -> dict | None:
-    """Put an event into the person's Clippings, or take it out. The first clip makes the
-    calendar, called `title` (written in `lang`). Returns it; None if there is none yet and
-    nothing to take out."""
-    c = clippings_calendar(conn, user)
+    """Put an event into one of the person's calendars, or take it out. `calendar_id` is a
+    `clip_id`; None is the calendar last clipped into. The first clip into Clippings makes that
+    calendar, called `title` (written in `lang`). Returns the calendar; None if there is none
+    yet and nothing to take out."""
+    c = _clip_calendar(conn, user, calendar_id)
     if not on:
         if c:
             remove_calendar_events(conn, user, c["id"], [event_id])
@@ -1681,20 +1708,41 @@ def set_clip(
         raise InputError("No such event.")
     c = c or _create_clippings(conn, user, title, lang)
     add_calendar_events(conn, user, c["id"], [event_id])
+    # to the microsecond: two clips in a second still have an order
+    stamp = db.now().isoformat(timespec="microseconds")
+    conn.execute("UPDATE calendars SET clipped_at = ? WHERE id = ?", (stamp, c["id"]))
     return c
 
 
-def clipped_event_ids(conn: sqlite3.Connection, user: dict | None, ids: list[int]) -> set[int]:
-    """Which of these events are in the viewer's Clippings."""
+def clipped_events(
+    conn: sqlite3.Connection, user: dict | None, ids: list[int]
+) -> dict[int, list[int]]:
+    """Which of these events are in calendars of the viewer's, and in which (`clip_id`s)."""
+    out: dict[int, list[int]] = {}
     if not user or not ids:
-        return set()
-    rows = conn.execute(
-        "SELECT ce.event_id FROM calendar_events ce JOIN calendars c ON c.id = ce.calendar_id"
-        " WHERE c.owner_id = ? AND c.clippings = 1"
-        " AND ce.event_id IN (SELECT value FROM json_each(?))",
+        return out
+    for r in conn.execute(
+        "SELECT ce.event_id, c.id, c.clippings FROM calendar_events ce"
+        " JOIN calendars c ON c.id = ce.calendar_id"
+        " WHERE c.owner_id = ? AND ce.event_id IN (SELECT value FROM json_each(?))"
+        " ORDER BY c.clippings DESC, c.id",
         (user["id"], json.dumps(ids)),
-    ).fetchall()
-    return {r["event_id"] for r in rows}
+    ):
+        out.setdefault(r["event_id"], []).append(clip_id(r))
+    return out
+
+
+def clip_choices(conn: sqlite3.Connection, user: dict | None, calendars: list[dict]) -> dict | None:
+    """For someone with more calendars (`calendars`, all of theirs) than Clippings: what the
+    clip menu lists, Clippings first even before it exists (its title then None), and the
+    `target` a plain Clip goes to. None: Clip has one place to go, so no menu."""
+    if not user or all(c["clippings"] for c in calendars):
+        return None
+    choices = [{"id": clip_id(c), "title": c["title"], "emoji": c["emoji"]} for c in calendars]
+    if not calendars[0]["clippings"]:
+        choices.insert(0, {"id": CLIPPINGS_ID, "title": None, "emoji": "✂"})
+    c = _clip_calendar(conn, user, None)
+    return {"choices": choices, "target": c["title"] if c else None}
 
 
 def set_calendar_emoji(

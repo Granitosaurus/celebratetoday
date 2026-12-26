@@ -98,7 +98,7 @@ A section whose calendar doesn't exist or has nothing today is left out, never s
 - **Kickers** say where a story comes from: country and tags for a story, the calendar
   name for a calendar section. Don't repeat what the section heading already says.
 - **Everything clickable looks clickable**: headlines (› marker), calendar kickers, blue "→"
-  links, classified ads. "✂ Clip" means into my Clippings, "✓ Clipped" takes it out.
+  links, classified ads. "✂ Clip" means into my calendar (Clippings, or the last one used).
 - **Language**: every string goes through the UI catalog; Lithuanian ships with every
   change, Thai once it starts. Content text is translated with the translation memory.
 - **No inline scripts or styles** (CSP). Interactive parts work without JavaScript first

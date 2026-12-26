@@ -17,9 +17,12 @@ def clippings(user):
         return c, [e["id"] for e in services.calendar_events(conn, c["id"])] if c else []
 
 
-def api(client, method, event_id):
+def api(client, method, event_id, calendar=None):
     return client.request(
-        method, f"/api/events/{event_id}/clip", headers={"x-csrftoken": csrf(client)}
+        method,
+        f"/api/events/{event_id}/clip",
+        params={} if calendar is None else {"calendar": calendar},
+        headers={"x-csrftoken": csrf(client)},
     )
 
 
@@ -30,16 +33,16 @@ def test_first_clip_makes_a_private_followed_calendar(client):
     assert r.status_code == 200
     c, ids = clippings(alice)
     assert r.json() == {
-        "clipped": True,
-        "calendar": {"title": "Clippings", "url": services.calendar_url(c)},
-        "add_url": None,  # no other calendar to offer
+        "in": [0],
+        "calendar": {"id": 0, "title": "Clippings", "url": services.calendar_url(c)},
     }
+    assert 'id="clip-menu"' not in client.get("/events?view=all").text  # nothing to choose
     assert ids == [e["id"]] and not c["is_public"] and c["emoji"] == "✂"
     with db.read() as conn:
         assert [x["id"] for x in services.subscribed_calendars(conn, alice)] == [c["id"]]
     assert api(client, "POST", e["id"]).status_code == 200  # again: no second one
     assert clippings(alice)[1] == [e["id"]]
-    assert api(client, "DELETE", e["id"]).json()["clipped"] is False
+    assert api(client, "DELETE", e["id"]).json()["in"] == []
     assert clippings(alice)[1] == []
 
 
@@ -87,16 +90,56 @@ def test_clip_form_without_javascript(client):
     assert clippings(alice)[1] == []
 
 
-def test_other_calendars_stay_on_the_event_page(client):
+def test_with_several_calendars_clip_follows_the_last_one_used(client):
+    alice = make_user()
+    a, b, d = make_event(), make_event(name="B day"), make_event(name="D day")
+    with db.connect() as conn:
+        food = services.create_calendar(conn, alice, "Food days")
+    login_as(client, alice)
+    page = client.get("/events?view=all").text
+    menu = page.split('id="clip-menu"')[1].split("</ul>")[0]
+    assert menu.index("Clippings") < menu.index("Food days")  # listed before it exists
+    assert api(client, "POST", a["id"]).json()["calendar"]["id"] == 0  # none used yet
+    r = api(client, "POST", a["id"], food["id"]).json()
+    assert (r["in"], r["calendar"]["title"]) == ([0, food["id"]], "Food days")
+    assert api(client, "POST", b["id"]).json()["in"] == [food["id"]]
+    assert 'title="Clip to Food days"' in client.get("/events?view=all").text
+    assert api(client, "POST", d["id"], 0).json()["in"] == [0]
+    assert api(client, "DELETE", a["id"], food["id"]).json()["in"] == [0]
+    assert api(client, "POST", b["id"]).json()["calendar"]["id"] == 0  # taking out isn't using
+    page = client.get("/events?view=all").text
+    assert f'data-clip="/api/events/{b["id"]}/clip" data-in="0 {food["id"]}"' in page
+
+
+def test_a_clip_only_goes_into_ones_own_calendars(client):
+    root, bob, e = make_user(admin=True), make_user("bob@example.social"), make_event()
+    with db.connect() as conn:
+        theirs = services.create_calendar(conn, bob, "Bob's", visibility="unlisted")
+    login_as(client, root)
+    for method in ("POST", "DELETE"):
+        assert api(client, method, e["id"], theirs["id"]).status_code == 404
+        assert api(client, method, e["id"], 99999).status_code == 404
+    with db.read() as conn:
+        assert services.calendar_events(conn, theirs["id"]) == []
+
+
+def test_picking_a_calendar_without_javascript(client):
     alice, e = make_user(), make_event()
     with db.connect() as conn:
-        services.create_calendar(conn, alice, "Food days")
+        food = services.create_calendar(conn, alice, "Food days")
     login_as(client, alice)
-    assert api(client, "POST", e["id"]).json()["add_url"] == f"/e/{e['slug']}#add-to"
-    picker = client.get(f"/e/{e['slug']}").text.split('id="add-to"')[1].split("</form>")[0]
-    assert "Food days" in picker and "Clippings" not in picker
-    with db.read() as conn:  # first in every list of calendars
-        assert services.user_calendars(conn, alice["id"])[0]["clippings"] == 1
+    form = {"event_id": str(e["id"]), "calendar_id": str(food["id"])}
+    post(client, "/clip", form | {"on": "1"})
+    picker = client.get(f"/e/{e['slug']}").text.split('id="add-to"')[1].split("</noscript>")[0]
+    assert "✓ Food days" in picker and "✂ Clippings" in picker
+    # "Clipped" alone doesn't say which calendar: it leads to the picker, and removes nothing
+    r = post(client, "/clip", {"event_id": str(e["id"]), "on": "0"})
+    assert r.headers["location"] == f"/e/{e['slug']}#add-to"
+    with db.read() as conn:
+        assert len(services.calendar_events(conn, food["id"])) == 1
+    post(client, "/clip", form | {"on": "0"})
+    with db.read() as conn:
+        assert services.calendar_events(conn, food["id"]) == []
 
 
 def test_clippings_can_be_renamed_but_not_deleted(client):
@@ -163,16 +206,18 @@ def test_the_login_link_clips_nothing_for_someone_logged_in(client):
     assert clippings(alice)[0] is None
 
 
-def test_v9_database_gets_the_column(client):
+def test_v9_database_gets_the_columns(client):
     with db.connect() as conn:
         c = services.create_calendar(conn, make_user_in(conn), "Old one")
     with sqlite3.connect(settings.db_path) as conn:
         conn.execute("DROP INDEX calendars_clippings")
         conn.execute("ALTER TABLE calendars DROP COLUMN clippings")
+        conn.execute("ALTER TABLE calendars DROP COLUMN clipped_at")
         conn.execute("PRAGMA user_version = 9")
     db.init_db()
     with db.read() as conn:
-        assert services.get_calendar(conn, c["id"])["clippings"] == 0
+        c = services.get_calendar(conn, c["id"])
+        assert (c["clippings"], c["clipped_at"]) == (0, None)
 
 
 def make_user_in(conn):

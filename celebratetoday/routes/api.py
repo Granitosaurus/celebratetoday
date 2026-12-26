@@ -35,41 +35,48 @@ def _like_event(user: dict, event_id: int, liked: bool) -> Response:
     return Response({"liked": liked, "count": e["likes"]})
 
 
-def _clip_event(request: Request, user: dict, event_id: int, on: bool) -> Response:
-    """Clip an event into the person's Clippings, or take it out. `calendar` is what the toast
-    names; `add_url` is where the event goes into their other calendars, if they have any."""
+def _clip_event(
+    request: Request, user: dict, event_id: int, on: bool, calendar: int | None
+) -> Response:
+    """Clip an event into one of the person's calendars, or take it out. `calendar` (an id, 0 for
+    Clippings) defaults to the one last clipped into. Answers with that calendar, which the toast
+    names, and `in`: every calendar of theirs that now holds the event."""
     try:
         with db.connect() as conn:
-            c = services.set_clip(conn, user, event_id, on, **clippings_name(request, user))
-            others = [x for x in services.user_calendars(conn, user["id"]) if not x["clippings"]]
-            e = services.get_event(conn, event_id) if on and others else None
+            c = services.set_clip(
+                conn, user, event_id, on, calendar, **clippings_name(request, user)
+            )
+            now_in = services.clipped_events(conn, user, [event_id]).get(event_id, [])
     except services.InputError as exc:
-        return err(str(exc), 404 if str(exc) == "No such event." else 400)
-    return Response(
-        {
-            "clipped": on,
-            "calendar": {"title": c["title"], "url": services.calendar_url(c)} if c else None,
-            "add_url": services.event_url(e) + "#add-to" if e else None,
-        }
-    )
+        return err(str(exc), 404 if str(exc).startswith("No such") else 400)
+    shown = c and {
+        "id": services.clip_id(c), "title": c["title"], "url": services.calendar_url(c)
+    }  # fmt: skip
+    return Response({"in": now_in, "calendar": shown})
 
 
 @post(
     "/api/events/{event_id:int}/clip", sync_to_thread=True, guards=[require_login], status_code=200
 )
 def event_clip(
-    request: Request, user: NamedDependency[dict | None], event_id: FromPath[int]
+    request: Request,
+    user: NamedDependency[dict | None],
+    event_id: FromPath[int],
+    calendar: FromQuery[int | None] = None,
 ) -> Response:
-    return _clip_event(request, user, event_id, True)
+    return _clip_event(request, user, event_id, True, calendar)
 
 
 @delete(
     "/api/events/{event_id:int}/clip", sync_to_thread=True, guards=[require_login], status_code=200
 )
 def event_unclip(
-    request: Request, user: NamedDependency[dict | None], event_id: FromPath[int]
+    request: Request,
+    user: NamedDependency[dict | None],
+    event_id: FromPath[int],
+    calendar: FromQuery[int | None] = None,
 ) -> Response:
-    return _clip_event(request, user, event_id, False)
+    return _clip_event(request, user, event_id, False, calendar)
 
 
 def _like_calendar(user: dict, calendar_id: int, liked: bool) -> Response:
