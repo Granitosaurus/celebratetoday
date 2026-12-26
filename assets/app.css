@@ -176,6 +176,8 @@ a.kicker:hover { text-decoration-style: solid; }
   padding: 0.06em 0.08em 0 0; color: var(--color-press-blue);
 }
 .byline { display: flex; gap: 0.4rem 0.9rem; align-items: center; flex-wrap: wrap; margin-top: 0.6rem; color: var(--color-ink-soft); }
+/* A story card: clip on the left edge, like on the right. */
+.story .byline { justify-content: space-between; }
 .meta { display: flex; gap: 0.3rem 0.6rem; flex-wrap: wrap; align-items: center; color: var(--color-ink-soft); }
 
 /* Press photo: a printed emoji, multiplied onto the paper so it shows through the dots. */
@@ -372,6 +374,12 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .cycle-nav { display: inline-flex; align-items: center; gap: 0.2rem; }
 .cycle-nav .kicker { margin-right: 0.2rem; white-space: nowrap; }
 .feature [data-cycle-item] > .story { margin-top: 0; }
+/* Cards side by side are as tall as the tallest, with clip and like along the bottom. */
+.feature, .feature > [data-cycle-item]:not([hidden]),
+:is(.feature, .trio) .story:not(.story-cta), :is(.feature, .trio) .story:not(.story-cta) > div { display: flex; flex-direction: column; }
+.feature > [data-cycle-item], .feature .story, :is(.feature, .trio) .story > div { flex: 1 0 auto; }
+:is(.feature, .trio) .story > .story-kicker { align-self: flex-start; }
+:is(.feature, .trio) .story .byline { margin-top: auto; padding-top: 0.6rem; }
 @media (prefers-reduced-motion: no-preference) {
   .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
   .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
@@ -717,10 +725,10 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .front-side { gap: 2rem; }
   .lower { gap: 2.4rem; }
 
-  /* The front page centres on a phone: section titles, stories and their actions. */
+  /* The front page centres on a phone: section titles and stories. */
   .front .section-head { flex-direction: column; align-items: center; text-align: center; gap: 0.2rem; }
   .front .story { text-align: center; }
-  .front .story .byline { justify-content: center; }
+  .front .trio .story > .story-kicker { align-self: center; }
   .lead .photo .plate { aspect-ratio: 4 / 3; }
   .lead .photo .plate img { width: 52%; }
   .lead .dropcap::first-letter { float: none; font: inherit; color: inherit; padding: 0; }
@@ -757,7 +765,6 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .browse-cycle .story::after { inset-inline: -0.5rem; }  /* no padding here: keep the line off the text */
   .browse-cycle > .cycle-nav { top: 0.9rem; right: 0; }
   .browse-cycle .story { text-align: center; }
-  .browse-cycle .story .byline { justify-content: center; }
   .lead-cycle > .cycle-nav .kicker { min-width: 0; }
   .lead-cycle > .cycle-nav ~ [data-cycle-item] .story-kicker { max-width: none; }
   .cycle-down { animation-name: cycle-from-right; }

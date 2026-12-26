@@ -85,6 +85,10 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   1995 (Senate resolutions are symbolic), a few dozen are presidential proclamations, the rest
   are self-declared (companies, charities, fans; National Day Calendar registers them for a
   fee). The United States blurb says so.
+- **"National" is dropped when shown** (2026-12-26, `services.shown_name`, applied by
+  `translate_events`): "National Pizza Day" reads "Pizza Day" on pages, feeds and exports. The
+  stored name, slug and edit form keep it, because seeds, translations and drawings match by it.
+  Kept for a country's own day ("National Day of Spain") and set phrases ("National Anthem Day").
 - **Lead fallback** (`services._front_stories`): on a day International Days has nothing, the
   lead and "Also today" come from the visitor's country calendar (`FRONT_ROW_BY_LANG`), else the
   row's first country; `stories_calendar` names it for the kicker and it is dropped from the

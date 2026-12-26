@@ -2163,13 +2163,40 @@ def _apply_translations(
     return rows
 
 
+# "National" says something in these names: a country's own day, or a set phrase.
+KEEP_NATIONAL_RE = re.compile(
+    r"National (?:(?:Day|Holiday)(?: \(|$)|Day of (?:Catalonia|the People's Republic)"
+    r"|Salvation\b|Anthem\b|Geographic\b|Park\b)",
+    re.I,
+)
+
+
+def shown_name(event: dict) -> str:
+    """The name to show for a library event: "National Pizza Day" is "Pizza Day", since its
+    country is shown beside it. The stored name keeps "National": seeds, translations, drawings
+    and duplicates are matched by it."""
+    name = event["name"]
+    if event["status"] != "public" or not name.startswith("National "):
+        return name
+    country = COUNTRIES.get(event["scope"], "")
+    if KEEP_NATIONAL_RE.match(name) or (country and name.endswith(f"Day of {country}")):
+        return name
+    name = re.sub(r"^(?:National )+", "", name)
+    return name[0].upper() + name[1:]
+
+
 def translate_events(conn: sqlite3.Connection, events: list[dict], lang: str) -> list[dict]:
     """Show events in `lang`: per field (name, description), the approved translation, else
     the machine one, else the source text. Changes the dicts in place and returns the list;
     `e["lang"]` becomes `lang` when any field was translated, and `e["translated"]`
     maps each translated field to `lang` (templates mark those with `lang_attrs`). One query
-    for the whole list, whatever its length; none when every event is already in `lang`."""
-    return _apply_translations(conn, events, lang, "event")
+    for the whole list, whatever its length; none when every event is already in `lang`.
+    Names left in English lose a needless "National" (`shown_name`)."""
+    _apply_translations(conn, events, lang, "event")
+    for e in events:
+        if "name" not in e.get("translated", {}):
+            e["name"] = shown_name(e)
+    return events
 
 
 def translate_calendars(conn: sqlite3.Connection, calendars: list[dict], lang: str) -> list[dict]:
