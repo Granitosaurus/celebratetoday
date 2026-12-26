@@ -455,7 +455,7 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
   empty ones: private, followed (clips show on My today), named in the visitor's language. It can
   be renamed and shared like any calendar but not deleted, and isn't held to `MAX_CALENDARS`.
 - **Clip** toggles: `POST`/`DELETE /api/events/<id>/clip` from app.js, the form to `/clip` without
-  JavaScript. Tape and "✓ Clipped" mean "in Clippings", nothing about other calendars; those have
+  JavaScript. The dashed line and "✓ Clipped" mean "in Clippings", nothing about other calendars; those have
   a picker on the event's page (`#add-to`), which the toast links to.
 - **Logged out**, Clip is a link to `/auth/login?next=...&clip=<event id>`; app.js first explains
   it in a dialog (`#clip-intro`, base.html). The id travels in the login's session entry and
@@ -587,7 +587,7 @@ lighting effect.
 - **CSS** (`assets/app.css`): daisyUI is gone. Our own components keep daisyUI's class names
   (`btn`, `badge`, `input`, `menu`, `dropdown`, `tabs`, ...) so pages not yet redrawn still work;
   Tailwind stays only for layout utilities. Newspaper pieces: `.story` (a front-page entry;
-  `.clipped` when it is in the viewer's Clippings, lifted off the page with tape),
+  `.clipped` when it is in the viewer's Clippings: the dashed cut line stays),
   `.headline` + `.hl` (headline links get a highlighter sweep), `.photo` (a press photo),
   `.box`, `.ad` (classified ad; calendar cards), `.xword` (the month as a crossword), `.lbl`
   (labels), `.more` ("→" links). Clicking conventions: headline = the event's page, a kicker

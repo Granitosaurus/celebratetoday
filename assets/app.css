@@ -146,21 +146,13 @@ a.kicker:hover { text-decoration-style: solid; }
 
 /* ------------------------------------------------------------------ newspaper pieces */
 
-/* A story: a printed entry you can clip out. Clipped ones (in your Clippings) lift off
-   the page with a strip of tape and a shadow. */
+/* A story: a printed entry you can clip out. Pointing at it shows the dashed line to cut along;
+   on a clipped one (in your Clippings) the line stays, fainter. */
 .story { position: relative; padding: 0.9rem; margin: -0.9rem; }
-.story::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color 0.2s; }
+.story::after, .event-card::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color 0.2s; }
+.event-card::after { inset-inline: -0.2rem; }
+.story.clipped::after, .event-card.clipped::after { border-color: color-mix(in srgb, var(--color-ink) 26%, transparent); }
 .story:hover::after, .story:focus-within::after { border-color: color-mix(in srgb, var(--color-ink) 40%, transparent); }
-.story.clipped { background: var(--color-paper-fresh); transform: translate(-2px, -5px) rotate(-0.7deg);
-  box-shadow: 6px 9px 18px -8px rgb(0 0 0 / 0.3), 2px 3px 3px rgb(0 0 0 / 0.12); }
-.story.clipped:nth-child(even) { transform: translate(-2px, -5px) rotate(0.8deg); }
-.story.clipped::after { border-color: transparent; }
-.story.clipped::before {
-  content: ""; position: absolute; top: -10px; left: 50%; width: 88px; height: 22px; transform: translateX(-50%) rotate(-3deg);
-  background: linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.3));
-  border-inline: 1px dashed rgb(0 0 0 / 0.1);
-}
-@media (prefers-reduced-motion: no-preference) { .story { transition: transform 0.35s cubic-bezier(.2,.8,.2,1), box-shadow 0.35s, background-color 0.35s; } }
 
 .headline { font-family: var(--font-display); font-variation-settings: "SOFT" 100; line-height: 1.05; margin: 0.15rem 0 0.35rem; font-weight: 750; }
 .headline-xl { font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 800; }
@@ -495,7 +487,6 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 /* An event in a list: a story in miniature, ruled off from the one above. */
 .event-card { position: relative; display: flex; gap: 0.8rem; padding: 0.8rem 0.4rem 0.9rem; border-top: 1px solid var(--rule); }
 .event-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; margin: 0; font-variation-settings: "SOFT" 100; }
-.event-card.clipped { background: var(--color-paper-fresh); box-shadow: 4px 6px 14px -8px rgb(0 0 0 / 0.3); }
 .event-cal { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-press-blue); text-decoration: underline dotted; text-underline-offset: 3px; }
 .event-cal:hover { text-decoration-style: solid; }
 
@@ -740,6 +731,7 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .browse-cycle { padding-inline: 0; }
   .browse-cycle.ruled { border-top-width: 2px; border-top-style: solid; }
   .browse-cycle .story { margin-inline: 0; padding-inline: 0; }
+  .browse-cycle .story::after { inset-inline: -0.5rem; }  /* no padding here: keep the line off the text */
   .browse-cycle > .cycle-nav { top: 0.9rem; right: 0; }
   .browse-cycle .story { text-align: center; }
   .browse-cycle .story .byline { justify-content: center; }
