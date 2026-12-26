@@ -146,7 +146,7 @@ a.kicker:hover { text-decoration-style: solid; }
 
 /* ------------------------------------------------------------------ newspaper pieces */
 
-/* A story: a printed entry you can clip out. Clipped ones (in one of your calendars) lift off
+/* A story: a printed entry you can clip out. Clipped ones (in your Clippings) lift off
    the page with a strip of tape and a shadow. */
 .story { position: relative; padding: 0.9rem; margin: -0.9rem; }
 .story::after { content: ""; position: absolute; inset: 0.25rem; border: 1.5px dashed transparent; pointer-events: none; transition: border-color 0.2s; }
@@ -240,7 +240,7 @@ span.emoji-mark { font-size: 2rem; line-height: 2.75rem; text-align: center; }
 .clip:hover { background: var(--color-marker); }
 .clip-form { display: inline-flex; gap: 0.5rem; align-items: center; }
 .clip-form select { font-family: var(--font-label); font-size: 0.75rem; color: inherit; background: transparent; border: 0; border-bottom: 1px solid var(--rule); max-width: 11rem; padding: 0.1rem 0; }
-.clipped .clip { border-bottom-color: transparent; color: var(--color-press-blue); }
+.clip[aria-pressed="true"] { border-bottom-color: transparent; color: var(--color-press-blue); }
 
 /* Like: a real button, "♡ 12", that fills red once liked. Big enough to hit on a phone. */
 .like {
@@ -616,6 +616,21 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .alert-success { border-color: var(--color-success); }
 .alert-warning { border-color: var(--color-warning); background: color-mix(in srgb, var(--color-marker) 35%, var(--color-paper-fresh)); }
 .alert-error { border-color: var(--color-error); color: var(--color-error); }
+
+/* Messages float in the corner (across the bottom on a phone); without scripts nothing could
+   close them, so there they stay in the page. */
+.toasts { position: fixed; left: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; gap: 0.5rem; width: min(26rem, calc(100vw - 2rem)); pointer-events: none; }
+.toast { pointer-events: auto; flex-wrap: wrap; column-gap: 0.9rem; padding-right: 2.6rem; position: relative; box-shadow: 4px 6px 14px -6px rgb(0 0 0 / 0.35); }
+.toast-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.toast-action { font-family: var(--font-label); font-weight: 700; font-size: 0.75rem; min-height: 1.75rem; display: inline-flex; align-items: center; padding: 0; background: none; border: 0; color: var(--color-press-blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.toast-action:hover { background: var(--color-marker); }
+.toast-close { position: absolute; top: 0.35rem; right: 0.35rem; width: 2rem; height: 2rem; background: none; border: 0; color: inherit; cursor: pointer; }
+.toast-close:hover { background: var(--color-marker); }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: toast-in 0.2s ease-out; }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(0.6rem); } }
+}
+@media (scripting: none) { .toasts { position: static; width: auto; } .toasts:has(.toast) { margin-bottom: 1rem; } }
 
 .dropdown { position: relative; display: inline-block; }
 .dropdown > [role="button"] { cursor: pointer; }

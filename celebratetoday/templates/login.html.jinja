@@ -3,6 +3,13 @@
 {% block content %}
 <div class="max-w-md mx-auto panel p-6 space-y-4 mt-6">
   <h1 class="font-display text-3xl">{{ t('Log in') }}</h1>
+  {% if clip_event %}
+  <div class="alert alert-info"><div>
+    <span class="lbl">✂ {{ t('Clippings') }}</span>
+    <p>{% set name %}<strong{{ lang_attrs(clip_event, 'name') }}>{{ clip_event.name }}</strong>{% endset %}{{ th('{name} goes into your clippings as soon as you are in.', name=name) }}
+    {{ t('Keep the days you like in a calendar of your own. They show up on your page when the day comes, and on your phone or Pebble watch if you link one.') }}</p>
+  </div></div>
+  {% endif %}
   <p class="text-sm text-base-content/75">
     {% set profile %}<strong>{{ t('public profile') }}</strong>{% endset %}
     {{ t("Use your Bluesky or Mastodon account. You'll approve {site} there and come back here.", site=site_name) }}
@@ -10,7 +17,7 @@
   </p>
   <form method="post" action="/auth/bluesky" class="space-y-3">
     {{ csrf_input | safe }}
-    <input type="hidden" name="next" value="{{ next }}" />
+    <input type="hidden" name="next" value="{{ next }}" />{% if clip_event %}<input type="hidden" name="clip" value="{{ clip_event.id }}" />{% endif %}
     <label class="floating-label">
       <span>{{ t('Your Bluesky handle') }}</span>
       <input name="handle" class="input w-full" required placeholder="you.bsky.social" value="{{ last_handle }}"
@@ -21,7 +28,7 @@
   <div class="divider text-xs text-base-content/60">{{ t('or') }}</div>
   <form method="post" action="/auth/login" class="space-y-3">
     {{ csrf_input | safe }}
-    <input type="hidden" name="next" value="{{ next }}" />
+    <input type="hidden" name="next" value="{{ next }}" />{% if clip_event %}<input type="hidden" name="clip" value="{{ clip_event.id }}" />{% endif %}
     <label class="floating-label">
       <span>{{ t('Your Mastodon server') }}</span>
       <input name="instance" class="input w-full" required placeholder="mastodon.social" value="{{ last_instance }}"

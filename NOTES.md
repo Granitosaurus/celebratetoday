@@ -448,6 +448,22 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - The interface language of a page is the visitor's language even if the page has no content
   (login, forms): `render()` uses `request_lang` when the handler passes no `content_lang`.
 
+### Clippings and toasts (schema v10, 2026-12-26)
+
+- **Clippings** is everyone's default calendar (`calendars.clippings = 1`, one per owner), where
+  the Clip button puts events. `services.set_clip` makes it on the first clip, so there are no
+  empty ones: private, followed (clips show on My today), named in the visitor's language. It can
+  be renamed and shared like any calendar but not deleted, and isn't held to `MAX_CALENDARS`.
+- **Clip** toggles: `POST`/`DELETE /api/events/<id>/clip` from app.js, the form to `/clip` without
+  JavaScript. Tape and "✓ Clipped" mean "in Clippings", nothing about other calendars; those have
+  a picker on the event's page (`#add-to`), which the toast links to.
+- **Logged out**, Clip is a link to `/auth/login?next=...&clip=<event id>`; app.js first explains
+  it in a dialog (`#clip-intro`, base.html). The id travels in the login's session entry and
+  `_log_in` clips it. Opening that link while logged in changes nothing, as it is a GET.
+- **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed in the corner. Success and
+  info close after 7 seconds, not while hovered or focused; errors and warnings stay. Without
+  scripting they sit in the page. Form errors (`error=`) and standing notices stay inline.
+
 ### Language selection (phase 1b, 2026-12-19)
 
 - **`/lt/...` URLs**: `i18n.install_url_prefix` wraps the app's top-level ASGI handler (not
@@ -571,11 +587,11 @@ lighting effect.
 - **CSS** (`assets/app.css`): daisyUI is gone. Our own components keep daisyUI's class names
   (`btn`, `badge`, `input`, `menu`, `dropdown`, `tabs`, ...) so pages not yet redrawn still work;
   Tailwind stays only for layout utilities. Newspaper pieces: `.story` (a front-page entry;
-  `.clipped` when it is in one of the viewer's calendars, lifted off the page with tape),
+  `.clipped` when it is in the viewer's Clippings, lifted off the page with tape),
   `.headline` + `.hl` (headline links get a highlighter sweep), `.photo` (a press photo),
   `.box`, `.ad` (classified ad; calendar cards), `.xword` (the month as a crossword), `.lbl`
   (labels), `.more` ("→" links). Clicking conventions: headline = the event's page, a kicker
-  naming a calendar = that calendar, blue "→" = go elsewhere, "✂ Clip" = add to a calendar.
+  naming a calendar = that calendar, blue "→" = go elsewhere, "✂ Clip" = into my Clippings.
 - **Fonts** are self-hosted (`static/fonts/`, latin + latin-ext, OFL) because the CSP allows
   only 'self'. Thai falls back to the system's Noto Thai. The paper is a baked tile
   (`static/paper.webp`, `scripts/paper_texture.py`), not a live shader.

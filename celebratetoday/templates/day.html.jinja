@@ -19,11 +19,11 @@
 
 {% if stories %}
 <div class="trio mt-8">
-  {% for e in stories[:3] %}{{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=kicker_for(e)) }}{% endfor %}
+  {% for e in stories[:3] %}{{ story(e, e.id in liked, clipped, user, size='lg', photo='wide', kicker=kicker_for(e)) }}{% endfor %}
 </div>
 {% if stories | length > 3 %}
 <div class="day-list mt-8">
-  {% for e in stories[3:] %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_cal=false) }}{% endfor %}
+  {% for e in stories[3:] %}{{ event_card(e, e.id in liked, clipped, user, show_cal=false) }}{% endfor %}
 </div>
 {% endif %}
 {% endif %}
@@ -35,7 +35,7 @@
     <a class="more lbl mt-0" href="{{ calendar_url(s.calendar) }}">{{ t('Open calendar →') }}</a>
   </header>
   <div class="day-list">
-    {% for e in s.events %}{{ event_card(e, e.id in liked, my_calendars, in_calendar, user, show_cal=false) }}{% endfor %}
+    {% for e in s.events %}{{ event_card(e, e.id in liked, clipped, user, show_cal=false) }}{% endfor %}
   </div>
 </section>
 {% endfor %}

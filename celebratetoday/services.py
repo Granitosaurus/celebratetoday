@@ -1016,6 +1016,8 @@ def update_calendar(
 
 def delete_calendar(conn: sqlite3.Connection, user: dict, calendar_id: int) -> None:
     c = owned_calendar(conn, user, calendar_id)
+    if c["clippings"]:
+        raise InputError("Your clippings calendar can't be deleted. Take events out of it instead.")
     conn.execute("DELETE FROM calendars WHERE id = ?", (c["id"],))
 
 
@@ -1078,9 +1080,12 @@ def set_calendar_hidden(conn: sqlite3.Connection, calendar_id: int, hidden: bool
 
 
 def user_calendars(conn: sqlite3.Connection, user_id: int, listed_only: bool = False) -> list[dict]:
+    """Someone's calendars: their Clippings, then the latest changed first."""
     extra = f" AND {LISTED_SQL}" if listed_only else ""
     return conn.execute(
-        CALENDAR_SELECT + f" WHERE c.owner_id = ?{extra} ORDER BY c.updated_at DESC", (user_id,)
+        CALENDAR_SELECT
+        + f" WHERE c.owner_id = ?{extra} ORDER BY c.clippings DESC, c.updated_at DESC",
+        (user_id,),
     ).fetchall()
 
 
@@ -1624,6 +1629,72 @@ def remove_calendar_events(
     if n:
         _touch_calendar(conn, c["id"])
     return n
+
+
+def clippings_calendar(conn: sqlite3.Connection, user: dict | None) -> dict | None:
+    """The person's Clippings, the calendar the Clip button fills; None until their first clip."""
+    if not user:
+        return None
+    return conn.execute(
+        CALENDAR_SELECT + " WHERE c.owner_id = ? AND c.clippings = 1", (user["id"],)
+    ).fetchone()
+
+
+def _create_clippings(conn: sqlite3.Connection, user: dict, title: str, lang: str) -> dict:
+    """Private, and followed so that clips show on My today. Not held to MAX_CALENDARS:
+    everyone gets this one."""
+    ts = db.iso(db.now())
+    cur = conn.execute(
+        """INSERT INTO calendars (owner_id, slug, title, emoji, source_lang, clippings,
+                                  created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, 1, ?, ?)""",
+        (
+            user["id"], _unique_calendar_slug(conn, user["id"], "clippings"),
+            clean_text(title, TITLE_MAX), emoji.normalize("✂") or "", _source_lang(lang), ts, ts,
+        ),
+    )  # fmt: skip
+    try:
+        set_subscription(conn, user, cur.lastrowid, True)
+    except InputError:
+        pass  # follows as many as they can: the clip matters more
+    return get_calendar(conn, cur.lastrowid)
+
+
+def set_clip(
+    conn: sqlite3.Connection,
+    user: dict,
+    event_id: int,
+    on: bool,
+    *,
+    title: str = "Clippings",
+    lang: str = i18n.SOURCE_LANG,
+) -> dict | None:
+    """Put an event into the person's Clippings, or take it out. The first clip makes the
+    calendar, called `title` (written in `lang`). Returns it; None if there is none yet and
+    nothing to take out."""
+    c = clippings_calendar(conn, user)
+    if not on:
+        if c:
+            remove_calendar_events(conn, user, c["id"], [event_id])
+        return c
+    if not can_use_event(get_event(conn, event_id), user):
+        raise InputError("No such event.")
+    c = c or _create_clippings(conn, user, title, lang)
+    add_calendar_events(conn, user, c["id"], [event_id])
+    return c
+
+
+def clipped_event_ids(conn: sqlite3.Connection, user: dict | None, ids: list[int]) -> set[int]:
+    """Which of these events are in the viewer's Clippings."""
+    if not user or not ids:
+        return set()
+    rows = conn.execute(
+        "SELECT ce.event_id FROM calendar_events ce JOIN calendars c ON c.id = ce.calendar_id"
+        " WHERE c.owner_id = ? AND c.clippings = 1"
+        " AND ce.event_id IN (SELECT value FROM json_each(?))",
+        (user["id"], json.dumps(ids)),
+    ).fetchall()
+    return {r["event_id"] for r in rows}
 
 
 def set_calendar_emoji(

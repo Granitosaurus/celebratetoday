@@ -1,33 +1,22 @@
-{# Is the event in any of the viewer's calendars? Then it is "clipped". #}
-{% macro _clipped(e, my_calendars, in_calendar) -%}
-{%- set ns = namespace(on=false) -%}
-{%- for c in my_calendars or [] -%}{%- if e.id in in_calendar[c.id] -%}{%- set ns.on = true -%}{%- endif -%}{%- endfor -%}
-{{- 'clipped' if ns.on -}}
-{%- endmacro %}
-
-{# The clip action: adding an event to one of your calendars. Visitors are sent to log in,
-   people without a calendar to make one. #}
-{% macro clip(e, my_calendars, in_calendar, user) -%}
-{% if user and my_calendars %}
-<form method="post" action="/calendars/add" class="clip-form">
-  {{ csrf_input | safe }}
-  <input type="hidden" name="event_id" value="{{ e.id }}" />
-  <select name="calendar_id" aria-label="{{ t('Calendar') }}" data-calendar-select>
-    {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}{{ ' ✓' if e.id in in_calendar[c.id] }}</option>{% endfor %}
-  </select>
-  <button class="clip" type="submit">✂ {{ t('Clip') }}</button>
+{# The clip action: one press puts the event into the viewer's Clippings (their default
+   calendar, made on the first clip), another takes it out. A form to /clip without JavaScript;
+   app.js sends it to the API and flips it in place. For visitors it leads to the login page,
+   which clips the event once they are in; app.js first says what clipping is (#clip-intro). #}
+{% macro clip(e, clipped, user) -%}
+{% if user %}{% set on = e.id in clipped %}
+<form method="post" action="/clip" class="clip-form" data-clip="/api/events/{{ e.id }}/clip">
+  {{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" /><input type="hidden" name="on" value="{{ '0' if on else '1' }}" />
+  <button class="clip" type="submit" aria-pressed="{{ 'true' if on else 'false' }}" data-on="{{ t('Clipped') }}" data-off="{{ t('Clip') }}"><span data-clip-mark aria-hidden="true">{{ '✓' if on else '✂' }}</span><span data-clip-label>{{ t('Clipped') if on else t('Clip') }}</span></button>
 </form>
-{% elif user %}
-<a class="clip" href="/my#new-calendar">✂ {{ t('Clip') }}</a>
 {% else %}
-<a class="clip" href="/auth/login?next={{ path }}" title="{{ t('Log in to keep events in your own calendars') }}">✂ {{ t('Clip') }}</a>
+<a class="clip" rel="nofollow" href="/auth/login?{{ {'next': lang_next ~ '#event-' ~ e.id, 'clip': e.id} | urlencode }}" data-clip-intro="{{ e.name }}" title="{{ t('Log in to keep events in your own calendars') }}"><span aria-hidden="true">✂</span><span>{{ t('Clip') }}</span></a>
 {% endif %}
 {%- endmacro %}
 
-{# One event in a list: a story in miniature. `liked`, `my_calendars`, `in_calendar` come from
+{# One event in a list: a story in miniature. `liked` and `clipped` come from
    the page context. #}
-{% macro event_card(e, liked, my_calendars, in_calendar, user, show_date=false, selectable=false, show_cal=true) -%}
-<article class="event-card {{ _clipped(e, my_calendars, in_calendar) }}" id="event-{{ e.id }}">
+{% macro event_card(e, liked, clipped, user, show_date=false, selectable=false, show_cal=true) -%}
+<article class="event-card {{ 'clipped' if e.id in clipped }}" id="event-{{ e.id }}">
   {% if selectable %}<input type="checkbox" class="checkbox checkbox-sm mt-1" name="sel_{{ e.id }}" value="1" form="bulk" data-sel aria-label="{{ t('Select {name}', name=e.name) }}" />{% endif %}
   {{ event_img(e, 'flat', 'emoji-mark') }}
   <div class="min-w-0 flex-1">
@@ -45,7 +34,7 @@
     </div>
     {% if e.description %}<p class="mt-1.5"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
     <div class="byline">
-      {{ clip(e, my_calendars, in_calendar, user) }}
+      {{ clip(e, clipped, user) }}
     </div>
   </div>
 </article>
@@ -54,8 +43,8 @@
 {# A front-page story: kicker, headline, text, and the clip action. `size` is xl (the lead),
    lg (the row under the fold) or md (the side column). `anchor=false` leaves out the id, for a
    page that also has the event's card. #}
-{% macro story(e, liked, my_calendars, in_calendar, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true, anchor=true) -%}
-<article class="story {{ _clipped(e, my_calendars, in_calendar) }}{{ ' lead' if size == 'xl' }}"{% if anchor %} id="event-{{ e.id }}"{% endif %}>
+{% macro story(e, liked, clipped, user, size='lg', photo=none, kicker='', kicker_url='', dropcap=false, deck='', likes=true, anchor=true) -%}
+<article class="story {{ 'clipped' if e.id in clipped }}{{ ' lead' if size == 'xl' }}"{% if anchor %} id="event-{{ e.id }}"{% endif %}>
   {# Over a photo the kicker reads first: section, picture, headline. The lead keeps it with its text. #}
   {% set kicker_on_top = photo and size != 'xl' %}
   {% if kicker_on_top %}{{ _kicker(kicker, kicker_url) }}{% endif %}
@@ -71,7 +60,7 @@
     {% if deck %}<p class="deck">{{ deck }}</p>{% endif %}
     {% if e.description %}<p class="{{ 'dropcap' if dropcap }}"{{ lang_attrs(e, 'description') }}>{{ e.description }}</p>{% endif %}
     <div class="byline">
-      {{ clip(e, my_calendars, in_calendar, user) }}
+      {{ clip(e, clipped, user) }}
       {% if likes %}{{ like_button('/api/events/%d/like' % e.id, liked, e.likes, user, e.owner_id) }}{% endif %}
     </div>
     {% if caller is defined %}{{ caller() }}{% endif %}
@@ -83,7 +72,7 @@
    step through them (`prev_url` and `next_url`, with ?story=<n>, without JS). `events` may be a
    window of the `total`: `first` is the place in the whole list of its first event, `at` the
    index in the window of the one on show. Past the window's ends app.js follows ?story=<n>. #}
-{% macro browse_cycle(events, at, first, total, prev_url, next_url, liked, my_calendars, in_calendar, user, show_date=true, show_cal=true, cls='') -%}
+{% macro browse_cycle(events, at, first, total, prev_url, next_url, liked, clipped, user, show_date=true, show_cal=true, cls='') -%}
 {% if total > 1 %}
 <section class="lead-cycle browse-cycle {{ cls }}" id="browse" data-cycle data-cycle-first="{{ first }}" data-cycle-total="{{ total }}" aria-label="{{ t('Events') }}">
   <nav class="cycle-nav" aria-label="{{ t('Events') }}">
@@ -94,7 +83,7 @@
   {% for e in events %}
   {% set cal = event_cal.get(e.id) if event_cal and show_cal else none %}
   <div data-cycle-item{% if loop.index0 != at %} hidden{% endif %}>
-    {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=cal.title if cal else kicker_for(e), kicker_url=calendar_url(cal) if cal else '', deck=date_label(e.month, e.day) if show_date else '', dropcap=true, anchor=false) }}
+    {{ story(e, e.id in liked, clipped, user, size='xl', photo='square', kicker=cal.title if cal else kicker_for(e), kicker_url=calendar_url(cal) if cal else '', deck=date_label(e.month, e.day) if show_date else '', dropcap=true, anchor=false) }}
   </div>
   {% endfor %}
 </section>

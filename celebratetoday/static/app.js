@@ -159,6 +159,103 @@
     });
   }
 
+  // Toasts: the server's messages and those made here. Good news closes by itself, unless the
+  // pointer or the focus is on it; errors stay until closed.
+  const toasts = document.querySelector("[data-toasts]");
+  const TOAST_MS = 7000;
+  const armToast = toast => {
+    const close = document.createElement("button");
+    close.type = "button"; close.className = "toast-close"; close.textContent = "✕";
+    close.setAttribute("aria-label", toasts.dataset.dismiss);
+    close.addEventListener("click", () => toast.remove());
+    toast.append(close);
+    if (["error", "warning"].includes(toast.dataset.toast)) return;
+    let timer;
+    const start = () => { clearTimeout(timer); timer = setTimeout(() => toast.remove(), TOAST_MS); };
+    const hold = () => clearTimeout(timer);
+    toast.addEventListener("mouseenter", hold);
+    toast.addEventListener("focusin", hold);
+    toast.addEventListener("mouseleave", start);
+    toast.addEventListener("focusout", start);
+    start();
+  };
+  for (const toast of toasts.querySelectorAll("[data-toast]")) armToast(toast);
+  // `text` may hold {title}, which becomes a link to `calendar`. One clip toast at a time.
+  const clipToast = (text, calendar, actions) => {
+    toasts.querySelector("[data-toast-clip]")?.remove();
+    const toast = document.createElement("div");
+    toast.className = "toast alert alert-success";
+    toast.dataset.toast = "success"; toast.dataset.toastClip = "";
+    const link = document.createElement("a");
+    link.className = "link"; link.href = calendar.url; link.textContent = calendar.title;
+    const words = document.createElement("span");
+    words.className = "toast-text";
+    const [before, after = ""] = text.split("{title}");
+    words.append(before, link, after);
+    toast.append(words, ...actions);
+    toasts.append(toast);
+    armToast(toast);
+  };
+
+  // Clip buttons: forms to /clip; with JS they go to the API and flip in place, with a toast
+  // to undo it. An event can be on the page twice, so every button for it follows.
+  const showClip = (url, on) => {
+    for (const f of document.querySelectorAll("form[data-clip]")) {
+      if (f.dataset.clip !== url) continue;
+      const b = f.querySelector("button");
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.querySelector("[data-clip-mark]").textContent = on ? "✓" : "✂";
+      b.querySelector("[data-clip-label]").textContent = on ? b.dataset.on : b.dataset.off;
+      f.elements.on.value = on ? "0" : "1";
+      f.closest(".story, .event-card")?.classList.toggle("clipped", on);
+    }
+  };
+  const sendClip = async (f, on) => {
+    const b = f.querySelector("button");
+    b.disabled = true;
+    try {
+      const r = await fetch(f.dataset.clip, {
+        method: on ? "POST" : "DELETE",
+        headers: {"x-csrftoken": csrf()},
+        credentials: "same-origin",
+      }).catch(() => null);
+      // let the server explain: a full calendar, or logged out meanwhile (sent to the login page)
+      if (!r?.ok || r.redirected) { f.submit(); return; }
+      const d = await r.json();
+      showClip(f.dataset.clip, d.clipped);
+      if (!d.calendar) return;
+      const actions = [];
+      if (on) {
+        const undo = document.createElement("button");
+        undo.type = "button"; undo.className = "toast-action"; undo.textContent = toasts.dataset.undo;
+        undo.addEventListener("click", () => { b.focus({ preventScroll: true }); sendClip(f, false); });
+        actions.push(undo);
+        if (d.add_url) {
+          const other = document.createElement("a");
+          other.className = "toast-action"; other.href = d.add_url; other.textContent = toasts.dataset.other;
+          actions.push(other);
+        }
+      }
+      clipToast(on ? toasts.dataset.clipped : toasts.dataset.unclipped, d.calendar, actions);
+    } finally { b.disabled = false; }
+  };
+  for (const f of document.querySelectorAll("form[data-clip]")) {
+    f.addEventListener("submit", e => { e.preventDefault(); sendClip(f, f.elements.on.value === "1"); });
+  }
+  // Logged out: say what clipping is before the login page.
+  const intro = document.getElementById("clip-intro");
+  if (intro) {
+    for (const a of document.querySelectorAll("a[data-clip-intro]")) {
+      a.addEventListener("click", e => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        intro.querySelector("[data-clip-name]").textContent = a.dataset.clipIntro;
+        intro.querySelector("[data-clip-login]").href = a.href;
+        intro.showModal();
+      });
+    }
+  }
+
   // Follow buttons: forms to /mytoday/(un)subscribe; with JS they go to the API and flip in place.
   for (const f of document.querySelectorAll("form[data-follow]")) {
     f.addEventListener("submit", async e => {

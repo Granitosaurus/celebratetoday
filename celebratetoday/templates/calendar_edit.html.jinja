@@ -13,7 +13,7 @@
     {{ visibility_picker(calendar_visibility(c), c) }}
     {% if unreviewed %}<p class="text-xs text-warning">{{ tn('{n} of your own events aren\'t in the library; an admin looks at those before listing.', '{n} of your own events aren\'t in the library; an admin looks at those before listing.', unreviewed.count) }}</p>{% endif %}
     <button class="btn btn-primary btn-pop w-full">{{ t('Save') }}</button>
-    {% if c.owner_id %}<button class="btn btn-outline btn-error btn-sm w-full" formaction="/calendars/{{ c.id }}/delete">{{ t('Delete calendar') }}</button>{% endif %}
+    {% if c.owner_id and not c.clippings %}<button class="btn btn-outline btn-error btn-sm w-full" formaction="/calendars/{{ c.id }}/delete">{{ t('Delete calendar') }}</button>{% endif %}
   </form>
   <section>
     <div class="flex items-center gap-3 mb-3">

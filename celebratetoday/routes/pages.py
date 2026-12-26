@@ -17,8 +17,8 @@ from litestar.response import Redirect, Response, Template
 
 from .. import cards, dates, db, i18n, services, ui
 from ..config import ANDROID_APP_COOKIE, settings
-from ..web import flash, render, require_login, write_rate_limit
-from .auth import _safe_next
+from ..web import clippings_name, flash, render, require_login, write_rate_limit
+from .auth import _login_url, _safe_next
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 PAGE = 60
@@ -64,7 +64,7 @@ def _decorate(conn, user, events: list[dict], lang: str) -> dict:
     return {
         "liked": services.liked_event_ids(conn, user, ids),
         "my_calendars": mine,
-        "in_calendar": services.calendar_event_ids(conn, [c["id"] for c in mine]),
+        "clipped": services.clipped_event_ids(conn, user, ids),
         "event_cal": services.event_calendars(conn, ids, lang),
     }
 
@@ -510,6 +510,7 @@ def event_page(
         also = [a for a in also if a["id"] != e["id"]][:6]
         services.translate_events(conn, [e, *also], lang)
         ctx = _decorate(conn, user, [e], lang)
+        in_calendar = services.calendar_event_ids(conn, [c["id"] for c in ctx["my_calendars"]])
         homes = services.translate_calendars(
             conn, services.event_home_calendars(conn, e["id"]), lang
         )
@@ -520,6 +521,7 @@ def event_page(
         e=e,
         also=also,
         homes=homes,
+        in_calendar=in_calendar,
         day_key=dates.key(e["month"], e["day"]),
         dateline_day=_shown_date(e["month"], e["day"], e["year"] or dates.today().year),
         dateline_href=f"/{dates.key(e['month'], e['day'])}",
@@ -827,8 +829,7 @@ def _browse(
         "browse_prev": (at - 1) % total if total else 0,
         "browse_next": (at + 1) % total if total else 0,
         "liked_events": ctx["liked"],
-        "my_calendars": ctx["my_calendars"],
-        "in_calendar": ctx["in_calendar"],
+        "clipped": ctx["clipped"],
         "countries": services.COUNTRIES,
     }
 
@@ -986,6 +987,28 @@ def calendar_action(
     except services.InputError as exc:
         flash(request, exc, "error")
     return Redirect(_back(request, fallback))
+
+
+@post("/clip", sync_to_thread=True)
+def clip(request: Request, user: NamedDependency[dict | None], data: Form) -> Redirect:
+    """The Clip button without JavaScript (app.js uses /api/events/<id>/clip): `event_id` goes
+    into the person's Clippings, or out with `on=0`. Back to the same place on the page.
+    Someone whose login ran out goes to log in, and the clip happens after it."""
+    eid = (_ids(data) or [0])[0]
+    on = data.get("on") != "0"
+    back = _back(request, "/my#my-cals").split("#")[0] + (f"#event-{eid}" if eid else "")
+    if not user:
+        return Redirect(_login_url(back, eid if on else 0))
+    try:
+        with db.connect() as conn:
+            c = services.set_clip(conn, user, eid, on, **clippings_name(request, user))
+        if on:
+            flash(request, "Clipped to {title}.", "success", title=c["title"])
+        elif c:
+            flash(request, "Taken out of {title}.", "success", title=c["title"])
+    except services.InputError as exc:
+        flash(request, exc, "error")
+    return Redirect(back)
 
 
 @post("/calendars/add", guards=[require_login], sync_to_thread=True)
@@ -1193,7 +1216,7 @@ router = Router(
     route_handlers=[
         index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
-        my_watches, watch_remove, mytoday, mytoday_subscribe, mine, my_calendars_moved,
+        clip, my_watches, watch_remove, mytoday, mytoday_subscribe, mine, my_calendars_moved,
         calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,

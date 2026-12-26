@@ -111,6 +111,15 @@ def flash(request: Request, message, kind: str = "info", **params) -> None:
     request.session.setdefault("flash", []).append(entry)
 
 
+def clippings_name(request: Request, user: dict) -> dict[str, str]:
+    """What to call the calendar a first clip makes (`services.set_clip`): "Clippings" in the
+    visitor's language where the catalog has it, and the language that is."""
+    lang = i18n.request_lang(request, user)
+    if not isinstance(ui.catalog(lang).get("Clippings"), str):
+        lang = SOURCE_LANG
+    return {"title": ui.tr(lang, "Clippings"), "lang": lang}
+
+
 def _shown_message(entry: dict, lang: str) -> dict:
     """A queued flash message in `lang` (English if the catalog has nothing or it is an old
     session without a template)."""

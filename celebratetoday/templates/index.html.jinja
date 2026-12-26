@@ -36,7 +36,7 @@
       {# the viewer's own events aren't from the calendar the others came from #}
       {% set from_cal = stories_calendar if e.owner_id is none else none %}
       <div data-cycle-item{% if loop.index0 != shown %} hidden{% endif %}>
-        {% call story(e, e.id in liked, my_calendars, in_calendar, user, size='xl', photo='square', kicker=from_cal.title if from_cal else kicker_for(e), kicker_url=calendar_url(from_cal) if from_cal else '', dropcap=true) %}
+        {% call story(e, e.id in liked, clipped, user, size='xl', photo='square', kicker=from_cal.title if from_cal else kicker_for(e), kicker_url=calendar_url(from_cal) if from_cal else '', dropcap=true) %}
         <aside class="take-along" aria-label="{{ t('Apps') }}">
           <span class="lbl muted">{{ t('Take today with you') }}</span>
           {% if not in_android_app %}<a href="/android">{{ emoji_img('📱', 'flat') }}<span><b>Android</b> {{ t('A home screen widget with today’s days') }}</span><span class="go" aria-hidden="true">→</span></a>{% endif %}
@@ -125,7 +125,7 @@
       <div class="trio">
         {% for e in r.events %}
                 {% set tags = [] %}{% for tag in e.tags.split()[:2] %}{% set _ = tags.append(tag_name(tag)) %}{% endfor %}
-        {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='lg', photo='wide', kicker=tags | join(' · ')) }}
+        {{ story(e, e.id in liked, clipped, user, size='lg', photo='wide', kicker=tags | join(' · ')) }}
         {% endfor %}
         {# Fewer than three that day: the gaps invite people to fill them. #}
         {% set gaps = 3 - r.events | length %}
@@ -163,7 +163,7 @@
         </div>
         {% for e in f.events %}
         <div data-cycle-item{% if loop.index0 != shown %} hidden{% endif %}>
-          {{ story(e, e.id in liked, my_calendars, in_calendar, user, size='md', photo='square') }}
+          {{ story(e, e.id in liked, clipped, user, size='md', photo='square') }}
         </div>
         {% endfor %}
       </div>

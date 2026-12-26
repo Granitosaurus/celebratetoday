@@ -67,7 +67,7 @@
 {% endif %}
 {# Its events one at a time, from today on; the first month's line closes it. #}
 {% set story_url = '?story=%d' if year == this_year else '?y=' ~ year ~ '&story=%d' %}
-{{ browse_cycle(browse, browse_at, browse_first, browse_total, story_url % browse_prev, story_url % browse_next, liked_events, my_calendars, in_calendar, user, show_cal=false, cls='ruled') }}
+{{ browse_cycle(browse, browse_at, browse_first, browse_total, story_url % browse_prev, story_url % browse_next, liked_events, clipped, user, show_cal=false, cls='ruled') }}
 {% for m, items in by_month.items() %}
 <section class="mt-8">
   <header class="section-head"><h2 class="section-title"><a class="hl" href="/month/{{ m }}">{{ month_title(m) }}</a></h2></header>
