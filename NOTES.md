@@ -472,7 +472,9 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
   /events in place. `GET /calendars/<id>/find` is its list alone (`_find_events.html.jinja`), which
   app.js fetches while one types; adding uses the clip API with `calendar=<id>`, so this calendar
   is then where Clip goes. An empty calendar opens it by itself. The days below are fetched again
-  after each change, the carousel only on the next visit.
+  after each change, the carousel only on the next visit. Each of those lines has a ✕ for the
+  owner (`data-remove-event`, `/clip` with `on=0`); Undo adds the event back, without the emoji it
+  may have had of its own in this calendar.
 - **/calendars** has tabs like /events: Public (listed) and Mine (`?tab=mine`: everything the
   viewer made, Clippings first, and the new-calendar form, both moved from /my). A visitor's Mine
   says what clippings are for.

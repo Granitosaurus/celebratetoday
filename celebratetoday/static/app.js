@@ -356,25 +356,59 @@
       e.preventDefault();
       find(more.dataset.findMore, more);
     });
-    results.addEventListener("submit", async e => {
-      const f = e.target.closest("form[data-add-event]");
-      if (!f) return;
-      e.preventDefault();
-      const b = f.querySelector("button"), on = f.elements.on.value === "1";
-      if (b.getAttribute("aria-busy") === "true") return;  // not disabled: that would drop the focus
-      b.setAttribute("aria-busy", "true");
-      const r = await fetch(`${f.dataset.addEvent}?calendar=${f.elements.calendar_id.value}`, {
+    // Put an event into this calendar or take it out: false if the server should explain instead.
+    const send = async (url, calendar, on) => {
+      const r = await fetch(`${url}?calendar=${calendar}`, {
         method: on ? "POST" : "DELETE",
         headers: {"x-csrftoken": csrf()},
         credentials: "same-origin",
       }).catch(() => null);
-      if (!r?.ok || r.redirected) { f.submit(); return; }  // let the server explain
+      if (!r?.ok || r.redirected) return false;
+      const d = await r.json();
+      for (const f of results.querySelectorAll("form[data-add-event]")) {
+        if (f.dataset.addEvent !== url) continue;
+        const b = f.querySelector("button");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = on ? b.dataset.on : b.dataset.off;
+        f.elements.on.value = on ? "0" : "1";
+      }
+      showClip(url, d.in);
+      return d;
+    };
+    results.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-add-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button");
+      if (b.getAttribute("aria-busy") === "true") return;  // not disabled: that would drop the focus
+      b.setAttribute("aria-busy", "true");
+      if (!await send(f.dataset.addEvent, f.elements.calendar_id.value, f.elements.on.value === "1")) { f.submit(); return; }
       b.removeAttribute("aria-busy");
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.textContent = on ? b.dataset.on : b.dataset.off;
-      f.elements.on.value = on ? "0" : "1";
-      showClip(f.dataset.addEvent, (await r.json()).in);
       refresh();
+    });
+    // The ✕ on each line below. The lines are replaced by refresh(), so this listens above them.
+    const removers = () => [...document.querySelectorAll("form[data-remove-event] button")];
+    document.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-remove-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button"), at = removers().indexOf(b);
+      if (b.getAttribute("aria-busy") === "true") return;
+      b.setAttribute("aria-busy", "true");
+      const url = f.dataset.removeEvent, calendar = f.elements.calendar_id.value;
+      const d = await send(url, calendar, false);
+      if (!d) { f.submit(); return; }
+      const undo = document.createElement("button");
+      undo.type = "button"; undo.className = "toast-action"; undo.textContent = toasts.dataset.undo;
+      undo.addEventListener("click", async () => {
+        undo.closest(".toast").remove();
+        if (await send(url, calendar, true)) refresh(); else location.reload();
+      });
+      clipToast(toasts.dataset.unclipped, d.calendar, [undo]);
+      const held = document.activeElement === b;
+      f.closest("li").remove();
+      await refresh();
+      if (held) (removers()[at] || removers().at(-1))?.focus({ preventScroll: true });
     });
   }
   // Logged out: say what clipping is before the login page.

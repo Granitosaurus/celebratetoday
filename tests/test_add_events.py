@@ -50,6 +50,25 @@ def test_search_tag_and_pages(client, food, monkeypatch):
     assert "Chess Day" in panel and "Soup Day" not in panel and 'value="chess"' in panel
 
 
+def test_the_owner_takes_events_out_and_duplicates(client, food):
+    e = make_event(name="Soup Day")
+    url = services.calendar_url(food)
+    with db.connect() as conn:
+        services.add_calendar_events(conn, make_owner(conn, food), food["id"], [e["id"]])
+    days = client.get(url).text.split('id="calendar-days"')[1]
+    assert f'data-remove-event="/api/events/{e["id"]}/clip"' in days and "Take out Soup Day" in days
+    page = client.get(url).text
+    assert ">Duplicate<" in page and "Copy to mine" not in page
+    form = {"event_id": str(e["id"]), "calendar_id": str(food["id"]), "on": "0"}
+    post(client, "/clip", form)  # without JavaScript
+    with db.read() as conn:
+        assert services.calendar_events(conn, food["id"]) == []
+
+
+def make_owner(conn, c):
+    return services.get_user(conn, c["owner_id"])
+
+
 def test_only_the_owner_gets_it(client, food):
     alice = make_user()
     with db.connect() as conn:
@@ -60,4 +79,5 @@ def test_only_the_owner_gets_it(client, food):
     login_as(client, make_user("root@example.social", admin=True))
     page = client.get(services.calendar_url(food) + "?add=1")
     assert page.status_code == 200 and "add-events" not in page.text
+    assert "Copy to mine" in page.text and "data-remove-event" not in page.text
     assert client.get(f"/calendars/{food['id']}/find").status_code == 404

@@ -442,6 +442,11 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .listings .emoji-flat { width: 1.25rem; height: 1.25rem; }
 .listings .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* On one's own calendar each line ends in a ✕ that takes the event out. */
+.listings.editable li { grid-template-columns: 3.6rem 1.25rem minmax(0, 1fr) 2rem; padding-block: 0; }
+.line-remove { width: 2rem; height: 2rem; background: none; border: 0; font-size: 0.75rem; color: var(--color-ink-soft); opacity: 0.6; cursor: pointer; }
+.line-remove:hover, .line-remove:focus-visible { opacity: 1; color: var(--color-error); background: var(--color-marker); }
+
 /* "Add events" on one's own calendar: what the search found, with a button on each line. */
 .find-results { list-style: none; margin: 0.8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); column-gap: 2rem; }
 .find-results[aria-busy="true"] { opacity: 0.6; }
