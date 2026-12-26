@@ -302,6 +302,115 @@
       toggleMenu();
     });
   }
+  // "Add events" on one's own calendar page: opens in place, searches as one types, and each
+  // line's button adds the event here or takes it out. The days below are then fetched again.
+  const adder = document.getElementById("add-events");
+  if (adder) {
+    const search = adder.querySelector("form[data-find]");
+    const results = adder.querySelector("[data-find-results]");
+    const toggle = document.querySelector("[data-add-toggle]");
+    let asked = 0, typing, refreshing;
+    const find = async (query, more) => {
+      const mine = ++asked;  // a slow answer to an older search is dropped
+      results.setAttribute("aria-busy", "true");
+      const r = await fetch(`${search.dataset.find}?${query}`, { credentials: "same-origin" }).catch(() => null);
+      if (mine !== asked) return;
+      results.setAttribute("aria-busy", "false");
+      if (!r?.ok || r.redirected) { search.submit(); return; }  // the page itself says what is wrong
+      const html = await r.text();
+      if (mine !== asked) return;
+      if (more) { more.closest("li").remove(); results.insertAdjacentHTML("beforeend", html); }
+      else results.innerHTML = html;
+    };
+    const searchNow = () => { clearTimeout(typing); find(new URLSearchParams(new FormData(search))); };
+    search.addEventListener("submit", e => { e.preventDefault(); searchNow(); });
+    search.elements.find.addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(searchNow, 250); });
+    search.elements.tag.addEventListener("change", searchNow);
+    toggle.addEventListener("click", e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      adder.hidden = !adder.hidden;
+      toggle.setAttribute("aria-expanded", adder.hidden ? "false" : "true");
+      if (adder.hidden) return;
+      if (!results.children.length) searchNow();
+      search.elements.find.focus({ preventScroll: true });
+      adder.scrollIntoView({ block: "nearest" });
+    });
+    const refresh = async () => {
+      const mine = ++refreshing;
+      const u = new URL(location.href);
+      for (const k of ["add", "find", "tag", "p", "story"]) u.searchParams.delete(k);
+      const r = await fetch(u, { credentials: "same-origin" }).catch(() => null);
+      if (!r?.ok || mine !== refreshing) return;
+      const page = new DOMParser().parseFromString(await r.text(), "text/html");
+      const days = page.getElementById("calendar-days");
+      if (!days || mine !== refreshing) return;
+      document.getElementById("calendar-days").replaceWith(days);
+      const count = page.querySelector("[data-cal-count]").textContent;
+      for (const c of document.querySelectorAll("[data-cal-count]")) c.textContent = count;
+    };
+    refreshing = 0;
+    results.addEventListener("click", e => {
+      const more = e.target.closest("[data-find-more]");
+      if (!more || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      find(more.dataset.findMore, more);
+    });
+    // Put an event into this calendar or take it out: false if the server should explain instead.
+    const send = async (url, calendar, on) => {
+      const r = await fetch(`${url}?calendar=${calendar}`, {
+        method: on ? "POST" : "DELETE",
+        headers: {"x-csrftoken": csrf()},
+        credentials: "same-origin",
+      }).catch(() => null);
+      if (!r?.ok || r.redirected) return false;
+      const d = await r.json();
+      for (const f of results.querySelectorAll("form[data-add-event]")) {
+        if (f.dataset.addEvent !== url) continue;
+        const b = f.querySelector("button");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.textContent = on ? b.dataset.on : b.dataset.off;
+        f.elements.on.value = on ? "0" : "1";
+      }
+      showClip(url, d.in);
+      return d;
+    };
+    results.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-add-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button");
+      if (b.getAttribute("aria-busy") === "true") return;  // not disabled: that would drop the focus
+      b.setAttribute("aria-busy", "true");
+      if (!await send(f.dataset.addEvent, f.elements.calendar_id.value, f.elements.on.value === "1")) { f.submit(); return; }
+      b.removeAttribute("aria-busy");
+      refresh();
+    });
+    // The ✕ on each line below. The lines are replaced by refresh(), so this listens above them.
+    const removers = () => [...document.querySelectorAll("form[data-remove-event] button")];
+    document.addEventListener("submit", async e => {
+      const f = e.target.closest("form[data-remove-event]");
+      if (!f) return;
+      e.preventDefault();
+      const b = f.querySelector("button"), at = removers().indexOf(b);
+      if (b.getAttribute("aria-busy") === "true") return;
+      b.setAttribute("aria-busy", "true");
+      const url = f.dataset.removeEvent, calendar = f.elements.calendar_id.value;
+      const d = await send(url, calendar, false);
+      if (!d) { f.submit(); return; }
+      const undo = document.createElement("button");
+      undo.type = "button"; undo.className = "toast-action"; undo.textContent = toasts.dataset.undo;
+      undo.addEventListener("click", async () => {
+        undo.closest(".toast").remove();
+        if (await send(url, calendar, true)) refresh(); else location.reload();
+      });
+      clipToast(toasts.dataset.unclipped, d.calendar, [undo]);
+      const held = document.activeElement === b;
+      f.closest("li").remove();
+      await refresh();
+      if (held) (removers()[at] || removers().at(-1))?.focus({ preventScroll: true });
+    });
+  }
   // Logged out: say what clipping is before the login page.
   const intro = document.getElementById("clip-intro");
   if (intro) {

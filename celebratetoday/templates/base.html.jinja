@@ -79,7 +79,7 @@
           <ul tabindex="0" class="dropdown-content menu w-60">
             <li class="menu-title truncate">@{{ user.acct }}</li>
             <li><a href="/my#today">{{ t('My today') }}</a></li>
-            <li><a href="/my#my-cals">{{ t('My calendars') }}</a></li>
+            <li><a href="/calendars?tab=mine">{{ t('My calendars') }}</a></li>
             <li><a href="/my/translations">{{ t('My translations') }}</a></li>
             <li><a rel="nofollow" href="/events?tab=mine">{{ t('My events') }}</a></li>
             <li><a href="/user/{{ user.acct }}">{{ t('My public page') }}</a></li>
@@ -126,7 +126,7 @@
     <ul class="menu">
       <li class="menu-title" aria-hidden="true">{{ t('Clip to') }}</li>
       {% for c in clip_to.choices %}<li><button type="button" data-clip-calendar="{{ c.id }}" aria-pressed="false"><span class="clip-tick" aria-hidden="true"></span>{{ c.title or t('Clippings') }}</button></li>{% endfor %}
-      <li><a href="/my#new-calendar"><span class="clip-tick" aria-hidden="true">+</span>{{ t('New calendar') }}</a></li>
+      <li><a href="/calendars?tab=mine#new-calendar"><span class="clip-tick" aria-hidden="true">+</span>{{ t('New calendar') }}</a></li>
     </ul>
   </div>
   {% endif %}

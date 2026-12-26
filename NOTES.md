@@ -468,6 +468,16 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed at the top, centred. Success and
   info close after 7 seconds, not while hovered or focused; errors and warnings stay. Without
   scripting they sit in the page. Form errors (`error=`) and standing notices stay inline.
+- **Add events** on one's own calendar page (`#add-events`, `?add=1&find=&tag=&p=`): a small
+  /events in place. `GET /calendars/<id>/find` is its list alone (`_find_events.html.jinja`), which
+  app.js fetches while one types; adding uses the clip API with `calendar=<id>`, so this calendar
+  is then where Clip goes. An empty calendar opens it by itself. The days below are fetched again
+  after each change, the carousel only on the next visit. Each of those lines has a ✕ for the
+  owner (`data-remove-event`, `/clip` with `on=0`); Undo adds the event back, without the emoji it
+  may have had of its own in this calendar.
+- **/calendars** has tabs like /events: Public (listed) and Mine (`?tab=mine`: everything the
+  viewer made, Clippings first, and the new-calendar form, both moved from /my). A visitor's Mine
+  says what clippings are for.
 
 ### Language selection (phase 1b, 2026-12-19)
 

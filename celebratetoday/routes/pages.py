@@ -22,6 +22,7 @@ from .auth import _login_url, _safe_next
 
 Form = Annotated[dict[str, str], Body(media_type=RequestEncodingType.URL_ENCODED)]
 PAGE = 60
+FIND = 24  # events per page of "Add events" on a calendar page
 BROWSE_EACH_WAY = 30  # stories sent on either side of the one a calendar page shows
 
 
@@ -604,23 +605,39 @@ def event_action(
 # --------------------------------------------------------------------- calendars
 
 
+MY_CALENDARS = "/calendars?tab=mine"
+NEW_CALENDAR = MY_CALENDARS + "#new-calendar"
+
+
 @get("/calendars", sync_to_thread=True)
 def calendars(
-    request: Request, user: NamedDependency[dict | None], sort: FromQuery[str] = "likes"
+    request: Request,
+    user: NamedDependency[dict | None],
+    sort: FromQuery[str] = "likes",
+    tab: FromQuery[str] = "public",
 ) -> Template:
+    """Two tabs, as on /events: the listed calendars, and "mine", everything the viewer made
+    (private or not) with the form for a new one. A visitor's "mine" says why to log in."""
     lang = i18n.request_lang(request, user)
+    mine = tab == "mine"
+    intl = None
     with db.read() as conn:
-        rows = services.listed_calendars(conn, sort=sort, limit=96)
-        intl = services.international_calendar(conn)
-        services.translate_calendars(conn, [*rows, *([intl] if intl else [])], lang)
-        covers = services.cover_events(conn, [c["id"] for c in [*rows, *([intl] if intl else [])]])
-        liked = services.liked_calendar_ids(
-            conn, user, [c["id"] for c in [*rows, *([intl] if intl else [])]]
-        )
+        if mine:
+            rows = services.user_calendars(conn, user["id"]) if user else []
+        else:
+            rows = services.listed_calendars(conn, sort=sort, limit=96)
+            intl = services.international_calendar(conn)
+        shown = [*rows, *([intl] if intl else [])]
+        if not mine:  # one's own stay as written
+            services.translate_calendars(conn, shown, lang)
+        ids = [c["id"] for c in shown]
+        covers = services.cover_events(conn, ids)
+        liked = services.liked_calendar_ids(conn, user, ids)
         followed = _followed(conn, user)
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
         liked=liked, followed=followed, intl=intl, sort=sort, content_lang=lang,
+        tab="mine" if mine else "public", noindex=mine,
     )  # fmt: skip
 
 
@@ -728,7 +745,7 @@ def mytoday_subscribe(
 
 @get("/my/calendars", sync_to_thread=False)
 def my_calendars_moved() -> Redirect:
-    return Redirect("/my#my-cals", status_code=301)
+    return Redirect(MY_CALENDARS, status_code=301)
 
 
 @get("/my", guards=[require_login], sync_to_thread=True)
@@ -737,8 +754,8 @@ def mine(
 ) -> Template:
     """Everything that's yours, top to bottom: today in the calendars you follow (like /today,
     the server renders UTC's day and app.js swaps in the browser's own with `?day=mm-dd`), the
-    calendars you follow, the two ways to add more, then every event and calendar you made with
-    where it stands."""
+    calendars you follow, the two ways to add more, then every event you made with where it
+    stands. The calendars you made are on /calendars?tab=mine."""
     now = dates.today()
     md = dates.parse_key(day)
     if md == (2, 29) and not dates.is_leap(now.year):
@@ -770,7 +787,7 @@ def mine(
         today=payload, followed_calendars=followed, by_id={c["id"]: c for c in followed},
         choices=list({c["id"]: c for c in choices}.values()),
         key=dates.key(month, dom), nudge=md is None, now_key=dates.key(now.month, now.day),
-        calendars=rows, events=events, in_review=in_review, visibility="private",
+        calendars=rows, events=events, in_review=in_review,
         new_event_key=dates.key(month, dom), content_lang=lang,
     )  # fmt: skip
 
@@ -790,7 +807,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
                 services.add_calendar_events(conn, user, c["id"], ids)
     except services.InputError as exc:
         flash(request, exc, "error")
-        return Redirect("/my#new-calendar")
+        return Redirect(NEW_CALENDAR)
     flash(request, "Calendar created. Add events from the library.", "success")
     return Redirect(services.calendar_url(c) + "/edit")
 
@@ -834,6 +851,25 @@ def _browse(
     }
 
 
+def _find_events(
+    conn, user: dict, c: dict, lang: str, year: int, find: str, tag: str, page: int
+) -> dict:
+    """The events "Add events" offers on someone's own calendar: the library's and their own as
+    on /events, most liked first, narrowed by name and tag."""
+    page = max(1, page)
+    events, total = services.list_events(
+        conn, user, q=find, tag=tag, year=year, limit=FIND, offset=(page - 1) * FIND
+    )
+    services.translate_events(conn, events, lang)
+    following = {"add": 1, "find": find, "tag": tag, "y": year, "p": page + 1}
+    return {
+        "events": events,
+        "has": services.events_in_calendar(conn, c["id"], [e["id"] for e in events]),
+        "calendar": services.clip_id(c),
+        "next": following if page * FIND < total else None,
+    }
+
+
 def _calendar_page(
     request,
     user,
@@ -842,10 +878,13 @@ def _calendar_page(
     template: str,
     story: str | None = None,
     y: int | None = None,
+    add: tuple[str, str, int] | None = None,
     **extra,
 ) -> Template | Redirect:
     """The calendar as it falls in the year `y` (this year without it). `story` is None for
-    the edit page, which has no carousel and lists everything in the calendar once."""
+    the edit page, which has no carousel and lists everything in the calendar once. `add`
+    (search, tag, page) opens "Add events" on one's own calendar; an empty one opens it by
+    itself."""
     lang = i18n.request_lang(request, user)
     today, year = dates.today(), _year(y)
     with db.read() as conn:
@@ -863,6 +902,14 @@ def _calendar_page(
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
         if story is not None:
             extra |= _browse(conn, user, c, events, story, lang, year == today.year)
+        extra["can_add"] = bool(user) and c["owner_id"] == user["id"] and story is not None
+        if extra["can_add"]:
+            extra["find"], extra["tag"], page = add or ("", "", 1)
+            extra["tags"] = [t for t, n in services.tag_counts(conn).items() if n]
+            if add or not events:
+                extra["found"] = _find_events(
+                    conn, user, c, lang, year, extra["find"], extra["tag"], page
+                )
         subscribed = bool(user) and c["id"] in {
             f["id"] for f in services.subscribed_calendars(conn, user)
         }
@@ -873,7 +920,7 @@ def _calendar_page(
         request, template, user=user, c=c, events=events, by_month=by_month,
         liked=c["id"] in liked, can_edit=services.can_edit_calendar(c, user),
         month_names=dates.MONTH_NAMES,
-        noindex=not services.is_listed(c) or bool(story) or year != today.year,
+        noindex=not services.is_listed(c) or bool(story or add) or year != today.year,
         year=year, this_year=today.year, dated=bool(years),
         prev_year=year - 1 if years and years[0] < year else None,
         next_year=year + 1 if years and years[-1] > year else None,
@@ -903,8 +950,38 @@ def calendar_page(
     slug: FromPath[str],
     story: FromQuery[str] = "",
     y: FromQuery[int | None] = None,
+    add: FromQuery[str] = "",
+    find: FromQuery[str] = "",
+    tag: FromQuery[str] = "",
+    p: FromQuery[int] = 1,
 ) -> Template | Redirect:
-    return _calendar_page(request, user, acct, slug, "calendar.html.jinja", story, y)
+    """`add=1` opens "Add events" for its owner, with `find`, `tag` and `p` (the page of what it
+    found)."""
+    return _calendar_page(
+        request, user, acct, slug, "calendar.html.jinja", story, y, (find, tag, p) if add else None
+    )
+
+
+@get("/calendars/{calendar_id:int}/find", guards=[require_login], sync_to_thread=True)
+def calendar_find(
+    request: Request,
+    user: NamedDependency[dict | None],
+    calendar_id: FromPath[int],
+    find: FromQuery[str] = "",
+    tag: FromQuery[str] = "",
+    y: FromQuery[int | None] = None,
+    p: FromQuery[int] = 1,
+) -> Template:
+    """The list inside "Add events" by itself, for app.js to put in as one types."""
+    lang = i18n.request_lang(request, user)
+    with db.read() as conn:
+        c = services.get_calendar(conn, calendar_id)
+        if not c or c["owner_id"] != user["id"]:
+            raise NotFoundException()
+        found = _find_events(conn, user, c, lang, _year(y), find, tag, p)
+    return render(
+        request, "_find_events.html.jinja", user=user, found=found, content_lang=lang, noindex=True
+    )
 
 
 def _edit_page(request, user, acct, slug) -> Template | Redirect:
@@ -940,7 +1017,7 @@ def calendar_action(
     data: Form,
 ) -> Redirect:
     """Form posts from the calendar pages and the event cards (add to calendar)."""
-    fallback = "/my#my-cals"
+    fallback = MY_CALENDARS
     try:
         with db.connect() as conn:
             if action == "settings":
@@ -970,7 +1047,7 @@ def calendar_action(
             elif action == "delete":
                 services.delete_calendar(conn, user, calendar_id)
                 flash(request, "Calendar deleted.", "success")
-                return Redirect("/my#new-calendar")
+                return Redirect(NEW_CALENDAR)
             elif action == "clone":
                 new, skipped = services.clone_calendar(conn, user, calendar_id)
                 flash(request, "Copied to your calendars.", "success")
@@ -998,7 +1075,7 @@ def clip(request: Request, user: NamedDependency[dict | None], data: Form) -> Re
     eid = (_ids(data) or [0])[0]
     on = data.get("on") != "0"
     cid = int(v) if re.fullmatch(r"[0-9]{1,18}", v := data.get("calendar_id", "")) else None
-    back = _back(request, "/my#my-cals").split("#")[0] + (f"#event-{eid}" if eid else "")
+    back = _back(request, MY_CALENDARS).split("#")[0] + (f"#event-{eid}" if eid else "")
     if not user:
         return Redirect(_login_url(back, eid if on else 0))
     try:
@@ -1054,7 +1131,7 @@ def calendar_add(request: Request, user: NamedDependency[dict | None], data: For
             exc if isinstance(exc, services.InputError) else "Pick a calendar.",
             "error",
         )
-    return Redirect(_back(request, "/my#my-cals"))
+    return Redirect(_back(request, MY_CALENDARS))
 
 
 def _matching_ids(conn, user: dict, data: dict) -> list[int]:
@@ -1223,8 +1300,8 @@ router = Router(
     route_handlers=[
         index, today, month_page, library, event_new, event_create, event_page,
         event_edit, event_update, event_action, calendars, pebble_link, pebble_link_confirm,
-        clip, my_watches, watch_remove, mytoday, mytoday_subscribe, mine, my_calendars_moved,
-        calendar_create,
+        clip, my_watches, watch_remove, mytoday, mytoday_subscribe, mine,
+        calendar_find, my_calendars_moved, calendar_create,
         official_page, calendar_page, official_edit, calendar_edit, calendar_add,
         calendar_action, profile,
         set_language, android, about, terms, claims_form, claims_submit, day_page,

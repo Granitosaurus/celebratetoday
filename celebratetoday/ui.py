@@ -47,6 +47,7 @@ TRANSLATED_TEMPLATES = frozenset(
     {
         "index.html.jinja", "day.html.jinja", "today.html.jinja", "event.html.jinja",
         "library.html.jinja", "calendars.html.jinja", "calendar.html.jinja",
+        "_find_events.html.jinja",
         "month.html.jinja", "profile.html.jinja", "error.html.jinja", "login.html.jinja",
         "event_form.html.jinja", "calendar_edit.html.jinja", "my_calendars.html.jinja",
         "my_translations.html.jinja", "my_watches.html.jinja",

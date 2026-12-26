@@ -6,7 +6,7 @@
 {% block head %}{% if c.is_public and not c.hidden %}<link rel="alternate" type="application/rss+xml" title="{{ c.title }}" href="{{ feed_url }}/feed.xml" />
   <link rel="alternate" type="text/calendar" title="{{ c.title }}" href="{{ feed_url }}/feed.ics" />{% endif %}{% endblock %}
 {% block ears %}
-<span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
+<span data-cal-count>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
 <span>{% if c.owner_acct %}@{{ c.owner_acct }}{% else %}{{ t('the official calendar') }}{% endif %} · ♡ {{ c.likes }}</span>
 {% endblock %}
 {% block dateline %}{% endblock %}
@@ -19,7 +19,7 @@
     {% if c.blurb %}<p class="deck"{{ lang_attrs(c, 'blurb') }}>{{ c.blurb }}</p>{% endif %}
     <p class="meta lbl">
       {% if c.owner_acct %}<span>{% set owner_link %}<a class="link" href="/user/{{ c.owner_acct }}">@{{ c.owner_acct }}</a>{% endset %}{{ th('by {link}', link=owner_link) }}</span>{% endif %}
-      <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
+      <span data-cal-count>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }}</span>
       {% if can_edit %}{{ calendar_badge(c) }}{% endif %}
     </p>
     {# a div: the follow button is a form, which would close a p early #}
@@ -29,7 +29,8 @@
     </div>
     {% if c.hidden %}<div role="alert" class="alert alert-error mt-3">{{ t('This calendar was taken down.') }}</div>{% endif %}
     <div class="flex flex-wrap gap-2 mt-4">
-      {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Copy to mine') }}</button></form>{% endif %}
+      {% if can_add %}<a class="btn btn-sm btn-primary" rel="nofollow" href="?add=1{{ ('&y=%d' % year) if year != this_year }}#add-events" data-add-toggle aria-expanded="{{ 'true' if found else 'false' }}" aria-controls="add-events">{{ t('Add events') }}</a>{% endif %}
+      {% if user %}<form method="post" action="/calendars/{{ c.id }}/clone">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Duplicate') if c.owner_id == user.id else t('Copy to mine') }}</button></form>{% endif %}
       {% if user %}<a class="btn btn-sm btn-ghost" rel="nofollow" href="/translate/calendar/{{ c.id }}{{ ('?lang=' ~ content_lang) if content_lang != 'en' }}">{{ t('Translate') }}</a>{% endif %}
       {% if can_edit %}<a class="btn btn-sm" href="{{ calendar_url(c) }}/edit">{{ t('Edit') }}</a>{% endif %}
     </div>
@@ -57,6 +58,24 @@
   </aside>
 </div>
 
+{# The owner's shortcut to /events: search the library and add without leaving the page. app.js
+   opens it, searches as one types and refreshes #calendar-days; without it these are links and forms. #}
+{% if can_add %}
+<section class="box mt-8" id="add-events" aria-label="{{ t('Add events') }}"{% if not found %} hidden{% endif %}>
+  <form method="get" class="flex flex-wrap items-center gap-2" data-find="/{{ content_lang }}/calendars/{{ c.id }}/find">
+    <input type="hidden" name="add" value="1" />{% if year != this_year %}<input type="hidden" name="y" value="{{ year }}" />{% endif %}
+    <input type="search" name="find" value="{{ find }}" maxlength="80" class="input input-sm flex-1 min-w-40" placeholder="{{ t('Search names') }}" aria-label="{{ t('Search') }}" autocomplete="off" />
+    <select name="tag" class="select select-sm w-40" aria-label="{{ t('Tag') }}">
+      <option value="">{{ t('Any tag') }}</option>
+      {% for slug in tags %}<option value="{{ slug }}"{{ ' selected' if slug == tag }}>{{ tag_name(slug) }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn btn-sm">{{ t('Search') }}</button></noscript>
+    <a class="more lbl mt-0" href="/events">{{ t('Browse all events →') }}</a>
+  </form>
+  <ul class="find-results" data-find-results aria-live="polite" aria-busy="false">{% if found %}{% include "_find_events.html.jinja" %}{% endif %}</ul>
+</section>
+{% endif %}
+
 {# A calendar with dated events (moving days, eclipses) is one year's: arrows step to the next. #}
 {% if dated %}
 <nav class="cal-year mt-8" aria-label="{{ t('Year') }}">
@@ -68,15 +87,18 @@
 {# Its events one at a time, from today on; the first month's line closes it. #}
 {% set story_url = '?story=%d' if year == this_year else '?y=' ~ year ~ '&story=%d' %}
 {{ browse_cycle(browse, browse_at, browse_first, browse_total, story_url % browse_prev, story_url % browse_next, liked_events, clipped, user, show_cal=false, cls='ruled') }}
+<div id="calendar-days">
 {% for m, items in by_month.items() %}
 <section class="mt-8">
   <header class="section-head"><h2 class="section-title"><a class="hl" href="/month/{{ m }}">{{ month_title(m) }}</a></h2></header>
-  <ul class="listings">
+  <ul class="listings{{ ' editable' if can_add }}">
     {% for e in items %}<li>
       <a class="lbl muted" href="/{{ '%02d-%02d' % (e.month, e.day) }}">{{ month_abbr(m) }} {{ e.day }}</a>
       {{ event_img(e, 'flat') if e.shown_emoji else '<span class="emoji-flat"></span>' | safe }}
-      <a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a></li>{% endfor %}
+      <a class="hl" href="{{ event_url(e) }}"{{ lang_attrs(e, 'name') }}>{{ e.name }}</a>
+      {% if can_add %}<form method="post" action="/clip" data-remove-event="/api/events/{{ e.id }}/clip">{{ csrf_input | safe }}<input type="hidden" name="event_id" value="{{ e.id }}" /><input type="hidden" name="calendar_id" value="{{ 0 if c.clippings else c.id }}" /><input type="hidden" name="on" value="0" /><button class="line-remove" type="submit" aria-label="{{ t('Take out {name}', name=e.name) }}" title="{{ t('Take out of this calendar') }}">✕</button></form>{% endif %}</li>{% endfor %}
   </ul>
 </section>
 {% else %}<div class="box mt-8">{{ t('No events yet.') }}</div>{% endfor %}
+</div>
 {% endblock %}
