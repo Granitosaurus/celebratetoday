@@ -94,7 +94,7 @@
   </header>
 
   <main class="sheet w-full flex-1 {% block main_class %}py-6{% endblock %}">
-    {# Messages float over the corner of the page. app.js adds more (a clip), closes the good
+    {# Messages float over the top of the page. app.js adds more (a clip), closes the good
        news after a while and leaves errors up. Without JavaScript they sit here, above the page. #}
     <div class="toasts" data-toasts aria-live="polite" data-clipped="{{ t('Clipped to {title}.') }}" data-unclipped="{{ t('Taken out of {title}.') }}" data-undo="{{ t('Undo') }}" data-other="{{ t('Other calendar…') }}" data-dismiss="{{ t('Close') }}">
     {% for f in flashes %}

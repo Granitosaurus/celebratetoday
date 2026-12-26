@@ -465,7 +465,7 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - **Logged out**, Clip is a link to `/auth/login?next=...&clip=<event id>`; app.js first explains
   it in a dialog (`#clip-intro`, base.html). The id travels in the login's session entry and
   `_log_in` clips it. Opening that link while logged in changes nothing, as it is a GET.
-- **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed in the corner. Success and
+- **Toasts**: `flash()` messages render in `.toasts` (base.html), fixed at the top, centred. Success and
   info close after 7 seconds, not while hovered or focused; errors and warnings stay. Without
   scripting they sit in the page. Form errors (`error=`) and standing notices stay inline.
 

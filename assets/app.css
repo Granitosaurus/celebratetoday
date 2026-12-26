@@ -614,9 +614,9 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .alert-warning { border-color: var(--color-warning); background: color-mix(in srgb, var(--color-marker) 35%, var(--color-paper-fresh)); }
 .alert-error { border-color: var(--color-error); color: var(--color-error); }
 
-/* Messages float in the corner (across the bottom on a phone); without scripts nothing could
+/* Messages float at the top, in the middle; without scripts nothing could
    close them, so there they stay in the page. */
-.toasts { position: fixed; left: 1rem; bottom: 1rem; z-index: 40; display: flex; flex-direction: column; gap: 0.5rem; width: min(26rem, calc(100vw - 2rem)); pointer-events: none; }
+.toasts { position: fixed; top: max(1rem, env(safe-area-inset-top)); inset-inline: 0; margin-inline: auto; z-index: 40; display: flex; flex-direction: column; gap: 0.5rem; width: min(26rem, calc(100vw - 2rem)); pointer-events: none; }
 .toast { pointer-events: auto; flex-wrap: wrap; column-gap: 0.9rem; padding-right: 2.6rem; position: relative; box-shadow: 4px 6px 14px -6px rgb(0 0 0 / 0.35); }
 .toast-text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
 .toast-action { font-family: var(--font-label); font-weight: 700; font-size: 0.75rem; min-height: 1.75rem; display: inline-flex; align-items: center; padding: 0; background: none; border: 0; color: var(--color-press-blue); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
@@ -625,7 +625,7 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .toast-close:hover { background: var(--color-marker); }
 @media (prefers-reduced-motion: no-preference) {
   .toast { animation: toast-in 0.2s ease-out; }
-  @keyframes toast-in { from { opacity: 0; transform: translateY(0.6rem); } }
+  @keyframes toast-in { from { opacity: 0; transform: translateY(-0.6rem); } }
 }
 @media (scripting: none) { .toasts { position: static; width: auto; } .toasts:has(.toast) { margin-bottom: 1rem; } }
 
