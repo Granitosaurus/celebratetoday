@@ -499,14 +499,12 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .event-cal { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-press-blue); text-decoration: underline dotted; text-underline-offset: 3px; }
 .event-cal:hover { text-decoration-style: solid; }
 
-/* A calendar card is a classified ad: the title link stretches over the card, the like button
-   stays clickable on top. */
+/* A calendar card is a classified ad: the title link stretches over the card, the follow
+   and like buttons stay clickable on top. */
 .cal-card { position: relative; }
-.cal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.6rem; margin-bottom: 0.2rem; }
-.cal-card-head strong { margin: 0.35rem 0 0; }
 .cal-link { color: inherit; text-decoration: none; }
 .cal-link::after { content: ""; position: absolute; inset: 0; }
-.card-actions { display: inline-flex; gap: 0.35rem; align-items: center; flex: none; position: relative; z-index: 1; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; position: relative; z-index: 1; }
 /* Follow: the same pill as like, in ink; filled once you follow. */
 .follow {
   display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2rem; padding: 0.15rem 0.75rem 0.15rem 0.6rem;
@@ -517,6 +515,7 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .follow:hover { background: var(--color-marker); }
 .follow[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper-fresh); }
 .follow-form { display: inline-flex; }
+.cal-card .card-actions { width: fit-content; margin-top: 0.45rem; }
 .cal-card:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
 .cal-card:hover .go, .cal-card:focus-within .go { opacity: 1; }
 .cal-card:focus-within { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
