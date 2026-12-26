@@ -26,10 +26,10 @@
       <div class="emoji-xl w-12 text-center">{{ e.emoji }}</div>
       <div class="min-w-0 flex-1 text-sm">
         <a class="font-bold link link-hover" href="{{ event_url(e) }}">{{ e.name }}</a>
-        <div class="text-xs text-base-content/70">{{ e.month }}/{{ e.day }}{% if e.year %}/{{ e.year }}{% endif %} · {{ e.scope }} · by @{{ e.owner_acct }} · {{ e.submitted_at | human }}</div>
+        <div class="text-xs text-base-content/70">{% if e.dates %}{{ e.dates | join(', ') }}{% else %}{{ e.month }}/{{ e.day }}{% endif %} · {{ e.scope }} {{ e.also_in }} · by @{{ e.owner_acct }} · {{ e.submitted_at | human }}</div>
         {% if e.tags %}<div class="text-xs">{{ e.tags }}</div>{% endif %}
         {% if e.description %}<div class="text-xs mt-1">{{ e.description }}</div>{% endif %}
-        {% if e.url %}<div class="text-xs truncate"><a class="link" href="{{ e.url }}" rel="noopener noreferrer nofollow">{{ e.url }}</a></div>{% endif %}
+        {% for url in e.sources %}<div class="text-xs truncate"><a class="link" href="{{ url }}" rel="noopener noreferrer nofollow">{{ url }}</a></div>{% endfor %}
         <div class="mt-1"><a class="link text-xs" href="{{ event_url(e) }}/edit">Fix tags / emoji</a></div>
       </div>
     </div>

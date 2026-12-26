@@ -27,7 +27,10 @@ def dashboard(
     request: Request, user: NamedDependency[dict | None], claims: FromQuery[str] = "open"
 ) -> Template:
     with db.read() as conn:
-        queue = services.review_queue(conn)
+        queue = [
+            {**e, "dates": services.event_dates(conn, e), "sources": services.links_of(e)}
+            for e in services.review_queue(conn)
+        ]
         listings = services.listing_queue(conn)
         unreviewed = services.unreviewed_events(conn, [c["id"] for c in listings])
         covers = services.cover_events(conn, [c["id"] for c in listings])

@@ -17,6 +17,7 @@ from dataclasses import replace
 from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 from . import bluesky, dates, db, emoji, i18n, mastodon, moving
 from .config import settings
@@ -144,6 +145,9 @@ EVENT_STATUSES = ("private", "pending", "public", "rejected")
 NAME_MAX = 80
 DESCRIPTION_MAX = 300
 URL_MAX = 500
+MAX_LINKS = 8  # source links a person can give one event
+MAX_COUNTRIES = 40  # more than that is worldwide
+MAX_DATES = 60  # of one event
 WORLDWIDE = "WW"
 COUNTRIES: dict[str, str] = json.loads((Path(__file__).parent / "countries.json").read_text())
 YEAR_MIN, YEAR_MAX = 2000, 2100
@@ -249,9 +253,10 @@ def next_date(conn: sqlite3.Connection, event: dict, today: date | None = None) 
 
 def set_event_dates(conn: sqlite3.Connection, event_id: int, when: list[date]) -> bool:
     """Make an event a moving one with exactly these dates. Returns whether that changed it."""
-    want = [(d.year, d.month, d.day) for d in when]
+    want = sorted({(d.year, d.month, d.day) for d in when})
     have = conn.execute(
-        "SELECT year, month, day FROM event_dates WHERE event_id = ? ORDER BY year", (event_id,)
+        "SELECT year, month, day FROM event_dates WHERE event_id = ? ORDER BY year, month, day",
+        (event_id,),
     ).fetchall()
     moves = conn.execute("SELECT moves FROM events WHERE id = ?", (event_id,)).fetchone()["moves"]
     if moves and [(h["year"], h["month"], h["day"]) for h in have] == want:
@@ -283,6 +288,32 @@ def import_moving(conn: sqlite3.Connection, entries: list[dict]) -> tuple[int, l
         else:
             missing.append(row)
     return changed, missing
+
+
+def event_dates(conn: sqlite3.Connection, event: dict) -> list[date]:
+    """The dates an event is only on, in order; [] for one on the same date every year."""
+    if not event["moves"]:
+        return [date(event["year"], event["month"], event["day"])] if event["year"] else []
+    rows = conn.execute(
+        "SELECT year, month, day FROM event_dates WHERE event_id = ? ORDER BY year, month, day",
+        (event["id"],),
+    ).fetchall()
+    return [date(r["year"], r["month"], r["day"]) for r in rows]
+
+
+def countries_of(event: dict) -> list[str]:
+    """The codes an event is observed in: ["WW"], or one or more countries."""
+    return [event["scope"], *(event.get("also_in") or "").split()]
+
+
+def links_of(event: dict) -> list[str]:
+    """The links given with an event itself (not the curated `event_sources`)."""
+    return [u for u in (event["url"], *(event.get("links") or "").split("\n")) if u]
+
+
+def dates_locked(event: dict) -> bool:
+    """A library event that moves gets its dates from seed/moving.json, not from the form."""
+    return bool(event["moves"]) and event["owner_id"] is None
 
 
 def event_url(event: dict) -> str:
@@ -351,14 +382,23 @@ def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool 
             "Pick an emoji the Pebble can draw: a single emoji, no flags (they all look the same)."
         )
     out["emoji"] = picked
+    # The form says "yearly" or "dates"; importers say neither and give month, day and year.
+    repeat = data.get("repeat")
+    when = _dates(data.get("date")) if repeat == "dates" else []
+    out["on_dates"] = when if len(when) > 1 else []
+    first = when[0] if when else None
     try:
-        month, day = int(data.get("month", cur.get("month"))), int(data.get("day", cur.get("day")))
+        month, day = (
+            (first.month, first.day)
+            if first
+            else (int(data.get("month", cur.get("month"))), int(data.get("day", cur.get("day"))))
+        )
     except (TypeError, ValueError):
         raise InputError("Pick a date.") from None
     if not dates.is_valid(month, day):
         raise InputError("That isn't a real day of the year.")
     out["month"], out["day"] = month, day
-    year = data.get("year", cur.get("year"))
+    year = first.year if first else None if repeat else data.get("year", cur.get("year"))
     if year in ("", None):
         year = None
     else:
@@ -370,18 +410,64 @@ def _fields(data: dict, *, current: dict | None = None, allow_blank_emoji: bool 
             raise InputError(
                 "Year must be between {first} and {last}.", first=YEAR_MIN, last=YEAR_MAX
             )
-    out["year"] = year
-    scope = clean_text(data.get("scope", cur.get("scope", WORLDWIDE)), 2).upper() or WORLDWIDE
-    if scope not in COUNTRIES:
-        raise InputError("Pick a country, or Worldwide.")
-    out["scope"] = scope
+    out["year"] = None if out["on_dates"] else year
+    out["scope"], out["also_in"] = _countries(
+        data.get("scope", countries_of(cur) if cur else WORLDWIDE)
+    )
     out["tags"] = clean_tags(data.get("tags", cur.get("tags", "")))
     out["description"] = clean_text(
         data.get("description", cur.get("description", "")), DESCRIPTION_MAX
     )
-    out["url"] = clean_url(data.get("url", cur.get("url", "")))
+    out["url"], out["links"] = _links(data.get("url", links_of(cur) if cur else ""))
     out["source_lang"] = _source_lang(data.get("source_lang", cur.get("source_lang")))
     return out
+
+
+def _values(value: object) -> list[str]:
+    """A form field that may be repeated: one text, or a list of them."""
+    return [v for v in (value if isinstance(value, list) else [value]) if isinstance(v, str)]
+
+
+def _countries(value: object) -> tuple[str, str]:
+    """(first country, the others) from codes in a list or a text ("LT LV"). Naming countries
+    beats Worldwide, which the form's first box starts on."""
+    codes = list(dict.fromkeys(" ".join(_values(value)).upper().split())) or [WORLDWIDE]
+    if any(c not in COUNTRIES for c in codes):
+        raise InputError("Pick a country, or Worldwide.")
+    codes = [c for c in codes if c != WORLDWIDE] or [WORLDWIDE]
+    if len(codes) > MAX_COUNTRIES:
+        raise InputError("Pick at most {n} countries, or Worldwide.", n=MAX_COUNTRIES)
+    return codes[0], " ".join(codes[1:])
+
+
+def _links(value: object) -> tuple[str, str]:
+    """(first link, the others one per line) from one link or a list."""
+    urls = list(dict.fromkeys(u for v in _values(value) if (u := clean_url(v))))
+    if len(urls) > MAX_LINKS:
+        raise InputError("An event can have at most {n} source links.", n=MAX_LINKS)
+    return (urls[0] if urls else ""), "\n".join(urls[1:])
+
+
+def _dates(value: object) -> list[date]:
+    """The form's date boxes, in order; empty ones are skipped."""
+    out = set()
+    for v in _values(value):
+        if not v.strip():
+            continue
+        try:
+            d = date.fromisoformat(v.strip())
+        except ValueError:
+            raise InputError("That isn't a real day of the year.") from None
+        if not YEAR_MIN <= d.year <= YEAR_MAX:
+            raise InputError(
+                "Year must be between {first} and {last}.", first=YEAR_MIN, last=YEAR_MAX
+            )
+        out.add(d)
+    if not out:
+        raise InputError("Pick a date.")
+    if len(out) > MAX_DATES:
+        raise InputError("An event can have at most {n} dates.", n=MAX_DATES)
+    return sorted(out)
 
 
 def _source_lang(value: object) -> str:
@@ -400,17 +486,28 @@ def find_duplicate(
     """Library events collide with other library events; a private one only with the same
     owner's own, so a private "Christmas" can sit beside the public one. A moving event is
     found under the date it was imported with, and as a one-year event on any of its dates
-    (first: "Easter 2027" in a country's holidays is the library's Easter)."""
+    (first: "Easter 2027" in a country's holidays is the library's Easter). `f` with several
+    dates of its own (`on_dates`) collides on any of them."""
     if status == "public":
         where, params = "status = 'public'", ()
     else:
         where, params = "status != 'public' AND owner_id IS ?", (owner_id,)
+    days = [(d.month, d.day, d.year) for d in f.get("on_dates") or ()]
+    for at in days or [(f["month"], f["day"], f["year"])]:
+        if dup := _event_on(conn, f["name"], at, where, params, skip):
+            return dup
+    return None
+
+
+def _event_on(
+    conn: sqlite3.Connection, name: str, at: tuple, where: str, params: tuple, skip: int
+) -> dict | None:
     return conn.execute(
         "SELECT id, slug, name FROM events WHERE id IN"
         " (SELECT id FROM events WHERE month = ? AND day = ? AND year IS ?"
         " UNION ALL SELECT event_id FROM event_dates WHERE month = ? AND day = ? AND year = ?)"
         f" AND lower(name) = lower(?) AND id != ? AND {where} ORDER BY moves DESC",
-        (*(f["month"], f["day"], f["year"]) * 2, f["name"], skip, *params),
+        (*at * 2, name, skip, *params),
     ).fetchone()
 
 
@@ -447,15 +544,18 @@ def create_event(
     base = slugify(f["name"], f["year"]) if status == "public" else private_slug()
     slug = unique_slug(conn, "events", base)
     cur = conn.execute(
-        """INSERT INTO events (owner_id, slug, name, emoji, month, day, year, scope, tags,
-                               description, url, source, source_lang, status, created_at,
-                               updated_at)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+        """INSERT INTO events (owner_id, slug, name, emoji, month, day, year, scope,
+                               also_in, tags, description, url, links, source,
+                               source_lang, status, created_at, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             owner, slug, f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"],
-            f["tags"], f["description"], f["url"], source, f["source_lang"], status, ts, ts,
+            f["also_in"], f["tags"], f["description"], f["url"], f["links"], source,
+            f["source_lang"], status, ts, ts,
         ),
     )  # fmt: skip
+    if f["on_dates"]:
+        set_event_dates(conn, cur.lastrowid, f["on_dates"])
     return get_event(conn, cur.lastrowid)
 
 
@@ -492,14 +592,15 @@ def import_wikidata(conn: sqlite3.Connection, spec: dict) -> dict[str, int]:
         f = _fields(row)
         cur = conn.execute("SELECT * FROM events WHERE wikidata = ?", (qid,)).fetchone()
         if cur and cur["source"] == WIKIDATA_SOURCE:
+            fields = [f[k] for k in ("emoji", "scope", "also_in", "tags", "description", "url")]
             # Popularity only rises: another item of the same name and day may have raised it.
             changed = conn.execute(
-                "UPDATE events SET emoji = ?, scope = ?, tags = ?, description = ?, url = ?,"
-                " popularity = MAX(popularity, ?), updated_at = ? WHERE id = ? AND ((emoji,"
-                " scope, tags, description, url) IS NOT (?, ?, ?, ?, ?) OR popularity < ?)",
-                (f["emoji"], f["scope"], f["tags"], f["description"], f["url"], pop, now,
-                 cur["id"], f["emoji"], f["scope"], f["tags"], f["description"], f["url"], pop),
-            ).rowcount  # fmt: skip
+                "UPDATE events SET emoji = ?, scope = ?, also_in = ?, tags = ?, description = ?,"
+                " url = ?, popularity = MAX(popularity, ?), updated_at = ? WHERE id = ?"
+                " AND ((emoji, scope, also_in, tags, description, url) IS NOT (?, ?, ?, ?, ?, ?)"
+                " OR popularity < ?)",
+                (*fields, pop, now, cur["id"], *fields, pop),
+            ).rowcount
             out["updated"] += changed
         elif cur:
             link(cur["id"], qid, pop)
@@ -539,24 +640,112 @@ def import_wikidata(conn: sqlite3.Connection, spec: dict) -> dict[str, int]:
     return out
 
 
+# Names for the sites sources often point to; any other goes by its host name.
+SOURCE_SITES = {
+    "wikipedia.org": "Wikipedia",
+    "wikidata.org": "Wikidata",
+    "emojipedia.org": "Emojipedia",
+    "un.org": "United Nations",
+    "unesco.org": "UNESCO",
+    "who.int": "WHO",
+    "fao.org": "FAO",
+}
+
+
+def import_sources(conn: sqlite3.Connection, spec: dict) -> dict[str, int]:
+    """Sync `event_sources` to seed/sources.json: {"events": [{name, month, day, year,
+    "sources": [{title, url}]}], "calendars": {slug: [{title, url}]}}. An event is the public
+    library event with that name and date, as `ct calendar import` finds it; `calendars` gives
+    the same sources to everything in a site calendar (name days). The file is the whole truth:
+    an event that isn't in it loses its sources. Idempotent."""
+    want: dict[int, dict[str, str]] = {}  # event -> {url: title}, in order
+
+    def add(event_id: int, sources: list[dict]) -> None:
+        for s in sources:
+            url, title = clean_url(s["url"]), clean_text(s["title"], NAME_MAX)
+            if url and title:
+                want.setdefault(event_id, {}).setdefault(url, title)
+
+    missing = 0
+    for row in spec.get("events", []):
+        if e := find_duplicate(conn, row, owner_id=None, status="public"):
+            add(e["id"], row["sources"])
+        else:
+            missing += 1
+    for slug, sources in spec.get("calendars", {}).items():
+        for r in conn.execute(
+            "SELECT ce.event_id FROM calendar_events ce JOIN calendars c ON c.id = ce.calendar_id"
+            " WHERE c.owner_id IS NULL AND c.slug = ?",
+            (slug,),
+        ).fetchall():
+            add(r["event_id"], sources)
+    have: dict[int, dict[str, str]] = {}
+    for r in conn.execute("SELECT * FROM event_sources ORDER BY event_id, position").fetchall():
+        have.setdefault(r["event_id"], {})[r["url"]] = r["title"]
+    changed = [
+        i for i in want.keys() | have.keys()
+        if list(want.get(i, {}).items()) != list(have.get(i, {}).items())
+    ]  # fmt: skip
+    conn.executemany("DELETE FROM event_sources WHERE event_id = ?", [(i,) for i in changed])
+    conn.executemany(
+        "INSERT INTO event_sources (event_id, position, title, url) VALUES (?, ?, ?, ?)",
+        [
+            (i, n, title, url)
+            for i in changed
+            for n, (url, title) in enumerate(want.get(i, {}).items())
+        ],
+    )
+    return {"events": len(want), "changed": len(changed), "missing": missing}
+
+
+def event_sources(conn: sqlite3.Connection, event: dict) -> list[dict]:
+    """What an event's page lists under Sources: the curated ones, then the event's own links
+    that aren't among them. Each has url, title ('' for the own links), site (what to call the
+    website), lang (the title's) and curated."""
+    rows = conn.execute(
+        "SELECT title, url FROM event_sources WHERE event_id = ? ORDER BY position", (event["id"],)
+    ).fetchall()
+    out = [{**r, "curated": True} for r in rows]
+    known = {unquote(r["url"]) for r in rows}
+    out += [
+        {"title": "", "url": url, "curated": False}
+        for url in links_of(event)
+        if unquote(url) not in known
+    ]
+    for s in out:
+        host = (urlsplit(s["url"]).hostname or "").removeprefix("www.")
+        s["site"] = SOURCE_SITES.get(".".join(host.split(".")[-2:]), host)
+        sub = host.split(".")[0]
+        s["lang"] = sub if s["site"] == "Wikipedia" else i18n.SOURCE_LANG
+    return out
+
+
 def update_event(conn: sqlite3.Connection, user: dict | None, event_id: int, data: dict) -> dict:
     e = get_event(conn, event_id)
     if not can_edit_event(e, user):
         raise InputError("You can't edit that event.")
     f = _fields(data, current=e)
-    if e["moves"]:  # its dates come from seed/moving.json
+    redate = "repeat" in data and not dates_locked(e)
+    if e["moves"] and not redate:
         f |= {"month": e["month"], "day": e["day"], "year": e["year"]}
     if dup := find_duplicate(conn, f, owner_id=e["owner_id"], status=e["status"], skip=e["id"]):
         raise InputError("“{name}” already exists on that day.", name=dup["name"])
     conn.execute(
         """UPDATE events SET name = ?, emoji = ?, month = ?, day = ?, year = ?, scope = ?,
-                             tags = ?, description = ?, url = ?, source_lang = ?, updated_at = ?
+                             also_in = ?, tags = ?, description = ?, url = ?, links = ?,
+                             source_lang = ?, updated_at = ?
            WHERE id = ?""",
         (
-            f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"], f["tags"],
-            f["description"], f["url"], f["source_lang"], db.iso(db.now()), e["id"],
+            f["name"], f["emoji"], f["month"], f["day"], f["year"], f["scope"],
+            f["also_in"], f["tags"], f["description"], f["url"], f["links"], f["source_lang"],
+            db.iso(db.now()), e["id"],
         ),
     )  # fmt: skip
+    if redate and f["on_dates"]:
+        set_event_dates(conn, e["id"], f["on_dates"])
+    elif redate:
+        conn.execute("UPDATE events SET moves = 0 WHERE id = ?", (e["id"],))
+        conn.execute("DELETE FROM event_dates WHERE event_id = ?", (e["id"],))
     # An approved event that the owner edits goes back to review: the library stays checked.
     if e["status"] == "public" and not is_admin(user) and e["owner_id"] is not None:
         conn.execute(
@@ -612,7 +801,13 @@ def review_event(
     if not e:
         raise InputError("No such event.")
     if approve and (
-        dup := find_duplicate(conn, e, owner_id=e["owner_id"], status="public", skip=e["id"])
+        dup := find_duplicate(
+            conn,
+            e | {"on_dates": event_dates(conn, e) if e["moves"] else []},
+            owner_id=e["owner_id"],
+            status="public",
+            skip=e["id"],
+        )
     ):
         raise InputError(
             "The library already has “{name}” on that day: reject this one.", name=dup["name"]
@@ -683,16 +878,20 @@ def _event_where(
         where.append("(' ' || e.tags || ' ') LIKE :tag")
         params["tag"] = f"% {tag} %"
     if scope and scope in COUNTRIES:
-        where.append("e.scope = :scope")
-        params["scope"] = scope
+        where.append("(' ' || e.scope || ' ' || e.also_in || ' ') LIKE :scope")
+        params["scope"] = f"% {scope} %"
     if 1 <= month <= 12:
         where.append("e.month = :month")
         params["month"] = month
     if day:
         where.append("e.day = :day")
         params["day"] = day
-    if year is None:  # any year's events, but a moving one only once
-        where.append("(e.moves = 0 OR e.year = :year)")
+    if mine or year is None:
+        # Any year's events, a moving one in this year, or the nearest it has a date in.
+        where.append(
+            "(e.moves = 0 OR e.year = (SELECT d.year FROM event_dates d WHERE d.event_id = e.id"
+            " ORDER BY d.year < :year, ABS(d.year - :year) LIMIT 1))"
+        )
     else:
         where.append("(e.year IS NULL OR e.year = :year)")
     params["year"] = dates.today().year if year is None else year
@@ -816,7 +1015,8 @@ def event_json(e: dict) -> dict:
     return {
         "id": e["id"], "slug": e["slug"], "name": e["name"], "emoji": e["emoji"],
         "month": e["month"], "day": e["day"], "year": e["year"], "scope": e["scope"],
-        "tags": e["tags"].split(), "description": e["description"], "url": e["url"],
+        "countries": countries_of(e), "tags": e["tags"].split(),
+        "description": e["description"], "url": e["url"], "links": links_of(e),
         "status": e["status"], "likes": e["likes"],
     }  # fmt: skip
 
@@ -1356,14 +1556,15 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
                     (eid, c["id"]),
                 ).fetchone()
                 if not shared:
+                    fields = [
+                        f[k] for k in ("emoji", "scope", "also_in", "tags", "description", "url")
+                    ]
                     conn.execute(
-                        "UPDATE events SET emoji = ?, scope = ?, tags = ?, description = ?,"
-                        " url = ?, updated_at = ? WHERE id = ? AND (emoji, scope, tags,"
-                        " description, url) IS NOT (?, ?, ?, ?, ?)",
-                        (f["emoji"], f["scope"], f["tags"], f["description"], f["url"],
-                         db.iso(db.now()), eid,
-                         f["emoji"], f["scope"], f["tags"], f["description"], f["url"]),
-                    )  # fmt: skip
+                        "UPDATE events SET emoji = ?, scope = ?, also_in = ?, tags = ?,"
+                        " description = ?, url = ?, updated_at = ? WHERE id = ? AND (emoji, scope,"
+                        " also_in, tags, description, url) IS NOT (?, ?, ?, ?, ?, ?)",
+                        (*fields, db.iso(db.now()), eid, *fields),
+                    )
                 elif f["emoji"] != src_of["emoji"]:
                     conn.execute("UPDATE events SET emoji = ? WHERE id = ?", (f["emoji"], eid))
             if HOLIDAY_TAG in f["tags"].split():
@@ -1387,13 +1588,13 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
             (c["id"], eid, db.iso(db.now())),
         ).rowcount
     for r in conn.execute(
-        "SELECT ce.event_id, e.source, e.scope FROM calendar_events ce"
+        "SELECT ce.event_id, e.source, e.scope, e.also_in FROM calendar_events ce"
         " JOIN events e ON e.id = ce.event_id WHERE ce.calendar_id = ?",
         (c["id"],),
     ).fetchall():
         if r["event_id"] in keep:
             continue
-        if country and r["scope"] == country and r["source"] not in set_sources:
+        if country and country in countries_of(r) and r["source"] not in set_sources:
             continue  # the country's library events, put there by fill_site_calendars
         conn.execute(
             "DELETE FROM calendar_events WHERE calendar_id = ? AND event_id = ?",
@@ -1439,8 +1640,8 @@ def _military_or_political(e: dict) -> bool:
 
 def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict[str, int]:
     """Sort the library into International Days (worldwide events) and the country
-    calendars (events scoped to one country), making calendars as needed. Country events
-    still in International move to their country with their emoji override. `rebuild`
+    calendars (an event of several countries goes in each), making calendars as needed.
+    Country events still in International move to their country with their emoji override. `rebuild`
     first empties International. Returns {calendar slug: events added or moved in}."""
     intl = ensure_international(conn)
     if rebuild:
@@ -1486,22 +1687,24 @@ def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict
         if e["scope"] == WORLDWIDE:
             if _religious(e) or _military_or_political(e):
                 continue  # religious days are only in country calendars
-            home = intl
-        elif e["scope"] in COUNTRIES:
+            into = [intl]
+        else:
             if _military_or_political(e) and not official:
                 continue  # a country's military/political days only when they are holidays
-            home = homes.get(e["scope"]) or ensure_country_calendar(conn, e["scope"])
-            homes[e["scope"]] = home
-        else:
-            continue
-        n = conn.execute(
-            "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
-            " VALUES (?, ?, ?)",
-            (home["id"], e["id"], now),
-        ).rowcount
-        if n:
-            added[home["slug"]] = added.get(home["slug"], 0) + n
-            touched.add(home["id"])
+            into = []
+            for cc in countries_of(e):
+                if cc in COUNTRIES:
+                    homes[cc] = homes.get(cc) or ensure_country_calendar(conn, cc)
+                    into.append(homes[cc])
+        for home in into:
+            n = conn.execute(
+                "INSERT OR IGNORE INTO calendar_events (calendar_id, event_id, created_at)"
+                " VALUES (?, ?, ?)",
+                (home["id"], e["id"], now),
+            ).rowcount
+            if n:
+                added[home["slug"]] = added.get(home["slug"], 0) + n
+                touched.add(home["id"])
     for cid in touched:
         _touch_calendar(conn, cid)
     return added
@@ -1515,7 +1718,7 @@ def calendar_events(
     conn: sqlite3.Connection, calendar_id: int, years: tuple[int, ...] | None = None
 ) -> list[dict]:
     """Events in a calendar in date order, each with the calendar's emoji applied. With
-    `years`, the ones that fall in those years, dated: a moving event is there once per year.
+    `years`, the ones that fall in those years, dated: a moving event is there once per date.
     Without, everything in the calendar once."""
     rows = conn.execute(
         """SELECT e.*, u.acct AS owner_acct, u.banned AS owner_banned,
@@ -1531,7 +1734,7 @@ def calendar_events(
         for d in conn.execute(
             "SELECT d.* FROM calendar_events ce JOIN event_dates d ON d.event_id = ce.event_id"
             " WHERE ce.calendar_id = ? AND d.year IN (SELECT value FROM json_each(?))"
-            " ORDER BY d.year",
+            " ORDER BY d.year, d.month, d.day",
             (calendar_id, json.dumps(years)),
         ):
             at = {"year": d["year"], "month": d["month"], "day": d["day"]}
@@ -3135,4 +3338,5 @@ def user_events(conn: sqlite3.Connection, user_id: int) -> list[dict]:
         EVENT_SELECT + " WHERE e.owner_id = ? ORDER BY e.month, e.day, e.name COLLATE NOCASE",
         (user_id,),
     ).fetchall()
+    rows = [next_date(conn, e) for e in rows]
     return sorted(rows, key=lambda e: (bool(e["hidden"]), SUBMISSION_ORDER.get(e["status"], 9)))

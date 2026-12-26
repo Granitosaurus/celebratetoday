@@ -30,8 +30,9 @@ moving_app = App(name="moving", help="Days on another date each year (seed/movin
 wikidata_app = App(
     name="wikidata", help="Observances from Wikidata (scripts/wikidata_observances.py)."
 )
+sources_app = App(name="sources", help="Where to read more about an event (seed/sources.json).")
 for sub in (admin, events_app, claims, calendars_app, translations_app, translate_app, ui_app,
-            moving_app, wikidata_app):  # fmt: skip
+            moving_app, wikidata_app, sources_app):  # fmt: skip
     app.command(sub)
 
 
@@ -249,9 +250,13 @@ def export(path: Path) -> None:
     """Write every public event as seed JSON (name, emoji, date, scope, tags, ...)."""
     with _conn() as conn:
         rows = conn.execute(
-            "SELECT name, emoji, month, day, year, scope, tags, description, url, source"
-            " FROM events WHERE status = 'public' ORDER BY month, day, name"
+            "SELECT name, emoji, month, day, year, scope, also_in, tags, description, url, links,"
+            " source FROM events WHERE status = 'public' ORDER BY month, day, name"
         ).fetchall()
+    for r in rows:  # several countries or links go in the one field, as `ct import` reads them
+        r["scope"] = " ".join(services.countries_of(r))
+        r["url"] = urls if len(urls := services.links_of(r)) > 1 else r["url"]
+        del r["also_in"], r["links"]
     path.write_text(json.dumps(rows, ensure_ascii=False, indent=1) + "\n")
     print(f"wrote {len(rows)} events to {path}")
 
@@ -276,6 +281,19 @@ def wikidata_import(path: Path) -> None:
     with _conn() as conn:
         out = services.import_wikidata(conn, spec)
     print(", ".join(f"{k} {v}" for k, v in out.items()))
+
+
+@sources_app.command(name="import")
+def sources_import(path: Path) -> None:
+    """Load what event pages list under Sources from seed/sources.json. Import the events and
+    calendars first; re-running is safe. The file wins: what isn't in it is removed."""
+    spec = json.loads(path.read_text())
+    with _conn() as conn:
+        out = services.import_sources(conn, spec)
+    print(
+        f"sources: {out['events']} events have them, {out['changed']} changed,"
+        f" {out['missing']} rows for events not in the library"
+    )
 
 
 @app.command
@@ -399,7 +417,7 @@ def translations_import(*paths: Path) -> None:
 @app.command(name="load-seeds")
 def load_seeds(seed: Path = SEED, force: bool = False) -> None:
     """Bring the database up to date with the curated files the release ships: calendar specs
-    that changed since the last run (--force: all of them), then the trusted names and the
+    that changed since the last run (--force: all of them), then the sources, trusted names and
     machine translations. Every deploy runs it (tasks.py)."""
     record = settings.data_dir / "loaded-seeds.json"
     loaded = json.loads(record.read_text()) if record.exists() else {}
@@ -411,6 +429,8 @@ def load_seeds(seed: Path = SEED, force: bool = False) -> None:
             tmp = record.with_suffix(".tmp")
             tmp.write_text(json.dumps(loaded, indent=1))
             tmp.replace(record)
+    if (seed / "sources.json").exists():
+        sources_import(seed / "sources.json")
     # Not skipped when unchanged: a new calendar can need names that were already there.
     translations_import(*sorted((seed / "translations").glob("*.json")))
     translate_load()
