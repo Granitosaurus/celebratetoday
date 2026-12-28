@@ -77,8 +77,8 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
    than three events fills the gaps with muted, story-shaped invitations: the first gap asks
    for a day in that country on that date (the new-event form opens with both filled in),
    the second for a day of your own.
-6. **Of the day**: one card each for Animals, Fruit and Vegetable, Cities and Emoji of the
-   Day. Explicit curated calendars, never dynamic picks. A card shows the calendar's first
+6. **Of the day**: one card each for Animals, Fruit, Cities and Emoji.
+   Explicit curated calendars, never dynamic picks. A card shows the calendar's first
    event of the day with "1 / 5 ↑ ↓" to step through the rest (they slide in vertically),
    and has the like button like every other story.
 7. **The month** as a crossword, **Add yours** notices, **Browse calendars** classifieds

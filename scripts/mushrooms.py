@@ -99,10 +99,10 @@ def main() -> None:
         for r, (month, day) in zip(arrange(rows, days), days, strict=True)
     ]
     spec = {
-        "title": "Mushroom of the Day",
-        "blurb": "One mushroom for every day of the year, from fly agaric and porcini to "
-        "stinkhorns, puffballs and jelly fungi, each with its Latin name and a small fact. The "
-        "dates are picked at random, not by season. Not a foraging guide.",
+        "title": "Mushrooms",
+        "blurb": "The mushroom of the day, all year round, from fly agaric and porcini to "
+        "stinkhorns, puffballs and jelly fungi, each with its Latin name and a small "
+        "fact. The dates are picked at random, not by season. Not a foraging guide.",
         "emoji": "🍄",
         "events": events,
     }

@@ -43,7 +43,7 @@ SEED_DIR = Path(__file__).resolve().parent.parent / "seed" / "translations" / "m
 # names that are never translated (name days). A country calendar's public holidays (tag
 # `holiday`) get theirs from python-holidays too; its other days are translated here.
 NAME_DAY_PREFIX = "name-days-"
-NAMES_FROM_ELSEWHERE = re.compile(r"^(animals|cities|fruit-and-vegetable-of-the-day|name-days-.+)$")
+NAMES_FROM_ELSEWHERE = re.compile(r"^(animals|cities|fruit|name-days-.+)$")
 
 FIELDS = {"event": ("name", "description"), "calendar": ("title", "blurb")}
 

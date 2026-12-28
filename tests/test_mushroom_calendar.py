@@ -1,4 +1,4 @@
-"""The Mushroom of the Day set: one valid entry for every day, importable as is."""
+"""The Mushrooms set: one valid entry for every day, importable as is."""
 
 import json
 from pathlib import Path
@@ -27,7 +27,7 @@ def test_imports_as_a_listed_set(client):
         c, created, added = services.import_calendar_spec(conn, spec)
         assert created == added == len(spec["events"]) and c["listing"] == "listed"
         assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
-    assert client.get("/calendar/mushroom-of-the-day").status_code == 200
+    assert client.get("/calendar/mushrooms").status_code == 200
 
 
 def test_no_shared_events_with_other_sets():

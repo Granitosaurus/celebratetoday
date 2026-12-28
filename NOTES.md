@@ -727,10 +727,13 @@ eclipses, oppositions and elongations per run of `scripts/astronomy.py <year>` (
 the solar eclipses are typed in, in the script). `moon.json` is filled the same way by
 `scripts/moon.py <year>`. Times are UTC, so an event near midnight can land on the neighbouring
 local day. To add a year, run both scripts and `ct calendar import` the files.
-`fruit-and-vegetables.json` (Fruit and Vegetable of the Day) is hand-curated: one fruit or
-vegetable per day, plants only, dates picked at random (not seasonal), each fact taken from
-and linked to its English Wikipedia article. Keep it one entry per day when editing.
-`mushrooms.json` (Mushroom of the Day) is made by `scripts/mushrooms.py` from `seed/mushrooms.jsonl`:
+The themed daily calendars are called just Animals, Fruit, Cities, Emoji, Mushrooms (since
+2026-12-28; "of the day" is in the blurb). `was` keeps the old addresses working.
+`fruit-and-vegetables.json` (Fruit) is hand-curated: one fruit per day in the botanical sense, so
+tomatoes, squashes, chillies, pods and nuts count but leaves, roots and shoots don't. Dates are
+picked at random (not seasonal), each fact taken from and linked to its English Wikipedia article.
+Keep it one entry per day when editing. The file keeps its old name because its drawings do.
+`mushrooms.json` (Mushrooms) is made by `scripts/mushrooms.py` from `seed/mushrooms.jsonl`:
 366 species with a visible fruit body (no truffles, lichens or moulds), picked from iNaturalist by
 how often they are seen and then by hand. The common name is the title and the description starts
 with the Latin one. Facts come from Wikipedia and never say what is good to eat. All share 🍄, so
