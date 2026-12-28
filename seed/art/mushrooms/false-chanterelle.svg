@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="206" y1="0" x2="294" y2="0"><stop offset="0" stop-color="#F5A63C"/><stop offset=".5" stop-color="#EC962B"/><stop offset="1" stop-color="#D47620"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="110" y1="30" x2="400" y2="320"><stop offset="0" stop-color="#FFE9AE"/><stop offset=".5" stop-color="#FAD584"/><stop offset="1" stop-color="#EDB857"/></linearGradient>
+<linearGradient id="bed" gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="390" y2="300"><stop offset="0" stop-color="#D45A17"/><stop offset="1" stop-color="#B84510"/></linearGradient>
+<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="110" y1="50" x2="400" y2="310"><stop offset="0" stop-color="#FFA443"/><stop offset=".5" stop-color="#FA902F"/><stop offset="1" stop-color="#EC7A22"/></linearGradient>
+<linearGradient id="fl" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="350"><stop offset="0" stop-color="#FFA443"/><stop offset=".65" stop-color="#F6A036"/><stop offset="1" stop-color="#EC962B" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><ellipse cx="256" cy="177" rx="162" ry="135"/></clipPath>
+</defs>
+<g id="stem">
+<path fill="url(#st)" d="M214 250C224 300 223 345 220 390C217 432 208 452 207 473Q208 492 242 492Q275 492 278 474C280 450 293 422 292 385C291 340 285 300 294 250Z"/>
+</g>
+<g id="stem-shade">
+<path fill="#B9601A" opacity=".75" d="M286 290C282 325 292 355 292 385C293 422 280 450 278 474Q276 486 262 490C258 465 272 425 270 385C268 345 266 315 286 290Z"/>
+</g>
+<g id="stem-highlight">
+<path fill="#F9BC5A" d="M232 325C239 355 237 385 234 410C231 438 223 455 220 468Q213 468 215 457C218 440 226 422 226 395C227 365 225 340 232 325Z"/>
+</g>
+<g id="cap-rim">
+<ellipse cx="256" cy="170" rx="177" ry="147" fill="url(#rim)"/>
+<ellipse cx="256" cy="170" rx="177" ry="147" fill="none" stroke="url(#rim)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 13"/>
+</g>
+<g id="gill-bed">
+<ellipse cx="256" cy="177" rx="162" ry="135" fill="url(#bed)"/>
+</g>
+<g id="gill-ridges" clip-path="url(#c)" fill="none" stroke="url(#rg)" stroke-width="14" stroke-linecap="round">
+<path d="M250 222L212 262M250 222L192 241M250 222L171 218M250 222L185 196M250 222L174 157M250 222L213 158M250 222L234 121M250 222L266 149M250 222L306 133M250 222L310 174M250 222L346 185M250 222L318 218M250 222L321 243M250 222L291 257"/>
+</g>
+<g id="gill-forks" clip-path="url(#c)" fill="none" stroke="url(#rg)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M212 262Q201 278 189 308M212 262Q196 275 159 294"/>
+<path d="M192 241Q170 248 133 275M192 241Q167 246 111 253"/>
+<path d="M171 218Q143 217 96 227M171 218Q142 214 87 199"/>
+<path d="M185 196Q151 182 85 171M185 196Q152 179 90 142"/>
+<path d="M174 157Q151 137 102 115M174 157Q153 134 120 91"/>
+<path d="M213 158Q193 123 144 70M213 158Q196 122 172 53"/>
+<path d="M234 121Q228 92 204 42M234 121Q231 92 238 36"/>
+<path d="M266 149Q273 110 272 36M266 149Q277 111 306 41"/>
+<path d="M306 133Q322 108 338 52M306 133Q324 109 366 69"/>
+<path d="M310 174Q341 147 390 89M310 174Q343 150 409 113"/>
+<path d="M346 185Q373 174 421 140M346 185Q374 177 427 169"/>
+<path d="M318 218Q355 214 425 197M318 218Q354 218 417 225"/>
+<path d="M321 243Q347 249 402 251M321 243Q344 253 381 274"/>
+<path d="M291 257Q310 272 355 293M291 257Q307 274 325 307"/></g>
+<g id="stem-flare">
+<path fill="none" stroke="#A8400C" stroke-width="12" stroke-linecap="round" opacity=".55" d="M194 236C214 252 219 284 219 318M315 236C298 252 293 284 293 318"/>
+<path fill="url(#fl)" d="M188 229Q208 226 215 209Q228 220 228 196Q240 212 245 185Q252 210 264 188Q265 212 281 196Q278 218 294 211Q300 228 319 229C297 245 289 272 290 305L291 350L221 350L222 305C222 272 211 245 188 229Z"/>
+<path fill="#D9661C" d="M225 222Q236 250 240 296Q231 255 220 228ZM251 212Q258 250 255 312Q247 255 245 214ZM281 222Q271 250 270 298Q265 250 275 218Z"/>
+<path fill="#FFC065" d="M235 208Q245 240 247 290Q237 245 229 214ZM266 208Q266 245 263 294Q258 240 258 210Z"/>
+</g>
+</svg>

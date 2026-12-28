@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#F3EAD2"/><stop offset=".35" stop-color="#FBF6E8"/><stop offset="1" stop-color="#D3BF93"/>
+  </linearGradient>
+  <linearGradient id="gRing" x1="0" y1="0" x2="1" y2=".5">
+    <stop offset="0" stop-color="#FDF9EE"/><stop offset=".55" stop-color="#F6F0DF"/><stop offset="1" stop-color="#D8C8A4"/>
+  </linearGradient>
+  <radialGradient id="gCap" cx=".35" cy=".25" r=".85">
+    <stop offset="0" stop-color="#F8E6B0"/><stop offset=".55" stop-color="#EFD695"/><stop offset="1" stop-color="#DDB86E"/>
+  </radialGradient>
+  <linearGradient id="gGill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#80554B"/><stop offset="1" stop-color="#B58A7B"/>
+  </linearGradient>
+  <radialGradient id="gCentre" cx=".4" cy=".35" r=".7">
+    <stop offset="0" stop-color="#8E5C34"/><stop offset="1" stop-color="#724727"/>
+  </radialGradient>
+  <path id="s" d="M-15,-6 Q0,-11 15,-6 Q11,3 1,11 Q-10,4 -15,-6Z"/>
+</defs>
+
+<g transform="translate(0,10)">
+<g id="stem">
+  <path fill="url(#gStem)" stroke="none" d="M213,225 L299,225 C298,295 299,365 303,412 C307,431 316,442 312,454 C300,474 214,474 201,454 C197,442 207,431 210,412 C214,365 214,295 213,225Z"/>
+</g>
+<g id="stem-shading">
+  <path fill="#C9B382" opacity=".65" d="M278,240 L299,240 C298,295 299,365 303,412 C307,431 316,442 312,454 C306,463 291,467 278,468 C292,450 282,422 280,385Z"/>
+  <path fill="#BBA274" opacity=".6" d="M213,235 L299,235 L299,262 Q256,274 213,262Z"/>
+</g>
+<g id="stem-scales" fill="#C7AD78">
+  <path d="M214,362 Q231,368 248,361 Q244,378 224,386 Q227,372 214,362Z"/>
+  <path d="M260,368 Q277,374 294,366 Q290,383 271,391 Q273,377 260,368Z"/>
+  <path d="M305,372 Q303,388 290,396 Q308,398 321,390 Q308,386 305,372Z"/>
+  <path d="M232,391 Q249,397 266,390 Q262,406 243,414 Q245,400 232,391Z"/>
+  <path d="M207,390 Q202,406 192,413 Q209,415 223,406 Q210,403 207,390Z"/>
+  <path d="M266,409 Q283,415 298,407 Q295,424 277,432 Q278,418 266,409Z"/>
+  <path d="M220,420 Q237,427 254,420 Q249,436 231,443 Q232,429 220,420Z"/>
+  <path d="M306,414 Q302,431 292,438 Q311,441 325,432 Q310,428 306,414Z"/>
+  <path d="M250,439 Q267,445 283,438 Q278,455 261,462 Q262,448 250,439Z"/>
+  <path d="M207,426 Q200,444 189,450 Q208,454 222,446 Q210,440 207,426Z"/>
+</g>
+<g id="gills">
+  <path fill="url(#gGill)" d="M36,208 C110,184 402,184 476,208 C440,232 352,242 256,242 C160,242 72,232 36,208Z"/>
+  <path fill="none" stroke="#6E473F" stroke-width="5" opacity=".6" d="M236,216 L90,221 M238,221 L130,232 M244,225 L194,238 M276,216 L422,221 M274,221 L382,232 M268,225 L318,238"/>
+</g>
+<g id="ring" transform="translate(20.5,14) scale(.92,1)">
+  <path fill="url(#gRing)" d="M213,262 Q256,252 299,262 C304,292 316,312 337,330 Q333,344 318,339 Q306,353 289,344 Q273,358 256,347 Q239,359 222,345 Q205,354 193,340 Q178,345 175,330 C197,312 208,292 213,262Z"/>
+</g>
+<g id="ring-shading" transform="translate(20.5,14) scale(.92,1)">
+  <path fill="#D2BE92" d="M175,330 C200,328 312,328 337,330 Q333,344 318,339 Q306,353 289,344 Q273,358 256,347 Q239,359 222,345 Q205,354 193,340 Q178,345 175,330Z"/>
+  <path fill="#D8C8A4" opacity=".8" d="M229,276 Q228,307 207,331 Q233,314 239,277Z M272,277 Q279,310 298,332 Q295,303 283,275Z"/>
+  <path fill="#B79D6C" opacity=".55" d="M222,349 Q239,359 256,349 Q273,359 289,348 L298,349 L298,358 Q256,372 214,358 L214,348Z"/>
+</g>
+<g id="cap-base">
+  <path fill="url(#gCap)" d="M34,210 C30,188 45,136 82,96 C124,47 180,22 256,22 C332,22 388,47 430,96 C467,136 482,188 478,210 Q476,218 466,216 C390,188 122,188 46,216 Q36,218 34,210Z"/>
+</g>
+<g id="cap-shading">
+  <path fill="#C99B52" opacity=".4" d="M390,62 C452,110 486,180 478,210 Q476,218 466,216 C446,209 424,204 398,200 C446,170 438,116 390,62Z"/>
+  <path fill="#FFF5D2" opacity=".6" d="M70,150 C90,95 130,58 186,40 C140,70 104,108 88,154 Q76,168 70,150Z"/>
+</g>
+<g id="cap-scales">
+  <g fill="#94602C">
+    <use href="#s" transform="translate(168,83) rotate(-20)"/>
+    <use href="#s" transform="translate(204,77) rotate(-10)"/>
+    <use href="#s" transform="translate(240,85) rotate(-3)"/>
+    <use href="#s" transform="translate(277,82) rotate(4)"/>
+    <use href="#s" transform="translate(313,79) rotate(11)"/>
+    <use href="#s" transform="translate(348,87) rotate(20)"/>
+  </g>
+  <g fill="#A8743A">
+    <use href="#s" transform="translate(120,124) rotate(-28)"/>
+    <use href="#s" transform="translate(160,115) rotate(-18)"/>
+    <use href="#s" transform="translate(201,111) rotate(-9)"/>
+    <use href="#s" transform="translate(245,115) rotate(-2)"/>
+    <use href="#s" transform="translate(289,112) rotate(6)"/>
+    <use href="#s" transform="translate(333,113) rotate(14)"/>
+    <use href="#s" transform="translate(373,121) rotate(23)"/>
+    <use href="#s" transform="translate(407,135) rotate(33)"/>
+  </g>
+  <g fill="#B48040">
+    <use href="#s" transform="translate(88,166) rotate(-33) scale(.9)"/>
+    <use href="#s" transform="translate(128,154) rotate(-20) scale(.9)"/>
+    <use href="#s" transform="translate(174,147) rotate(-11) scale(.9)"/>
+    <use href="#s" transform="translate(222,149) rotate(-4) scale(.9)"/>
+    <use href="#s" transform="translate(269,145) rotate(2) scale(.9)"/>
+    <use href="#s" transform="translate(317,149) rotate(9) scale(.9)"/>
+    <use href="#s" transform="translate(364,153) rotate(18) scale(.9)"/>
+    <use href="#s" transform="translate(408,168) rotate(28) scale(.9)"/>
+    <use href="#s" transform="translate(448,183) rotate(40) scale(.8)"/>
+  </g>
+  <g fill="#C3955A">
+    <use href="#s" transform="translate(62,194) rotate(-30) scale(.7)"/>
+    <use href="#s" transform="translate(111,187) rotate(-18) scale(.72)"/>
+    <use href="#s" transform="translate(172,178) rotate(-8) scale(.72)"/>
+    <use href="#s" transform="translate(243,178) rotate(0) scale(.72)"/>
+    <use href="#s" transform="translate(315,180) rotate(7) scale(.72)"/>
+    <use href="#s" transform="translate(385,187) rotate(16) scale(.72)"/>
+  </g>
+</g>
+<g id="cap-centre">
+  <path fill="url(#gCentre)" d="M177,42 C200,27 228,22 256,22 C286,22 314,27 337,43 Q346,54 329,55 Q326,69 308,62 Q298,77 279,66 Q264,80 247,68 Q230,77 217,64 Q199,71 193,57 Q170,58 177,42Z"/>
+</g>
+<g id="cap-rim">
+  <path fill="#FDF3D6" d="M37,207 C122,178 390,178 475,207 L468,219 L450,213 L438,221 L413,205 L389,212 L366,200 L338,207 L312,196 L284,205 L256,195 L228,205 L200,196 L174,208 L146,201 L123,213 L99,206 L75,221 L62,214 L45,220Z"/>
+  <g fill="#FDF3D6" stroke="#CDB47C" stroke-width="3" stroke-linejoin="round">
+    <path d="M84,207 L117,201 Q112,217 100,233 Q96,217 84,207Z"/>
+    <path d="M160,199 L190,196 Q188,212 172,222 Q172,208 160,199Z"/>
+    <path d="M325,198 L361,202 Q350,208 347,229 Q337,210 325,198Z"/>
+    <path d="M405,207 L436,214 Q424,220 425,237 Q413,221 405,207Z"/>
+  </g>
+</g>
+</g>
+</svg>

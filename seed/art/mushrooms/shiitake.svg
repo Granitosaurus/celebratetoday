@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gLog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#B5AAA0"/>
+      <stop offset="0.45" stop-color="#978C82"/>
+      <stop offset="1" stop-color="#6C625A"/>
+    </linearGradient>
+    <linearGradient id="gEnd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBCF9F"/>
+      <stop offset="1" stop-color="#D0AA72"/>
+    </linearGradient>
+    <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F6E7CB"/>
+      <stop offset="0.5" stop-color="#EDD8B6"/>
+      <stop offset="1" stop-color="#CDAE85"/>
+    </linearGradient>
+    <linearGradient id="gUnder" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9A7350" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#9A7350" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gCap" cx="0.36" cy="0.2" r="0.8">
+      <stop offset="0" stop-color="#B66C4E"/>
+      <stop offset="0.5" stop-color="#985039"/>
+      <stop offset="1" stop-color="#7A4130"/>
+    </radialGradient>
+    <linearGradient id="gShade" x1="0.3" y1="0" x2="0.75" y2="1">
+      <stop offset="0.45" stop-color="#54291F" stop-opacity="0"/>
+      <stop offset="1" stop-color="#54291F" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="gHi">
+      <stop offset="0" stop-color="#DB9470" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#C77E5C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g id="log">
+    <path d="M50 314 C110 306 160 316 230 311 C310 307 380 315 460 312 L460 480 C390 484 320 476 240 481 C170 485 110 477 52 480 C32 474 20 438 20 396 C20 354 31 320 50 314 Z" fill="url(#gLog)"/>
+  </g>
+  <g id="log-end">
+    <ellipse cx="460" cy="396" rx="32" ry="84" fill="#655A51"/>
+    <ellipse cx="461" cy="396" rx="22" ry="70" fill="url(#gEnd)"/>
+    <ellipse cx="461" cy="398" rx="7" ry="27" fill="#AD8250"/>
+  </g>
+  <g id="bark-lines" fill="#5C524A">
+    <path d="M42 366 C80 354 112 366 152 361 C122 379 82 370 42 366 Z"/>
+    <path d="M232 372 C280 358 340 371 402 361 C362 384 290 376 232 372 Z"/>
+    <path d="M92 412 C150 398 220 416 296 405 C240 428 150 420 92 412 Z"/>
+    <path d="M330 424 C360 414 386 422 414 417 C392 436 356 432 330 424 Z"/>
+    <path d="M48 446 C90 436 130 450 176 443 C140 463 84 457 48 446 Z"/>
+    <path d="M222 454 C270 442 320 456 382 447 C334 469 268 464 222 454 Z"/>
+  </g>
+  <g id="small-stem">
+    <path d="M400 258 C401 284 398 306 392 328 C399 335 414 335 421 328 C427 306 430 284 429 258 Z" fill="url(#gStem)"/>
+    <path d="M400 258 C401 272 400 284 398 296 L428 296 C430 284 430 272 429 258 Z" fill="url(#gUnder)"/>
+  </g>
+  <g id="small-cap">
+    <path d="M344 244 C345 219 376 203 414 203 C453 203 483 220 484 244 C484 262 456 271 414 271 C372 271 344 262 344 244 Z" fill="url(#gCap)"/>
+    <path d="M344 244 C345 219 376 203 414 203 C453 203 483 220 484 244 C484 262 456 271 414 271 C372 271 344 262 344 244 Z" fill="url(#gShade)"/>
+    <ellipse cx="396" cy="222" rx="34" ry="14" fill="url(#gHi)"/>
+  </g>
+  <g id="small-cap-flecks" fill="#FAEEDA">
+    <path d="M356 231 L370 236 L357 246 Z"/>
+    <path d="M375 250 L390 244 L386 259 Z"/>
+    <path d="M400 249 L416 253 L409 263 L401 262 Z"/>
+    <path d="M426 242 L439 241 L433 254 Z"/>
+    <path d="M445 254 L460 247 L457 260 Z"/>
+    <path d="M463 228 L474 236 L461 241 Z"/>
+  </g>
+  <g id="large-stem">
+    <path d="M148 185 C144 235 148 285 160 331 C174 342 208 342 222 331 C211 285 207 235 210 185 Z" fill="url(#gStem)"/>
+    <path d="M148 185 C146 212 146 236 149 260 L211 260 C208 236 208 212 210 185 Z" fill="url(#gUnder)"/>
+  </g>
+  <g id="large-cap">
+    <path d="M26 148 C28 92 100 54 184 54 C268 54 334 94 336 146 C337 166 322 176 300 183 C265 195 225 199 181 199 C135 199 92 194 60 183 C38 176 25 166 26 148 Z" fill="url(#gCap)"/>
+  </g>
+  <g id="large-cap-shade">
+    <path d="M26 148 C28 92 100 54 184 54 C268 54 334 94 336 146 C337 166 322 176 300 183 C265 195 225 199 181 199 C135 199 92 194 60 183 C38 176 25 166 26 148 Z" fill="url(#gShade)"/>
+  </g>
+  <g id="large-cap-highlight">
+    <ellipse cx="142" cy="93" rx="84" ry="32" fill="url(#gHi)" transform="rotate(-8 142 93)"/>
+  </g>
+  <g id="large-cap-rim" fill="none" stroke="#FAEEDA" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M41 153 Q48 167 74 173"/>
+    <path d="M99 179 Q126 183 158 185"/>
+    <path d="M184 186 Q205 186 222 185"/>
+    <path d="M248 182 Q280 178 301 169"/>
+  </g>
+  <g id="large-cap-flecks" fill="#FAEEDA">
+    <path d="M66 134 L80 141 L64 150 Z"/>
+    <path d="M91 151 L108 147 L104 161 L96 163 Z"/>
+    <path d="M126 145 L139 150 L128 161 Z"/>
+    <path d="M152 158 L171 154 L166 168 Z"/>
+    <path d="M189 148 L202 145 L199 159 Z"/>
+    <path d="M215 157 L234 154 L230 167 L220 168 Z"/>
+    <path d="M256 139 L270 144 L258 154 Z"/>
+    <path d="M282 146 L299 139 L298 152 L287 156 Z"/>
+    <path d="M312 122 L321 134 L307 137 Z"/>
+    <path d="M48 115 L62 112 L56 127 Z"/>
+    <path d="M88 118 L101 124 L87 131 Z"/>
+    <path d="M158 126 L171 129 L161 138 Z"/>
+    <path d="M226 128 L240 124 L236 137 Z"/>
+    <path d="M280 111 L294 115 L282 125 Z"/>
+  </g>
+</svg>

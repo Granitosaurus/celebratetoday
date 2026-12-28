@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="cap" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#FFB45A"/><stop offset="0.6" stop-color="#EC8A34"/><stop offset="1" stop-color="#C4682A"/></radialGradient>
+<radialGradient id="centre" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#A85222" stop-opacity="0.85"/><stop offset="1" stop-color="#A85222" stop-opacity="0"/></radialGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8E6C0"/><stop offset="0.55" stop-color="#EFD29C"/><stop offset="1" stop-color="#CFA069"/></linearGradient>
+<linearGradient id="gill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B98A55"/><stop offset="0.6" stop-color="#F3E3C6"/><stop offset="1" stop-color="#DDBF8E"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD23A"/><stop offset="1" stop-color="#DDA018"/></linearGradient>
+</defs>
+<g id="small-stem">
+<path d="M262,420 C310,424 354,384 378,310 L434,328 C422,376 424,424 394,456 C356,492 290,486 262,462 Z" fill="url(#stem)"/>
+</g>
+<g id="small-ring">
+<path d="M364,338 Q398,342 440,355 L440,373 L429,367 L421,382 L411,369 L399,381 L391,364 L377,371 L373,359 L356,358 Z" fill="url(#ring)"/>
+</g>
+<g id="small-gills">
+<path d="M340,302 Q410,298 489,340 Q458,359 410,346 Q360,334 340,302 Z" fill="url(#gill)"/>
+</g>
+<g id="small-cap">
+<path d="M336,302 C344,256 388,237 431,248 C476,259 499,300 492,337 C484,353 440,336 408,327 C374,318 338,321 336,302 Z" fill="url(#cap)"/>
+</g>
+<g id="small-cap-scales" fill="#FFE29C">
+<path d="M394,265 l11,-13 l8,18 Z M423,277 l12,-13 l6,19 Z M369,283 l9,-15 l10,16 Z M401,291 l11,-16 l9,19 Z M442,298 l14,-12 l3,20 Z M376,306 l8,-13 l11,13 Z M458,320 l15,-10 l0,20 Z"/>
+<path d="M338,299 L349,328 L361,310 L373,332 L385,314 L400,340 L412,321 L425,346 L437,330 L453,357 L463,338 L480,362 L493,332 Q440,320 408,312 Q370,302 338,299 Z"/>
+</g>
+<g id="main-stem">
+<path d="M140,190 L262,190 C262,280 272,330 292,380 C316,436 304,492 204,492 C100,492 82,440 104,384 C128,324 140,280 140,190 Z" fill="url(#stem)"/>
+</g>
+<g id="main-stem-shadow">
+<path d="M141,215 Q200,240 261,215 L262,240 Q200,262 141,240 Z" fill="#C99A63" opacity="0.7"/>
+<path d="M248,310 C256,350 286,394 288,430 C290,464 262,486 226,491 C290,496 308,460 302,420 C298,388 270,356 262,300 Z" fill="#B98450" opacity="0.65"/>
+</g>
+<g id="main-stem-tufts" fill="#E9B92F">
+<path d="M133,362 l31,5 l-11,8 l6,13 l-20,-9 Z M203,389 l36,-5 l-10,11 l7,11 l-23,-5 Z M146,427 l31,4 l-10,8 l5,12 l-18,-9 Z M232,438 l33,-9 l-9,13 l4,10 l-18,-4 Z"/>
+</g>
+<g id="main-ring">
+<path d="M137,267 Q201,291 265,267 L291,304 L272,302 L268,324 L250,311 L236,334 L219,317 L200,338 L184,318 L166,333 L154,312 L133,322 L131,303 L111,304 Z" fill="#A87338" opacity="0.55"/>
+<path d="M137,258 Q201,282 265,258 L291,295 L272,293 L268,315 L250,302 L236,325 L219,308 L200,329 L184,309 L166,324 L154,303 L133,313 L131,294 L111,295 Z" fill="url(#ring)"/>
+<path d="M139,264 Q201,287 263,264" fill="none" stroke="#FFE88E" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="main-gills">
+<path d="M42,184 L358,184 C330,232 270,238 200,238 C130,238 70,232 42,184 Z" fill="url(#gill)"/>
+</g>
+<g id="main-cap">
+<path d="M28,180 C32,100 100,22 200,22 C300,22 368,100 372,180 C374,206 300,196 200,196 C100,196 26,206 28,180 Z" fill="url(#cap)"/>
+</g>
+<g id="main-cap-shade">
+<path d="M82,88 C110,48 150,22 200,22 C250,22 290,48 318,88 C290,140 110,140 82,88 Z" fill="url(#centre)"/>
+</g>
+<g id="main-cap-scales" fill="#FFE29C">
+<path d="M165,48 l12,-18 l11,21 Z M205,42 l13,-16 l8,22 Z M141,73 l10,-21 l13,18 Z M179,73 l12,-22 l11,22 Z M218,66 l15,-18 l7,24 Z M254,75 l16,-14 l4,22 Z M155,101 l10,-21 l13,19 Z M194,97 l13,-21 l10,22 Z M234,99 l16,-18 l6,23 Z M113,101 l9,-20 l14,16 Z M131,128 l9,-20 l13,17 Z M174,126 l11,-20 l11,20 Z M216,125 l14,-19 l8,22 Z M269,116 l17,-15 l3,23 Z M82,135 l7,-21 l15,15 Z M308,138 l17,-12 l0,22 Z M62,170 l6,-21 l15,14 Z M109,163 l8,-21 l14,17 Z M154,158 l10,-19 l12,17 Z M200,155 l12,-20 l10,20 Z M247,156 l15,-19 l7,23 Z M295,166 l17,-16 l3,22 Z M336,172 l14,-13 l2,19 Z"/>
+</g>
+<g id="main-cap-fringe" fill="#FAD670">
+<path d="M28,170 Q60,180 90,178 Q200,170 310,178 Q345,180 372,170 L372,188 L361,212 L347,194 L332,220 L316,196 L297,217 L281,197 L263,226 L244,197 L223,219 L206,197 L186,227 L168,197 L148,218 L131,197 L111,224 L95,196 L76,214 L62,194 L42,212 L29,188 Z"/>
+</g>
+</svg>

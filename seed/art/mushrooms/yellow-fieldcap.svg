@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#F2AC00"/><stop offset=".45" stop-color="#FACC1E"/><stop offset=".75" stop-color="#FBDA45"/><stop offset="1" stop-color="#F6E27E"/>
+ </linearGradient>
+ <radialGradient id="centre" cx=".5" cy=".3" r=".6">
+  <stop offset="0" stop-color="#EC9E00"/><stop offset=".5" stop-color="#F2B105" stop-opacity=".85"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#FBF5CF"/><stop offset=".45" stop-color="#F6EDB8"/><stop offset="1" stop-color="#D9C66E"/>
+ </linearGradient>
+</defs>
+<g id="young-stem">
+ <path d="M158 345 C158 412 184 468 260 496 C280 504 304 488 292 473 C232 456 198 418 196 345 Z" fill="url(#stem)"/>
+</g>
+<g id="young-cap" transform="translate(44 0)">
+ <path d="M133 244 C169 244 182 294 186 338 C188 356 192 366 183 372 Q133 357 83 372 C74 366 78 356 80 338 C84 294 97 244 133 244 Z" fill="url(#cap)"/>
+</g>
+<g id="young-cap-highlight" transform="translate(44 0)">
+ <path d="M118 266 C105 277 99 298 97 320 C96 333 111 334 113 323 C114 306 119 292 128 281 C136 272 129 258 118 266 Z" fill="#FFFBE0"/>
+</g>
+<g id="main-stem" transform="translate(-24 0)">
+ <path d="M283 180 C282 280 286 380 278 460 C272 499 342 500 336 462 C328 380 332 280 333 180 Z" fill="url(#stem)"/>
+</g>
+<g id="main-stem-shade" transform="translate(-24 0)">
+ <path d="M316 200 L333 200 C332 280 328 380 336 462 C339 480 328 488 315 490 C325 470 319 440 317 400 C314 330 316 260 316 200 Z" fill="#D2BC5C" opacity=".75"/>
+ <path d="M283 200 L333 200 L333 228 Q308 216 283 228 Z" fill="#C9AC4E" opacity=".7"/>
+</g>
+<g id="main-gills" transform="translate(-24 0)">
+ <path d="M198 194 Q308 156 418 194 C400 214 350 219 308 219 C266 219 216 214 198 194 Z" fill="#D0A273"/>
+ <path d="M222 196 L239 208 M258 188 L268 210 M308 188 L308 210 M358 188 L348 210 M394 196 L377 208" stroke="#EBCB9F" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="main-cap" transform="translate(-24 0)">
+ <path d="M308 18 C376 18 399 82 410 135 C415 161 426 177 423 190 C422 199 414 203 405 200 Q308 171 211 200 C202 203 194 199 193 190 C190 177 201 161 206 135 C217 82 240 18 308 18 Z" fill="url(#cap)"/>
+</g>
+<g id="main-cap-centre" transform="translate(-24 0)">
+ <path d="M308 22 C352 22 377 49 391 83 C368 110 340 116 308 116 C276 116 248 110 225 83 C239 49 264 22 308 22 Z" fill="url(#centre)"/>
+</g>
+<g id="main-cap-grooves" transform="translate(-24 0)" fill="#CF8D00">
+ <path d="M204 201 Q210 171 221 144 Q224 171 220 196 Z"/>
+ <path d="M234 193 Q237 166 248 140 Q252 165 250 189 Z"/>
+ <path d="M267 188 Q267 162 275 136 Q282 162 283 185 Z"/>
+ <path d="M300 186 Q301 160 308 134 Q315 160 316 186 Z"/>
+ <path d="M333 185 Q334 162 341 136 Q349 162 349 188 Z"/>
+ <path d="M366 189 Q364 165 368 140 Q379 166 382 193 Z"/>
+ <path d="M396 196 Q392 171 395 144 Q406 171 412 201 Z"/>
+</g>
+<g id="main-cap-highlight" transform="translate(-24 0)" fill="#FFFBE0">
+ <path d="M271 45 C248 59 234 86 227 116 C224 133 244 137 248 121 C254 95 265 77 283 63 C297 52 286 36 271 45 Z"/>
+ <ellipse cx="344" cy="57" rx="14" ry="9" transform="rotate(35 344 57)"/>
+</g>
+</svg>

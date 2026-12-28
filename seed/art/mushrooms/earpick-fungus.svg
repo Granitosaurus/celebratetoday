@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cb7447"/><stop offset="1" stop-color="#994628"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b08772"/><stop offset="1" stop-color="#8d6655"/></linearGradient>
+  <linearGradient id="tooth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf5ec"/><stop offset="1" stop-color="#e4d0bf"/></linearGradient>
+  <linearGradient id="stm" gradientUnits="userSpaceOnUse" x1="180" y1="200" x2="310" y2="330"><stop offset="0" stop-color="#944c32"/><stop offset="1" stop-color="#6c3425"/></linearGradient>
+  <linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4b884"/><stop offset="1" stop-color="#ab7a4e"/></linearGradient>
+  <path id="h" d="M-7,4 Q-3,-5 0,-19 Q3,-5 7,4Z"/>
+  <path id="s" d="M-7,-10 L-1,-23 Q0,-25 1,-23 L7,-10Z"/>
+  <path id="t" d="M-9,0 Q0,-8 9,0 Q4,11 0,27 Q-4,11 -9,0Z"/>
+  <path id="k" d="M17,-19 C0,-23 -22,-10 -23,0 C-22,10 0,23 17,19 C8,8 8,-8 17,-19Z"/>
+  <g id="half">
+    <use href="#h" transform="translate(325,163) rotate(198)"/>
+    <use href="#h" transform="translate(340,167) rotate(180)"/>
+    <use href="#h" transform="translate(354,167) rotate(170)"/>
+    <use href="#h" transform="translate(368,163) rotate(157)"/>
+    <use href="#h" transform="translate(381,155) rotate(142)"/>
+    <use href="#h" transform="translate(391,145) rotate(130)"/>
+    <use href="#h" transform="translate(398,133) rotate(115)"/>
+    <use href="#h" transform="translate(403,119) rotate(104)"/>
+    <use href="#h" transform="translate(405,104) rotate(95)"/>
+    <use href="#h" transform="translate(405,89) rotate(82)"/>
+    <use href="#h" transform="translate(401,74) rotate(68)"/>
+    <use href="#h" transform="translate(394,60) rotate(55)"/>
+    <use href="#h" transform="translate(385,49) rotate(43)"/>
+    <use href="#h" transform="translate(373,40) rotate(33)"/>
+    <use href="#h" transform="translate(359,33) rotate(23)"/>
+    <use href="#h" transform="translate(343,28) rotate(14)"/>
+    <use href="#h" transform="translate(326,25) rotate(7)"/>
+  </g>
+</defs>
+<g transform="translate(6 14) scale(.975)">
+<g id="pine-cone">
+  <path fill="#64402c" d="M84,443 C100,411 148,388 204,389 C262,388 300,409 301,438 C302,470 259,492 201,490 C144,489 102,470 84,443Z"/>
+</g>
+<g id="cone-scales" fill="url(#sc)">
+  <use href="#k" transform="translate(281,420) scale(.85)"/><use href="#k" transform="translate(283,458) scale(.85)"/>
+  <use href="#k" transform="translate(252,405)"/><use href="#k" transform="translate(256,441)"/><use href="#k" transform="translate(252,475)"/>
+  <use href="#k" transform="translate(217,421)"/><use href="#k" transform="translate(218,459)"/>
+  <use href="#k" transform="translate(182,406)"/><use href="#k" transform="translate(181,442)"/><use href="#k" transform="translate(183,475)"/>
+  <use href="#k" transform="translate(146,423)"/><use href="#k" transform="translate(146,459)"/>
+  <use href="#k" transform="translate(113,442) scale(.9)"/>
+</g>
+<g id="stem" fill="none" stroke="url(#stm)" stroke-linecap="round">
+  <path stroke-width="26" d="M185,410 C178,300 305,270 305,140"/>
+  <path stroke-width="31" d="M185,410 Q184,385 188,370"/>
+</g>
+<g id="stem-hairs" fill="#8c482e">
+  <use href="#s" transform="translate(185,400) rotate(-70)"/><use href="#s" transform="translate(187,382) rotate(-66)"/><use href="#s" transform="translate(191,362) rotate(-58)"/><use href="#s" transform="translate(199,340) rotate(-48)"/><use href="#s" transform="translate(211,320) rotate(-38)"/><use href="#s" transform="translate(224,304) rotate(-33)"/><use href="#s" transform="translate(237,289) rotate(-32)"/><use href="#s" transform="translate(251,273) rotate(-34)"/><use href="#s" transform="translate(264,256) rotate(-38)"/><use href="#s" transform="translate(276,240) rotate(-43)"/><use href="#s" transform="translate(286,222) rotate(-50)"/><use href="#s" transform="translate(294,205) rotate(-58)"/><use href="#s" transform="translate(300,187) rotate(-65)"/><use href="#s" transform="translate(303,170) rotate(-72)"/>
+  <use href="#s" transform="translate(186,391) rotate(75)"/><use href="#s" transform="translate(188,372) rotate(82)"/><use href="#s" transform="translate(195,351) rotate(92)"/><use href="#s" transform="translate(205,330) rotate(104)"/><use href="#s" transform="translate(218,312) rotate(112)"/><use href="#s" transform="translate(231,296) rotate(115)"/><use href="#s" transform="translate(244,281) rotate(114)"/><use href="#s" transform="translate(258,264) rotate(111)"/><use href="#s" transform="translate(270,249) rotate(107)"/><use href="#s" transform="translate(281,231) rotate(100)"/><use href="#s" transform="translate(290,214) rotate(92)"/><use href="#s" transform="translate(297,196) rotate(85)"/><use href="#s" transform="translate(302,178) rotate(78)"/>
+</g>
+<g id="cap-fuzz" fill="#d99c58">
+  <use href="#half"/>
+  <use href="#half" transform="translate(610,0) scale(-1,1)"/>
+  <use href="#h" transform="translate(305,24)"/>
+</g>
+<g id="cap-rim">
+  <path fill="url(#rim)" d="M305,143 C320,166 345,172 368,164 C396,153 408,122 405,92 C401,48 360,24 305,24 C250,24 209,48 205,92 C202,122 214,153 242,164 C265,172 290,166 305,143Z"/>
+</g>
+<g id="underside">
+  <path fill="url(#sh)" d="M305,128 C316,149 340,157 363,150 C385,141 392,117 390,92 C386,55 354,39 305,39 C256,39 224,55 220,92 C218,117 225,141 247,150 C270,157 294,149 305,128Z"/>
+</g>
+<g id="teeth-back" fill="url(#tooth)">
+  <use href="#t" transform="translate(261,48)"/><use href="#t" transform="translate(283,45)"/><use href="#t" transform="translate(305,44)"/><use href="#t" transform="translate(327,45)"/><use href="#t" transform="translate(349,48)"/>
+  <use href="#t" transform="translate(250,70)"/><use href="#t" transform="translate(272,70)"/><use href="#t" transform="translate(294,69)"/><use href="#t" transform="translate(316,69)"/><use href="#t" transform="translate(338,70)"/><use href="#t" transform="translate(360,70)"/>
+</g>
+<g id="teeth-front" fill="url(#tooth)">
+  <use href="#t" transform="translate(239,93)"/><use href="#t" transform="translate(261,95)"/><use href="#t" transform="translate(283,94)"/><use href="#t" transform="translate(305,93)"/><use href="#t" transform="translate(327,94)"/><use href="#t" transform="translate(349,95)"/><use href="#t" transform="translate(371,93)"/>
+  <use href="#t" transform="translate(250,119)"/><use href="#t" transform="translate(272,120)"/><use href="#t" transform="translate(338,120)"/><use href="#t" transform="translate(360,119)"/>
+</g>
+</g>
+</svg>

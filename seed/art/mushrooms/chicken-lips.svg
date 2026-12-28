@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="cap" cx="0.35" cy="0.28" r="0.8">
+<stop offset="0" stop-color="#D2F58E"/><stop offset="0.6" stop-color="#8CD452"/><stop offset="1" stop-color="#5CAA3E"/>
+</radialGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FFE58A"/><stop offset="0.5" stop-color="#F8CC45"/><stop offset="1" stop-color="#D9A228"/>
+</linearGradient>
+<linearGradient id="moss" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#DCEB8C"/><stop offset="1" stop-color="#B0C650"/>
+</linearGradient>
+</defs>
+<g id="soil">
+<path d="M70 456 C110 432 402 432 442 456 C458 478 418 492 256 492 C94 492 54 478 70 456Z" fill="#7C5A40"/>
+</g>
+<g id="moss-back" fill="#98AE45">
+<path d="M70 462 Q68 430 98 436 Q104 408 134 422 Q156 402 180 426 Q210 410 232 430 Q262 408 290 430 Q318 408 342 426 Q372 402 386 426 Q418 410 420 438 Q448 434 442 464Z"/>
+</g>
+<g id="stem-left" transform="translate(-22 0)">
+<path d="M120 242 C128 320 150 390 184 450 L232 450 C200 384 180 312 172 236Z" fill="url(#stem)"/>
+</g>
+<g id="cap-left" transform="translate(-22 0)">
+<path d="M76 216 C68 178 94 148 126 154 C142 128 190 132 200 162 C230 166 240 200 226 228 C232 254 208 268 188 254 C160 244 130 250 110 262 C86 270 68 248 76 216Z" fill="url(#cap)"/>
+</g>
+<g id="stem-right" transform="translate(22 0)">
+<path d="M346 260 C340 330 318 392 284 450 L332 450 C368 392 392 334 398 264Z" fill="url(#stem)"/>
+</g>
+<g id="cap-right" transform="translate(22 0)">
+<path d="M294 250 C280 214 296 178 334 176 C362 172 376 190 382 204 C390 184 412 172 436 182 C464 196 470 228 454 246 C468 268 452 288 428 280 C408 270 378 264 350 272 C330 286 298 280 294 250Z" fill="url(#cap)"/>
+</g>
+<g id="stem-center">
+<path d="M210 140 C214 260 210 360 200 454 Q256 470 312 454 C302 360 298 260 302 140Z" fill="url(#stem)"/>
+</g>
+<g id="cap-center">
+<path transform="matrix(1.06,0,0,0.9,-34,-1.5)" d="M184 136 C172 92 198 56 232 62 C248 26 302 24 320 58 C354 58 378 98 364 130 C380 164 356 192 326 178 C300 166 278 170 262 178 C242 190 224 170 208 178 C182 188 172 160 184 136Z" fill="url(#cap)"/>
+</g>
+<g id="cap-folds" fill="none" stroke="#3F8434" stroke-width="13" stroke-linecap="round">
+<path transform="matrix(1.06,0,0,0.9,-34,-1.5)" d="M318 68 Q298 94 308 124"/>
+<path transform="matrix(1.06,0,0,0.9,-34,-1.5)" d="M190 172 Q214 154 242 163 Q300 148 356 164"/>
+<path transform="translate(-22 0)" d="M90 252 Q120 228 162 232 Q192 230 218 246"/>
+<path transform="translate(22 0)" d="M304 266 Q334 250 372 250 Q412 248 444 266"/>
+<path transform="translate(22 0)" d="M382 206 Q374 220 378 232"/>
+</g>
+<g id="cap-highlights" fill="#EEFADB">
+<g transform="matrix(1.06,0,0,0.9,-34,-1.5)"><ellipse cx="229" cy="94" rx="31" ry="19" transform="rotate(-38 229 94)"/><circle cx="270" cy="58" r="11"/></g>
+<ellipse cx="94" cy="188" rx="26" ry="16" transform="rotate(-38 94 188)"/>
+<ellipse cx="358" cy="214" rx="26" ry="16" transform="rotate(-30 358 214)"/>
+</g>
+<g id="moss-front">
+<path d="M76 468 Q78 444 104 450 Q116 424 144 440 Q166 424 184 442 Q204 428 222 446 Q242 430 262 448 Q284 428 304 444 Q326 424 346 442 Q370 422 392 444 Q426 436 436 468 C390 488 122 488 76 468Z" fill="url(#moss)"/>
+</g>
+</svg>

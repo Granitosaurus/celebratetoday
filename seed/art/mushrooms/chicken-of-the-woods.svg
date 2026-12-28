@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bark" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#7a6050"/><stop offset="0.45" stop-color="#5A463A"/><stop offset="1" stop-color="#43332a"/></linearGradient>
+<linearGradient id="top" x1="0.3" y1="0" x2="0.55" y2="1"><stop offset="0" stop-color="#D9621E"/><stop offset="0.55" stop-color="#F08A32"/><stop offset="1" stop-color="#FA9C38"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFF09A"/><stop offset="0.5" stop-color="#FBE268"/><stop offset="1" stop-color="#F5D24E"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#EBCB52"/><stop offset="1" stop-color="#D9B13A"/></linearGradient>
+
+<path id="s1" d="M150 152C158 108 212 88 262 88C314 88 366 110 374 150C378 172 354 184 336 173C328 198 292 201 276 180C262 206 224 204 212 180C200 198 168 196 163 175C150 176 147 165 150 152Z"/>
+<path id="i1" d="M171 149C182 120 220 108 262 108C308 108 345 122 353 148C349 157 341 156 335 147C325 174 292 176 276 151C263 180 228 180 212 153C200 173 176 171 169 152Z"/>
+<path id="s2" d="M20 214C26 170 98 142 168 146C226 150 272 178 274 216C276 242 254 252 236 240C229 269 188 273 173 247C161 277 116 275 107 247C94 269 59 265 55 239C33 248 18 236 20 214Z"/>
+<path id="i2" d="M42 211C54 182 106 164 167 167C215 170 250 190 253 217C249 225 241 224 236 214C227 243 190 247 173 218C162 250 120 251 107 219C97 242 66 241 56 213C50 218 44 217 42 211Z"/>
+<path id="s3" d="M240 228C242 188 290 158 348 156C418 153 488 182 492 224C495 248 477 258 458 248C453 275 418 281 401 257C388 287 343 285 330 257C317 278 286 276 278 251C258 260 240 250 240 228Z"/>
+<path id="i3" d="M262 227C268 200 303 178 349 177C408 175 464 195 470 222C467 229 460 229 456 221C448 252 417 255 401 228C388 261 346 261 330 229C319 251 290 251 278 225C272 232 265 232 262 227Z"/>
+<path id="s4" d="M86 298C92 248 168 218 256 218C346 218 422 246 427 296C430 322 411 336 392 324C387 355 346 363 329 335C315 371 264 372 249 341C232 371 184 369 175 337C160 359 121 356 117 327C97 334 84 320 86 298Z"/>
+<path id="i4" d="M109 297C122 263 180 241 256 241C334 241 398 263 405 294C402 303 395 303 390 295C382 329 347 335 329 301C315 343 265 344 249 306C234 343 188 341 175 303C163 332 128 331 118 298C114 303 111 302 109 297Z"/>
+<path id="s5" d="M118 378C122 338 180 312 256 312C334 312 396 340 399 378C401 403 382 415 363 403C357 431 318 437 303 412C290 444 238 446 225 414C210 440 167 436 162 408C139 419 116 403 118 378Z"/>
+<path id="i5" d="M140 374C150 347 194 333 256 333C320 333 370 350 377 376C373 383 367 383 362 374C354 408 318 411 303 380C290 418 241 420 225 382C213 413 176 412 163 378C156 388 144 385 140 374Z"/>
+</defs>
+
+<g id="trunk"><path fill="url(#bark)" d="M76 30L120 40L158 22L214 34L262 20L318 36L370 24L436 38C446 110 434 180 442 260C448 340 436 420 446 482L398 474L352 492L292 478L236 492L174 476L122 490L68 478C78 400 64 330 72 250C80 170 66 100 76 30Z"/></g>
+<g id="bark-grooves" fill="none" stroke="#3A2C25" stroke-width="15" stroke-linecap="round">
+<path d="M122 52C112 80 130 104 120 138"/>
+<path d="M200 46C206 60 196 74 202 90"/>
+<path d="M388 46C374 78 396 108 386 148"/>
+<path d="M334 50C340 66 330 76 334 92"/>
+<path d="M98 290C110 340 90 390 102 462"/>
+<path d="M162 420C152 438 166 448 160 466"/>
+<path d="M414 290C400 340 422 388 406 458"/>
+<path d="M346 438C354 448 344 458 348 470"/>
+</g>
+<g id="shared-base"><path fill="#E9B83E" d="M170 140C220 112 310 118 350 150C390 200 380 260 370 310C360 370 320 420 256 424C196 420 154 380 142 320C128 250 130 170 170 140Z"/></g>
+<g id="shelf-top-tier"><use href="#s1" fill="url(#rim)"/></g>
+<g id="shelf-upper-left"><use href="#s2" fill="url(#rim)"/></g>
+<g id="shelf-upper-right"><use href="#s3" fill="url(#rim)"/></g>
+<g id="shelf-middle"><use href="#s4" y="-9" fill="url(#rim)"/></g>
+<g id="shelf-lower"><use href="#s5" fill="url(#rim)"/></g>
+<g id="underside"><path fill="url(#under)" d="M124 388C128 418 148 436 172 436C184 456 214 460 232 447C248 466 288 466 302 446C322 458 352 450 362 430C386 428 396 408 394 388C360 414 320 424 256 424C196 424 150 412 124 388Z"/></g>
+
+<!-- upper shelves overhang the ones below, so they are laid from the bottom up -->
+<g id="shelf-rims">
+<use href="#s5" fill="url(#rim)"/><use href="#i5" fill="url(#top)"/>
+<use href="#s4" y="4" fill="#8a3c12" opacity="0.6"/><use href="#s4" y="-9" fill="url(#rim)"/><use href="#i4" y="-9" fill="url(#top)"/>
+<use href="#s3" y="13" fill="#8a3c12" opacity="0.6"/><use href="#s3" fill="url(#rim)"/><use href="#i3" fill="url(#top)"/>
+<use href="#s2" y="13" fill="#8a3c12" opacity="0.6"/><use href="#s2" fill="url(#rim)"/><use href="#i2" fill="url(#top)"/>
+<use href="#s1" y="13" fill="#8a3c12" opacity="0.6"/><use href="#s1" fill="url(#rim)"/><use href="#i1" fill="url(#top)"/>
+</g>
+<g id="shelf-shading" fill="none" stroke-linecap="round">
+<g stroke="#FFBC5C" stroke-width="13" opacity="0.85">
+<path d="M197 137Q213 121 239 118"/>
+<path d="M76 199Q96 184 126 179"/>
+<path d="M322 215Q340 201 368 197"/>
+<path d="M144 272Q166 256 200 251"/>
+<path d="M178 387Q192 376 214 373"/>
+</g>
+<g stroke="#D9621E" stroke-width="12" opacity="0.7">
+<path d="M276 122L276 142"/>
+<path d="M167 190L173 207"/>
+<path d="M403 196L401 216"/>
+<path d="M254 255L249 281M330 254L334 275"/>
+<path d="M256 352L256 368"/>
+</g>
+</g>
+</svg>

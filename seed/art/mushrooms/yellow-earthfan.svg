@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="90" y1="40" x2="270" y2="270">
+  <stop offset="0" stop-color="#FAE480"/><stop offset=".5" stop-color="#F4D255"/><stop offset="1" stop-color="#E8B93A"/>
+ </linearGradient>
+ <linearGradient id="face2" gradientUnits="userSpaceOnUse" x1="330" y1="220" x2="430" y2="360">
+  <stop offset="0" stop-color="#FAE480"/><stop offset=".5" stop-color="#F2CF55"/><stop offset="1" stop-color="#E3B23A"/>
+ </linearGradient>
+ <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="156" y1="0" x2="216" y2="0">
+  <stop offset="0" stop-color="#F8EEC8"/><stop offset=".55" stop-color="#F3E6B8"/><stop offset="1" stop-color="#D3BC7C"/>
+ </linearGradient>
+ <linearGradient id="stem2" gradientUnits="userSpaceOnUse" x1="362" y1="0" x2="402" y2="0">
+  <stop offset="0" stop-color="#F6EBC2"/><stop offset=".5" stop-color="#EDDDA8"/><stop offset="1" stop-color="#C9AE6C"/>
+ </linearGradient>
+ <linearGradient id="wedge" gradientUnits="userSpaceOnUse" x1="0" y1="240" x2="0" y2="320">
+  <stop offset="0" stop-color="#F8EDC0"/><stop offset=".6" stop-color="#F6EAC0"/><stop offset="1" stop-color="#F4E7BA" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="foot" gradientUnits="userSpaceOnUse" x1="0" y1="410" x2="0" y2="492">
+  <stop offset="0" stop-color="#B08F58" stop-opacity="0"/><stop offset="1" stop-color="#B08F58" stop-opacity=".55"/>
+ </linearGradient>
+ <radialGradient id="hi">
+  <stop offset="0" stop-color="#FFF4B8"/><stop offset=".5" stop-color="#FAE999" stop-opacity=".8"/><stop offset="1" stop-color="#FAE999" stop-opacity="0"/>
+ </radialGradient>
+</defs>
+<g id="small-stalk">
+ <path id="s2" fill="url(#stem2)" d="M362 325 C368 370 366 420 360 472 C359 492 395 494 397 474 C398 420 397 370 404 325 Z"/>
+ <path fill="url(#foot)" d="M362 325 C368 370 366 420 360 472 C359 492 395 494 397 474 C398 420 397 370 404 325 Z"/>
+</g>
+<g id="small-fan">
+ <path fill="url(#face2)" d="M365 350 C362 326 320 305 320 264 C320 232 342 211 366 217 C380 220 386 214 401 214 C429 215 448 240 445 268 C442 307 405 326 401 350 C399 358 394 358 392 349 L383 310 L373 349 C371 358 366 358 365 350 Z"/>
+ <path fill="#F4E8BC" d="M372 353 C378 340 381 315 383 292 C386 315 389 340 394 353 Z"/>
+</g>
+<g id="small-fan-folds">
+ <path fill="#D9A93A" opacity=".65" d="M367 298 C354 280 346 262 347 240 C356 258 366 277 372 295 Z"/>
+ <path fill="#D9A93A" opacity=".65" d="M397 298 C402 277 409 260 424 245 C422 265 413 285 402 301 Z"/>
+</g>
+<g id="main-stalk">
+ <path fill="url(#stem)" d="M157 255 C167 310 164 390 156 464 C153 498 209 500 210 468 C212 390 205 310 215 255 Z"/>
+ <path fill="url(#foot)" d="M157 255 C167 310 164 390 156 464 C153 498 209 500 210 468 C212 390 205 310 215 255 Z"/>
+</g>
+<g id="main-stalk-shade">
+ <path fill="#D3BC7C" opacity=".8" d="M213 270 C203 320 210 390 208 470 C207 482 200 489 192 490 C199 420 191 340 196 285 Z"/>
+</g>
+<g id="main-fan">
+ <path id="mf" fill="url(#face)" d="M157 296 C151 250 137 236 112 210 C85 184 70 152 73 114 C75 72 94 38 123 37 C141 36 148 45 163 44 C180 43 188 31 209 32 C228 33 235 45 249 45 C280 48 303 80 299 122 C295 169 265 199 241 222 C222 241 216 260 213 296 C212 308 204 306 201 294 L186 240 L170 294 C167 306 158 308 157 296 Z"/>
+</g>
+<g id="main-fan-rim">
+ <path fill="#D9A93A" d="M74 108 C77 70 95 38 123 37 C141 36 148 45 163 44 C180 43 188 31 209 32 C228 33 235 45 249 45 C280 48 303 80 299 122 C295 169 265 199 241 222 C222 241 216 260 213 296 C212 301 209 303 207 301 C206 258 214 235 232 213 C257 186 281 160 285 120 C288 87 270 62 247 59 C231 58 224 47 209 46 C192 45 183 57 163 58 C146 59 139 50 124 51 C103 53 89 78 86 108 C83 113 76 113 74 108 Z"/>
+</g>
+<g id="main-stalk-wedge">
+ <path fill="url(#wedge)" d="M164 322 C164 312 164 302 165 294 C174 262 181 220 186 162 C191 220 198 265 207 294 C207 302 207 312 207 322 Z"/>
+</g>
+<g id="main-fan-folds">
+ <path fill="#DDAB36" opacity=".75" d="M162 214 C134 183 119 148 118 99 C134 137 151 175 173 206 Z"/>
+ <path fill="#DDAB36" opacity=".75" d="M208 212 C215 170 231 134 263 100 C258 146 240 186 216 221 Z"/>
+ <path fill="#DDAB36" opacity=".55" d="M181 148 C177 123 180 100 190 76 C194 101 193 124 188 149 Z"/>
+</g>
+<g id="main-fan-highlight">
+ <ellipse cx="133" cy="92" rx="52" ry="60" fill="url(#hi)"/>
+</g>
+</svg>

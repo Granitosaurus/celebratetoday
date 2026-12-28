@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D39468"/><stop offset=".5" stop-color="#B07452"/><stop offset="1" stop-color="#7E5038"/></linearGradient>
+<linearGradient id="wd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C78C"/><stop offset="1" stop-color="#C98A55"/></linearGradient>
+<linearGradient id="fc" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#DDB4F6"/><stop offset="1" stop-color="#B47CDA"/></linearGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF3FC"/><stop offset="1" stop-color="#DCCBE8"/></linearGradient>
+<path id="s" d="M-100,0Q-98,-22 -72,-24Q-60,-40 -32,-33Q-10,-46 14,-35Q40,-43 58,-28Q90,-30 100,0Q110,24 80,30Q72,54 44,40Q24,62 0,46Q-24,62 -46,40Q-76,52 -80,28Q-110,24 -100,0Z"/>
+<path id="r" d="M100,0Q110,24 80,30Q72,54 44,40Q24,62 0,46Q-24,62 -46,40Q-76,52 -80,28Q-110,24 -100,0Q-94,13 -73,11Q-70,34 -44,22Q-24,43 0,28Q24,41 43,22Q66,35 75,13Q96,13 100,0Z"/>
+<path id="c" d="M-52,25Q-47,0 -31,-22Q-33,4 -39,28ZM-7,31Q-9,4 1,-25Q9,4 7,31ZM39,26Q33,4 31,-21Q47,0 52,23Z"/>
+<mask id="m2" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#s" fill="#000" transform="translate(300 290) scale(.9)"/></mask>
+<mask id="m3" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#s" fill="#000" transform="translate(404 275) rotate(-6) scale(-.62,.62)"/></mask>
+<mask id="m4" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#s" fill="#000" transform="translate(213 222) rotate(-5) scale(.85)"/></mask>
+<mask id="m5" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#s" fill="#000" transform="translate(356 217) rotate(5) scale(-1,1)"/></mask>
+<mask id="m6" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><use href="#s" fill="#000" transform="translate(276 176) rotate(-3) scale(.6)"/></mask>
+</defs>
+<g id="log-bark"><path fill="url(#bk)" d="M76,134C160,126 230,140 310,134C380,129 430,134 468,140Q486,150 482,170Q496,200 488,225Q498,260 486,292Q494,335 476,362Q470,378 450,376C380,384 300,372 230,378C170,382 120,374 76,378Z"/></g>
+<g id="log-cut-end"><ellipse cx="76" cy="256" rx="56" ry="122" fill="#5A382A"/><ellipse cx="74" cy="256" rx="43" ry="107" fill="url(#wd)"/><g fill="none" stroke="#A9683C" stroke-width="10"><ellipse cx="76" cy="258" rx="27" ry="70"/><ellipse cx="78" cy="260" rx="11" ry="31"/></g></g>
+<g id="bark-lines" fill="none" stroke="#432C25" stroke-width="13" stroke-linecap="round"><path d="M148,160Q190,154 225,161M370,152Q410,150 448,157M140,345Q190,352 250,345M300,357Q360,362 425,352M135,300Q145,303 160,301M450,215Q462,217 474,214M444,320Q458,322 470,318"/></g>
+<g id="crust-base"><path fill="#4A2660" d="M125,222Q140,180 220,180Q260,150 300,158Q370,150 440,200Q468,240 452,275Q420,305 380,295Q340,335 270,318Q220,325 190,300Q130,295 140,260Q115,245 125,222Z"/></g>
+<g id="brackets-back" fill="url(#fc)">
+<use href="#s" transform="translate(196 270) rotate(7) scale(.72)"/>
+<use href="#s" fill="#4A2660" transform="translate(300 298) scale(.9)"/>
+<use href="#s" transform="translate(300 290) scale(.9)"/>
+<use href="#s" fill="#4A2660" transform="translate(404 283) rotate(-6) scale(-.62,.62)"/>
+<use href="#s" transform="translate(404 275) rotate(-6) scale(-.62,.62)"/>
+</g>
+<g id="brackets-front">
+<use href="#s" fill="#4A2660" transform="translate(213 237) rotate(-5) scale(.87)"/>
+<use href="#s" fill="url(#fc)" transform="translate(213 222) rotate(-5) scale(.85)"/>
+<use href="#s" fill="#4A2660" transform="translate(356 233) rotate(5) scale(-1.02,1.02)"/>
+<use href="#s" fill="url(#fc)" transform="translate(356 217) rotate(5) scale(-1,1)"/>
+<use href="#s" fill="#4A2660" transform="translate(276 189) rotate(-3) scale(.62)"/>
+<use href="#s" fill="url(#fc)" transform="translate(276 176) rotate(-3) scale(.6)"/>
+</g>
+<g id="bracket-folds" fill="#7A4A94">
+<g mask="url(#m6)"><g mask="url(#m5)"><g mask="url(#m4)"><g mask="url(#m3)"><g mask="url(#m2)"><use href="#c" transform="translate(196 270) rotate(7) scale(.72)"/></g>
+<use href="#c" transform="translate(300 290) scale(.9)"/></g>
+<use href="#c" transform="translate(404 275) rotate(-6) scale(-.62,.62)"/></g>
+<use href="#c" transform="translate(213 222) rotate(-5) scale(.85)"/></g>
+<use href="#c" transform="translate(356 217) rotate(5) scale(-1,1)"/></g>
+<use href="#c" transform="translate(276 176) rotate(-3) scale(.6)"/>
+</g>
+<g id="bracket-rims" fill="url(#rm)">
+<g mask="url(#m6)"><g mask="url(#m5)"><g mask="url(#m4)"><g mask="url(#m3)"><g mask="url(#m2)"><use href="#r" transform="translate(196 270) rotate(7) scale(.72)"/></g>
+<use href="#r" transform="translate(300 290) scale(.9)"/></g>
+<use href="#r" transform="translate(404 275) rotate(-6) scale(-.62,.62)"/></g>
+<use href="#r" transform="translate(213 222) rotate(-5) scale(.85)"/></g>
+<use href="#r" transform="translate(356 217) rotate(5) scale(-1,1)"/></g>
+<use href="#r" transform="translate(276 176) rotate(-3) scale(.6)"/>
+</g>
+</svg>

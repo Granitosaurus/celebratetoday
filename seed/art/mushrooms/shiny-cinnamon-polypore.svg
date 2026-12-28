@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#E69447"/><stop offset=".5" stop-color="#C96E2A"/><stop offset="1" stop-color="#9A4A1B"/></linearGradient>
+<linearGradient id="cap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2AA58"/><stop offset="1" stop-color="#D5823A"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BC622A"/><stop offset="1" stop-color="#9C481B"/></linearGradient>
+<radialGradient id="pit" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#4A1D08"/><stop offset=".5" stop-color="#6E2F11"/><stop offset=".8" stop-color="#8A3D16" stop-opacity=".9"/><stop offset="1" stop-color="#9C481B" stop-opacity="0"/></radialGradient>
+<radialGradient id="sh"><stop offset="0" stop-color="#FFF0CC"/><stop offset=".55" stop-color="#FFD993" stop-opacity=".85"/><stop offset="1" stop-color="#FFD993" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="stem">
+<path fill="url(#st)" d="M208,208 C232,222 230,250 229,292 C230,360 233,418 219,456 C208,482 230,492 256,492 C284,492 304,481 294,455 C280,418 282,360 283,292 C282,250 280,222 304,208Z"/>
+</g>
+<g id="stem-shading">
+<path fill="#7A3515" opacity=".55" d="M229,228 Q256,244 283,228 L282,246 Q257,262 230,246Z"/>
+<path fill="#7A3515" opacity=".45" d="M270,250 C268,330 267,410 280,460 C286,476 280,487 268,491 C292,490 302,477 294,455 C280,418 282,360 283,290 L282,246Z"/>
+</g>
+<g id="cap-underside">
+<path fill="#C99452" d="M37,114 C40,162 120,200 201,213 Q225,218 232,232 Q256,240 280,232 Q287,218 311,213 C392,200 472,162 475,114Z"/>
+</g>
+<g id="cap-base">
+<path fill="url(#cap)" d="M476,112 C479,133 463,143 446,155 C426,174 398,176 366,187 C332,199 296,205 256,200 C218,195 183,200 146,189 C112,179 80,178 64,155 C47,142 33,132 36,112 C35,91 52,83 66,69 C83,50 114,47 146,37 C180,25 217,20 256,24 C294,29 332,25 366,36 C400,47 431,50 447,68 C464,81 474,93 476,112Z"/>
+</g>
+<g id="cap-bands">
+<ellipse cx="256" cy="112" rx="188" ry="74" fill="url(#dk)"/>
+<ellipse cx="256" cy="113" rx="153" ry="59" fill="#F4B766"/>
+<ellipse cx="256" cy="114" rx="114" ry="44" fill="url(#dk)"/>
+<ellipse cx="256" cy="115" rx="83" ry="32" fill="#E59645"/>
+</g>
+<g id="cap-center">
+<ellipse cx="256" cy="116" rx="70" ry="28" fill="url(#pit)"/>
+</g>
+<g id="cap-streaks" fill="#FFDDA0" opacity=".7">
+<path d="M198,108 L82,87 L81,95Z M205,100 L106,59 L101,66Z M222,94 L167,46 L159,50Z M248,91 L232,42 L224,43Z M198,121 L80,129 L82,137Z M314,128 L421,161 L425,154Z M295,136 L365,181 L372,176Z M267,139 L292,185 L301,183Z M308,104 L413,73 L409,66Z"/>
+</g>
+<g id="cap-sheen">
+<ellipse cx="141" cy="83" rx="80" ry="26" transform="rotate(-8 141 83)" fill="url(#sh)"/>
+<ellipse cx="372" cy="150" rx="68" ry="22" transform="rotate(8 372 150)" fill="url(#sh)"/>
+</g>
+<g id="cap-rim">
+<path fill="none" stroke="#F8CE82" stroke-width="14" stroke-linejoin="round" d="M476,112 C479,133 463,143 446,155 C426,174 398,176 366,187 C332,199 296,205 256,200 C218,195 183,200 146,189 C112,179 80,178 64,155 C47,142 33,132 36,112 C35,91 52,83 66,69 C83,50 114,47 146,37 C180,25 217,20 256,24 C294,29 332,25 366,36 C400,47 431,50 447,68 C464,81 474,93 476,112Z"/>
+</g>
+</svg>

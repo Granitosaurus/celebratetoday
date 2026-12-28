@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E3DEC9"/><stop offset=".55" stop-color="#C9C3AC"/><stop offset="1" stop-color="#8F8873"/>
+  </linearGradient>
+  <radialGradient id="cap" gradientUnits="userSpaceOnUse" cx="185" cy="230" r="230">
+    <stop offset="0" stop-color="#62432F"/><stop offset=".6" stop-color="#3B2A20"/><stop offset="1" stop-color="#2C1F18"/>
+  </radialGradient>
+  <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="80" y1="180" x2="380" y2="420">
+    <stop offset="0" stop-color="#E6BC90"/><stop offset=".5" stop-color="#CB9C72"/><stop offset="1" stop-color="#B08763"/>
+  </linearGradient>
+  <clipPath id="below"><path d="M0 173H512V512H0Z"/></clipPath>
+  <!-- tuft of bristles, pointing down (outward) -->
+  <path id="tuft" d="M-19-9Q-19 4-24 19Q-13 7-12-9ZM-11-13Q-9 3-11 25Q-3 6-3-13ZM-3-10Q2 3 8 18Q6 1 5-11ZM3-15Q4 2 2 28Q11 6 11-14ZM12-10Q15 4 24 20Q21 2 19-11Z"/>
+  <path id="hair" d="M-4-13Q-3 4 2 17Q4 2 3-13Z"/>
+</defs>
+<g id="branch">
+  <path d="M22 116Q60 102 130 111Q200 118 270 108Q370 98 486 113Q498 140 488 180Q410 196 330 188Q230 180 150 193Q80 200 26 189Q14 152 22 116Z" fill="url(#wood)" stroke="none"/>
+  <ellipse cx="26" cy="152.5" rx="11" ry="36" fill="#A59D85"/>
+  <ellipse cx="26" cy="152.5" rx="5" ry="20" fill="#7D7663"/>
+</g>
+<g id="branch-cracks" fill="#7D7663">
+  <path d="M52 138Q80 128 118 137Q84 138 52 146Z"/>
+  <path d="M96 164Q120 158 138 166Q117 167 98 173Z"/>
+  <path d="M168 134Q205 124 236 130Q204 135 172 144Z"/>
+  <path d="M300 148Q333 134 376 139Q340 146 304 158Z"/>
+  <path d="M410 128Q430 122 456 129Q431 131 413 137Z"/>
+  <path d="M430 162Q455 150 486 154Q462 161 436 172Z"/>
+  <circle cx="265" cy="152" r="7"/><circle cx="145" cy="128" r="5"/><circle cx="393" cy="164" r="6"/>
+</g>
+<g id="cap-shadow" transform="translate(256 180) scale(.93) translate(-256 -180)">
+  <path d="M46 182C46 310 135 408 256 408S466 310 466 182Z" fill="#4A3426"/>
+</g>
+<g id="cap-rim" transform="translate(256 180) scale(.93) translate(-256 -180)">
+  <path d="M46 180C46 299 140 396 256 396S466 299 466 180Z" fill="url(#rim)"/>
+</g>
+<g id="cap-base" transform="translate(256 180) scale(.93) translate(-256 -180)">
+  <path d="M70 180C70 286 153 372 256 372S442 286 442 180Z" fill="url(#cap)"/>
+</g>
+<g id="bristles-back" transform="translate(256 180) scale(.93) translate(-256 -180)" fill="#17110E" clip-path="url(#below)">
+  <g transform="translate(256 180) scale(.975 1)">
+    <g transform="rotate(-84)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(-72)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(-60)"><use xlink:href="#tuft" y="166"/></g><g transform="rotate(-48)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(-36)"><use xlink:href="#tuft" y="166"/></g><g transform="rotate(-24)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(-12)"><use xlink:href="#tuft" y="167"/></g><g transform="rotate(0)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(12)"><use xlink:href="#tuft" y="166"/></g><g transform="rotate(24)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(36)"><use xlink:href="#tuft" y="167"/></g><g transform="rotate(48)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(60)"><use xlink:href="#tuft" y="166"/></g><g transform="rotate(72)"><use xlink:href="#tuft" y="165"/></g><g transform="rotate(84)"><use xlink:href="#tuft" y="165"/></g>
+    <g transform="rotate(-82)"><use xlink:href="#tuft" y="115"/></g><g transform="rotate(-62)"><use xlink:href="#tuft" y="117"/></g><g transform="rotate(-42)"><use xlink:href="#tuft" y="114"/></g><g transform="rotate(-21)"><use xlink:href="#tuft" y="117"/></g><g transform="rotate(0)"><use xlink:href="#tuft" y="115"/></g><g transform="rotate(21)"><use xlink:href="#tuft" y="117"/></g><g transform="rotate(42)"><use xlink:href="#tuft" y="114"/></g><g transform="rotate(62)"><use xlink:href="#tuft" y="117"/></g><g transform="rotate(82)"><use xlink:href="#tuft" y="115"/></g>
+    <g transform="rotate(-74)"><use xlink:href="#tuft" y="65"/></g><g transform="rotate(-38)"><use xlink:href="#tuft" y="66"/></g><g transform="rotate(0)"><use xlink:href="#tuft" y="64"/></g><g transform="rotate(38)"><use xlink:href="#tuft" y="66"/></g><g transform="rotate(74)"><use xlink:href="#tuft" y="65"/></g>
+    <g transform="rotate(-60)"><use xlink:href="#tuft" y="22"/></g><g transform="rotate(10)"><use xlink:href="#tuft" y="18"/></g><g transform="rotate(68)"><use xlink:href="#tuft" y="24"/></g>
+  </g>
+</g>
+<g id="bristles-front" transform="translate(256 180) scale(.93) translate(-256 -180)" fill="#17110E" clip-path="url(#below)">
+  <g transform="translate(256 180) scale(.975 1)">
+    <g transform="rotate(-78)"><use xlink:href="#tuft" y="140"/></g><g transform="rotate(-65)"><use xlink:href="#tuft" y="142"/></g><g transform="rotate(-52)"><use xlink:href="#tuft" y="139"/></g><g transform="rotate(-39)"><use xlink:href="#tuft" y="142"/></g><g transform="rotate(-26)"><use xlink:href="#tuft" y="140"/></g><g transform="rotate(-13)"><use xlink:href="#tuft" y="142"/></g><g transform="rotate(1)"><use xlink:href="#tuft" y="139"/></g><g transform="rotate(14)"><use xlink:href="#tuft" y="142"/></g><g transform="rotate(27)"><use xlink:href="#tuft" y="140"/></g><g transform="rotate(40)"><use xlink:href="#tuft" y="142"/></g><g transform="rotate(53)"><use xlink:href="#tuft" y="139"/></g><g transform="rotate(66)"><use xlink:href="#tuft" y="141"/></g><g transform="rotate(79)"><use xlink:href="#tuft" y="140"/></g>
+    <g transform="rotate(-70)"><use xlink:href="#tuft" y="90"/></g><g transform="rotate(-45)"><use xlink:href="#tuft" y="92"/></g><g transform="rotate(-18)"><use xlink:href="#tuft" y="89"/></g><g transform="rotate(10)"><use xlink:href="#tuft" y="92"/></g><g transform="rotate(34)"><use xlink:href="#tuft" y="90"/></g><g transform="rotate(64)"><use xlink:href="#tuft" y="91"/></g>
+    <g transform="rotate(-55)"><use xlink:href="#tuft" y="42"/></g><g transform="rotate(-12)"><use xlink:href="#tuft" y="40"/></g><g transform="rotate(30)"><use xlink:href="#tuft" y="43"/></g><g transform="rotate(80)"><use xlink:href="#tuft" y="44"/></g>
+  </g>
+</g>
+<g id="bristle-highlights" transform="translate(256 180) scale(.93) translate(-256 -180)" fill="#A87C55" clip-path="url(#below)">
+  <g transform="translate(256 180) scale(.975 1)">
+    <g transform="rotate(75)"><use xlink:href="#hair" y="162"/></g><g transform="rotate(54)"><use xlink:href="#hair" y="156"/></g><g transform="rotate(42)"><use xlink:href="#hair" y="163"/></g><g transform="rotate(29)"><use xlink:href="#hair" y="152"/></g><g transform="rotate(62)"><use xlink:href="#hair" y="118"/></g><g transform="rotate(46)"><use xlink:href="#hair" y="115"/></g><g transform="rotate(18)"><use xlink:href="#hair" y="160"/></g><g transform="rotate(5)"><use xlink:href="#hair" y="155"/></g>
+    <g transform="rotate(56)"><use xlink:href="#hair" y="88"/></g><g transform="rotate(38)"><use xlink:href="#hair" y="128"/></g><g transform="rotate(50)"><use xlink:href="#hair" y="58"/></g><g transform="rotate(22)"><use xlink:href="#hair" y="104"/></g><g transform="rotate(72)"><use xlink:href="#hair" y="72"/></g><g transform="rotate(-6)"><use xlink:href="#hair" y="118"/></g><g transform="rotate(15)"><use xlink:href="#hair" y="65"/></g>
+    <g transform="rotate(-30)"><use xlink:href="#hair" y="160"/></g><g transform="rotate(-58)"><use xlink:href="#hair" y="118"/></g><g transform="rotate(-20)"><use xlink:href="#hair" y="66"/></g><g transform="rotate(-70)"><use xlink:href="#hair" y="156"/></g><g transform="rotate(-33)"><use xlink:href="#hair" y="112"/></g>
+  </g>
+</g>
+</svg>

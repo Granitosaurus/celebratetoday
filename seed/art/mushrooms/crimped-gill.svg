@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5A4842"/><stop offset=".4" stop-color="#3A2E2A"/><stop offset="1" stop-color="#261D1B"/></linearGradient>
+<radialGradient id="lb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset="0" stop-color="#C9A470"/><stop offset=".32" stop-color="#E2CDA8"/><stop offset=".65" stop-color="#F8F4EC"/><stop offset="1" stop-color="#FDFBF6"/></radialGradient>
+<radialGradient id="lbb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset="0" stop-color="#C9A470"/><stop offset=".4" stop-color="#D9C3A0"/><stop offset=".75" stop-color="#DDD2C0"/><stop offset="1" stop-color="#D5C8B3"/></radialGradient>
+<radialGradient id="ct"><stop offset="0" stop-color="#B98F58"/><stop offset=".55" stop-color="#D2B48A"/><stop offset="1" stop-color="#D2B48A" stop-opacity="0"/></radialGradient>
+<linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7AE52"/><stop offset="1" stop-color="#DA8632"/></linearGradient>
+<path id="L" d="M0,0 L-43,-129 C-68,-150 -50,-181 -18,-175 Q-4,-173 0,-167 Q5,-176 19,-176 C52,-180 68,-149 43,-129 Z"/>
+<path id="E" fill="none" stroke="#A8957F" stroke-linecap="round" d="M-34,-102 L-43,-129 C-68,-150 -50,-181 -18,-175 Q-4,-173 0,-167 Q5,-176 19,-176 C52,-180 68,-149 43,-129 L34,-102"/>
+<path id="P" fill="none" d="M0,-42 C12,-55 -12,-70 0,-86 C-1,-104 -29,-100 -24,-122 C-19,-138 -43,-140 -35,-157 M-24,-122 C-11,-129 -18,-143 -8,-148 C-2,-153 -13,-158 -11,-162 M0,-86 C6,-102 30,-98 23,-122 C18,-138 42,-140 34,-157 M23,-122 C10,-130 20,-143 11,-149 C5,-154 14,-158 13,-163"/>
+<path id="B" d="M-18,0 C-48,2 -64,26 -54,46 C-57,66 -34,76 -21,67 C-13,83 13,83 21,68 C35,79 59,66 54,47 C64,26 48,2 18,0 Z"/>
+</defs>
+<g id="branch">
+<g transform="rotate(-10 256 256)">
+<path fill="url(#bk)" d="M62,122 C120,112 170,128 250,120 C330,110 390,124 452,118 Q484,120 482,156 C474,220 490,290 480,356 Q484,394 450,392 C380,384 320,398 240,394 C170,390 120,402 62,392 Q30,394 34,356 C44,290 24,220 34,158 Q32,124 62,122 Z"/>
+</g>
+</g>
+<g id="branch-bark-texture">
+<g transform="rotate(-10 256 256)" fill="none" stroke-linecap="round" stroke-width="13">
+<path stroke="#715C52" d="M62,142 Q110,132 160,143 M330,136 Q380,130 440,141 M368,248 Q400,240 432,249 M70,372 Q130,364 180,373 M350,368 Q390,360 446,366"/>
+<path stroke="#1E1715" d="M52,190 Q70,184 92,192 M360,222 Q410,214 462,224 M340,338 Q390,330 452,340 M120,386 Q190,378 250,386"/>
+</g>
+</g>
+<g id="small-brackets" fill="url(#or)">
+<use href="#B" transform="translate(429 108) rotate(-14)"/>
+<use href="#B" transform="translate(424 262) rotate(-6)"/>
+</g>
+<g id="small-bracket-bands" fill="none" stroke="#8A4318" stroke-width="12" stroke-linecap="round">
+<g transform="translate(429 108) rotate(-14)"><path d="M-27,6 C-24,38 24,38 27,6"/><path d="M-44,22 C-46,70 46,70 44,22"/></g>
+<g transform="translate(424 262) rotate(-6)"><path d="M-27,6 C-24,38 24,38 27,6"/><path d="M-44,22 C-46,70 46,70 44,22"/></g>
+</g>
+<g id="small-bracket-rims" fill="none" stroke="#F6E3C0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path transform="translate(429 108) rotate(-14)" d="M-48,16 Q-61,31 -53,46 C-56,64 -34,74 -21,66 C-13,81 13,81 21,67 C35,77 58,64 53,47 Q61,31 48,16"/>
+<path transform="translate(424 262) rotate(-6)" d="M-48,16 Q-61,31 -53,46 C-56,64 -34,74 -21,66 C-13,81 13,81 21,67 C35,77 58,64 53,47 Q61,31 48,16"/>
+</g>
+<g id="rosette-back-lobes" transform="translate(202 258) scale(.95)">
+<g transform="rotate(2)"><use href="#L" fill="url(#lbb)"/><use href="#E" stroke-width="8"/></g>
+<g transform="rotate(82) scale(.98)"><use href="#L" fill="url(#lbb)"/><use href="#E" stroke-width="8"/></g>
+<g transform="rotate(162)"><use href="#L" fill="url(#lbb)"/><use href="#E" stroke-width="8"/></g>
+<g transform="rotate(241) scale(.97)"><use href="#L" fill="url(#lbb)"/><use href="#E" stroke-width="8"/></g>
+<g transform="rotate(321) scale(.99)"><use href="#L" fill="url(#lbb)"/><use href="#E" stroke-width="8"/></g>
+</g>
+<g id="rosette-front-lobes" transform="translate(202 258) scale(.95)">
+<g transform="rotate(42) scale(.97)"><use href="#E" stroke-width="18" opacity=".8"/><use href="#L" fill="url(#lb)"/></g>
+<g transform="rotate(122)"><use href="#E" stroke-width="18" opacity=".8"/><use href="#L" fill="url(#lb)"/></g>
+<g transform="rotate(201) scale(.96)"><use href="#E" stroke-width="18" opacity=".8"/><use href="#L" fill="url(#lb)"/></g>
+<g transform="rotate(281) scale(.99)"><use href="#E" stroke-width="18" opacity=".8"/><use href="#L" fill="url(#lb)"/></g>
+</g>
+<g id="rosette-centre">
+<circle cx="202" cy="258" r="70" fill="url(#ct)"/>
+</g>
+<g id="pleats" transform="translate(202 258) scale(.95)" stroke="#AD9982" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<use href="#P" transform="rotate(2)"/><use href="#P" transform="rotate(42) scale(.97)"/><use href="#P" transform="rotate(82) scale(-.98 .98)"/><use href="#P" transform="rotate(122)"/><use href="#P" transform="rotate(162) scale(-1 1)"/><use href="#P" transform="rotate(201) scale(.96)"/><use href="#P" transform="rotate(241) scale(-.97 .97)"/><use href="#P" transform="rotate(281) scale(.99)"/><use href="#P" transform="rotate(321) scale(-.99 .99)"/>
+<circle r="10" fill="#B99766" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="488"><stop offset="0" stop-color="#F2CC55"/><stop offset=".25" stop-color="#EDC252"/><stop offset=".39" stop-color="#C9453F"/><stop offset="1" stop-color="#B42F37"/></linearGradient>
+<linearGradient id="net" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="440"><stop offset="0" stop-color="#FFF5C8"/><stop offset=".28" stop-color="#FFF0BC"/><stop offset=".5" stop-color="#F2A995"/><stop offset="1" stop-color="#E08178" stop-opacity="0"/></linearGradient>
+<linearGradient id="side" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#7E2429" stop-opacity=".1"/><stop offset=".55" stop-color="#7E2429" stop-opacity="0"/><stop offset="1" stop-color="#7E2429" stop-opacity=".65"/></linearGradient>
+<linearGradient id="po" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F6F09A"/><stop offset="1" stop-color="#D8CB60"/></linearGradient>
+<radialGradient id="cp" gradientUnits="userSpaceOnUse" cx="180" cy="80" r="310"><stop offset="0" stop-color="#E9D7B5"/><stop offset=".55" stop-color="#D3B78E"/><stop offset="1" stop-color="#B29470"/></radialGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#F6EBD3"/><stop offset="1" stop-color="#F6EBD3" stop-opacity="0"/></radialGradient>
+<clipPath id="sc"><path d="M173 215C175 290 168 350 160 418C152 466 195 488 256 488C317 488 360 466 352 418C344 350 337 290 339 215Z"/></clipPath>
+</defs>
+<g id="stem"><path fill="url(#st)" d="M173 215C175 290 168 350 160 418C152 466 195 488 256 488C317 488 360 466 352 418C344 350 337 290 339 215Z"/></g>
+<g id="stem-red" clip-path="url(#sc)"><path fill="url(#st)" d="M150 324C190 308 222 336 256 320C292 306 322 334 362 314V500H150Z"/></g>
+<g id="stem-net" clip-path="url(#sc)" fill="none" stroke="url(#net)" stroke-width="12" stroke-linecap="round">
+<path d="M120 236L256 428M168 220L306 415M222 220L356 409M276 220L390 381M120 304L200 417M392 236L256 428M344 220L206 415M290 220L156 409M236 220L122 381M392 304L312 417"/>
+</g>
+<g id="stem-shade" clip-path="url(#sc)"><rect x="150" y="215" width="212" height="280" fill="url(#side)"/><path fill="#7E2429" opacity=".55" d="M150 436C190 474 322 474 362 436V500H150Z"/><path fill="#9A6A22" opacity=".35" d="M160 215H352V240C300 260 212 260 160 240Z"/></g>
+<g id="pore-surface"><path fill="url(#po)" d="M52 190C130 170 382 170 462 190C440 222 360 240 256 240C152 240 72 222 52 190Z"/></g>
+<g id="cap"><path fill="url(#cp)" d="M36 176C36 100 132 20 256 20C382 20 478 100 478 176C478 204 458 216 430 213C380 204 320 198 256 198C192 198 132 204 84 213C54 217 36 202 36 176Z"/></g>
+<g id="cap-shade"><path fill="#A48A69" opacity=".75" d="M37 182C70 196 130 176 256 173C382 171 440 190 477 172C480 204 458 216 430 213C380 204 320 198 256 198C192 198 132 204 84 213C56 217 40 204 37 182Z"/></g>
+<g id="cap-highlight"><ellipse cx="172" cy="84" rx="100" ry="50" transform="rotate(-22 172 84)" fill="url(#hl)"/></g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="r" d="M30,-34 C75,-40 108,-49 140,-46 C176,-42 204,-22 229,-10 Q240,0 229,10 C204,22 176,42 140,46 C108,49 75,40 30,34 Z"/>
+<clipPath id="rc"><use href="#r" transform="scale(.97 .84)"/></clipPath>
+<clipPath id="all">
+<use href="#r" transform="translate(256 260) rotate(-100)"/>
+<use href="#r" transform="translate(256 260) rotate(-55) scale(.93 1)"/>
+<use href="#r" transform="translate(256 260) rotate(-10)"/>
+<use href="#r" transform="translate(256 260) rotate(35) scale(.95 1)"/>
+<use href="#r" transform="translate(256 260) rotate(80) scale(.98 1)"/>
+<use href="#r" transform="translate(256 260) rotate(125) scale(.91 1)"/>
+<use href="#r" transform="translate(256 260) rotate(170)"/>
+<use href="#r" transform="translate(256 260) rotate(215) scale(.93 1)"/>
+</clipPath>
+<linearGradient id="light" gradientUnits="userSpaceOnUse" x1="60" y1="50" x2="450" y2="470">
+<stop offset="0" stop-color="#ffd9a8" stop-opacity=".25"/><stop offset=".5" stop-color="#3A2A24" stop-opacity="0"/><stop offset="1" stop-color="#3A2A24" stop-opacity=".35"/>
+</linearGradient>
+<radialGradient id="hollow" gradientUnits="userSpaceOnUse" cx="256" cy="260" r="170">
+<stop offset=".5" stop-color="#3A2A24" stop-opacity=".6"/><stop offset="1" stop-color="#3A2A24" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sac" gradientUnits="userSpaceOnUse" cx="222" cy="200" r="145">
+<stop offset="0" stop-color="#E4DBC9"/><stop offset=".45" stop-color="#BCAD95"/><stop offset=".78" stop-color="#A39480"/><stop offset="1" stop-color="#6F6252"/>
+</radialGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#F1EADB" stop-opacity=".95"/><stop offset="1" stop-color="#CFC4B0" stop-opacity="0"/></radialGradient>
+<g id="c" fill="none" stroke="#E6DCC8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+<path d="M62,2 L105,7 L142,-6 L180,5 L212,-1"/>
+<path d="M105,7 L96,-18 L103,-55 M96,-18 L62,-30"/>
+<path d="M105,7 L122,26 L113,55"/>
+<path d="M142,-6 L137,-27 L150,-55"/>
+<path d="M142,-6 L157,21 L150,55 M157,21 L122,26"/>
+<path d="M180,5 L175,-18 L189,-42 M175,-18 L137,-27"/>
+<path d="M180,5 L193,20 L188,42"/>
+</g>
+</defs>
+<g id="ground-shadow"/>
+<g id="rays-back" transform="translate(0 -6)">
+<g fill="#3A2A24">
+<use href="#r" transform="translate(256 272) rotate(-100)"/>
+<use href="#r" transform="translate(256 272) rotate(-55) scale(.93 1)"/>
+<use href="#r" transform="translate(256 272) rotate(-10)"/>
+<use href="#r" transform="translate(256 272) rotate(170)"/>
+<use href="#r" transform="translate(256 272) rotate(215) scale(.93 1)"/>
+</g>
+<use href="#r" fill="#a46c44" transform="translate(256 260) rotate(-100)"/>
+<use href="#r" fill="#96603c" transform="translate(256 260) rotate(-55) scale(.93 1)"/>
+<use href="#r" fill="#8c5938" transform="translate(256 260) rotate(-10)"/>
+<use href="#r" fill="#9c6641" transform="translate(256 260) rotate(170)"/>
+<use href="#r" fill="#aa7148" transform="translate(256 260) rotate(215) scale(.93 1)"/>
+</g>
+<g id="rays-front" transform="translate(0 -6)">
+<g fill="#3A2A24">
+<use href="#r" transform="translate(256 273) rotate(35) scale(.95 1)"/>
+<use href="#r" transform="translate(256 273) rotate(80) scale(.98 1)"/>
+<use href="#r" transform="translate(256 273) rotate(125) scale(.91 1)"/>
+</g>
+<use href="#r" fill="#8a5737" transform="translate(256 260) rotate(35) scale(.95 1)"/>
+<use href="#r" fill="#966140" transform="translate(256 260) rotate(80) scale(.98 1)"/>
+<use href="#r" fill="#9b6540" transform="translate(256 260) rotate(125) scale(.91 1)"/>
+</g>
+<g id="ray-shading" transform="translate(0 -6)">
+<g clip-path="url(#all)">
+<rect width="512" height="512" fill="url(#light)"/>
+<rect width="512" height="512" fill="url(#hollow)"/>
+</g>
+</g>
+<g id="ray-cracks" transform="translate(0 -6)">
+<g transform="translate(256 260) rotate(-100)"><g clip-path="url(#rc)"><use href="#c"/></g></g>
+<g transform="translate(256 260) rotate(-55) scale(.93 1)"><g clip-path="url(#rc)"><use href="#c" transform="scale(1 -1)"/></g></g>
+<g transform="translate(256 260) rotate(-10)"><g clip-path="url(#rc)"><use href="#c"/></g></g>
+<g transform="translate(256 260) rotate(35) scale(.95 1)"><g clip-path="url(#rc)"><use href="#c" transform="scale(1 -1)"/></g></g>
+<g transform="translate(256 260) rotate(80) scale(.98 1)"><g clip-path="url(#rc)"><use href="#c"/></g></g>
+<g transform="translate(256 260) rotate(125) scale(.91 1)"><g clip-path="url(#rc)"><use href="#c" transform="scale(1 -1)"/></g></g>
+<g transform="translate(256 260) rotate(170)"><g clip-path="url(#rc)"><use href="#c"/></g></g>
+<g transform="translate(256 260) rotate(215) scale(.93 1)"><g clip-path="url(#rc)"><use href="#c" transform="scale(1 -1)"/></g></g>
+</g>
+<g id="sac-contact-shadow" transform="translate(256 242) scale(.96) translate(-256 -240)">
+<ellipse cx="265" cy="262" rx="103" ry="94" fill="#2E221C" opacity=".6"/>
+</g>
+<g id="spore-sac" transform="translate(256 242) scale(.96) translate(-256 -240)">
+<circle cx="256" cy="240" r="96" fill="url(#sac)"/>
+</g>
+<g id="sac-shading" transform="translate(256 242) scale(.96) translate(-256 -240)">
+<path d="M346,207 C368,268 332,336 256,336 C214,336 182,315 168,283 C196,310 240,320 280,306 C328,289 350,250 346,207 Z" fill="#6F6252" opacity=".6"/>
+</g>
+<g id="sac-highlight" transform="translate(256 242) scale(.96) translate(-256 -240)">
+<ellipse cx="213" cy="219" rx="42" ry="34" fill="url(#hl)" transform="rotate(-35 213 219)"/>
+</g>
+<g id="pore" transform="translate(256 242) scale(.96) translate(-256 -240)">
+<ellipse cx="256" cy="181" rx="30" ry="20" fill="#E4DBC9"/>
+<path d="M236,180 L247,176 L249,167 L257,174 L268,169 L267,178 L278,183 L266,186 L267,195 L256,190 L246,195 L247,186 Z" fill="#2E221C" stroke="#2E221C" stroke-width="5" stroke-linejoin="round"/>
+</g>
+</svg>

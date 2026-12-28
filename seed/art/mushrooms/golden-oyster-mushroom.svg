@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="y" gradientUnits="userSpaceOnUse" x1="-80" y1="-165" x2="60" y2="-80"><stop offset="0" stop-color="#FFE03A"/><stop offset=".55" stop-color="#F7C81C"/><stop offset="1" stop-color="#DC9F0E"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="-115" x2="0" y2="10"><stop offset="0" stop-color="#E6D5A0"/><stop offset=".35" stop-color="#FBF3D8"/><stop offset="1" stop-color="#FFFBEE"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6E4B"/><stop offset="1" stop-color="#5A3C28"/></linearGradient>
+<path id="gill" d="M-99,-90C-60,-125 60,-125 99,-90C90,-66 50,-55 32,-32C22,-18 20,-5 21,8Q0,18 -21,8C-20,-5 -22,-18 -32,-32C-50,-55 -90,-66 -99,-90Z"/>
+<path id="top" fill="url(#y)" d="M-101,-88C-108,-118 -72,-152 -34,-154C-18,-155 -10,-143 2,-142C16,-142 24,-157 46,-154C82,-149 108,-118 101,-88C92,-80 82,-92 68,-101C50,-112 34,-106 16,-112C-4,-118 -22,-106 -44,-108C-66,-108 -82,-80 -101,-88Z"/>
+<path id="rim" fill="none" stroke="#FFEC7C" stroke-width="15" stroke-linecap="round" d="M-91,-96C-74,-104 -64,-115 -44,-115C-22,-113 -4,-125 16,-119C34,-113 52,-120 70,-108C80,-102 86,-96 92,-95"/>
+<path id="dip" fill="#D19A12" opacity=".6" d="M-34,-143Q4,-124 44,-144Q24,-134 4,-133Q-14,-133 -34,-143Z"/>
+<path id="lines" fill="none" stroke="#C9B26C" stroke-width="17" stroke-linecap="round" d="M-67,-91C-52,-65 -18,-55 -11,-7M-25,-99C-23,-72 -3,-55 0,-12M22,-99C21,-72 6,-55 9,-30M65,-91C52,-68 24,-56 14,-27"/>
+<g id="cap"><use href="#top"/><use href="#dip"/></g>
+<g id="under"><use href="#gill" fill="url(#g)"/></g>
+</defs>
+<g id="log">
+<rect x="122" y="378" width="270" height="68" rx="28" fill="url(#w)"/>
+<ellipse cx="370" cy="412" rx="22" ry="34" fill="#B98D62"/>
+<ellipse cx="370" cy="412" rx="9" ry="16" fill="#8A6241"/>
+<path d="M148,420Q200,412 232,424M270,432Q305,424 334,430" fill="none" stroke="#4A3020" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="back-caps">
+<g transform="translate(172,224) rotate(-22) scale(.67)"><path d="M-18,0L18,0L60,150L30,160Z" fill="#F1E6C4"/><use href="#under"/><use href="#lines"/><use href="#cap"/><use href="#rim"/></g>
+<g transform="translate(352,226) rotate(21) scale(.66)"><path d="M-18,0L18,0L-30,160L-60,150Z" fill="#F1E6C4"/><use href="#under"/><use href="#lines"/><use href="#cap"/><use href="#rim"/></g>
+<g transform="translate(264,192) rotate(3) scale(.74)"><use href="#under"/><use href="#lines"/><use href="#cap"/><use href="#rim"/></g>
+</g>
+<g id="stems" fill="none" stroke-linecap="round">
+<g stroke="#D9CBA0" stroke-width="38"><path d="M256,402Q262,290 264,188M256,402Q200,330 172,222M256,402Q325,330 352,224M256,402Q180,370 124,298M256,402Q340,370 388,296M256,402Q260,340 258,270M256,402Q150,410 104,366M256,402Q370,404 414,360M256,402Q200,390 180,354M256,402Q310,390 332,350"/></g>
+<g stroke="#FFFBEE" stroke-width="26"><path d="M256,402Q262,290 264,188M256,402Q200,330 172,222M256,402Q325,330 352,224M256,402Q180,370 124,298M256,402Q340,370 388,296M256,402Q260,340 258,270M256,402Q150,410 104,366M256,402Q370,404 414,360M256,402Q200,390 180,354M256,402Q310,390 332,350"/></g>
+</g>
+<g id="middle-gills">
+<g transform="translate(126,298) rotate(-27) scale(.73)"><use href="#under"/><use href="#lines"/></g>
+<g transform="translate(386,296) rotate(27) scale(.74)"><use href="#under"/><use href="#lines"/></g>
+<g transform="translate(258,277) rotate(-4) scale(.73)"><use href="#under"/><use href="#lines"/></g>
+</g>
+<g id="middle-caps">
+<g transform="translate(126,298) rotate(-27) scale(.73)"><use href="#cap"/><use href="#rim"/></g>
+<g transform="translate(386,296) rotate(27) scale(.74)"><use href="#cap"/><use href="#rim"/></g>
+<g transform="translate(258,277) rotate(-4) scale(.73)"><use href="#cap"/><use href="#rim"/></g>
+</g>
+<g id="front-gills">
+<g transform="translate(108,366) rotate(-42) scale(.39)"><use href="#under"/></g>
+<g transform="translate(410,360) rotate(40) scale(.4)"><use href="#under"/></g>
+<g transform="translate(177,364) rotate(-15) scale(.7)"><use href="#under"/></g>
+<g transform="translate(336,359) rotate(14) scale(.72)"><use href="#under"/></g>
+</g>
+<g id="front-caps">
+<g transform="translate(108,366) rotate(-42) scale(.39)"><use href="#cap"/></g>
+<g transform="translate(410,360) rotate(40) scale(.4)"><use href="#cap"/></g>
+<g transform="translate(177,364) rotate(-15) scale(.7)"><use href="#cap"/></g>
+<g transform="translate(336,359) rotate(14) scale(.72)"><use href="#cap"/></g>
+</g>
+<g id="gill-lines">
+<g transform="translate(177,364) rotate(-15) scale(.7)"><use href="#lines"/></g>
+<g transform="translate(336,359) rotate(14) scale(.72)"><use href="#lines"/></g>
+</g>
+<g id="cap-highlights">
+<g transform="translate(108,366) rotate(-42) scale(.39)"><use href="#rim"/></g>
+<g transform="translate(410,360) rotate(40) scale(.4)"><use href="#rim"/></g>
+<g transform="translate(177,364) rotate(-15) scale(.7)"><use href="#rim"/></g>
+<g transform="translate(336,359) rotate(14) scale(.72)"><use href="#rim"/></g>
+</g>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="150" x2="0" y2="410"><stop offset="0" stop-color="#F6E7D0"/><stop offset=".4" stop-color="#F6E0BE"/><stop offset="1" stop-color="#D0904C"/></linearGradient>
+<radialGradient id="cp" gradientUnits="userSpaceOnUse" cx="-30" cy="-75" r="140"><stop offset="0" stop-color="#EBA268"/><stop offset=".55" stop-color="#D6804B"/><stop offset="1" stop-color="#AF6039"/></radialGradient>
+<radialGradient id="ct"><stop offset="0" stop-color="#5A2E1E" stop-opacity=".95"/><stop offset="1" stop-color="#5A2E1E" stop-opacity="0"/></radialGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3D4AE"/><stop offset="1" stop-color="#D3A076"/></linearGradient>
+<linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B58A66"/><stop offset="1" stop-color="#7C563C"/></linearGradient>
+<linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE266"/><stop offset="1" stop-color="#93B440"/></linearGradient>
+<path id="cap" d="M-100,-22C-100,-72 -60,-100 0,-100C60,-100 100,-72 100,-22Q102,0 78,2Q0,18 -78,2Q-102,0 -100,-22Z" fill="url(#cp)"/>
+<path id="rim" d="M-100,-24Q-60,-18 0,-15Q60,-18 100,-24Q102,0 78,2Q0,18 -78,2Q-102,0 -100,-24Z" fill="url(#rm)"/>
+<g id="sc"><ellipse cx="0" cy="-77" rx="48" ry="25" fill="url(#ct)"/>
+<g fill="#4A2316">
+<path d="M-9,-97l11,1-5,11zM10,-89l12,3-8,9zM-22,-85l12,-1-4,12zM-3,-76l12,1-6,11zM22,-73l11,1-5,10zM-28,-70l11,0-5,11zM-13,-61l10,1-5,9zM11,-58l10,0-5,10zM-40,-84l10,1-6,9zM31,-87l10,3-8,8z"/>
+<path d="M-55,-68l10,1-6,9zM47,-70l10,1-4,9zM-33,-48l9,0-4,9zM30,-47l9,0-5,9zM-1,-39l9,0-4,9zM-70,-48l9,1-5,8zM66,-51l9,1-5,8zM-52,-37l8,0-4,8zM52,-34l8,0-4,8zM-83,-33l8,0-4,7zM78,-35l8,0-4,7z"/>
+</g></g>
+<g id="ring"><path d="M-33,-6Q0,-14 33,-6L47,23L34,20L25,36L13,26L1,39L-11,27L-23,37L-33,23L-47,27Z" fill="#F4E5CC"/>
+<path d="M-47,27L-33,23L-23,37L-11,27L1,39L13,26L25,36L34,20L47,23" fill="none" stroke="#7A4324" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/></g>
+</defs>
+
+<g id="wood">
+<path d="M104,420Q150,398 256,405Q370,396 416,416Q440,450 418,482Q330,496 240,490Q150,496 100,480Q82,450 104,420Z" fill="url(#wd)"/>
+<ellipse cx="108" cy="450" rx="23" ry="32" fill="#C69A6D"/><ellipse cx="108" cy="450" rx="10" ry="16" fill="#8A6245"/>
+<path d="M165,467Q230,458 290,470M300,455Q350,450 396,460" fill="none" stroke="#3F2A1D" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="moss">
+<path d="M80,422Q78,392 112,397Q128,371 160,388Q190,372 215,392Q255,376 290,392Q325,372 355,389Q392,368 412,392Q446,386 444,424Q424,447 398,434Q375,458 345,440Q310,464 280,444Q245,463 215,442Q185,461 160,440Q132,455 112,434Q88,442 80,422Z" fill="url(#ms)"/>
+</g>
+
+<g id="back-stems" fill="none" stroke-linecap="round">
+<path d="M165,402Q170,370 215,372Q260,358 305,372Q362,368 374,402Q358,426 265,424Q180,427 165,402Z" fill="#D29655"/>
+<path d="M110,200C112,295 135,355 184,398M393,215C390,300 365,358 314,398" stroke="#AD7745" stroke-width="58"/>
+<path d="M110,200C112,295 135,355 184,398M393,215C390,300 365,358 314,398" stroke="url(#st)" stroke-width="48"/>
+<path d="M256,105C244,200 262,305 254,396" stroke="#AD7745" stroke-width="72"/>
+<path d="M256,105C244,200 262,305 254,396" stroke="url(#st)" stroke-width="62"/>
+</g>
+<g id="back-rings">
+<use href="#ring" transform="translate(111,235) scale(.85)"/>
+<use href="#ring" transform="translate(391,249) scale(.82)"/>
+<use href="#ring" transform="translate(253,143) scale(1)"/>
+</g>
+<g id="back-caps">
+<use href="#cap" transform="translate(108,220) rotate(-10) scale(.82,.8)"/>
+<use href="#cap" transform="translate(392,234) rotate(10) scale(.77,.77)"/>
+<use href="#cap" transform="translate(256,125) scale(.95)"/>
+</g>
+<g id="back-cap-scales">
+<use href="#sc" transform="translate(108,220) rotate(-10) scale(.82,.8)"/>
+<use href="#sc" transform="translate(392,234) rotate(10) scale(.77,.77)"/>
+<use href="#sc" transform="translate(256,125) scale(.95)"/>
+</g>
+
+<g id="front-stems" fill="none" stroke-linecap="round">
+<path d="M185,270C180,330 196,372 220,408" stroke="#A06B3C" stroke-width="52"/>
+<path d="M185,270C180,330 196,372 220,408" stroke="url(#st)" stroke-width="42"/>
+<path d="M443,290C450,358 405,398 342,408" stroke="#A06B3C" stroke-width="43"/>
+<path d="M443,290C450,358 405,398 342,408" stroke="url(#st)" stroke-width="33"/>
+</g>
+<g id="stem-flecks" fill="#7A4324">
+<g transform="translate(0,-16)"><circle cx="131" cy="339" r="6"/><circle cx="146" cy="374" r="6"/><circle cx="160" cy="362" r="5"/><circle cx="163" cy="399" r="6"/>
+<circle cx="244" cy="300" r="6"/><circle cx="266" cy="325" r="6"/><circle cx="246" cy="347" r="6"/><circle cx="267" cy="368" r="6"/><circle cx="245" cy="391" r="6"/><circle cx="265" cy="405" r="5"/>
+<circle cx="372" cy="342" r="6"/><circle cx="350" cy="369" r="6"/><circle cx="348" cy="397" r="6"/><circle cx="327" cy="400" r="5"/>
+<circle cx="180" cy="354" r="5"/><circle cx="197" cy="374" r="6"/><circle cx="196" cy="398" r="5"/><circle cx="215" cy="414" r="6"/>
+<circle cx="440" cy="368" r="5"/><circle cx="421" cy="394" r="5"/><circle cx="394" cy="413" r="5"/><circle cx="371" cy="423" r="4"/></g>
+</g>
+<g id="front-rings">
+<use href="#ring" transform="translate(185,286) scale(.72)"/>
+<use href="#ring" transform="translate(444,303) scale(.57)"/>
+</g>
+<g id="front-caps">
+<use href="#cap" transform="translate(186,278) rotate(-4) scale(.66,.66)"/>
+<use href="#cap" transform="translate(440,294) rotate(12) scale(.49,.52)"/>
+</g>
+<g id="cap-rims">
+<use href="#rim" transform="translate(108,220) rotate(-10) scale(.82,.8)"/>
+<use href="#rim" transform="translate(392,234) rotate(10) scale(.77,.77)"/>
+<use href="#rim" transform="translate(256,125) scale(.95)"/>
+<use href="#rim" transform="translate(186,278) rotate(-4) scale(.66)"/>
+<use href="#rim" transform="translate(440,294) rotate(12) scale(.49,.52)"/>
+</g>
+<g id="front-cap-scales">
+<use href="#sc" transform="translate(186,278) rotate(-4) scale(.66,.66)"/>
+<use href="#sc" transform="translate(440,294) rotate(12) scale(.49,.52)"/>
+</g>
+</svg>

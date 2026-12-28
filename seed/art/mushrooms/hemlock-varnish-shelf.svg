@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D2C2AA"/><stop offset="1" stop-color="#A5917A"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="170" y1="125" x2="130" y2="240"><stop offset="0" stop-color="#8A2A1C"/><stop offset=".55" stop-color="#5E1712"/><stop offset="1" stop-color="#430F0B"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE08A"/><stop offset="1" stop-color="#EDBF4E"/></linearGradient>
+<linearGradient id="or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA634"/><stop offset="1" stop-color="#F07818"/></linearGradient>
+<linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E85428"/><stop offset="1" stop-color="#C9381A"/></linearGradient>
+<radialGradient id="ce" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#B4301A"/><stop offset="1" stop-color="#86190F"/></radialGradient>
+<path id="o" d="M20,0 C0,-30 -40,-50 -40,-95 C-40,-150 10,-194 75,-195 C112,-197 122,-172 150,-172 C188,-172 208,-142 214,-112 C220,-88 248,-76 248,-42 C248,-18 234,-4 242,24 C254,62 236,94 212,110 C194,126 198,156 166,172 C138,188 120,176 94,192 C40,212 -34,170 -40,105 C-45,55 0,30 20,0 Z"/>
+<path id="g" d="M75,-195 C112,-197 122,-172 150,-172 C188,-172 208,-142 214,-112 C220,-88 248,-76 248,-42 C248,-18 234,-4 242,24 C254,62 236,94 212,110 C194,126 198,156 166,172 C138,188 120,176 94,192"/>
+</defs>
+<g id="trunk"><path d="M28,24 Q70,16 112,28 C104,110 118,170 110,250 C104,330 118,410 112,488 Q70,498 24,486 C32,400 20,330 27,250 C34,170 20,100 28,24 Z" fill="url(#bk)"/></g>
+<g id="bark-lines" fill="none" stroke="#6B5D4F" stroke-width="13" stroke-linecap="round">
+<path d="M52,40 C44,75 60,100 50,140"/><path d="M87,100 L88,122"/><path d="M48,185 C62,225 42,260 52,300"/><path d="M87,245 C78,280 94,315 84,350"/><path d="M50,345 C58,385 42,420 52,465"/><path d="M87,390 C93,420 82,445 89,470"/>
+</g>
+<g id="hemlock-sprig">
+<path d="M100,76 C135,68 170,52 214,44" fill="none" stroke="#6E4F35" stroke-width="12" stroke-linecap="round"/>
+<g fill="none" stroke="#2F8A4A" stroke-width="15" stroke-linecap="round"><path d="M123,70 L132,40 M150,61 L162,33 M178,51 L192,28 M129,71 L150,96 M157,61 L179,84 M186,51 L208,70 M213,44 L232,36"/></g>
+</g>
+<g id="stem"><path d="M96,112 C125,128 150,134 185,142 C225,156 262,195 265,240 L225,290 C200,262 160,250 96,252 C114,215 114,150 96,112 Z" fill="url(#st)"/>
+<path d="M126,147 C150,151 172,157 192,168" fill="none" stroke="#FFE9DC" stroke-width="14" stroke-linecap="round" opacity=".8"/></g>
+<g id="cap-margin"><g transform="translate(220 220) scale(1.15) rotate(30)"><use href="#o" fill="url(#cr)"/></g></g>
+<g id="cap-outer-band"><g transform="translate(220 220) scale(1.15) rotate(30)"><use href="#o" transform="translate(20 0) scale(.91) translate(-20 0)" fill="url(#or)"/></g></g>
+<g id="cap-middle-band"><g transform="translate(220 220) scale(1.15) rotate(30)"><use href="#o" transform="translate(20 0) scale(.71) translate(-20 0)" fill="url(#md)"/></g></g>
+<g id="cap-centre"><g transform="translate(220 220) scale(1.15) rotate(30)"><use href="#o" transform="translate(20 0) scale(.45) translate(-20 0)" fill="url(#ce)"/></g></g>
+<g id="growth-grooves"><g transform="translate(220 220) scale(1.15) rotate(30)" fill="none" stroke-linecap="round">
+<use href="#g" transform="translate(20 0) scale(.81) translate(-20 0)" stroke="#C4500F" stroke-width="11"/>
+<use href="#g" transform="translate(20 0) scale(.59) translate(-20 0)" stroke="#8E1F12" stroke-width="14"/>
+</g></g>
+<g id="gloss-highlights" fill="#FFE9DC">
+<path d="M238,205 C250,170 285,160 318,174 C332,181 326,196 311,193 C285,187 264,194 254,212 C247,223 234,218 238,205 Z"/>
+<path d="M352,150 C385,160 415,185 432,215 C440,232 422,240 412,227 C394,202 374,185 348,175 C332,167 337,146 352,150 Z"/>
+<ellipse cx="214" cy="357" rx="30" ry="14" transform="rotate(35 214 357)"/>
+</g>
+</svg>
