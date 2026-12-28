@@ -740,6 +740,13 @@ with the Latin one. Facts come from Wikipedia and never say what is good to eat.
 they depend on drawings: `scripts/reference_photos.py` downloads CC0 and CC BY photos from
 iNaturalist and `draw_events.py --photos` draws with them (about 20% dearer, better shapes).
 
+`flowers.json` (two a day), `dishes.json` (three) and `minerals.json` (one) are made by
+`scripts/daily_sets.py` from `seed/flowers.jsonl`, `seed/dishes.jsonl` and `seed/minerals.jsonl`;
+edit those, not the calendars. Lines without `pick` are spares. The script keeps an entry off a
+date where the library or another calendar already has it, and `PINNED` holds the few that belong to
+a day (haggis on Burns Night). Every fact comes from the linked Wikipedia article. Like Mushrooms
+they are not on the front page yet: that waits for the owner.
+
 ### Set roadmap (agreed 2026-12-16)
 
 Next, in the order we plan to build them:
