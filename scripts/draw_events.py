@@ -25,6 +25,9 @@ Finished steps are skipped, so a run can be stopped and started again.
     uv run --group press python scripts/draw_events.py --calendar animals --emoji 🐦 --limit 20
     uv run --group press python scripts/draw_events.py --flagged   # marked in review_art.py
 
+With --photos DIR the spec and the drawing also get reference photos (DIR/<slug>-1.jpg, -2 ...), for
+species a model knows too little about. Events without photos there are drawn as usual.
+
 --backfill is the everyday one: run it whenever there are credits to spare. It takes events that
 have no drawing yet, half-done ones first, then the days coming up soonest, so what it makes is
 soon seen. A drawing costs roughly $0.30 at API prices.
@@ -68,6 +71,7 @@ PUBLISHED = ROOT / "seed" / "art"
 CHOICES = "choices.json"  # in OUT: what review_art.py was told, {"animals/capybara": {"redo": why}}
 MODELS = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6"}
 SPEC_CAP, DRAW_CAP, CHECK_CAP = "0.30", "1.50", "0.40"  # safety stop per call, in API-price dollars
+SPEC_PHOTOS_CAP = "0.60"  # looking at photos takes a few more turns
 STALLED = 420  # seconds: a call normally takes under 200, so one this slow is hung
 PER_PAGE = 25  # events on one overview picture
 OVERVIEW_MAX = 100  # a larger run gets no overview: it takes minutes, and review_art.py shows all
@@ -207,6 +211,19 @@ Return JSON:
 - passed
 - reason: one sentence
 - fixes: for a failed picture, 1 to 5 concrete changes for whoever draws it again; else empty
+"""
+
+PHOTOS_SPEC = """
+Reference photos of the subject: {files}. Open them all with the Read tool first. Take shape, \
+proportions, colours and marks from what they have in common, and trust them over your memory. \
+They can show young, old or damaged specimens: describe a typical one in its prime. Ignore the \
+surroundings, and don't describe the composition of any one photo.
+"""
+
+PHOTOS_DRAW = """
+Reference photos of the subject: {files}. Open them with the Read tool before you draw, and again \
+to compare with your result. They are for shape, proportions, colours and marks only: make your \
+own picture from the spec, don't trace or copy the composition of any photo.
 """
 
 TEXT = {"type": "string"}
@@ -387,7 +404,16 @@ def path(e: dict, ending: str) -> Path:
     return OUT / e["calendar"] / f"{e['slug']}.{ending}"
 
 
-def make_spec(e: dict, model: str) -> None:
+def add_photos(e: dict, photos: Path | None, folder: str | Path, note: str) -> str:
+    """Copy the event's reference photos into `folder`; returns what to tell Claude about them."""
+    found = sorted(photos.glob(f"{e['slug']}-[0-9].jpg")) if photos else []
+    names = [f"photo-{i}.jpg" for i in range(1, len(found) + 1)]
+    for source, name in zip(found, names, strict=True):
+        shutil.copy(source, Path(folder) / name)
+    return fill(note, files=", ".join(f"./{n}" for n in names)) if names else ""
+
+
+def make_spec(e: dict, model: str, photos: Path | None = None) -> None:
     if path(e, "spec.json").exists():
         return
     prompt = fill(
@@ -398,7 +424,12 @@ def make_spec(e: dict, model: str) -> None:
         emoji=e.get("emoji") or "none",
     )
     with tempfile.TemporaryDirectory(prefix="event-art-") as tmp:
-        answer = claude(prompt, tmp, model, SPEC_CAP, "", "--json-schema", json.dumps(SCHEMA))
+        note = add_photos(e, photos, tmp, PHOTOS_SPEC)
+        tools, allowed = ("Read", ["--allowedTools", "Read"]) if note else ("", [])
+        cap = SPEC_PHOTOS_CAP if note else SPEC_CAP
+        answer = claude(
+            prompt + note, tmp, model, cap, tools, *allowed, "--json-schema", json.dumps(SCHEMA)
+        )
     if not answer.get("structured_output"):
         raise RuntimeError("no spec came back")
     path(e, "spec.json").parent.mkdir(parents=True, exist_ok=True)
@@ -409,7 +440,9 @@ def attempt_svg(e: dict, number: int) -> Path:
     return path(e, f"{number}.svg")
 
 
-def make_drawing(e: dict, spec: dict, model: str, number: int, fixes: list[str]) -> dict:
+def make_drawing(
+    e: dict, spec: dict, model: str, number: int, fixes: list[str], photos: Path | None = None
+) -> dict:
     """Draw attempt `number` and return its record."""
     wanted = {k: v for k, v in spec.items() if k not in ("emoji_fits", "fits_why")}
     feedback = ""
@@ -424,6 +457,7 @@ def make_drawing(e: dict, spec: dict, model: str, number: int, fixes: list[str])
     )
     with tempfile.TemporaryDirectory(prefix="event-art-") as folder:
         tmp = Path(folder)
+        prompt += add_photos(e, photos, tmp, PHOTOS_DRAW)
         script = tmp / "render"
         script.write_text(
             f'#!/bin/sh\nexec "{sys.executable}" "{Path(__file__).resolve()}" --check "{tmp}"\n'
@@ -518,7 +552,7 @@ def make(e: dict, args: argparse.Namespace) -> None:
         print(f"{e['slug']}: {text}", flush=True)
 
     if not path(e, "spec.json").exists():
-        make_spec(e, args.spec_model)
+        make_spec(e, args.spec_model, args.photos)
         say("spec done")
     spec = load(path(e, "spec.json"))["spec"]
     if spec["emoji_fits"]:
@@ -544,7 +578,7 @@ def make(e: dict, args: argparse.Namespace) -> None:
             return finish(e, record, False)
         fixes = record.get("asked", []) + (attempts[-1]["check"]["fixes"] if attempts else [])
         model = models[len(attempts)]
-        attempts.append(make_drawing(e, spec, model, len(attempts) + 1, fixes))
+        attempts.append(make_drawing(e, spec, model, len(attempts) + 1, fixes, args.photos))
         save(path(e, "json"), record)
         say(f"drawn by {model}")
 
@@ -718,6 +752,7 @@ def main() -> int:
     ap.add_argument("--verify", action="store_true", help="have Claude judge and redraw (slow)")
     ap.add_argument("--flagged", action="store_true", help="redo what review_art.py marked")
     ap.add_argument("--redo", action="store_true", help="start the named events over")
+    ap.add_argument("--photos", type=Path, help="folder with reference photos, <slug>-1.jpg ...")
     ap.add_argument("--at-once", type=int, default=6)
     ap.add_argument("--check", type=Path, help=argparse.SUPPRESS)  # the drawing call's ./render
     args = ap.parse_args()

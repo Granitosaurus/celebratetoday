@@ -730,6 +730,12 @@ local day. To add a year, run both scripts and `ct calendar import` the files.
 `fruit-and-vegetables.json` (Fruit and Vegetable of the Day) is hand-curated: one fruit or
 vegetable per day, plants only, dates picked at random (not seasonal), each fact taken from
 and linked to its English Wikipedia article. Keep it one entry per day when editing.
+`mushrooms.json` (Mushroom of the Day) is made by `scripts/mushrooms.py` from `seed/mushrooms.jsonl`:
+366 species with a visible fruit body (no truffles, lichens or moulds), picked from iNaturalist by
+how often they are seen and then by hand. The common name is the title and the description starts
+with the Latin one. Facts come from Wikipedia and never say what is good to eat. All share 🍄, so
+they depend on drawings: `scripts/reference_photos.py` downloads CC0 and CC BY photos from
+iNaturalist and `draw_events.py --photos` draws with them (about 20% dearer, better shapes).
 
 ### Set roadmap (agreed 2026-12-16)
 
