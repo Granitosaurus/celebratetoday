@@ -3073,7 +3073,7 @@ def stats(conn: sqlite3.Connection) -> dict:
 # The front page is laid out from named site calendars, each themed into its own section,
 # rather than from whatever happens to be popular. A calendar that doesn't exist (yet) leaves
 # its section out. Stories come from International Days.
-FRONT_FEATURES = ("animals", "fruit-and-vegetable-of-the-day", "cities", "emoji-of-the-day")
+FRONT_FEATURES = ("animals", "fruit", "cities", "emoji")
 FRONT_SKY = "astronomy"
 FRONT_FEATURE_MAX = 12  # events per "of the day" card, stepped through with arrows
 # Name days: every site calendar whose slug starts with this, one country each, stepped through

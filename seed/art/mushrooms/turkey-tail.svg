@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="f" d="M236 484C180 476 84 420 56 340C32 318 46 278 90 272C88 236 122 208 160 214C178 184 232 174 256 194C280 174 334 184 352 214C390 208 424 236 422 272C466 278 480 318 456 340C428 420 332 476 276 484Q256 492 236 484Z"/>
+<path id="b" d="M256 480C180 450 58 372 34 270C10 252 12 196 40 180C34 134 66 96 106 102C114 62 164 40 194 70C222 46 264 76 224 124C240 220 252 360 256 480Z"/>
+<path id="fa" d="M0 408Q22 334 66 314Q80 254 132 246Q160 204 212 214Q256 188 300 214Q352 204 380 246Q432 254 446 314Q490 334 512 408"/>
+<path id="ba" d="M30 330Q6 240 42 182Q46 100 110 100Q140 46 196 68Q240 56 272 110"/>
+<clipPath id="cf"><use href="#f"/></clipPath>
+<clipPath id="cb"><use href="#b"/></clipPath>
+<clipPath id="cr"><use href="#b"/><use href="#b" transform="matrix(-1 0 0 1 512 0)"/></clipPath>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E9C2"/><stop offset="1" stop-color="#EBD49F"/></linearGradient>
+<linearGradient id="tan" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3BC7C"/><stop offset="1" stop-color="#C39555"/></linearGradient>
+<linearGradient id="rust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BC5C2C"/><stop offset="1" stop-color="#98431F"/></linearGradient>
+<linearGradient id="lblue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBD9EF"/><stop offset="1" stop-color="#9FB2D4"/></linearGradient>
+<linearGradient id="slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#849AC8"/><stop offset="1" stop-color="#627AAC"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#564C68"/><stop offset="1" stop-color="#3B3344"/></linearGradient>
+</defs>
+
+<g id="back-left-fan"><use href="#b" fill="url(#tan)"/></g>
+<g id="back-left-bands"><g clip-path="url(#cb)" fill="none" stroke-linejoin="round">
+<use href="#ba" transform="translate(256 480) scale(.795) translate(-256 -480)" stroke="url(#rust)" stroke-width="42"/>
+<use href="#ba" transform="translate(256 480) scale(.695) translate(-256 -480)" stroke="url(#lblue)" stroke-width="58"/>
+<use href="#ba" transform="translate(256 480) scale(.605) translate(-256 -480)" stroke="url(#rust)" stroke-width="42"/>
+<use href="#ba" transform="translate(256 480) scale(.50) translate(-256 -480)" stroke="url(#slate)" stroke-width="112"/>
+</g></g>
+<g id="back-left-rim"><path fill="url(#rim)" d="M256 480C180 450 58 372 34 270C10 252 12 196 40 180C34 134 66 96 106 102C114 62 164 40 194 70C222 46 264 76 224 124L228 154C262 112 228 86 200 104C174 78 132 94 126 134C94 126 64 154 66 196C40 210 36 250 58 278C82 366 184 444 256 480Z"/></g>
+
+<g id="back-right-fan" transform="matrix(-1 0 0 1 512 0)"><use href="#b" fill="url(#tan)"/></g>
+<g id="back-right-bands" transform="matrix(-1 0 0 1 512 0)"><g clip-path="url(#cb)" fill="none" stroke-linejoin="round">
+<use href="#ba" transform="translate(256 480) scale(.795) translate(-256 -480)" stroke="url(#rust)" stroke-width="42"/>
+<use href="#ba" transform="translate(256 480) scale(.695) translate(-256 -480)" stroke="url(#lblue)" stroke-width="58"/>
+<use href="#ba" transform="translate(256 480) scale(.605) translate(-256 -480)" stroke="url(#rust)" stroke-width="42"/>
+<use href="#ba" transform="translate(256 480) scale(.50) translate(-256 -480)" stroke="url(#slate)" stroke-width="112"/>
+</g></g>
+<g id="back-right-rim" transform="matrix(-1 0 0 1 512 0)"><path fill="url(#rim)" d="M256 480C180 450 58 372 34 270C10 252 12 196 40 180C34 134 66 96 106 102C114 62 164 40 194 70C222 46 264 76 224 124L228 154C262 112 228 86 200 104C174 78 132 94 126 134C94 126 64 154 66 196C40 210 36 250 58 278C82 366 184 444 256 480Z"/></g>
+
+<g id="front-shadow" clip-path="url(#cr)"><g transform="translate(256 480) scale(.9) translate(-256 -486)"><use href="#f" transform="translate(0 -18)" fill="#3A2630" opacity=".45"/></g></g>
+<g id="front-fan" transform="translate(256 480) scale(.9) translate(-256 -486)"><use href="#f" fill="url(#tan)"/></g>
+<g id="front-tan-band" transform="translate(256 480) scale(.9) translate(-256 -486)"><g clip-path="url(#cf)" fill="none">
+<use href="#fa" transform="translate(256 486) scale(.875) translate(-256 -486)" stroke="url(#tan)" stroke-width="46"/>
+</g></g>
+<g id="front-rust-bands" transform="translate(256 480) scale(.9) translate(-256 -486)"><g clip-path="url(#cf)" fill="none" stroke-linejoin="round">
+<use href="#fa" transform="translate(256 486) scale(.75) translate(-256 -486)" stroke="url(#rust)" stroke-width="38"/>
+<use href="#fa" transform="translate(256 486) scale(.525) translate(-256 -486)" stroke="url(#rust)" stroke-width="46"/>
+</g></g>
+<g id="front-blue-bands" transform="translate(256 480) scale(.9) translate(-256 -486)"><g clip-path="url(#cf)" fill="none" stroke-linejoin="round">
+<use href="#fa" transform="translate(256 486) scale(.635) translate(-256 -486)" stroke="url(#lblue)" stroke-width="56"/>
+<use href="#fa" transform="translate(256 486) scale(.41) translate(-256 -486)" stroke="url(#slate)" stroke-width="100"/>
+</g></g>
+<g id="front-dark-bands" transform="translate(256 480) scale(.9) translate(-256 -486)"><g clip-path="url(#cf)">
+<path transform="translate(256 486) scale(.34) translate(-256 -486)" fill="url(#dark)" d="M0 408Q22 334 66 314Q80 254 132 246Q160 204 212 214Q256 188 300 214Q352 204 380 246Q432 254 446 314Q490 334 512 408L256 540Z"/>
+</g></g>
+<g id="front-rim" transform="translate(256 480) scale(.9) translate(-256 -486)"><path fill="url(#rim)" d="M236 484C180 476 84 420 56 340C32 318 46 278 90 272C88 236 122 208 160 214C178 184 232 174 256 194C280 174 334 184 352 214C390 208 424 236 422 272C466 278 480 318 456 340C428 420 332 476 276 484Q256 492 236 484ZM256 481C330 470 404 416 430 340C450 322 440 298 404 296C402 264 376 238 338 240C322 214 276 204 256 220C236 204 190 214 174 240C136 238 110 264 108 296C72 298 62 322 82 340C108 416 182 470 256 481Z"/></g>
+</svg>

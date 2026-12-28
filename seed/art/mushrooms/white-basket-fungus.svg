@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="w" gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="450" y2="430">
+    <stop offset="0" stop-color="#FFFFFC"/><stop offset=".55" stop-color="#F4F3EC"/><stop offset="1" stop-color="#D8DBD5"/>
+  </linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F0E0BA"/><stop offset=".5" stop-color="#D9C6A0"/><stop offset="1" stop-color="#A88D63"/>
+  </linearGradient>
+  <radialGradient id="in" cx=".55" cy=".7" r=".7">
+    <stop offset="0" stop-color="#F6DCA4"/><stop offset="1" stop-color="#C99C58"/>
+  </radialGradient>
+  <g id="f">
+    <path d="M290 140L378 204"/><path d="M378 204L344 306"/><path d="M344 306L236 306"/><path d="M236 306L202 204"/><path d="M202 204L290 140"/>
+    <path d="M290 140L292 72"/><path d="M378 204L461 188"/><path d="M344 306L397 376"/><path d="M236 306L187 376"/><path d="M202 204L123 188"/>
+    <path d="M292 72C370 72 443 119 461 188"/><path d="M461 188C481 260 455 338 397 376"/><path d="M397 376C337 421 247 421 187 376"/><path d="M187 376C129 338 103 260 123 188"/><path d="M123 188C141 119 214 72 292 72"/>
+  </g>
+  <g id="b">
+    <path d="M298 354L209 281"/><path d="M209 281L239 167"/><path d="M239 167L357 161"/><path d="M357 161L395 276"/><path d="M395 276L298 354"/>
+    <path d="M298 354L292 405"/><path d="M209 281L129 301"/><path d="M239 167L193 98"/><path d="M357 161L396 100"/><path d="M395 276L457 298"/>
+  </g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="arms-back" fill="none" stroke-linecap="round">
+  <use href="#b" stroke="#A39B84" stroke-width="30"/>
+  <use href="#b" stroke="#A39B84" stroke-width="41" stroke-dasharray="0 25"/>
+  <use href="#b" stroke="#CFC8B4" stroke-width="23"/>
+  <use href="#b" stroke="#CFC8B4" stroke-width="33" stroke-dasharray="0 25"/>
+</g>
+<g id="slime-back" fill="none" stroke="#8A6A2F" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M218 276L243 180"/>
+  <path d="M250 173L345 168"/>
+  <path d="M356 179L384 265"/>
+  <path d="M222 281L294 341L370 284"/>
+  <path d="M143 291L199 277M405 272L448 289" stroke-width="14"/>
+</g>
+<g id="egg-inside">
+  <path d="M28 397C45 361 82 355 112 363C148 351 188 370 198 400C180 438 55 442 28 397Z" fill="url(#in)"/>
+  <ellipse cx="112" cy="404" rx="36" ry="17" fill="#B88B45"/>
+  <ellipse cx="103" cy="398" rx="16" ry="7" fill="#FBE8BC"/>
+</g>
+<g id="egg-shell">
+  <path d="M26 394L53 413L68 395L91 427L114 408L136 432L157 404L177 416L199 397C208 450 170 489 112 489C55 489 17 450 26 394Z" fill="url(#sh)"/>
+  <path d="M26 394C24 376 37 360 54 355L63 374L46 381L53 397Z" fill="url(#sh)"/>
+  <path d="M112 489L103 462L117 448L108 430L114 408L122 431L130 449L116 463L124 489Z" fill="#80663F"/>
+</g>
+<g id="egg-crack-edge" fill="none" stroke="#FFF0CC" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M28 395L53 413L68 395L91 427L114 408L136 432L157 404L177 416L197 399"/>
+</g>
+<g id="arms-front" fill="none" stroke-linecap="round">
+  <use href="#f" stroke="#969D99" stroke-width="42"/>
+  <use href="#f" stroke="#969D99" stroke-width="54" stroke-dasharray="0 27"/>
+  <use href="#f" stroke="url(#w)" stroke-width="33"/>
+  <use href="#f" stroke="url(#w)" stroke-width="45" stroke-dasharray="0 27"/>
+</g>
+<g id="slime-front" fill="none" stroke="#8A6A2F" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M245 290Q290 281 335 290"/>
+  <path d="M219 208Q222 232 234 265"/>
+  <path d="M143 210L189 220"/>
+  <path d="M360 318L389 355"/>
+  <path d="M208 362Q290 411 372 364" stroke-width="12"/>
+  <path d="M436 207Q449 244 440 290" stroke-width="12"/>
+</g>
+<g id="arm-crinkles" fill="none">
+  <use href="#f" stroke="#B9BEB9" stroke-width="26" stroke-dasharray="7 20" stroke-dashoffset="-10" opacity=".75"/>
+</g>
+<g id="arm-highlights" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round">
+  <path d="M135 165Q165 100 240 75" stroke-dasharray="1 27"/>
+  <path d="M210 198L284 143" stroke-dasharray="1 27"/>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="190" x2="0" y2="490"><stop offset="0" stop-color="#FBEFCB"/><stop offset=".45" stop-color="#F2DDAC"/><stop offset=".74" stop-color="#D29C64"/><stop offset="1" stop-color="#A45F38"/></linearGradient>
+<linearGradient id="capfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CC5E34"/><stop offset=".55" stop-color="#DF814B"/><stop offset=".8" stop-color="#F0C893"/><stop offset="1" stop-color="#DFAC74"/></linearGradient>
+<radialGradient id="red" cx=".42" cy=".38" r=".68"><stop offset="0" stop-color="#BC4726"/><stop offset=".55" stop-color="#BA4B2B"/><stop offset=".8" stop-color="#C75E36"/><stop offset="1" stop-color="#DA7C48" stop-opacity="0"/></radialGradient>
+<linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A2977F"/><stop offset=".5" stop-color="#C6BC9E"/><stop offset="1" stop-color="#DDD3B5"/></linearGradient>
+<path id="cap" d="M-120,0C-120,-70 -72,-120 0,-120C72,-120 120,-70 120,0C120,12 108,16 98,11Q0,-30 -98,11C-108,16 -120,12 -120,0Z"/>
+<path id="band" d="M-119,-14C-70,-58 70,-58 119,-14Q120,-7 120,0C120,12 108,16 98,11Q0,-30 -98,11C-108,16 -120,12 -120,0Q-120,-7 -119,-14Z"/>
+<path id="red-c" d="M-114,-31C-108,-82 -66,-119 0,-119C66,-119 108,-82 114,-31C62,-68 -62,-68 -114,-31Z"/>
+<path id="gill" d="M-106,6Q0,-40 106,6C90,32 52,44 0,44C-52,44 -90,32 -106,6Z"/>
+<path id="gsh" d="M-34,-13Q0,-20 34,-13Q22,6 0,6Q-22,6 -34,-13Z"/>
+<g id="hl"><ellipse cx="-50" cy="-84" rx="32" ry="16" transform="rotate(-32 -50 -84)" fill="#EE9A6C" opacity=".65"/><ellipse cx="-57" cy="-89" rx="14" ry="8" transform="rotate(-32 -57 -89)" fill="#FBD0A8" opacity=".8"/></g>
+</defs>
+<g id="stem-left"><path fill="url(#st)" d="M96,282C124,280 133,295 140,330C156,402 205,440 262,455L250,492C185,482 128,420 108,345C103,320 99,312 86,305Z"/></g>
+<g id="stem-right"><path fill="url(#st)" d="M395,308C420,305 422,320 414,355C397,432 335,487 266,492L252,458C310,448 362,408 377,350C382,328 382,318 377,310Z"/></g>
+<g id="stem-center"><path fill="url(#st)" d="M232,190L282,190C278,250 274,300 280,355C288,410 292,455 280,478Q258,496 234,480C222,458 226,420 232,362C240,300 238,250 232,190Z"/><path fill="#A8683F" opacity=".3" d="M282,190C278,250 274,300 280,355C288,410 292,455 280,478L266,487C277,450 268,400 262,355C257,300 261,250 262,190Z"/></g>
+<g id="stem-base-shading"><path fill="#8C4A29" opacity=".75" d="M212,465Q256,450 302,465Q286,494 257,494Q228,494 212,465Z"/></g>
+<g id="gills-left" transform="translate(114 288) rotate(-17) scale(.72)"><use xlink:href="#gill" fill="url(#gi)"/><use xlink:href="#gsh" fill="#8E8370" opacity=".6"/></g>
+<g id="gills-right" transform="translate(399 312) rotate(17) scale(.69)"><use xlink:href="#gill" fill="url(#gi)"/><use xlink:href="#gsh" fill="#8E8370" opacity=".6"/></g>
+<g id="gills-center" transform="translate(258 166) scale(1.04)"><use xlink:href="#gill" fill="url(#gi)"/><use xlink:href="#gsh" fill="#8E8370" opacity=".6"/></g>
+<g id="cap-left"><use xlink:href="#cap" fill="url(#capfill)" transform="translate(114 288) rotate(-17) scale(.72)"/></g>
+<g id="cap-right"><use xlink:href="#cap" fill="url(#capfill)" transform="translate(399 312) rotate(17) scale(.69)"/></g>
+<g id="cap-center"><use xlink:href="#cap" fill="url(#capfill)" transform="translate(258 166) scale(1.04)"/></g>
+<g id="cap-rims"><use xlink:href="#band" fill="#F5D7A8" transform="translate(114 288) rotate(-17) scale(.72)"/><use xlink:href="#band" fill="#F5D7A8" transform="translate(399 312) rotate(17) scale(.69)"/><use xlink:href="#band" fill="#F5D7A8" transform="translate(258 166) scale(1.04)"/></g>
+<g id="cap-red-centers"><use xlink:href="#red-c" fill="url(#red)" transform="translate(114 288) rotate(-17) scale(.72)"/><use xlink:href="#red-c" fill="url(#red)" transform="translate(399 312) rotate(17) scale(.69)"/><use xlink:href="#red-c" fill="url(#red)" transform="translate(258 166) scale(1.04)"/></g>
+<g id="cap-highlights"><use xlink:href="#hl" transform="translate(114 288) rotate(-17) scale(.72)"/><use xlink:href="#hl" transform="translate(399 312) rotate(17) scale(.69)"/><use xlink:href="#hl" transform="translate(258 166) scale(1.04)"/></g>
+</svg>

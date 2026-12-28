@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="behind"><path clip-rule="evenodd" d="M0 0H512V512H0ZM298 200C303 280 290 370 293 454C294 474 345 474 345 454C338 370 347 280 342 200C336 188 304 188 298 200Z"/></clipPath>
+<radialGradient id="cap" gradientUnits="userSpaceOnUse" cx="322" cy="86" r="180" gradientTransform="translate(322 86) scale(1 .66) translate(-322 -86)">
+<stop offset="0" stop-color="#B5622B"/><stop offset=".3" stop-color="#CF7C38"/><stop offset=".65" stop-color="#E99A4E"/><stop offset="1" stop-color="#F7B466"/></radialGradient>
+<radialGradient id="scap" gradientUnits="userSpaceOnUse" cx="108" cy="238" r="92">
+<stop offset="0" stop-color="#B5622B"/><stop offset=".4" stop-color="#DC8B44"/><stop offset="1" stop-color="#F7B466"/></radialGradient>
+<linearGradient id="stem" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#FFE09A"/><stop offset=".45" stop-color="#F5C566"/><stop offset="1" stop-color="#DCA248"/></linearGradient>
+<linearGradient id="gill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F1DCB4"/><stop offset=".6" stop-color="#FBF0D9"/><stop offset="1" stop-color="#F5E2BC"/></linearGradient>
+<radialGradient id="mid"><stop offset="0" stop-color="#A95522" stop-opacity=".6"/><stop offset="1" stop-color="#B5622B" stop-opacity="0"/></radialGradient>
+<radialGradient id="hi"><stop offset="0" stop-color="#FAD9AC" stop-opacity=".95"/><stop offset="1" stop-color="#EBB57A" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="small-stem"><path d="M93 298C96 350 88 405 89 456C89 469 119 469 118 456C114 405 123 350 119 298Z" fill="url(#stem)"/></g>
+<g id="small-gills"><path d="M30 292C50 330 160 330 182 288C140 280 70 282 30 292Z" fill="url(#gill)" stroke="#C79A61" stroke-width="5"/>
+<path d="M97 303L48 307L54 316ZM99 305L74 320L86 323ZM113 305L130 322L142 318ZM115 303L160 303L156 313Z" fill="#C79A61"/></g>
+<g id="small-cap"><path d="M25 294C27 253 62 219 106 218C150 218 184 249 187 290C170 306 150 297 130 304C108 311 92 298 70 303C50 308 33 305 25 294Z" fill="url(#scap)"/></g>
+<g id="small-cap-rim"><path d="M25 294C33 305 50 308 70 303C92 298 108 311 130 304C150 297 170 306 187 290C186 281 183 276 182 274C171 291 148 284 127 291C107 297 90 285 68 290C50 294 35 293 27 281Z" fill="#F3D6A4"/></g>
+<g id="small-cap-highlight"><ellipse cx="72" cy="248" rx="34" ry="19" transform="rotate(-32 72 248)" fill="url(#hi)"/></g>
+<g id="large-stem"><path d="M298 200C303 280 290 370 293 454C294 474 345 474 345 454C338 370 347 280 342 200C336 188 304 188 298 200Z" fill="url(#stem)"/></g>
+<g id="large-stem-shade"><path d="M298 200C304 188 336 188 342 200L342 226C328 214 312 214 299 224Z" fill="#B87A32" opacity=".4"/></g>
+<g id="large-gills" clip-path="url(#behind)"><path d="M154 162C172 205 235 244 320 244C405 244 472 200 487 154C400 140 240 140 154 162Z" fill="url(#gill)"/></g>
+<g id="large-gill-lines" clip-path="url(#behind)"><path d="M301 179L161 170L161 180ZM303 182L175 188L176 198ZM305 183L193 204L195 213ZM307 185L214 216L217 226ZM310 186L235 226L240 235ZM313 187L259 234L266 241ZM316 187L286 240L295 245ZM324 187L345 244L354 240ZM327 187L374 241L381 233ZM330 186L401 233L406 225ZM333 185L425 223L428 214ZM335 183L447 209L449 200ZM338 181L466 192L467 182ZM339 179L481 173L481 163Z" fill="#D0A668"/>
+<path d="M154 162C172 205 235 244 320 244C405 244 472 200 487 154" fill="none" stroke="#D2A86C" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="large-cap"><path d="M150 158C158 108 226 61 290 60C308 60 314 66 326 66C340 66 346 60 364 61C432 66 486 104 490 150C470 176 446 158 414 169C382 181 356 190 318 180C282 170 258 188 222 184C190 181 164 176 150 158Z" fill="url(#cap)"/></g>
+<g id="large-cap-rim"><path d="M490 150C470 176 446 158 414 169C382 181 356 190 318 180C282 170 258 188 222 184C190 181 164 176 150 158C150 150 152 142 155 138C166 157 192 162 223 166C258 170 282 152 319 162C355 172 379 163 409 151C440 140 466 158 487 133C489 139 490 145 490 150Z" fill="#F5D9A6"/></g>
+<g id="large-cap-centre"><ellipse cx="322" cy="94" rx="105" ry="42" fill="url(#mid)"/></g>
+<g id="large-cap-highlight"><ellipse cx="224" cy="96" rx="56" ry="23" transform="rotate(-30 224 96)" fill="url(#hi)"/></g>
+</svg>

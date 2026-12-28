@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="c" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#FDF8EC"/><stop offset=".45" stop-color="#F5EBD7"/><stop offset=".8" stop-color="#E5CFAB"/><stop offset="1" stop-color="#CDB18A"/></radialGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#FAF5E9"/><stop offset=".45" stop-color="#F4ECDA"/><stop offset="1" stop-color="#D8C8AA"/></linearGradient>
+<linearGradient id="p" x1="0" x2="1"><stop offset="0" stop-color="#D2C6A6"/><stop offset="1" stop-color="#B0A07E"/></linearGradient>
+<path id="star" d="M21 0L8 3L13 13L3 8L-4 19L-5 7L-18 9L-9 0L-18 -9L-5 -7L-4 -19L3 -8L13 -13L8 -3Z" stroke-width="5" stroke-linejoin="round"/>
+<path id="k" d="M-9 1L-4 -6L3 -4L9 -2L5 5L-3 4Z" stroke="#AA8C6B" stroke-width="3" stroke-linejoin="round"/>
+</defs>
+<g id="moss-back" fill="#619A38" stroke="#619A38">
+<use href="#star" transform="translate(172 462) scale(1.1)"/>
+<use href="#star" transform="translate(205 444) rotate(20) scale(1.2)"/>
+<use href="#star" transform="translate(238 455) rotate(5) scale(1.15)"/>
+<use href="#star" transform="translate(280 451) rotate(33) scale(1.2)"/>
+<use href="#star" transform="translate(311 440) rotate(12) scale(1.2)"/>
+<use href="#star" transform="translate(342 461) rotate(40) scale(1.1)"/>
+</g>
+<g id="stem">
+<path d="M232 150C233 250 228 350 220 440C216 484 236 488 256 488C276 488 296 484 292 440C284 350 279 250 280 150Z" fill="url(#s)"/>
+</g>
+<g id="stem-shade">
+<path d="M232 166Q256 182 280 166L280 188Q256 199 232 188Z" fill="#B7A27E" opacity=".55"/>
+<path d="M266 178C266 270 270 350 276 440C279 468 272 482 264 487C283 486 295 476 292 440C284 350 279 260 280 176Z" fill="#C4AF8E" opacity=".55"/>
+</g>
+<g id="stem-scales" fill="#AA8C6B">
+<use href="#k" transform="translate(245 194) scale(.7)"/>
+<use href="#k" transform="translate(268 208) scale(.8)"/>
+<use href="#k" transform="translate(244 221) rotate(12) scale(.8)"/>
+<use href="#k" transform="translate(261 241) rotate(-10) scale(.85)"/>
+<use href="#k" transform="translate(240 256) scale(.8)"/>
+<use href="#k" transform="translate(273 265) rotate(15) scale(.8)"/>
+<use href="#k" transform="translate(253 279) rotate(-8)"/>
+<use href="#k" transform="translate(239 300) rotate(10) scale(.9)"/>
+<use href="#k" transform="translate(269 303) scale(.95)"/>
+<use href="#k" transform="translate(252 325) rotate(14)"/>
+<use href="#k" transform="translate(274 340) rotate(-12)"/>
+<use href="#k" transform="translate(235 344)"/>
+<use href="#k" transform="translate(259 363) rotate(8) scale(1.1)"/>
+<use href="#k" transform="translate(236 383) rotate(-10) scale(1.1)"/>
+<use href="#k" transform="translate(275 385) rotate(12) scale(1.05)"/>
+<use href="#k" transform="translate(253 404) scale(1.2)"/>
+<use href="#k" transform="translate(232 421) rotate(10) scale(1.1)"/>
+<use href="#k" transform="translate(276 423) rotate(-8) scale(1.2)"/>
+<use href="#k" transform="translate(253 441) rotate(14) scale(1.2)"/>
+<use href="#k" transform="translate(233 456) scale(1.1)"/>
+<use href="#k" transform="translate(276 456) rotate(-12) scale(1.1)"/>
+</g>
+<g id="pore-surface">
+<path d="M136 132C140 157 190 175 256 175C322 175 372 157 376 132C340 142 300 146 256 146C212 146 172 142 136 132Z" fill="url(#p)"/>
+</g>
+<g id="pore-dots" fill="#917E5E">
+<circle cx="164" cy="150" r="3"/><circle cx="180" cy="154" r="3.2"/><circle cx="196" cy="155" r="3.4"/><circle cx="212" cy="156" r="3.5"/><circle cx="228" cy="156" r="3.5"/><circle cx="244" cy="156" r="3.5"/><circle cx="260" cy="156" r="3.5"/><circle cx="276" cy="156" r="3.5"/><circle cx="292" cy="156" r="3.5"/><circle cx="308" cy="155" r="3.4"/><circle cx="324" cy="154" r="3.3"/><circle cx="340" cy="151" r="3.2"/>
+<circle cx="188" cy="164" r="3"/><circle cx="204" cy="166" r="3.2"/><circle cx="220" cy="167" r="3.2"/><circle cx="236" cy="167" r="3.2"/><circle cx="252" cy="167" r="3.2"/><circle cx="268" cy="167" r="3.2"/><circle cx="284" cy="167" r="3.2"/><circle cx="300" cy="166" r="3.2"/><circle cx="316" cy="165" r="3"/>
+</g>
+<g id="cap">
+<path d="M134 128C134 70 184 22 256 22C328 22 378 70 378 128C378 140 372 145 362 144C330 149 296 151 256 151C216 151 182 149 150 144C140 145 134 140 134 128Z" fill="url(#c)"/>
+</g>
+<g id="cap-shade">
+<path d="M378 128C378 140 372 145 362 144C330 149 296 151 256 151C216 151 182 149 150 144C140 145 134 140 134 128C160 138 210 137 256 137C310 137 357 127 366 80C374 95 378 110 378 128Z" fill="#C4A57D" opacity=".65"/>
+</g>
+<g id="cap-highlight">
+<ellipse cx="205" cy="62" rx="38" ry="19" transform="rotate(-27 205 62)" fill="#FFFBF2" opacity=".75"/>
+</g>
+<g id="moss-front">
+<g fill="#619A38" stroke="#619A38">
+<use href="#star" transform="translate(164 473) rotate(10) scale(.85)"/>
+<use href="#star" transform="translate(349 473) rotate(30) scale(.85)"/>
+</g>
+<g fill="#93CD52" stroke="#93CD52">
+<use href="#star" transform="translate(190 465) rotate(25) scale(1.1)"/>
+<use href="#star" transform="translate(224 471) rotate(3) scale(1.05)"/>
+<use href="#star" transform="translate(294 470) rotate(18) scale(1.1)"/>
+<use href="#star" transform="translate(327 464) rotate(40) scale(1.05)"/>
+</g>
+<use href="#star" transform="translate(259 475) rotate(12)" fill="#77B443" stroke="#77B443"/>
+<g fill="#C6E589" stroke="#C6E589">
+<use href="#star" transform="translate(188 462) rotate(50) scale(.45)"/>
+<use href="#star" transform="translate(222 468) rotate(28) scale(.45)"/>
+<use href="#star" transform="translate(257 472) rotate(40) scale(.42)"/>
+<use href="#star" transform="translate(292 467) rotate(45) scale(.45)"/>
+<use href="#star" transform="translate(325 461) rotate(65) scale(.45)"/>
+</g>
+</g>
+</svg>

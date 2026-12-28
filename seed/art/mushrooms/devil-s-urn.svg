@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2B7A4"/><stop offset="1" stop-color="#80745F"/></linearGradient>
+<linearGradient id="out" gradientUnits="userSpaceOnUse" x1="60" y1="130" x2="270" y2="340"><stop offset="0" stop-color="#6A5246"/><stop offset=".45" stop-color="#3B302C"/><stop offset="1" stop-color="#2B2829"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5438"/><stop offset=".6" stop-color="#B57650"/><stop offset="1" stop-color="#CC9069"/></linearGradient>
+<radialGradient id="young" cx=".32" cy=".32" r=".75"><stop offset="0" stop-color="#B08371"/><stop offset=".55" stop-color="#85604F"/><stop offset="1" stop-color="#4D372F"/></radialGradient>
+<linearGradient id="ys" gradientUnits="userSpaceOnUse" x1="0" y1="365" x2="0" y2="420"><stop offset="0" stop-color="#4D372F"/><stop offset="1" stop-color="#2B2829"/></linearGradient>
+</defs>
+<g id="dead-wood">
+<path d="M70 444C150 434 230 456 310 446C370 438 420 436 472 440C494 446 496 482 474 488C400 494 330 486 250 492C180 496 120 488 70 492C46 488 46 448 70 444Z" fill="url(#wood)"/>
+<ellipse cx="70" cy="468" rx="19" ry="24" fill="#D6C7A9"/>
+<ellipse cx="70" cy="468" rx="8" ry="11" fill="#9A8566"/>
+<path d="M245 472Q300 464 345 471Q300 478 245 472ZM420 462Q445 456 466 462Q445 469 420 462Z" fill="#6C604E"/>
+</g>
+<g id="young-stalk"><path d="M376 364C385 395 374 430 361 458Q386 473 418 460C413 425 420 390 440 364Z" fill="url(#ys)"/></g>
+<g id="young-cup">
+<path d="M405 228C455 228 487 262 486 305C485 348 450 383 406 383C360 383 324 350 324 306C324 262 357 228 405 228Z" fill="url(#young)"/>
+<g fill="#C9A28E" opacity=".55"><circle cx="345" cy="300" r="4"/><circle cx="366" cy="340" r="3"/><circle cx="398" cy="322" r="3.5"/><circle cx="437" cy="353" r="3"/><circle cx="459" cy="304" r="3"/></g>
+</g>
+<g id="young-opening" transform="translate(40.5 26.2) scale(.9)"><path d="M405 222L452 242L454 281L406 302L358 283L357 243Z" fill="#141011" stroke="#2A1D19" stroke-width="5" stroke-linejoin="round"/></g>
+<g id="young-flaps" fill="#CDA895" transform="translate(40.5 26.2) scale(.9)">
+<path d="M405 222Q434 224 452 242Q432 244 418 252Q413 236 405 222Z" fill="#B89280"/>
+<path d="M452 242Q464 262 454 281Q443 268 427 263Q443 255 452 242Z" fill="#AD8674"/>
+<path d="M454 281Q436 299 406 302Q414 289 415 275Q434 283 454 281Z"/>
+<path d="M406 302Q376 301 358 283Q377 282 394 275Q396 290 406 302Z" fill="#DBBBA8"/>
+<path d="M358 283Q346 263 357 243Q367 258 383 263Q368 270 358 283Z" fill="#DBBBA8"/>
+<path d="M357 243Q375 224 405 222Q395 236 395 251Q377 242 357 243Z"/>
+</g>
+<g id="main-stalk"><path d="M135 330C140 380 137 420 127 456Q175 478 229 456C216 420 212 380 217 330Z" fill="#2B2829"/><path d="M148 360C151 395 149 425 143 451L157 453C162 420 161 390 160 364Z" fill="#514742"/></g>
+<g id="main-cup-outside">
+<path d="M39 100C36 180 52 250 98 292C128 318 137 338 137 370Q176 380 215 370C215 338 224 318 252 292C298 250 314 180 311 100C311 125 250 146 175 146C100 146 39 125 39 100Z" fill="url(#out)"/>
+<path d="M60 152C62 205 80 250 112 280C98 240 92 200 94 163Q76 160 60 152Z" fill="#806456" opacity=".75"/>
+<g fill="#8A7164" opacity=".6"><circle cx="124" cy="185" r="4.5"/><circle cx="111" cy="232" r="3.5"/><circle cx="158" cy="267" r="4"/><circle cx="215" cy="199" r="3"/><circle cx="262" cy="232" r="4"/><circle cx="195" cy="306" r="3"/><circle cx="278" cy="171" r="3"/></g>
+</g>
+<g id="main-cup-inside"><ellipse cx="175" cy="100" rx="131" ry="42" fill="url(#in)"/></g>
+<g id="main-inside-shadow"><path d="M54 101C54 78 108 66 175 66C233 66 281 75 293 92C262 82 220 82 178 86C116 92 96 112 98 126C72 120 54 111 54 101Z" fill="#4A2D22" opacity=".9"/></g>
+<g id="main-inside-highlight"><path d="M284 87C270 104 236 111 192 110C230 103 260 96 284 87Z" fill="#EDBE98"/></g>
+<g id="main-rim">
+<path fill="#1E1A1A" stroke="#1E1A1A" stroke-width="3" stroke-linejoin="round" d="M39 100L37 71L52 80L62 50L90 64L112 40L145 55L179 34L205 55L239 41L260 64L289 50L298 80L316 73L311 100C311 126 250 147 175 147C100 147 39 126 39 100ZM53 100L67 117L79 103L101 127L122 113L148 133L171 117L198 134L218 116L244 129L257 108L280 119L282 104L297 100C297 81 242 67 175 67C108 67 53 81 53 100Z"/>
+</g>
+</svg>

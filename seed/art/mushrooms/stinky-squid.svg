@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="armL" gradientUnits="userSpaceOnUse" x1="180" y1="60" x2="300" y2="290"><stop offset="0" stop-color="#FF8A55"/><stop offset="1" stop-color="#F2602F"/></linearGradient>
+ <linearGradient id="armR" gradientUnits="userSpaceOnUse" x1="270" y1="80" x2="335" y2="260"><stop offset="0" stop-color="#FA6F3E"/><stop offset="1" stop-color="#E04A2A"/></linearGradient>
+ <linearGradient id="stk" gradientUnits="userSpaceOnUse" x1="0" y1="250" x2="0" y2="345"><stop offset="0" stop-color="#F57848"/><stop offset=".6" stop-color="#F9BE98"/><stop offset="1" stop-color="#FBD0AE"/></linearGradient>
+ <radialGradient id="sacg" gradientUnits="userSpaceOnUse" cx="222" cy="375" r="140"><stop offset="0" stop-color="#F6F3EA"/><stop offset=".5" stop-color="#E0DBCB"/><stop offset="1" stop-color="#A59C86"/></radialGradient>
+</defs>
+<g id="back-arm">
+ <path fill="#C93A25" d="M239 60 Q243 80 238 96 Q244 112 238 130 Q244 148 238 166 Q244 184 238 202 Q244 220 239 238 Q243 255 238 285 L274 285 Q269 255 273 238 Q268 220 274 202 Q268 184 274 166 Q268 148 274 130 Q268 112 274 96 Q269 80 273 60 Z"/>
+</g>
+<g id="slime-back" fill="#2E2A1C">
+ <path d="M242 82 Q258 72 270 86 Q276 100 264 106 Q266 122 252 122 Q238 118 245 104 Q236 92 242 82Z"/>
+ <path d="M250 134 Q266 128 272 142 Q274 156 260 156 Q248 164 241 152 Q240 140 250 134Z"/>
+ <path d="M244 174 Q256 166 264 178 Q276 186 266 198 Q256 202 252 192 Q238 188 244 174Z"/>
+</g>
+<g id="stalk">
+ <path fill="url(#stk)" d="M208 244 Q222 262 232 262 Q238 260 240 250 L272 250 Q274 262 281 262 Q292 260 304 244 Q308 270 293 292 Q286 310 290 360 L222 360 Q226 310 219 292 Q204 270 208 244Z"/>
+</g>
+<g id="left-arm">
+ <path fill="url(#armL)" d="M247 30 Q232 34 228 48 Q217 56 218 70 Q206 80 208 96 Q196 108 199 124 Q187 138 192 154 Q180 170 187 186 Q178 204 186 220 Q180 240 193 252 Q196 272 218 284 L236 268 Q234 253 228 244 Q219 228 220 204 Q221 150 232 112 Q240 82 254 62 Z"/>
+</g>
+<g id="right-arm">
+ <path fill="url(#armR)" d="M265 30 Q280 34 284 48 Q295 56 294 70 Q306 80 304 96 Q316 108 313 124 Q325 138 320 154 Q332 170 325 186 Q334 204 326 220 Q332 240 319 252 Q316 272 294 284 L276 268 Q278 253 284 244 Q293 228 292 204 Q291 150 280 112 Q272 82 258 62 Z"/>
+</g>
+<g id="slime-inner" fill="#2E2A1C">
+ <path d="M238 72 Q250 70 247 82 Q240 90 242 100 Q241 112 231 110 Q221 104 228 94 Q226 80 238 72Z"/>
+ <path d="M224 122 Q236 118 234 132 Q228 140 231 150 Q228 162 217 156 Q210 146 217 138 Q215 126 224 122Z"/>
+ <path d="M214 172 Q226 170 224 182 Q220 190 224 198 Q222 210 211 205 Q202 196 210 188 Q206 176 214 172Z"/>
+ <path d="M272 70 Q286 74 284 88 Q294 96 286 108 Q276 114 274 100 Q264 96 270 86 Q264 76 272 70Z"/>
+ <path d="M284 126 Q296 124 296 136 Q304 148 294 156 Q282 158 283 146 Q276 134 284 126Z"/>
+ <path d="M293 180 Q304 180 302 192 Q306 204 295 208 Q284 206 290 196 Q284 186 293 180Z"/>
+</g>
+<g id="joined-tip">
+ <path fill="#D9432A" d="M256 20 Q272 20 279 36 Q288 50 288 70 Q278 74 272 84 Q264 68 256 68 Q248 68 240 84 Q234 74 224 70 Q224 50 233 36 Q240 20 256 20Z"/>
+</g>
+<g id="arm-wrinkles" fill="none" stroke="#C93A25" stroke-width="7" stroke-linecap="round">
+ <path d="M213 101 l12 5 M202 130 l15 4 M194 161 l14 3 M189 193 l13 1 M190 226 l15 -3 M201 255 l14 -8"/>
+ <path d="M299 101 l-12 5 M310 130 l-15 4 M318 161 l-14 3 M323 193 l-13 1 M322 226 l-15 -3 M311 255 l-14 -8"/>
+ <path d="M247 217 q9 4 18 0 M247 236 q9 4 18 0" stroke="#A92E1F"/>
+</g>
+<g id="arm-highlights" fill="none" stroke="#FF9A70" stroke-width="10" stroke-linecap="round">
+ <path d="M229 68 l-6 10 M217 94 l-4 10 M207 122 l-3 12 M200 152 l-2 12 M196 182 v13 M197 213 l1 12 M203 240 l5 8"/>
+ <path d="M236 286 q-2 14 0 24" stroke="#FFDCC0"/>
+</g>
+<g id="sac">
+ <path fill="url(#sacg)" stroke="#968C74" stroke-width="5" d="M220 326 Q232 340 244 334 Q254 346 268 336 Q282 344 292 326 C316 338 330 376 330 414 C330 462 298 492 256 492 C214 492 182 462 182 414 C182 376 196 338 220 326Z"/>
+</g>
+<g id="sac-shading">
+ <path fill="#A0967E" opacity=".55" d="M312 362 C332 400 328 456 292 480 C270 492 240 490 222 480 C272 480 320 448 312 362Z"/>
+ <path fill="none" stroke="#FFFDF6" stroke-width="13" stroke-linecap="round" d="M208 376 Q197 397 200 420"/>
+</g>
+</svg>

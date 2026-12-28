@@ -251,11 +251,13 @@ def main(argv: list[str]) -> None:
 
     events = [e for d in calendar for e in per_day[d]]
     spec = {
-        "title": "Emoji of the Day",
+        "title": "Emoji",
+        "was": ["emoji-of-the-day"],
         "blurb": (
-            f"All {len(events):,} emoji a Pebble watch can draw, three or four a day across the "
-            "year, each with its Unicode name and when it became an emoji. A few sit on a day of "
-            "their own: 🐝 on World Bee Day, 🎃 on Halloween, 📅 on World Emoji Day."
+            f"The emoji of the day: all {len(events):,} a Pebble watch can draw, three or four a "
+            "day across the year, each with its Unicode name and when it became an emoji. "
+            "A few sit on a day of their own: 🐝 on World Bee Day, 🎃 on Halloween, "
+            "📅 on World Emoji Day."
         ),
         "emoji": "😀",
         "events": events,

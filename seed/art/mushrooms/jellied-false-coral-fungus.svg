@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<!-- branches point up from the shared junction; each has its own ragged end -->
+<path id="a" d="M-16 0C-18-20-19-48-20-72C-27-125-37-175-41-226Q-40-252-26-247Q-19-241-14-220Q-10-249 3-251Q14-249 13-222Q21-247 32-242Q43-233 39-214C32-170 28-118 21-72C20-45 18-20 16 0Z"/>
+<path id="b" d="M-16 0C-18-25-19-55-20-85C-27-145-37-210-41-263Q-42-284-30-282Q-23-278-20-258Q-19-285-8-286Q1-284 0-260Q5-287 16-285Q24-281 20-259Q28-279 36-272Q43-264 39-248C32-200 28-138 21-85C20-55 18-25 16 0Z"/>
+<path id="c" d="M-16 0C-18-25-19-60-20-90C-27-150-38-215-41-273Q-39-298-25-295Q-16-290-13-269Q-8-297 4-298Q15-295 12-270Q22-294 33-288Q43-279 39-258C32-205 28-145 21-90C20-55 18-25 16 0Z"/>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#FDF8E6"/><stop offset=".55" stop-color="#F6EDD2"/><stop offset="1" stop-color="#E3D2A6"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#E3D4AC"/><stop offset="1" stop-color="#C8B383"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3E7C6"/><stop offset=".5" stop-color="#E6D5AC"/><stop offset="1" stop-color="#BCA675"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFCF0"/><stop offset="1" stop-color="#FFFCF0" stop-opacity="0"/></linearGradient>
+<radialGradient id="j"><stop offset=".35" stop-color="#F4E9C9"/><stop offset="1" stop-color="#F4E9C9" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="back-branches" fill="url(#k)">
+<use href="#b" transform="translate(256 372) rotate(-40)"/>
+<use href="#c" transform="translate(256 372)"/>
+<use href="#b" transform="translate(256 372) rotate(40)"/>
+</g>
+<g id="branch-shadows" fill="#AD9767">
+<use href="#a" transform="translate(262 378) rotate(-60)"/>
+<use href="#a" transform="translate(263 376) rotate(60)"/>
+<use href="#b" transform="translate(265 376) rotate(-20)"/>
+<use href="#b" transform="translate(264 378) rotate(20)"/>
+</g>
+<g id="base">
+<path fill="url(#s)" d="M214 350C224 378 232 405 235 426Q240 437 256 437Q272 437 277 426C280 405 288 378 298 350Q256 330 214 350Z"/>
+</g>
+<g id="side-branches" fill="url(#f)">
+<use href="#a" transform="translate(256 372) rotate(-60)"/>
+<use href="#a" transform="translate(256 372) rotate(60)"/>
+</g>
+<g id="front-branches">
+<g fill="url(#f)">
+<use href="#b" transform="translate(256 372) rotate(-20)"/>
+<use href="#b" transform="translate(256 372) rotate(20)"/>
+</g>
+<ellipse cx="254" cy="364" rx="40" ry="38" fill="url(#j)"/>
+</g>
+<g id="branch-tips" fill="url(#t)">
+<g transform="translate(256 372) rotate(-60)"><path d="M-36-224Q-36-244-27-240Q-18-232-13-212Q-6-243 3-244Q9-242 8-214Q21-240 31-235Q37-228 33-210Q0-160-32-190Z"/></g>
+<g transform="translate(256 372) rotate(-20)"><path d="M-36-260Q-36-278-31-276Q-24-268-19-248Q-16-278-9-279Q-4-276-5-248Q7-281 15-278Q18-272 15-250Q29-273 34-265Q36-258 33-244Q0-200-33-225Z"/></g>
+<g transform="translate(256 372) rotate(20)"><path d="M-36-260Q-36-278-31-276Q-24-268-19-248Q-16-278-9-279Q-4-276-5-248Q7-281 15-278Q18-272 15-250Q29-273 34-265Q36-258 33-244Q0-200-33-225Z"/></g>
+<g transform="translate(256 372)"><path d="M-35-270Q-34-291-26-289Q-18-281-13-257Q-6-291 4-291Q9-288 6-258Q22-287 32-282Q37-274 33-255Q0-205-33-235Z"/></g>
+</g>
+<g id="tip-tinge" fill="#D9B48A" opacity=".75">
+<g transform="translate(256 372) rotate(-60)"><path d="M-41-226Q-40-252-26-247Q-19-241-14-220Q-22-232-28-235Q-35-236-41-226Z"/></g>
+<g transform="translate(256 372) rotate(20)"><path d="M0-260Q5-287 16-285Q24-281 20-259Q28-279 36-272Q43-264 39-248Q34-264 29-264Q21-258 17-244Q17-270 12-272Q5-272 0-260Z"/></g>
+<g transform="translate(256 372) rotate(40)"><path d="M-41-263Q-42-284-30-282Q-23-278-20-258Q-28-272-32-272Q-38-272-41-263Z"/></g>
+</g>
+<g id="branch-ridges" fill="none" stroke="#CDB988" stroke-width="7" stroke-linecap="round" opacity=".65">
+<path transform="translate(256 372) rotate(-60)" d="M0-60Q-5-130 2-190"/>
+<path transform="translate(256 372) rotate(-20)" d="M2-45Q-4-140 1-218"/>
+<path transform="translate(256 372) rotate(20)" d="M-2-45Q5-140 0-218"/>
+<path transform="translate(256 372) rotate(60)" d="M0-60Q5-130-2-190"/>
+<path d="M247 415Q245 385 232 355M265 415Q267 385 281 355"/>
+</g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="base" gradientUnits="userSpaceOnUse" x1="170" y1="390" x2="345" y2="480">
+    <stop offset="0" stop-color="#dcd0fa"/><stop offset=".5" stop-color="#bba6ee"/><stop offset="1" stop-color="#8d72cc"/>
+  </linearGradient>
+  <linearGradient id="stem" gradientUnits="userSpaceOnUse" x1="206" y1="0" x2="308" y2="0">
+    <stop offset="0" stop-color="#ccb2f2"/><stop offset=".45" stop-color="#ae8ee0"/><stop offset="1" stop-color="#8462bc"/>
+  </linearGradient>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="360" x2="0" y2="455">
+    <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+  </linearGradient>
+  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#fade)"/></mask>
+  <radialGradient id="cap" gradientUnits="userSpaceOnUse" cx="170" cy="75" r="340">
+    <stop offset="0" stop-color="#cbb8ff"/><stop offset=".45" stop-color="#a98cf0"/><stop offset="1" stop-color="#7a5bcc"/>
+  </radialGradient>
+  <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="0" y2="222">
+    <stop offset="0" stop-color="#5c429c" stop-opacity="0"/><stop offset="1" stop-color="#5c429c" stop-opacity=".65"/>
+  </linearGradient>
+  <radialGradient id="hl">
+    <stop offset="0" stop-color="#e6dcff" stop-opacity=".8"/><stop offset="1" stop-color="#e6dcff" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="stem-base">
+  <path fill="url(#base)" d="M211 210C213 290 210 376 184 420C163 450 166 478 198 489C225 497 290 497 317 488C350 475 350 446 329 418C303 376 300 290 302 210Z"/>
+</g>
+<g id="stem">
+  <path mask="url(#m)" fill="url(#stem)" d="M211 210C213 290 210 376 184 420C163 450 166 478 198 489C225 497 290 497 317 488C350 475 350 446 329 418C303 376 300 290 302 210Z"/>
+</g>
+<g id="stem-fibres" fill="none" stroke="#e0d2fa" stroke-width="12" stroke-linecap="round" opacity=".75">
+  <path d="M231 276C233 310 231 345 226 378"/>
+  <path d="M258 312C259 345 257 385 251 420"/>
+  <path stroke="#6c4ca4" d="M284 280C282 320 286 360 294 396"/>
+</g>
+<g id="gills">
+  <path fill="#24183A" d="M34 196C90 170 170 160 256 160C342 160 422 170 478 196C472 216 446 222 420 229C376 243 318 250 256 250C194 250 136 243 92 229C66 222 40 216 34 196Z"/>
+</g>
+<g id="gill-lines" fill="none" stroke="#9474c4" stroke-width="12" stroke-linecap="round">
+  <path d="M160 202L68 214M180 205L118 229M206 206L175 239M235 208L226 243M277 208L286 243M306 206L337 239M332 205L394 229M352 202L444 214"/>
+</g>
+<g id="cap">
+  <path fill="url(#cap)" d="M256 22C370 22 438 80 471 148C484 172 496 196 486 211C478 224 456 222 430 218C378 207 320 201 256 201C192 201 134 207 82 218C56 222 34 224 26 211C16 196 28 172 41 148C74 80 142 22 256 22Z"/>
+</g>
+<g id="cap-shade">
+  <path fill="url(#shade)" d="M256 22C370 22 438 80 471 148C484 172 496 196 486 211C478 224 456 222 430 218C378 207 320 201 256 201C192 201 134 207 82 218C56 222 34 224 26 211C16 196 28 172 41 148C74 80 142 22 256 22Z"/>
+</g>
+<g id="cap-scales" fill="none" stroke="#4a3288" stroke-linecap="round">
+  <path stroke-width="12" d="M226 40l7 4M294 45l5 5M181 62l7-2M262 66l4 5M339 70l7 3M140 86l5-5M218 87l6 3M309 91l3 6M379 98l6 5M107 118l5-5M177 112l7 1M254 114l5-4M344 119l7 2M425 128l3 6M72 146l4-6M141 144l6-3M213 139l4 5M293 137l7 1M377 146l5 4M450 162l4 6M50 182l2-7M110 170l7-2M180 169l5 4M252 166l7-2M329 163l5 4M405 171l6 4M79 201l7-3M150 188l6 2M221 186l5-3M297 183l6 3M368 188l7 2M449 198l6 1"/>
+  <path stroke-width="8" d="M259 37l2 1M199 48l2-1M325 53l1 2M163 76l2-2M237 67l1 2M293 70l2 1M371 76l2 2M194 82l2 1M265 92l2-1M345 94l1 2M409 102l2 2M137 109l2-1M214 108l1 2M292 112l2 1M387 122l2 1M444 134l1 2M91 130l2-2M170 134l2 1M256 135l2-1M336 140l2 2M404 147l1 2M108 145l2-1M67 167l1-2M146 164l2 1M217 164l2-1M290 161l1 2M368 167l2 1M436 176l2 2M469 184l1 2M94 182l2-1M182 190l2 1M263 186l2-1M335 185l2 2M413 195l2 1M48 204l2-1M121 194l2-1"/>
+</g>
+<g id="cap-highlight">
+  <ellipse fill="url(#hl)" cx="163" cy="86" rx="105" ry="54" transform="rotate(-28 163 86)"/>
+</g>
+</svg>

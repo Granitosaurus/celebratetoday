@@ -1,4 +1,4 @@
-"""The Fruit and Vegetable of the Day set: one valid entry for every day, importable as is."""
+"""The Fruit set: one valid entry for every day, importable as is."""
 
 import json
 from pathlib import Path
@@ -27,7 +27,19 @@ def test_imports_as_a_listed_set(client):
         c, created, added = services.import_calendar_spec(conn, spec)
         assert created == added == len(spec["events"]) and c["listing"] == "listed"
         assert services.import_calendar_spec(conn, spec)[1:] == (0, 0)
-    assert client.get("/calendar/fruit-and-vegetable-of-the-day").status_code == 200
+    assert client.get("/calendar/fruit").status_code == 200
+
+
+def test_replaces_the_old_calendar(client):
+    """The calendar was called Fruit and Vegetable of the Day: its address still leads here."""
+    spec = json.loads(SPEC.read_text())
+    with db.connect() as conn:
+        old = {"title": "Fruit and Vegetable of the Day", "events": spec["events"][:3]}
+        before = services.import_calendar_spec(conn, old)[0]
+        after = services.import_calendar_spec(conn, spec)[0]
+        assert after["id"] == before["id"] and after["slug"] == "fruit"
+    page = client.get("/calendar/fruit-and-vegetable-of-the-day", follow_redirects=False)
+    assert page.status_code == 301
 
 
 def test_no_shared_events_with_other_sets():

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76543C"/><stop offset=".5" stop-color="#553C2D"/><stop offset="1" stop-color="#3C2A20"/></linearGradient>
+ <radialGradient id="face" cx=".3" cy=".22" r=".9"><stop offset="0" stop-color="#FFC4E0"/><stop offset=".55" stop-color="#F592C0"/><stop offset="1" stop-color="#E070A8"/></radialGradient>
+ <radialGradient id="blob" cx=".33" cy=".28" r=".8"><stop offset="0" stop-color="#FFAED4"/><stop offset=".55" stop-color="#E66CA8"/><stop offset="1" stop-color="#C04A88"/></radialGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D45C98"/><stop offset="1" stop-color="#A83C74"/></linearGradient>
+ <linearGradient id="dip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BC4884"/><stop offset=".7" stop-color="#E474AC"/><stop offset="1" stop-color="#FFB4D6"/></linearGradient>
+ <path id="d" d="M-57,-4C-59,-22 -45,-29 -34,-36C-23,-46 -9,-41 3,-45C18,-51 28,-40 39,-35C53,-29 60,-16 56,-2C60,13 47,25 35,33C24,45 9,40 -4,46C-20,50 -29,38 -41,33C-55,25 -55,11 -57,-4Z"/>
+ <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+  <rect width="512" height="512" fill="#fff"/>
+  <g fill="#000">
+   <use href="#d" transform="translate(268,246) rotate(8) scale(.97,.98)"/><use href="#d" transform="translate(268,259) rotate(8) scale(.97,.98)"/>
+   <use href="#d" transform="translate(372,214) rotate(34) scale(.93,.86)"/><use href="#d" transform="translate(372,228) rotate(34) scale(.93,.86)"/>
+  </g>
+ </mask>
+</defs>
+<g id="wood">
+ <path d="M50,312C130,304 210,316 300,309C370,304 430,313 480,310L466,335L492,352L474,377L490,398L470,428C390,437 300,424 220,432C150,438 90,428 50,430C10,426 10,316 50,312Z" fill="url(#wg)"/>
+</g>
+<g id="wood-grain">
+ <ellipse cx="50" cy="371" rx="29" ry="59" fill="#C09A6C"/>
+ <ellipse cx="50" cy="372" rx="13" ry="31" fill="none" stroke="#735238" stroke-width="10"/>
+ <g fill="none" stroke="#B48C60" stroke-width="14" stroke-linecap="round">
+  <path d="M98,368C158,360 196,384 270,374"/><path d="M178,406C260,398 318,416 398,402"/><path d="M340,368C380,360 420,372 456,362"/>
+ </g>
+</g>
+<g id="cluster-shadow">
+ <path d="M90,296C80,250 112,218 124,196C130,150 160,126 200,128C230,92 290,92 318,120C368,108 408,145 405,184C430,205 430,260 414,292C398,322 370,332 330,326C290,342 220,340 185,326C140,334 95,322 90,296Z" fill="#842C5C"/>
+</g>
+<g id="back-blobs">
+ <ellipse cx="180" cy="168" rx="55" ry="45" transform="rotate(-30 180 168)" fill="url(#blob)"/>
+ <ellipse cx="346" cy="151" rx="47" ry="41" transform="rotate(20 346 151)" fill="url(#blob)"/>
+</g>
+<g id="middle-discs">
+ <g transform="translate(257,148) rotate(-12) scale(1,.9)"><use href="#d" y="17" fill="url(#side)"/><use href="#d" fill="url(#face)"/><ellipse cx="4" cy="2" rx="30" ry="14" fill="url(#dip)"/></g>
+ <g transform="translate(155,229) rotate(-30) scale(1,.9)"><use href="#d" y="17" fill="url(#side)"/><use href="#d" fill="url(#face)"/><ellipse cx="5" cy="2" rx="30" ry="14" fill="url(#dip)"/></g>
+</g>
+<g id="front-discs">
+ <g transform="translate(372,214) rotate(34) scale(.93,.86)"><use href="#d" y="17" fill="url(#side)"/><use href="#d" fill="url(#face)"/><ellipse cy="2" rx="29" ry="15" fill="url(#dip)"/></g>
+ <g transform="translate(268,246) rotate(8) scale(.97,.98)"><use href="#d" y="14" fill="url(#side)"/><use href="#d" fill="url(#face)"/><ellipse cx="3" cy="3" rx="33" ry="17" fill="url(#dip)"/></g>
+</g>
+<g id="disc-rims" fill="none" stroke="#A62E68" stroke-width="10" stroke-linejoin="round">
+ <g mask="url(#m)">
+  <use href="#d" transform="translate(257,148) rotate(-12) scale(1,.9)"/>
+  <use href="#d" transform="translate(155,229) rotate(-30) scale(1,.9)"/>
+ </g>
+ <use href="#d" transform="translate(372,214) rotate(34) scale(.93,.86)"/>
+ <use href="#d" transform="translate(268,246) rotate(8) scale(.97,.98)"/>
+</g>
+<g id="small-blobs" fill="url(#blob)" stroke="#8C2C60" stroke-width="5">
+ <ellipse cx="108" cy="290" rx="29" ry="25" transform="rotate(-18 108 290)"/>
+ <ellipse cx="180" cy="298" rx="30" ry="27" transform="rotate(14 180 298)"/>
+ <ellipse cx="348" cy="298" rx="24" ry="22"/>
+ <ellipse cx="397" cy="276" rx="30" ry="27" transform="rotate(-25 397 276)"/>
+</g>
+<g id="highlights" fill="#FFF6FA">
+ <ellipse cx="156" cy="145" rx="19" ry="10" transform="rotate(-36 156 145)"/>
+ <ellipse cx="362" cy="131" rx="17" ry="10" transform="rotate(24 362 131)"/>
+ <ellipse cx="229" cy="132" rx="21" ry="10" transform="rotate(-28 229 132)"/>
+ <ellipse cx="128" cy="220" rx="20" ry="10" transform="rotate(-55 128 220)"/>
+ <ellipse cx="231" cy="225" rx="24" ry="11" transform="rotate(-26 231 225)"/>
+ <ellipse cx="376" cy="185" rx="20" ry="10" transform="rotate(14 376 185)"/>
+ <ellipse cx="96" cy="280" rx="13" ry="8" transform="rotate(-35 96 280)"/>
+ <ellipse cx="168" cy="288" rx="14" ry="8" transform="rotate(-30 168 288)"/>
+ <ellipse cx="339" cy="290" rx="10" ry="7" transform="rotate(-35 339 290)"/>
+ <ellipse cx="385" cy="263" rx="14" ry="8" transform="rotate(-35 385 263)"/>
+</g>
+</svg>

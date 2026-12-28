@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ADA293"/><stop offset="1" stop-color="#6E655B"/></linearGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="80" y1="220" x2="420" y2="440"><stop offset="0" stop-color="#FF9A26"/><stop offset="1" stop-color="#E8700F"/></linearGradient>
+<radialGradient id="c" cx=".34" cy=".3" r=".85"><stop offset="0" stop-color="#FFB03A"/><stop offset=".55" stop-color="#FF9416"/><stop offset="1" stop-color="#F57414"/></radialGradient>
+<radialGradient id="p"><stop offset="0" stop-color="#D93A12"/><stop offset=".6" stop-color="#E64C16"/><stop offset="1" stop-color="#F0641A" stop-opacity="0"/></radialGradient>
+<path id="cap" d="M-110,0C-102,-34 -90,-50 -77,-80C-60,-120 -34,-137 0,-137C34,-137 60,-120 77,-80C90,-50 102,-34 110,0C113,8 107,11 99,7C60,-14 -60,-14 -99,7C-107,11 -113,8 -110,0Z"/>
+<g id="gill"><path d="M-105,3C-60,-18 60,-18 105,3C60,19 -60,19 -105,3Z" fill="#FBBA7C"/>
+<g stroke="#D2401A" stroke-width="8" stroke-linecap="round" fill="none"><path d="M-99,5C-60,18 60,18 99,5"/><path d="M-30,0L-72,11M-38,-8L-76,-4M30,0L72,11M38,-8L76,-4M-22,4L-36,13M22,4L36,13"/></g></g>
+<g id="lines" fill="#DC520F"><path d="M-99,4L-92,-42L-86,1ZM-72,-5L-63,-49L-59,-9ZM-43,-11L-36,-52L-30,-13ZM-14,-14L-8,-54L0,-14ZM15,-14L21,-53L29,-13ZM45,-11L47,-51L58,-9ZM73,-5L71,-46L86,0ZM96,3L89,-40L104,6Z"/></g>
+</defs>
+<g id="wood"><path d="M112,436C140,412 190,424 232,416C280,408 318,424 356,414C376,409 390,417 402,426L390,440L410,455C398,480 372,482 340,478C290,492 220,488 172,482C140,488 112,478 102,464L116,452Z" fill="url(#w)"/>
+<path d="M140,458C190,448 230,468 290,456M300,473C330,462 354,468 382,458" stroke="#5C534A" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="389" cy="439" rx="13" ry="17" fill="#5C534A"/></g>
+<g id="stem-left"><path d="M248,434C180,418 118,370 108,284" stroke="url(#s)" stroke-width="23" fill="none" stroke-linecap="round"/></g>
+<g id="stem-right"><path d="M264,434C332,418 394,364 404,276" stroke="url(#s)" stroke-width="23" fill="none" stroke-linecap="round"/></g>
+<g id="stem-main"><path d="M256,434C274,360 242,280 256,180" stroke="url(#s)" stroke-width="32" fill="none" stroke-linecap="round"/></g>
+<g id="gills-left"><use href="#gill" transform="translate(108,278) rotate(-16) scale(.67)"/></g>
+<g id="gills-right"><use href="#gill" transform="translate(404,270) rotate(16) scale(.67)"/></g>
+<g id="gills-main"><use href="#gill" transform="translate(256,180)"/></g>
+<g id="cap-left"><use href="#cap" fill="url(#c)" transform="translate(108,278) rotate(-16) scale(.67)"/></g>
+<g id="cap-right"><use href="#cap" fill="url(#c)" transform="translate(404,270) rotate(16) scale(.67)"/></g>
+<g id="cap-main"><use href="#cap" fill="url(#c)" transform="translate(256,180)"/></g>
+<g id="cap-centres" fill="url(#p)">
+<ellipse transform="translate(108,278) rotate(-16) scale(.67)" cy="-115" rx="55" ry="34"/>
+<ellipse transform="translate(404,270) rotate(16) scale(.67)" cy="-115" rx="55" ry="34"/>
+<ellipse transform="translate(256,180)" cy="-114" rx="55" ry="32"/></g>
+<g id="cap-lines">
+<use href="#lines" transform="translate(108,278) rotate(-16) scale(.67)"/>
+<use href="#lines" transform="translate(404,270) rotate(16) scale(.67)"/>
+<use href="#lines" transform="translate(256,180)"/></g>
+<g id="cap-highlights" fill="none" stroke="#FFC466" stroke-linecap="round">
+<path transform="translate(108,278) rotate(-16) scale(.67)" d="M-73,-62Q-60,-98 -37,-113" stroke-width="18"/>
+<path transform="translate(404,270) rotate(16) scale(.67)" d="M-73,-62Q-60,-98 -37,-113" stroke-width="18"/>
+<path transform="translate(256,180)" d="M-73,-64Q-61,-97 -39,-112" stroke-width="17"/></g>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6E8C6"/><stop offset=".55" stop-color="#EBD9B4"/><stop offset="1" stop-color="#C7A878"/></linearGradient>
+ <linearGradient id="pit" gradientUnits="userSpaceOnUse" x1="190" y1="60" x2="330" y2="290"><stop offset="0" stop-color="#D49A52"/><stop offset=".55" stop-color="#B87A3C"/><stop offset="1" stop-color="#94592C"/></linearGradient>
+ <linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="190" y1="40" x2="330" y2="300"><stop offset="0" stop-color="#50382A"/><stop offset=".5" stop-color="#3B2A20"/><stop offset="1" stop-color="#2C1E17"/></linearGradient>
+ <radialGradient id="sh"><stop offset="0" stop-color="#3B2A20" stop-opacity=".25"/><stop offset="1" stop-color="#3B2A20" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"><ellipse cx="256" cy="476" rx="150" ry="18" fill="url(#sh)"/></g>
+<g id="wood-chips-back">
+ <path d="M122 468L150 446L226 455L220 476L140 482Z" fill="#8A6242"/>
+ <path d="M282 453L352 440L386 457L372 474L290 478Z" fill="#A57A52"/>
+ <path d="M175 452L196 432L232 456L205 466Z" fill="#6E4526"/>
+</g>
+<g id="stem"><path d="M214 282C216 340 214 400 208 442C200 462 200 480 218 488C240 496 278 496 298 487C314 478 312 461 303 441C296 398 296 340 298 282Z" fill="url(#st)"/></g>
+<g id="stem-shade">
+ <path d="M214 290C235 312 278 312 298 290L297 322C275 336 236 336 215 320Z" fill="#B99663" opacity=".85"/>
+ <path d="M281 322C280 380 282 425 291 452C298 470 290 483 272 492C290 492 307 484 309 472C310 460 304 448 302 438C296 398 296 352 297 318Z" fill="#BE9C6A"/>
+</g>
+<g id="cap-base"><path id="cap" d="M238 36C242 18 270 18 274 36C294 80 314 150 326 213C334 254 333 277 318 293C300 312 212 312 194 293C179 277 178 254 186 213C198 150 218 80 238 36Z" fill="#6E4526"/></g>
+<g id="pits"><path d="M238 36C242 18 270 18 274 36C294 80 314 150 326 213C334 254 333 277 318 293C300 312 212 312 194 293C179 277 178 254 186 213C198 150 218 80 238 36Z" fill="url(#pit)"/></g>
+<g id="pit-shadows" fill="none" stroke="#6E4526" stroke-width="9" stroke-linecap="round">
+ <path d="M243 82L252 84M238 116L251 119M234 151L251 154M230 186L251 189M227 221L251 224M225 256L251 259M227 286L250 290"/>
+ <path d="M225 99L234 97M217 134L229 132M209 169L225 167M202 204L221 202M196 239L217 237M195 274L217 272"/>
+ <path d="M261 100L270 98M261 134L275 132M261 168L279 166M261 204L282 202M261 239L285 237M261 274L286 272"/>
+ <path d="M277 84L284 86M283 118L292 120M288 153L300 155M293 189L308 191M297 224L314 226M299 259L318 261"/>
+</g>
+<g id="pit-highlights" fill="none" stroke="#E4B470" stroke-width="7" stroke-linecap="round">
+ <path d="M243 97L249 98M239 132L248 133M235 167L246 168M232 202L245 203M230 237L244 238M230 269L243 270"/>
+ <path d="M220 115L226 114M212 150L220 149M205 185L215 184M199 220L211 219M197 255L209 254"/>
+ <path d="M263 113L268 112M264 147L272 146M265 183L275 182M266 218L277 217M267 253L278 252"/>
+</g>
+<g id="cross-ridges" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round">
+ <path d="M240 72Q248 79 256 74M235 106Q245 114 256 108M231 141Q243 149 256 143M227 176Q241 185 256 178M223 211Q239 220 256 213M221 246Q238 255 256 248M223 277Q239 287 256 280"/>
+ <path d="M221 94Q229 95 238 88M212 129Q222 130 234 122M204 164Q216 165 230 157M197 199Q210 201 226 192M190 234Q205 236 222 227M188 268Q204 271 222 262"/>
+ <path d="M256 90Q265 96 274 88M256 124Q267 130 279 121M256 158Q269 165 283 155M256 194Q271 201 287 190M256 229Q272 236 290 225M256 264Q273 272 291 260"/>
+ <path d="M272 74Q280 80 290 78M277 107Q287 115 298 113M281 142Q293 150 306 148M286 177Q300 187 315 185M289 212Q304 222 321 220M292 247Q308 257 326 255"/>
+</g>
+<g id="vertical-ridges" fill="none" stroke="url(#rg)" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="12" d="M256 28C255 80 258 120 255 160S258 250 256 302"/>
+ <path stroke-width="11" d="M254 30C246 55 240 75 238 90C232 115 232 135 229 157C224 180 226 200 221 225C218 250 222 275 228 300"/>
+ <path stroke-width="11" d="M258 30C266 55 272 75 274 90C279 115 279 135 283 157C288 180 286 200 290 225C294 250 290 275 284 300"/>
+ <path stroke-width="11" d="M250 28C238 40 228 68 221 93C213 120 206 150 200 180S188 232 188 255C188 275 193 286 202 293"/>
+ <path stroke-width="11" d="M262 28C274 40 284 68 291 93C299 120 306 150 312 180S324 232 324 255C324 275 319 286 310 293"/>
+</g>
+<g id="cap-rim"><path d="M192 286C208 304 304 304 320 286" fill="none" stroke="#3B2A20" stroke-width="13" stroke-linecap="round"/></g>
+<g id="wood-chips-front">
+ <path d="M140 474L168 461L236 479L228 494L160 492Z" fill="#A57A52"/>
+ <path d="M140 474L160 492L228 494L229 488L164 483Z" fill="#6E4526"/>
+ <path d="M272 484L330 458L368 466L360 482L296 496Z" fill="#8A6242"/>
+ <path d="M272 484L330 458L368 466L332 468Z" fill="#B68A60"/>
+ <path d="M222 485L262 478L290 486L270 494L232 493Z" fill="#6E4526"/>
+</g>
+</svg>

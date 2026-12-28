@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="170" cy="150" r="330"><stop offset="0" stop-color="#F6E7BC"/><stop offset=".5" stop-color="#E6CB8C"/><stop offset="1" stop-color="#C29C60"/></radialGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD45E"/><stop offset="1" stop-color="#DC9F2C"/></linearGradient>
+ <radialGradient id="spore" cx=".42" cy=".4" r=".6"><stop offset="0" stop-color="#65483A"/><stop offset="1" stop-color="#38241B"/></radialGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0AC72"/><stop offset="1" stop-color="#C98F58"/></linearGradient>
+</defs>
+<g id="soil-back"><path fill="#BD8854" d="M26 430C30 405 48 402 60 395C68 370 92 372 105 362C150 340 360 338 410 362C432 358 446 376 452 390C474 392 490 412 488 432C440 455 80 455 26 430Z"/></g>
+<g id="body"><path fill="url(#skin)" d="M61 300C58 262 72 236 86 220C88 190 110 160 145 150C165 122 205 118 235 122C270 104 320 112 345 130C385 132 415 162 420 190C445 212 455 252 450 290C454 350 420 420 360 445C290 465 200 462 140 440C90 415 63 355 61 300Z"/></g>
+<g id="body-shadow"><path fill="#7A5C36" opacity=".28" d="M420 190C445 212 455 252 450 290C454 350 420 420 360 445C300 460 260 455 230 445C340 420 420 340 420 190Z"/></g>
+<g id="skin-highlight"><path fill="#F1E2B6" opacity=".8" d="M82 268C82 226 103 190 132 172C142 180 128 195 116 214C102 236 98 262 94 282C86 286 82 280 82 268Z"/></g>
+<g id="skin-cracks" fill="#6E5030">
+ <path d="M63 285L93 297L106 320L134 331L104 334L89 310L63 303Z"/>
+ <path d="M150 375L167 345L158 322L177 300L177 325L186 345L169 372Z"/>
+ <path d="M262 390L270 356L292 340L289 315L304 338L286 357L280 389Z"/>
+ <path d="M449 262L421 275L412 298L385 310L418 312L433 288L450 282Z"/>
+ <path d="M346 385L355 354L378 339L374 362L364 370L362 388Z"/>
+</g>
+<g id="opening"><path fill="#7A5C36" d="M93 204L133 167L209 108L253 129L320 96L383 134L371 185L412 270L385 297L296 290L224 327L190 297L121 278L127 242Z" transform="translate(0 10)"/></g>
+<g id="spore-mass"><path fill="url(#spore)" d="M121 196L188 178L222 124L268 170L362 141L329 207L380 272L290 251L214 303L196 243Z"/></g>
+<g id="spore-texture" fill="#765545">
+ <ellipse cx="236" cy="203" rx="19" ry="11"/><ellipse cx="282" cy="224" rx="12" ry="8"/><ellipse cx="247" cy="244" rx="9" ry="7"/><ellipse cx="297" cy="188" rx="8" ry="6"/>
+</g>
+<g id="lobes-back" fill="url(#rim)">
+ <path d="M93 204C102 185 118 175 133 167C148 135 180 112 209 108Q219 107 222 124L201 169Q193 181 179 181L121 196Z"/>
+ <path d="M222 124L253 129C266 106 293 95 320 96C345 98 372 114 383 134Q384 142 362 141L291 168Q271 175 262 164Z"/>
+ <path d="M362 141L383 134C391 152 384 170 371 185C397 203 420 240 412 270Q405 283 380 272L333 221Q325 209 332 198Z"/>
+</g>
+<g id="lobes-front" fill="url(#rim)">
+ <path d="M380 272L412 270Q404 292 385 297C360 312 320 310 296 290C280 308 250 327 224 327Q212 322 214 303L271 262Q284 249 299 253Z"/>
+ <path d="M214 303L224 327Q201 320 190 297C163 305 133 299 121 278Q117 262 127 242C103 236 90 220 93 204L121 196L182 236Q197 244 200 257Z"/>
+</g>
+<g id="lobe-rims" fill="#FFE08A">
+ <path d="M133 171C150 140 180 119 210 114L209 126C185 132 160 150 146 176Z"/>
+ <path d="M257 130C270 111 295 101 320 102C338 103 355 110 366 120L356 128C330 112 290 112 270 137Z"/>
+ <path d="M129 273C128 260 133 249 141 240L125 233C110 226 101 217 100 206L114 201C118 215 135 222 160 232L145 254C140 261 135 270 129 273Z"/>
+ <path d="M297 279C285 295 260 314 231 319L227 306C250 298 270 282 285 264Z"/>
+<path fill="#4A2F20" d="M129 188L103 201L130 201ZM213 134L222 115L233 135ZM351 140L374 140L359 154ZM369 261L398 265L374 278ZM206 296L220 316L227 294Z"/></g>
+<g id="soil-front"><path fill="url(#sand)" d="M20 440C22 420 42 418 52 410C56 388 78 384 92 387C100 368 128 362 144 378C160 368 180 374 190 387C215 372 240 382 252 392C272 374 302 372 316 386C330 364 362 362 376 376C396 358 428 362 434 384C456 382 470 398 468 410C486 414 494 430 490 444C476 458 454 454 440 466C420 480 390 470 366 480C330 494 300 480 264 488C230 496 200 480 168 484C130 490 112 470 86 470C62 470 58 454 38 456C26 456 20 450 20 440Z"/></g>
+<g id="sand-grains">
+ <g fill="#F6D3A0"><ellipse cx="102" cy="412" rx="17" ry="10"/><ellipse cx="217" cy="435" rx="13" ry="9"/><ellipse cx="343" cy="417" rx="19" ry="11"/><ellipse cx="434" cy="434" rx="11" ry="8"/></g>
+ <g fill="#96663A"><ellipse cx="157" cy="447" rx="12" ry="8"/><ellipse cx="285" cy="460" rx="15" ry="9"/><ellipse cx="398" cy="453" rx="9" ry="7"/><ellipse cx="62" cy="437" rx="9" ry="7"/></g>
+</g>
+</svg>

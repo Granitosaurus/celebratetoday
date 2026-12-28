@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d6d0c2"/><stop offset=".55" stop-color="#bdb6a8"/><stop offset="1" stop-color="#9d968a"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a0502f"/><stop offset=".4" stop-color="#dc8455"/><stop offset="1" stop-color="#f2a976"/></linearGradient>
+<radialGradient id="gill" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#f1ffe8"/><stop offset=".6" stop-color="#cdfbbd"/><stop offset="1" stop-color="#a9f0a6"/></radialGradient>
+<radialGradient id="halo"><stop offset=".5" stop-color="#7fe88f" stop-opacity=".65"/><stop offset="1" stop-color="#7fe88f" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="trunk"><path fill="url(#bark)" d="M42,22 Q110,14 196,22 C208,120 192,200 202,280 C210,360 194,420 204,490 Q120,498 28,490 C40,400 22,320 32,240 C42,160 30,90 42,22Z"/></g>
+<g id="bark-marks" fill="none" stroke="#625d55" stroke-width="13" stroke-linecap="round">
+<path d="M80,52 q-12,44 4,90"/><path d="M144,126 q14,36 0,72"/><path d="M68,226 q14,44 0,88"/><path d="M130,300 q-12,34 4,66"/><path d="M92,398 q12,32 -2,68"/><path d="M160,420 l4,32"/>
+<path stroke="#e0dbcd" d="M114,56 h34 M46,184 h28 M106,252 h38 M52,360 h30 M128,474 h24"/>
+</g>
+<g id="glow" fill="url(#halo)"><ellipse cx="330" cy="152" rx="140" ry="82"/><ellipse cx="350" cy="314" rx="160" ry="90"/><ellipse cx="305" cy="434" rx="116" ry="72"/></g>
+<g id="stems" fill="#d9a576">
+<path d="M186,68 C196,80 208,82 236,82 L240,120 C220,116 202,118 188,134 C193,112 193,90 186,68Z"/>
+<path d="M188,214 C198,228 210,230 238,230 L242,272 C222,268 204,270 190,286 C195,262 195,238 188,214Z"/>
+<path d="M190,368 C200,380 210,382 232,382 L236,412 C218,410 204,412 192,426 C196,406 196,386 190,368Z"/>
+</g>
+<g id="gills-back" transform="translate(205,388) scale(.674,.73)">
+<path fill="url(#gill)" stroke="#5fcb7a" stroke-width="14" stroke-linejoin="round" d="M6,2 C90,36 190,40 278,16 C270,82 208,127 136,127 C68,127 44,48 6,24Z"/>
+<path fill="none" stroke="#5fcb7a" stroke-width="17" stroke-linecap="round" d="M30,28 Q150,56 252,52 M30,28 Q130,66 200,104 M30,28 Q80,60 124,109"/>
+</g>
+<g id="cap-back" transform="translate(205,388) scale(.674,.73)"><path fill="url(#top)" d="M0,-2 C28,-8 32,-62 112,-74 C190,-84 276,-42 285,12 C282,27 268,29 257,29 C185,49 80,50 0,26Z"/></g>
+<g id="gills-middle" transform="translate(205,238)">
+<path fill="url(#gill)" stroke="#5fcb7a" stroke-width="11" stroke-linejoin="round" d="M6,2 C90,36 190,40 278,16 C270,82 208,127 136,127 C68,127 44,48 6,24Z"/>
+<path fill="none" stroke="#5fcb7a" stroke-width="13" stroke-linecap="round" d="M30,28 Q150,56 252,52 M30,28 Q140,64 216,99 M30,28 Q100,60 156,115 M30,28 Q70,56 94,103"/>
+</g>
+<g id="cap-middle" transform="translate(205,238)"><path fill="url(#top)" d="M0,-2 C28,-8 32,-62 112,-74 C190,-84 276,-42 285,12 C282,27 268,29 257,29 C185,49 80,50 0,26Z"/></g>
+<g id="gills-front" transform="translate(205,90) scale(.86,.9)">
+<path fill="url(#gill)" stroke="#5fcb7a" stroke-width="12" stroke-linejoin="round" d="M6,2 C90,36 190,40 278,16 C270,82 208,127 136,127 C68,127 44,48 6,24Z"/>
+<path fill="none" stroke="#5fcb7a" stroke-width="14" stroke-linecap="round" d="M30,28 Q150,56 252,52 M30,28 Q140,64 216,99 M30,28 Q100,60 156,115 M30,28 Q70,56 94,103"/>
+</g>
+<g id="cap-front" transform="translate(205,90) scale(.86,.9)"><path fill="url(#top)" d="M0,-2 C28,-8 32,-62 112,-74 C190,-84 276,-42 285,12 C282,27 268,29 257,29 C185,49 80,50 0,26Z"/></g>
+<g id="cap-rims" fill="none" stroke="#ffd4a8" stroke-width="13" stroke-linecap="round">
+<path d="M447,101 C438,116 385,131 320,131 Q250,131 209,111"/>
+<path d="M488,250 C478,268 405,283 335,283 Q255,282 209,261"/>
+<path d="M395,407 C385,420 340,423 290,423 Q238,421 208,405"/>
+</g>
+</svg>

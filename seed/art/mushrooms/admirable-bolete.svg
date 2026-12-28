@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A4584A"/>
+      <stop offset="0.45" stop-color="#8F483D"/>
+      <stop offset="1" stop-color="#6B3430"/>
+    </linearGradient>
+    <linearGradient id="gStemTop" gradientUnits="userSpaceOnUse" x1="0" y1="226" x2="0" y2="282">
+      <stop offset="0" stop-color="#351A1E" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#351A1E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gStemSide" gradientUnits="userSpaceOnUse" x1="255" y1="0" x2="350" y2="0">
+      <stop offset="0" stop-color="#4A2224" stop-opacity="0"/>
+      <stop offset="1" stop-color="#4A2224" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="gStreak" gradientUnits="userSpaceOnUse" x1="170" y1="0" x2="345" y2="0">
+      <stop offset="0" stop-color="#EBC8A9"/>
+      <stop offset="1" stop-color="#C99C80"/>
+    </linearGradient>
+    <linearGradient id="gPore" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F2EA72"/>
+      <stop offset="0.6" stop-color="#E2D95C"/>
+      <stop offset="1" stop-color="#C9C04A"/>
+    </linearGradient>
+    <linearGradient id="gCap" x1="0.15" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#7A3F40"/>
+      <stop offset="0.5" stop-color="#632F33"/>
+      <stop offset="1" stop-color="#55282B"/>
+    </linearGradient>
+    <radialGradient id="gCapShade" gradientUnits="userSpaceOnUse" cx="205" cy="80" r="255">
+      <stop offset="0.45" stop-color="#351A1E" stop-opacity="0"/>
+      <stop offset="1" stop-color="#351A1E" stop-opacity="0.8"/>
+    </radialGradient>
+    <radialGradient id="gCapLight" gradientUnits="userSpaceOnUse" cx="178" cy="72" r="120">
+      <stop offset="0" stop-color="#C08580" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#7E4A48" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="stem">
+    <path fill="url(#gStem)" d="M194 218 C193 300 180 380 164 452 C158 480 172 487 198 490 C236 494 280 494 316 490 C342 487 356 479 350 452 C334 380 320 300 319 218 Z"/>
+  </g>
+  <g id="stem-shading">
+    <path fill="url(#gStemSide)" d="M255 218 L319 218 C320 300 334 380 350 452 C356 479 342 487 316 490 C296 492 276 493 255 493 Z"/>
+    <path fill="url(#gStemTop)" d="M194 218 L319 218 C319 240 320 262 323 284 L190 284 C193 262 194 240 194 218 Z"/>
+  </g>
+  <g id="stem-streaks" fill="url(#gStreak)">
+    <path d="M208 256 C217 286 210 326 199 362 C192 330 198 290 208 256 Z"/>
+    <path d="M188 374 C197 402 192 438 180 468 C171 440 176 404 188 374 Z"/>
+    <path d="M236 264 C244 300 240 344 229 384 C221 346 226 300 236 264 Z"/>
+    <path d="M218 396 C227 422 224 452 214 480 C204 452 208 422 218 396 Z"/>
+    <path d="M263 252 C272 284 271 322 262 356 C252 322 254 284 263 252 Z"/>
+    <path d="M254 374 C264 408 263 446 253 482 C243 446 244 408 254 374 Z"/>
+    <path d="M291 268 C302 304 304 346 298 386 C286 348 284 306 291 268 Z"/>
+    <path d="M288 402 C299 426 301 454 295 480 C284 456 281 428 288 402 Z"/>
+    <path d="M318 366 C330 396 336 432 333 464 C320 434 314 400 318 366 Z"/>
+  </g>
+  <g id="pore-layer">
+    <path fill="url(#gPore)" d="M80 196 L432 196 C434 214 424 224 402 226 C320 232 192 232 110 226 C88 224 78 214 80 196 Z"/>
+  </g>
+  <g id="cap">
+    <path fill="url(#gCap)" d="M69 186 C72 100 152 20 256 20 C360 20 440 100 443 186 C444 200 434 204 418 205 C330 210 182 210 94 205 C78 204 68 200 69 186 Z"/>
+  </g>
+  <g id="cap-shading">
+    <path fill="url(#gCapShade)" d="M69 186 C72 100 152 20 256 20 C360 20 440 100 443 186 C444 200 434 204 418 205 C330 210 182 210 94 205 C78 204 68 200 69 186 Z"/>
+  </g>
+  <g id="cap-texture" fill="none" stroke-linecap="round">
+    <path stroke="#351A1E" stroke-width="12" d="M222 40h.1M272 36h.1M318 50h.1M184 58h.1M246 62h.1M296 72h.1M350 74h.1M150 84h.1M208 84h.1M258 92h.1M326 96h.1M380 104h.1M122 112h.1M184 112h.1M232 114h.1M286 116h.1M352 134h.1M404 134h.1M104 142h.1M156 150h.1M208 142h.1M260 144h.1M312 138h.1M382 160h.1M424 172h.1M92 176h.1M136 178h.1M184 172h.1M236 170h.1M282 172h.1M352 176h.1M400 190h.1M112 194h.1M162 194h.1M212 194h.1M262 194h.1M314 194h.1"/>
+    <path stroke="#A0645E" stroke-width="11" d="M246 36h.1M296 46h.1M204 60h.1M272 60h.1M326 72h.1M172 78h.1M230 80h.1M278 90h.1M356 98h.1M206 104h.1M258 116h.1M310 114h.1M106 122h.1M182 134h.1M234 140h.1M286 142h.1M378 130h.1M128 160h.1M182 154h.1M210 170h.1M260 170h.1M408 160h.1M88 156h.1M112 172h.1M160 174h.1M376 184h.1M424 192h.1M88 194h.1M138 196h.1M188 192h.1M238 192h.1M288 194h.1M344 194h.1"/>
+  </g>
+  <g id="cap-spots" fill="#DE8E7A">
+    <path d="M134 118 C144 108 162 112 164 124 C167 137 154 145 142 141 C130 138 125 128 134 118 Z"/>
+    <path d="M226 50 C236 42 252 46 253 56 C254 66 242 70 232 67 C222 65 218 57 226 50 Z"/>
+    <path d="M318 146 C332 140 346 148 344 161 C342 174 326 178 314 172 C302 165 305 151 318 146 Z"/>
+    <path d="M366 80 C376 80 386 92 384 102 C381 111 368 110 361 101 C354 92 357 81 366 80 Z"/>
+  </g>
+  <g id="cap-highlight">
+    <path fill="url(#gCapLight)" d="M69 186 C72 100 152 20 256 20 C360 20 440 100 443 186 C444 200 434 204 418 205 C330 210 182 210 94 205 C78 204 68 200 69 186 Z"/>
+  </g>
+</svg>

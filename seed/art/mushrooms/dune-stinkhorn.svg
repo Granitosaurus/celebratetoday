@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#EBDDB8"/><stop offset=".3" stop-color="#FBF4DF"/><stop offset="1" stop-color="#E4D2A8"/></linearGradient>
+<linearGradient id="sh" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C4A974" stop-opacity="0"/><stop offset="1" stop-color="#B89B66"/></linearGradient>
+<linearGradient id="cap" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#847C3E"/><stop offset=".5" stop-color="#625C32"/><stop offset="1" stop-color="#46421F"/></linearGradient>
+<linearGradient id="dim" x1="0" x2="1" y1="0" y2="0"><stop offset=".45" stop-color="#2A2710" stop-opacity="0"/><stop offset="1" stop-color="#2A2710" stop-opacity=".45"/></linearGradient>
+<linearGradient id="vf" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#E3A6CB"/><stop offset=".5" stop-color="#BE72A8"/><stop offset="1" stop-color="#8B4A86"/></linearGradient>
+<linearGradient id="sd" x1="0" x2="0.4" y1="0" y2="1"><stop offset="0" stop-color="#EFD9A4"/><stop offset="1" stop-color="#C9A566"/></linearGradient>
+<clipPath id="cc"><path id="co" d="M230 36C242 28 270 28 282 36C304 58 325 122 329 193C318 204 310 191 298 201C286 213 273 198 259 207C243 216 229 199 214 206C202 209 195 195 183 197C187 122 208 58 230 36Z"/></clipPath>
+</defs>
+<g id="sand-back"><path d="M64 470C104 450 150 428 200 432C240 420 300 424 338 436C384 436 420 456 448 470Z" fill="#CDAE74"/></g>
+<g id="volva-back"><path d="M184 438C178 412 184 388 180 366L204 383L215 364L232 388H286L303 362L313 386L334 368C326 392 336 418 326 440Z" fill="#84477C"/></g>
+<g id="stalk"><path d="M208 180H304C302 260 303 340 309 438C282 452 232 452 203 438C209 340 210 260 208 180Z" fill="url(#st)"/></g>
+<g id="stalk-shading"><path d="M262 180H304C302 260 303 340 309 438C295 445 280 448 266 448C274 360 270 260 262 180Z" fill="url(#sh)"/><path d="M208 180H218C220 270 218 360 215 444L203 438C209 340 210 260 208 180Z" fill="#D3BD8A" opacity=".8"/></g>
+<g id="stalk-pits" fill="#C9B07C"><ellipse cx="232" cy="238" rx="7" ry="5"/><ellipse cx="271" cy="252" rx="6" ry="8"/><ellipse cx="249" cy="274" rx="5" ry="6"/><ellipse cx="226" cy="293" rx="6" ry="8"/><ellipse cx="284" cy="298" rx="7" ry="5"/><ellipse cx="258" cy="316" rx="8" ry="6"/><ellipse cx="234" cy="343" rx="5" ry="6"/><ellipse cx="278" cy="344" rx="6" ry="8"/><ellipse cx="252" cy="368" rx="7" ry="5"/><ellipse cx="290" cy="377" rx="5" ry="6"/><ellipse cx="228" cy="384" rx="6" ry="5"/></g>
+<g id="cap-shadow"><path d="M208 190H304L303 222C285 232 270 218 258 226C240 234 224 218 209 224Z" fill="#9C8251" opacity=".75"/></g>
+<g id="cap-base"><use href="#co" fill="url(#cap)"/></g>
+<g id="cap-pits" clip-path="url(#cc)" fill="#2D2B18">
+<path id="p" d="M236 57l12 7v13l-12 7l-12-7v-13z"/>
+<use href="#p" x="40"/>
+<use href="#p" x="-20" y="34"/><use href="#p" x="20" y="34"/><use href="#p" x="60" y="34"/>
+<use href="#p" x="-40" y="68"/><use href="#p" y="68"/><use href="#p" x="40" y="68"/><use href="#p" x="80" y="68"/>
+<use href="#p" x="-20" y="102"/><use href="#p" x="20" y="102"/><use href="#p" x="60" y="102"/>
+<use href="#p" x="-60" y="102"/><use href="#p" x="100" y="102"/>
+</g>
+<g id="cap-ridges" clip-path="url(#cc)">
+<g fill="none" stroke="#EBDDAF" stroke-width="12" stroke-linejoin="round">
+<path id="h" d="M236 48l20 11v23l-20 11l-20-11v-23z"/>
+<use href="#h" x="40"/>
+<use href="#h" x="-20" y="34"/><use href="#h" x="20" y="34"/><use href="#h" x="60" y="34"/>
+<use href="#h" x="-40" y="68"/><use href="#h" y="68"/><use href="#h" x="40" y="68"/><use href="#h" x="80" y="68"/>
+<use href="#h" x="-60" y="102"/><use href="#h" x="-20" y="102"/><use href="#h" x="20" y="102"/><use href="#h" x="60" y="102"/><use href="#h" x="100" y="102"/>
+</g>
+<use href="#co" fill="url(#dim)"/>
+</g>
+<g id="cap-tip-ring"><ellipse cx="256" cy="37" rx="30" ry="19" fill="#EFE2B6"/><path d="M226 37C229 62 283 62 286 37C279 58 233 58 226 37Z" fill="#B7A470"/><ellipse cx="256" cy="36" rx="14" ry="6" fill="#35331F"/></g>
+<g id="volva-front"><path d="M180 376L204 405L221 388L239 416L261 397L278 414L296 390L308 404L334 377C325 397 338 421 328 444C316 482 196 482 184 444C174 421 189 398 180 376Z" fill="url(#vf)"/>
+<g fill="#8E4688" opacity=".8"><path d="M197 424c12-8 26 0 22 11s-28 8-22-11z"/><path d="M248 446c10-10 32-5 27 6s-36 11-27-6z"/><ellipse cx="311" cy="414" rx="8" ry="11"/></g>
+<path d="M180 376L204 405L221 388L239 416L261 397L278 414L296 390L308 404L334 377" fill="none" stroke="#F0C6DF" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="sand-front"><path d="M40 488C78 478 126 448 180 452C202 442 222 466 256 461C288 467 308 444 336 452C394 448 434 478 472 488C420 496 92 496 40 488Z" fill="url(#sd)"/></g>
+</svg>

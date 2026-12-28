@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <path id="shape" d="M-40 6C-46 52-93 72-93 136C-93 192-52 228 0 228C52 228 93 192 93 136C93 72 46 52 40 6Q0-14-40 6Z"/>
+  <clipPath id="ball"><use xlink:href="#shape"/></clipPath>
+  <clipPath id="outer"><path d="M-110 120Q0 20 110 120V250H-110Z"/></clipPath>
+  <linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="228">
+    <stop offset="0" stop-color="#F3C48F"/><stop offset=".3" stop-color="#FBE6CF"/><stop offset=".55" stop-color="#F8CFA0"/><stop offset="1" stop-color="#F6C48E"/>
+  </linearGradient>
+  <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="128" r="112">
+    <stop offset=".55" stop-color="#B4602A" stop-opacity="0"/><stop offset=".82" stop-color="#B4602A" stop-opacity=".35"/><stop offset="1" stop-color="#9A4A20" stop-opacity=".7"/>
+  </radialGradient>
+  <radialGradient id="shine">
+    <stop offset="0" stop-color="#FFF6E8" stop-opacity=".75"/><stop offset="1" stop-color="#FFF6E8" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="gallg" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#7A5042"/><stop offset=".55" stop-color="#4A2E26"/><stop offset="1" stop-color="#2E1B16"/>
+  </radialGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A6DC84"/><stop offset="1" stop-color="#4E9A55"/>
+  </linearGradient>
+  <path id="pit" d="M0-11.5L10-5.8V5.8L0 11.5L-10 5.8V-5.8Z" fill="#F26A1B" stroke="#F26A1B" stroke-width="3" stroke-linejoin="round"/>
+  <g id="row"><use xlink:href="#pit" x="-90"/><use xlink:href="#pit" x="-60"/><use xlink:href="#pit" x="-30"/><use xlink:href="#pit"/><use xlink:href="#pit" x="30"/><use xlink:href="#pit" x="60"/><use xlink:href="#pit" x="90"/></g>
+  <g id="grid"><use xlink:href="#row" x="15" y="65"/><use xlink:href="#row" y="92"/><use xlink:href="#row" x="15" y="119"/><use xlink:href="#row" y="146"/><use xlink:href="#row" x="15" y="173"/><use xlink:href="#row" y="200"/><use xlink:href="#row" x="15" y="227"/></g>
+  <!-- leaf: base at 0,0 pointing up, finely toothed -->
+  <path id="lf" d="M0 0L-18-10L-17-18L-31-27L-28-36L-36-48L-30-55L-33-68L-25-72L-24-85L-15-87L-12-101L-4-101L0-116L6-102L14-101L16-88L25-85L25-73L33-68L30-56L36-48L28-37L31-27L17-19L18-10Z"/>
+  <mask id="notmid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <use xlink:href="#shape" transform="translate(256 236)" fill="#000" stroke="#000" stroke-width="16"/>
+  </mask>
+</defs>
+
+<g id="twig" fill="none" stroke="#6B4A3E" stroke-linecap="round">
+  <path d="M30 128C100 156 180 170 256 174S400 150 482 108" stroke-width="24"/>
+  <path d="M130 156Q112 130 108 112M352 162Q372 130 374 110" stroke-width="14"/>
+</g>
+
+<g id="leaves-back" fill="url(#leaf)">
+  <use xlink:href="#lf" transform="translate(109 118) rotate(-18)"/>
+  <use xlink:href="#lf" transform="translate(373 116) rotate(16)"/>
+</g>
+
+<g id="balls-back">
+  <g transform="translate(256 208) rotate(80)"><use xlink:href="#shape" fill="url(#skin)"/><use xlink:href="#shape" fill="url(#shade)"/></g>
+  <g transform="translate(256 208) rotate(-80)"><use xlink:href="#shape" fill="url(#skin)"/><use xlink:href="#shape" fill="url(#shade)"/></g>
+</g>
+
+<g id="pits-back">
+  <g transform="translate(256 208) rotate(80)"><g clip-path="url(#ball)"><g clip-path="url(#outer)"><use xlink:href="#grid"/></g><use xlink:href="#shape" fill="url(#shade)"/></g></g>
+  <g transform="translate(256 208) rotate(-80)"><g clip-path="url(#ball)"><g clip-path="url(#outer)"><use xlink:href="#grid"/></g><use xlink:href="#shape" fill="url(#shade)"/></g></g>
+</g>
+
+<g id="gall">
+  <path fill="url(#gallg)" d="M200 184Q193 162 213 156Q214 136 237 141Q251 124 270 139Q294 134 297 154Q321 160 312 183Q326 203 305 214Q303 238 279 234Q263 252 245 237Q221 246 214 224Q191 213 200 184Z"/>
+  <g fill="#8A6253"><circle cx="230" cy="162" r="11"/><circle cx="264" cy="153" r="9"/><circle cx="291" cy="178" r="10"/><circle cx="222" cy="197" r="8"/></g>
+  <g fill="#2B1914"><circle cx="252" cy="178" r="10"/><circle cx="278" cy="198" r="8"/><circle cx="238" cy="212" r="7"/></g>
+</g>
+
+<g id="balls-front">
+  <g transform="translate(245 227) rotate(46)"><use xlink:href="#shape" stroke="#8A3C16" stroke-width="16"/><use xlink:href="#shape" fill="url(#skin)"/></g>
+  <g transform="translate(267 227) rotate(-46)"><use xlink:href="#shape" stroke="#8A3C16" stroke-width="16"/><use xlink:href="#shape" fill="url(#skin)"/></g>
+  <g transform="translate(256 236)"><use xlink:href="#shape" stroke="#8A3C16" stroke-width="16"/><use xlink:href="#shape" fill="url(#skin)"/></g>
+</g>
+
+<g id="pale-bases">
+  <g mask="url(#notmid)">
+    <g transform="translate(245 227) rotate(46)"><g clip-path="url(#ball)"><path d="M-110-20H110V100Q0 54-110 100Z" fill="url(#skin)"/></g></g>
+    <g transform="translate(267 227) rotate(-46)"><g clip-path="url(#ball)"><path d="M-110-20H110V100Q0 54-110 100Z" fill="url(#skin)"/></g></g>
+  </g>
+  <g transform="translate(256 236)"><g clip-path="url(#ball)"><path d="M-110-20H110V100Q0 54-110 100Z" fill="url(#skin)"/></g></g>
+</g>
+
+<g id="pits-front">
+  <g mask="url(#notmid)">
+    <g transform="translate(245 227) rotate(46)"><g clip-path="url(#ball)"><g clip-path="url(#outer)"><use xlink:href="#grid"/></g><use xlink:href="#shape" fill="url(#shade)"/></g></g>
+    <g transform="translate(267 227) rotate(-46)"><g clip-path="url(#ball)"><g clip-path="url(#outer)"><use xlink:href="#grid"/></g><use xlink:href="#shape" fill="url(#shade)"/></g></g>
+  </g>
+  <g transform="translate(256 236)"><g clip-path="url(#ball)"><g clip-path="url(#outer)"><use xlink:href="#grid"/></g><use xlink:href="#shape" fill="url(#shade)"/></g></g>
+</g>
+
+<g id="leaves-front">
+  <path d="M196 170Q192 146 200 128" fill="none" stroke="#6B4A3E" stroke-width="14" stroke-linecap="round"/>
+  <use xlink:href="#lf" transform="translate(200 133) rotate(8)" fill="url(#leaf)"/>
+</g>
+
+<g id="highlights" fill="url(#shine)">
+  <ellipse cx="103" cy="191" rx="36" ry="26"/>
+  <ellipse cx="380" cy="187" rx="32" ry="23"/>
+  <ellipse cx="124" cy="303" rx="28" ry="34"/>
+  <ellipse cx="225" cy="352" rx="34" ry="40"/>
+  <ellipse cx="372" cy="300" rx="22" ry="28"/>
+</g>
+</svg>
