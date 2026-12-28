@@ -345,7 +345,8 @@ def backup(c):
     The rotation needs `podman unshare` because the app container owns
     data/backups under its rootless-mapped UID, not the host user's.
 
-    With BACKUP_RCLONE_REMOTE set, new snapshots are then copied off-site.
+    With BACKUP_RCLONE_REMOTE set, the daily snapshots are then copied off-site
+    (not the hourly ones: at ~40 MB each they would pile up to ~100 GB there).
     `copy --immutable`, never `sync`: the remote's credentials can add files
     but not delete or overwrite them (so a compromised host can't wipe its
     own backup history), and remote retention is the bucket's lifecycle
@@ -356,14 +357,13 @@ def backup(c):
         c.run(f"podman unshare bash -c {shlex.quote(_ROTATE_SCRIPT)}")
         remote = os.environ.get("BACKUP_RCLONE_REMOTE")
         if remote:
-            base = remote.rstrip("/")
-            # Uploaded images are immutable content-addressed files: copy the
-            # whole tree beside the db snapshots; unchanged files are skipped.
-            for sub in ("backups", "images"):
-                dest = shlex.quote(f"{base}/{sub}")
-                c.run(
-                    f"podman unshare rclone copy --immutable --fast-list data/{sub} {dest} --quiet"
-                )
+            # A bare remote ("ct-offsite:") takes no slash before the path.
+            sep = "" if remote.endswith((":", "/")) else "/"
+            dest = shlex.quote(f"{remote}{sep}backups/daily")
+            c.run(
+                "podman unshare rclone copy --immutable --fast-list "
+                f"data/backups/daily {dest} --quiet"
+            )
 
 
 DOCKERFILE = ROOT / "Dockerfile"
