@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BDD6A"/><stop offset="1" stop-color="#55AE48"/></linearGradient>
+<linearGradient id="yg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F58C"/><stop offset="1" stop-color="#A9D44C"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CBC68"/><stop offset="1" stop-color="#5F7C40"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="-10" cy="-70" r="96"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEF0F7"/><stop offset="1" stop-color="#ABB5D2"/></radialGradient>
+<radialGradient id="ct"><stop offset="0" stop-color="#8E99B8"/><stop offset=".65" stop-color="#AAB3CB"/><stop offset="1" stop-color="#C3C9DB" stop-opacity="0"/></radialGradient>
+<path id="petal" d="M0 0C-22-12-50-44-49-78C-47-112-13-128 0-158C13-128 47-112 49-78C50-44 22-12 0 0Z"/>
+<path id="sepal" d="M0 0C-34-28-34-76 0-126C34-76 34-28 0 0Z"/>
+<!-- leaf: 190 long, about 84 wide, widest below the middle -->
+<path id="leaf" d="M0 0C14-52 82-60 190 0C82 60 14 52 0 0Z"/>
+</defs>
+
+<g id="stem">
+<path d="M262 492C248 440 268 386 252 336C244 300 258 260 256 220" fill="none" stroke="url(#st)" stroke-width="21" stroke-linecap="round"/>
+<g fill="none" stroke="#6E8B4A" stroke-width="12" stroke-linecap="round">
+<path d="M255 220Q220 130 176 100"/><path d="M257 220Q292 120 332 85"/><path d="M257 220Q316 150 376 128"/>
+</g>
+</g>
+
+<g id="leaves-back">
+<use href="#leaf" fill="url(#lf)" transform="translate(252 305) rotate(-161) scale(1.18)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(258 270) rotate(-13) scale(1.22)"/>
+</g>
+
+<g id="leaves-front">
+<use href="#leaf" fill="url(#lf)" transform="translate(258 437) rotate(-172) scale(1.22 1.16)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(258 385) rotate(4) scale(1.2 1.14)"/>
+<!-- sheaths wrapping the stem -->
+<g fill="#6FC052">
+<path d="M247 416Q261 424 274 414L272 448Q260 462 247 450Z"/>
+<path d="M245 366Q258 376 272 366L270 398Q258 412 245 398Z"/>
+<path d="M240 308Q253 318 266 308L265 336Q253 348 241 336Z"/>
+</g>
+</g>
+
+<g id="leaf-midribs" fill="none" stroke="#35823A" stroke-width="7" stroke-linecap="round">
+<path d="M8 0Q90-7 162 0" transform="translate(252 305) rotate(-161) scale(1.18)"/>
+<path d="M8 0Q90 7 162 0" transform="translate(258 270) rotate(-13) scale(1.22)"/>
+<path d="M8 0Q90-8 162 0" transform="translate(258 437) rotate(-172) scale(1.22 1.16)"/>
+<path d="M8 0Q90 8 162 0" transform="translate(258 385) rotate(4) scale(1.2 1.14)"/>
+</g>
+
+<g id="buds">
+<g transform="translate(180 104) rotate(-44)"><path d="M0 12C-32 6-28-34 0-52C28-34 32 6 0 12Z" fill="url(#yg)"/><path d="M0 10Q-9-18 0-46" fill="none" stroke="#4F8A30" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(330 88) rotate(34)"><path d="M0 12C-31 6-27-34 0-50C27-34 31 6 0 12Z" fill="url(#yg)"/><path d="M0 10Q9-18 0-44" fill="none" stroke="#4F8A30" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(373 130) rotate(64)"><path d="M0 10C-25 5-22-28 0-42C22-28 25 5 0 10Z" fill="url(#yg)"/></g>
+</g>
+
+<g id="sepals">
+<g transform="translate(256 220) rotate(180)"><use href="#sepal" fill="url(#yg)"/><path d="M0-40V-108" stroke="#5E9633" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(256 220) rotate(60)"><use href="#sepal" fill="url(#yg)"/><path d="M0-40V-108" stroke="#5E9633" stroke-width="7" stroke-linecap="round"/></g>
+<g transform="translate(256 220) rotate(-60)"><use href="#sepal" fill="url(#yg)"/><path d="M0-40V-108" stroke="#5E9633" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+
+<g id="petals" fill="url(#pt)">
+<use href="#petal" transform="translate(256 220)"/>
+<use href="#petal" transform="translate(256 220) rotate(120)"/>
+<use href="#petal" transform="translate(256 220) rotate(-120)"/>
+</g>
+
+<g id="petal-shading">
+<g fill="none" stroke="#D3D7E2" stroke-width="7" stroke-linecap="round">
+<g transform="translate(256 220)"><path d="M0-58Q-3-100 0-136M-12-60Q-28-82-28-106M12-60Q28-82 28-106"/></g>
+<g transform="translate(256 220) rotate(120)"><path d="M0-58Q-3-100 0-136M-12-60Q-28-82-28-106M12-60Q28-82 28-106"/></g>
+<g transform="translate(256 220) rotate(-120)"><path d="M0-58Q-3-100 0-136M-12-60Q-28-82-28-106M12-60Q28-82 28-106"/></g>
+</g>
+<circle cx="256" cy="222" r="74" fill="url(#ct)"/>
+</g>
+
+<g id="stamen-hairs" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round">
+<g transform="translate(256 228)">
+<path d="M-4-12q10-8 0-17t2-17q-7-7-3-14"/>
+<path d="M6-12q12-4 7-15t12-13q0-10 7-13"/>
+<path d="M14-6q6-11 16-6t13-11q9 2 12-5"/>
+<path d="M16 2q10-8 18 0t17-2q6 7 12 4"/>
+<path d="M13 10q12-3 13 8t16 7q1 10 9 11"/>
+<path d="M7 14q10 7 3 16t8 15q-4 8 0 13"/>
+<path d="M-3 16q7 10-3 17t0 18q-8 4-7 11"/>
+<path d="M-11 12q0 12-11 11t-8 15q-10 0-12 7"/>
+<path d="M-15 4q-8 10-17 3t-15 7q-8-5-13 0"/>
+<path d="M-16-4q-9 7-17-2t-18 1q-4-8-11-6"/>
+<path d="M-12-11q-13 2-12-10t-16-9q0-10-8-12"/>
+<path d="M-9-13q-9-9-1-16t-10-17q4-7-1-12"/>
+</g>
+</g>
+
+<g id="filaments" fill="none" stroke="#FAFAFC" stroke-width="6" stroke-linecap="round">
+<path d="M256 228Q266 208 262 186M256 228Q248 214 235 213M256 228Q276 224 287 214M256 228Q240 236 226 248M256 228Q266 234 260 245M256 228Q272 244 265 270"/>
+</g>
+
+<g id="anthers" fill="#F9A51A">
+<ellipse cx="262" cy="185" rx="10" ry="15" transform="rotate(10 262 185)"/>
+<ellipse cx="235" cy="213" rx="15" ry="11" transform="rotate(30 235 213)"/>
+<ellipse cx="288" cy="214" rx="11" ry="15" transform="rotate(30 288 214)"/>
+<ellipse cx="225" cy="249" rx="11" ry="15" transform="rotate(-30 225 249)"/>
+<ellipse cx="258" cy="244" rx="10" ry="13"/>
+<ellipse cx="266" cy="271" rx="14" ry="11" transform="rotate(10 266 271)"/>
+</g>
+</svg>

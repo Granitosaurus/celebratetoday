@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="fr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="205">
+    <stop offset=".52" stop-color="#CC86E2"/><stop offset=".75" stop-color="#D597EA"/><stop offset="1" stop-color="#E3B8F4"/>
+  </radialGradient>
+  <linearGradient id="bl" gradientUnits="userSpaceOnUse" x1="0" y1="-125" x2="0" y2="-40">
+    <stop offset="0" stop-color="#CF8AE3"/><stop offset=".55" stop-color="#C77FDD"/><stop offset="1" stop-color="#A860C4"/>
+  </linearGradient>
+  <linearGradient id="ba" gradientUnits="userSpaceOnUse" x1="0" y1="-80" x2="0" y2="0">
+    <stop offset="0" stop-color="#F1F3DC"/><stop offset="1" stop-color="#D5E0A8"/>
+  </linearGradient>
+  <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8FBC74"/><stop offset="1" stop-color="#5F874F"/>
+  </linearGradient>
+  <radialGradient id="ce" cx=".35" cy=".35" r=".7">
+    <stop offset="0" stop-color="#D3E390"/><stop offset="1" stop-color="#94AA4C"/>
+  </radialGradient>
+
+  <g id="f" fill="none" stroke="url(#fr)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24-90C-40-102-52-106-60-100S-70-88-62-82"/>
+    <path d="M-24-94L-27-102C-48-112-52-134-70-138Q-82-140-80-128"/>
+    <path d="M-19-96L-22-110C-34-132-36-156-52-170Q-62-180-70-170M-36-142Q-52-148-60-141"/>
+    <path d="M-10-98L-12-116C-20-142-12-166-24-188Q-30-200-41-195M-17-159Q-32-170-34-179"/>
+    <path d="M0-98V-114C6-140-8-166 1-192Q5-205 17-202M-1-160Q12-168 15-181"/>
+    <path d="M10-98L12-116C18-140 18-160 32-178Q42-192 37-201"/>
+    <path d="M19-96L22-110C40-128 40-152 57-164Q70-172 74-160M39-141Q42-162 40-169"/>
+    <path d="M24-94L27-102C48-110 56-132 74-132Q86-132 85-145M58-123Q72-116 80-118"/>
+    <path d="M24-90C42-98 52-96 60-106S72-110 70-100"/>
+  </g>
+  <path id="b" fill="url(#bl)" d="M-12-30C-15-55-31-70-33-94Q-30-108-15-109Q0-113 15-109Q30-108 33-94C31-70 15-55 12-30Z"/>
+  <path id="p" fill="url(#ba)" d="M-11 0L-14-32C-17-52-23-62-26-76Q0-88 26-76C23-62 17-52 14-32L11 0Z"/>
+  <g id="s">
+    <path fill="none" stroke="#7D4348" stroke-width="12" stroke-linecap="round" stroke-dasharray="11 14" d="M-23-77Q0-91 23-77"/>
+    <g fill="#7D4348"><circle cx="-13" cy="-70" r="4.5"/><circle cx="1" cy="-79" r="6"/><circle cx="14" cy="-69" r="4.5"/><circle cx="-10" cy="-92" r="4"/><circle cx="12" cy="-93" r="4"/><circle cx="1" cy="-65" r="3.5"/></g>
+  </g>
+</defs>
+
+<g id="stem"><path fill="none" stroke="#6E9560" stroke-width="18" stroke-linecap="round" d="M256 226C254 320 252 400 264 483"/></g>
+<g id="leaves" fill="url(#gr)">
+  <path d="M258 463C222 468 180 458 138 420C188 428 226 434 260 445Z"/>
+  <path d="M260 450C292 437 328 428 378 424C340 460 298 474 262 468Z"/>
+</g>
+<g id="petal-fringes" transform="translate(256 224)">
+  <use href="#f"/><use href="#f" transform="rotate(72)"/><use href="#f" transform="rotate(144)"/><use href="#f" transform="rotate(216)"/><use href="#f" transform="rotate(288)"/>
+</g>
+<g id="petal-blades" transform="translate(256 224)">
+  <use href="#b"/><use href="#b" transform="rotate(72)"/><use href="#b" transform="rotate(144)"/><use href="#b" transform="rotate(216)"/><use href="#b" transform="rotate(288)"/>
+</g>
+<g id="petal-bases" transform="translate(256 224)">
+  <use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+</g>
+<g id="petal-speckles" transform="translate(256 224)">
+  <use href="#s"/><use href="#s" transform="rotate(72)"/><use href="#s" transform="rotate(144)"/><use href="#s" transform="rotate(216)"/><use href="#s" transform="rotate(288)"/>
+</g>
+<g id="centre"><circle cx="256" cy="224" r="20" fill="url(#ce)"/></g>
+<g id="styles" fill="none" stroke-linecap="round">
+  <path stroke="#7C9650" stroke-width="14" d="M251 220C240 202 240 186 225 178Q212 173 210 185M261 220C266 198 280 192 290 180Q298 168 308 176"/>
+  <path stroke="#F8F9EC" stroke-width="7" d="M251 220C240 202 240 186 225 178Q212 173 210 185M261 220C266 198 280 192 290 180Q298 168 308 176"/>
+</g>
+</svg>

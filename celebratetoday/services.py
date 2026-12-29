@@ -1034,8 +1034,18 @@ LISTED_SQL = (
     "c.is_public = 1 AND c.hidden = 0 AND COALESCE(u.banned, 0) = 0 AND c.listing = 'listed'"
 )
 
+# What kind of calendar a site calendar is, at most one each and never a topic (events have those):
+# the filter on /calendars. A new one needs two calendars. Country and name-day calendars get
+# theirs by themselves, the others from "tag" in their spec; people's own have none.
+CALENDAR_TAGS = ("oftheday", "national", "namedays", "sky")
+
 CALENDAR_SELECT = """
-SELECT c.*, u.acct AS owner_acct, u.display_name AS owner_name, u.banned AS owner_banned,
+SELECT c.*,
+       CASE WHEN c.owner_id IS NOT NULL THEN ''
+            WHEN c.country IS NOT NULL THEN 'national'
+            WHEN c.slug LIKE 'name-days-%' THEN 'namedays'
+            ELSE c.tag END AS shown_tag,
+       u.acct AS owner_acct, u.display_name AS owner_name, u.banned AS owner_banned,
        (SELECT COUNT(*) FROM calendar_events ce WHERE ce.calendar_id = c.id) AS event_count,
        (SELECT COUNT(*) FROM calendar_likes l WHERE l.calendar_id = c.id) AS likes
 FROM calendars c LEFT JOIN users u ON u.id = c.owner_id
@@ -1297,8 +1307,15 @@ OPEN_SORTS = {
 
 
 def listed_calendars(
-    conn: sqlite3.Connection, *, sort: str = "likes", limit: int = 48, offset: int = 0, q: str = ""
+    conn: sqlite3.Connection,
+    *,
+    sort: str = "likes",
+    limit: int = 48,
+    offset: int = 0,
+    q: str = "",
+    tag: str = "",
 ) -> list[dict]:
+    """Calendars anyone may browse; `tag` (CALENDAR_TAGS) keeps one kind."""
     needle = (
         "%" + q.strip().lower().replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_") + "%"
     )
@@ -1308,8 +1325,9 @@ def listed_calendars(
         # International Days has its own card above this list; other site-owned sets are listed.
         + f" AND NOT (c.owner_id IS NULL AND c.slug = '{INTERNATIONAL_SLUG}')"
         + " AND LOWER(c.title) LIKE ? ESCAPE '\\'"
+        + " AND (? = '' OR shown_tag = ?)"
         + f" ORDER BY {OPEN_SORTS.get(sort, OPEN_SORTS['likes'])} LIMIT ? OFFSET ?",
-        (needle, limit, offset),
+        (needle, tag, tag, limit, offset),
     ).fetchall()
 
 
@@ -1510,24 +1528,26 @@ def _absorb_calendars(
 
 def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, int, int]:
     """Sync a curated calendar owned by the site to a spec:
-    {"title", "blurb", "emoji", "events": [{name, emoji, month, day, year?, scope?, tags?,
-    description?, rule?, dates?}]}. A row with `rule` or `dates` moves (see moving.py), on one
-    with `year` the event is that year's only. "was": ["astronomy-2027"] names site calendars
-    this one takes the place of: the first is renamed when this one doesn't exist yet, others
-    are merged into it (`_absorb_calendars`). Events that already exist in the library are
-    reused, new ones are public library events with source "set" (kept out of International Days
-    unless the spec says "international": true). A spec with "country": "LT" fills that country's
-    calendar (its public holidays, tagged `holiday`, which is added to reused library events too)
-    and leaves the country's library events in it alone. Idempotent, and the spec wins: set events
-    (source set/set-official) take the spec's emoji, and when no other calendar holds them its
-    other fields too; events that left the spec are dropped from the calendar, and deleted when a
-    set event ends up in no calendar. Library events from other sources are never changed or
-    deleted.
+    {"title", "blurb", "emoji", "tag" (CALENDAR_TAGS), "events": [{name, emoji, month, day,
+    year?, scope?, tags?, description?, rule?, dates?}]}. A row with `rule` or `dates` moves
+    (see moving.py), on one with `year` the event is that year's only. "was": ["astronomy-2027"]
+    names site calendars this one takes the place of: the first is renamed when this one doesn't
+    exist yet, others are merged into it (`_absorb_calendars`). Events that already exist in the
+    library are reused, new ones are public library events with source "set" (kept out of
+    International Days unless the spec says "international": true). A spec with "country": "LT"
+    fills that country's calendar (its public holidays, tagged `holiday`, which is added to
+    reused library events too) and leaves the country's library events in it alone. Idempotent,
+    and the spec wins: set events (source set/set-official) take the spec's emoji, and when no
+    other calendar holds them its other fields too; events that left the spec are dropped from
+    the calendar, and deleted when a set event ends up in no calendar. Library events from other
+    sources are never changed or deleted.
     Returns (calendar, new events, added)."""
     title = spec.get("title")
     country = spec.get("country")
     if country is not None and country not in COUNTRIES:
         raise InputError("Unknown country {country}.", country=str(country))
+    if spec.get("tag", "") not in ("", *CALENDAR_TAGS):
+        raise InputError("Unknown tag {tag}.", tag=str(spec["tag"]))
     if country:
         c = ensure_country_calendar(
             conn, country, str(title or ""), spec.get("blurb", ""), spec.get("emoji", "")
@@ -1611,8 +1631,9 @@ def import_calendar_spec(conn: sqlite3.Connection, spec: dict) -> tuple[dict, in
         fill_site_calendars(conn)
     meta = _calendar_meta(title, spec.get("blurb", ""), spec.get("emoji", ""))
     conn.execute(
-        "UPDATE calendars SET blurb = ?, emoji = ?, is_public = 1, listing = 'listed' WHERE id = ?",
-        (*meta[1:], c["id"]),
+        "UPDATE calendars SET blurb = ?, emoji = ?, tag = ?, is_public = 1, listing = 'listed'"
+        " WHERE id = ?",
+        (*meta[1:], spec.get("tag", ""), c["id"]),
     )
     if country and meta[0] != c["title"]:
         conn.execute(
@@ -3073,7 +3094,9 @@ def stats(conn: sqlite3.Connection) -> dict:
 # The front page is laid out from named site calendars, each themed into its own section,
 # rather than from whatever happens to be popular. A calendar that doesn't exist (yet) leaves
 # its section out. Stories come from International Days.
-FRONT_FEATURES = ("animals", "fruit", "cities", "emoji")
+# Four show at a time on a wide screen; the arrows bring in the rest (`.features-grid`).
+FRONT_FEATURES = ("animals", "fruit", "mushrooms", "flowers", "emoji", "cities")
+FRONT_FEATURES_SHOWN = 4
 FRONT_SKY = "astronomy"
 FRONT_FEATURE_MAX = 12  # events per "of the day" card, stepped through with arrows
 # Name days: every site calendar whose slug starts with this, one country each, stepped through

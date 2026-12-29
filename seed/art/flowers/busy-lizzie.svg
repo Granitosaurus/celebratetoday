@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC9E4"/><stop offset=".5" stop-color="#F79DCB"/><stop offset="1" stop-color="#EE85BC"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="-90" y1="-220" x2="90" y2="-40"><stop offset="0" stop-color="#66BE62"/><stop offset="1" stop-color="#3A9446"/></linearGradient>
+<radialGradient id="e"><stop offset="0" stop-color="#C2187A"/><stop offset=".42" stop-color="#C2187A"/><stop offset=".65" stop-color="#C2187A" stop-opacity=".55"/><stop offset="1" stop-color="#C2187A" stop-opacity="0"/></radialGradient>
+<radialGradient id="s" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E0F7AE"/><stop offset=".55" stop-color="#A9DA6C"/><stop offset="1" stop-color="#80B94A"/></radialGradient>
+<path id="leaf" d="M0 0Q14-6 33-18L30-29Q47-32 64-47L58-58Q72-62 85-80L75-89Q86-96 92-116L80-122Q87-135 85-153L72-155Q73-171 65-188L53-187Q50-205 37-219L27-216Q20-250 0-282Q-20-250-27-216L-37-219Q-50-205-53-187L-65-188Q-73-171-72-155L-85-153Q-87-135-80-122L-92-116Q-86-96-75-89L-85-80Q-72-62-58-58L-64-47Q-47-32-30-29L-33-18Q-14-6 0 0Z"/>
+<path id="petal" d="M0 0C-28-26-87-70-87-124C-87-166-49-185 0-185C49-185 87-166 87-124C87-70 28-26 0 0Z"/>
+<path id="vein" d="M0-20Q6-130 0-238M2-92L48-135M2-92L-48-135M3-150L44-190M3-150L-42-190" fill="none" stroke="#C4EBB0" stroke-linecap="round"/>
+</defs>
+<g id="leaves-back" fill="url(#l)">
+<use href="#leaf" transform="translate(225 215) rotate(-47)"/>
+<use href="#leaf" transform="translate(268 213) rotate(49)"/>
+<use href="#leaf" transform="translate(230 250) rotate(-134)"/>
+</g>
+<g id="leaf-veins" stroke-width="11">
+<use href="#vein" transform="translate(225 215) rotate(-47)"/>
+<use href="#vein" transform="translate(268 213) rotate(49)"/>
+<use href="#vein" transform="translate(230 250) rotate(-134)"/>
+</g>
+<g id="pod-stalk" fill="none" stroke="#4E9440" stroke-width="14" stroke-linecap="round"><path d="M320 290C385 290 424 318 436 364"/></g>
+<g id="seed-pod">
+<path transform="translate(443 418) rotate(-14)" fill="url(#s)" d="M0-66C10-48 39-30 39 2C39 34 12 48 0 68C-12 48-39 34-39 2C-39-30-10-48 0-66Z"/>
+<path transform="translate(443 418) rotate(-14)" fill="none" stroke="#6FA83E" stroke-width="7" stroke-linecap="round" d="M2-44Q22 2 2 46"/>
+</g>
+<g id="petal-top"><use href="#petal" fill="url(#p)" transform="translate(245 235)"/></g>
+<g id="petals-side" fill="url(#p)">
+<g transform="translate(245 235) rotate(-72)"><use href="#petal"/></g>
+<g transform="translate(245 235) rotate(72)"><use href="#petal"/></g>
+</g>
+<g id="petals-bottom" fill="url(#p)">
+<g transform="translate(245 235) rotate(-144)"><use href="#petal"/></g>
+<g transform="translate(245 235) rotate(144)"><use href="#petal"/></g>
+</g>
+<g id="petal-shading" fill="#D968A6" opacity=".95">
+<path transform="translate(245 235) rotate(-72) scale(1 1)" d="M0 0C28-26 87-70 87-126C111-86 66-18 0 0Z"/>
+<path transform="translate(245 235) rotate(72) scale(-1 1)" d="M0 0C28-26 87-70 87-126C111-86 66-18 0 0Z"/>
+<path transform="translate(245 235) rotate(-144) scale(1 1)" d="M0 0C28-26 87-70 87-126C111-86 66-18 0 0Z"/>
+<path transform="translate(245 235) rotate(144) scale(-1 1)" d="M0 0C28-26 87-70 87-126C111-86 66-18 0 0Z"/>
+<path transform="translate(245 235) rotate(144) scale(1 1)" d="M0 0C28-26 87-70 87-126C111-86 66-18 0 0Z"/>
+</g>
+<g id="eye-blush"><circle cx="245" cy="235" r="52" fill="url(#e)"/></g>
+<g id="centre-column">
+<path d="M245 232L253 250" stroke="#6E2A86" stroke-width="24" stroke-linecap="round"/>
+<circle cx="250" cy="243" r="5" fill="#C9A0DA"/>
+</g>
+</svg>

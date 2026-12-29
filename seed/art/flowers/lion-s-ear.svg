@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gb" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7CBF55"/><stop offset=".6" stop-color="#559C41"/><stop offset="1" stop-color="#3B7536"/></radialGradient>
+<linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#C6E38C"/><stop offset="1" stop-color="#94BC62"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ACB63"/><stop offset="1" stop-color="#469B48"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9238"/><stop offset="1" stop-color="#F2641A"/></linearGradient>
+<g id="f">
+<path fill="url(#gf)" d="M0,-8 C12,-18 22,-22 34,-21 C50,-20 61,-9 62,8 L61,21 L54,16 L46,21 C45,4 40,-3 30,-3 C20,-3 13,2 5,10 Z"/>
+<path fill="none" stroke="#FFC078" stroke-width="4" stroke-linecap="round" d="M11,-10 C28,-19 45,-15 53,0"/>
+</g>
+<path id="sp" d="M-10,-44 Q-3,-54 0,-69 Q3,-54 10,-44 Z"/>
+<g id="ring" fill="#A9D36C">
+<use href="#sp"/><use href="#sp" transform="rotate(22.5)"/><use href="#sp" transform="rotate(45)"/><use href="#sp" transform="rotate(67.5)"/><use href="#sp" transform="rotate(90)"/><use href="#sp" transform="rotate(112.5)"/><use href="#sp" transform="rotate(135)"/><use href="#sp" transform="rotate(157.5)"/><use href="#sp" transform="rotate(180)"/><use href="#sp" transform="rotate(202.5)"/><use href="#sp" transform="rotate(225)"/><use href="#sp" transform="rotate(247.5)"/><use href="#sp" transform="rotate(270)"/><use href="#sp" transform="rotate(292.5)"/><use href="#sp" transform="rotate(315)"/><use href="#sp" transform="rotate(337.5)"/>
+</g>
+<path id="t" fill="#BCE07E" d="M-8,6 Q-2,-3 0,-19 Q3,-3 8,6 Q0,0 -8,6Z"/>
+<g id="tex">
+<use href="#t" transform="translate(-3,-30)"/><use href="#t" transform="translate(-28,-21) rotate(-45)"/><use href="#t" transform="translate(25,-23) rotate(42)"/><use href="#t" transform="translate(-32,6) rotate(-92)"/><use href="#t" transform="translate(32,5) rotate(88)"/><use href="#t" transform="translate(2,-5) rotate(10)"/><use href="#t" transform="translate(-18,27) rotate(-145)"/><use href="#t" transform="translate(18,29) rotate(148)"/><use href="#t" transform="translate(-1,20) rotate(185)"/>
+</g>
+</defs>
+
+<g id="stem">
+<path fill="url(#gs)" d="M247,494 C245,360 248,200 247,40 Q256,32 265,40 C264,200 268,360 266,494 Q256,499 247,494Z"/>
+</g>
+
+<g id="leaves-lower" fill="url(#gl)">
+<path d="M253,472 C225,458 200,458 180,462 L175,452 L163,465 L150,458 L142,470 L128,468 L123,478 L100,494 Q126,496 138,491 L148,498 L159,490 L174,497 L186,489 L202,494 C222,494 242,488 254,481Z"/>
+<path d="M259,472 C287,458 312,458 332,462 L337,452 L349,465 L362,458 L370,470 L384,468 L389,478 L412,494 Q386,496 374,491 L364,498 L353,490 L338,497 L326,489 L310,494 C290,494 270,488 258,481Z"/>
+<path d="M251,477 Q190,472 128,488 M261,477 Q322,472 384,488" fill="none" stroke="#BCE58A" stroke-width="5" stroke-linecap="round"/>
+</g>
+
+<g id="flowers-back-lower">
+<use href="#f" transform="translate(283,372) rotate(-24)"/>
+<use href="#f" transform="translate(229,372) rotate(24) scale(-1,1)"/>
+</g>
+<g id="ball-lower"><circle cx="256" cy="411" r="54" fill="url(#gb)"/></g>
+<g id="spines-lower">
+<use href="#ring" transform="translate(256,411) scale(1.05) rotate(4)"/>
+<use href="#tex" transform="translate(256,411) scale(1.05)"/>
+</g>
+<g id="flowers-front-lower">
+<use href="#f" transform="translate(298,408) rotate(3)"/>
+<use href="#f" transform="translate(214,408) scale(-1,1) rotate(3)"/>
+<use href="#f" transform="translate(280,433) rotate(24) scale(.92)"/>
+<use href="#f" transform="translate(232,433) scale(-.92,.92) rotate(26)"/>
+<use href="#f" transform="translate(231,407) scale(-.72,.72) rotate(40)"/>
+<use href="#f" transform="translate(265,425) rotate(44) scale(.72)"/>
+</g>
+
+<g id="flowers-back-upper">
+<use href="#f" transform="translate(281,103) rotate(-24) scale(.95)"/>
+<use href="#f" transform="translate(231,103) rotate(24) scale(-.95,.95)"/>
+</g>
+<g id="ball-upper"><circle cx="256" cy="140" r="51" fill="url(#gb)"/></g>
+<g id="spines-upper">
+<use href="#ring" transform="translate(256,140) rotate(-5)"/>
+<use href="#tex" transform="translate(256,140) scale(-1,1)"/>
+</g>
+<g id="flowers-front-upper">
+<use href="#f" transform="translate(296,137) rotate(5) scale(.95)"/>
+<use href="#f" transform="translate(216,139) scale(-.95,.95) rotate(2)"/>
+<use href="#f" transform="translate(278,163) rotate(27) scale(.88)"/>
+<use href="#f" transform="translate(235,164) scale(-.88,.88) rotate(23)"/>
+<use href="#f" transform="translate(279,136) rotate(44) scale(.7)"/>
+<use href="#f" transform="translate(245,154) scale(-.7,.7) rotate(56)"/>
+</g>
+
+<g id="leaves-top" fill="url(#gl)">
+<path d="M252,60 C228,62 204,58 190,48 L177,52 L176,40 L163,39 L164,28 L140,21 Q157,18 171,22 L177,16 L188,24 L201,21 L208,32 L222,31 C236,34 249,42 256,50Z"/>
+<path d="M260,60 C284,62 308,58 322,48 L335,52 L336,40 L349,39 L348,28 L372,21 Q355,18 341,22 L335,16 L324,24 L311,21 L304,32 L290,31 C276,34 263,42 256,50Z"/>
+<path d="M249,52 Q245,36 256,20 Q267,36 263,52Z"/>
+<path d="M252,54 Q212,48 160,27 M260,54 Q300,48 352,27" fill="none" stroke="#BCE58A" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

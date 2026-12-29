@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FBFAF4"/><stop offset=".5" stop-color="#E4E3DA"/><stop offset="1" stop-color="#C4C1B4"/>
+  </linearGradient>
+  <path id="d" d="M0,-85 C42,-85 68,-48 68,0 C68,50 40,85 0,85 C-40,85 -68,50 -68,0 C-68,-48 -42,-85 0,-85Z"/>
+  <path id="t" d="M-8,-82 Q-4,-97 -1,-115 Q0,-119 2,-115 Q4,-97 8,-82Z"/>
+  <path id="s" d="M-2,-13 C8,-14 14,-7 13,2 C12,11 3,16 -5,12 C-11,9 -7,4 -7,0 C-7,-4 -13,-5 -10,-9 C-8,-12 -5,-13 -2,-13Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#9A7B50" stroke-linecap="round">
+  <path d="M252,491 C262,460 256,435 256,410 C258,370 255,330 256,288" stroke-width="14"/>
+  <path d="M256,365 Q250,325 236,308 M256,365 Q262,325 276,308" stroke-width="13"/>
+</g>
+<g id="stalks" fill="none" stroke="#9A7B50" stroke-width="12" stroke-linecap="round">
+  <path d="M256,290 Q253,255 256,215"/>
+  <path d="M236,308 Q215,280 200,245"/>
+  <path d="M276,308 Q297,280 312,245"/>
+  <path d="M256,414 Q246,370 208,343"/>
+  <path d="M256,414 Q266,370 304,343"/>
+</g>
+<g id="disc-back-left"><use xlink:href="#d" transform="translate(138 192) rotate(-50)" fill="url(#m)" fill-opacity=".9"/></g>
+<g id="disc-back-right"><use xlink:href="#d" transform="translate(374 192) rotate(50)" fill="url(#m)" fill-opacity=".9"/></g>
+<g id="disc-left"><use xlink:href="#d" transform="translate(132 365) rotate(-105)" fill="url(#m)" fill-opacity=".9"/></g>
+<g id="disc-right"><use xlink:href="#d" transform="translate(380 365) rotate(105)" fill="url(#m)" fill-opacity=".9"/></g>
+<g id="disc-front"><use xlink:href="#d" transform="translate(256 136)" fill="url(#m)" fill-opacity=".85"/></g>
+<g id="seeds" fill="#6B4A32">
+  <g transform="translate(138 192) rotate(-50)">
+    <use xlink:href="#s" transform="translate(-40 -28) rotate(20)"/><use xlink:href="#s" transform="translate(39 -8) rotate(160)"/><use xlink:href="#s" transform="translate(-31 42) rotate(-30)"/>
+  </g>
+  <g transform="translate(374 192) rotate(50)">
+    <use xlink:href="#s" transform="translate(36 -38) rotate(150)"/><use xlink:href="#s" transform="translate(-40 2) rotate(10)"/><use xlink:href="#s" transform="translate(30 41) rotate(210)"/>
+  </g>
+  <g transform="translate(132 365) rotate(-105)">
+    <use xlink:href="#s" transform="translate(-38 -26) rotate(40)"/><use xlink:href="#s" transform="translate(39 22) rotate(190)"/>
+  </g>
+  <g transform="translate(380 365) rotate(105)">
+    <use xlink:href="#s" transform="translate(38 -26) rotate(140)"/><use xlink:href="#s" transform="translate(-39 22) rotate(-10)"/>
+  </g>
+  <g transform="translate(256 136)">
+    <use xlink:href="#s" transform="translate(-37 -36) rotate(35)"/><use xlink:href="#s" transform="translate(41 -4) rotate(175)"/><use xlink:href="#s" transform="translate(-33 36) rotate(-25)"/>
+  </g>
+</g>
+<g id="disc-rims" fill="none" stroke="#968A6D" stroke-width="12">
+  <!-- back rims are dimmed where they pass behind the translucent front disc -->
+  <mask id="v" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <use xlink:href="#d" transform="translate(256 136)" fill="#666" stroke="none"/>
+  </mask>
+  <g mask="url(#v)">
+    <use xlink:href="#d" transform="translate(138 192) rotate(-50)"/>
+    <use xlink:href="#d" transform="translate(374 192) rotate(50)"/>
+  </g>
+  <use xlink:href="#d" transform="translate(132 365) rotate(-105)"/>
+  <use xlink:href="#d" transform="translate(380 365) rotate(105)"/>
+  <use xlink:href="#d" transform="translate(256 136)"/>
+</g>
+<g id="disc-tips" fill="#85765A" stroke="#85765A" stroke-width="3" stroke-linejoin="round">
+  <use xlink:href="#t" transform="translate(138 192) rotate(-50)"/>
+  <use xlink:href="#t" transform="translate(374 192) rotate(50)"/>
+  <use xlink:href="#t" transform="translate(132 365) rotate(-105)"/>
+  <use xlink:href="#t" transform="translate(380 365) rotate(105)"/>
+  <use xlink:href="#t" transform="translate(256 136)"/>
+</g>
+<g id="sheen" fill="none" stroke="#FFFEF8" stroke-width="14" stroke-linecap="round" stroke-opacity=".9">
+  <path d="M224,135 Q223,84 260,69"/>
+  <path d="M96,196 Q85,160 112,143"/>
+  <path d="M345,159 Q372,142 401,161"/>
+  <path d="M82,372 Q78,345 102,332"/>
+  <path d="M380,330 Q408,326 428,346"/>
+</g>
+</svg>

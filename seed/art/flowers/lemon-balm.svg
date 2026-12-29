@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" d="M12-4Q-8-10 2-28Q-12-45 12-52Q9-75 33-69Q40-92 60-77Q78-95 90-74Q113-87 119-64Q143-73 146-49Q170-54 171-31Q192-35 190-15Q208-14 206 0Q208 14 190 15Q192 35 171 31Q170 54 146 49Q143 73 119 64Q113 87 90 74Q78 95 60 77Q40 92 33 69Q9 75 12 52Q-12 45 2 28Q-8 10 12 4Z"/>
+<g id="pucker">
+<ellipse cx="23" cy="-42" rx="11" ry="15"/><ellipse cx="57" cy="-49" rx="14" ry="17"/><ellipse cx="97" cy="-44" rx="14" ry="17"/><ellipse cx="135" cy="-32" rx="13" ry="13"/><ellipse cx="170" cy="-13" rx="12" ry="8"/>
+<ellipse cx="23" cy="42" rx="11" ry="15"/><ellipse cx="57" cy="49" rx="14" ry="17"/><ellipse cx="97" cy="44" rx="14" ry="17"/><ellipse cx="135" cy="32" rx="13" ry="13"/><ellipse cx="170" cy="13" rx="12" ry="8"/>
+</g>
+<path id="side" d="M18 0Q42-22 38-63M52 0Q78-24 79-66M91 0Q115-20 120-53M129 0Q149-13 156-35M18 0Q42 22 38 63M52 0Q78 24 79 66M91 0Q115 20 120 53M129 0Q149 13 156 35"/>
+<path id="mid" d="M6-8Q100-6 184 0Q100 6 6 8Z"/>
+<g id="veins" fill="none" stroke-linecap="round">
+<use href="#side" stroke="#2F7A2B" stroke-width="19" opacity=".65"/>
+<use href="#side" stroke="#CDEE98" stroke-width="9"/>
+<use href="#mid" fill="#CDEE98" stroke="#CDEE98" stroke-width="4"/>
+</g>
+<linearGradient id="gl" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#94DC58"/><stop offset=".55" stop-color="#64BE41"/><stop offset="1" stop-color="#3D9032"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#94DC58"/><stop offset=".55" stop-color="#64BE41"/><stop offset="1" stop-color="#3D9032"/></linearGradient>
+<linearGradient id="yl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2F27C"/><stop offset="1" stop-color="#9AD84C"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9DC7A"/><stop offset="1" stop-color="#6C9E40"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFEF6"/><stop offset=".6" stop-color="#FBF7E6"/><stop offset="1" stop-color="#DDD6B4"/></linearGradient>
+<g id="calyx"><path d="M0-5Q10-12 23-10L18-4L25 2L17 4L21 11Q8 11 0 5Z" fill="#9CC46A"/></g>
+<g id="bloom">
+<path d="M13-6Q22-9 26-12Q30-24 43-21Q53-17 49-7Q41-12 34-5Q41-4 48 0Q55 7 47 10Q52 19 43 21Q34 23 29 13Q24 7 13 5Z" fill="url(#pt)" stroke="#6F8A45" stroke-width="4" stroke-linejoin="round"/>
+<path d="M27-3Q35-4 34 3Q28 5 26 1Z" fill="#C9BE8C"/>
+</g>
+</defs>
+
+<g id="stem">
+<path d="M247 494Q246 300 251 96Q256 86 261 96Q266 300 265 494Q256 500 247 494Z" fill="url(#st)"/>
+</g>
+<g id="lower-leaf-stalks" fill="none" stroke="#8FBF58" stroke-linecap="round">
+<path d="M254 424Q228 418 198 398M258 424Q284 418 314 398" stroke-width="14"/>
+<path d="M254 288Q236 283 212 269M258 288Q276 283 300 269" stroke-width="12"/>
+<path d="M254 174Q245 169 232 160M258 174Q267 169 280 160" stroke-width="11"/>
+</g>
+<g id="lower-leaves">
+<use href="#leaf" fill="url(#gl)" transform="translate(204 401) rotate(172) scale(.88 .85)"/>
+<use href="#leaf" fill="url(#gr)" transform="matrix(-1 0 0 1 512 0) translate(204 401) rotate(172) scale(.88 .85)"/>
+</g>
+<g id="lower-leaf-veins">
+<g transform="translate(204 401) rotate(172) scale(.88 .85)"><use href="#pucker" fill="#84D458" opacity=".65"/><use href="#veins"/></g>
+<g transform="matrix(-1 0 0 1 512 0) translate(204 401) rotate(172) scale(.88 .85)"><use href="#pucker" fill="#84D458" opacity=".65"/><use href="#veins"/></g>
+</g>
+<g id="middle-leaves">
+<use href="#leaf" fill="url(#gl)" transform="translate(217 272) rotate(194) scale(.7 .67)"/>
+<use href="#leaf" fill="url(#gr)" transform="matrix(-1 0 0 1 512 0) translate(217 272) rotate(194) scale(.7 .67)"/>
+</g>
+<g id="middle-leaf-veins">
+<g transform="translate(217 272) rotate(194) scale(.7 .67)"><use href="#pucker" fill="#84D458" opacity=".65"/><use href="#veins"/></g>
+<g transform="matrix(-1 0 0 1 512 0) translate(217 272) rotate(194) scale(.7 .67)"><use href="#pucker" fill="#84D458" opacity=".65"/><use href="#veins"/></g>
+</g>
+<g id="upper-leaves">
+<use href="#leaf" fill="url(#yl)" transform="translate(235 162) rotate(214) scale(.47 .46)"/>
+<use href="#leaf" fill="url(#yl)" transform="matrix(-1 0 0 1 512 0) translate(235 162) rotate(214) scale(.47 .46)"/>
+</g>
+<g id="upper-leaf-veins" fill="none" stroke="#D3EE9C" stroke-linecap="round">
+<path id="uv" transform="translate(235 162) rotate(214) scale(.47 .46)" d="M8 0H175M45 0Q70-20 74-54M100 0Q122-15 128-40M45 0Q70 20 74 54M100 0Q122 15 128 40" stroke-width="13"/>
+<use href="#uv" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="flower-calyxes">
+<path d="M256 284L227 272M256 284L285 272M256 278L241 242M256 278L271 242M256 171L232 158M256 171L280 158M256 166L246 138M256 166L266 138" stroke="#9CC46A" stroke-width="8" fill="none" stroke-linecap="round"/>
+<use href="#calyx" transform="translate(229 273) rotate(-155) scale(.82)"/>
+<use href="#calyx" transform="translate(283 273) rotate(-25) scale(.82)"/>
+<use href="#calyx" transform="translate(242 245) rotate(-112) scale(.82)"/>
+<use href="#calyx" transform="translate(270 245) rotate(-68) scale(.82)"/>
+<use href="#calyx" transform="translate(234 159) rotate(-157) scale(.7)"/>
+<use href="#calyx" transform="translate(278 159) rotate(-23) scale(.7)"/>
+<use href="#calyx" transform="translate(247 141) rotate(-112) scale(.7)"/>
+<use href="#calyx" transform="translate(265 141) rotate(-68) scale(.7)"/>
+</g>
+<g id="flowers">
+<use href="#bloom" transform="translate(229 273) rotate(-155) scale(.82 -.82)"/>
+<use href="#bloom" transform="translate(283 273) rotate(-25) scale(.82)"/>
+<use href="#bloom" transform="translate(242 245) rotate(-112) scale(.82 -.82)"/>
+<use href="#bloom" transform="translate(270 245) rotate(-68) scale(.82)"/>
+<use href="#bloom" transform="translate(234 159) rotate(-157) scale(.7 -.7)"/>
+<use href="#bloom" transform="translate(278 159) rotate(-23) scale(.7)"/>
+<use href="#bloom" transform="translate(247 141) rotate(-112) scale(.7 -.7)"/>
+<use href="#bloom" transform="translate(265 141) rotate(-68) scale(.7)"/>
+</g>
+<g id="top-leaves">
+<use href="#leaf" fill="#8CCB4A" transform="translate(253 100) rotate(-113) scale(.33 .26)"/>
+<use href="#leaf" fill="url(#yl)" transform="translate(259 100) rotate(-70) scale(.36 .28)"/>
+<path d="M256 102Q259 70 274 45" fill="none" stroke="#D3EE9C" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>

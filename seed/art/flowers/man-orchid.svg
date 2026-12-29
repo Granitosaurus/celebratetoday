@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="h" cx=".32" cy=".28" r=".85"><stop offset="0" stop-color="#FFFFE0"/><stop offset=".6" stop-color="#F0F5A0"/><stop offset="1" stop-color="#D5DE6C"/></radialGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#BCE070"/><stop offset="1" stop-color="#94C050"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4D66C"/><stop offset="1" stop-color="#78B450"/></linearGradient>
+<g id="lip" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 18V64M-3 32Q-18 40 -24 66M3 32Q18 40 24 66M-3 62Q-8 76 -12 95M3 62Q8 76 12 95" stroke="#E0784A" stroke-width="14"/>
+<path d="M0 20V62" stroke="#E0784A" stroke-width="20"/>
+<path d="M0 18V64M-3 32Q-18 40 -24 66M3 32Q18 40 24 66M-3 62Q-8 76 -12 95M3 62Q8 76 12 95" stroke="#FFD640" stroke-width="10"/>
+<path d="M0 20V62" stroke="#FFD640" stroke-width="16"/>
+<path d="M0 34V54" stroke="#F59C45" stroke-width="5"/>
+</g>
+<g id="hood">
+<path d="M0-26C17-26 26-11 26 3C26 18 14 25 0 25C-14 25-26 18-26 3C-26-11-17-26 0-26Z" fill="url(#h)" stroke="#B87038" stroke-width="4"/>
+</g>
+<path id="vein" d="M-6-22Q-18-3-10 21M6-22Q18-3 10 21" fill="none" stroke="#B0602C" stroke-width="6" stroke-linecap="round"/>
+</defs>
+<g id="leaves"><path d="M250 494C226 494 192 482 176 446C210 454 242 468 262 486Z" fill="url(#l)"/><path d="M262 494C288 492 320 482 336 452C302 456 272 468 252 488Z" fill="url(#l)"/></g>
+<g id="stem"><path d="M240 494C242 380 248 200 252 70H260C266 200 270 380 272 494Q256 500 240 494Z" fill="url(#s)"/></g>
+<g id="flowers-back" fill="none" stroke="#8CBA4C" stroke-width="14" stroke-linecap="round">
+<path d="M256 178Q236 170 218 148M256 296Q236 288 218 266M258 140Q276 134 294 114M260 254Q276 248 294 227M262 364Q278 356 294 337M256 216V194M256 330V308"/>
+</g>
+<g id="flowers-side-left">
+<g transform="translate(214 144) rotate(10)"><use xlink:href="#lip"/><use xlink:href="#hood"/></g>
+<g transform="translate(214 262) rotate(10)"><use xlink:href="#lip"/><use xlink:href="#hood"/></g>
+</g>
+<g id="flowers-side-right">
+<g transform="translate(298 111) rotate(-10)"><use xlink:href="#lip"/><use xlink:href="#hood"/></g>
+<g transform="translate(298 223) rotate(-10)"><use xlink:href="#lip"/><use xlink:href="#hood"/></g>
+<g transform="translate(297 334) rotate(-9)"><use xlink:href="#lip"/><use xlink:href="#hood"/></g>
+</g>
+<g id="lips-front">
+<use xlink:href="#lip" transform="translate(255 191)"/>
+<use xlink:href="#lip" transform="translate(255 308)"/>
+</g>
+<g id="hoods-front">
+<use xlink:href="#hood" transform="translate(255 191)"/>
+<use xlink:href="#hood" transform="translate(255 308)"/>
+</g>
+<g id="hood-veins">
+<use xlink:href="#vein" transform="translate(214 144) rotate(10)"/>
+<use xlink:href="#vein" transform="translate(214 262) rotate(10)"/>
+<use xlink:href="#vein" transform="translate(298 111) rotate(-10)"/>
+<use xlink:href="#vein" transform="translate(298 223) rotate(-10)"/>
+<use xlink:href="#vein" transform="translate(297 334) rotate(-9)"/>
+<use xlink:href="#vein" transform="translate(255 191)"/>
+<use xlink:href="#vein" transform="translate(255 308)"/>
+</g>
+<g id="buds" fill="#D2E67C" stroke="#8CB040" stroke-width="4">
+<ellipse cx="240" cy="90" rx="13" ry="18" transform="rotate(-32 240 90)"/>
+<ellipse cx="270" cy="69" rx="13" ry="18" transform="rotate(30 270 69)"/>
+<ellipse cx="245" cy="54" rx="12" ry="17" transform="rotate(-22 245 54)"/>
+<ellipse cx="258" cy="36" rx="11" ry="16"/>
+</g>
+</svg>

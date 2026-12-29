@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="60" y1="180" x2="340" y2="480"><stop offset="0" stop-color="#D9485C"/><stop offset="1" stop-color="#A52C42"/></linearGradient>
+<linearGradient id="lin" gradientUnits="userSpaceOnUse" x1="60" y1="180" x2="340" y2="480"><stop offset="0" stop-color="#EDA585"/><stop offset="1" stop-color="#D4775C"/></linearGradient>
+<radialGradient id="pulp" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".6" stop-color="#F8F1E4"/><stop offset="1" stop-color="#CFC3BC"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CCB68"/><stop offset="1" stop-color="#4E9446"/></linearGradient>
+<radialGradient id="puff" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#E4E6A8"/><stop offset="1" stop-color="#B4BA68"/></radialGradient>
+</defs>
+<g id="twig" fill="none" stroke="#876447" stroke-linecap="round">
+<path d="M42 174 Q150 152 260 162 T476 146" stroke-width="16"/>
+<path d="M140 162 Q128 144 125 118M346 162 Q358 144 360 118" stroke-width="10"/>
+<path d="M272 162 Q280 192 262 222" stroke-width="14"/>
+<path d="M434 154 Q444 196 423 250" stroke="#7E9440" stroke-width="12"/>
+</g>
+<g id="thorns" fill="#6E4C36">
+<path d="M122 162L112 189L138 166ZM144 164L164 185L158 160ZM326 163L312 188L340 165ZM350 164L372 187L364 161Z"/>
+</g>
+<g id="leaf-left" transform="translate(125 118)" fill="url(#leaf)">
+<g transform="rotate(-178)"><ellipse cx="50" rx="44" ry="23"/></g>
+<g transform="rotate(-122)"><ellipse cx="52" rx="45" ry="24"/></g>
+<g transform="rotate(-58)"><ellipse cx="52" rx="45" ry="24"/></g>
+<g transform="rotate(-2)"><ellipse cx="50" rx="44" ry="23"/></g>
+<path d="M0 0L-55 -2M0 0L-30 -48M0 0L30 -48M0 0L55 -2" stroke="#CDE6A0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="leaf-right" transform="translate(360 118)" fill="url(#leaf)">
+<g transform="rotate(-178)"><ellipse cx="50" rx="44" ry="23"/></g>
+<g transform="rotate(-122)"><ellipse cx="52" rx="45" ry="24"/></g>
+<g transform="rotate(-58)"><ellipse cx="52" rx="45" ry="24"/></g>
+<g transform="rotate(-2)"><ellipse cx="50" rx="44" ry="23"/></g>
+<path d="M0 0L-55 -2M0 0L-30 -48M0 0L30 -48M0 0L55 -2" stroke="#CDE6A0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="pod-inner">
+<path d="M262 212 Q177 128 108 232 Q-6 281 70 382 Q76 505 195 470 Q314 505 322 382 Q338 362 320 336 Q298 340 272 363 Q250 414 195 417 Q132 418 118 363 Q100 310 142 272 Q175 238 236 264 Z" fill="url(#lin)"/>
+<path d="M236 264 Q175 238 142 272 Q100 310 118 363 Q132 418 195 417 Q250 414 272 363 Q298 340 320 336" fill="none" stroke="#B83A4B" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="seeds" fill="#1E1A1C">
+<g transform="translate(186 232) rotate(-5) translate(13 28) rotate(-35)"><ellipse rx="18" ry="26"/><path d="M-9-5Q-8-15 0-18" fill="none" stroke="#8d8794" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(96 308) rotate(-75) translate(-10 28) rotate(30)"><ellipse rx="18" ry="26"/><path d="M-9-5Q-8-15 0-18" fill="none" stroke="#8d8794" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(136 419) rotate(-145) translate(12 28) rotate(-55)"><ellipse rx="18" ry="26"/><path d="M9 7Q8 16 0 19" fill="none" stroke="#8d8794" stroke-width="5" stroke-linecap="round"/></g>
+</g>
+<g id="pulp-lobes" fill="url(#pulp)" stroke="#BCA9A4" stroke-width="3" stroke-linejoin="round">
+<path transform="translate(186 232) rotate(-5)" d="M-48 4C-50-34-22-50 4-46C34-50 52-24 48 6C46 34 42 45 33 47C39 24 27 6 13 6C-1 6-13 24-7 47C-30 50-47 34-48 4Z"/>
+<path transform="translate(96 308) rotate(-75)" d="M-48 4C-50-34-22-50 4-46C34-50 52-24 48 6C46 34 34 48 10 47C16 24 4 6-10 6C-24 6-36 24-30 46C-42 40-47 28-48 4Z"/>
+<path transform="translate(136 419) rotate(-145)" d="M-48 4C-50-34-22-50 4-46C34-50 52-24 48 6C46 34 42 44 32 47C38 24 26 6 12 6C-2 6-14 24-8 47C-30 50-47 34-48 4Z"/>
+<path transform="translate(254 419) rotate(145)" d="M-48 4C-50-34-22-50 4-46C34-50 52-24 48 6C46 38 24 50-2 47C-30 50-47 34-48 4Z"/>
+</g>
+<g id="pod-outer">
+<path d="M262 208 Q178 124 110 234 Q-12 278 72 380 Q72 514 195 467 Q318 514 319 380 Q338 362 320 334 Q316 356 299 372 Q286 465 195 447 Q104 465 90 373 Q41 294 123 249 Q181 177 254 233 Q268 224 262 208Z" fill="url(#red)"/>
+</g>
+<g id="pod-highlights" fill="none" stroke="#EE7F86" stroke-width="10" stroke-linecap="round">
+<path d="M139 200Q172 171 214 188M55 320Q52 281 90 252M82 406Q90 448 124 461"/>
+</g>
+<g id="flower-filaments" transform="translate(422 252)">
+<path fill="url(#puff)" d="M0-60L8-44L20-61L23-41L40-52L37-33L57-33L45-19L65-10L48 0L64 14L45 19L55 36L36 33L39 53L22 42L16 64L6 46L-6 62L-10 44L-25 58L-24 39L-45 47L-36 30L-60 27L-46 15L-65 4L-48-5L-62-21L-43-23L-51-42L-33-35L-32-56L-18-43L-13-64L-5-45Z"/>
+<g stroke="#F9F8E0" stroke-linecap="round" fill="none">
+<path stroke-width="5" d="M0-20Q4-45 1-67M8-20Q14-45 24-63M15-15Q32-32 43-52M20-8Q42-22 60-31M22 0Q45-2 68-6M20 9Q44 12 63 23M15 16Q32 30 47 46M8 21Q18 42 22 63M0 22Q-3 44-2 68M-9 20Q-14 44-27 62M-16 15Q-30 34-46 47M-21 8Q-40 20-62 26M-22 0Q-46 1-68-4M-20-9Q-42-18-61-30M-15-16Q-30-34-44-51M-8-21Q-18-42-23-64"/>
+<path stroke-width="4" d="M5-25L12-50M22-20L39-35M28 6L50 5M20 24L33 39M4 29L8 52M-18 24L-28 40M-28 8L-50 11M-25-17L-42-31M-9-29L-13-50"/>
+</g>
+</g>
+<g id="flower-centre"><circle cx="422" cy="252" r="23" fill="#A9B83A"/></g>
+<g id="flower-buds" fill="#C6D650" stroke="#83932A" stroke-width="3">
+<circle cx="413" cy="242" r="9"/><circle cx="431" cy="243" r="9"/><circle cx="422" cy="256" r="10"/><circle cx="406" cy="258" r="8"/><circle cx="438" cy="259" r="8"/><circle cx="421" cy="270" r="7"/>
+</g>
+</svg>

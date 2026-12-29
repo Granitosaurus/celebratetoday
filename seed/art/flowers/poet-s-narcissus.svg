@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4E6B0"/><stop offset="1" stop-color="#93C389"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9DCC98"/><stop offset="1" stop-color="#79AC76"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="246" y1="0" x2="272" y2="0"><stop offset="0" stop-color="#82BC50"/><stop offset="1" stop-color="#5C8A3A"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFC"/><stop offset="1" stop-color="#E9EEEA"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6ECE9"/><stop offset="1" stop-color="#C8D2CD"/></linearGradient>
+<linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE65E"/><stop offset="1" stop-color="#F5C61E"/></linearGradient>
+<radialGradient id="gl"><stop offset="0.4" stop-color="#D3DE5E" stop-opacity="0.8"/><stop offset="1" stop-color="#EEF29E" stop-opacity="0"/></radialGradient>
+<path id="t" d="M0,0C-22,-18 -47,-58 -44,-96C-41,-132 -12,-150 0,-169C12,-150 41,-132 44,-96C47,-58 22,-18 0,0Z"/>
+<path id="s" d="M0,-30Q14,-90 2,-148Q32,-102 0,-30Z"/>
+</defs>
+<g id="leaves-back">
+<path fill="url(#lb)" d="M240,492C222,420 180,330 118,276C164,296 234,390 268,488Z"/>
+<path fill="url(#lb)" d="M246,488C278,406 330,322 400,286C360,336 312,408 278,492Z"/>
+</g>
+<g id="stem"><path fill="none" stroke="url(#st)" stroke-width="23" stroke-linecap="round" d="M256,200C258,300 262,400 258,480"/></g>
+<g id="leaves-front">
+<path fill="url(#lf)" d="M238,492C196,438 136,404 48,400C62,385 96,380 124,386C194,404 244,440 270,486Q254,502 238,492Z"/>
+<path fill="url(#lf)" d="M248,488C288,434 364,404 466,414C412,426 340,450 278,494Q260,502 248,488Z"/>
+</g>
+<g transform="translate(256 180) scale(0.95) translate(-256 -192)">
+<g id="tepals-back" fill="url(#tb)" stroke="#A5B4AD" stroke-width="5" stroke-linejoin="round">
+<use href="#t" transform="translate(256 192) rotate(60)"/>
+<use href="#t" transform="translate(256 192) rotate(180)"/>
+<use href="#t" transform="translate(256 192) rotate(300)"/>
+</g>
+<g id="tepals-front" fill="url(#tf)" stroke="#B0BEB7" stroke-width="5" stroke-linejoin="round">
+<use href="#t" transform="translate(256 192)"/>
+<use href="#t" transform="translate(256 192) rotate(120)"/>
+<use href="#t" transform="translate(256 192) rotate(240)"/>
+</g>
+<g id="tepal-shading" fill="#CBD3CF" opacity="0.75">
+<use href="#s" transform="translate(256 192)"/>
+<use href="#s" transform="translate(256 192) rotate(120)"/>
+<use href="#s" transform="translate(256 192) rotate(240)"/>
+</g>
+<g id="center-glow"><circle cx="256" cy="192" r="64" fill="url(#gl)"/></g>
+<g id="cup">
+<circle cx="258" cy="196" r="39" fill="#8F9C80" opacity="0.35"/>
+<circle cx="256" cy="192" r="32" fill="url(#cu)"/>
+</g>
+<g id="cup-rim"><path fill="none" stroke="#E5482A" stroke-width="12" stroke-linejoin="round" d="M286,192Q290.8,201.3 282,207Q281.5,217.5 271,218Q265.3,226.8 256,222Q246.7,226.8 241,218Q230.5,217.5 230,207Q221.2,201.3 226,192Q221.2,182.7 230,177Q230.5,166.5 241,166Q246.7,157.2 256,162Q265.3,157.2 271,166Q281.5,166.5 282,177Q290.8,182.7 286,192Z"/></g>
+<g id="cup-throat"><circle cx="256" cy="192" r="17" fill="#8F9A2B"/></g>
+<g id="anthers" fill="#FFE34A">
+<circle cx="256" cy="184" r="6.5"/>
+<circle cx="248" cy="197" r="6.5"/>
+<circle cx="264" cy="197" r="6.5"/>
+</g>
+</g>
+</svg>

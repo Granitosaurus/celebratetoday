@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6DC85"/><stop offset="1" stop-color="#76BC66"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#70B766"/><stop offset="1" stop-color="#539C52"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8E77A"/><stop offset="1" stop-color="#96BE48"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D5EE86"/><stop offset="1" stop-color="#A9D052"/></linearGradient>
+<linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="-30" y1="-30" x2="30" y2="30"><stop offset="0" stop-color="#FFEA45"/><stop offset="1" stop-color="#FACD14"/></linearGradient>
+<path id="p" d="M0 3C-8-7-6-22 0-39C6-22 8-7 0 3Z"/>
+<g id="star"><use href="#p"/><use href="#p" transform="rotate(51)"/><use href="#p" transform="rotate(103)"/><use href="#p" transform="rotate(154)"/><use href="#p" transform="rotate(206)"/><use href="#p" transform="rotate(257)"/><use href="#p" transform="rotate(309)"/><circle r="8"/></g>
+<g id="tuft">
+ <g fill="#E3AA0C">
+  <use href="#star" transform="translate(-22 3) rotate(-20)"/>
+  <use href="#star" transform="translate(22 3) rotate(22)"/>
+  <use href="#star" transform="translate(0 -4) rotate(5) scale(.92)"/>
+  <use href="#star" transform="translate(0 6) rotate(180) scale(.78)"/>
+ </g>
+ <g fill="url(#pt)">
+  <use href="#star" transform="translate(-24 -5) rotate(12) scale(.88)"/>
+  <use href="#star" transform="translate(23 -4) rotate(-8) scale(.88)"/>
+  <use href="#star" transform="translate(1 7) rotate(27) scale(.85)"/>
+ </g>
+ <g fill="#DDA20C">
+  <path d="M-25-11L-23-7L-18-6L-23-4L-24 1L-27-4L-31-6L-26-7Z"/>
+  <path d="M24-10L26-6L30-5L26-3L25 2L22-2L18-3L22-5Z"/>
+  <path d="M1 2L3 6L8 7L4 9L5 14L1 11L-3 13L-2 9L-6 6L-1 6Z"/>
+ </g>
+</g>
+<!-- one boat-shaped bract; the pair is mirrored, with a notch between them -->
+<path id="bl" d="M255 46C221 54 180 37 169-12C190 9 221 14 255 17Z"/>
+<path id="keel" d="M250 36C222 38 196 26 180 3" fill="none" stroke-width="5" stroke-linecap="round"/>
+<g id="bracts"><use href="#bl" fill="url(#br)"/><use href="#bl" transform="matrix(-1 0 0 1 512 0)" fill="#A3C653"/><use href="#keel" stroke="#E6F6AE"/><use href="#keel" transform="matrix(-1 0 0 1 512 0)" stroke="#C9E378"/></g>
+</defs>
+
+<g id="leaves-back">
+ <path fill="url(#lb)" d="M252 480C200 456 162 390 154 302C212 328 258 400 264 472Z"/>
+ <path fill="url(#lb)" d="M260 480C312 458 354 394 360 306C302 330 254 402 248 472Z"/>
+</g>
+<g id="stem">
+ <path fill="url(#st)" d="M247 484L248 60Q256 50 264 60L267 484Q256 494 247 484Z"/>
+</g>
+<g id="leaves-front">
+ <path fill="url(#lf)" d="M256 492C206 494 158 458 128 392C188 388 238 428 263 480Z"/>
+ <path fill="url(#lf)" d="M256 492C306 494 354 456 384 388C324 384 274 426 249 480Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#DDF2C6" stroke-width="7" stroke-linecap="round">
+ <path d="M236 440Q212 372 172 323M224 446Q188 408 171 357M245 425Q238 368 199 336"/>
+ <path d="M276 440Q302 372 343 326M289 446Q327 408 343 359M267 425Q276 368 315 339"/>
+ <path d="M242 480Q204 436 146 404M224 480Q188 466 164 434M241 460Q212 418 174 405"/>
+ <path d="M270 480Q308 434 366 400M288 480Q324 464 348 430M271 460Q300 416 338 401"/>
+</g>
+<g id="bracts-lower"><use href="#bracts" transform="translate(0 271)"/></g>
+<g id="flowers-tier-1"><use href="#tuft" transform="translate(256 292) scale(1.1 .9)"/></g>
+<g id="bracts-middle"><use href="#bracts" transform="translate(0 177)"/></g>
+<g id="flowers-tier-2"><use href="#tuft" transform="translate(256 198) scale(1.1 .9)"/></g>
+<g id="bracts-upper"><use href="#bracts" transform="translate(256 87) scale(.95 .93) translate(-256 0)"/></g>
+<g id="flowers-tier-3"><use href="#tuft" transform="translate(256 106) scale(1.04 .88)"/></g>
+<g id="flowers-tier-4"><use href="#tuft" transform="translate(256 51) scale(.92 .82)"/></g>
+<g id="petal-highlights" fill="#FFF59A">
+ <use href="#p" transform="translate(229 283) rotate(-52) scale(.75)"/><use href="#p" transform="translate(240 277) rotate(-5) scale(.7)"/>
+ <use href="#p" transform="translate(229 189) rotate(-52) scale(.75)"/><use href="#p" transform="translate(240 183) rotate(-5) scale(.7)"/>
+ <use href="#p" transform="translate(231 99) rotate(-52) scale(.7)"/><use href="#p" transform="translate(242 93) rotate(-5) scale(.65)"/>
+ <use href="#p" transform="translate(234 45) rotate(-52) scale(.62)"/><use href="#p" transform="translate(244 41) rotate(-5) scale(.58)"/>
+</g>
+</svg>

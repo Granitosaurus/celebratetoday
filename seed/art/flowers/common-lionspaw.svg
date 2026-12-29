@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="244" y1="0" x2="268" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C2DC8C"/><stop offset="1" stop-color="#86A862"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86BC4E"/><stop offset="1" stop-color="#5A8F36"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A32"/><stop offset="1" stop-color="#F8681A"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F26A1B"/><stop offset="1" stop-color="#DC4A12"/></linearGradient>
+<radialGradient id="cx" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D4EC90"/><stop offset="1" stop-color="#86AE4E"/></radialGradient>
+<radialGradient id="bd" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF8A35"/><stop offset=".6" stop-color="#D13F12"/><stop offset="1" stop-color="#A92F0C"/></radialGradient>
+<path id="leaf" d="M0-6L34-12L37-7L60-17L63-11L88-18L91-12L116-16L119-9L140-11L170 0L140 10L119 10L116 16L91 12L88 18L63 12L60 17L37 8L34 13L0 6Z"/>
+<g id="leafm"><use href="#leaf" fill="url(#lf)"/><path d="M4 0Q70-4 148 0" fill="none" stroke="#D5EA9E" stroke-width="7" stroke-linecap="round"/></g>
+<g id="back" fill="none" stroke="url(#tb)" stroke-linecap="round">
+<path stroke-width="23" d="M-20-10C-28-52-52-86-88-76"/>
+<path stroke-width="25" d="M-30 2C-68-24-118-30-157-12"/>
+<path stroke-width="23" d="M-20 20C-48 22-80 32-96 60"/>
+</g>
+<g id="front" fill="none" stroke-linecap="round">
+<g stroke="#C63A10" stroke-width="27"><path d="M-37-10C-62-48-103-67-142-45"/><path d="M-39 21C-70 9-112 7-144 30"/></g>
+<g stroke="url(#tf)" stroke-width="24"><path d="M-37-13C-62-51-103-70-142-48"/><path d="M-39 18C-70 6-112 4-144 27"/></g>
+</g>
+<g id="fuzz" fill="none" stroke="#FFC470" stroke-width="7" stroke-linecap="round">
+<path d="M-61-49C-84-64-109-68-134-54"/><path d="M-61 7C-86 3-112 3-135 18"/>
+<path d="M-74-22C-101-30-124-27-149-16"/><path d="M-39-62C-50-77-64-85-82-81"/>
+</g>
+<path id="calyx" fill="url(#cx)" transform="scale(.92)" d="M0-44L9-28L27-43L26-23L52-29L38-10L60 0L39 8L55 27L33 25L37 47L17 35L9 53L0 38L-10 53L-17 35L-37 47L-33 25L-55 27L-39 8L-60 0L-38-10L-52-29L-26-23L-27-43L-9-28Z"/>
+<g id="buds" fill="url(#bd)">
+<circle cx="-27" cy="-11" r="11"/><circle cx="23" cy="-17" r="10"/><circle cx="-22" cy="21" r="11"/><circle cx="13" cy="25" r="12"/><circle cx="33" cy="4" r="10"/>
+</g>
+</defs>
+<g id="stem"><path d="M245 66Q242 280 244 490Q256 498 268 490Q266 280 267 66Z" fill="url(#st)"/></g>
+<g id="leaves-lower">
+<use href="#leafm" transform="translate(260 452) rotate(9)"/>
+<use href="#leafm" transform="translate(252 446) scale(-1 1) rotate(11)"/>
+</g>
+<g id="leaves-upper">
+<use href="#leafm" transform="translate(260 111) rotate(-21)"/>
+<use href="#leafm" transform="translate(252 114) scale(-1 1) rotate(-17)"/>
+</g>
+<g id="lower-tubes-back"><use href="#back" transform="translate(256 357)"/><use href="#back" transform="translate(256 357) scale(-1 1) rotate(5)"/></g>
+<g id="lower-calyx"><use href="#calyx" transform="translate(256 357)"/></g>
+<g id="lower-tubes-front"><use href="#front" transform="translate(256 357)"/><use href="#front" transform="translate(256 357) scale(-1 1) rotate(5)"/></g>
+<g id="lower-buds"><use href="#buds" transform="translate(256 357)"/></g>
+<g id="upper-tubes-back"><use href="#back" transform="translate(256 189) scale(.95) rotate(4)"/><use href="#back" transform="translate(256 189) scale(-.95 .95)"/></g>
+<g id="upper-calyx"><use href="#calyx" transform="translate(256 189) scale(.95)"/></g>
+<g id="upper-tubes-front"><use href="#front" transform="translate(256 189) scale(.95) rotate(4)"/><use href="#front" transform="translate(256 189) scale(-.95 .95)"/></g>
+<g id="upper-buds"><use href="#buds" transform="translate(256 189) scale(-.95 .95)"/></g>
+<g id="top-bud-cluster">
+<path fill="url(#cx)" d="M208 74L214 61L209 49L224 46L225 32L241 35L250 22L262 33L277 27L283 42L299 43L296 58L307 68L295 79L297 92L279 91L269 102L256 94L242 102L232 91L215 93L218 81Z"/>
+<g fill="url(#bd)"><circle cx="232" cy="49" r="8"/><circle cx="259" cy="39" r="9"/><circle cx="282" cy="56" r="8"/><circle cx="250" cy="66" r="9"/><circle cx="226" cy="76" r="8"/><circle cx="276" cy="82" r="8"/></g>
+</g>
+<g id="fuzz-highlights">
+<use href="#fuzz" transform="translate(256 357)"/><use href="#fuzz" transform="translate(256 357) scale(-1 1) rotate(5)"/>
+<use href="#fuzz" transform="translate(256 189) scale(.95) rotate(4)"/><use href="#fuzz" transform="translate(256 189) scale(-.95 .95)"/>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7350"/><stop offset=".5" stop-color="#FF3626"/><stop offset="1" stop-color="#E3201B"/></linearGradient>
+<linearGradient id="k" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F42D22"/><stop offset="1" stop-color="#C41217"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8A62"/><stop offset="1" stop-color="#FF5238"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4A405C"/><stop offset=".5" stop-color="#17121F"/><stop offset="1" stop-color="#0D0912"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3E3B6"/><stop offset="1" stop-color="#8DBA89"/></linearGradient>
+<path id="l" d="M0 0C8-21 44-21 58 0C44 21 8 21 0 0Z" fill="url(#g)"/>
+<g id="wings">
+<path d="M-34 20C-46 70-60 108-64 150C-38 124-18 90-8 44Z" fill="url(#w)"/>
+<path d="M34 20C46 70 60 108 64 150C38 124 18 90 8 44Z" fill="url(#w)"/>
+</g>
+<path id="keel" d="M-35 20C-40 85-22 145 0 197C22 145 40 85 35 20Z" fill="url(#k)"/>
+<g id="std">
+<path d="M0-197C22-160 60-112 62-52C64-12 40 12 0 16C-40 12-64-12-62-52C-60-112-22-160 0-197Z" fill="url(#s)"/>
+<path d="M0-180C10-130 16-80 4-30C34-40 48-70 40-100C30-130 12-150 0-180Z" fill="#C91619" opacity=".75"/>
+<path d="M-8-164C-30-132-48-100-48-64C-34-92-18-112-10-130Z" fill="#FF8E68"/>
+</g>
+<ellipse id="boss" rx="58" ry="43" fill="url(#b)"/>
+<g id="leaf">
+<path d="M254 472Q160 400 66 438" fill="none" stroke="#8FB58A" stroke-width="14" stroke-linecap="round"/>
+<use href="#l" transform="translate(188 434) rotate(264)"/>
+<use href="#l" transform="translate(188 436) rotate(147)"/>
+<use href="#l" transform="translate(130 425) rotate(242)"/>
+<use href="#l" transform="translate(130 427) rotate(118)"/>
+<use href="#l" transform="translate(82 432) rotate(224)"/>
+<use href="#l" transform="translate(82 434) rotate(102)"/>
+<use href="#l" transform="translate(72 436) rotate(161)"/>
+</g>
+</defs>
+<g id="stem" fill="none" stroke="#B88E79" stroke-linecap="round"><path d="M256 488C252 380 260 240 256 140" stroke-width="24"/><path d="M160 118L256 154L352 118" stroke-width="17" stroke-linejoin="round"/></g>
+<g id="leaf-left"><use href="#leaf"/></g>
+<g id="leaf-right"><use href="#leaf" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="flower-left-keel" transform="translate(135 208) rotate(18) scale(.95)"><use href="#wings"/><use href="#keel"/></g>
+<g id="flower-left-standard" transform="translate(135 208) rotate(18) scale(.95)"><use href="#std"/></g>
+<g id="flower-left-boss" transform="translate(135 208) rotate(18) scale(.95)"><use href="#boss"/></g>
+<g id="flower-right-keel" transform="translate(377 208) rotate(-18) scale(.95)"><use href="#wings"/><use href="#keel"/></g>
+<g id="flower-right-standard" transform="translate(377 208) rotate(-18) scale(.95)"><use href="#std"/></g>
+<g id="flower-right-boss" transform="translate(377 208) rotate(-18) scale(.95)"><use href="#boss"/></g>
+<g id="flower-center-keel" transform="translate(256 266) scale(.96)"><use href="#keel"/></g>
+<g id="flower-center-wings" transform="translate(256 266) scale(.96)"><use href="#wings"/></g>
+<g id="flower-center-standard" transform="translate(256 266) scale(.96)"><use href="#std"/></g>
+<g id="flower-center-boss" transform="translate(256 266) scale(.96)"><use href="#boss"/></g>
+<g id="boss-shines" fill="#BFC1E2">
+<ellipse cx="-22" cy="-16" rx="17" ry="11" transform="translate(135 208) rotate(18) rotate(-28 -22 -16)"/>
+<ellipse cx="-22" cy="-16" rx="17" ry="11" transform="translate(377 208) rotate(-18) rotate(-28 -22 -16)"/>
+<ellipse cx="-22" cy="-16" rx="17" ry="11" transform="translate(256 266) rotate(-28 -22 -16)"/>
+</g>
+</svg>

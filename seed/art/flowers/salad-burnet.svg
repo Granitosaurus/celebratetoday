@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="lf" x1="0" y1="1" x2=".25" y2="0">
+    <stop offset="0" stop-color="#4C8F58"/><stop offset=".45" stop-color="#72B872"/><stop offset="1" stop-color="#B4E494"/>
+  </linearGradient>
+  <radialGradient id="bud" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#E8F5A4"/><stop offset="1" stop-color="#A6C458"/>
+  </radialGradient>
+  <radialGradient id="core" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#A84458"/><stop offset="1" stop-color="#7A2E40"/>
+  </radialGradient>
+  <!-- leaflet: base at 0,0, pointing up, three teeth per side -->
+  <g id="l">
+    <path fill="url(#lf)" stroke="url(#lf)" stroke-width="2" stroke-linejoin="round" d="M0,0C-5,0 -10,-3 -12,-6L-18,-9L-15,-15L-21,-21L-16,-26L-19,-34L-12,-35L-11,-43L-5,-42L0,-48L5,-42L11,-43L12,-35L19,-34L16,-26L21,-21L15,-15L18,-9L12,-6C10,-3 5,0 0,0Z"/>
+    <path fill="none" stroke="#3F7A50" stroke-width="4" stroke-linecap="round" d="M0,0V-31"/>
+  </g>
+  <g id="leaf">
+    <path fill="none" stroke="#3F7A50" stroke-width="10" stroke-linecap="round" d="M251,488C225,330 140,260 62,350"/>
+    <use href="#l" transform="translate(216,377) rotate(-102) scale(1.07)"/>
+    <use href="#l" transform="translate(216,377) rotate(40) scale(1.02)"/>
+    <use href="#l" transform="translate(175,329) rotate(-124) scale(1.09)"/>
+    <use href="#l" transform="translate(175,329) rotate(13) scale(1.07)"/>
+    <use href="#l" transform="translate(126,310) rotate(-164) scale(1.09)"/>
+    <use href="#l" transform="translate(126,310) rotate(-24) scale(1.07)"/>
+    <use href="#l" transform="translate(83,330) rotate(-197) scale(1.05)"/>
+    <use href="#l" transform="translate(83,330) rotate(-58) scale(1.02)"/>
+    <use href="#l" transform="translate(63,349) rotate(-124) scale(1.02)"/>
+  </g>
+  <!-- flower head, 90 x 96, centred on 0,0 -->
+  <g id="h" transform="scale(.96)">
+    <ellipse rx="41" ry="44" fill="url(#core)"/>
+    <g fill="url(#bud)">
+      <circle cx="-13" cy="-33" r="14"/><circle cx="15" cy="-32" r="14"/>
+      <circle cx="-30" cy="-13" r="15"/><circle cx="1" cy="-13" r="15"/><circle cx="31" cy="-11" r="14"/>
+      <circle cx="-17" cy="10" r="15"/><circle cx="16" cy="11" r="15"/>
+      <circle cx="-31" cy="18" r="13"/><circle cx="31" cy="17" r="13"/>
+      <circle cx="-15" cy="33" r="14"/><circle cx="14" cy="34" r="14"/>
+    </g>
+  </g>
+  <!-- crimson tufts over the top half -->
+  <path id="s" d="M-4,6L-12,-1L-5,-3L-6,-12L1,-6L8,-12L6,-3L12,0L4,7Z" fill="#B82A4C" stroke="#B82A4C" stroke-width="3" stroke-linejoin="round"/>
+  <g id="t" transform="scale(.96)">
+    <use href="#s" transform="translate(-21,-33) rotate(-35)"/>
+    <use href="#s" transform="translate(5,-43)"/>
+    <use href="#s" transform="translate(27,-27) rotate(35)"/>
+    <use href="#s" transform="translate(-38,-7) rotate(-70)"/>
+    <use href="#s" transform="translate(-6,-22) rotate(-10)"/>
+    <use href="#s" transform="translate(16,-3) rotate(20)"/>
+    <use href="#s" transform="translate(40,-4) rotate(70)"/>
+  </g>
+</defs>
+
+<g id="stem-left" fill="none" stroke="#B27C5C" stroke-width="11" stroke-linecap="round">
+  <path d="M250,488C240,360 140,300 108,190"/>
+</g>
+<g id="stem-right" fill="none" stroke="#A87254" stroke-width="11" stroke-linecap="round">
+  <path d="M262,488C272,350 378,270 404,160"/>
+</g>
+<g id="stem-center" fill="none" stroke="#B27C5C" stroke-width="11" stroke-linecap="round">
+  <path d="M256,488C250,370 260,220 256,96"/>
+</g>
+<g id="leaf-left"><use href="#leaf"/></g>
+<g id="leaf-right"><use href="#leaf" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="head-left"><use href="#h" transform="translate(106,166) rotate(-14)"/></g>
+<g id="head-right"><use href="#h" transform="translate(408,136) rotate(12)"/></g>
+<g id="head-center"><use href="#h" transform="translate(256,71)"/></g>
+<g id="crimson-tufts">
+  <use href="#t" transform="translate(106,166) rotate(-14)"/>
+  <use href="#t" transform="translate(408,136) rotate(12)"/>
+  <use href="#t" transform="translate(256,71)"/>
+</g>
+<g id="stamens">
+  <g fill="none" stroke="#C9A660" stroke-width="5" stroke-linecap="round">
+    <path d="M75,182Q52,184 46,204M82,195Q66,208 66,230M95,204Q90,222 92,244M113,205Q120,222 118,240M130,196Q148,204 150,224M137,181Q160,180 168,196"/>
+    <path d="M226,92Q206,96 202,116M236,106Q224,122 226,142M276,106Q290,120 288,142M286,92Q308,94 312,114M246,112Q240,124 242,132"/>
+  </g>
+  <g fill="#F2DFA8" stroke="#A98A48" stroke-width="3">
+    <circle cx="46" cy="207" r="8"/><circle cx="66" cy="233" r="8"/><circle cx="92" cy="247" r="8"/><circle cx="118" cy="243" r="8"/><circle cx="150" cy="227" r="8"/><circle cx="169" cy="199" r="8"/>
+    <circle cx="202" cy="119" r="8"/><circle cx="226" cy="145" r="8"/><circle cx="288" cy="145" r="8"/><circle cx="312" cy="117" r="8"/><circle cx="242" cy="135" r="7"/>
+  </g>
+</g>
+</svg>

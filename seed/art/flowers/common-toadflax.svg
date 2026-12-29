@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pet" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFFACB"/><stop offset="0.6" stop-color="#FBF3B4"/><stop offset="1" stop-color="#E9DA7C"/></linearGradient>
+<linearGradient id="petb" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F3E690"/><stop offset="1" stop-color="#D9C556"/></linearGradient>
+<radialGradient id="pal" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFCB2E"/><stop offset="0.5" stop-color="#F9A11B"/><stop offset="1" stop-color="#EC8A0A"/></radialGradient>
+<linearGradient id="spu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBDD58"/><stop offset="1" stop-color="#C4AC24"/></linearGradient>
+<linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B4D872"/><stop offset="1" stop-color="#88AC4C"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6D490"/><stop offset="1" stop-color="#78AC70"/></linearGradient>
+<linearGradient id="lfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80B276"/><stop offset="1" stop-color="#5F8A5A"/></linearGradient>
+
+<path id="spur" d="M0 0 C3 30 3 60 -5 92 C13 72 24 42 23 6 Z"/>
+<!-- side flower, faces right, tube base at 0,0 -->
+<g id="side" stroke="#CBB438" stroke-width="4" stroke-linejoin="round">
+  <path fill="url(#petb)" d="M20 -10 C28 -24 28 -50 43 -54 C56 -56 60 -38 58 -20 Z"/>
+  <path fill="url(#pet)" d="M-2 2 C6 -10 24 -12 36 -22 C42 -34 50 -48 63 -44 C78 -37 73 -18 66 -8 L58 18 C42 26 14 24 2 12 Z"/>
+  <path fill="url(#pet)" d="M28 10 C40 8 60 6 76 -4 C94 -9 100 11 84 18 C94 31 78 45 67 35 C63 52 39 49 40 32 C32 28 28 20 28 10 Z"/>
+</g>
+<path id="sidepal" fill="url(#pal)" d="M38 4 C38 -15 58 -26 73 -19 C88 -12 88 7 73 15 C58 23 38 21 38 4 Z"/>
+
+<!-- front flower, mouth at 0,0 -->
+<g id="front" stroke="#CBB438" stroke-width="4" stroke-linejoin="round">
+  <path fill="url(#pet)" d="M-5 -4 C-26 -6 -36 -32 -26 -44 C-15 -53 -3 -40 -2 -24 L2 -24 C3 -40 15 -53 26 -44 C36 -32 26 -6 5 -4 Z"/>
+  <path fill="url(#petb)" d="M-22 4 C-20 30 -8 40 -6 52 L8 52 C10 40 20 30 22 4 Z"/>
+  <path fill="url(#pet)" d="M-22 -4 C-40 -7 -52 15 -35 24 C-31 32 -21 32 -16 26 C-15 48 15 48 16 26 C21 32 31 32 35 24 C52 15 40 -7 22 -4 Z"/>
+</g>
+<path id="frontpal" fill="url(#pal)" d="M-26 2 C-26 -16 -10 -19 0 -12 C10 -19 26 -16 26 2 C26 19 11 24 0 23 C-11 24 -26 19 -26 2 Z"/>
+</defs>
+
+<g id="leaves-back">
+  <path fill="url(#lfb)" d="M255 420 C222 390 176 356 90 342 C150 368 204 400 251 438 Z"/>
+  <path fill="url(#lfb)" d="M258 396 C292 366 340 340 422 334 C356 358 308 382 262 418 Z"/>
+</g>
+<g id="stem">
+  <path fill="url(#stm)" d="M247 490 C250 420 252 330 250 240 C250 170 252 110 254 66 L262 66 C264 110 268 170 267 240 C266 330 266 420 267 490 C262 493 252 493 247 490 Z"/>
+</g>
+<g id="leaves-front">
+  <path fill="url(#lf)" d="M256 466 C214 446 162 414 74 418 C146 432 196 464 254 488 Z"/>
+  <path fill="url(#lf)" d="M261 446 C296 410 346 386 440 392 C366 408 316 438 263 470 Z"/>
+  <path fill="url(#lf)" d="M256 390 C232 366 204 344 144 298 C180 342 208 374 254 414 Z"/>
+</g>
+<g id="buds">
+  <g fill="#7FA046">
+    <path d="M258 20 C266 30 269 42 263 52 L253 52 C247 42 250 30 258 20 Z"/>
+    <path d="M236 42 C249 42 258 54 258 68 C246 70 236 58 236 42 Z"/>
+    <path d="M281 46 C281 62 272 74 258 74 C258 58 268 46 281 46 Z"/>
+  </g>
+  <g fill="#B5C84E">
+    <ellipse cx="248" cy="70" rx="10" ry="16" transform="rotate(-30 248 70)"/>
+    <ellipse cx="270" cy="76" rx="10" ry="17" transform="rotate(30 270 76)"/>
+    <ellipse cx="257" cy="55" rx="9" ry="15"/>
+  </g>
+</g>
+<g id="spurs" fill="url(#spu)">
+  <use href="#spur" transform="translate(268 130) rotate(-18) scale(.82)"/>
+  <use href="#spur" transform="translate(245 140) scale(-1 1) rotate(-18) scale(.82)"/>
+  <use href="#spur" transform="translate(268 208) rotate(-16) scale(.95)"/>
+  <use href="#spur" transform="translate(244 223) scale(-1 1) rotate(-16) scale(.95)"/>
+  <use href="#spur" transform="translate(269 284) rotate(-14)"/>
+  <use href="#spur" transform="translate(243 299) scale(-1 1) rotate(-14)"/>
+</g>
+<g id="flowers-back">
+  <use href="#side" transform="translate(261 130) scale(.72)"/>
+  <use href="#side" transform="translate(252 140) scale(-.76 .76)"/>
+</g>
+<g id="flowers-side">
+  <use href="#side" transform="translate(262 205) scale(.87)"/>
+  <use href="#side" transform="translate(251 220) scale(-.88 .88)"/>
+  <use href="#side" transform="translate(263 281) scale(.9)"/>
+  <use href="#side" transform="translate(249 296) scale(-.9 .9)"/>
+</g>
+<g id="flowers-front">
+  <use href="#front" transform="translate(257 120) scale(.92)"/>
+  <use href="#front" transform="translate(255 232) scale(.92)"/>
+</g>
+<g id="palates">
+  <use href="#sidepal" transform="translate(261 130) scale(.72)"/>
+  <use href="#sidepal" transform="translate(252 140) scale(-.76 .76)"/>
+  <use href="#sidepal" transform="translate(262 205) scale(.87)"/>
+  <use href="#sidepal" transform="translate(251 220) scale(-.88 .88)"/>
+  <use href="#sidepal" transform="translate(263 281) scale(.9)"/>
+  <use href="#sidepal" transform="translate(249 296) scale(-.9 .9)"/>
+  <use href="#frontpal" transform="translate(257 120) scale(.92)"/>
+  <use href="#frontpal" transform="translate(255 232) scale(.92)"/>
+</g>
+</svg>

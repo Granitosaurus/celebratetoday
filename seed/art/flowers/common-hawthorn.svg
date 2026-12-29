@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96DC62"/><stop offset="1" stop-color="#5DB443"/></linearGradient>
+<linearGradient id="tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#846A59"/><stop offset="1" stop-color="#5C4739"/></linearGradient>
+<radialGradient id="pg" cx="0" cy="0" r="54" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="#E3E4D6"/><stop offset="0.65" stop-color="#FFFDF7"/><stop offset="1" stop-color="#FFFDF7"/></radialGradient>
+<path id="leaf" d="M-4 4 L-14 -26 L-47 -48 Q-62 -55 -54 -63 L-61 -76 Q-55 -84 -42 -80 Q-27 -76 -10 -66 Q-18 -82 -38 -95 Q-44 -104 -34 -106 L-35 -118 Q-26 -120 -20 -110 L-10 -94 Q-18 -112 -14 -123 L-6 -124 Q-3 -138 0 -138 Q3 -138 6 -124 L14 -123 Q18 -112 10 -94 L20 -110 Q26 -120 35 -118 L34 -106 Q44 -104 38 -95 Q18 -82 10 -66 Q27 -76 42 -80 Q55 -84 61 -76 L54 -63 Q62 -55 47 -48 L14 -26 L4 4 Z" stroke-linejoin="round"/>
+<path id="vein" d="M-4 0 L-1.500 -116 Q0 -120 1.500 -116 L4 0 Z M-1 -38 L-41 -66 L-39 -70 L1 -48 Z M1 -38 L41 -66 L39 -70 L-1 -48 Z M-1 -70 L-28 -101 L-24 -103 L1 -80 Z M1 -70 L28 -101 L24 -103 L-1 -80 Z"/>
+<!-- five round petals, outer radius 53 -->
+<g id="halo"><circle cx="0" cy="-31" r="26"/><circle cx="29.500" cy="-9.600" r="26"/><circle cx="18.200" cy="25.100" r="26"/><circle cx="-18.200" cy="25.100" r="26"/><circle cx="-29.500" cy="-9.600" r="26"/></g>
+<g id="petals" fill="url(#pg)" stroke="#D3D6C2" stroke-width="3"><circle cx="0" cy="-31" r="22.500"/><circle cx="29.500" cy="-9.600" r="22.500"/><circle cx="18.200" cy="25.100" r="22.500"/><circle cx="-18.200" cy="25.100" r="22.500"/><circle cx="-29.500" cy="-9.600" r="22.500"/></g>
+<g id="ring" fill="#CE527A"><circle cx="0" cy="-25" r="6"/><circle cx="14.700" cy="-20.200" r="6"/><circle cx="23.800" cy="-7.700" r="6"/><circle cx="23.800" cy="7.700" r="6"/><circle cx="14.700" cy="20.200" r="6"/><circle cx="0" cy="25" r="6"/><circle cx="-14.700" cy="20.200" r="6"/><circle cx="-23.800" cy="7.700" r="6"/><circle cx="-23.800" cy="-7.700" r="6"/><circle cx="-14.700" cy="-20.200" r="6"/></g>
+</defs>
+<g id="twig" fill="none" stroke="url(#tw)" stroke-linecap="round">
+<path d="M42 472 Q110 428 154 380 Q200 328 272 262" stroke-width="23"/>
+</g>
+<g id="thorns" fill="#6B5548" stroke="#6B5548" stroke-width="2" stroke-linejoin="round">
+<path d="M104 430 L66 378 L129 410 Z"/>
+<path d="M170 361 L229 381 L148 388 Z"/>
+</g>
+<g id="leaves-back" fill="url(#lg)" stroke="#4C9A3B" stroke-width="3">
+<use href="#leaf" transform="translate(212 178) rotate(-58) scale(1.020)"/>
+<use href="#leaf" transform="translate(342 164) rotate(40) scale(1.020)"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#5E9438" stroke-width="13" stroke-linecap="round">
+<path d="M252 281 Q240 230 232 150 M252 281 Q300 220 328 150 M252 281 L190 222 M252 281 L370 225 M252 281 L292 300"/>
+</g>
+<g id="flowers-back">
+<g transform="translate(232 148)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+<g transform="translate(327 151) rotate(28)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+<g transform="translate(372 231) rotate(-12)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+</g>
+<g id="leaves-front" fill="url(#lg)" stroke="#4C9A3B" stroke-width="3">
+<use href="#leaf" transform="translate(339 270) rotate(112)"/>
+<use href="#leaf" transform="translate(261 292) rotate(173)"/>
+</g>
+<g id="leaf-veins" fill="#D2EE9E">
+<use href="#vein" transform="translate(212 178) rotate(-58) scale(1.020)"/>
+<use href="#vein" transform="translate(342 164) rotate(40) scale(1.020)"/>
+<use href="#vein" transform="translate(339 270) rotate(112)"/>
+<use href="#vein" transform="translate(261 292) rotate(173)"/>
+</g>
+<g id="flowers-front">
+<g transform="translate(186 227) rotate(14)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+<g transform="translate(301 295) rotate(-20)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+<g transform="translate(278 217) rotate(5)"><use href="#halo" fill="#B2BA9C"/><use href="#petals"/></g>
+</g>
+<g id="petal-shading" fill="#E3E4D6" opacity="0.7">
+<circle cx="278" cy="217" r="32"/><circle cx="186" cy="227" r="32"/><circle cx="301" cy="295" r="32"/>
+</g>
+<g id="flower-centres" fill="#C5D07A">
+<circle cx="232" cy="148" r="18"/><circle cx="327" cy="151" r="18"/><circle cx="372" cy="231" r="18"/><circle cx="186" cy="227" r="18"/><circle cx="301" cy="295" r="18"/><circle cx="278" cy="217" r="18"/>
+</g>
+<g id="stamens">
+<use href="#ring" x="232" y="148"/><use href="#ring" x="327" y="151"/><use href="#ring" x="372" y="231"/><use href="#ring" x="186" y="227"/><use href="#ring" x="301" y="295"/><use href="#ring" x="278" y="217"/>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7cc06c"/><stop offset="1" stop-color="#3f7f4c"/></linearGradient>
+<radialGradient id="bu" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b0d488"/><stop offset=".55" stop-color="#7da65c"/><stop offset="1" stop-color="#537a40"/></radialGradient>
+<linearGradient id="br" gradientUnits="userSpaceOnUse" x1="100" y1="100" x2="420" y2="320"><stop offset="0" stop-color="#d4ea9c"/><stop offset="1" stop-color="#9dbb6a"/></linearGradient>
+<linearGradient id="ff" gradientUnits="userSpaceOnUse" x1="190" y1="30" x2="300" y2="150"><stop offset="0" stop-color="#ee8cf4"/><stop offset=".55" stop-color="#c94ada"/><stop offset="1" stop-color="#9c2fae"/></linearGradient>
+<path id="leaf" d="M0 -10 Q22 -20 45 -58 Q47 -37 62 -35 Q75 -41 88 -63 Q89 -44 104 -41 Q118 -44 132 -61 Q132 -42 146 -38 Q160 -40 172 -51 Q171 -33 184 -28 Q194 -29 205 -35 Q209 -12 242 0 Q209 12 205 35 Q194 29 184 28 Q171 33 172 51 Q160 40 146 38 Q132 42 132 61 Q118 44 104 41 Q89 44 88 63 Q75 41 62 35 Q47 37 45 58 Q22 20 0 10Z"/>
+<g id="veins" fill="none" stroke="#e6f0e0" stroke-linecap="round" stroke-linejoin="round">
+<path d="M6 0 L214 0" stroke-width="13"/>
+<path d="M24 0 Q40 -18 45 -44 M68 0 Q84 -20 88 -49 M112 0 Q128 -20 132 -47 M154 0 Q168 -16 172 -38 M24 0 Q40 18 45 44 M68 0 Q84 20 88 49 M112 0 Q128 20 132 47 M154 0 Q168 16 172 38" stroke-width="9"/>
+<path d="M41 -22 L66 -23 L86 -28 L108 -23 L130 -27 L151 -20 L169 -24 M41 22 L66 23 L86 28 L108 23 L130 27 L151 20 L169 24" stroke-width="6"/>
+</g>
+<g id="spines" fill="#eadf9a" stroke="#eadf9a" stroke-width="3" stroke-linejoin="round">
+<path d="M38 -48 L52 -74 L48 -46Z M81 -54 L96 -79 L91 -51Z M124 -52 L142 -75 L134 -48Z M164 -43 L186 -62 L173 -39Z M198 -30 L222 -44 L207 -24Z"/>
+<path d="M38 48 L52 74 L48 46Z M81 54 L96 79 L91 51Z M124 52 L142 75 L134 48Z M164 43 L186 62 L173 39Z M198 30 L222 44 L207 24Z M232 -6 L256 0 L232 6Z"/>
+</g>
+<path id="fl" d="M-6 0 L-6 -70 L0 -86 L6 -70 L6 0Z"/>
+<path id="long" d="M-5 0 L-7 -94 L0 -116 L7 -94 L5 0Z"/>
+</defs>
+<g id="stem"><path d="M243 240 Q247 370 241 488 Q256 496 271 488 Q265 370 269 240Z" fill="url(#st)"/></g>
+<g id="leaf-left"><use href="#leaf" transform="translate(250 446) rotate(207)" fill="#57a85c"/></g>
+<g id="leaf-right"><use href="#leaf" transform="translate(262 446) rotate(-27)" fill="#468f51"/></g>
+<g id="leaf-veins"><use href="#veins" transform="translate(250 446) rotate(207)"/><use href="#veins" transform="translate(262 446) rotate(-27)"/></g>
+<g id="leaf-spines"><use href="#spines" transform="translate(250 446) rotate(207)"/><use href="#spines" transform="translate(262 446) rotate(-27)"/></g>
+<g id="bracts-back" fill="url(#br)">
+<path d="M278 148 Q332 138 381 101 Q351 145 305 175Z"/>
+<path d="M234 148 Q180 138 131 101 Q161 145 207 175Z"/>
+<path d="M310 176 Q362 179 419 163 Q371 192 314 204Z"/>
+<path d="M202 176 Q150 179 93 163 Q141 192 198 204Z"/>
+</g>
+<g id="florets-back" fill="#8c2a9f">
+<path d="M218 150 Q196 112 232 98 Q256 86 280 98 Q316 112 294 150Z"/>
+<g transform="translate(256 150)">
+<use href="#fl" transform="rotate(-78)" x="0"/><use href="#long" transform="rotate(-65) scale(1 .84)"/><use href="#long" transform="rotate(-52) scale(1 .9)"/><use href="#long" transform="rotate(-39) scale(1 .97)"/><use href="#long" transform="rotate(-26) scale(1 1.02)"/><use href="#long" transform="rotate(-13) scale(1 1.03)"/><use href="#long" transform="scale(1 1.07)"/><use href="#long" transform="rotate(13) scale(1 1.03)"/><use href="#long" transform="rotate(26) scale(1 1.02)"/><use href="#long" transform="rotate(39) scale(1 .97)"/><use href="#long" transform="rotate(52) scale(1 .9)"/><use href="#long" transform="rotate(65) scale(1 .84)"/><use href="#long" transform="rotate(-76) scale(1 .76)"/><use href="#long" transform="rotate(76) scale(1 .76)"/>
+</g>
+</g>
+<g id="florets-front" fill="url(#ff)">
+<path d="M220 148 Q204 118 236 108 Q256 98 276 108 Q308 118 292 148 Q256 164 220 148Z"/>
+<path d="M230 148 L174 114 L181 112 L237 132Z M229 140 L190 79 L198 82 L243 126Z M236 132 L221 52 L229 58 L254 122Z M249 128 L256 39 L261 49 L266 128Z M259 122 L292 53 L292 64 L276 132Z M269 126 L323 80 L318 91 L283 140Z M275 132 L338 114 L329 123 L282 148Z"/>
+<path d="M229 134 L207 92 L213 92 L242 126Z M248 130 L238 76 L244 78 L261 126Z M263 128 L279 78 L280 86 L276 132Z M276 138 L308 108 L306 115 L284 146Z" fill="#f2a8f6"/>
+</g>
+<g id="bulb">
+<path d="M224 136 Q256 128 288 136 Q322 158 321 197 Q317 254 256 259 Q195 254 191 197 Q190 158 224 136Z" fill="url(#bu)"/>
+<path d="M256 160 Q284 200 256 254 Q228 200 256 160Z" fill="#96bd70"/>
+<path d="M205 167 Q234 191 236 248 Q200 222 205 167Z M307 167 Q278 191 276 248 Q312 222 307 167Z" fill="#6c944f"/>
+</g>
+<g id="bracts-front" fill="url(#br)">
+<path d="M196 193 Q130 204 91 258 Q146 230 204 222Z"/>
+<path d="M316 193 Q382 204 421 258 Q366 230 308 222Z"/>
+<path d="M213 225 Q160 244 151 312 Q184 264 239 251Z"/>
+<path d="M299 225 Q352 244 361 312 Q328 264 273 251Z"/>
+<path d="M230 246 Q256 258 282 246 L268 266 L244 266Z"/>
+</g>
+<g id="bract-spines" fill="#dbb446">
+<path d="M365 110 L408 80 L372 122Z M147 110 L104 80 L140 122Z M399 167 L450 153 L400 182Z M113 167 L62 153 L112 182Z M399 236 L442 280 L388 250Z M113 236 L70 280 L124 250Z M150 288 L146 344 L168 283Z M362 288 L366 344 L344 283Z"/>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96D45E"/><stop offset="1" stop-color="#69B146"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3D833D"/><stop offset="1" stop-color="#549A42"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFA"/><stop offset=".55" stop-color="#FBFAF0"/><stop offset="1" stop-color="#E3E6CC"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="244" y1="0" x2="268" y2="0"><stop offset="0" stop-color="#A3C55C"/><stop offset="1" stop-color="#739A38"/></linearGradient>
+<g id="blade">
+<path fill="url(#lf)" d="M0 0L10-10L20-17L20-13L32-21L32-16.5L45-22L44-17.5L58-21L57-16.5L70-18L69-13.5L81-13.5L80-9.5L91-8L90-4.5L104 0L90 4.5L91 8L80 9.5L81 13.5L69 13.5L70 18L57 16.5L58 21L44 17.5L45 22L32 16.5L32 21L20 13L20 17L10 10Z"/>
+<path fill="url(#sh)" d="M0 0L104 0L90 4.5L91 8L80 9.5L81 13.5L69 13.5L70 18L57 16.5L58 21L44 17.5L45 22L32 16.5L32 21L20 13L20 17L10 10Z"/>
+</g>
+<path id="rib" fill="#D3E9B0" d="M0-5Q45-4 90 0Q45 4 0 5Z"/>
+<path id="p" d="M0 0C-12-6-12-21 0-21C12-21 12-6 0 0Z"/>
+<g id="star"><use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/></g>
+<g id="f"><use href="#star" fill="#8FA65C" transform="translate(2 3.5) scale(1.08)"/><use href="#star" fill="url(#pt)"/></g>
+<g id="b"><use href="#star" fill="#769445" transform="translate(1.5 3) scale(1.08)"/><use href="#star" fill="#C6D29C"/></g>
+<g id="c"><circle r="7" fill="#C4B443"/><circle cx="-1" cy="-1" r="5" fill="#EFDD8A"/></g>
+<g id="blades">
+<use href="#blade" transform="translate(187 366) rotate(-108) scale(1.12 1.06)"/>
+<use href="#blade" transform="translate(187 368) rotate(110) scale(1.12 1.06)"/>
+<use href="#blade" transform="translate(124 374) rotate(-137) scale(1.1 1.04)"/>
+<use href="#blade" transform="translate(125 376) rotate(117) scale(1.1 1.04)"/>
+<use href="#blade" transform="translate(112 382) rotate(164) scale(.96)"/>
+</g>
+<g id="ribs">
+<use href="#rib" transform="translate(187 366) rotate(-108) scale(1.12 1.06)"/>
+<use href="#rib" transform="translate(187 368) rotate(110) scale(1.12 1.06)"/>
+<use href="#rib" transform="translate(124 374) rotate(-137) scale(1.1 1.04)"/>
+<use href="#rib" transform="translate(125 376) rotate(117) scale(1.1 1.04)"/>
+<use href="#rib" transform="translate(112 382) rotate(164) scale(.96)"/>
+</g>
+</defs>
+<g id="stem"><path fill="none" stroke="url(#st)" stroke-width="21" stroke-linecap="round" d="M261 480C254 430 254 370 256 300"/></g>
+<g id="leaf-left"><path fill="none" stroke="#739A38" stroke-width="11" stroke-linecap="round" d="M254 402Q188 335 112 382"/><use href="#blades"/></g>
+<g id="leaf-right"><g transform="matrix(-1 0 0 1 512 0)"><path fill="none" stroke="#739A38" stroke-width="11" stroke-linecap="round" d="M256 402Q188 335 112 382"/><use href="#blades"/></g></g>
+<g id="leaf-midribs"><use href="#ribs"/><use href="#ribs" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="main-stalks" fill="none" stroke="#9CC250" stroke-width="13" stroke-linecap="round">
+<path d="M256 308C240 252 170 250 120 200M256 308C244 260 206 240 188 196M256 308V188M256 308C268 260 306 240 324 196M256 308C272 252 342 250 392 200"/>
+</g>
+<g id="fine-stalks" fill="none" stroke="#9CC250" stroke-width="9" stroke-linecap="round">
+<path d="M120 200Q94 190 86 130M120 200Q116 170 126 130M120 200Q145 180 156 140M188 196Q160 170 160 105M188 196L184 135M188 196Q215 170 218 100M256 188Q232 160 230 120M256 188V85M256 188Q280 160 280 130M324 196Q297 170 294 100M324 196L322 135M324 196Q350 170 348 100M392 200Q366 180 356 140M392 200Q394 170 386 125M392 200Q420 190 426 125"/>
+</g>
+<g id="flowers-back">
+<use href="#b" x="148" y="74"/><use href="#b" x="200" y="64"/><use href="#b" x="300" y="64"/><use href="#b" x="362" y="74"/>
+<use href="#b" x="100" y="100"/><use href="#b" x="140" y="112"/><use href="#b" x="228" y="96"/><use href="#b" x="276" y="96"/><use href="#b" x="366" y="108"/><use href="#b" x="414" y="102"/>
+<use href="#b" x="70" y="134"/><use href="#b" x="108" y="146"/><use href="#b" x="160" y="134"/><use href="#b" x="208" y="142"/><use href="#b" x="254" y="146"/><use href="#b" x="300" y="138"/><use href="#b" x="348" y="146"/><use href="#b" x="398" y="138"/><use href="#b" x="442" y="136"/>
+<use href="#b" x="184" y="108"/><use href="#b" x="322" y="108"/>
+</g>
+<g id="flowers-front">
+<use href="#f" x="174" y="80"/><use href="#f" x="225" y="66"/><use href="#f" x="274" y="64"/><use href="#f" x="329" y="77"/>
+<use href="#f" x="122" y="88"/><use href="#f" x="207" y="103"/><use href="#f" x="253" y="92"/><use href="#f" x="299" y="104"/><use href="#f" x="388" y="90"/>
+<use href="#f" x="86" y="115"/><use href="#f" x="158" y="108"/><use href="#f" x="345" y="107"/><use href="#f" x="425" y="119"/>
+<use href="#f" x="125" y="127"/><use href="#f" x="232" y="132"/><use href="#f" x="278" y="134"/><use href="#f" x="386" y="125"/>
+<use href="#f" x="88" y="158"/><use href="#f" x="182" y="136"/><use href="#f" x="323" y="139"/><use href="#f" x="424" y="156"/>
+<use href="#f" x="141" y="160"/><use href="#f" x="216" y="170"/><use href="#f" x="296" y="170"/><use href="#f" x="370" y="160"/>
+</g>
+<g id="flower-centres">
+<use href="#c" x="174" y="80"/><use href="#c" x="225" y="66"/><use href="#c" x="274" y="64"/><use href="#c" x="329" y="77"/>
+<use href="#c" x="122" y="88"/><use href="#c" x="207" y="103"/><use href="#c" x="253" y="92"/><use href="#c" x="299" y="104"/><use href="#c" x="388" y="90"/>
+<use href="#c" x="86" y="115"/><use href="#c" x="158" y="108"/><use href="#c" x="345" y="107"/><use href="#c" x="425" y="119"/>
+<use href="#c" x="125" y="127"/><use href="#c" x="232" y="132"/><use href="#c" x="278" y="134"/><use href="#c" x="386" y="125"/>
+<use href="#c" x="88" y="158"/><use href="#c" x="182" y="136"/><use href="#c" x="323" y="139"/><use href="#c" x="424" y="156"/>
+<use href="#c" x="141" y="160"/><use href="#c" x="216" y="170"/><use href="#c" x="296" y="170"/><use href="#c" x="370" y="160"/>
+</g>
+<g id="buds" fill="#EFDD8A" stroke="#9AAE4E" stroke-width="3">
+<circle cx="64" cy="112" r="8"/><circle cx="101" cy="78" r="8"/><circle cx="251" cy="46" r="8"/><circle cx="353" cy="55" r="8"/><circle cx="448" cy="114" r="8"/><circle cx="182" cy="166" r="8"/><circle cx="332" cy="172" r="8"/>
+</g>
+</svg>

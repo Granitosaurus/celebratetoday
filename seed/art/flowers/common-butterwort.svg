@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="lb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="215"><stop offset="0" stop-color="#98B82C"/><stop offset=".55" stop-color="#BCD83C"/><stop offset="1" stop-color="#CCE650"/></radialGradient>
+<radialGradient id="ls" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="215"><stop offset="0" stop-color="#A8C836"/><stop offset=".55" stop-color="#D6EE52"/><stop offset="1" stop-color="#E2F46C"/></radialGradient>
+<radialGradient id="lf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="215"><stop offset="0" stop-color="#B4D23E"/><stop offset=".55" stop-color="#E4F766"/><stop offset="1" stop-color="#ECFA86"/></radialGradient>
+<linearGradient id="pu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BC98F8"/><stop offset="1" stop-color="#9260DE"/></linearGradient>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B48CF6"/><stop offset="1" stop-color="#8C58DA"/></linearGradient>
+<path id="leaf" d="M10,-16 C55,-40 105,-49 150,-41 C185,-34 212,-16 214,0 C212,16 185,34 150,41 C105,49 55,40 10,16 Z"/>
+<path id="mid" d="M14,-7 Q90,-5 170,0 Q90,5 14,7 Z" fill="#9DBB32"/>
+<path id="rim" d="M92,-45 C112,-47 132,-45 150,-41 C185,-34 212,-16 214,0 C212,16 185,34 150,41 C132,45 112,47 92,45 C112,39 132,34 150,29 C178,21 196,10 197,0 C196,-10 178,-21 150,-29 C132,-34 112,-39 92,-45 Z" fill="#F4FBB8"/>
+</defs>
+<g id="leaves-back" stroke="#86A628" stroke-width="7">
+<use href="#leaf" fill="url(#lb)" transform="translate(258 354) scale(1 .66) rotate(-112) scale(.94 1)"/>
+<use href="#leaf" fill="url(#lb)" transform="translate(258 354) scale(1 .66) rotate(-68) scale(.92 1)"/>
+</g>
+<g id="leaves-side" stroke="#8FAE2E" stroke-width="7">
+<use href="#leaf" fill="url(#ls)" transform="translate(258 354) scale(1 .66) rotate(-160)"/>
+<use href="#leaf" fill="url(#ls)" transform="translate(258 354) scale(1 .66) rotate(-20) scale(.99 1)"/>
+<use href="#leaf" fill="url(#ls)" transform="translate(258 354) scale(1 .66) rotate(160)"/>
+<use href="#leaf" fill="url(#ls)" transform="translate(258 354) scale(1 .66) rotate(22) scale(1.01 1)"/>
+</g>
+<g id="leaves-front" stroke="#8FAE2E" stroke-width="7">
+<use href="#leaf" fill="url(#lf)" transform="translate(258 354) scale(1 .66) rotate(112) scale(.98 1)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(258 354) scale(1 .66) rotate(66) scale(.95 1)"/>
+<ellipse cx="258" cy="354" rx="30" ry="20" fill="#A8C836" stroke="none"/>
+</g>
+<g id="leaf-midribs">
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(-112) scale(.94 1)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(-68) scale(.92 1)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(-160)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(-20) scale(.99 1)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(160)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(22) scale(1.01 1)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(112) scale(.98 1)"/>
+<use href="#mid" transform="translate(258 354) scale(1 .66) rotate(66) scale(.95 1)"/>
+</g>
+<g id="leaf-curled-edges">
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(-112) scale(.94 1)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(-68) scale(.92 1)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(-160)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(-20) scale(.99 1)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(160)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(22) scale(1.01 1)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(112) scale(.98 1)"/>
+<use href="#rim" transform="translate(258 354) scale(1 .66) rotate(66) scale(.95 1)"/>
+</g>
+<g id="trapped-insects" fill="#2E2A22">
+<ellipse cx="98" cy="335" rx="8" ry="5.5" transform="rotate(25 98 335)"/>
+<ellipse cx="142" cy="364" rx="6" ry="5"/>
+<ellipse cx="160" cy="397" rx="8" ry="5.5" transform="rotate(-30 160 397)"/>
+<ellipse cx="213" cy="429" rx="6" ry="7.5" transform="rotate(20 213 429)"/>
+<ellipse cx="310" cy="414" rx="8" ry="5.5" transform="rotate(50 310 414)"/>
+<ellipse cx="385" cy="402" rx="6" ry="5"/>
+<ellipse cx="405" cy="319" rx="8" ry="5.5" transform="rotate(-35 405 319)"/>
+<ellipse cx="359" cy="343" rx="6" ry="5"/>
+<ellipse cx="197" cy="291" rx="6" ry="5"/>
+</g>
+<g id="stalk"><path d="M265,356 C310,300 362,225 365,135 C367,65 345,35 315,36 C290,37 280,58 279,86" fill="none" stroke="#8A603C" stroke-width="14" stroke-linecap="round"/></g>
+<g id="calyx"><path d="M268,79 C280,70 296,76 300,88 C303,103 293,116 279,119 L260,100 Z" fill="#6F6B2C"/></g>
+<g id="spur"><path transform="translate(282 90) scale(.9) translate(-282 -90)" d="M262,108 C288,122 312,145 356,174 C316,171 280,155 248,135 Z" fill="#5B329E"/></g>
+<g id="upper-lobes" transform="translate(282 90) scale(.9) translate(-282 -90)">
+<path d="M222,120 C190,122 148,110 145,87 C142,66 165,55 185,66 C205,78 218,100 222,120 Z" fill="url(#pu)"/>
+<path d="M224,116 C207,97 195,60 209,45 C223,31 248,39 250,60 C252,82 238,102 224,116 Z" fill="url(#pu)"/>
+</g>
+<g id="lower-lobes" transform="translate(282 90) scale(.9) translate(-282 -90)">
+<path d="M278,88 C293,115 282,145 250,160 C232,168 215,160 205,146 L215,117 C232,113 255,92 278,88 Z" fill="#7A4BC8"/>
+<path d="M222,135 C195,111 146,110 128,135 C116,155 131,173 153,170 C181,168 204,152 222,135 Z" fill="url(#pl)"/>
+<path d="M235,143 C252,169 257,210 235,227 C216,239 194,227 194,205 C194,179 213,157 235,143 Z" fill="url(#pl)"/>
+<path d="M229,138 C203,145 156,165 149,194 C144,218 165,232 185,220 C209,204 224,171 229,138 Z" fill="#A87CF0"/>
+</g>
+<g id="throat-patch" transform="translate(282 90) scale(.9) translate(-282 -90)"><path d="M242,128 C240,145 231,162 218,174 C211,181 203,176 204,167 C194,173 185,167 190,158 C181,158 177,149 186,143 C199,132 222,122 242,128 Z" fill="#F1EAFB"/></g>
+</svg>

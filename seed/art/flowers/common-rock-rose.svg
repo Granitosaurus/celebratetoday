@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="-60" y1="-170" x2="40" y2="0"><stop offset="0" stop-color="#FFEC4A"/><stop offset=".6" stop-color="#FFDD0A"/><stop offset="1" stop-color="#F6C400"/></linearGradient>
+<radialGradient id="cg" gradientUnits="userSpaceOnUse" cx="256" cy="196" r="110"><stop offset="0" stop-color="#F0A800" stop-opacity=".6"/><stop offset="1" stop-color="#F0A800" stop-opacity="0"/></radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD672"/><stop offset="1" stop-color="#559E45"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6EBA6"/><stop offset="1" stop-color="#CBB75C"/></linearGradient>
+<radialGradient id="og" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D3E56A"/><stop offset=".5" stop-color="#A9BF3A"/><stop offset="1" stop-color="#4E6A14"/></radialGradient>
+<path id="p" d="M0 0C-24-18-72-68-82-106C-92-140-70-164-44-164C-32-180-16-177-4-173C12-186 30-181 40-169C66-170 92-142 82-106C72-68 24-18 0 0Z"/>
+<path id="l" d="M0 0C28-24 95-26 138 0C95 26 28 24 0 0Z"/>
+<path id="b" d="M0-4C25-2 33 24 28 45C23 68 9 82 0 94C-9 82-23 68-28 45C-33 24-25-2 0-4Z"/>
+<path id="c" d="M-4-70Q-13-105-33-142Q-3-112 5-70ZM9-78Q17-110 35-135Q29-102 17-76Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#4F9443" stroke-linecap="round"><path d="M256 270C254 350 250 420 264 490" stroke-width="18"/></g>
+<g id="leaves" fill="url(#lg)">
+<use href="#l" transform="translate(255 465) rotate(168)"/>
+<use href="#l" transform="translate(259 465) rotate(8)"/>
+<use href="#l" transform="translate(253 411) rotate(158) scale(.68)"/>
+<use href="#l" transform="translate(255 411) rotate(20) scale(.68)"/>
+</g>
+<g id="bud-stalks" fill="none" stroke="#4F9443" stroke-width="13" stroke-linecap="round">
+<path d="M254 394C210 370 130 335 108 388"/>
+<path d="M253 384C300 370 395 330 416 387"/>
+</g>
+<g id="buds" fill="url(#bg)">
+<use href="#b" transform="translate(108 386) rotate(22)"/>
+<use href="#b" transform="translate(416 385) rotate(-22)"/>
+</g>
+<g id="bud-stripes">
+<g transform="translate(108 386) rotate(22)"><path d="M0 8V84M-9 9C-24 32-18 57-5 76M9 9C24 32 18 57 5 76" fill="none" stroke="#9A3B3F" stroke-width="8.5" stroke-linecap="round"/><path d="M-27 22C-20-9 20-9 27 22L13 12L0 24L-13 12Z" fill="#5DA34B"/></g>
+<g transform="translate(416 385) rotate(-22)"><path d="M0 8V84M-9 9C-24 32-18 57-5 76M9 9C24 32 18 57 5 76" fill="none" stroke="#9A3B3F" stroke-width="8.5" stroke-linecap="round"/><path d="M-27 22C-20-9 20-9 27 22L13 12L0 24L-13 12Z" fill="#5DA34B"/></g>
+</g>
+<g id="petals-back" transform="translate(256 196)">
+<use href="#p" fill="#DDA000"/><use href="#p" fill="url(#pg)" transform="scale(.93)"/>
+<g transform="rotate(144)"><use href="#p" fill="#DDA000"/><use href="#p" fill="#FFDD0A" transform="scale(.93)"/></g>
+<g transform="rotate(216)"><use href="#p" fill="#DDA000"/><use href="#p" fill="#FFE11C" transform="scale(.93)"/></g>
+</g>
+<g id="petals-front">
+<g transform="translate(256 196) rotate(72)"><use href="#p" fill="#DDA000"/><use href="#p" fill="#FFEA45" transform="scale(.92)"/></g>
+<g transform="translate(256 196) rotate(288)"><use href="#p" fill="#DDA000"/><use href="#p" fill="#FFF066" transform="scale(.92)"/></g>
+</g>
+<g id="petal-creases" fill="#E8B400" transform="translate(256 196)">
+<use href="#c"/><use href="#c" transform="rotate(72)"/><use href="#c" transform="rotate(144)"/><use href="#c" transform="rotate(216)"/><use href="#c" transform="rotate(288)"/>
+</g>
+<g id="stamen-filaments" transform="translate(256 196)" fill="none" stroke="#E88400" stroke-width="5.5" stroke-linecap="round">
+<path d="M0-18Q6-45 0-72M6-17Q18-38 24-56M11-15Q30-36 43-60M15-10Q36-22 52-33M17-5Q45-13 69-23M18 1Q38 3 59 5M17 6Q45 16 68 28M14 11Q32 28 46 41M10 15Q28 40 41 62M4 18Q14 38 19 57M-2 18Q-2 46-5 73M-7 17Q-18 36-25 54M-12 14Q-30 36-45 58M-16 9Q-35 22-53 32M-18 3Q-45 13-70 21M-18-3Q-38-6-59-8M-16-9Q-44-20-66-33M-13-13Q-30-30-45-44M-8-17Q-25-42-39-63M-3-18Q-12-38-19-55"/>
+</g>
+<g id="stamen-tips" transform="translate(256 196)" fill="#DF6F00">
+<circle cy="-73" r="9"/><circle cx="24" cy="-57" r="9"/><circle cx="43" cy="-61" r="9"/><circle cx="53" cy="-34" r="9"/><circle cx="70" cy="-23" r="9"/><circle cx="60" cy="5" r="9"/><circle cx="69" cy="28" r="9"/><circle cx="47" cy="42" r="9"/><circle cx="42" cy="63" r="9"/><circle cx="19" cy="58" r="9"/><circle cx="-5" cy="74" r="9"/><circle cx="-25" cy="55" r="9"/><circle cx="-46" cy="59" r="9"/><circle cx="-54" cy="33" r="9"/><circle cx="-71" cy="21" r="9"/><circle cx="-60" cy="-8" r="9"/><circle cx="-67" cy="-33" r="9"/><circle cx="-46" cy="-45" r="9"/><circle cx="-40" cy="-64" r="9"/><circle cx="-19" cy="-56" r="9"/>
+</g>
+<g id="pistil" transform="translate(256 196)">
+<circle cy="3" r="20" fill="url(#og)"/>
+<path d="M2-10Q8-28 20-35" fill="none" stroke="#66821C" stroke-width="10" stroke-linecap="round"/>
+<circle cx="22" cy="-37" r="11" fill="url(#og)"/>
+</g>
+</svg>

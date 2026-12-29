@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#C2EC7C"/><stop offset="1" stop-color="#86C84C"/></linearGradient>
+<linearGradient id="yg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#EAF9AE"/><stop offset="1" stop-color="#C0E470"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8706A"/><stop offset="1" stop-color="#8A4248"/></linearGradient>
+<radialGradient id="hd" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#9A4C76"/><stop offset="1" stop-color="#6E2F53"/></radialGradient>
+<path id="leaf" d="M0,-4 Q8,-16 20,-22 Q27,-34 35,-33 L33.5,-28.5 Q40,-39 50,-36 L48,-31 Q57,-37 64,-32 L62,-27.5 Q71,-31 77,-24.5 L75,-21 Q83,-22 88,-14.5 L86,-11.5 Q93,-9 101,0 Q93,9 86,11.5 L88,14.5 Q83,22 75,21 L77,24.5 Q71,31 62,27.5 L64,32 Q57,37 48,31 L50,36 Q40,39 33.5,28.5 L35,33 Q27,34 20,22 Q8,16 0,4 Z"/>
+<g id="vein" fill="none" stroke="#62A044" stroke-linecap="round">
+<path d="M1,0 Q45,2 87,0"/>
+<path d="M17,0 Q33,-7 40,-25 M17,1 Q33,8 40,25 M37,1 Q54,-6 62,-23 M37,1 Q54,8 62,23 M57,1 Q70,-4 77,-16 M57,1 Q70,6 77,16"/>
+</g>
+<g id="floret">
+<ellipse cx="0" cy="-11" rx="8" ry="10.5"/><ellipse cx="11" cy="0" rx="10.5" ry="8"/><ellipse cx="0" cy="11" rx="8" ry="10.5"/><ellipse cx="-11" cy="0" rx="10.5" ry="8"/>
+<circle r="6" fill="#EBDDF5"/>
+</g>
+<path id="cal" d="M0,-17 Q11,-4 9,6 Q6,14 0,14 Q-6,14 -9,6 Q-11,-4 0,-17Z"/>
+</defs>
+<g id="stem">
+<path d="M243,486 Q242,494 256,494 Q270,494 269,486 L266,160 L246,160 Z" fill="url(#st)"/>
+</g>
+<g id="leaves-lower" fill="url(#lf)">
+<use href="#leaf" transform="translate(259,433) rotate(-3) scale(1.95)"/>
+<use href="#leaf" transform="translate(253,433) rotate(183) scale(1.95)"/>
+<ellipse cx="256" cy="433" rx="17" ry="9" fill="#8A4B4A"/>
+</g>
+<g id="leaves-middle" fill="url(#lf)">
+<use href="#leaf" transform="translate(259,344) rotate(-23) scale(1.45)"/>
+<use href="#leaf" transform="translate(253,344) rotate(203) scale(1.45)"/>
+<ellipse cx="256" cy="344" rx="16" ry="8" fill="#8A4B4A"/>
+</g>
+<g id="leaves-upper" fill="url(#yg)">
+<use href="#leaf" transform="translate(259,262) rotate(-28)"/>
+<use href="#leaf" transform="translate(253,262) rotate(208)"/>
+<ellipse cx="256" cy="262" rx="15" ry="8" fill="#8A4B4A"/>
+</g>
+<g id="leaf-veins">
+<use href="#vein" stroke-width="4" transform="translate(259,433) rotate(-3) scale(1.95)"/>
+<use href="#vein" stroke-width="4" transform="translate(253,433) rotate(183) scale(1.95)"/>
+<use href="#vein" stroke-width="5" transform="translate(259,344) rotate(-23) scale(1.45)"/>
+<use href="#vein" stroke-width="5" transform="translate(253,344) rotate(203) scale(1.45)"/>
+<use href="#vein" stroke-width="6" transform="translate(259,262) rotate(-28)"/>
+<use href="#vein" stroke-width="6" transform="translate(253,262) rotate(208)"/>
+</g>
+<g id="flower-head-base">
+<ellipse cx="256" cy="116" rx="76" ry="72" fill="url(#hd)"/>
+</g>
+<g id="calyces" fill="#7D3B5E">
+<use href="#cal" transform="translate(203,170) rotate(228)"/>
+<use href="#cal" transform="translate(231,184) rotate(198)"/>
+<use href="#cal" transform="translate(256,188) rotate(180)"/>
+<use href="#cal" transform="translate(281,184) rotate(162)"/>
+<use href="#cal" transform="translate(309,170) rotate(132)"/>
+<use href="#cal" transform="translate(180,122) rotate(-92)"/>
+<use href="#cal" transform="translate(332,122) rotate(92)"/>
+<use href="#cal" transform="translate(196,68) rotate(-52)"/>
+<use href="#cal" transform="translate(316,68) rotate(52)"/>
+<use href="#cal" transform="translate(256,42)"/>
+</g>
+<g id="florets-back" fill="#BF98DC">
+<use href="#floret" transform="translate(256,55) rotate(10) scale(0.95)"/>
+<use href="#floret" transform="translate(296,65) rotate(40) scale(0.95)"/>
+<use href="#floret" transform="translate(322,97) rotate(5) scale(0.95)"/>
+<use href="#floret" transform="translate(321,139) rotate(55) scale(0.95)"/>
+<use href="#floret" transform="translate(296,168) rotate(20) scale(0.95)"/>
+<use href="#floret" transform="translate(253,177) rotate(45) scale(0.95)"/>
+<use href="#floret" transform="translate(212,165) rotate(70) scale(0.95)"/>
+<use href="#floret" transform="translate(190,137) rotate(30) scale(0.95)"/>
+<use href="#floret" transform="translate(191,95) rotate(60) scale(0.95)" fill="#CFAFE6"/>
+<use href="#floret" transform="translate(216,64) rotate(25) scale(0.95)" fill="#CFAFE6"/>
+</g>
+<g id="florets-front" fill="#D2B3E9">
+<use href="#floret" transform="translate(235,86) rotate(50)" fill="#E2CDF2"/>
+<use href="#floret" transform="translate(281,90) rotate(15)"/>
+<use href="#floret" transform="translate(215,121) rotate(10)" fill="#E2CDF2"/>
+<use href="#floret" transform="translate(258,119) rotate(40) scale(1.08)" fill="#DCC3EF"/>
+<use href="#floret" transform="translate(299,121) rotate(65)"/>
+<use href="#floret" transform="translate(236,151) rotate(30)"/>
+<use href="#floret" transform="translate(279,151) rotate(5)"/>
+</g>
+<g id="stamens">
+<g fill="none" stroke="#BE9ADB" stroke-width="6" stroke-linecap="round">
+<path d="M242,56 Q238,42 232,29 M270,54 Q275,40 283,30 M306,68 Q318,58 328,46 M328,98 Q340,94 355,89 M330,142 Q342,145 353,154 M309,170 Q316,180 328,187 M185,97 Q172,93 158,89 M184,141 Q170,145 160,154 M206,68 Q194,58 184,47 M203,171 Q196,181 185,187"/>
+</g>
+<g fill="#A67BC8"><circle cx="232" cy="29" r="7"/><circle cx="283" cy="30" r="7"/><circle cx="328" cy="46" r="7"/><circle cx="355" cy="89" r="7"/><circle cx="353" cy="154" r="7"/><circle cx="328" cy="187" r="7"/><circle cx="158" cy="89" r="7"/><circle cx="160" cy="154" r="7"/><circle cx="184" cy="47" r="7"/><circle cx="185" cy="187" r="7"/></g>
+</g>
+</svg>

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".25" stop-color="#E8391D"/><stop offset=".65" stop-color="#EE4A1D"/><stop offset="1" stop-color="#F9821E"/></radialGradient>
+<linearGradient id="yg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD83A"/><stop offset="1" stop-color="#FFB512"/></linearGradient>
+<radialGradient id="bg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F27A7F"/><stop offset=".5" stop-color="#D84252"/><stop offset="1" stop-color="#B02A40"/></radialGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4E292"/><stop offset="1" stop-color="#62B86C"/></linearGradient>
+<path id="petal" d="M-7,0 C-12,-28 -36,-36 -48,-54 Q-66,-64 -50,-76 Q-56,-96 -32,-92 Q-26,-112 -6,-101 Q8,-117 22,-99 Q44,-106 42,-86 Q64,-82 50,-66 Q62,-52 44,-46 C30,-32 12,-24 7,0Z"/>
+<path id="edge" d="M-48,-54 Q-66,-64 -50,-76 Q-56,-96 -32,-92 Q-26,-112 -6,-101 Q8,-117 22,-99 Q44,-106 42,-86 Q64,-82 50,-66 Q62,-52 44,-46 L30,-55 Q42,-66 27,-69 Q30,-87 12,-80 Q3,-94 -8,-81 Q-24,-91 -26,-73 Q-44,-75 -32,-62 Q-42,-56 -34,-48Z"/>
+<g id="leaf">
+<path d="M256,480 Q120,470 40,350" fill="none" stroke="#5E8B45" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#lg)">
+<g id="pr1" transform="translate(166,459) rotate(24)"><ellipse cx="-4" cy="-21" rx="10" ry="19" transform="rotate(-24)"/><ellipse cx="-4" cy="21" rx="10" ry="19" transform="rotate(24)"/></g>
+<g transform="translate(139,445) rotate(29)"><ellipse cx="-4" cy="-22" rx="10.5" ry="20" transform="rotate(-24)"/><ellipse cx="-4" cy="22" rx="10.5" ry="20" transform="rotate(24)"/></g>
+<g transform="translate(113,429) rotate(35)"><ellipse cx="-4" cy="-22" rx="10.5" ry="20" transform="rotate(-24)"/><ellipse cx="-4" cy="22" rx="10.5" ry="20" transform="rotate(24)"/></g>
+<g transform="translate(90,409) rotate(42)"><ellipse cx="-4" cy="-22" rx="10.5" ry="20" transform="rotate(-24)"/><ellipse cx="-4" cy="22" rx="10.5" ry="20" transform="rotate(24)"/></g>
+<g transform="translate(68,388) rotate(48)"><ellipse cx="-4" cy="-21" rx="10" ry="19" transform="rotate(-24)"/><ellipse cx="-4" cy="21" rx="10" ry="19" transform="rotate(24)"/></g>
+<g transform="translate(49,364) rotate(54)"><ellipse cx="-4" cy="-19" rx="9" ry="17" transform="rotate(-24)"/><ellipse cx="-4" cy="19" rx="9" ry="17" transform="rotate(24)"/></g>
+</g>
+</g>
+</defs>
+<g id="leaf-left"><use href="#leaf"/></g>
+<g id="leaf-right"><use href="#leaf" transform="matrix(-1,0,0,1,512,0)"/></g>
+<g id="main-stem"><path d="M246,496 Q250,300 253,40 Q256,30 259,40 Q266,300 268,496Z" fill="#8A4B3A"/></g>
+<g id="bud-stalks" fill="none" stroke="#A85A48" stroke-width="9" stroke-linecap="round">
+<path d="M256,292 Q200,262 144,214"/><path d="M257,270 Q310,244 368,206"/>
+<path d="M256,222 Q214,198 172,158"/><path d="M257,200 Q296,180 339,147"/>
+<path d="M256,160 Q228,140 198,109"/><path d="M256,142 Q284,126 314,101"/>
+<path d="M256,110 Q238,92 218,69"/><path d="M256,94 Q272,82 292,64"/>
+<path d="M256,70 L256,34"/>
+</g>
+<g id="buds" fill="url(#bg)">
+<circle cx="140" cy="208" r="21"/><circle cx="372" cy="201" r="21"/>
+<circle cx="168" cy="153" r="19"/><circle cx="343" cy="142" r="18.5"/>
+<circle cx="195" cy="105" r="17"/><circle cx="317" cy="97" r="16"/>
+<circle cx="215" cy="65" r="14"/><circle cx="295" cy="60" r="13"/>
+<circle cx="256" cy="33" r="13"/>
+<circle cx="234" cy="181" r="17"/><circle cx="280" cy="232" r="19"/>
+<g stroke="#A85A48" stroke-width="7"><path d="M255,205 L238,188"/><path d="M258,256 L276,238"/></g>
+<circle cx="234" cy="181" r="17"/><circle cx="280" cy="232" r="19"/>
+</g>
+<g id="bloom-left">
+<path d="M254,370 Q200,330 140,292" fill="none" stroke="#A85A48" stroke-width="10"/>
+<g transform="translate(140,292) rotate(-28) scale(.68,.66)">
+<g fill="url(#pg)"><use href="#petal" transform="rotate(-64) scale(.8,1)"/><use href="#petal" transform="rotate(64) scale(.8,1)"/><use href="#petal" transform="rotate(-133) scale(.8,1)"/><use href="#petal" transform="rotate(133) scale(.8,1)"/><use href="#petal" transform="scale(.42,.8)"/></g>
+<g fill="url(#yg)"><use href="#edge" transform="rotate(-64) scale(.8,1)"/><use href="#edge" transform="rotate(64) scale(.8,1)"/><use href="#edge" transform="rotate(-133) scale(.8,1)"/><use href="#edge" transform="rotate(133) scale(.8,1)"/><use href="#edge" transform="scale(.42,.8)"/></g>
+</g>
+</g>
+<g id="bloom-right">
+<path d="M258,358 Q312,318 372,282" fill="none" stroke="#A85A48" stroke-width="10"/>
+<g transform="translate(372,282) rotate(28) scale(.68,.66)">
+<g fill="url(#pg)"><use href="#petal" transform="rotate(-64) scale(.8,1)"/><use href="#petal" transform="rotate(64) scale(.8,1)"/><use href="#petal" transform="rotate(-133) scale(.8,1)"/><use href="#petal" transform="rotate(133) scale(.8,1)"/><use href="#petal" transform="scale(.42,.8)"/></g>
+<g fill="url(#yg)"><use href="#edge" transform="rotate(-64) scale(.8,1)"/><use href="#edge" transform="rotate(64) scale(.8,1)"/><use href="#edge" transform="rotate(-133) scale(.8,1)"/><use href="#edge" transform="rotate(133) scale(.8,1)"/><use href="#edge" transform="scale(.42,.8)"/></g>
+</g>
+</g>
+<g id="side-stamens">
+<g fill="none" stroke="#D3202F" stroke-width="7" stroke-linecap="round">
+<path d="M140,292 Q70,300 36,262"/><path d="M140,292 Q76,328 34,310"/><path d="M140,292 Q100,354 52,352"/>
+<path d="M372,282 Q442,290 476,252"/><path d="M372,282 Q436,318 478,300"/><path d="M372,282 Q412,344 460,342"/>
+</g>
+<g fill="#D3202F"><circle cx="36" cy="262" r="8"/><circle cx="34" cy="310" r="8"/><circle cx="52" cy="352" r="8"/><circle cx="476" cy="252" r="8"/><circle cx="478" cy="300" r="8"/><circle cx="460" cy="342" r="8"/></g>
+</g>
+<g id="front-petals" fill="url(#pg)" transform="translate(256,357)">
+<use href="#petal" transform="rotate(-63) scale(.84,1.08)"/><use href="#petal" transform="rotate(63) scale(.84,1.08)"/><use href="#petal" transform="rotate(-133) scale(.82,1.03)"/><use href="#petal" transform="rotate(133) scale(.82,1.03)"/>
+</g>
+<g id="front-petal-edges" fill="url(#yg)" transform="translate(256,357)">
+<use href="#edge" transform="rotate(-63) scale(.84,1.08)"/><use href="#edge" transform="rotate(63) scale(.84,1.08)"/><use href="#edge" transform="rotate(-133) scale(.82,1.03)"/><use href="#edge" transform="rotate(133) scale(.82,1.03)"/>
+</g>
+<g id="front-small-petal" transform="translate(256,357) scale(.42,.86)"><use href="#petal" fill="url(#pg)"/><use href="#edge" fill="url(#yg)"/></g>
+<g id="front-stamens">
+<g fill="none" stroke="#D3202F" stroke-width="10" stroke-linecap="round">
+<path d="M254,360 C236,420 200,450 146,436"/>
+<path d="M254,360 C248,430 226,470 180,474"/>
+<path d="M256,360 C258,420 248,464 222,490"/>
+<path d="M257,360 C266,420 266,460 278,488"/>
+<path d="M258,360 C268,428 290,466 326,474"/>
+<path d="M258,360 C278,420 316,448 368,434"/>
+</g>
+<g fill="#D3202F"><circle cx="146" cy="436" r="10"/><circle cx="180" cy="474" r="10"/><circle cx="222" cy="490" r="10"/><circle cx="278" cy="488" r="10"/><circle cx="326" cy="474" r="10"/><circle cx="368" cy="434" r="10"/></g>
+<circle cx="256" cy="360" r="10" fill="#D3202F"/>
+</g>
+</svg>

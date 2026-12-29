@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A8DE82"/><stop offset="1" stop-color="#72B858"/></linearGradient>
+<linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2EE96"/><stop offset="1" stop-color="#ACD468"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC4DC"/><stop offset="1" stop-color="#F284B6"/></linearGradient>
+<linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DA4692"/><stop offset="1" stop-color="#BA2A7A"/></linearGradient>
+<path id="leaf" d="M0 0C45-17 130-18 200 0C130 18 45 17 0 0Z"/>
+<path id="std" d="M0 19C-21 22-36 9-34-8C-32-28-14-34 0-22C14-34 32-28 34-8C36 9 21 22 0 19Z"/>
+<path id="wing" d="M-1-3C-12-8-21 6-17 20C-13 31-3 29-1 18Z M1-3C12-8 21 6 17 20C13 31 3 29 1 18Z"/>
+<path id="keel" d="M-10 15C-6 19 6 19 10 15C11 29 6 37 0 38C-6 37-11 29-10 15Z"/>
+<path id="cal" d="M-11 20L0 14L11 20L5 46L-5 46Z"/>
+</defs>
+<g id="tendrils" fill="none" stroke="#99C85A" stroke-width="9" stroke-linecap="round">
+<path d="M188 206C160 180 135 150 100 128C75 112 48 112 46 132C45 148 68 148 68 134"/>
+<path d="M128 147C118 118 100 92 80 86C62 82 56 100 70 106"/>
+<path d="M290 430C330 432 370 420 410 426C445 432 452 458 432 462C418 464 414 448 427 446"/>
+<path d="M376 422C400 396 430 388 452 396C468 404 460 422 447 415"/>
+</g>
+<g id="back-leaflets" fill="url(#lf)">
+<use href="#leaf" transform="translate(186 208) rotate(161) scale(.9 1)"/>
+<use href="#leaf" transform="translate(292 432) rotate(20) scale(.98 1.02)"/>
+</g>
+<g id="stem-wings" fill="none" stroke="url(#wg)" stroke-linecap="round">
+<path stroke="#C2E480" stroke-width="32" d="M222 489C248 455 252 425 236 385C214 330 204 285 228 240"/>
+<path stroke="#C2E480" stroke-width="24" d="M228 240C242 212 260 185 262 150"/>
+<path stroke="#C2E480" stroke-width="15" d="M262 150Q263 125 254 108"/>
+</g>
+<g id="stem-ridge" fill="none" stroke="#508C46" stroke-width="10" stroke-linecap="round">
+<path d="M222 490C248 455 252 425 236 385C214 330 204 285 228 240C242 212 260 185 262 150Q263 125 254 108"/>
+</g>
+<g id="leaf-stalks" fill="none" stroke="#84BC56" stroke-width="13" stroke-linecap="round">
+<path d="M228 241Q206 226 186 207"/>
+<path d="M244 415Q262 434 292 431"/>
+</g>
+<g id="front-leaflets" fill="url(#lf)">
+<use href="#leaf" transform="translate(186 208) rotate(-104) scale(.97 1.02)"/>
+<use href="#leaf" transform="translate(292 430) rotate(-21) scale(1.08 1.04)"/>
+</g>
+<g id="leaf-midribs" fill="none" stroke="#4E8A42" stroke-width="4" stroke-linecap="round">
+<path d="M186 208L144 40M186 208L36 260M292 430L479 358M292 432L458 492"/>
+</g>
+<g id="flower-stalk" fill="none" stroke="#8EC05A" stroke-width="12" stroke-linecap="round">
+<path d="M242 412C285 355 345 305 376 245C396 200 405 130 414 62"/>
+<path d="M381 234Q352 232 345 214M397 196Q427 220 434 205M404 160Q376 165 370 146M408 122Q440 148 447 132M413 75Q410 90 411 84M414 68Q411 40 385 34M414 66Q430 36 461 40"/>
+</g>
+<g id="buds" fill="#B7C97A">
+<ellipse cx="380" cy="32" rx="17" ry="11" transform="rotate(20 380 32)"/>
+<ellipse cx="465" cy="40" rx="17" ry="11" transform="rotate(5 465 40)"/>
+<path fill="#D9689A" d="M367 27Q354 21 366 36ZM478 34Q494 38 478 48Z" stroke="#D9689A" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="calyces" fill="#99AF5C">
+<use href="#cal" transform="translate(345 175) rotate(8)"/>
+<use href="#cal" transform="translate(436 166) rotate(-6)"/>
+<use href="#cal" transform="translate(370 108) rotate(4)"/>
+<use href="#cal" transform="translate(448 94) rotate(-4)"/>
+<use href="#cal" transform="translate(411 49)"/>
+</g>
+<g id="standard-petals" fill="url(#st)">
+<use href="#std" transform="translate(345 175) rotate(-10) scale(1.04)"/>
+<use href="#std" transform="translate(436 166) rotate(12) scale(1.04)"/>
+<use href="#std" transform="translate(370 108) rotate(-14) scale(.94)"/>
+<use href="#std" transform="translate(448 94) rotate(16) scale(.9)"/>
+<use href="#std" transform="translate(411 50) scale(.86)"/>
+</g>
+<g id="wing-petals" fill="url(#wp)">
+<use href="#wing" transform="translate(345 175) rotate(-10) scale(1.04)"/>
+<use href="#wing" transform="translate(436 166) rotate(12) scale(1.04)"/>
+<use href="#wing" transform="translate(370 108) rotate(-14) scale(.94)"/>
+<use href="#wing" transform="translate(448 94) rotate(16) scale(.9)"/>
+<use href="#wing" transform="translate(411 50) scale(.86)"/>
+</g>
+<g id="keels" fill="#F2D8CA">
+<use href="#keel" transform="translate(345 175) rotate(-10) scale(1.04)"/>
+<use href="#keel" transform="translate(436 166) rotate(12) scale(1.04)"/>
+<use href="#keel" transform="translate(370 108) rotate(-14) scale(.94)"/>
+<use href="#keel" transform="translate(448 94) rotate(16) scale(.9)"/>
+<use href="#keel" transform="translate(411 50) scale(.86)"/>
+</g>
+</svg>

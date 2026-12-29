@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leafG" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#69AF4F"/><stop offset="1" stop-color="#357235"/></linearGradient>
+<linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#AAD365"/><stop offset="1" stop-color="#719C38"/></linearGradient>
+<linearGradient id="hoodG" x1="0.2" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFEB55"/><stop offset="0.55" stop-color="#F6D626"/><stop offset="1" stop-color="#C99D0E"/></linearGradient>
+<linearGradient id="lipG" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FCE23C"/><stop offset="1" stop-color="#D9B21C"/></linearGradient>
+<g id="leaf"><path d="M0,-6 H30 V8 H0Z" fill="#3F7F3A"/><path fill="url(#leafG)" d="M18,-5 Q22,-34 44,-46 L49,-39 Q56,-55 77,-59 L79,-48 Q92,-57 110,-50 L107,-41 Q122,-45 136,-34 L132,-26 Q144,-27 153,-17 L149,-12 Q162,-8 176,2 Q162,11 149,14 L153,21 Q143,30 132,28 L136,37 Q123,47 107,43 L110,52 Q92,59 79,50 L77,61 Q56,57 49,41 L44,49 Q24,36 18,7Z"/></g>
+<g id="veins" fill="none" stroke="#28592C" stroke-linecap="round"><path d="M12,1 Q85,-3 156,2" stroke-width="7"/><path d="M45,0 Q58,-22 76,-34 M45,0 Q58,22 76,35 M84,-1 Q98,-18 113,-27 M84,0 Q98,18 113,28" stroke-width="5"/></g>
+<path id="calyx" d="M-4,-8 L14,-24 L21,-45 L27,-23 L46,-27 L32,-12 L42,3 L20,-1 L2,12Z" fill="#8DB84A"/>
+<path id="bud" d="M2,-14 C-3,-32 2,-52 14,-54 C27,-49 26,-30 17,-16Z" fill="#D9B21C"/>
+<g id="lip"><path d="M17,-20 C20,-32 30,-40 42,-40 C40,-28 50,-19 68,-14 L83,-19 L79,-7 L100,9 L76,9 L70,29 L57,10 C40,9 26,-2 17,-20Z" fill="url(#lipG)"/><path d="M34,-33 C32,-22 40,-12 54,-8 C42,-7 26,-13 23,-23Z" fill="#D9B21C"/></g>
+<path id="marks" d="M48,-9 Q65,-3 84,5 M47,0 Q57,2 66,15 M60,-11 L73,-9" fill="none" stroke="#D9771A" stroke-width="6.5" stroke-linecap="round"/>
+<path id="hood" d="M18,-22 C17,-54 38,-75 62,-73 C83,-71 97,-55 99,-32 C88,-41 77,-44 66,-43 C52,-42 45,-35 37,-25 C32,-20 23,-18 18,-22Z" fill="url(#hoodG)"/>
+<path id="shine" d="M31,-51 C39,-66 60,-72 75,-62 C60,-63 44,-59 31,-51Z" fill="#FFF08A" stroke="#FFF08A" stroke-width="4" stroke-linejoin="round"/>
+</defs>
+<g id="stem"><path d="M247,490 Q246,300 250,70 Q256,62 262,70 Q266,300 265,490 Q256,496 247,490Z" fill="url(#stemG)"/></g>
+<g id="leaves-lower">
+<use xlink:href="#leaf" transform="translate(256 413) scale(1.06) rotate(14)"/>
+<use xlink:href="#leaf" transform="translate(256 413) scale(-1.06 1.06) rotate(14)"/>
+</g>
+<g id="leaves-middle">
+<use xlink:href="#leaf" transform="translate(256 285) scale(0.97) rotate(14)"/>
+<use xlink:href="#leaf" transform="translate(256 285) scale(-0.97 0.97) rotate(14)"/>
+</g>
+<g id="leaves-upper">
+<use xlink:href="#leaf" transform="translate(256 152) scale(0.8) rotate(14)"/>
+<use xlink:href="#leaf" transform="translate(256 152) scale(-0.8 0.8) rotate(14)"/>
+</g>
+<g id="leaf-veins">
+<use xlink:href="#veins" transform="translate(256 413) scale(1.06) rotate(14)"/>
+<use xlink:href="#veins" transform="translate(256 413) scale(-1.06 1.06) rotate(14)"/>
+<use xlink:href="#veins" transform="translate(256 285) scale(0.97) rotate(14)"/>
+<use xlink:href="#veins" transform="translate(256 285) scale(-0.97 0.97) rotate(14)"/>
+<use xlink:href="#veins" transform="translate(256 152) scale(0.8) rotate(14)"/>
+<use xlink:href="#veins" transform="translate(256 152) scale(-0.8 0.8) rotate(14)"/>
+</g>
+<g id="top-tuft">
+<path d="M254,88 C222,84 204,62 200,40 C226,42 252,56 260,80Z" fill="#8DB84A"/>
+<path d="M258,88 C290,84 308,62 312,40 C286,42 260,56 252,80Z" fill="#7DA83E"/>
+<path d="M256,92 C234,70 238,42 256,20 C274,42 278,70 256,92Z" fill="#A6CF5C"/>
+</g>
+<g id="calyces">
+<use xlink:href="#calyx" transform="translate(261 133) scale(0.9)"/><use xlink:href="#calyx" transform="translate(251 133) scale(-0.9 0.9)"/>
+<use xlink:href="#calyx" transform="translate(261 266) scale(0.9)"/><use xlink:href="#calyx" transform="translate(251 266) scale(-0.9 0.9)"/>
+<use xlink:href="#calyx" transform="translate(261 399) scale(0.9)"/><use xlink:href="#calyx" transform="translate(251 399) scale(-0.9 0.9)"/>
+</g>
+<g id="flowers-back">
+<use xlink:href="#bud" transform="translate(255 133)"/><use xlink:href="#bud" transform="translate(257 133) scale(-1 1)"/>
+<use xlink:href="#bud" transform="translate(255 266)"/><use xlink:href="#bud" transform="translate(257 266) scale(-1 1)"/>
+<use xlink:href="#bud" transform="translate(255 399)"/><use xlink:href="#bud" transform="translate(257 399) scale(-1 1)"/>
+</g>
+<g id="lower-lips">
+<use xlink:href="#lip" transform="translate(261 133) scale(0.9)"/><use xlink:href="#lip" transform="translate(251 133) scale(-0.9 0.9)"/>
+<use xlink:href="#lip" transform="translate(261 266) scale(0.9)"/><use xlink:href="#lip" transform="translate(251 266) scale(-0.9 0.9)"/>
+<use xlink:href="#lip" transform="translate(261 399) scale(0.9)"/><use xlink:href="#lip" transform="translate(251 399) scale(-0.9 0.9)"/>
+</g>
+<g id="lip-markings">
+<use xlink:href="#marks" transform="translate(261 133) scale(0.9)"/><use xlink:href="#marks" transform="translate(251 133) scale(-0.9 0.9)"/>
+<use xlink:href="#marks" transform="translate(261 266) scale(0.9)"/><use xlink:href="#marks" transform="translate(251 266) scale(-0.9 0.9)"/>
+<use xlink:href="#marks" transform="translate(261 399) scale(0.9)"/><use xlink:href="#marks" transform="translate(251 399) scale(-0.9 0.9)"/>
+</g>
+<g id="hoods">
+<use xlink:href="#hood" transform="translate(261 133) scale(0.9)"/><use xlink:href="#hood" transform="translate(251 133) scale(-0.9 0.9)"/>
+<use xlink:href="#hood" transform="translate(261 266) scale(0.9)"/><use xlink:href="#hood" transform="translate(251 266) scale(-0.9 0.9)"/>
+<use xlink:href="#hood" transform="translate(261 399) scale(0.9)"/><use xlink:href="#hood" transform="translate(251 399) scale(-0.9 0.9)"/>
+</g>
+<g id="hood-highlights">
+<use xlink:href="#shine" transform="translate(261 133) scale(0.9)"/><use xlink:href="#shine" transform="translate(251 133) scale(-0.9 0.9)"/>
+<use xlink:href="#shine" transform="translate(261 266) scale(0.9)"/><use xlink:href="#shine" transform="translate(251 266) scale(-0.9 0.9)"/>
+<use xlink:href="#shine" transform="translate(261 399) scale(0.9)"/><use xlink:href="#shine" transform="translate(251 399) scale(-0.9 0.9)"/>
+</g>
+</svg>

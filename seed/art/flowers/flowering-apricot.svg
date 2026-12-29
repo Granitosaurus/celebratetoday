@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A4A40"/><stop offset="1" stop-color="#3E2A26"/></linearGradient>
+<linearGradient id="pet" gradientUnits="userSpaceOnUse" x1="-57" y1="-110" x2="57" y2="-60"><stop offset="0" stop-color="#FFA8C0"/><stop offset="0.55" stop-color="#FF84A8"/><stop offset="1" stop-color="#EE5A88"/></linearGradient>
+<radialGradient id="bud" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FF7A8C"/><stop offset="0.5" stop-color="#CC2C4A"/><stop offset="1" stop-color="#A41C38"/></radialGradient>
+<path id="p" d="M0 0C-24 -26 -57 -44 -57 -82C-57 -114 -32 -137 0 -137C32 -137 57 -114 57 -82C57 -44 24 -26 0 0Z"/>
+<path id="h" d="M-48 -90C-46 -117 -26 -132 0 -132C26 -132 46 -117 48 -90C36 -108 20 -116 0 -116C-20 -116 -36 -108 -48 -90Z"/>
+</defs>
+<g id="twig-main" fill="url(#wood)">
+<path d="M20 462L104 400L122 370L212 320L320 206L356 196L412 118L476 38Q490 30 494 46L440 128L380 230L342 240L240 350L150 400L130 432L48 496Q22 500 20 462Z"/>
+</g>
+<g id="twig-side" fill="none" stroke="url(#wood)" stroke-linecap="round" stroke-linejoin="round">
+<path d="M136 396L90 310L96 226L72 166" stroke-width="30"/>
+<path d="M230 320L318 384L398 394L482 358" stroke-width="32"/>
+<path d="M398 164L378 92L346 64" stroke-width="28"/>
+<path d="M92 268L56 250" stroke-width="22"/>
+</g>
+<g id="buds" fill="url(#bud)">
+<circle cx="72" cy="139" r="37"/>
+<circle cx="322" cy="55" r="35"/>
+<circle cx="453" cy="142" r="35"/>
+<circle cx="111" cy="467" r="33"/>
+</g>
+<g id="bud-calyx" fill="#6E1C2C">
+<path d="M46 162Q58 160 66 170Q76 157 86 169Q92 160 102 159Q100 188 76 190Q52 190 46 162Z"/>
+<path d="M334 26Q332 39 344 45Q332 54 343 66Q335 72 336 85Q367 82 367 57Q365 32 334 26Z"/>
+<path d="M423 122Q434 126 442 116Q445 129 459 126Q456 112 456 105Q430 95 423 122Z"/>
+<path d="M87 442Q99 446 106 436Q113 448 126 443Q126 454 138 458Q142 428 114 424Q94 422 87 442Z"/>
+</g>
+<g id="small-blossom-petals" transform="translate(404 390) rotate(20) scale(.66)" fill="url(#pet)">
+<g stroke="none">
+<use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+</g>
+<g fill="#FFC0D0"><use href="#h"/><use href="#h" transform="rotate(72)"/><use href="#h" transform="rotate(144)"/><use href="#h" transform="rotate(216)"/><use href="#h" transform="rotate(288)"/></g>
+<circle r="40" fill="#C42A55"/>
+</g>
+<g id="small-blossom-stamens" transform="translate(404 390) rotate(20)">
+<path d="M0 0L0 -56M0 0L34 -28M0 0L52 8M0 0L27 33M0 0L0 55M0 0L-33 40M0 0L-52 8M0 0L-42 -35M0 0L-18 -38M0 0L20 -42M0 0L42 -10M0 0L-38 -6" stroke="#FFF0D2" stroke-width="7" stroke-linecap="round"/>
+<g fill="#F2C230"><circle cy="-56" r="9"/><circle cx="34" cy="-28" r="9"/><circle cx="52" cy="8" r="9"/><circle cx="27" cy="33" r="9"/><circle cy="55" r="9"/><circle cx="-33" cy="40" r="9"/><circle cx="-52" cy="8" r="9"/><circle cx="-42" cy="-35" r="9"/><circle cx="-18" cy="-38" r="8"/><circle cx="20" cy="-42" r="8"/><circle cx="42" cy="-10" r="8"/><circle cx="-38" cy="-6" r="8"/></g>
+</g>
+<g id="main-blossom-calyx" transform="translate(236 252) rotate(-6)" fill="#B32640">
+<circle cx="53" cy="-73" r="19"/><circle cx="86" cy="28" r="19"/><circle cy="90" r="19"/><circle cx="-86" cy="28" r="19"/><circle cx="-53" cy="-73" r="19"/>
+</g>
+<g id="main-blossom-petals" transform="translate(236 252) rotate(-6)" fill="url(#pet)">
+<use href="#p"/>
+<g transform="rotate(72)"><use href="#p"/></g>
+<g transform="rotate(144)"><use href="#p"/></g>
+<g transform="rotate(216)"><use href="#p"/></g>
+<g transform="rotate(288)"><use href="#p"/></g>
+</g>
+<g id="petal-highlights" transform="translate(236 252) rotate(-6)" fill="#FFCBD8">
+<use href="#h"/><use href="#h" transform="rotate(72)"/><use href="#h" transform="rotate(144)" opacity=".6"/><use href="#h" transform="rotate(216)" opacity=".7"/><use href="#h" transform="rotate(288)"/>
+</g>
+<g id="main-blossom-centre" transform="translate(236 252)">
+<circle r="47" fill="#C42A55"/>
+<circle r="20" fill="#8C1830"/>
+</g>
+<g id="main-blossom-stamens" transform="translate(236 252) rotate(-6)" stroke="#FFF0D2" stroke-width="11" stroke-linecap="round" fill="none">
+<path d="M0 -12Q-5 -50 0 -92M7 -10L30 -61M10 -7Q35 -40 72 -57M12 -3L65 -15M12 3Q50 0 89 20M9 8L52 42M5 11Q30 40 40 83M0 12L0 66M-5 11Q-15 50 -40 83M-9 8L-52 42M-12 3Q-50 0 -89 20M-12 -3L-65 -15M-10 -7Q-50 -25 -72 -57M-7 -10L-30 -61"/>
+</g>
+<g id="main-blossom-anthers" transform="translate(236 252) rotate(-6)" fill="#F2C230">
+<circle cy="-92" r="12"/><circle cx="30" cy="-61" r="11"/><circle cx="72" cy="-57" r="12"/><circle cx="66" cy="-15" r="11"/><circle cx="89" cy="20" r="12"/><circle cx="53" cy="42" r="11"/><circle cx="40" cy="83" r="12"/><circle cy="67" r="11"/><circle cx="-40" cy="83" r="12"/><circle cx="-53" cy="42" r="11"/><circle cx="-89" cy="20" r="12"/><circle cx="-66" cy="-15" r="11"/><circle cx="-72" cy="-57" r="12"/><circle cx="-30" cy="-61" r="11"/>
+</g>
+</svg>

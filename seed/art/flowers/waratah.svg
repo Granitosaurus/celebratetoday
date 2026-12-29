@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A9694A"/><stop offset="1" stop-color="#6A3B29"/></linearGradient>
+<linearGradient id="leafB" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="120" y2="60"><stop offset="0" stop-color="#90D27A"/><stop offset="1" stop-color="#68B25C"/></linearGradient>
+<linearGradient id="leafF" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="120" y2="60"><stop offset="0" stop-color="#C0EA92"/><stop offset="1" stop-color="#86C866"/></linearGradient>
+<radialGradient id="domeG" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#B3182F"/><stop offset="1" stop-color="#8E0F22"/></radialGradient>
+<linearGradient id="flo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A86"/><stop offset=".55" stop-color="#FA4258"/><stop offset="1" stop-color="#DC223D"/></linearGradient>
+<linearGradient id="brL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA0A4"/><stop offset="1" stop-color="#FF6472"/></linearGradient>
+<linearGradient id="brD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F23C52"/><stop offset="1" stop-color="#CC1C37"/></linearGradient>
+<path id="leaf" d="M0,-7 C50,-10 90,-22 126,-31 L153,-47 L154,-33 L182,-47 L183,-33 L211,-42 L209,-27 L233,-28 L229,-15 Q242,-10 254,0 Q242,10 229,15 L233,28 L209,27 L211,42 L183,33 L182,47 L154,33 L153,47 L126,31 C90,22 50,10 0,7 Z"/>
+<path id="rib" d="M0,-6 C70,-6 160,-3 232,0 C160,3 70,6 0,6 Z"/>
+<path id="f" d="M-8,13 C-12,1 -10,-12 1,-13 C10,-14 14,-5 9,-1 C6,1 7,7 8,13 Q0,17 -8,13 Z"/>
+<ellipse id="h" cx="2" cy="-7" rx="7.2" ry="5.8" fill="#FFC9CE"/>
+</defs>
+<g id="stem"><path d="M244,205 C246,300 244,400 240,490 Q251,498 264,491 C266,400 268,300 268,205 Z" fill="url(#stemG)"/></g>
+<g id="leaves-back">
+<use href="#leaf" transform="translate(254,292) rotate(163) scale(.97,-.97)" fill="url(#leafB)"/>
+<use href="#leaf" transform="translate(258,292) rotate(15) scale(.97)" fill="url(#leafB)"/>
+</g>
+<g id="leaves-front">
+<use href="#leaf" transform="translate(252,312) rotate(137) scale(.94,-.94)" fill="url(#leafF)"/>
+<use href="#leaf" transform="translate(260,318) rotate(47) scale(.94)" fill="url(#leafF)"/>
+</g>
+<g id="leaf-midribs" fill="#F0F8D4">
+<use href="#rib" transform="translate(254,292) rotate(163) scale(.97)"/>
+<use href="#rib" transform="translate(258,292) rotate(15) scale(.97)"/>
+<use href="#rib" transform="translate(252,312) rotate(137) scale(.94,1.1)"/>
+<use href="#rib" transform="translate(260,318) rotate(47) scale(.94,1.1)"/>
+</g>
+<g id="bracts-back">
+<path d="M200,168 C165,172 138,192 108,203 C135,223 172,232 214,212 Z" fill="url(#brL)"/>
+<path d="M108,203 C140,206 170,200 208,194 L214,212 C172,232 135,223 108,203 Z" fill="url(#brD)"/>
+<path d="M312,168 C347,172 374,192 404,203 C377,223 340,232 298,212 Z" fill="url(#brL)"/>
+<path d="M404,203 C372,206 342,200 304,194 L298,212 C340,232 377,223 404,203 Z" fill="url(#brD)"/>
+</g>
+<g id="dome-base"><path d="M256,32 C311,32 345,90 351,146 C356,196 328,228 256,228 C184,228 156,196 161,146 C167,90 201,32 256,32 Z" fill="url(#domeG)"/></g>
+<g id="florets-lower" fill="url(#flo)">
+<use href="#f" transform="translate(175,166) rotate(12)"/><use href="#f" transform="translate(196,172) rotate(9)"/><use href="#f" transform="translate(217,176) rotate(6)"/><use href="#f" transform="translate(238,178) rotate(3)"/><use href="#f" transform="translate(337,166) rotate(-12) scale(-1,1)"/><use href="#f" transform="translate(316,172) rotate(-9) scale(-1,1)"/><use href="#f" transform="translate(295,176) rotate(-6) scale(-1,1)"/><use href="#f" transform="translate(274,178) rotate(-3) scale(-1,1)"/><use href="#f" transform="translate(256,179)"/>
+<use href="#f" transform="translate(186,194) rotate(10)"/><use href="#f" transform="translate(207,200) rotate(7)"/><use href="#f" transform="translate(228,203) rotate(4)"/><use href="#f" transform="translate(326,194) rotate(-10) scale(-1,1)"/><use href="#f" transform="translate(305,200) rotate(-7) scale(-1,1)"/><use href="#f" transform="translate(284,203) rotate(-4) scale(-1,1)"/><use href="#f" transform="translate(256,205)"/>
+<use href="#f" transform="translate(218,221) rotate(5)"/><use href="#f" transform="translate(243,224) rotate(2)"/><use href="#f" transform="translate(269,224) rotate(-2) scale(-1,1)"/><use href="#f" transform="translate(294,221) rotate(-5) scale(-1,1)"/>
+</g>
+<g id="florets-middle" fill="url(#flo)">
+<use href="#f" transform="translate(189,100) rotate(30)"/><use href="#f" transform="translate(211,104) rotate(18)"/><use href="#f" transform="translate(233,107) rotate(9)"/><use href="#f" transform="translate(323,100) rotate(-30) scale(-1,1)"/><use href="#f" transform="translate(301,104) rotate(-18) scale(-1,1)"/><use href="#f" transform="translate(279,107) rotate(-9) scale(-1,1)"/><use href="#f" transform="translate(256,108)"/>
+<use href="#f" transform="translate(177,121) rotate(27)"/><use href="#f" transform="translate(199,127) rotate(20)"/><use href="#f" transform="translate(222,130) rotate(11)"/><use href="#f" transform="translate(245,132) rotate(3)"/><use href="#f" transform="translate(335,121) rotate(-27) scale(-1,1)"/><use href="#f" transform="translate(313,127) rotate(-20) scale(-1,1)"/><use href="#f" transform="translate(290,130) rotate(-11) scale(-1,1)"/><use href="#f" transform="translate(267,132) rotate(-3) scale(-1,1)"/>
+<use href="#f" transform="translate(170,144) rotate(18)"/><use href="#f" transform="translate(190,149) rotate(14)"/><use href="#f" transform="translate(212,153) rotate(9)"/><use href="#f" transform="translate(234,155) rotate(4)"/><use href="#f" transform="translate(342,144) rotate(-18) scale(-1,1)"/><use href="#f" transform="translate(322,149) rotate(-14) scale(-1,1)"/><use href="#f" transform="translate(300,153) rotate(-9) scale(-1,1)"/><use href="#f" transform="translate(278,155) rotate(-4) scale(-1,1)"/><use href="#f" transform="translate(256,156)"/>
+</g>
+<g id="florets-top" fill="url(#flo)">
+<use href="#f" transform="translate(236,45) rotate(30)"/><use href="#f" transform="translate(276,45) rotate(-30) scale(-1,1)"/><use href="#f" transform="translate(256,43)"/>
+<use href="#f" transform="translate(212,62) rotate(38)"/><use href="#f" transform="translate(234,66) rotate(18)"/><use href="#f" transform="translate(300,62) rotate(-38) scale(-1,1)"/><use href="#f" transform="translate(278,66) rotate(-18) scale(-1,1)"/><use href="#f" transform="translate(256,66)"/>
+<use href="#f" transform="translate(197,80) rotate(38)"/><use href="#f" transform="translate(221,85) rotate(20)"/><use href="#f" transform="translate(244,87) rotate(5)"/><use href="#f" transform="translate(315,80) rotate(-38) scale(-1,1)"/><use href="#f" transform="translate(291,85) rotate(-20) scale(-1,1)"/><use href="#f" transform="translate(268,87) rotate(-5) scale(-1,1)"/>
+</g>
+<g id="floret-highlights">
+<g>
+<use href="#h" transform="translate(236,45) rotate(30)"/><use href="#h" transform="translate(276,45) rotate(-30) scale(-1,1)"/><use href="#h" transform="translate(256,43)"/>
+<use href="#h" transform="translate(212,62) rotate(38)"/><use href="#h" transform="translate(234,66) rotate(18)"/><use href="#h" transform="translate(300,62) rotate(-38) scale(-1,1)"/><use href="#h" transform="translate(278,66) rotate(-18) scale(-1,1)"/><use href="#h" transform="translate(256,66)"/>
+<use href="#h" transform="translate(197,80) rotate(38)"/><use href="#h" transform="translate(221,85) rotate(20)"/><use href="#h" transform="translate(244,87) rotate(5)"/><use href="#h" transform="translate(315,80) rotate(-38) scale(-1,1)"/><use href="#h" transform="translate(291,85) rotate(-20) scale(-1,1)"/><use href="#h" transform="translate(268,87) rotate(-5) scale(-1,1)"/>
+<use href="#h" transform="translate(189,100) rotate(30)"/><use href="#h" transform="translate(211,104) rotate(18)"/><use href="#h" transform="translate(233,107) rotate(9)"/><use href="#h" transform="translate(323,100) rotate(-30) scale(-1,1)"/><use href="#h" transform="translate(301,104) rotate(-18) scale(-1,1)"/><use href="#h" transform="translate(279,107) rotate(-9) scale(-1,1)"/><use href="#h" transform="translate(256,108)"/>
+<use href="#h" transform="translate(177,121) rotate(27)"/><use href="#h" transform="translate(199,127) rotate(20)"/><use href="#h" transform="translate(222,130) rotate(11)"/><use href="#h" transform="translate(245,132) rotate(3)"/><use href="#h" transform="translate(335,121) rotate(-27) scale(-1,1)"/><use href="#h" transform="translate(313,127) rotate(-20) scale(-1,1)"/><use href="#h" transform="translate(290,130) rotate(-11) scale(-1,1)"/><use href="#h" transform="translate(267,132) rotate(-3) scale(-1,1)"/>
+</g>
+<g opacity=".75">
+<use href="#h" transform="translate(170,144) rotate(18)"/><use href="#h" transform="translate(190,149) rotate(14)"/><use href="#h" transform="translate(212,153) rotate(9)"/><use href="#h" transform="translate(234,155) rotate(4)"/><use href="#h" transform="translate(342,144) rotate(-18) scale(-1,1)"/><use href="#h" transform="translate(322,149) rotate(-14) scale(-1,1)"/><use href="#h" transform="translate(300,153) rotate(-9) scale(-1,1)"/><use href="#h" transform="translate(278,155) rotate(-4) scale(-1,1)"/><use href="#h" transform="translate(256,156)"/>
+<use href="#h" transform="translate(175,166) rotate(12)"/><use href="#h" transform="translate(196,172) rotate(9)"/><use href="#h" transform="translate(217,176) rotate(6)"/><use href="#h" transform="translate(238,178) rotate(3)"/><use href="#h" transform="translate(337,166) rotate(-12) scale(-1,1)"/><use href="#h" transform="translate(316,172) rotate(-9) scale(-1,1)"/><use href="#h" transform="translate(295,176) rotate(-6) scale(-1,1)"/><use href="#h" transform="translate(274,178) rotate(-3) scale(-1,1)"/><use href="#h" transform="translate(256,179)"/>
+</g>
+</g>
+<g id="bracts-front">
+<!-- far left, right -->
+<path d="M196,193 C158,200 142,232 115,252 C150,263 196,250 217,216 Z" fill="url(#brL)"/>
+<path d="M115,252 C148,240 172,218 208,206 L217,216 C196,250 150,263 115,252 Z" fill="url(#brD)"/>
+<path d="M316,193 C354,200 370,232 397,252 C362,263 316,250 295,216 Z" fill="url(#brL)"/>
+<path d="M397,252 C364,240 340,218 304,206 L295,216 C316,250 362,263 397,252 Z" fill="url(#brD)"/>
+<!-- lower diagonal -->
+<path d="M205,209 C177,229 182,268 172,300 C211,288 243,257 240,222 Z" fill="url(#brL)"/>
+<path d="M172,300 C193,268 201,238 224,215 L240,222 C243,257 211,288 172,300 Z" fill="url(#brD)"/>
+<path d="M307,209 C335,229 330,268 340,300 C301,288 269,257 272,222 Z" fill="url(#brL)"/>
+<path d="M340,300 C319,268 311,238 288,215 L272,222 C269,257 301,288 340,300 Z" fill="url(#brD)"/>
+<!-- centre -->
+<path d="M234,219 C222,252 244,288 256,316 C268,288 290,252 278,219 Q256,232 234,219 Z" fill="url(#brL)"/>
+<path d="M256,316 C268,288 290,252 278,219 Q267,226 256,226 Z" fill="url(#brD)"/>
+</g>
+</svg>

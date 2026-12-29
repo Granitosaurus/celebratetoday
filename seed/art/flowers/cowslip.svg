@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B0DC62"/><stop offset="1" stop-color="#84BC48"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CC24C"/><stop offset="1" stop-color="#62993A"/></linearGradient>
+<linearGradient id="cx" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F8FBD6"/><stop offset=".55" stop-color="#E8EFB6"/><stop offset="1" stop-color="#C9DA80"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEA45"/><stop offset=".5" stop-color="#FBDB1E"/><stop offset="1" stop-color="#EFBC0E"/></linearGradient>
+<!-- leaf: base at 0,0, pointing up -->
+<path id="leaf" d="M-7,0 C-10,-30 -22,-48 -32,-78 C-42,-102 -36,-118 -40,-134 C-44,-158 -22,-180 0,-180 C22,-180 43,-160 39,-137 C36,-120 43,-104 33,-80 C22,-48 10,-30 7,0 Z"/>
+<g id="veins" fill="none" stroke="#EAF6BC" stroke-linecap="round">
+<path d="M0,-4 Q4,-80 0,-158" stroke-width="12"/>
+<path d="M1,-64 Q-12,-76 -24,-92 M2,-100 Q-12,-112 -25,-132 M2,-72 Q14,-84 25,-98 M2,-110 Q14,-122 24,-140" stroke-width="7"/>
+</g>
+<path id="calyx" d="M-7,-2 C-19,6 -18,38 -14,60 L-9,55 L-4,64 L1,56 L6,64 L10,55 L15,60 C19,38 19,6 7,-2 Z"/>
+<path id="ribs" d="M-7,11 Q-9,32 -6,51 M6,11 Q9,32 7,51"/>
+<path id="petal" d="M0,0 C-9,-4 -19,-19 -13,-27 Q-7,-33 0,-23 Q7,-33 13,-27 C19,-19 9,-4 0,0 Z"/>
+<g id="back" fill="url(#pt)">
+<g transform="translate(0,70) scale(.94,.72)"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(-72)"/></g>
+<path d="M-10,52 L10,52 L12,72 L-12,72 Z" fill="#EFBC0E"/>
+</g>
+<g id="front">
+<g transform="translate(0,70) scale(.94,.78)">
+<g fill="url(#pt)" stroke="#EFBC0E" stroke-width="2"><use href="#petal" transform="rotate(108)"/><use href="#petal" transform="rotate(252)"/><use href="#petal" transform="rotate(180)"/></g>
+<ellipse rx="8" ry="6" fill="#F4C414"/>
+</g>
+</g>
+<g id="spots" fill="#EE8A1D">
+<circle cx="-8" cy="74" r="4"/><circle cx="0" cy="77" r="4"/><circle cx="8" cy="74" r="4"/>
+</g>
+</defs>
+
+<g id="leaves-back">
+<use href="#leaf" fill="url(#lb)" transform="translate(250,466) rotate(-62) scale(.88)"/>
+<use href="#leaf" fill="url(#lb)" transform="translate(262,466) rotate(65) scale(.9)"/>
+</g>
+<g id="stalk">
+<path d="M257,470 C254,350 262,200 244,66" fill="none" stroke="#B4C872" stroke-width="13" stroke-linecap="round"/>
+<path d="M254,460 C251,350 258,200 241,72" fill="none" stroke="#D8E6A2" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="leaves-front">
+<use href="#leaf" fill="url(#lf)" transform="translate(250,462) rotate(-80)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(262,464) rotate(82) scale(.96)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(244,450) rotate(-154) scale(.66,.28)"/>
+</g>
+<g id="leaf-veins">
+<use href="#veins" transform="translate(250,462) rotate(-80)"/>
+<use href="#veins" transform="translate(262,464) rotate(82) scale(.96)"/>
+<use href="#veins" transform="translate(250,466) rotate(-62) scale(.88) translate(0,-70) scale(.62)"/>
+<use href="#veins" transform="translate(262,466) rotate(65) scale(.9) translate(0,-70) scale(.62)"/>
+<path d="M243,455 L225,488" fill="none" stroke="#EAF6BC" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="pedicels" fill="none" stroke="#B4C872" stroke-width="11" stroke-linecap="round">
+<path d="M244,68 Q246,36 268,47"/>
+<path d="M244,68 Q276,46 305,79"/>
+<path d="M244,68 Q306,66 320,115"/>
+<path d="M244,68 Q298,78 300,136"/>
+<path d="M244,68 Q268,86 265,131"/>
+<path d="M244,68 Q238,76 234,117"/>
+<path d="M244,68 Q228,52 215,79"/>
+</g>
+<g id="flowers-back">
+<use href="#back" transform="translate(268,47) rotate(-98)"/>
+<use href="#back" transform="translate(215,79) rotate(44)"/>
+<use href="#back" transform="translate(305,79) rotate(-62)"/>
+<use href="#back" transform="translate(320,104) rotate(-38)"/>
+<use href="#back" transform="translate(234,104) rotate(20)"/>
+<use href="#back" transform="translate(300,121) rotate(-18)"/>
+<use href="#back" transform="translate(265,116) rotate(0)"/>
+</g>
+<g id="calyxes" fill="url(#cx)">
+<use href="#calyx" transform="translate(268,47) rotate(-98)"/>
+<use href="#calyx" transform="translate(215,79) rotate(44)"/>
+<use href="#calyx" transform="translate(305,79) rotate(-62)"/>
+<use href="#calyx" transform="translate(320,104) rotate(-38)"/>
+<use href="#calyx" transform="translate(234,104) rotate(20)"/>
+<use href="#calyx" transform="translate(300,121) rotate(-18)"/>
+<use href="#calyx" transform="translate(265,116) rotate(0)"/>
+</g>
+<g id="calyx-ribs" fill="none" stroke="#B3C66A" stroke-width="4.5" stroke-linecap="round">
+<use href="#ribs" transform="translate(268,47) rotate(-98)"/>
+<use href="#ribs" transform="translate(215,79) rotate(44)"/>
+<use href="#ribs" transform="translate(305,79) rotate(-62)"/>
+<use href="#ribs" transform="translate(320,104) rotate(-38)"/>
+<use href="#ribs" transform="translate(234,104) rotate(20)"/>
+<use href="#ribs" transform="translate(300,121) rotate(-18)"/>
+<use href="#ribs" transform="translate(265,116) rotate(0)"/>
+</g>
+<g id="flowers-front">
+<use href="#front" transform="translate(268,47) rotate(-98)"/>
+<use href="#front" transform="translate(215,79) rotate(44)"/>
+<use href="#front" transform="translate(305,79) rotate(-62)"/>
+<use href="#front" transform="translate(320,104) rotate(-38)"/>
+<use href="#front" transform="translate(234,104) rotate(20)"/>
+<use href="#front" transform="translate(300,121) rotate(-18)"/>
+<use href="#front" transform="translate(265,116) rotate(0)"/>
+</g>
+<g id="throat-spots">
+<use href="#spots" transform="translate(268,47) rotate(-98)"/>
+<use href="#spots" transform="translate(215,79) rotate(44)"/>
+<use href="#spots" transform="translate(305,79) rotate(-62)"/>
+<use href="#spots" transform="translate(320,104) rotate(-38)"/>
+<use href="#spots" transform="translate(234,104) rotate(20)"/>
+<use href="#spots" transform="translate(300,121) rotate(-18)"/>
+<use href="#spots" transform="translate(265,116) rotate(0)"/>
+</g>
+</svg>

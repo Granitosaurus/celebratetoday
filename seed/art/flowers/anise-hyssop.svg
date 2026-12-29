@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6E077"/><stop offset="1" stop-color="#6CBA50"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BFD878"/><stop offset="1" stop-color="#8DAC4C"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8C8F8"/><stop offset="1" stop-color="#AE93E2"/></linearGradient>
+<linearGradient id="cx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A586C9"/><stop offset="1" stop-color="#8060A0"/></linearGradient>
+<path id="leaf" transform="scale(1 .84)" d="M8 0C6-18 12-28 17-28L27-39L29-32L41-42L43-34L55-40L57-32L69-36L70-27L82-29L82-20L94-21L93-12L104-13L103-6Q111-3 120 0Q111 3 103 6L104 13L93 12L94 21L82 20L82 29L70 27L69 36L57 32L55 40L43 34L41 42L29 32L27 39L17 28C12 28 6 18 8 0Z"/>
+<path id="vein" transform="scale(1 .84)" fill="none" stroke="#D6F0AC" stroke-width="7" stroke-linecap="round" d="M6 0Q55-3 100 0M32-1Q42-10 50-23M32-1Q42 9 50 23M60-1Q69-8 75-18M60-1Q69 7 75 18"/>
+<!-- whorl, 44 wide x 27 tall -->
+<path id="ring" d="M-22 1C-27-5-19-12-13-9C-11-17 0-17 2-11C8-16 18-12 16-7C25-8 27 3 20 5C24 12 13 16 9 11C6 17-5 17-7 11C-13 17-23 12-19 7C-23 7-25 3-22 1Z"/>
+<path id="bl" d="M-18.5-3a7.5 6 0 1 0 15 0a7.5 6 0 1 0-15 0M-1.5-6a7.5 6 0 1 0 15 0a7.5 6 0 1 0-15 0M-7.5 5a7.5 6 0 1 0 15 0a7.5 6 0 1 0-15 0M9 2a6 5.5 0 1 0 12 0a6 5.5 0 1 0-12 0"/>
+<!-- two-lipped flower pointing right -->
+<path id="bud" d="M-4-4L9-5Q12-13 20-11Q21-6 15-2Q24-1 24 6Q19 12 12 6L9 3L-4 4Z"/>
+<path id="stm" stroke="#8E6DB4" stroke-width="3.5" stroke-linecap="round" fill="none" d="M10 0Q25-1 36-11M10 2Q24 3 34 9"/>
+</defs>
+
+<g id="side-stems" fill="none" stroke="url(#st)" stroke-width="10" stroke-linecap="round">
+<path d="M254 334C210 310 152 292 142 232"/>
+<path d="M258 334C302 310 360 292 370 232"/>
+</g>
+<g id="main-stem"><path fill="url(#st)" d="M250 488Q247 350 251 205L253 45H259L261 205Q265 350 263 488Q257 495 250 488Z"/></g>
+<g id="lower-leaves" fill="url(#lf)">
+<use href="#leaf" transform="translate(255 421) rotate(163)"/>
+<use href="#leaf" transform="translate(258 421) rotate(17)"/>
+</g>
+<g id="upper-leaves" fill="url(#lf)">
+<use href="#leaf" transform="translate(254 334) rotate(177)"/>
+<use href="#leaf" transform="translate(258 334) rotate(3)"/>
+</g>
+<g id="leaf-veins">
+<use href="#vein" transform="translate(255 421) rotate(163)"/>
+<use href="#vein" transform="translate(258 421) rotate(17)"/>
+<use href="#vein" transform="translate(254 334) rotate(177)"/>
+<use href="#vein" transform="translate(258 334) rotate(3)"/>
+</g>
+
+<g id="side-spike-left" transform="translate(142 240) rotate(-9)">
+<g fill="url(#cx)"><use href="#ring" transform="translate(0 -9) scale(.9)"/><use href="#ring" y="-34"/><use href="#ring" y="-58"/><use href="#ring" y="-82"/><use href="#ring" transform="translate(0 -104) scale(.86)"/><use href="#ring" transform="translate(0 -121) scale(.62)"/></g>
+<g fill="url(#fl)"><use href="#bl" transform="translate(0 -11) scale(.9)"/><use href="#bl" y="-36"/><use href="#bl" transform="translate(0 -60) scale(-1 1)"/><use href="#bl" y="-84"/><use href="#bl" transform="translate(0 -106) scale(-.86 .86)"/><use href="#bl" transform="translate(0 -123) scale(.6)"/>
+<use href="#bud" transform="translate(17 -16) rotate(5)"/><use href="#bud" transform="translate(18 -52) rotate(-12)"/><use href="#bud" transform="translate(17 -90) rotate(-18)"/>
+<use href="#bud" transform="translate(-17 -32) scale(-1 1) rotate(-8)"/><use href="#bud" transform="translate(-18 -70) scale(-1 1) rotate(-12)"/><use href="#bud" transform="translate(-13 -108) scale(-1 1) rotate(-28)"/></g>
+<g fill="#DCD0F6"><circle cx="-11" cy="-39" r="4.5"/><circle cx="-7" cy="-65" r="5"/><circle cx="-11" cy="-87" r="5"/><circle cx="3" cy="-112" r="4.5"/><circle cx="-8" cy="-15" r="4"/></g>
+<g><use href="#stm" transform="translate(17 -52) rotate(-10)"/><use href="#stm" transform="translate(-18 -70) scale(-1 1) rotate(-10)"/><use href="#stm" transform="translate(-13 -108) scale(-1 1) rotate(-30)"/><use href="#stm" transform="translate(17 -16)"/></g>
+</g>
+<g id="side-spike-right" transform="translate(370 240) rotate(9)">
+<g fill="url(#cx)"><use href="#ring" transform="translate(0 -9) scale(-.9 .9)"/><use href="#ring" transform="translate(0 -34) scale(-1 1)"/><use href="#ring" transform="translate(0 -58) scale(-1 1)"/><use href="#ring" transform="translate(0 -82) scale(-1 1)"/><use href="#ring" transform="translate(0 -104) scale(-.86 .86)"/><use href="#ring" transform="translate(0 -121) scale(.62)"/></g>
+<g fill="url(#fl)"><use href="#bl" transform="translate(0 -11) scale(-.9 .9)"/><use href="#bl" transform="translate(0 -36) scale(-1 1)"/><use href="#bl" y="-60"/><use href="#bl" transform="translate(0 -84) scale(-1 1)"/><use href="#bl" transform="translate(0 -106) scale(.86)"/><use href="#bl" transform="translate(0 -123) scale(.6)"/>
+<use href="#bud" transform="translate(17 -30) rotate(-5)"/><use href="#bud" transform="translate(18 -68) rotate(-14)"/><use href="#bud" transform="translate(13 -107) rotate(-28)"/>
+<use href="#bud" transform="translate(-17 -15) scale(-1 1) rotate(4)"/><use href="#bud" transform="translate(-18 -53) scale(-1 1) rotate(-12)"/><use href="#bud" transform="translate(-17 -91) scale(-1 1) rotate(-18)"/></g>
+<g fill="#DCD0F6"><circle cx="-12" cy="-39" r="4.5"/><circle cx="-10" cy="-63" r="5"/><circle cx="-7" cy="-89" r="5"/><circle cx="-4" cy="-110" r="4.5"/><circle cx="-11" cy="-14" r="4"/></g>
+<g><use href="#stm" transform="translate(17 -68) rotate(-12)"/><use href="#stm" transform="translate(-18 -53) scale(-1 1) rotate(-10)"/><use href="#stm" transform="translate(13 -107) rotate(-30)"/><use href="#stm" transform="translate(-17 -15) scale(-1 1)"/></g>
+</g>
+
+<g id="main-spike-calyces" fill="url(#cx)">
+<use href="#ring" transform="translate(256 235) scale(.96 .9)"/>
+<use href="#ring" transform="translate(256 196) scale(1.12)"/>
+<use href="#ring" transform="translate(256 170) scale(-1.2 1.12)"/>
+<use href="#ring" transform="translate(256 144) scale(1.22 1.12)"/>
+<use href="#ring" transform="translate(256 118) scale(-1.22 1.12)"/>
+<use href="#ring" transform="translate(256 92) scale(1.18 1.1)"/>
+<use href="#ring" transform="translate(256 66) scale(-1.08 1.05)"/>
+<use href="#ring" transform="translate(256 42) scale(.86 .98)"/>
+<ellipse cx="256" cy="29" rx="10" ry="9"/>
+</g>
+<g id="main-spike-flowers" fill="url(#fl)">
+<use href="#bl" transform="translate(256 233) scale(.96 .9)"/>
+<use href="#bl" transform="translate(256 193) scale(1.12)"/>
+<use href="#bl" transform="translate(256 167) scale(-1.2 1.1)"/>
+<use href="#bl" transform="translate(256 141) scale(1.2 1.1)"/>
+<use href="#bl" transform="translate(256 115) scale(-1.2 1.1)"/>
+<use href="#bl" transform="translate(256 89) scale(1.16 1.08)"/>
+<use href="#bl" transform="translate(256 63) scale(-1.05 1)"/>
+<use href="#bl" transform="translate(256 39) scale(.85 .95)"/>
+<ellipse cx="256" cy="27" rx="7" ry="7"/>
+<use href="#bud" transform="translate(276 235) rotate(8)"/><use href="#bud" transform="translate(236 236) scale(-1 1) rotate(8)"/>
+<use href="#bud" transform="translate(280 189) rotate(2)"/><use href="#bud" transform="translate(231 173) scale(-1 1) rotate(-4)"/>
+<use href="#bud" transform="translate(282 143) rotate(-7)"/><use href="#bud" transform="translate(230 123) scale(-1 1) rotate(-10)"/>
+<use href="#bud" transform="translate(281 95) rotate(-14)"/><use href="#bud" transform="translate(232 75) scale(-1 1) rotate(-18)"/>
+<use href="#bud" transform="translate(274 53) rotate(-28)"/><use href="#bud" transform="translate(240 37) scale(-1 1) rotate(-35)"/>
+</g>
+<g id="flower-highlights" fill="#DCD0F6">
+<circle cx="245" cy="37" r="4.5"/><circle cx="243" cy="60" r="5"/><circle cx="242" cy="86" r="6"/><circle cx="244" cy="111" r="6"/><circle cx="241" cy="137" r="6"/><circle cx="243" cy="163" r="6"/><circle cx="243" cy="189" r="5.5"/><circle cx="245" cy="229" r="5"/><circle cx="262" cy="82" r="4"/><circle cx="263" cy="134" r="4"/><circle cx="262" cy="186" r="4"/>
+</g>
+<g id="stamens">
+<use href="#stm" transform="translate(280 189)"/><use href="#stm" transform="translate(231 173) scale(-1 1) rotate(-4)"/>
+<use href="#stm" transform="translate(282 143) rotate(-7)"/><use href="#stm" transform="translate(230 123) scale(-1 1) rotate(-10)"/>
+<use href="#stm" transform="translate(281 95) rotate(-14)"/><use href="#stm" transform="translate(232 75) scale(-1 1) rotate(-18)"/>
+<use href="#stm" transform="translate(274 53) rotate(-28)"/><use href="#stm" transform="translate(276 235) rotate(8)"/><use href="#stm" transform="translate(236 236) scale(-1 1) rotate(8)"/>
+</g>
+</svg>

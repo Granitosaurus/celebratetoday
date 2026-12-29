@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="330" y2="350"><stop offset="0" stop-color="#CBC4FF"/><stop offset=".5" stop-color="#AEA2FC"/><stop offset="1" stop-color="#9282F2"/></linearGradient>
+<radialGradient id="t" gradientUnits="userSpaceOnUse" cx="195" cy="205" r="68"><stop offset="0" stop-color="#4532A8"/><stop offset=".6" stop-color="#5A45C4"/><stop offset="1" stop-color="#5A45C4" stop-opacity="0"/></radialGradient>
+<radialGradient id="b" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#F0EDFF"/><stop offset=".5" stop-color="#CBC4FF"/><stop offset="1" stop-color="#A396F2"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6F075"/><stop offset="1" stop-color="#8FD048"/></linearGradient>
+<path id="leaf" d="M0 0L14 -20L21 -18L34 -35L41 -30L56 -43L62 -36L80 -45L84 -37L102 -41L105 -33L122 -32L123 -25L142 -19L141 -13L168 0L141 13L142 19L123 25L122 32L105 33L102 41L84 37L80 45L62 36L56 43L41 30L34 35L21 18L14 20Z"/>
+<g id="v" fill="#4A35B0" stroke="#4A35B0" stroke-linecap="round" stroke-linejoin="round">
+<path stroke="none" d="M-8 -30L-3 -167Q0 -173 3 -167L8 -30Z"/>
+<path fill="none" stroke-width="7" d="M-2 -70Q-19 -83 -24 -105L-37 -115M-23 -98L-21 -119M2 -92Q18 -104 21 -123L31 -132M20 -114L13 -133"/>
+</g>
+<path id="c" d="M0 0Q-1 18 3 26Q9 33 14 25"/>
+</defs>
+<g id="stem" fill="none" stroke="#8CCB45" stroke-width="18" stroke-linecap="round">
+<path d="M195 230C200 320 270 380 265 486"/>
+</g>
+<g id="bud-stem" fill="none" stroke="#9DD852" stroke-width="17" stroke-linecap="round">
+<path d="M261 445C310 405 420 415 420 345"/>
+</g>
+<g id="leaves">
+<g transform="translate(252 414) rotate(170)"><use href="#leaf" fill="url(#l)"/><path d="M0 0Q75 -6 140 0M40 -2L62 -22M40 -2L62 20M80 -3L102 -22M80 -3L102 18" fill="none" stroke="#5E9C32" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(264 463) rotate(1) scale(.9 .74)"><use href="#leaf" fill="url(#l)"/><path d="M0 0Q75 -6 140 0M40 -2L62 -22M40 -2L62 20M80 -3L102 -22M80 -3L102 18" fill="none" stroke="#5E9C32" stroke-width="7" stroke-linecap="round"/></g>
+</g>
+<g id="bud">
+<path d="M420 205C431 224 489 228 488 285C488 326 457 348 420 349C383 348 352 326 352 285C351 228 409 224 420 205Z" fill="url(#b)"/>
+<path d="M389 336Q405 340 420 327Q435 340 451 336Q440 360 420 361Q400 360 389 336Z" fill="#8CCB45"/>
+</g>
+<g id="bud-seams" fill="none" stroke="#6650CC" stroke-width="10" stroke-linecap="round">
+<path d="M420 212Q425 275 420 327"/>
+<path d="M417 219C397 240 370 250 374 290Q377 318 394 336"/>
+<path d="M423 219C443 240 470 250 466 290Q463 318 446 336"/>
+</g>
+<g id="petals">
+<path fill="url(#p)" d="M141 131C142 90 178 62 195 25C212 62 248 90 249 131C288 119 326 145 366 149C336 177 321 220 282 233C306 267 293 311 301 351C265 331 220 329 195 297C170 329 125 331 89 351C97 311 84 267 108 233C69 220 54 177 24 149C64 145 102 119 141 131Z"/>
+</g>
+<g id="petal-shading" fill="#EAE6FF" opacity=".65">
+<path d="M195 205L141 131C142 90 178 62 195 25Z"/>
+<path d="M195 205L108 233C69 220 54 177 24 149C64 145 102 119 141 131Z"/>
+<path d="M195 205L249 131C288 119 326 145 366 149Z" opacity=".7"/>
+<path d="M195 205L195 297C170 329 125 331 89 351Z" opacity=".6"/>
+<path d="M195 205L282 233C306 267 293 311 301 351Z" opacity=".35"/>
+</g>
+<g id="veins" transform="translate(195 205)">
+<use href="#v"/><use href="#v" transform="rotate(72)"/><use href="#v" transform="rotate(144)"/><use href="#v" transform="rotate(216)"/><use href="#v" transform="rotate(288)"/>
+</g>
+<g id="throat"><circle cx="195" cy="205" r="68" fill="url(#t)"/></g>
+<g id="stamens" transform="translate(195 205)" stroke="#E8B89C" stroke-width="12" stroke-linecap="round">
+<path d="M0 -22V-46M21 -7L44 -14M13 18L27 37M-13 18L-27 37M-21 -7L-44 -14"/>
+</g>
+<g id="stigma" transform="translate(195 205) scale(.9)" fill="none" stroke="#F7F5FF" stroke-width="14" stroke-linecap="round">
+<use href="#c"/><use href="#c" transform="rotate(72)"/><use href="#c" transform="rotate(144)"/><use href="#c" transform="rotate(216)"/><use href="#c" transform="rotate(288)"/>
+<circle r="8" fill="#DCD7F4" stroke="none"/>
+</g>
+</svg>

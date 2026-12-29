@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="120" y1="80" x2="400" y2="260"><stop offset="0" stop-color="#F6B714"/><stop offset="1" stop-color="#E39408"/></linearGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="150" y1="30" x2="340" y2="300"><stop offset="0" stop-color="#FFF27A"/><stop offset=".55" stop-color="#FFE13A"/><stop offset="1" stop-color="#FBCB1C"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ABE46E"/><stop offset="1" stop-color="#6CBC4A"/></linearGradient>
+<linearGradient id="leafd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6AB24C"/><stop offset="1" stop-color="#468F38"/></linearGradient>
+<radialGradient id="pist" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#DCF77E"/><stop offset="1" stop-color="#8DB63C"/></radialGradient>
+<path id="lobe" d="M-6 4C-7-12-13-20-32-27Q-22-32-17-39Q-24-46-31-61Q-20-59-13-62Q-17-73-15-83Q-8-79-5-79Q-4-92 0-102Q4-92 5-79Q8-79 15-83Q17-73 13-62Q20-59 31-61Q24-46 17-39Q22-32 32-27C13-20 7-12 6 4Z"/>
+</defs>
+<g id="leaves-back" fill="url(#leafd)">
+<path d="M258 478Q205 430 135 357" fill="none" stroke="#55A040" stroke-width="13" stroke-linecap="round"/>
+<use href="#lobe" transform="translate(141 363) rotate(-42) scale(.82)"/>
+<use href="#lobe" transform="translate(172 395) rotate(-90) scale(.8)"/>
+<use href="#lobe" transform="translate(172 395) rotate(6) scale(.76)"/>
+<use href="#lobe" transform="translate(212 437) rotate(-95) scale(.62)"/>
+<use href="#lobe" transform="translate(212 437) rotate(10) scale(.6)"/>
+</g>
+<g id="stem" fill="none" stroke="#86B65C" stroke-linecap="round">
+<path d="M262 482C276 420 243 350 255 210" stroke-width="14"/>
+</g>
+<g id="bud-stem" fill="none" stroke="#86B65C" stroke-linecap="round">
+<path d="M263 456C300 390 364 345 381 297C393 260 429 261 433 298" stroke-width="13"/>
+</g>
+<g id="bud" transform="translate(434 294) rotate(-12)">
+<path d="M0 0C20 3 32 23 30 45C28 65 12 77 2 82C-10 75-30 63-31 42C-32 20-18 2 0 0Z" fill="#A8D274"/>
+<path d="M4 3C24 9 32 26 30 45C28 65 12 77 2 82C14 55 16 28 4 3Z" fill="#79AA50"/>
+<path d="M-15 17Q-23 33-17 52" fill="none" stroke="#DAEFAE" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="leaves-front" fill="url(#leaf)">
+<path d="M262 480Q180 470 100 437M262 480Q340 470 402 428" fill="none" stroke="#7CC656" stroke-width="13" stroke-linecap="round"/>
+<use href="#lobe" transform="translate(108 440) rotate(-72) scale(.86)"/>
+<use href="#lobe" transform="translate(147 456) rotate(-22) scale(.72)"/>
+<use href="#lobe" transform="translate(147 456) rotate(-127) scale(.5)"/>
+<use href="#lobe" transform="translate(206 473) rotate(-28) scale(.66)"/>
+<use href="#lobe" transform="translate(196 470) rotate(-126) scale(.36)"/>
+<use href="#lobe" transform="translate(396 432) rotate(60) scale(.86)"/>
+<use href="#lobe" transform="translate(362 453) rotate(4) scale(.76)"/>
+<use href="#lobe" transform="translate(362 453) rotate(118) scale(.52)"/>
+<use href="#lobe" transform="translate(312 472) rotate(8) scale(.68)"/>
+<use href="#lobe" transform="translate(320 470) rotate(117) scale(.36)"/>
+</g>
+<g id="petals-back" fill="url(#back)">
+<path id="pl" d="M250 164C222 122 183 72 143 75C130 76 134 89 124 96C110 106 111 120 106 134C99 150 110 160 105 176C102 194 114 201 115 215C119 232 138 229 150 240C164 253 182 241 198 229C220 212 238 190 250 164Z"/>
+<path id="pr" d="M262 164C290 118 325 75 364 74C377 76 376 89 388 96C403 106 401 119 407 133C415 149 403 162 408 178C411 195 398 202 397 217C393 233 374 229 362 241C348 254 330 242 314 229C292 212 274 190 262 164Z"/>
+</g>
+<g id="petals-front">
+<g fill="#C98208" opacity=".7">
+<path transform="translate(2 12)" d="M256 172C214 154 160 119 162 79C163 65 177 64 182 52C192 36 209 43 223 33C238 23 251 36 266 30C284 23 294 38 310 37C330 38 329 56 342 65C357 78 347 93 344 108C330 141 290 161 256 172Z"/>
+<path transform="translate(0 -12)" d="M256 164C296 180 355 215 353 256C353 271 339 272 334 284C324 301 306 293 292 303C277 313 263 300 248 306C230 313 220 298 204 299C183 298 184 280 171 271C156 258 165 243 168 228C182 195 220 175 256 164Z"/>
+</g>
+<path fill="url(#front)" d="M256 172C214 154 160 119 162 79C163 65 177 64 182 52C192 36 209 43 223 33C238 23 251 36 266 30C284 23 294 38 310 37C330 38 329 56 342 65C357 78 347 93 344 108C330 141 290 161 256 172Z"/>
+<path fill="url(#front)" d="M256 164C296 180 355 215 353 256C353 271 339 272 334 284C324 301 306 293 292 303C277 313 263 300 248 306C230 313 220 298 204 299C183 298 184 280 171 271C156 258 165 243 168 228C182 195 220 175 256 164Z"/>
+</g>
+<g id="petal-creases" fill="none" stroke="#EBA60C" stroke-width="5" stroke-linecap="round">
+<path d="M237 100Q222 82 213 61M258 98Q260 76 257 54M277 100Q292 82 300 63"/>
+<path d="M233 238Q218 256 210 277M256 240Q254 262 257 284M280 238Q296 254 303 274"/>
+<path d="M188 149Q162 135 133 126M185 175Q160 180 134 194" stroke="#CF8806"/>
+<path d="M324 149Q350 135 379 125M327 175Q352 180 378 195" stroke="#CF8806"/>
+</g>
+<g id="stamens">
+<circle cx="256" cy="168" r="44" fill="#FFEC66"/>
+<path stroke="#E09A12" stroke-width="5" stroke-linecap="round" d="M256 168V123M256 168l17-41M256 168l33-31M256 168l43-15M256 168h46M256 168l42 19M256 168l32 33M256 168l17 41M256 168v43M256 168l-18 41M256 168l-33 32M256 168l-43 17M256 168h-46M256 168l-42-18M256 168l-32-32M256 168l-17-42"/>
+<g fill="#E09A12"><circle cx="256" cy="121" r="8"/><circle cx="274" cy="126" r="7"/><circle cx="290" cy="135" r="8"/><circle cx="300" cy="152" r="7"/><circle cx="303" cy="169" r="8"/><circle cx="299" cy="188" r="7"/><circle cx="289" cy="202" r="8"/><circle cx="273" cy="211" r="7"/><circle cx="255" cy="214" r="8"/><circle cx="237" cy="210" r="7"/><circle cx="222" cy="201" r="8"/><circle cx="212" cy="186" r="7"/><circle cx="209" cy="168" r="8"/><circle cx="213" cy="150" r="7"/><circle cx="223" cy="135" r="8"/><circle cx="238" cy="125" r="7"/></g>
+</g>
+<g id="pistil">
+<ellipse cx="256" cy="171" rx="19" ry="28" fill="url(#pist)"/>
+<path d="M256 152Q251 172 256 195" fill="none" stroke="#86AE36" stroke-width="3" stroke-linecap="round"/>
+</g>
+<g id="stigma">
+<ellipse cx="256" cy="143" rx="13" ry="9" fill="#F3F8B8"/>
+</g>
+</svg>

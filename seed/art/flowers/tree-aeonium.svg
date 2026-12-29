@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="lo" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-78">
+    <stop offset="0" stop-color="#6aa834"/><stop offset=".5" stop-color="#96d044"/><stop offset="1" stop-color="#b4e05a"/>
+  </linearGradient>
+  <linearGradient id="lm" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-78">
+    <stop offset=".1" stop-color="#7cba3a"/><stop offset=".55" stop-color="#b6e25c"/><stop offset="1" stop-color="#d6f088"/>
+  </linearGradient>
+  <linearGradient id="li" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-78">
+    <stop offset="0" stop-color="#9ccc48"/><stop offset="1" stop-color="#eaf8ac"/>
+  </linearGradient>
+  <linearGradient id="st" gradientUnits="userSpaceOnUse" x1="60" y1="150" x2="420" y2="500">
+    <stop offset="0" stop-color="#e0d3c4"/><stop offset=".6" stop-color="#c6b5a5"/><stop offset="1" stop-color="#ab998b"/>
+  </linearGradient>
+  <radialGradient id="co" gradientUnits="userSpaceOnUse" cx="225" cy="100" r="180">
+    <stop offset="0" stop-color="#f4d42a"/><stop offset="1" stop-color="#d3a814"/>
+  </radialGradient>
+  <path id="leaf" d="M0 0C-7-12-20-37-20-56C-20-69-12-73-4-74L0-80L4-74C12-73 20-69 20-56C20-37 7-12 0 0Z"/>
+  <g id="o"><use href="#leaf" fill="#4f8c2e" transform="translate(0 2) scale(1.12 1.04)"/><use href="#leaf" fill="url(#lo)"/></g>
+  <g id="m"><use href="#leaf" fill="#5a9a32" transform="scale(.76 .71)"/><use href="#leaf" fill="url(#lm)" transform="scale(.68 .66)"/></g>
+  <g id="i"><use href="#leaf" fill="#69a636" transform="scale(.52 .46)"/><use href="#leaf" fill="url(#li)" transform="scale(.43 .41)"/></g>
+  <g id="ros">
+    <use href="#o" transform="rotate(0)"/><use href="#o" transform="rotate(90)"/><use href="#o" transform="rotate(180)"/><use href="#o" transform="rotate(270)"/>
+    <use href="#o" transform="rotate(45)"/><use href="#o" transform="rotate(135)"/><use href="#o" transform="rotate(225)"/><use href="#o" transform="rotate(315)"/>
+    <use href="#m" transform="rotate(22)"/><use href="#m" transform="rotate(94)"/><use href="#m" transform="rotate(166)"/><use href="#m" transform="rotate(238)"/><use href="#m" transform="rotate(310)"/>
+    <use href="#i" transform="rotate(58)"/><use href="#i" transform="rotate(178)"/><use href="#i" transform="rotate(298)"/>
+  </g>
+  <g id="bud">
+    <circle r="12" fill="#69a636"/>
+    <path d="M-9 4C-11-8-2-12 4-9C-1-6-3 1-1 9C-4 9-7 7-9 4Z" fill="#cbe67c"/>
+    <path d="M9-3C12 7 3 12-4 9C2 7 5 1 3-8C6-8 8-6 9-3Z" fill="#A5CF55"/>
+  </g>
+  <g id="star">
+    <path fill="#ffe62e" stroke="#ffe62e" stroke-width="3" stroke-linejoin="round" d="M0-27L4-11L16-22L11-7L26-8L13 0L26 8L11 7L16 22L4 11L0 27L-4 11L-16 22L-11 7L-26 8L-13 0L-26-8L-11-7L-16-22L-4-11Z"/>
+    <circle r="7" fill="#CFA512"/>
+  </g>
+</defs>
+
+<g id="stems-back" fill="none" stroke="url(#st)" stroke-linecap="round">
+  <path d="M250 430C225 370 160 345 148 285C142 240 130 210 125 168" stroke-width="30"/>
+  <path d="M262 430C290 370 355 345 368 285C375 240 385 205 390 164" stroke-width="30"/>
+</g>
+<g id="rosettes-back">
+  <use href="#ros" transform="translate(117 163) rotate(-14) scale(.86 .68)"/>
+  <use href="#ros" transform="translate(395 157) rotate(16) scale(.86 .68)"/>
+</g>
+<g id="main-stem">
+  <path fill="url(#st)" d="M222 492C232 462 230 430 222 402L256 380L292 402C282 430 282 462 294 492Q258 500 222 492Z"/>
+  <path fill="#8d7d72" d="M270 396C268 440 270 470 276 495L294 492C282 462 282 430 292 402Z" opacity=".6"/>
+</g>
+<g id="branches-front" fill="none" stroke="url(#st)" stroke-linecap="round">
+  <path d="M248 420C225 375 135 385 110 340C100 320 100 305 100 285" stroke-width="35"/>
+  <path d="M266 420C290 375 377 385 402 340C412 320 412 305 412 282" stroke-width="35"/>
+  <path d="M256 420L256 325" stroke-width="35"/>
+</g>
+<g id="flower-stalk">
+  <path fill="none" stroke="#8fb83d" stroke-width="30" stroke-linecap="round" d="M256 325L256 220"/>
+</g>
+<g id="flower-cone-base">
+  <path fill="url(#co)" d="M256 24C280 24 290 54 301 84C315 122 332 160 332 194C332 232 302 250 256 250C210 250 180 232 180 194C180 160 197 122 211 84C222 54 232 24 256 24Z"/>
+</g>
+<g id="flower-stars">
+  <use href="#star" transform="translate(255 45) scale(.82)"/>
+  <use href="#star" transform="translate(235 82) rotate(12) scale(.9)"/>
+  <use href="#star" transform="translate(282 92) rotate(-8) scale(.88)"/>
+  <use href="#star" transform="translate(255 126) rotate(5)"/>
+  <use href="#star" transform="translate(210 131) rotate(-12) scale(.92)"/>
+  <use href="#star" transform="translate(300 142) rotate(15) scale(.92)"/>
+  <use href="#star" transform="translate(231 173) rotate(9)"/>
+  <use href="#star" transform="translate(281 178) rotate(-10) scale(1.04)"/>
+  <use href="#star" transform="translate(197 190) rotate(3) scale(.88)"/>
+  <use href="#star" transform="translate(316 196) rotate(8) scale(.86)"/>
+  <use href="#star" transform="translate(255 214) rotate(-4)"/>
+  <use href="#star" transform="translate(212 228) rotate(14) scale(.86)"/>
+  <use href="#star" transform="translate(302 228) rotate(-14) scale(.88)"/>
+</g>
+<g id="rosette-left"><use href="#ros" transform="translate(101 283) rotate(-12) scale(.98 .74)"/></g>
+<g id="rosette-right"><use href="#ros" transform="translate(411 279) rotate(12) scale(.98 .74)"/></g>
+<g id="rosette-front"><use href="#ros" transform="translate(256 325) scale(.97 .74)"/></g>
+<g id="rosette-centres">
+  <use href="#bud" transform="translate(117 163) scale(.85 .68)"/>
+  <use href="#bud" transform="translate(395 157) scale(.85 .68)"/>
+  <use href="#bud" transform="translate(101 283) scale(1 .76)"/>
+  <use href="#bud" transform="translate(411 279) scale(1 .76)"/>
+  <use href="#bud" transform="translate(256 325) scale(1 .76)"/>
+</g>
+</svg>

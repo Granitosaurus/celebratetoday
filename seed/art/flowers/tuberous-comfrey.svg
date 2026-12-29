@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8DC66"/><stop offset="1" stop-color="#72B246"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#56964A"/><stop offset="1" stop-color="#3F7C3C"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FAF3C8"/><stop offset=".45" stop-color="#FAEB8E"/><stop offset="1" stop-color="#F1CF45"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset=".45" stop-color="#D9B63E" stop-opacity="0"/><stop offset="1" stop-color="#C99F22" stop-opacity=".85"/></linearGradient>
+<path id="bell" d="M-20,8 C-23,40 -22,62 -25,78 C-36,100 -37,132 -20,157 Q0,167 20,157 C37,132 36,100 25,78 C22,62 23,40 20,8 Z"/>
+<g id="teeth" fill="#E5B932"><path d="M-22,151 C-22,161 -26,165 -34,164 C-34,178 -17,179 -7,163 Z"/><path d="M-11,159 C-10,168 -6,175 0,179 C6,175 10,168 11,159 Z"/><path d="M22,151 C22,161 26,165 34,164 C34,178 17,179 7,163 Z"/><path d="M-21,155 Q0,171 21,155 Q0,161 -21,155Z" fill="#A8801C"/></g>
+<path id="cal" d="M-9,-10 C-24,-4 -28,14 -31,58 C-18,42 -13,30 -10,22 C-8,35 -5,45 1,60 C7,45 9,34 10,22 C14,31 19,43 31,56 C28,14 24,-4 9,-10 Z"/>
+</defs>
+<g id="leaf-back">
+<path transform="translate(212 408) rotate(-33)" d="M0,0 C65,-90 225,-102 345,0 C225,98 70,90 0,0Z" fill="url(#lb)"/>
+</g>
+<g id="leaf-left">
+<path transform="translate(212 425) rotate(-117)" d="M0,0 C75,-108 260,-112 395,0 C260,108 80,100 0,0Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-right">
+<path transform="translate(208 453) rotate(1)" d="M0,0 C55,-78 185,-82 292,-6 C195,66 60,72 0,0Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#E4F5B4" stroke-linecap="round">
+<g transform="translate(212 425) rotate(-117)"><path d="M8,0 Q180,6 355,0" stroke-width="12"/><path stroke-width="8" d="M80,1 Q115,-30 160,-52 M160,3 Q200,-28 245,-47 M245,3 Q275,-18 305,-27 M110,2 Q145,32 190,52 M200,4 Q235,30 280,42"/></g>
+<g transform="translate(208 453) rotate(1)"><path d="M8,0 Q140,5 262,-5" stroke-width="11"/><path stroke-width="8" d="M75,1 Q100,-23 138,-36 M150,2 Q175,-20 212,-31 M95,2 Q120,23 158,34 M170,1 Q195,18 225,23"/></g>
+<g transform="translate(212 408) rotate(-33)" stroke="#B5D983"><path d="M10,0 Q160,6 312,0" stroke-width="10"/><path stroke-width="8" d="M110,2 Q140,30 175,48 M190,3 Q220,28 255,39 M240,2 Q265,-20 290,-28"/></g>
+</g>
+<g id="stem" fill="none" stroke-linecap="round">
+<path d="M216,501 C212,420 188,260 204,150 C214,78 270,42 336,50 C388,57 424,82 432,122" stroke="#7FAE4B" stroke-width="22"/>
+<path d="M208,495 C204,420 181,260 196,150 C207,76 270,36 336,44" stroke="#A9CF6E" stroke-width="7"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#7FAE4B" stroke-width="15" stroke-linecap="round">
+<path d="M232,76 C258,84 268,105 267,140 M334,50 C346,70 349,100 348,128 M424,95 C440,112 440,130 436,155"/>
+</g>
+<g id="buds">
+<path d="M388,66 C425,45 462,62 470,100 C446,108 405,100 388,66Z" fill="#7FAE4B"/>
+<path d="M457,92 C485,98 492,125 481,143 C462,138 449,118 446,100Z" fill="#F1CF45"/><path d="M446,82 C474,80 488,98 485,118 L471,105 L467,122 L457,103 L442,108Z" fill="#7FAE4B"/>
+<path d="M376,60 C380,80 372,100 358,106 C348,88 354,68 376,60Z" fill="#8FBC55"/>
+</g>
+<g id="flowers-back">
+<g transform="translate(348 128) rotate(-2)"><use href="#bell" fill="url(#fl)"/><use href="#bell" fill="url(#sh)"/></g>
+</g>
+<g id="flowers-front">
+<g transform="translate(266 138) rotate(15)"><use href="#bell" fill="url(#fl)"/><use href="#bell" fill="url(#sh)"/></g>
+<g transform="translate(436 153) rotate(-14)"><use href="#bell" fill="url(#fl)"/><use href="#bell" fill="url(#sh)"/></g>
+</g>
+<g id="flower-rims">
+<use href="#teeth" transform="translate(348 128) rotate(-2)"/>
+<use href="#teeth" transform="translate(266 138) rotate(15)"/>
+<use href="#teeth" transform="translate(436 153) rotate(-14)"/>
+</g>
+<g id="styles" stroke="#F7F0BC" stroke-width="12" stroke-linecap="round" fill="none">
+<path transform="translate(266 138) rotate(15)" d="M2,164 Q3,190 0,212"/>
+<path transform="translate(348 128) rotate(-2)" d="M-1,178 L1,210"/>
+</g>
+<g id="calyces" fill="#7FAE4B">
+<use href="#cal" transform="translate(266 138) rotate(15)"/>
+<use href="#cal" transform="translate(348 128) rotate(-2)"/>
+<use href="#cal" transform="translate(436 153) rotate(-14)"/>
+</g>
+</svg>

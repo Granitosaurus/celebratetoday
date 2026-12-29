@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="lf" d="M0,-6 L14,-14 Q13,-40 36,-45 Q42,-71 66,-63 Q79,-90 100,-72 Q118,-95 136,-71 Q160,-90 170,-62 Q197,-73 198,-45 Q225,-47 218,-22 Q240,0 218,22 Q225,47 198,45 Q197,73 170,62 Q160,90 136,71 Q118,95 100,72 Q79,90 66,63 Q42,71 36,45 Q13,40 14,14 L0,6Z"/>
+<path id="fl" d="M0,0 C13,0 19,9 20,28 C22,55 23,80 22,94 C21,109 12,117 0,117 C-12,117 -21,109 -22,94 C-23,80 -22,55 -20,28 C-19,9 -13,0 0,0Z"/>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbf095"/><stop offset=".55" stop-color="#a8de74"/><stop offset="1" stop-color="#8aca60"/></linearGradient>
+<linearGradient id="fg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eefaa6"/><stop offset=".5" stop-color="#d3e875"/><stop offset="1" stop-color="#abc855"/></linearGradient>
+<linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cf668f"/><stop offset=".3" stop-color="#e488a9"/><stop offset=".72" stop-color="#eb9cb6" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="stem" fill="none" stroke-linecap="round">
+<path d="M256,492 C252,420 260,330 256,240 C253,160 258,90 260,32" stroke="#a5bd6c" stroke-width="15"/>
+<path d="M230,414 Q256,424 282,414" stroke="#a5bd6c" stroke-width="13"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#b87c80" stroke-width="9" stroke-linecap="round">
+<path d="M260,40 Q234,22 232,52"/><path d="M260,36 Q290,22 294,54"/>
+<path d="M258,68 Q190,32 176,78"/><path d="M258,68 Q336,36 348,82"/>
+<path d="M256,118 Q158,86 138,158"/><path d="M258,118 Q358,88 378,160"/>
+<path d="M256,160 Q212,128 206,174"/><path d="M256,162 Q304,130 308,176"/>
+</g>
+<g id="flowers-back" fill="url(#fg)">
+<use href="#fl" x="176" y="74"/><use href="#fl" x="232" y="48"/><use href="#fl" x="294" y="50"/><use href="#fl" x="348" y="78"/>
+</g>
+<g id="flowers-front" fill="url(#fg)">
+<use href="#fl" x="138" y="154"/><use href="#fl" x="206" y="170"/><use href="#fl" x="308" y="172"/><use href="#fl" x="378" y="156"/>
+</g>
+<g id="flower-flush" fill="url(#pk)">
+<use href="#fl" x="176" y="74"/><use href="#fl" x="232" y="48"/><use href="#fl" x="294" y="50"/><use href="#fl" x="348" y="78"/>
+<use href="#fl" x="138" y="154"/><use href="#fl" x="206" y="170"/><use href="#fl" x="308" y="172"/><use href="#fl" x="378" y="156"/>
+</g>
+<g id="leaf-left" fill="url(#lg)"><use href="#lf" transform="translate(238,415) scale(-1,.9) rotate(-6)"/></g>
+<g id="leaf-right" fill="url(#lg)"><use href="#lf" transform="translate(274,415) scale(1,.9) rotate(-6)"/></g>
+<g id="leaf-edges" fill="none" stroke="#a25a82" stroke-width="7" stroke-linejoin="round">
+<use href="#lf" transform="translate(238,415) scale(-1,.9) rotate(-6)"/><use href="#lf" transform="translate(274,415) scale(1,.9) rotate(-6)"/>
+</g>
+<g id="leaf-midribs" fill="#66ad4e">
+<path transform="translate(238,415) scale(-1,.9) rotate(-6)" d="M-4,-7 Q90,-9 190,0 Q90,7 -4,7Z"/>
+<path transform="translate(274,415) scale(1,.9) rotate(-6)" d="M-4,-7 Q90,-9 190,0 Q90,7 -4,7Z"/>
+</g>
+<g id="plantlet-roots" fill="none" stroke-width="7" stroke-linecap="round">
+<g transform="translate(238,415) scale(-1,.9) rotate(-6)">
+<g stroke="#fff6de"><path id="r1" d="M62,-63 q-1,15 -9,26 M70,-63 q1,15 8,27"/><use href="#r1" x="70" y="-8"/><use href="#r1" x="132" y="18"/></g>
+<path stroke="#c7a878" d="M132,84 q-1,11 -8,19 M140,84 q1,11 7,19"/>
+</g>
+<g transform="translate(274,415) scale(1,.9) rotate(-6)">
+<g stroke="#fff6de"><use href="#r1"/><use href="#r1" x="70" y="-8"/><use href="#r1" x="132" y="18"/></g>
+<path stroke="#c7a878" d="M132,84 q-1,11 -8,19 M140,84 q1,11 7,19"/>
+</g>
+</g>
+<g id="plantlets">
+<g transform="translate(238,415) scale(-1,.9) rotate(-6)">
+<g id="p1" transform="translate(66,-69)" stroke="#3f7d30" stroke-width="4"><circle cx="-11" cy="-5" r="12" fill="#e6fca2"/><circle cx="11" cy="-5" r="12" fill="#d4f482"/></g>
+<use href="#p1" x="70" y="-8"/><use href="#p1" x="132" y="18"/><use href="#p1" x="70" y="149"/>
+</g>
+<g transform="translate(274,415) scale(1,.9) rotate(-6)">
+<use href="#p1"/><use href="#p1" x="70" y="-8"/><use href="#p1" x="132" y="18"/><use href="#p1" x="70" y="149"/>
+</g>
+</g>
+</svg>

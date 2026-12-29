@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="148">
+    <stop offset="0.18" stop-color="#8790DC"/><stop offset="0.5" stop-color="#AEBBFA"/><stop offset="1" stop-color="#C6D2FF"/>
+  </radialGradient>
+  <radialGradient id="pf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="148">
+    <stop offset="0.18" stop-color="#929DE8"/><stop offset="0.55" stop-color="#C3CEFF"/><stop offset="1" stop-color="#DCE4FF"/>
+  </radialGradient>
+  <radialGradient id="ce" cx="0.4" cy="0.35" r="0.7">
+    <stop offset="0" stop-color="#FAFEB4"/><stop offset="0.65" stop-color="#E6F07A"/><stop offset="1" stop-color="#C2DA55"/>
+  </radialGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A6DD62"/><stop offset="1" stop-color="#6BAA40"/>
+  </linearGradient>
+  <radialGradient id="cp" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#FFE0A8"/><stop offset="0.55" stop-color="#EAB56E"/><stop offset="1" stop-color="#BC8245"/>
+  </radialGradient>
+  <path id="petal" d="M-10 0C-24-30-54-66-64-96Q-78-130-50-137Q-37-156-13-144Q4-156 22-143Q46-155 53-136Q78-128 64-96C54-66 24-30 10 0Z"/>
+  <g id="veins" fill="#5560B8">
+    <path d="M0-28Q-9-80 0-118Q9-80 0-28Z"/>
+    <path d="M-5-28Q-31-60-32-106Q-15-74-1-31Z"/>
+    <path d="M5-28Q31-60 32-106Q15-74 1-31Z"/>
+  </g>
+</defs>
+<g id="stem">
+  <path d="M258 180C250 270 258 350 246 420C240 455 238 475 234 490" fill="none" stroke="#6BA845" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="capsule-stalk">
+  <path d="M245 424C300 428 370 440 388 385" fill="none" stroke="#6BA845" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="leaves" fill="url(#lf)">
+  <path d="M252 368C206 350 154 323 116 270C176 297 226 323 256 352Z"/>
+  <path d="M249 351C278 320 320 295 383 281C337 321 297 346 254 366Z"/>
+  <path d="M244 445C194 441 141 424 95 388C154 399 205 410 248 430Z"/>
+  <path d="M235 476C269 456 312 449 372 458C322 479 278 489 236 492Z"/>
+</g>
+<g id="seed-capsule">
+  <path d="M391 300C396 313 405 316 417 322C433 332 434 363 421 379C405 398 371 398 356 379C342 359 346 331 367 320C378 315 387 313 391 300Z" fill="url(#cp)"/>
+  <path d="M367 386Q376 372 388 388Q400 372 412 386Q400 400 389 399Q377 399 367 386Z" fill="#6BA845"/>
+</g>
+<g id="capsule-ribs" fill="none" stroke="#AD743C" stroke-width="6" stroke-linecap="round" opacity="0.8">
+  <path d="M389 320Q386 348 389 376"/>
+  <path d="M379 324Q354 346 370 376"/>
+  <path d="M400 324Q424 346 409 376"/>
+</g>
+<g id="petals-back" transform="translate(258 168)">
+  <use xlink:href="#petal" fill="url(#pf)"/>
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(137)"/>
+  <use xlink:href="#petal" fill="url(#pb)" transform="rotate(144)"/>
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(295)"/>
+  <use xlink:href="#petal" fill="url(#pb)" transform="rotate(288)"/>
+</g>
+<g id="petals-front" transform="translate(258 168)">
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(65)"/>
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(79)"/>
+  <use xlink:href="#petal" fill="url(#pf)" transform="rotate(72)"/>
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(209)"/>
+  <use xlink:href="#petal" fill="#8790DC" transform="rotate(223)"/>
+  <use xlink:href="#petal" fill="url(#pf)" transform="rotate(216)"/>
+</g>
+<g id="petal-veins" transform="translate(258 168)">
+  <use xlink:href="#veins"/>
+  <use xlink:href="#veins" transform="rotate(72)"/>
+  <use xlink:href="#veins" transform="rotate(144)"/>
+  <use xlink:href="#veins" transform="rotate(216)"/>
+  <use xlink:href="#veins" transform="rotate(288)"/>
+</g>
+<g id="flower-centre" transform="translate(258 168)">
+  <circle r="31" fill="url(#ce)"/>
+</g>
+<g id="stamens" transform="translate(258 168)" fill="#2F5F86">
+  <ellipse cy="-24" rx="8" ry="12" transform="rotate(36)"/>
+  <ellipse cy="-24" rx="8" ry="12" transform="rotate(108)"/>
+  <ellipse cy="-24" rx="8" ry="12" transform="rotate(180)"/>
+  <ellipse cy="-24" rx="8" ry="12" transform="rotate(252)"/>
+  <ellipse cy="-24" rx="8" ry="12" transform="rotate(324)"/>
+  <circle r="8" fill="#FDFFE4"/>
+</g>
+</svg>

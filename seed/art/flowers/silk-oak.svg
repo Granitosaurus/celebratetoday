@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD24E"/><stop offset="1" stop-color="#69AC36"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="460" y2="290"><stop offset="0" stop-color="#FFB424"/><stop offset="1" stop-color="#F28C12"/></linearGradient>
+<linearGradient id="bk" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="290"><stop offset="0" stop-color="#F28E16"/><stop offset="1" stop-color="#DD6C14"/></linearGradient>
+<radialGradient id="kn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE57A"/><stop offset=".45" stop-color="#FFD04A"/><stop offset="1" stop-color="#E8860E"/></radialGradient>
+<radialGradient id="ba" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F0742C"/><stop offset="1" stop-color="#C23F14"/></radialGradient>
+<path id="l" d="M0 0C20-15 56-14 100 0C56 14 20 15 0 0Z"/>
+<g id="leaf">
+<use href="#l" transform="translate(34 0) rotate(-44)"/><use href="#l" transform="translate(34 0) rotate(44)"/>
+<use href="#l" transform="translate(77 0) rotate(-44)"/><use href="#l" transform="translate(77 0) rotate(44)"/>
+<use href="#l" transform="translate(120 0) rotate(-43)"/><use href="#l" transform="translate(120 0) rotate(43)"/>
+<use href="#l" transform="translate(163 0) rotate(-42) scale(.93)"/><use href="#l" transform="translate(163 0) rotate(42) scale(.93)"/>
+<use href="#l" transform="translate(205 0) rotate(-40) scale(.8)"/><use href="#l" transform="translate(205 0) rotate(40) scale(.8)"/>
+<use href="#l" transform="translate(212 0) scale(.82 .9)"/>
+</g>
+</defs>
+<g transform="translate(0 -12)">
+<g id="twig"><path d="M248 262C258 290 250 325 264 362" fill="none" stroke="#8C7152" stroke-width="20" stroke-linecap="round"/></g>
+<g id="leaf-left" fill="url(#lf)"><use href="#leaf" transform="translate(253 312) rotate(146)"/></g>
+<g id="leaf-right" fill="url(#lf)"><use href="#leaf" transform="translate(256 308) rotate(34)"/></g>
+<g id="leaf-ribs" fill="none" stroke="#4A8229" stroke-width="10" stroke-linecap="round">
+<path d="M253 312L74 433"/><path d="M256 308L435 429"/>
+</g>
+<g id="flower-stem"><path d="M42 280Q250 270 474 236" fill="none" stroke="#ADBF4C" stroke-width="23" stroke-linecap="round"/></g>
+<g id="styles-back" fill="none" stroke="url(#bk)" stroke-width="14" stroke-linecap="round">
+<path d="M72 274c-30-55-32-160 8-178c24-9 40 9 30 30"/>
+<path d="M142 270c-30-60-30-170 10-188c24-9 40 9 30 30"/>
+<path d="M212 263c-30-60-30-174 10-192c24-9 40 9 30 30"/>
+<path d="M282 257c-30-60-30-171 10-189c24-9 40 9 30 30"/>
+<path d="M352 249c-30-57-30-164 10-181c24-9 40 9 30 30"/>
+<path d="M422 241c-28-52-28-150 8-166c22-9 38 8 30 28"/>
+</g>
+<g id="flower-bases" fill="url(#ba)">
+<path id="b" d="M-15 2C-19-18 0-30 13-21C22-13 15-2 7-7C12 6-8 14-15 2Z" transform="translate(74 270)"/>
+<use href="#b" x="0" y="0" transform="translate(-74 -270) translate(107 268)"/>
+<g transform="translate(-74 -270)">
+<use href="#b" transform="translate(143 265)"/><use href="#b" transform="translate(178 262)"/>
+<use href="#b" transform="translate(213 259)"/><use href="#b" transform="translate(248 256)"/>
+<use href="#b" transform="translate(283 252)"/><use href="#b" transform="translate(318 249)"/>
+<use href="#b" transform="translate(353 245)"/><use href="#b" transform="translate(388 241)"/>
+<use href="#b" transform="translate(423 237)"/><use href="#b" transform="translate(453 232)"/>
+</g>
+</g>
+<g id="styles-front" fill="none" stroke="url(#st)" stroke-width="14" stroke-linecap="round">
+<path d="M108 266c-24-42-22-115 14-124c22-5 36 12 24 32"/>
+<path d="M178 261c-24-44-22-119 14-128c22-5 36 12 24 32"/>
+<path d="M248 254c-24-44-22-121 14-130c22-5 36 12 24 32"/>
+<path d="M318 247c-24-44-22-118 14-127c22-5 36 12 24 32"/>
+<path d="M388 239c-22-42-20-111 14-120c22-5 36 12 24 32"/>
+<path d="M451 231c-18-34-14-84 12-91c18-4 28 9 19 25"/>
+</g>
+<g id="style-tips" fill="url(#kn)">
+<circle cx="110" cy="127" r="14"/><circle cx="182" cy="113" r="14"/><circle cx="252" cy="102" r="14"/><circle cx="322" cy="99" r="14"/><circle cx="392" cy="99" r="14"/><circle cx="460" cy="103" r="13"/>
+<circle cx="146" cy="175" r="14"/><circle cx="216" cy="166" r="14"/><circle cx="286" cy="157" r="14"/><circle cx="356" cy="153" r="14"/><circle cx="426" cy="151" r="14"/><circle cx="482" cy="166" r="13"/>
+</g>
+</g>
+</svg>

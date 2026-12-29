@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="keel" x1="0" y1="0" x2="0.35" y2="1">
+<stop offset="0" stop-color="#B4F6E6"/><stop offset="0.45" stop-color="#4FD8C3"/><stop offset="1" stop-color="#27A6B6"/>
+</linearGradient>
+<linearGradient id="std" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#C4F7E9"/><stop offset="1" stop-color="#5FD9C8"/>
+</linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#36B2B6"/><stop offset="1" stop-color="#228C9A"/>
+</linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#A190BC"/><stop offset="1" stop-color="#6C5C88"/>
+</linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#64B44F"/><stop offset="1" stop-color="#2F7A3C"/>
+</linearGradient>
+<linearGradient id="leaf2" x1="0" y1="0" x2="0.5" y2="1">
+<stop offset="0" stop-color="#A2D96F"/><stop offset="1" stop-color="#55A84A"/>
+</linearGradient>
+<path id="claw" d="M14,-6 C32,-5 48,6 66,5 C82,3 90,-11 91,-37 C106,-12 99,18 77,27 C54,35 28,24 12,10 Z"/>
+<path id="wing" d="M18,-2 C30,-16 28,-28 15,-37 C38,-39 57,-23 53,3 C40,-3 28,-4 18,-2 Z"/>
+<path id="cupshape" d="M-1,-9 C9,-16 23,-13 23,0 C23,12 10,16 -1,9 C-5,4 -5,-4 -1,-9 Z"/>
+<path id="drop" d="M-2,0 C16,4 22,27 15,46 C10,62 -2,72 -19,73 C-8,64 -5,55 -9,43 C-20,27 -18,6 -2,0 Z"/>
+<g id="side"><use href="#wing" fill="url(#std)"/><use href="#claw" fill="url(#keel)"/></g>
+</defs>
+
+<g id="leaves-back">
+<path fill="url(#leaf)" d="M254,50 C214,16 150,28 108,96 C170,112 232,94 254,50 Z"/>
+<path fill="url(#leaf)" d="M258,52 C300,34 368,46 408,104 C344,120 278,100 258,52 Z"/>
+<path fill="none" stroke="#A6D77F" stroke-width="9" stroke-linecap="round" d="M244,52 C204,50 164,64 130,86"/>
+<path fill="none" stroke="#A6D77F" stroke-width="9" stroke-linecap="round" d="M268,58 C308,61 348,74 382,94"/>
+</g>
+
+<g id="stem">
+<path fill="none" stroke="#80626E" stroke-width="20" stroke-linecap="round" d="M256,30 C253,90 259,150 256,220"/>
+<path fill="none" stroke="#80626E" stroke-width="15" stroke-linecap="round" d="M256,215 C253,300 260,370 256,430"/>
+</g>
+
+<g id="flowers-back" fill="url(#back)" transform="matrix(.93 0 0 1 17.9 0)">
+<use href="#drop" transform="translate(234,154) rotate(32)"/>
+<use href="#drop" transform="translate(278,156) scale(-1,1) rotate(32)"/>
+<use href="#drop" transform="translate(234,224) rotate(32)"/>
+<use href="#drop" transform="translate(278,226) scale(-1,1) rotate(32)"/>
+<use href="#drop" transform="translate(234,294) rotate(30)"/>
+<use href="#drop" transform="translate(278,296) scale(-1,1) rotate(30)"/>
+<use href="#drop" transform="translate(242,364) rotate(20)"/>
+<use href="#drop" transform="translate(270,368) scale(-1,1) rotate(20)"/>
+</g>
+
+<g id="calyces" fill="url(#cup)" transform="matrix(.93 0 0 1 17.9 0)">
+<use href="#cupshape" transform="translate(245,147) scale(-1,1) rotate(8)"/>
+<use href="#cupshape" transform="translate(245,216) scale(-1,1) rotate(8)"/>
+<use href="#cupshape" transform="translate(245,285) scale(-1,1) rotate(8)"/>
+<use href="#cupshape" transform="translate(245,352) scale(-1,1) rotate(8)"/>
+<use href="#cupshape" transform="translate(248,406) scale(-.8,.8) rotate(20)"/>
+<use href="#cupshape" transform="translate(267,129) rotate(8)"/>
+<use href="#cupshape" transform="translate(267,198) rotate(8)"/>
+<use href="#cupshape" transform="translate(267,267) rotate(8)"/>
+<use href="#cupshape" transform="translate(267,335) rotate(8)"/>
+<use href="#cupshape" transform="translate(264,393) scale(.8) rotate(20)"/>
+</g>
+
+<g id="flowers-left" transform="matrix(.93 0 0 1 17.9 0)">
+<use href="#side" transform="translate(245,147) scale(-.95,.98) rotate(6)"/>
+<use href="#side" transform="translate(245,216) scale(-.99,1.02) rotate(4)"/>
+<use href="#side" transform="translate(245,285) scale(-.97,1) rotate(8)"/>
+<use href="#side" transform="translate(245,352) scale(-.93,.97) rotate(7)"/>
+<use href="#side" transform="translate(248,406) scale(-.68,.74) rotate(20)"/>
+</g>
+
+<g id="flowers-right" transform="matrix(.93 0 0 1 17.9 0)">
+<use href="#side" transform="translate(267,129) scale(.95,.98) rotate(4)"/>
+<use href="#side" transform="translate(267,198) scale(.99,1.02) rotate(8)"/>
+<use href="#side" transform="translate(267,267) scale(.97,1) rotate(3)"/>
+<use href="#side" transform="translate(267,335) scale(.93,.97) rotate(8)"/>
+<use href="#side" transform="translate(264,393) scale(.7,.74) rotate(20)"/>
+</g>
+
+<g id="flowers-front" fill="url(#keel)">
+<use href="#drop" transform="translate(256,94) scale(.82)"/>
+<use href="#drop" transform="translate(258,166) scale(-.82,.82)"/>
+<use href="#drop" transform="translate(254,234) scale(.85)"/>
+<use href="#drop" transform="translate(258,303) scale(-.84,.84)"/>
+<use href="#drop" transform="translate(255,366) scale(.8)"/>
+</g>
+
+<g id="flower-tip-buds" fill="url(#keel)">
+<use href="#drop" transform="translate(245,418) scale(.7) rotate(18)"/>
+<use href="#drop" transform="translate(267,420) scale(-.7,.7) rotate(18)"/>
+<use href="#drop" transform="translate(258,430) scale(.85)"/>
+</g>
+
+<g id="petal-highlights" fill="none" stroke="#CFFBEF" stroke-width="6" stroke-linecap="round" opacity="0.85">
+<path d="M264,108 C269,115 270,124 269,132"/>
+<path d="M249,182 C245,189 244,197 245,205"/>
+<path d="M261,251 C266,258 267,267 266,275"/>
+<path d="M249,319 C245,326 244,333 245,341"/>
+<path d="M308,154 C321,157 334,154 344,147"/>
+<path d="M308,225 C321,229 334,225 345,217"/>
+<path d="M308,291 C321,294 334,291 344,283"/>
+<path d="M204,171 C191,174 178,171 168,164"/>
+<path d="M204,238 C191,242 178,239 167,231"/>
+<path d="M204,310 C191,313 178,310 168,303"/>
+</g>
+
+<g id="leaf-front">
+<path fill="url(#leaf2)" d="M256,58 C264,24 302,14 356,22 C340,62 296,80 256,58 Z"/>
+<path fill="none" stroke="#2F7A3C" stroke-width="7" stroke-linecap="round" d="M264,55 C286,42 308,33 336,28"/>
+</g>
+</svg>

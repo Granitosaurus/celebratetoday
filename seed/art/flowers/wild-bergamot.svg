@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B673CF"/><stop offset="1" stop-color="#DC9CEF"/></linearGradient>
+  <linearGradient id="petb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9E5CBA"/><stop offset="1" stop-color="#CB86E2"/></linearGradient>
+  <radialGradient id="btn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#D3E28C"/><stop offset="1" stop-color="#93A84C"/></radialGradient>
+  <linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DFF2B2"/><stop offset="1" stop-color="#B4D47A"/></linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CD46A"/><stop offset="1" stop-color="#6CAC48"/></linearGradient>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#AFC870"/><stop offset="1" stop-color="#829C48"/></linearGradient>
+  <!-- floret along +x, upper lip toward -y -->
+  <path id="f" d="M0-10C35-12 65-17 92-17C108-30 128-38 150-28C155-23 150-16 143-18C132-22 122-17 112-6C128-4 148 6 150 27C151 40 137 45 131 35C133 23 122 16 100 15C70 15 35 12 0 10Z"/>
+  <path id="h" d="M30-5C55-7 75-11 94-10C106-21 122-30 142-27C124-25 112-14 103-3C70 1 50 1 30-5Z"/>
+  <path id="s" d="M108-13C125-35 144-46 167-43"/>
+</defs>
+<g id="stem">
+  <path d="M242 250C246 340 240 420 238 488Q254 498 270 488C268 420 274 340 270 250Z" fill="url(#st)"/>
+</g>
+<g id="leaves">
+  <path fill="url(#lf)" d="M252 382C232 364 222 354 200 356L196 343L178 354L166 343L150 360L134 354L122 374L104 373L98 393L76 397L75 415L40 448C72 451 94 444 108 434L126 442L138 425L160 430L170 412L194 415L204 398C226 403 242 402 252 400Z"/>
+  <path fill="url(#lf)" d="M258 382C278 364 290 354 312 356L316 343L334 354L346 343L362 360L378 354L390 374L408 373L414 393L436 397L437 415L472 448C440 451 418 444 404 434L386 442L374 425L352 430L342 412L318 415L308 398C286 403 270 402 258 400Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#E4F5BC" stroke-width="7" stroke-linecap="round">
+  <path d="M248 391C185 378 125 400 66 437"/>
+  <path d="M262 391C325 378 387 400 446 437"/>
+</g>
+<g id="bracts" fill="url(#br)" stroke="#8DAE58" stroke-width="4" stroke-linejoin="round" transform="matrix(1 0 0 .87 0 6)">
+  <path d="M248 254C200 247 158 262 120 303C170 306 214 299 256 281Z"/>
+  <path d="M264 254C312 247 354 262 392 303C342 306 298 299 256 281Z"/>
+  <path d="M236 260C202 289 182 320 178 362C218 341 248 314 264 276Z"/>
+  <path d="M276 260C310 289 330 320 334 362C294 341 264 314 248 276Z"/>
+  <path d="M231 262C230 302 241 336 256 364C271 336 282 302 281 262Z"/>
+</g>
+<g id="florets-back" fill="url(#petb)" transform="matrix(1 0 0 .87 0 6)">
+  <g transform="translate(256 222)">
+    <use href="#f" transform="rotate(-90) translate(50 0)"/>
+    <use href="#f" transform="rotate(-70) translate(46 0) scale(.91)"/>
+    <use href="#f" transform="scale(-1 1) rotate(-69) translate(46 0) scale(.91)"/>
+    <use href="#f" transform="rotate(-48) translate(54 0)"/>
+    <use href="#f" transform="scale(-1 1) rotate(-47) translate(54 0)"/>
+  </g>
+</g>
+<g id="central-button" transform="matrix(1 0 0 .87 0 6)">
+  <path d="M188 240C188 184 215 156 256 156C297 156 324 184 324 240C324 268 294 282 256 282C218 282 188 268 188 240Z" fill="url(#btn)"/>
+  <g fill="#C9DA82"><circle cx="222" cy="204" r="6"/><circle cx="240" cy="184" r="6"/><circle cx="266" cy="178" r="6"/><circle cx="250" cy="206" r="6"/><circle cx="281" cy="197" r="6"/><circle cx="230" cy="231" r="6"/><circle cx="267" cy="229" r="6"/><circle cx="297" cy="222" r="6"/></g>
+</g>
+<g id="florets-front" fill="url(#pet)" transform="matrix(1 0 0 .87 0 6)">
+  <g transform="translate(256 224)">
+    <use href="#f" transform="rotate(-26) translate(57 0) scale(.93)"/>
+    <use href="#f" transform="scale(-1 1) rotate(-25) translate(57 0) scale(.93)"/>
+    <use href="#f" transform="rotate(-3) translate(57 0)"/>
+    <use href="#f" transform="scale(-1 1) rotate(-2) translate(57 0)"/>
+    <use href="#f" transform="translate(0 16) rotate(20) translate(54 0) scale(.91)"/>
+    <use href="#f" transform="translate(0 16) scale(-1 1) rotate(22) translate(54 0) scale(.91)"/>
+  </g>
+</g>
+<g id="floret-highlights" fill="#EFC9F9" transform="matrix(1 0 0 .87 0 6)">
+  <g transform="translate(256 222)">
+    <use href="#h" transform="rotate(-90) translate(50 0)"/>
+    <use href="#h" transform="rotate(-70) translate(46 0) scale(.91)"/>
+    <use href="#h" transform="scale(-1 1) rotate(-69) translate(46 0) scale(.91)"/>
+    <use href="#h" transform="rotate(-48) translate(54 0)"/>
+    <use href="#h" transform="scale(-1 1) rotate(-47) translate(54 0)"/>
+  </g>
+  <g transform="translate(256 224)">
+    <use href="#h" transform="rotate(-26) translate(57 0) scale(.93)"/>
+    <use href="#h" transform="scale(-1 1) rotate(-25) translate(57 0) scale(.93)"/>
+    <use href="#h" transform="rotate(-3) translate(57 0)"/>
+    <use href="#h" transform="scale(-1 1) rotate(-2) translate(57 0)"/>
+    <use href="#h" transform="translate(0 16) rotate(20) translate(54 0) scale(.91)"/>
+    <use href="#h" transform="translate(0 16) scale(-1 1) rotate(22) translate(54 0) scale(.91)"/>
+  </g>
+</g>
+<g id="stamens" fill="none" stroke="#9A4DB6" stroke-width="7" stroke-linecap="round" transform="matrix(1 0 0 .87 0 6)">
+  <g transform="translate(256 222)">
+    <use href="#s" transform="rotate(-90) translate(50 0)"/>
+    <use href="#s" transform="rotate(-70) translate(46 0) scale(.91)"/>
+    <use href="#s" transform="scale(-1 1) rotate(-69) translate(46 0) scale(.91)"/>
+    <use href="#s" transform="rotate(-48) translate(54 0)"/>
+    <use href="#s" transform="scale(-1 1) rotate(-47) translate(54 0)"/>
+  </g>
+  <g transform="translate(256 224)">
+    <use href="#s" transform="rotate(-26) translate(57 0) scale(.93)"/>
+    <use href="#s" transform="scale(-1 1) rotate(-25) translate(57 0) scale(.93)"/>
+    <use href="#s" transform="rotate(-3) translate(57 0)"/>
+    <use href="#s" transform="scale(-1 1) rotate(-2) translate(57 0)"/>
+    <use href="#s" transform="translate(0 16) rotate(20) translate(54 0) scale(.91)"/>
+    <use href="#s" transform="translate(0 16) scale(-1 1) rotate(22) translate(54 0) scale(.91)"/>
+  </g>
+</g>
+</svg>

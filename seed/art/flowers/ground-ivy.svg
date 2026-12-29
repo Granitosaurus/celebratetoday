@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="blade" d="M0,0C2,28 10,50 32,48Q56,70 68,38Q108,48 94,10Q130,-6 102,-30Q130,-56 94,-70Q112,-106 74,-104Q78,-142 42,-126Q36,-162 14,-138Q0,-166 -14,-138Q-36,-162 -42,-126Q-78,-142 -74,-104Q-112,-106 -94,-70Q-130,-56 -102,-30Q-130,-6 -94,10Q-108,48 -68,38Q-56,70 -32,48C-10,50 -2,28 0,0Z"/>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2F29C"/><stop offset="1" stop-color="#83C46A"/></linearGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F2A8"/><stop offset="1" stop-color="#CE93AE"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B8626A"/><stop offset="1" stop-color="#853F49"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCCBFF"/><stop offset="1" stop-color="#AB8CEC"/></linearGradient>
+</defs>
+<g id="stem" fill="none" stroke="#9C4C55" stroke-linecap="round">
+<path d="M45,483C110,492 190,488 232,456C262,430 264,400 263,372" stroke-width="22"/>
+<path d="M263,376C262,320 258,280 259,232C260,180 263,140 261,100" stroke-width="20"/>
+<path d="M262,374Q225,366 184,388M264,374Q300,368 338,392M259,235Q232,218 204,220M260,235Q290,218 320,220M262,116Q244,100 232,92M262,116Q280,100 292,92" stroke-width="13"/>
+<path d="M80,486l-10,16M150,488l8,15" stroke-width="7"/>
+</g>
+<g id="leaf-pair-bottom" fill="url(#lf)">
+<use href="#blade" transform="translate(184,388) rotate(-86) scale(.87)"/>
+<use href="#blade" transform="translate(338,392) rotate(94) scale(.87)"/>
+</g>
+<g id="leaf-pair-middle" fill="url(#lf)">
+<use href="#blade" transform="translate(204,221) rotate(-70) scale(.67)"/>
+<use href="#blade" transform="translate(320,221) rotate(70) scale(.67)"/>
+</g>
+<g id="leaf-pair-top" fill="url(#lt)">
+<use href="#blade" transform="translate(231,92) rotate(-58) scale(.44)"/>
+<use href="#blade" transform="translate(293,92) rotate(58) scale(.44)"/>
+<path d="M261,108C238,90 242,62 260,52C280,62 284,90 261,108Z" fill="#8A5A70"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#3B6345" stroke-linecap="round" stroke-linejoin="round" opacity=".8">
+<g stroke-width="11">
+<path transform="translate(184,388) rotate(-86) scale(.87)" d="M0,0Q4,-50 0,-112M0,-10Q30,-40 68,-70M0,-10Q-30,-40 -68,-70M0,0Q35,0 68,-6M0,0Q-35,0 -68,-6"/>
+<path transform="translate(338,392) rotate(94) scale(.87)" d="M0,0Q-4,-50 0,-112M0,-10Q30,-40 68,-70M0,-10Q-30,-40 -68,-70M0,0Q35,0 68,-6M0,0Q-35,0 -68,-6"/>
+</g>
+<g stroke-width="13">
+<path transform="translate(204,221) rotate(-70) scale(.67)" d="M0,0V-108M0,-12Q30,-40 66,-66M0,-12Q-30,-40 -66,-66"/>
+<path transform="translate(320,221) rotate(70) scale(.67)" d="M0,0V-108M0,-12Q30,-40 66,-66M0,-12Q-30,-40 -66,-66"/>
+</g>
+<g stroke-width="17">
+<path transform="translate(231,92) rotate(-58) scale(.44)" d="M0,0V-100M0,-20L50,-66M0,-20L-50,-66"/>
+<path transform="translate(293,92) rotate(58) scale(.44)" d="M0,0V-100M0,-20L50,-66M0,-20L-50,-66"/>
+</g>
+</g>
+<g id="calyces" fill="#7A5566">
+<path d="M263,240L237,206L227,214L225,200L213,200L219,192L207,183L230,188Q252,205 266,228Z"/>
+<path d="M255,228L288,188L312,183L300,192L306,200L294,200L292,214L282,206L262,240Z"/>
+<path d="M260,366L286,340L309,333L298,343L308,349L294,352L294,364L285,359L270,378Z"/>
+</g>
+<g id="flower-tubes" fill="#8966D0">
+<path d="M232,208C210,192 190,170 162,154L138,188C172,190 195,206 219,218Z"/>
+<path d="M286,208C308,192 328,170 356,154L380,188C346,190 323,206 299,218Z"/>
+<path d="M283,348C297,335 312,318 335,304L357,342C330,339 310,352 295,361Z"/>
+</g>
+<g id="flower-upper-lips" fill="#A98BE6">
+<path id="up" transform="translate(150,171) rotate(24) scale(1.02)" d="M-22,0C-30,-18 -24,-37 -11,-35Q-4,-34 0,-24Q4,-34 11,-35C24,-37 30,-18 22,0Z"/>
+<path transform="translate(368,171) rotate(-24) scale(1.02)" d="M-22,0C-30,-18 -24,-37 -11,-35Q-4,-34 0,-24Q4,-34 11,-35C24,-37 30,-18 22,0Z"/>
+<path transform="translate(346,322) rotate(-12) scale(1.08)" d="M-22,0C-30,-18 -24,-37 -11,-35Q-4,-34 0,-24Q4,-34 11,-35C24,-37 30,-18 22,0Z"/>
+</g>
+<g id="flower-lower-lips">
+<g transform="translate(150,171) rotate(24) scale(1.02)">
+<path fill="url(#pt)" d="M-18,-6C-36,-12 -58,2 -54,19C-51,32 -33,33 -23,23C-31,40 -31,64 -15,68C-7,69 -3,64 0,56C3,64 7,69 15,68C31,64 31,40 23,23C33,33 51,32 54,19C58,2 36,-12 18,-6Q0,4 -18,-6Z"/>
+<ellipse cy="-4" rx="17" ry="8" fill="#7E5CC4"/>
+</g>
+<g transform="translate(368,171) rotate(-24) scale(1.02)">
+<path fill="url(#pt)" d="M-18,-6C-36,-12 -58,2 -54,19C-51,32 -33,33 -23,23C-31,40 -31,64 -15,68C-7,69 -3,64 0,56C3,64 7,69 15,68C31,64 31,40 23,23C33,33 51,32 54,19C58,2 36,-12 18,-6Q0,4 -18,-6Z"/>
+<ellipse cy="-4" rx="17" ry="8" fill="#7E5CC4"/>
+</g>
+<g transform="translate(346,322) rotate(-12) scale(1.08)">
+<path fill="url(#pt)" d="M-18,-6C-36,-12 -58,2 -54,19C-51,32 -33,33 -23,23C-31,40 -31,64 -15,68C-7,69 -3,64 0,56C3,64 7,69 15,68C31,64 31,40 23,23C33,33 51,32 54,19C58,2 36,-12 18,-6Q0,4 -18,-6Z"/>
+<ellipse cy="-4" rx="17" ry="8" fill="#7E5CC4"/>
+</g>
+</g>
+<g id="throat-spots" fill="#7A1F7D">
+<g transform="translate(150,171) rotate(24) scale(1.02)"><circle cx="-10" cy="13" r="7.5"/><circle cx="8" cy="21" r="8"/><circle cx="-5" cy="34" r="6.5"/><circle cx="10" cy="43" r="5"/></g>
+<g transform="translate(368,171) rotate(-24) scale(1.02)"><circle cx="9" cy="12" r="7.5"/><circle cx="-8" cy="22" r="8"/><circle cx="6" cy="34" r="6.5"/><circle cx="-9" cy="43" r="5"/></g>
+<g transform="translate(346,322) rotate(-12) scale(1.08)"><circle cx="-9" cy="12" r="7.5"/><circle cx="8" cy="23" r="8"/><circle cx="-5" cy="36" r="6.5"/><circle cx="9" cy="45" r="5"/></g>
+</g>
+</svg>

@@ -84,6 +84,7 @@ def index(
     names: FromQuery[str] = "",
     row: FromQuery[str] = "",
     feat: FromQuery[str] = "",
+    feats: FromQuery[str] = "",
     story: FromQuery[str] = "",
     date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
@@ -91,7 +92,8 @@ def index(
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
     the country whose name days to show, `row` the calendar slug of the three-up row,
-    `feat` (`slug.n`) the event an "of the day" card shows and `story` (a number, the lead is 0)
+    `feat` (`slug.n`) the event an "of the day" card shows, `feats` the calendar slug of the
+    first of those cards (the rest follow, wrapping around) and `story` (a number, the lead is 0)
     which of today's stories leads (the arrows' links without JavaScript); `date` (mm-dd)
     shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
@@ -118,19 +120,13 @@ def index(
         # above), not dozens.
         calendars = [
             c
-            for c in services.listed_calendars(conn, limit=120)
+            for c in services.listed_calendars(conn, limit=500)
             if not (
                 c["owner_id"] is None
                 and (c["slug"].startswith(services.FRONT_NAME_DAYS_PREFIX) or c["country"])
             )
         ][:7]
         country_cals = services.country_calendars(conn)
-        home_country = next(
-            (c for c in country_cals if c["country"] == services.FRONT_ROW_BY_LANG.get(lang)),
-            country_cals[0] if country_cals else None,
-        )
-        if home_country:
-            services.translate_calendars(conn, [home_country], lang)
         services.translate_calendars(conn, calendars, lang)
         intl = services.international_calendar(conn)
         if intl:
@@ -151,6 +147,11 @@ def index(
     # `feat=animals.2`: which event an "of the day" card shows (its arrows without JS)
     feat_slug, _, feat_n = feat.partition(".")
     feat_shown = {feat_slug: int(feat_n)} if feat_n.isdigit() else {}
+    feat_slugs = [f["calendar"]["slug"] for f in front["features"]]
+    feats_from = feats if feats in feat_slugs else ""
+    if feats_from:
+        at = feat_slugs.index(feats_from)
+        front["features"] = front["features"][at:] + front["features"][:at]
     row_slugs = [r["calendar"]["slug"] for r in front["row"]]
     row_shown = row if row in row_slugs else (row_slugs[0] if row_slugs else "")
     days_in_year = 366 if dates.is_leap(today.year) else 365
@@ -171,6 +172,8 @@ def index(
         names_shown=names_shown,
         row_shown=row_shown,
         feat_shown=feat_shown,
+        feats_from=feats_from,
+        feats_max=services.FRONT_FEATURES_SHOWN,
         story_shown=_story(story),
         month=month,
         day=day,
@@ -183,7 +186,6 @@ def index(
         calendars=calendars,
         intl=intl,
         country_count=len(country_cals),
-        home_country=home_country,
         covers=covers,
         liked_calendars=liked_calendars,
         followed=followed,
@@ -639,18 +641,22 @@ def calendars(
     user: NamedDependency[dict | None],
     sort: FromQuery[str] = "likes",
     tab: FromQuery[str] = "public",
+    tag: FromQuery[str] = "",
 ) -> Template:
-    """Two tabs, as on /events: the listed calendars, and "mine", everything the viewer made
-    (private or not) with the form for a new one. A visitor's "mine" says why to log in."""
+    """Two tabs, as on /events: the listed calendars (of one kind with `tag`), and "mine",
+    everything the viewer made (private or not) with the form for a new one. A visitor's "mine"
+    says why to log in."""
     lang = i18n.request_lang(request, user)
     mine = tab == "mine"
+    if tag not in services.CALENDAR_TAGS:
+        tag = ""
     intl = None
     with db.read() as conn:
         if mine:
             rows = services.user_calendars(conn, user["id"]) if user else []
         else:
-            rows = services.listed_calendars(conn, sort=sort, limit=96)
-            intl = services.international_calendar(conn)
+            rows = services.listed_calendars(conn, sort=sort, limit=500, tag=tag)
+            intl = None if tag else services.international_calendar(conn)
         shown = [*rows, *([intl] if intl else [])]
         if not mine:  # one's own stay as written
             services.translate_calendars(conn, shown, lang)
@@ -661,7 +667,7 @@ def calendars(
     return render(
         request, "calendars.html.jinja", user=user, calendars=rows, covers=covers,
         liked=liked, followed=followed, intl=intl, sort=sort, content_lang=lang,
-        tab="mine" if mine else "public", noindex=mine,
+        tab="mine" if mine else "public", tag=tag, tags=services.CALENDAR_TAGS, noindex=mine,
     )  # fmt: skip
 
 

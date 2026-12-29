@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#BCEB6C"/><stop offset="1" stop-color="#86C844"/></linearGradient>
+<linearGradient id="ld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CBC46"/><stop offset="1" stop-color="#5C9E38"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2CB74"/><stop offset="1" stop-color="#8C9A4C"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BCC5F6"/><stop offset="1" stop-color="#737ECC"/></linearGradient>
+<linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="-55" y1="-55" x2="55" y2="55"><stop offset="0" stop-color="#97A8FF"/><stop offset="1" stop-color="#5663E0"/></linearGradient>
+<path id="blade" d="M0,-17 C45,-48 135,-44 224,0 C135,44 45,48 0,17 Z"/>
+<g id="veins" fill="none" stroke="#E4F7B8" stroke-linecap="round">
+<path d="M6,0 Q100,-3 196,0" stroke-width="11"/>
+<path d="M10,-12 C55,-28 125,-26 180,-6 M10,12 C55,28 125,26 180,6" stroke-width="6"/>
+</g>
+<path id="lobe" d="M-18,-10 C-27,-32 -10,-42 0,-66 C10,-42 27,-32 18,-10 Z"/>
+<g id="cross" fill="url(#pt)">
+<use xlink:href="#lobe"/><use xlink:href="#lobe" transform="rotate(90)"/><use xlink:href="#lobe" transform="rotate(180)"/><use xlink:href="#lobe" transform="rotate(270)"/>
+<circle r="22"/>
+</g>
+<path id="bud" d="M-13,0 C-30,-28 -29,-66 -20,-84 L20,-84 C29,-66 30,-28 13,0 Z"/>
+<path id="tip" d="M-21,-82 C-18,-100 -7,-108 0,-122 C7,-108 18,-100 21,-82 Q0,-72 -21,-82 Z"/>
+</defs>
+<g id="stem"><path d="M242,270 L270,270 L271,488 Q257,498 243,488 Z" fill="url(#st)"/></g>
+<g id="lower-leaves">
+<use xlink:href="#blade" transform="translate(260,438) rotate(3)" fill="url(#lf)"/>
+<use xlink:href="#blade" transform="translate(253,438) scale(-1,1) rotate(3)" fill="url(#lf)"/>
+<path d="M232,421 Q257,444 282,421 L280,454 Q257,468 234,454 Z" fill="#62A63C"/>
+</g>
+<g id="middle-leaves">
+<use xlink:href="#blade" transform="translate(264,362) rotate(-42) scale(.95)" fill="url(#ld)"/>
+<use xlink:href="#blade" transform="translate(253,346) rotate(127) scale(.82,1.02)" fill="url(#ld)"/>
+</g>
+<g id="leaf-veins">
+<use xlink:href="#veins" transform="translate(264,362) rotate(-42) scale(.95)"/>
+<use xlink:href="#veins" transform="translate(260,438) rotate(3)"/>
+<use xlink:href="#veins" transform="translate(253,438) scale(-1,1) rotate(3)"/>
+<use xlink:href="#veins" transform="translate(253,346) rotate(127) scale(.82,1.02)"/>
+</g>
+<g id="upper-leaves">
+<use xlink:href="#blade" transform="translate(262,296) rotate(-13)" fill="url(#lf)"/>
+<use xlink:href="#blade" transform="translate(251,296) scale(-1,1) rotate(-13)" fill="url(#lf)"/>
+<use xlink:href="#veins" transform="translate(262,296) rotate(-13)"/>
+<use xlink:href="#veins" transform="translate(251,296) scale(-1,1) rotate(-13)"/>
+<path d="M228,274 Q256,300 286,274 L278,314 Q256,330 236,314 Z" fill="#62A63C"/>
+</g>
+<g id="back-flowers" fill="url(#tb)">
+<path d="M243,294 C228,250 240,160 250,92 L297,96 C298,170 292,250 270,294 Z"/>
+</g>
+<g id="flower-buds" stroke="#F4F5FF" stroke-width="5">
+<g transform="translate(243,286) rotate(-68)"><use xlink:href="#bud" fill="url(#tb)"/><use xlink:href="#tip" fill="#6672DE"/></g>
+<g transform="translate(270,290) rotate(75) scale(.95)"><use xlink:href="#bud" fill="url(#tb)"/><use xlink:href="#tip" fill="#6672DE"/></g>
+</g>
+<g id="flower-tubes" fill="url(#tb)" stroke="#F4F5FF" stroke-width="5">
+<path d="M240,295 C205,272 170,222 156,164 L201,142 C242,180 266,240 266,288 Z"/>
+<path d="M250,292 C250,250 281,200 314,178 L357,204 C347,252 309,290 272,299 Z"/>
+<g transform="translate(252,306) rotate(-3)"><use xlink:href="#bud"/><use xlink:href="#tip" fill="#6672DE"/></g>
+</g>
+<g id="front-flower-lobes">
+<g transform="translate(274,94) rotate(6) scale(1,.8) rotate(40)"><use xlink:href="#cross"/></g>
+<g transform="translate(170,150) rotate(-24) scale(1,.82) rotate(8)"><use xlink:href="#cross"/></g>
+<g transform="translate(345,188) rotate(28) scale(1,.82) rotate(-10)"><use xlink:href="#cross"/></g>
+</g>
+<g id="flower-throats" fill="#2C2F7E">
+<ellipse cx="274" cy="94" rx="14" ry="11"/>
+<ellipse cx="170" cy="150" rx="14" ry="11" transform="rotate(-24 170 150)"/>
+<ellipse cx="345" cy="188" rx="14" ry="11" transform="rotate(28 345 188)"/>
+</g>
+</svg>

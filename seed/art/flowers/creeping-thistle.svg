@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="40"><stop offset="0" stop-color="#A4DC79"/><stop offset="1" stop-color="#70B853"/></linearGradient>
+<linearGradient id="lb" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="0" y2="40"><stop offset="0" stop-color="#80C266"/><stop offset="1" stop-color="#5CA24D"/></linearGradient>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0F0B2"/><stop offset="1" stop-color="#A6BC78"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E896EA"/><stop offset="1" stop-color="#C266C8"/></linearGradient>
+<path id="leaf" d="M0,-7 C20,-12 38,-16 48,-20 C58,-27 66,-33 80,-42 C79,-30 85,-22 102,-19 C118,-22 132,-30 152,-40 C150,-28 156,-20 171,-17 C186,-19 200,-24 216,-31 C216,-20 224,-15 236,-13 C252,-10 270,-6 288,0 C272,5 254,10 236,13 C222,17 208,22 194,31 C195,20 188,16 174,18 C158,22 144,29 124,40 C126,28 118,21 104,20 C90,22 76,30 56,40 C58,28 52,20 38,17 C24,13 12,10 0,7Z"/>
+<path id="rib" d="M0,-2 C15,-7 30,-8 50,-7.5 C120,-7 190,-5 276,0 C190,5 120,7 50,7.5 C30,8 15,7 0,2Z"/>
+<path id="spines" d="M71,-41 L91,-54 L80,-32Z M143,-39 L164,-52 L152,-30Z M208,-30 L229,-42 L216,-21Z M276,-7 L300,0 L276,7Z M203,29 L183,43 L193,20Z M133,38 L113,53 L123,29Z M65,39 L45,53 L55,29Z"/>
+<path id="tuft" d="M-12,-58 C-20,-66 -30,-76 -34,-92 L-23,-87 L-24,-103 L-13,-94 L-9,-109 L-1,-96 L7,-110 L12,-95 L23,-104 L22,-88 L34,-93 C30,-76 20,-66 12,-58Z"/>
+<g id="hl" fill="none" stroke="#FAD9F8" stroke-width="7" stroke-linecap="round">
+<path d="M-7,-70 Q-14,-80 -19,-93 M-1,-72 Q-4,-86 -7,-99 M6,-73 Q7,-85 8,-98"/>
+</g>
+<path id="cupshape" d="M0,0 C17,0 25,-11 25,-25 C25,-41 16,-53 14,-64 Q0,-70 -14,-64 C-16,-53 -25,-41 -25,-25 C-25,-11 -17,0 0,0Z"/>
+<g id="scales">
+<g fill="#C5D993">
+<path d="M-23,-16 Q-18,-20 -14,-31 Q-8,-19 -5,-14Z M-8,-14 Q-4,-20 0,-31 Q4,-20 8,-14Z M5,-14 Q9,-19 14,-31 Q18,-20 23,-16Z"/>
+<path d="M-24,-30 Q-20,-34 -18,-45 Q-12,-35 -9,-29Z M-12,-29 Q-9,-35 -6,-46 Q-1,-35 1,-29Z M-1,-29 Q2,-35 7,-46 Q9,-35 12,-29Z M9,-29 Q13,-35 19,-45 Q20,-34 24,-30Z"/>
+<path d="M-18,-45 Q-14,-49 -13,-60 Q-7,-50 -5,-44Z M-6,-44 Q-3,-50 0,-61 Q3,-50 6,-44Z M5,-44 Q7,-50 13,-60 Q14,-49 18,-45Z"/>
+</g>
+<g fill="#85608C">
+<path d="M-14,-32 l-5,10 8,0Z M0,-32 l-5,11 10,0Z M14,-32 l-3,10 8,0Z M-18,-46 l-3,10 7,-1Z M-6,-47 l-4,10 8,0Z M7,-47 l-4,10 8,0Z M19,-46 l-4,9 7,1Z M-13,-61 l-3,10 8,-1Z M0,-62 l-4,10 8,0Z M13,-61 l-5,9 8,1Z M-7,-15 l-5,9 9,0Z M7,-15 l-4,9 9,0Z"/>
+</g>
+</g>
+</defs>
+<g id="stem">
+<path d="M256,492 C262,440 250,380 256,300" fill="none" stroke="#9CC270" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#9CC270" stroke-width="11" stroke-linecap="round">
+<path d="M256,305 C256,240 262,190 260,135"/>
+<path d="M255,315 C240,260 150,250 132,192"/>
+<path d="M256,300 C270,245 372,240 385,178"/>
+<path d="M256,345 C270,300 318,295 325,258"/>
+</g>
+<g id="leaves-back" fill="url(#lb)">
+<use href="#leaf" transform="translate(253,354) rotate(196) scale(.82,.92)"/>
+<use href="#leaf" transform="translate(257,336) rotate(-12) scale(.8,-.92)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(253,384) rotate(151) scale(.91,-1)"/>
+<use href="#leaf" transform="translate(256,412) rotate(18) scale(.87,1)"/>
+</g>
+<g id="leaf-midribs" fill="#E6F3BF">
+<use href="#rib" transform="translate(253,354) rotate(196) scale(.82,.92)"/>
+<use href="#rib" transform="translate(257,336) rotate(-12) scale(.8,-.92)"/>
+<use href="#rib" transform="translate(253,384) rotate(151) scale(.91,-1)"/>
+<use href="#rib" transform="translate(256,412) rotate(18) scale(.87,1)"/>
+</g>
+<g id="leaf-spines" fill="#D3E5A8">
+<use href="#spines" transform="translate(253,354) rotate(196) scale(.82,.92)"/>
+<use href="#spines" transform="translate(257,336) rotate(-12) scale(.8,-.92)"/>
+<use href="#spines" transform="translate(253,384) rotate(151) scale(.91,-1)"/>
+<use href="#spines" transform="translate(256,412) rotate(18) scale(.87,1)"/>
+</g>
+<g id="flower-tufts" fill="url(#tf)">
+<use href="#tuft" transform="translate(260,139) rotate(2) scale(.95)"/>
+<use href="#tuft" transform="translate(132,196) rotate(-19) scale(.95)"/>
+<use href="#tuft" transform="translate(385,182) rotate(17) scale(.95)"/>
+<use href="#tuft" transform="translate(325,262) rotate(11) scale(.88)"/>
+</g>
+<g id="tuft-highlights">
+<use href="#hl" transform="translate(260,139) rotate(2) scale(.95)"/>
+<use href="#hl" transform="translate(132,196) rotate(-19) scale(.95)"/>
+<use href="#hl" transform="translate(385,182) rotate(17) scale(.95)"/>
+<use href="#hl" transform="translate(325,262) rotate(11) scale(.88)"/>
+</g>
+<g id="bract-cups" fill="url(#cup)">
+<use href="#cupshape" transform="translate(260,139) rotate(2) scale(.95)"/>
+<use href="#cupshape" transform="translate(132,196) rotate(-19) scale(.95)"/>
+<use href="#cupshape" transform="translate(385,182) rotate(17) scale(.95)"/>
+<use href="#cupshape" transform="translate(325,262) rotate(11) scale(.88)"/>
+</g>
+<g id="bract-scales">
+<use href="#scales" transform="translate(260,139) rotate(2) scale(.95)"/>
+<use href="#scales" transform="translate(132,196) rotate(-19) scale(.95)"/>
+<use href="#scales" transform="translate(385,182) rotate(17) scale(.95)"/>
+<use href="#scales" transform="translate(325,262) rotate(11) scale(.88)"/>
+</g>
+</svg>

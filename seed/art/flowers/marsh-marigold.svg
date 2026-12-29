@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EE7E"/><stop offset="1" stop-color="#7CC84C"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD862"/><stop offset="1" stop-color="#62AC42"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A4CF63"/><stop offset="1" stop-color="#5C8D33"/></linearGradient>
+<linearGradient id="sp" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-162"><stop offset="0.15" stop-color="#EBA900"/><stop offset="0.55" stop-color="#FFD60A"/><stop offset="1" stop-color="#FFE444"/></linearGradient>
+<radialGradient id="halo"><stop offset="0.6" stop-color="#8F5200"/><stop offset="0.85" stop-color="#A86400" stop-opacity="0.9"/><stop offset="1" stop-color="#D98E00" stop-opacity="0"/></radialGradient>
+<path id="blade" d="M0 0C10 18 24 55 42 76Q50 90 62 82Q83 91 92 70Q115 71 118 48Q140 43 136 20Q157 9 146-12Q163-30 146-47Q158-69 137-80Q143-105 118-112Q119-138 92-139Q87-165 62-158Q52-181 32-169Q17-189 0-174Q-17-189-32-169Q-52-181-62-158Q-87-165-92-139Q-119-138-118-112Q-143-105-137-80Q-158-69-146-47Q-163-30-146-12Q-157 9-136 20Q-140 43-118 48Q-115 71-92 70Q-83 91-62 82Q-50 90-42 76C-24 55-10 18 0 0Z"/>
+<path id="veins" d="M-6 2Q-4-70 0-145Q4-70 6 2ZM-3-5Q35-75 92-115Q50-62 7 3ZM3-5Q-35-75-92-115Q-50-62-7 3ZM0-6Q60-39 120-33Q60-26 2 7ZM0-6Q-60-39-120-33Q-60-26-2 7ZM4-4Q50 5 88 46Q42 18-4 6ZM-4-4Q-50 5-88 46Q-42 18 4 6Z"/>
+<path id="sepal" d="M0 0C-20-18-57-62-57-108C-57-143-31-162 0-162C31-162 57-143 57-108C57-62 20-18 0 0Z"/>
+</defs>
+<g id="leaf-left">
+<path d="M256 482Q192 455 178 385" fill="none" stroke="#6B9E3C" stroke-width="18" stroke-linecap="round"/>
+<use xlink:href="#blade" fill="url(#lf)" transform="translate(178 385) rotate(-25)"/>
+</g>
+<g id="leaf-right">
+<path d="M256 482Q320 455 334 385" fill="none" stroke="#5C8D33" stroke-width="18" stroke-linecap="round"/>
+<use xlink:href="#blade" fill="#3F8434" transform="translate(324 385) rotate(25)"/>
+<use xlink:href="#blade" fill="url(#rf)" transform="translate(334 385) rotate(25)"/>
+</g>
+<g id="leaf-veins" fill="#2F6F33">
+<use xlink:href="#veins" transform="translate(178 385) rotate(-25)"/>
+<use xlink:href="#veins" transform="translate(334 385) rotate(25)"/>
+</g>
+<g id="stem">
+<path d="M236 190C240 300 232 400 236 478Q238 496 256 496Q276 496 276 478C272 400 280 300 276 190Z" fill="url(#st)"/>
+</g>
+<g id="sepals-back" transform="translate(256 170) scale(.9 .86)">
+<use xlink:href="#sepal" fill="url(#sp)" transform="rotate(-72)"/>
+<use xlink:href="#sepal" fill="url(#sp)" transform="rotate(72)"/>
+<use xlink:href="#sepal" fill="url(#sp)"/>
+</g>
+<g id="sepals-front" transform="translate(256 170) scale(.9 .86)">
+<use xlink:href="#sepal" fill="url(#sp)" transform="rotate(-144)"/>
+<use xlink:href="#sepal" fill="url(#sp)" transform="rotate(144)"/>
+</g>
+<g id="sepal-shading" transform="translate(256 170) scale(.9 .86)" fill="#EBA900">
+<path id="v" d="M-5-40Q-3-85 0-122Q3-85 5-40ZM-13-42Q-27-72-29-105Q-17-78-5-48ZM13-42Q27-72 29-105Q17-78 5-48Z"/>
+<use xlink:href="#v" transform="rotate(72)"/><use xlink:href="#v" transform="rotate(144)"/><use xlink:href="#v" transform="rotate(-144)"/><use xlink:href="#v" transform="rotate(-72)"/>
+</g>
+<g id="stamens" transform="translate(256 170) scale(.82 .78)">
+<circle r="66" fill="url(#halo)"/>
+<g stroke="#F5B400" stroke-width="7" stroke-linecap="round">
+<path id="f" d="M0-18V-50"/>
+<use xlink:href="#f" transform="rotate(30)"/><use xlink:href="#f" transform="rotate(60)"/><use xlink:href="#f" transform="rotate(90)"/><use xlink:href="#f" transform="rotate(120)"/><use xlink:href="#f" transform="rotate(150)"/><use xlink:href="#f" transform="rotate(180)"/><use xlink:href="#f" transform="rotate(210)"/><use xlink:href="#f" transform="rotate(240)"/><use xlink:href="#f" transform="rotate(270)"/><use xlink:href="#f" transform="rotate(300)"/><use xlink:href="#f" transform="rotate(330)"/>
+</g>
+<g fill="#FFC414">
+<circle id="t" cy="-53" r="10"/>
+<use xlink:href="#t" transform="rotate(30)"/><use xlink:href="#t" transform="rotate(60)"/><use xlink:href="#t" transform="rotate(90)"/><use xlink:href="#t" transform="rotate(120)"/><use xlink:href="#t" transform="rotate(150)"/><use xlink:href="#t" transform="rotate(180)"/><use xlink:href="#t" transform="rotate(210)"/><use xlink:href="#t" transform="rotate(240)"/><use xlink:href="#t" transform="rotate(270)"/><use xlink:href="#t" transform="rotate(300)"/><use xlink:href="#t" transform="rotate(330)"/>
+</g>
+<g fill="#FFE04A" transform="rotate(15)">
+<circle id="w" cy="-34" r="8.5"/><use xlink:href="#w" transform="rotate(30)"/><use xlink:href="#w" transform="rotate(60)"/><use xlink:href="#w" transform="rotate(90)"/><use xlink:href="#w" transform="rotate(120)"/><use xlink:href="#w" transform="rotate(150)"/><use xlink:href="#w" transform="rotate(180)"/><use xlink:href="#w" transform="rotate(210)"/><use xlink:href="#w" transform="rotate(240)"/><use xlink:href="#w" transform="rotate(270)"/><use xlink:href="#w" transform="rotate(300)"/><use xlink:href="#w" transform="rotate(330)"/>
+</g>
+</g>
+<g id="carpels" transform="translate(256 170) scale(.73 .7)">
+<circle r="24" fill="#7E8C1C"/>
+<g fill="#C3D23C">
+<ellipse cx="0" cy="0" rx="7.5" ry="8.5" fill="#D3DD58"/>
+<ellipse cx="0" cy="-15" rx="7" ry="8"/>
+<ellipse cx="14" cy="-8" rx="7.5" ry="7.5"/>
+<ellipse cx="14" cy="8" rx="7.5" ry="7.5" fill="#A9B52B"/>
+<ellipse cx="0" cy="16" rx="7" ry="7.5" fill="#A9B52B"/>
+<ellipse cx="-14" cy="8" rx="7.5" ry="7.5"/>
+<ellipse cx="-14" cy="-8" rx="7.5" ry="7.5" fill="#E0E870"/>
+</g>
+</g>
+</svg>

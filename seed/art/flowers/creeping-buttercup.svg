@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180">
+<stop offset="0.25" stop-color="#EDA900"/><stop offset="0.48" stop-color="#FFC800"/><stop offset="0.7" stop-color="#FFD60A"/><stop offset="1" stop-color="#FFE33D"/>
+</radialGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CCF63"/><stop offset="1" stop-color="#6FA244"/></linearGradient>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="290" y1="310" x2="420" y2="480"><stop offset="0" stop-color="#8CD46C"/><stop offset="1" stop-color="#55A844"/></linearGradient>
+<radialGradient id="ce" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#E4F27A"/><stop offset="0.55" stop-color="#A9BF2E"/><stop offset="1" stop-color="#778C1C"/></radialGradient>
+<path id="p" d="M0,0 C-30,-18 -84,-72 -83,-122 C-82,-164 -48,-182 -20,-176 Q-6,-173 0,-168 Q6,-173 20,-176 C48,-182 82,-164 83,-122 C84,-72 30,-18 0,0Z"/>
+<ellipse id="a" cx="0" cy="-67" rx="9.5" ry="13" fill="#FFEC55" stroke="#C98A00" stroke-width="3"/>
+<ellipse id="b" cx="0" cy="-41" rx="9" ry="11.5" fill="#FFE23D" stroke="#C98A00" stroke-width="3"/>
+</defs>
+<g id="stem">
+<path d="M208,220 C198,330 196,410 224,490" fill="none" stroke="url(#st)" stroke-width="21" stroke-linecap="round"/>
+<path d="M209,450 C236,446 262,432 294,411" fill="none" stroke="#79AE4A" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="leaf" transform="translate(294 410) rotate(61) scale(.8)" fill="#68BD52" stroke="#68BD52" stroke-width="6" stroke-linejoin="round">
+<path id="lobe" d="M-9,-6 L-24,-66 L-56,-82 L-36,-100 L-52,-138 L-20,-136 L0,-182 L20,-136 L52,-138 L36,-100 L56,-82 L24,-66 L9,-6Z"/>
+<use xlink:href="#lobe" transform="rotate(-69) scale(.86)"/>
+<use xlink:href="#lobe" transform="rotate(69) scale(.86)"/>
+<circle cx="0" cy="-5" r="24"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#CDEFA8" stroke-linecap="round" stroke-width="10" transform="translate(294 410) rotate(61) scale(.8)">
+<path id="rib" d="M0,-4 L0,-140"/>
+<use xlink:href="#rib" transform="rotate(-69) scale(.86)"/>
+<use xlink:href="#rib" transform="rotate(69) scale(.86)"/>
+</g>
+<g id="sepals">
+<path d="M208,258 C182,266 160,286 150,314 C182,314 208,296 220,270Z" fill="#B9CC3C"/>
+<path d="M206,258 C234,266 254,284 266,312 C236,314 208,296 198,272Z" fill="#9DB52E"/>
+</g>
+<g id="petals-back" transform="translate(208 170) scale(.91 .83)">
+<g transform="rotate(-2)"><use xlink:href="#p" fill="url(#pg)"/></g>
+<g transform="rotate(-73)"><use xlink:href="#p" fill="#DB9800" transform="translate(7 -3) scale(1.03)"/><use xlink:href="#p" fill="url(#pg)"/></g>
+<g transform="rotate(71)"><use xlink:href="#p" fill="#DB9800" transform="translate(-8 -2) scale(1.03)"/><use xlink:href="#p" fill="url(#pg)"/></g>
+</g>
+<g id="petals-front" transform="translate(208 170) scale(.91 .83)">
+<g transform="rotate(-144)"><use xlink:href="#p" fill="#DB9800" transform="translate(6 -4) scale(1.04)"/><use xlink:href="#p" fill="url(#pg)"/></g>
+<g transform="rotate(143)"><use xlink:href="#p" fill="#DB9800" transform="translate(-7 -3) scale(1.04)"/><use xlink:href="#p" fill="url(#pg)"/></g>
+</g>
+<g id="petal-veins" fill="none" stroke="#E09E00" stroke-width="5" stroke-linecap="round" transform="translate(208 170) scale(.91 .83)">
+<path id="v" d="M0,-90 L0,-126 M-19,-87 L-31,-116 M19,-87 L31,-116" transform="rotate(-2)"/>
+<use xlink:href="#v" transform="rotate(-71)"/><use xlink:href="#v" transform="rotate(73)"/><use xlink:href="#v" transform="rotate(-142)"/><use xlink:href="#v" transform="rotate(145)"/>
+</g>
+<g id="petal-shine" fill="#FFF9D0">
+<path d="M70,135 C64,108 82,88 112,86 C130,89 126,103 110,108 C94,113 90,126 87,142 C83,153 73,149 70,135Z"/>
+<path d="M176,48 C190,28 222,28 232,39 C238,51 220,52 208,54 C193,57 184,70 175,68 C168,64 170,56 176,48Z"/>
+<path d="M314,112 C336,111 354,128 353,145 C349,159 339,150 334,140 C326,129 310,131 307,123 C302,116 306,112 314,112Z"/>
+</g>
+<g id="stamens" transform="translate(208 171) scale(1 .92)">
+<g stroke="#D99400" stroke-width="7" stroke-linecap="round" fill="none">
+<path id="f" d="M0,0 L0,-62"/>
+<use xlink:href="#f" transform="rotate(24)"/><use xlink:href="#f" transform="rotate(48)"/><use xlink:href="#f" transform="rotate(72)"/><use xlink:href="#f" transform="rotate(96)"/><use xlink:href="#f" transform="rotate(120)"/><use xlink:href="#f" transform="rotate(144)"/><use xlink:href="#f" transform="rotate(168)"/><use xlink:href="#f" transform="rotate(192)"/><use xlink:href="#f" transform="rotate(216)"/><use xlink:href="#f" transform="rotate(240)"/><use xlink:href="#f" transform="rotate(264)"/><use xlink:href="#f" transform="rotate(288)"/><use xlink:href="#f" transform="rotate(312)"/><use xlink:href="#f" transform="rotate(336)"/>
+</g>
+<use xlink:href="#a"/><use xlink:href="#a" transform="rotate(24) translate(0 -5)"/><use xlink:href="#a" transform="rotate(48) translate(0 2)"/><use xlink:href="#a" transform="rotate(72) translate(0 -5)"/><use xlink:href="#a" transform="rotate(96)"/><use xlink:href="#a" transform="rotate(120) translate(0 -6)"/><use xlink:href="#a" transform="rotate(144) translate(0 1)"/><use xlink:href="#a" transform="rotate(168) translate(0 -5)"/><use xlink:href="#a" transform="rotate(192)"/><use xlink:href="#a" transform="rotate(216) translate(0 -6)"/><use xlink:href="#a" transform="rotate(240) translate(0 2)"/><use xlink:href="#a" transform="rotate(264) translate(0 -4)"/><use xlink:href="#a" transform="rotate(288)"/><use xlink:href="#a" transform="rotate(312) translate(0 -5)"/><use xlink:href="#a" transform="rotate(336) translate(0 1)"/>
+<use xlink:href="#b" transform="rotate(12)"/><use xlink:href="#b" transform="rotate(57)"/><use xlink:href="#b" transform="rotate(102)"/><use xlink:href="#b" transform="rotate(147)"/><use xlink:href="#b" transform="rotate(192)"/><use xlink:href="#b" transform="rotate(237)"/><use xlink:href="#b" transform="rotate(282)"/><use xlink:href="#b" transform="rotate(327)"/>
+</g>
+<g id="flower-centre">
+<ellipse cx="208" cy="171" rx="24" ry="22" fill="url(#ce)"/>
+<circle cx="201" cy="164" r="7" fill="#F2F8A8"/>
+</g>
+</svg>

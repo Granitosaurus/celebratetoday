@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="face" gradientUnits="userSpaceOnUse" cx="-60" cy="-70" r="240">
+<stop offset="0" stop-color="#D0ABFA"/><stop offset=".55" stop-color="#B47FEF"/><stop offset="1" stop-color="#9C60DE"/>
+</radialGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="-12" cy="8" r="66">
+<stop offset="0" stop-color="#FBF6FF"/><stop offset=".65" stop-color="#FBF6FF"/><stop offset="1" stop-color="#FBF6FF" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="tube" gradientUnits="userSpaceOnUse" x1="150" y1="240" x2="220" y2="325">
+<stop offset="0" stop-color="#FBF6FF"/><stop offset=".5" stop-color="#E2D3F5"/><stop offset="1" stop-color="#A387D0"/>
+</linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#9BE074"/><stop offset="1" stop-color="#5FB246"/>
+</linearGradient>
+</defs>
+<g id="stem" fill="none" stroke="#8A5A3C" stroke-width="14" stroke-linecap="round">
+<path d="M118 352C92 382 104 426 158 432C214 438 236 388 204 372C170 357 156 408 190 444C232 488 304 448 332 372C340 354 350 362 360 376"/>
+<path d="M158 432C130 468 84 476 68 444"/>
+<path d="M104 392C140 344 142 270 118 222L105 200"/>
+</g>
+<g id="leaf-left">
+<path transform="translate(118 222) rotate(150)" fill="url(#leaf)" d="M0 18C10-12 55-20 77 10C102 52 55 100 0 160C-55 100-102 52-77 10C-55-20-10-12 0 18Z"/>
+</g>
+<g id="leaf-right">
+<path transform="translate(340 354) rotate(-42)" fill="url(#leaf)" d="M0 18C10-12 55-20 77 10C102 52 55 100 0 160C-55 100-102 52-77 10C-55-20-10-12 0 18Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#DDF7BC" stroke-width="10" stroke-linecap="round">
+<path transform="translate(118 222) rotate(150)" d="M0 22V128M0 48Q28 46 52 29M0 48Q-28 46-52 29M0 84Q22 83 39 66M0 84Q-22 83-39 66"/>
+<path transform="translate(340 354) rotate(-42)" d="M0 22V128M0 48Q28 46 52 29M0 48Q-28 46-52 29M0 84Q22 83 39 66M0 84Q-22 83-39 66"/>
+</g>
+<g id="bud">
+<path fill="#B87FF0" d="M68 436C38 412 36 375 46 327C78 355 98 400 68 436Z"/>
+<path fill="none" stroke="#7B3FC4" stroke-width="10" stroke-linecap="round" d="M50 342C54 370 78 383 75 420"/>
+</g>
+<g id="calyx" fill="#A5DB7A">
+<path d="M70 450C40 440 36 408 42 386Q55 402 64 414Q67 395 74 382Q80 402 77 416Q86 406 94 396C96 420 92 442 70 450Z"/>
+<path d="M108 364C92 344 96 324 100 308Q112 320 119 329Q136 309 162 302Q156 323 146 337Q166 334 182 337C168 358 142 372 114 368Z"/>
+</g>
+<g id="flower-tube">
+<path fill="none" stroke="#8F72C0" stroke-width="10" stroke-linecap="round" d="M136 370C188 326 250 298 330 290M104 334C154 300 178 240 212 150"/>
+<path fill="url(#tube)" d="M104 334C154 300 178 240 212 150L330 290C250 298 188 326 136 370Z"/>
+<path fill="none" stroke="#B49BDD" stroke-width="9" stroke-linecap="round" d="M132 341C168 318 195 286 218 250"/>
+<path fill="#A5DB7A" d="M101 334Q128 325 156 305Q146 329 137 339Q160 337 179 326Q163 356 137 371Z"/>
+</g>
+<g id="flower-face" transform="translate(328 170) scale(.99 .96)">
+<path fill="url(#face)" d="M0-151L17-138C68-140 112-108 126-59L144-47L136-27C155 22 138 73 95 102L89 122L67 122C27 154-27 154-67 122L-89 122L-95 102C-138 73-155 22-136-27L-144-47L-126-59C-112-108-68-140-17-138Z"/>
+</g>
+<g id="star-rays" transform="translate(328 170) scale(.99 .96)" fill="#A61C8A">
+<path d="M-30 8Q-16-70 0-151Q5-70 6 8Z"/>
+<path d="M-18-9Q60-38 144-47Q66-13-6 25Z"/>
+<path d="M2-5Q47 57 89 122Q22 72-26 21Z"/>
+<path d="M2 21Q-40 78-89 122Q-62 54-26-5Z"/>
+<path d="M-18 25Q-78-17-144-47Q-70-40-6-9Z"/>
+</g>
+<g id="throat-glow" transform="translate(328 170) scale(.99 .96)">
+<circle cx="-12" cy="8" r="66" fill="url(#glow)"/>
+</g>
+<g id="throat-centre" transform="translate(328 170) scale(.99 .96)">
+<ellipse cx="-12" cy="8" rx="23" ry="22" fill="#BDD36C"/>
+<ellipse cx="-10" cy="11" rx="18" ry="16" fill="#DDE8A8"/>
+</g>
+<g id="stamens" transform="translate(328 170) scale(.99 .96)" fill="#FFF8DC" stroke="#A9A45A" stroke-width="3">
+<circle cx="-17" cy="10" r="6"/><circle cx="-6" cy="12" r="6"/><circle cx="-11" cy="2" r="6.5"/>
+</g>
+</svg>

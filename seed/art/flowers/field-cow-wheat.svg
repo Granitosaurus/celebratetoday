@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B0D968"/><stop offset="1" stop-color="#80B044"/></linearGradient>
+  <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2E578"/><stop offset="1" stop-color="#8EBE4C"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AE3F8C"/><stop offset="1" stop-color="#94307A"/></linearGradient>
+  <linearGradient id="gm" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#EC82CC"/><stop offset="1" stop-color="#CB4DA8"/></linearGradient>
+  <linearGradient id="gt" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#F08CD2"/><stop offset="1" stop-color="#D258B0"/></linearGradient>
+  <path id="b" d="M0,0 C-11,-6 -17,-18 -16,-32 L-28,-52 L-13,-49 L-21,-73 L-8,-68 C-6,-81 -3,-92 0,-102 C3,-92 6,-81 8,-68 L21,-73 L13,-49 L28,-52 L16,-32 C17,-18 11,-6 0,0Z"/>
+  <path id="leaf" d="M0,-7 C40,-25 108,-20 188,0 C108,19 40,21 0,7Z"/>
+</defs>
+<g id="stem">
+  <path d="M247,220 L265,220 L267,486 Q257,496 246,486Z" fill="url(#gs)"/>
+</g>
+<g id="leaves-lower" fill="url(#gl)">
+  <use href="#leaf" transform="translate(259,458) rotate(-13)"/>
+  <use href="#leaf" transform="translate(253,458) scale(-1,1) rotate(-13)"/>
+</g>
+<g id="leaves-upper" fill="url(#gl)">
+  <use href="#leaf" transform="translate(260,386) rotate(-22)"/>
+  <use href="#leaf" transform="translate(252,386) scale(-1,1) rotate(-22)"/>
+</g>
+<g id="bracts-back" fill="url(#gb)">
+  <path d="M256,62 C281,110 309,185 313,250 C315,315 290,355 256,364 C222,355 197,315 199,250 C203,185 231,110 256,62Z"/>
+  <use href="#b" transform="translate(246,343) rotate(-83) scale(.9)"/>
+  <use href="#b" transform="translate(266,343) rotate(83) scale(.9)"/>
+  <use href="#b" transform="translate(234,292) rotate(-66) scale(.94)"/>
+  <use href="#b" transform="translate(278,292) rotate(66) scale(.94)"/>
+  <use href="#b" transform="translate(233,235) rotate(-48) scale(.9)"/>
+  <use href="#b" transform="translate(279,235) rotate(48) scale(.9)"/>
+  <use href="#b" transform="translate(242,177) rotate(-36) scale(.86)"/>
+  <use href="#b" transform="translate(270,177) rotate(36) scale(.86)"/>
+  <use href="#b" transform="translate(251,132) rotate(-22) scale(.78)"/>
+  <use href="#b" transform="translate(261,132) rotate(22) scale(.78)"/>
+</g>
+<g id="bracts-lower" fill="url(#gm)">
+  <use href="#b" transform="translate(252,361) rotate(-60) scale(.94)"/>
+  <use href="#b" transform="translate(260,361) rotate(60) scale(.94)"/>
+  <use href="#b" transform="translate(256,359) rotate(-20) scale(.9)"/>
+  <use href="#b" transform="translate(258,359) rotate(24) scale(.9)"/>
+</g>
+<g id="bracts-middle" fill="url(#gm)">
+  <use href="#b" transform="translate(249,300) rotate(-46)"/>
+  <use href="#b" transform="translate(263,300) rotate(46)"/>
+  <use href="#b" transform="translate(254,284) rotate(-4)"/>
+  <use href="#b" transform="translate(251,244) rotate(-31)"/>
+  <use href="#b" transform="translate(262,244) rotate(31)"/>
+</g>
+<g id="bracts-top" fill="url(#gt)">
+  <use href="#b" transform="translate(257,216) rotate(3)"/>
+  <use href="#b" transform="translate(249,178) rotate(-22) scale(.9)"/>
+  <use href="#b" transform="translate(264,178) rotate(22) scale(.9)"/>
+  <use href="#b" transform="translate(255,146) rotate(-6) scale(.86)"/>
+  <use href="#b" transform="translate(256,110) scale(.88)"/>
+</g>
+<g id="flower-tubes" fill="#F3DCE6">
+  <path id="tube" transform="translate(293,226) rotate(-28)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+  <path transform="translate(308,289) rotate(-18)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+  <path transform="translate(285,346) rotate(-6)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+  <path transform="translate(217,255) scale(-1,1) rotate(-28)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+  <path transform="translate(204,314) scale(-1,1) rotate(-18)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+  <path transform="translate(236,343) scale(-1,1) rotate(-12)" d="M0,-5 C12,-7 22,-14 36,-12 L42,12 C28,16 14,8 0,5Z"/>
+</g>
+<g id="flower-hoods" fill="#6B1845">
+  <defs><path id="hood" transform="scale(.9)" d="M23,-9 C34,-28 68,-31 80,1 L68,4 C62,-11 44,-10 31,-3Z M36,9 C50,12 64,8 79,12 C70,25 48,25 36,9Z"/></defs>
+  <use href="#hood" transform="translate(293,226) rotate(-28)"/>
+  <use href="#hood" transform="translate(308,289) rotate(-18)"/>
+  <use href="#hood" transform="translate(285,346) rotate(-6)"/>
+  <use href="#hood" transform="translate(217,255) scale(-1,1) rotate(-28)"/>
+  <use href="#hood" transform="translate(204,314) scale(-1,1) rotate(-18)"/>
+  <use href="#hood" transform="translate(236,343) scale(-1,1) rotate(-12)"/>
+</g>
+<g id="flower-yellow-patches" fill="#FFCB2E">
+  <defs><path id="patch" transform="scale(.9)" d="M29,-4 C40,-14 60,-13 68,-1 L54,4 L69,11 C56,16 39,16 30,8Z"/></defs>
+  <use href="#patch" transform="translate(293,226) rotate(-28)"/>
+  <use href="#patch" transform="translate(308,289) rotate(-18)"/>
+  <use href="#patch" transform="translate(285,346) rotate(-6)"/>
+  <use href="#patch" transform="translate(217,255) scale(-1,1) rotate(-28)"/>
+  <use href="#patch" transform="translate(204,314) scale(-1,1) rotate(-18)"/>
+  <use href="#patch" transform="translate(236,343) scale(-1,1) rotate(-12)"/>
+</g>
+<g id="bract-highlights" fill="#FAC0E8">
+  <path d="M255,28 C250,44 244,58 245,76 C251,66 256,50 255,28Z"/>
+  <path d="M244,68 C236,88 236,108 248,128 C247,106 246,88 244,68Z"/>
+  <path d="M217,99 C220,120 228,140 243,160 C240,135 232,115 217,99Z"/>
+  <path d="M255,125 C248,145 248,170 256,195 C260,170 260,146 255,125Z"/>
+  <path d="M176,184 C188,203 207,218 232,229 C219,207 199,191 176,184Z"/>
+  <path d="M308,103 C300,120 290,134 278,152 C295,142 307,126 308,103Z"/>
+  <path d="M255,190 C249,208 250,232 258,252 C262,230 261,210 255,190Z"/>
+</g>
+</svg>

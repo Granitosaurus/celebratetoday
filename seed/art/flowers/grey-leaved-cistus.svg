@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3E0CF"/><stop offset="1" stop-color="#A5BBA3"/></linearGradient>
+<linearGradient id="pt" gradientUnits="userSpaceOnUse" x1="-95" y1="-150" x2="90" y2="-90"><stop offset="0" stop-color="#F2BDF3"/><stop offset=".5" stop-color="#DB89E3"/><stop offset="1" stop-color="#B965C8"/></linearGradient>
+<radialGradient id="gl" gradientUnits="userSpaceOnUse" cx="256" cy="262" r="90"><stop offset=".4" stop-color="#F6D6F6"/><stop offset="1" stop-color="#E6B3E6" stop-opacity="0"/></radialGradient>
+<radialGradient id="bs" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFC52E"/><stop offset="1" stop-color="#E08A08"/></radialGradient>
+<path id="p" d="M0,0C-30,-22 -64,-60 -79,-97C-106,-114 -104,-153 -73,-161C-55,-165 -44,-182 -20,-174C-4,-169 6,-157 24,-167C46,-180 57,-165 73,-162C102,-153 106,-119 79,-97C64,-60 30,-22 0,0Z"/>
+<path id="lv" d="M0,0C30,-10 75,-56 135,-55C190,-54 232,-24 255,0C232,24 190,54 135,55C75,56 30,10 0,0Z"/>
+</defs>
+<g id="leaves-back" fill="url(#lf)" stroke="#E4ECDD" stroke-width="7">
+<use href="#lv" transform="translate(256 262) rotate(232) scale(1.06)"/>
+<use href="#lv" transform="translate(256 262) rotate(-50) scale(1.06)"/>
+<use href="#lv" transform="translate(256 262) rotate(160) scale(.98 1.04)"/>
+<use href="#lv" transform="translate(256 262) rotate(42) scale(1.08)"/>
+</g>
+<g id="leaf-midribs" fill="#F2F5EC">
+<path transform="translate(256 262) rotate(232)" d="M60,-9Q160,-9 248,0Q160,9 60,9Z"/>
+<path transform="translate(256 262) rotate(-50)" d="M60,-9Q160,-9 248,0Q160,9 60,9Z"/>
+<path transform="translate(256 262) rotate(160)" d="M60,-9Q160,-9 232,0Q160,9 60,9Z"/>
+<path transform="translate(256 262) rotate(42)" d="M60,-9Q160,-9 254,0Q160,9 60,9Z"/>
+</g>
+<g id="petals-back" fill="url(#pt)">
+<g transform="translate(256 262) scale(.95)">
+<use href="#p"/>
+<g transform="rotate(144)"><use href="#p" transform="scale(1.07 1.03)" fill="#8E469F" opacity=".7"/><use href="#p"/></g>
+<g transform="rotate(216)"><use href="#p" transform="rotate(-4) scale(1.05 1.02)" fill="#8E469F" opacity=".7"/><use href="#p"/></g>
+</g>
+</g>
+<g id="petals-front" fill="url(#pt)">
+<g transform="translate(256 262) scale(.95)">
+<g transform="rotate(72)"><use href="#p" transform="scale(1.08 1.035)" fill="#8E469F" opacity=".7"/><use href="#p"/></g>
+<g transform="rotate(288)"><use href="#p" transform="scale(1.08 1.035)" fill="#8E469F" opacity=".7"/><use href="#p"/></g>
+</g>
+</g>
+<g id="petal-creases" fill="#A657B5" stroke="#A657B5" stroke-width="3" stroke-linejoin="round">
+<g transform="translate(256 262) scale(.95)">
+<path d="M-14,-60Q-44,-105 -38,-154Q-26,-107 -14,-60ZM5,-65Q20,-108 8,-150Q35,-108 5,-65ZM27,-58Q55,-88 62,-136Q68,-84 27,-58Z"/>
+<path transform="rotate(72)" d="M-16,-60Q-57,-90 -60,-140Q-38,-95 -16,-60ZM2,-68Q-8,-115 14,-155Q10,-108 2,-68ZM26,-60Q52,-92 53,-137Q69,-86 26,-60Z"/>
+<path transform="rotate(144)" d="M-18,-58Q-54,-90 -50,-142Q-34,-95 -18,-58ZM4,-66Q22,-105 6,-152Q38,-108 4,-66ZM28,-58Q58,-80 70,-124Q68,-74 28,-58Z"/>
+<path transform="rotate(216)" d="M-22,-56Q-60,-80 -68,-128Q-42,-86 -22,-56ZM-2,-68Q-26,-108 -12,-156Q-3,-110 -2,-68ZM20,-62Q50,-95 42,-148Q65,-95 20,-62Z"/>
+<path transform="rotate(288)" d="M-20,-60Q-60,-85 -64,-134Q-40,-90 -20,-60ZM0,-66Q-12,-112 12,-156Q7,-108 0,-66ZM22,-60Q55,-88 56,-140Q71,-82 22,-60Z"/>
+</g>
+</g>
+<g id="petal-base-glow"><circle cx="256" cy="262" r="90" fill="url(#gl)"/></g>
+<g id="stamens-outer">
+<g transform="translate(256 262) scale(.86) translate(-256 -262)">
+<path stroke="#D97F06" stroke-width="10" stroke-linecap="round" fill="none" d="M256,262V210M256,262L280,215M256,262L298,230M256,262L307,253M256,262L305,280M256,262L292,300M256,262L267,313M256,262L240,311M256,262L218,297M256,262L206,274M256,262L207,246M256,262L220,224M256,262L235,215"/>
+<circle cx="256" cy="262" r="43" fill="url(#bs)"/>
+<g fill="#F9AE14">
+<circle cx="256" cy="209" r="10"/><circle cx="281" cy="215" r="10"/><circle cx="298" cy="230" r="10"/><circle cx="308" cy="253" r="10"/><circle cx="305" cy="280" r="10"/><circle cx="292" cy="301" r="10"/><circle cx="267" cy="314" r="10"/><circle cx="240" cy="312" r="10"/><circle cx="218" cy="298" r="10"/><circle cx="205" cy="274" r="10"/><circle cx="206" cy="246" r="10"/><circle cx="219" cy="224" r="10"/><circle cx="234" cy="214" r="10"/>
+</g>
+</g>
+</g>
+<g id="stamens-inner">
+<g transform="translate(256 262) scale(.86) translate(-256 -262)">
+<g fill="#D97F06"><circle cx="270" cy="236" r="8"/><circle cx="286" cy="262" r="8"/><circle cx="274" cy="289" r="8"/><circle cx="244" cy="292" r="8"/><circle cx="226" cy="268" r="8"/></g>
+<g fill="#FFC934"><circle cx="246" cy="231" r="9"/><circle cx="229" cy="245" r="9"/><circle cx="280" cy="246" r="8"/><circle cx="283" cy="278" r="8"/><circle cx="260" cy="294" r="8"/><circle cx="232" cy="284" r="8"/></g>
+</g>
+</g>
+<g id="stigma"><circle cx="255" cy="261" r="14" fill="#FFE98C"/></g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FB53C"/><stop offset="1" stop-color="#46A030"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96D955"/><stop offset="1" stop-color="#69BC3B"/></linearGradient>
+<radialGradient id="red" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF7A68"/><stop offset=".55" stop-color="#F5333C"/><stop offset="1" stop-color="#D3202F"/></radialGradient>
+<radialGradient id="yel" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE266"/><stop offset=".55" stop-color="#F9B72E"/><stop offset="1" stop-color="#E58C1E"/></radialGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#FFFEF6"/><stop offset=".5" stop-color="#F6F3DF"/><stop offset="1" stop-color="#A3B284"/></linearGradient>
+<path id="leaf" d="M0,0C10,-8 22,-21 38,-30L37,-22Q50,-40 70,-45L68,-35Q84,-51 104,-52L101,-42Q118,-55 138,-52L134,-42Q152,-53 172,-46L167,-37Q184,-44 200,-33L194,-26Q210,-29 220,-17Q230,-7 248,0Q230,7 220,17Q210,29 194,26L200,33Q184,44 167,37L172,46Q152,53 134,42L138,52Q118,55 101,42L104,52Q84,51 68,35L70,45Q50,40 37,22L38,30C22,21 10,8 0,0Z"/>
+<path id="rib" d="M2,-11Q110,-12 228,0Q110,11 2,11Z" fill="#E4F6A4"/>
+<path id="urn" transform="scale(1.02,.92)" d="M-8,0C-23,6 -27,30 -14,45Q-10,49 -16,56Q-8,62 0,57Q8,62 16,56Q10,49 14,45C27,30 23,6 8,0Z"/>
+<g id="bumps">
+<circle cx="-14" cy="-38" r="6"/><circle cx="10" cy="-40" r="6"/><circle cx="-33" cy="-20" r="6.5"/><circle cx="-9" cy="-19" r="6.5"/><circle cx="17" cy="-20" r="6.5"/><circle cx="37" cy="-24" r="5.5"/>
+<circle cx="-42" cy="4" r="6"/><circle cx="-21" cy="1" r="6.5"/><circle cx="4" cy="2" r="6.5"/><circle cx="29" cy="0" r="6.5"/><circle cx="46" cy="6" r="5"/>
+<circle cx="-31" cy="24" r="6"/><circle cx="-8" cy="22" r="6.5"/><circle cx="17" cy="22" r="6.5"/><circle cx="37" cy="27" r="5"/><circle cx="-15" cy="42" r="5.5"/><circle cx="8" cy="42" r="5.5"/>
+</g>
+</defs>
+<g id="twig">
+<path d="M258,12Q262,70 244,120Q232,165 238,228" fill="none" stroke="#A95A45" stroke-width="18" stroke-linecap="round"/>
+<path d="M254,14Q257,68 240,120" fill="none" stroke="#D68C6A" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="leaves-back">
+<use href="#leaf" fill="url(#lb)" transform="translate(240,135) rotate(143) scale(.98,-.98)"/>
+<use href="#leaf" fill="url(#lb)" transform="translate(250,128) rotate(40) scale(1.05)"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#A95A45" stroke-width="11" stroke-linecap="round">
+<path d="M240,162C310,160 390,195 424,258"/>
+<path d="M415,244Q385,255 385,294M424,258Q422,285 424,314M420,250Q462,260 464,298M423,260Q398,300 390,360M424,258Q450,300 449,364"/>
+</g>
+<g id="flowers">
+<g transform="translate(385,289)"><use href="#urn" fill="url(#fl)"/><ellipse cy="51" rx="9" ry="4" fill="#7F8C58"/></g>
+<g transform="translate(464,292)"><use href="#urn" fill="url(#fl)"/><ellipse cy="51" rx="9" ry="4" fill="#7F8C58"/></g>
+<g transform="translate(424,310)"><use href="#urn" fill="url(#fl)"/><ellipse cy="51" rx="9" ry="4" fill="#7F8C58"/></g>
+<g transform="translate(390,357)"><use href="#urn" fill="url(#fl)"/><ellipse cy="51" rx="9" ry="4" fill="#7F8C58"/></g>
+<g transform="translate(448,361)"><use href="#urn" fill="url(#fl)"/><ellipse cy="51" rx="9" ry="4" fill="#7F8C58"/></g>
+</g>
+<g id="fruit-stalks" fill="none" stroke="#A95A45" stroke-width="13" stroke-linecap="round">
+<path d="M238,212Q178,208 160,270"/>
+<path d="M238,196Q290,198 297,250"/>
+<path d="M238,225Q224,290 229,372"/>
+</g>
+<g id="fruit-yellow" transform="matrix(.9 0 0 .9 22.9 42.6)">
+<circle cx="229" cy="426" r="59" fill="url(#yel)"/>
+<circle cx="229" cy="426" r="58" fill="none" stroke="#EA971F" stroke-width="13" stroke-linecap="round" stroke-dasharray="0.1 18.2"/>
+</g>
+<g id="fruit-red-left" transform="matrix(.9 0 0 .9 15.7 31.9)">
+<circle cx="157" cy="319" r="59" fill="url(#red)"/>
+<circle cx="157" cy="319" r="58" fill="none" stroke="#E02835" stroke-width="13" stroke-linecap="round" stroke-dasharray="0.1 18.2"/>
+</g>
+<g id="fruit-red-right" transform="matrix(.9 0 0 .9 29.3 30.3)">
+<circle cx="293" cy="303" r="59" fill="url(#red)"/>
+<circle cx="293" cy="303" r="58" fill="none" stroke="#E02835" stroke-width="13" stroke-linecap="round" stroke-dasharray="0.1 18.2"/>
+</g>
+<g id="fruit-bumps">
+<use href="#bumps" transform="translate(229,426) scale(.9)" fill="#FFE27A"/>
+<use href="#bumps" transform="translate(157,319) scale(.9)" fill="#FF9C8C"/>
+<use href="#bumps" transform="translate(293,303) scale(.9)" fill="#FF9C8C"/>
+</g>
+<g id="leaves-front">
+<use href="#leaf" fill="url(#lf)" transform="translate(249,86) rotate(167) scale(.93,-.93)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(255,72) rotate(5) scale(.97)"/>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(249,86) rotate(167) scale(.93)"/>
+<use href="#rib" transform="translate(255,72) rotate(5) scale(.97)"/>
+<path d="M234,129Q170,160 76,254Q178,188 248,148Z" fill="#D2EE8C"/>
+<path d="M258,122Q340,168 395,250Q310,194 243,143Z" fill="#D2EE8C"/>
+</g>
+</svg>

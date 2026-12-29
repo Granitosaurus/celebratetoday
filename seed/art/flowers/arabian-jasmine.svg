@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B4E66C"/><stop offset="0.5" stop-color="#86CC4C"/><stop offset="1" stop-color="#62B03E"/>
+  </linearGradient>
+  <linearGradient id="po" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-136">
+    <stop offset="0.2" stop-color="#C9C7DE"/><stop offset="0.55" stop-color="#EEEDF5"/><stop offset="0.85" stop-color="#FFFFFF"/>
+  </linearGradient>
+  <linearGradient id="pi" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-136">
+    <stop offset="0.1" stop-color="#D3D1E5"/><stop offset="0.6" stop-color="#FFFFFF"/>
+  </linearGradient>
+  <radialGradient id="bud" cx="0.35" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#FFFEF0"/><stop offset="0.6" stop-color="#F0EBC0"/><stop offset="1" stop-color="#D6CD8C"/>
+  </radialGradient>
+  <radialGradient id="ctr" cx="0.35" cy="0.35" r="0.7">
+    <stop offset="0" stop-color="#F6DC8C"/><stop offset="1" stop-color="#C99C3C"/>
+  </radialGradient>
+  <path id="leafshape" d="M0,0 C-50,-12 -104,-74 -102,-148 C-100,-220 -42,-246 -12,-268 Q-4,-276 0,-288 Q4,-276 12,-268 C42,-246 100,-220 102,-148 C104,-74 50,-12 0,0Z"/>
+  <path id="rib" d="M-12,-20 Q-8,-140 -3,-254 Q0,-262 3,-254 Q10,-140 12,-20 Z"/>
+  <path id="petal" d="M0,0 C-12,-18 -34,-54 -34,-92 C-34,-120 -15,-137 0,-137 C15,-137 34,-120 34,-92 C34,-54 12,-18 0,0Z"/>
+</defs>
+
+<g id="stem">
+  <path d="M222,262 C250,320 262,390 250,462" fill="none" stroke="#9DB552" stroke-width="20" stroke-linecap="round"/>
+</g>
+<g id="leaf-left">
+  <use href="#leafshape" fill="url(#leaf)" transform="translate(230,268) rotate(-50)"/>
+</g>
+<g id="leaf-right">
+  <use href="#leafshape" fill="url(#leaf)" transform="translate(226,266) rotate(110)"/>
+</g>
+<g id="leaf-bottom">
+  <use href="#leafshape" fill="url(#leaf)" transform="translate(232,270) rotate(220)"/>
+</g>
+<g id="leaf-veins" fill="#2C6A2E">
+  <use href="#rib" transform="translate(230,268) rotate(-50)"/>
+  <use href="#rib" transform="translate(226,266) rotate(110)"/>
+  <use href="#rib" transform="translate(232,270) rotate(220)"/>
+</g>
+<g id="bud-stalk">
+  <path d="M258,244 C320,210 350,185 384,143" fill="none" stroke="#9DB552" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="bud" transform="translate(382,144) rotate(38)">
+  <path d="M0,0 C-28,-1 -38,-24 -37,-48 C-35,-76 -16,-91 0,-99 C16,-91 35,-76 37,-48 C38,-24 28,-1 0,0Z" fill="url(#bud)"/>
+  <path d="M7,-92 C22,-70 24,-42 14,-16" fill="none" stroke="#D2C886" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="bud-calyx" transform="translate(382,144) rotate(38)" fill="#9DB552">
+  <path d="M-25,-15 C-12,-24 12,-24 25,-15 C20,3 9,11 0,12 C-9,11 -20,3 -25,-15Z"/>
+  <path d="M-23,-6 C-43,-18 -51,-42 -46,-66 Q-41,-72 -36,-66 C-37,-46 -31,-31 -13,-19Z"/>
+  <path d="M23,-6 C43,-18 51,-42 46,-66 Q41,-72 36,-66 C37,-46 31,-31 13,-19Z"/>
+  <path d="M-9,-13 C-14,-28 -13,-44 -7,-56 Q-1,-60 3,-54 C0,-40 4,-28 9,-15Z"/>
+</g>
+
+<g id="petals-outer" transform="translate(222,264)">
+  <g transform="rotate(8)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.03)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(53)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(98)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(143)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(188)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(233)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(278)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+  <g transform="rotate(323)"><use href="#petal" fill="#AFADCB" transform="rotate(4) scale(1.02)"/><use href="#petal" fill="url(#po)"/></g>
+</g>
+<g id="petals-inner" transform="translate(222,264)">
+  <g transform="rotate(30) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+  <g transform="rotate(90) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+  <g transform="rotate(150) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+  <g transform="rotate(210) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+  <g transform="rotate(270) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+  <g transform="rotate(330) scale(0.67)"><use href="#petal" fill="#A9A6C8" transform="rotate(6) scale(1.07)"/><use href="#petal" fill="url(#pi)"/></g>
+</g>
+<g id="petal-shading" transform="translate(222,264)">
+  <circle r="29" fill="#BDBAD6" opacity="0.7"/>
+</g>
+<g id="flower-centre" transform="translate(222,264)">
+  <circle r="17" fill="url(#ctr)"/>
+</g>
+</svg>

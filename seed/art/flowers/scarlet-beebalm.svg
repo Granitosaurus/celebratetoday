@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="f" d="M0,-9 C35,-17 76,-25 106,-16 C128,-11 147,-8 161,8 C143,6 127,3 111,4 C128,12 140,27 137,49 C123,37 112,19 90,13 C60,7 30,7 0,9 Z"/>
+<path id="h" d="M30,-9 C55,-15 82,-17 108,-9 C118,-7 128,-5 136,-2"/>
+<path id="leaf" d="M0,-8 L24,-13 Q30,-34 52,-38 L44,-42 Q55,-55 79,-57 L70,-59 Q85,-70 110,-67 L100,-61 Q118,-70 142,-62 L133,-56 Q150,-61 173,-52 L164,-47 Q183,-50 204,-39 L194,-35 Q213,-36 232,-25 L222,-21 Q240,-22 256,-13 L249,-10 Q268,-9 290,2 Q270,9 251,12 L259,15 Q242,25 225,25 L233,30 Q215,40 195,40 L204,46 Q185,56 164,53 L173,59 Q153,68 133,63 L142,69 Q118,76 100,66 L109,74 Q82,74 66,61 L73,70 Q48,62 39,45 L48,49 Q32,35 24,14 L0,8 Z"/>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="100" y2="40"><stop offset="0" stop-color="#FF3A49"/><stop offset="1" stop-color="#E0182D"/></linearGradient>
+<linearGradient id="back" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="150" y2="0"><stop offset="0" stop-color="#B00E26"/><stop offset="1" stop-color="#DC1A31"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#FFEFA8"/><stop offset=".55" stop-color="#DDBC5C"/><stop offset="1" stop-color="#A8843A"/></radialGradient>
+<linearGradient id="lf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE07C"/><stop offset="1" stop-color="#62B658"/></linearGradient>
+<linearGradient id="lf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86D06C"/><stop offset="1" stop-color="#52A34E"/></linearGradient>
+</defs>
+<g id="stem"><path d="M242,190 C246,280 238,400 243,490 Q256,500 271,490 C266,400 274,280 270,190 Z" fill="#8DB65A"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lf1)" transform="translate(250,368) rotate(151) scale(.94,-.94)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lf2)" transform="translate(262,368) rotate(29) scale(.94)"/></g>
+<g id="leaf-veins" fill="none" stroke="#D6F09A" stroke-linecap="round">
+<g transform="translate(250,368) rotate(151) scale(.94,-.94)"><path d="M0,0 Q130,-6 262,1" stroke-width="10"/><path d="M55,-2 Q80,-14 100,-40 M112,-3 Q138,-14 158,-35 M170,-2 Q188,-10 204,-24 M70,-1 Q95,13 112,43 M135,-2 Q155,12 172,35" stroke-width="6"/></g>
+<g transform="translate(262,368) rotate(29) scale(.94)"><path d="M0,0 Q130,-6 262,1" stroke-width="10"/><path d="M55,-2 Q80,-14 100,-40 M112,-3 Q138,-14 158,-35 M170,-2 Q188,-10 204,-24 M70,-1 Q95,13 112,43 M135,-2 Q155,12 172,35" stroke-width="6"/></g>
+</g>
+<g id="bracts" fill="#7E2A3C">
+<path d="M240,212 C216,250 208,292 206,344 C236,320 258,280 272,232 Z"/>
+<path d="M272,212 C296,250 306,290 310,340 C280,318 256,280 240,232 Z"/>
+<path d="M236,212 C232,260 242,306 258,348 C274,306 282,260 276,212 Z" fill="#A23D54"/>
+<path d="M256,230 Q254,280 257,318" fill="none" stroke="#D0707C" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="florets-back" fill="url(#back)">
+<use href="#f" transform="translate(256,150) rotate(207) translate(48,0) scale(.96,-.96)"/>
+<use href="#f" transform="translate(256,150) rotate(231) translate(42,0) scale(.82,-.9)"/>
+<use href="#f" transform="translate(256,150) rotate(253) translate(36,0) scale(.6,-.85)"/>
+<use href="#f" transform="translate(256,150) rotate(273) translate(38,0) scale(.57,.85)"/>
+<use href="#f" transform="translate(256,150) rotate(294) translate(36,0) scale(.66,.85)"/>
+<use href="#f" transform="translate(256,150) rotate(314) translate(44,0) scale(.82,.9)"/>
+<use href="#f" transform="translate(256,150) rotate(336) translate(48,0) scale(.98,.96)"/>
+</g>
+<g id="florets-side" fill="url(#red)">
+<use href="#f" transform="translate(256,156) rotate(187) translate(59,0) scale(1,-1)"/>
+<use href="#f" transform="translate(256,156) rotate(357) translate(58,0) scale(1.01,1)"/>
+<use href="#f" transform="translate(256,160) rotate(166) translate(52,0) scale(.99,-1)"/>
+<use href="#f" transform="translate(256,160) rotate(16) translate(57,0) scale(.93,.98)"/>
+<use href="#f" transform="translate(256,162) rotate(144) translate(52,0) scale(.98,-.97)"/>
+<use href="#f" transform="translate(256,162) rotate(37) translate(50,0) scale(1.03,.97)"/>
+</g>
+<g id="center-dome">
+<ellipse cx="256" cy="158" rx="75" ry="64" fill="#7E2A3C"/>
+<ellipse cx="256" cy="149" rx="73" ry="62" fill="url(#dome)"/>
+</g>
+<g id="dome-dots" fill="#705020">
+<circle cx="232" cy="108" r="7"/><circle cx="262" cy="103" r="7"/><circle cx="291" cy="114" r="7"/>
+<circle cx="212" cy="132" r="7"/><circle cx="245" cy="130" r="8"/><circle cx="278" cy="136" r="8"/><circle cx="307" cy="143" r="7"/>
+<circle cx="200" cy="161" r="7"/><circle cx="228" cy="156" r="8"/><circle cx="261" cy="160" r="8"/><circle cx="293" cy="168" r="8"/>
+<circle cx="214" cy="184" r="7"/><circle cx="245" cy="186" r="8"/><circle cx="276" cy="191" r="7"/>
+</g>
+<g id="florets-front" fill="url(#red)">
+<use href="#f" transform="translate(256,162) rotate(52) translate(52,0) scale(.92,.93)"/>
+<use href="#f" transform="translate(260,158) rotate(69) translate(56,0) scale(.64,.85)"/>
+<use href="#f" transform="translate(252,158) rotate(112) translate(56,0) scale(.66,-.85)"/>
+<use href="#f" transform="translate(256,162) rotate(128) translate(52,0) scale(.93,-.93)"/>
+</g>
+<g id="floret-highlights" fill="none" stroke="#FF7A80" stroke-width="7" stroke-linecap="round">
+<use href="#h" transform="translate(256,156) rotate(187) translate(59,0) scale(1,-1)"/>
+<use href="#h" transform="translate(256,160) rotate(166) translate(52,0) scale(.99,-1)"/>
+<use href="#h" transform="translate(256,156) rotate(357) translate(58,0) scale(1.01,1)"/>
+<use href="#h" transform="translate(256,162) rotate(144) translate(52,0) scale(.98,-.97)"/>
+<use href="#h" transform="translate(256,162) rotate(128) translate(52,0) scale(.93,-.93)"/>
+<use href="#h" transform="translate(256,162) rotate(52) translate(52,0) scale(.92,.93)"/>
+<use href="#h" transform="translate(256,150) rotate(231) translate(42,0) scale(.82,-.9)"/>
+</g>
+<g id="stamens" fill="none" stroke="#E0182D" stroke-width="6" stroke-linecap="round">
+<path d="M92,135 Q60,122 34,128 M424,139 Q452,128 478,136 M135,77 Q116,56 96,52 M380,77 Q398,55 420,51"/>
+</g>
+</svg>

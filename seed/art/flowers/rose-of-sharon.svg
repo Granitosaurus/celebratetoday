@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE452"/><stop offset=".5" stop-color="#FFD21F"/><stop offset="1" stop-color="#FCC10C"/></linearGradient>
+<radialGradient id="sh" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="155"><stop offset=".5" stop-color="#F2AE00"/><stop offset="1" stop-color="#F2AE00" stop-opacity="0"/></radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6E27C"/><stop offset="1" stop-color="#6CBC55"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8BD068"/><stop offset="1" stop-color="#56A648"/></linearGradient>
+<radialGradient id="br"><stop offset="0" stop-color="#F2AE00"/><stop offset=".7" stop-color="#F6B400" stop-opacity=".9"/><stop offset="1" stop-color="#F2AE00" stop-opacity="0"/></radialGradient>
+<radialGradient id="ov" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#CBDD62"/><stop offset=".5" stop-color="#8EAA30"/><stop offset="1" stop-color="#526E1C"/></radialGradient>
+<path id="petal" d="M-14,-8 C-32,-48 -62,-90 -61,-128 C-60,-161 -31,-179 0,-180 C38,-187 63,-160 59,-124 C55,-86 32,-46 14,-8 Z"/>
+<path id="shade" d="M-9,-20 C-26,-58 -34,-96 -26,-134 C-14,-102 -6,-82 0,-58 C6,-88 14,-108 28,-130 C32,-92 24,-55 9,-20 Z"/>
+<path id="leaf" d="M0,0 C24,-14 56,-42 108,-42 C164,-42 200,-18 214,0 C200,18 164,42 108,42 C56,42 24,14 0,0 Z"/>
+<path id="rib" d="M6,0 Q100,-7 190,0" fill="none" stroke="#F4FBD2" stroke-width="12" stroke-linecap="round"/>
+<g id="fa" fill="none" stroke="#FFE96B" stroke-width="5.5" stroke-linecap="round"><path d="M0,-24 Q9,-70 0,-112"/></g>
+<g id="fb" fill="none" stroke="#FFE96B" stroke-width="5.5" stroke-linecap="round"><path d="M0,-24 Q-8,-64 0,-100"/></g>
+<g id="fc" fill="none" stroke="#FFF19A" stroke-width="5" stroke-linecap="round"><path d="M0,-20 Q7,-46 0,-73"/></g>
+<g id="t5"><use href="#fa"/><use href="#fb" transform="rotate(12)"/><use href="#fa" transform="rotate(24)"/><use href="#fb" transform="rotate(36)"/><use href="#fa" transform="rotate(48)"/><use href="#fb" transform="rotate(60)"/></g>
+<g id="i4"><use href="#fc" transform="rotate(6)"/><use href="#fc" transform="rotate(24)"/><use href="#fc" transform="rotate(42)"/><use href="#fc" transform="rotate(60)"/></g>
+<g id="a6"><circle cy="-112" r="7.5"/><circle cy="-100" r="7.5" transform="rotate(12)"/><circle cy="-112" r="7.5" transform="rotate(24)"/><circle cy="-100" r="7.5" transform="rotate(36)"/><circle cy="-112" r="7.5" transform="rotate(48)"/><circle cy="-100" r="7.5" transform="rotate(60)"/></g>
+<g id="a4"><circle cy="-73" r="6.5" transform="rotate(6)"/><circle cy="-73" r="6.5" transform="rotate(24)"/><circle cy="-73" r="6.5" transform="rotate(42)"/><circle cy="-73" r="6.5" transform="rotate(60)"/></g>
+<g id="st"><path d="M0,-12 Q1,-32 8,-47" fill="none" stroke="#5F7A1C" stroke-width="11" stroke-linecap="round"/><path d="M0,-12 Q1,-32 8,-47" fill="none" stroke="#B4CA48" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<g id="stem">
+<path d="M248,205 C252,300 247,400 248,486 Q257,497 267,486 C263,400 269,300 264,205 Z" fill="#AD6A3C"/>
+<path d="M260,210 C264,300 259,400 262,491 L267,486 C263,400 269,300 264,210 Z" fill="#8A4E2C"/>
+</g>
+<g id="leaves-back">
+<use href="#leaf" transform="translate(253,350) rotate(182)" fill="url(#lf)"/>
+<use href="#leaf" transform="translate(260,350) rotate(-2)" fill="url(#lb)"/>
+</g>
+<g id="leaves-front">
+<use href="#leaf" transform="translate(253,431) rotate(166)" fill="url(#lb)"/>
+<use href="#leaf" transform="translate(261,431) rotate(14)" fill="url(#lf)"/>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(253,350) rotate(182)"/>
+<use href="#rib" transform="translate(260,350) rotate(-2)"/>
+<use href="#rib" transform="translate(253,431) rotate(166)"/>
+<use href="#rib" transform="translate(261,431) rotate(14)"/>
+</g>
+<g id="petals" transform="translate(256,204)">
+<g transform="rotate(144)"><use href="#petal" fill="#E89F00" transform="translate(4,1)"/><use href="#petal" fill="#FBBF0A"/></g>
+<g transform="rotate(216)"><use href="#petal" fill="#E89F00" transform="translate(4,1)"/><use href="#petal" fill="#FFC814"/></g>
+<g transform="rotate(72)"><use href="#petal" fill="#E89F00" transform="translate(4,1)"/><use href="#petal" fill="#FFD21F"/></g>
+<g transform="rotate(288)"><use href="#petal" fill="#E89F00" transform="translate(4,1)"/><use href="#petal" fill="#FFE044"/></g>
+<g><use href="#petal" fill="#E89F00" transform="translate(4,1)"/><use href="#petal" fill="url(#pg)"/></g>
+</g>
+<g id="petal-shading" transform="translate(256,204)" fill="url(#sh)">
+<use href="#shade"/><use href="#shade" transform="rotate(72)"/><use href="#shade" transform="rotate(144)"/><use href="#shade" transform="rotate(216)"/><use href="#shade" transform="rotate(288)"/>
+</g>
+<g id="stamen-filaments" transform="translate(256,204)">
+<circle r="108" fill="url(#br)"/>
+<use href="#t5" transform="rotate(3)"/><use href="#t5" transform="rotate(75)"/><use href="#t5" transform="rotate(147)"/><use href="#t5" transform="rotate(219)"/><use href="#t5" transform="rotate(291)"/>
+<use href="#i4"/><use href="#i4" transform="rotate(72)"/><use href="#i4" transform="rotate(144)"/><use href="#i4" transform="rotate(216)"/><use href="#i4" transform="rotate(288)"/>
+</g>
+<g id="anthers" transform="translate(256,204)" fill="#DC701C">
+<use href="#a6" transform="rotate(3)"/><use href="#a6" transform="rotate(75)"/><use href="#a6" transform="rotate(147)"/><use href="#a6" transform="rotate(219)"/><use href="#a6" transform="rotate(291)"/>
+<use href="#a4"/><use href="#a4" transform="rotate(72)"/><use href="#a4" transform="rotate(144)"/><use href="#a4" transform="rotate(216)"/><use href="#a4" transform="rotate(288)"/>
+</g>
+<g id="ovary" transform="translate(256,204)"><circle r="26" fill="url(#ov)"/></g>
+<g id="styles" transform="translate(256,204)">
+<use href="#st"/><use href="#st" transform="rotate(72)"/><use href="#st" transform="rotate(144)"/><use href="#st" transform="rotate(216)"/><use href="#st" transform="rotate(288)"/>
+</g>
+</svg>

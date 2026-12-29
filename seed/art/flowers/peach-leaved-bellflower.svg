@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6B9F8"/><stop offset=".5" stop-color="#A28FEE"/><stop offset="1" stop-color="#826CDA"/></linearGradient>
+<radialGradient id="in" gradientUnits="userSpaceOnUse" cx="0" cy="-114" r="86"><stop offset="0" stop-color="#6450BE"/><stop offset=".3" stop-color="#8068D6"/><stop offset=".62" stop-color="#B3A2F4"/><stop offset="1" stop-color="#D5CCFB"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#62A855"/><stop offset="1" stop-color="#438A45"/></linearGradient>
+<path id="outer" d="M-14,-14 C-40,-20 -50,-48 -54,-80 Q-64,-118 -100,-145 Q-62,-154 -31,-148 Q-20,-174 0,-190 Q20,-174 31,-148 Q62,-154 100,-145 Q64,-118 54,-80 C50,-48 40,-20 14,-14 Q0,-8 -14,-14Z"/>
+<path id="mouth" d="M0,-190 Q20,-174 31,-148 Q62,-154 100,-145 Q82,-117 54,-106 Q70,-84 68,-52 Q32,-64 0,-91 Q-32,-64 -68,-52 Q-70,-84 -54,-106 Q-82,-117 -100,-145 Q-62,-154 -31,-148 Q-20,-174 0,-190Z"/>
+<g id="veins" fill="none" stroke="#7A64D2" stroke-width="7" stroke-linecap="round"><path d="M22,-126 L76,-140M18,-100 L53,-70M-18,-100 L-53,-70M-22,-126 L-76,-140"/></g>
+<path id="shine" d="M-44,-92 Q-43,-54 -20,-27" fill="none" stroke="#D5CCFB" stroke-width="11" stroke-linecap="round"/>
+<g id="style" fill="none" stroke="#FAF6E0" stroke-linecap="round"><path d="M0,-103 L0,-146" stroke-width="15"/><path d="M0,-144 C-4,-163 -23,-168 -29,-154M0,-144 C-1,-160 4,-172 16,-170M0,-144 C10,-151 26,-151 27,-136" stroke-width="11"/></g>
+<path id="calyx" d="M-18,-22 Q-32,-34 -55,-40 Q-40,-21 -22,-10 Q-36,-10 -49,0 Q-28,4 -15,2 Q-17,14 -27,27 Q-6,19 3,8 Q27,9 49,0 Q36,-10 22,-10 Q40,-21 55,-40 Q32,-34 18,-22Z"/>
+</defs>
+<g id="stem"><path d="M256,496 C248,400 260,300 248,210 C240,150 233,110 232,80" fill="none" stroke="#86B454" stroke-width="14" stroke-linecap="round"/></g>
+<g id="leaves" fill="url(#leaf)">
+<path d="M253,426 C203,374 138,339 50,334 C103,366 173,416 254,450Z"/>
+<path d="M253,447 C298,399 370,379 476,391 C398,407 328,441 256,471Z"/>
+<path d="M254,473 C198,441 133,436 58,464 C128,463 193,476 255,496Z"/>
+</g>
+<g id="leaf-highlights" fill="none" stroke="#A4D488" stroke-width="7" stroke-linecap="round">
+<path d="M235,427 Q173,376 98,351"/><path d="M276,444 Q338,401 432,395"/><path d="M232,475 Q163,451 96,456"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#86B454" stroke-width="13" stroke-linecap="round">
+<path d="M248,212 Q253,182 285,174"/><path d="M253,300 Q243,272 213,263"/><path d="M253,385 Q258,358 292,348"/>
+</g>
+<g id="bud">
+<path d="M231,88 C207,70 213,44 235,16 C255,44 257,70 231,88Z" fill="#A28FEE"/>
+<path d="M226,66 Q223,49 233,33" fill="none" stroke="#D5CCFB" stroke-width="8" stroke-linecap="round"/>
+<path d="M232,97 C216,90 210,73 210,55 Q221,69 227,71 L232,54 L238,71 Q248,67 255,54 C255,75 248,91 232,97Z" fill="#86B454"/>
+</g>
+<g id="calyxes" fill="#86B454">
+<use href="#calyx" transform="translate(285,174) rotate(52)"/>
+<use href="#calyx" transform="translate(213,263) rotate(-56)"/>
+<use href="#calyx" transform="translate(292,348) rotate(66)"/>
+</g>
+<g id="bells-outer" fill="url(#cup)">
+<use href="#outer" transform="translate(285,174) rotate(52)"/>
+<use href="#outer" transform="translate(213,263) rotate(-56)"/>
+<use href="#outer" transform="translate(292,348) rotate(66)"/>
+</g>
+<g id="bells-inner" fill="url(#in)">
+<use href="#mouth" transform="translate(285,174) rotate(52)"/>
+<use href="#mouth" transform="translate(213,263) rotate(-56)"/>
+<use href="#mouth" transform="translate(292,348) rotate(66)"/>
+</g>
+<g id="petal-veins">
+<use href="#veins" transform="translate(285,174) rotate(52)"/>
+<use href="#veins" transform="translate(213,263) rotate(-56)"/>
+<use href="#veins" transform="translate(292,348) rotate(66)"/>
+</g>
+<g id="petal-highlights">
+<use href="#shine" transform="translate(285,174) rotate(52)"/>
+<use href="#shine" transform="translate(213,263) rotate(-56)"/>
+<use href="#shine" transform="translate(292,348) rotate(66)"/>
+</g>
+<g id="styles">
+<use href="#style" transform="translate(285,174) rotate(52)"/>
+<use href="#style" transform="translate(213,263) rotate(-56)"/>
+<use href="#style" transform="translate(292,348) rotate(66)"/>
+</g>
+</svg>

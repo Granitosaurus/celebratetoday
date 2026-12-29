@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E66C"/><stop offset="1" stop-color="#7EC446"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EA83C"/><stop offset="1" stop-color="#438A2E"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FDFDF5"/><stop offset=".55" stop-color="#F8F8EC"/><stop offset="1" stop-color="#D5DFBE"/></linearGradient>
+<path id="leaf" d="M0 0C22 -17 45 -40 90 -39C130 -38 155 -18 182 0C155 18 130 38 90 39C45 40 22 17 0 0Z"/>
+<g id="veins" fill="none" stroke-linecap="round"><path d="M8 0L160 0" stroke-width="8"/><path d="M26 -8C60 -29 118 -29 154 -7M26 8C60 29 118 29 154 7" stroke-width="7"/></g>
+<path id="bell" d="M-6 0C-12 1 -14 7 -14 16L-14 50Q0 58 14 50L14 16C14 7 12 1 6 0Z"/>
+<path id="shade" d="M5 6C11 10 14 14 14 22L14 50Q10 53 5 54C8 38 9 20 5 6Z"/>
+<path id="tip" d="M-14 45Q0 53 14 45L17 66L7 60L0 69L-7 60L-17 66Z"/>
+</defs>
+<g id="leaves-back">
+<g transform="translate(70 385) rotate(-106)"><use xlink:href="#leaf" transform="scale(.93)" fill="url(#lb)"/><use xlink:href="#veins" transform="scale(.93)" stroke="#8DBE58"/></g>
+<g transform="translate(150 265) rotate(-79)"><use xlink:href="#leaf" transform="scale(1.03)" fill="url(#lb)"/><use xlink:href="#veins" transform="scale(1.03)" stroke="#8DBE58"/></g>
+<g transform="translate(284 208) rotate(-54)"><use xlink:href="#leaf" transform="scale(.94)" fill="url(#lb)"/><use xlink:href="#veins" transform="scale(.94)" stroke="#8DBE58"/></g>
+</g>
+<g id="stem" fill="none" stroke="#86A84A" stroke-linecap="round"><path d="M50 480C70 260 230 150 440 217" stroke-width="15"/><path d="M50 480Q56 420 70 385" stroke-width="18"/></g>
+<g id="flower-stalks" fill="none" stroke="#86A84A" stroke-width="11" stroke-linecap="round">
+<path d="M125 288Q149 288 150 318M188 240Q211 243 212 272M260 213Q282 218 283 247M340 204Q361 211 361 239M430 214Q449 222 448 248"/>
+</g>
+<g id="bells" fill="url(#bl)" stroke="#9DB674" stroke-width="5">
+<use xlink:href="#bell" x="150" y="313"/><use xlink:href="#bell" x="212" y="267"/><use xlink:href="#bell" x="283" y="242"/><use xlink:href="#bell" x="361" y="234"/><use xlink:href="#bell" x="448" y="243"/>
+</g>
+<g id="bell-shading" fill="#BCCB9C">
+<use xlink:href="#shade" x="150" y="313"/><use xlink:href="#shade" x="212" y="267"/><use xlink:href="#shade" x="283" y="242"/><use xlink:href="#shade" x="361" y="234"/><use xlink:href="#shade" x="448" y="243"/>
+</g>
+<g id="bell-tips" fill="#5A9A30">
+<use xlink:href="#tip" x="150" y="313"/><use xlink:href="#tip" x="212" y="267"/><use xlink:href="#tip" x="283" y="242"/><use xlink:href="#tip" x="361" y="234"/><use xlink:href="#tip" x="448" y="243"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<g transform="translate(101 322) rotate(-90)"><use xlink:href="#leaf"/></g>
+<g transform="translate(208 230) rotate(-66)"><use xlink:href="#leaf"/></g>
+<g transform="translate(387 208) rotate(-37)"><use xlink:href="#leaf" transform="scale(.74)"/></g>
+</g>
+<g id="leaf-veins" stroke="#E2F6AE">
+<g transform="translate(101 322) rotate(-90)"><use xlink:href="#veins"/></g>
+<g transform="translate(208 230) rotate(-66)"><use xlink:href="#veins"/></g>
+<g transform="translate(387 208) rotate(-37)"><use xlink:href="#veins" transform="scale(.74)"/></g>
+</g>
+</svg>

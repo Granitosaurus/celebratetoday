@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC6DB8"/><stop offset="1" stop-color="#B0408C"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6A6DC"/><stop offset="1" stop-color="#DF76C0"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6D3E8"/><stop offset="1" stop-color="#D98FC0"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C0CC66"/><stop offset="1" stop-color="#87933F"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" y1="-34" x2="60" y2="34"><stop offset="0" stop-color="#BCE47E"/><stop offset="1" stop-color="#89C05C"/></linearGradient>
+<path id="leaf" stroke-width="7" stroke-linejoin="round" d="M0,-5 L22,-7 24,-27 34,-18 45,-31 50,-7 62,-7 66,-31 77,-20 91,-32 94,-7 106,-7 112,-28 121,-17 135,-24 138,-6 150,-12 176,0 150,12 138,6 135,24 121,17 112,28 106,7 94,7 91,32 77,20 66,31 62,7 50,7 45,31 34,18 24,27 22,7 0,5Z"/>
+<path id="rib" d="M0,0H142" fill="none" stroke="#E2F4B0" stroke-width="6" stroke-linecap="round"/>
+<path id="cal" d="M-37,-8 Q-24,6 -12,-4 Q0,8 12,-4 Q24,6 37,-8 C58,14 56,58 22,82 Q3,90 -16,82 C-52,60 -58,14 -37,-8Z"/>
+<g id="ribs" fill="none" stroke="#9C4652" stroke-width="12" stroke-linecap="round"><path d="M-27,12 C-38,32 -32,56 -14,73"/><path d="M1,14 V72"/><path d="M28,12 C39,32 33,56 16,73"/></g>
+<path id="tube" d="M-24,26 C-28,-10 -36,-50 -30,-88 L22,-92 C38,-68 29,-25 24,26Z"/>
+<g id="lip" transform="translate(0,10)"><path fill="url(#l)" d="M0,-90 C16,-122 67,-138 76,-108 C80,-95 70,-88 57,-84 C78,-94 103,-80 97,-60 C91,-41 70,-48 54,-59 C69,-44 67,-18 47,-18 C27,-19 24,-47 -2,-64Z"/><path fill="none" stroke="#C65AA4" stroke-width="7" stroke-linecap="round" d="M14,-82 L49,-83 M14,-77 L45,-63"/></g>
+<path id="hood" fill="url(#h)" d="M-31,-68 C-39,-118 -30,-166 6,-169 C29,-171 46,-158 48,-137 Q49,-123 37,-123 C26,-125 18,-123 15,-110 C13,-98 15,-84 14,-70 Q-10,-58 -31,-68Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#A77A58" stroke-linecap="round">
+<path stroke-width="24" d="M256,482 C252,430 258,370 256,310"/>
+<path stroke-width="18" d="M255,455 C240,410 200,390 170,370 M257,455 C272,410 312,390 342,370"/>
+</g>
+<g id="leaves-back" fill="#8CC25E" stroke="#8CC25E">
+<g transform="translate(248,432) rotate(196)"><use href="#leaf"/><use href="#rib"/></g>
+<g transform="translate(264,432) rotate(-16)"><use href="#leaf"/><use href="#rib"/></g>
+</g>
+<g id="calyx-left" transform="translate(142,300) rotate(-24)"><use href="#cal" fill="url(#c)"/></g>
+<g id="calyx-right" transform="translate(370,300) rotate(24)"><use href="#cal" fill="url(#c)"/></g>
+<g id="calyx-center" transform="translate(252,238) scale(1.08)"><use href="#cal" fill="url(#c)"/></g>
+<g id="tube-left" transform="translate(142,300) rotate(-24) scale(-1,1)"><use href="#tube" fill="url(#t)"/></g>
+<g id="tube-right" transform="translate(370,300) rotate(24)"><use href="#tube" fill="url(#t)"/></g>
+<g id="tube-center" transform="translate(252,238) scale(1.08)"><use href="#tube" fill="url(#t)"/></g>
+<g id="lower-lips">
+<use href="#lip" transform="translate(142,300) rotate(-24) scale(-1,1)"/>
+<use href="#lip" transform="translate(370,300) rotate(24)"/>
+<use href="#lip" transform="translate(252,238) scale(1.08)"/>
+</g>
+<g id="hoods">
+<use href="#hood" transform="translate(142,300) rotate(-24) scale(-1,1)"/>
+<use href="#hood" transform="translate(370,300) rotate(24)"/>
+<use href="#hood" transform="translate(252,238) scale(1.08)"/>
+</g>
+<g id="calyx-ribs">
+<use href="#ribs" transform="translate(142,300) rotate(-24)"/>
+<use href="#ribs" transform="translate(370,300) rotate(24)"/>
+<use href="#ribs" transform="translate(252,238) scale(1.08)"/>
+</g>
+<g id="leaves-front" fill="url(#g)" stroke="#9CCF6A">
+<g transform="translate(250,468) rotate(174)"><use href="#leaf"/><use href="#rib"/></g>
+<g transform="translate(262,468) rotate(6)"><use href="#leaf"/><use href="#rib"/></g>
+</g>
+</svg>

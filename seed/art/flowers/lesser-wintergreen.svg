@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fdebea"/><stop offset=".5" stop-color="#F8CFD2"/><stop offset=".8" stop-color="#E9A3A8"/><stop offset="1" stop-color="#cc6674"/></radialGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72bd50"/><stop offset="1" stop-color="#458f36"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8e86a"/><stop offset="1" stop-color="#5fb541"/></linearGradient>
+<path id="blade" d="M0,0 C4,-40 40,-54 72,-52 C105,-50 122,-27 122,0 C122,27 105,50 72,52 C40,54 4,40 0,0Z"/>
+<path id="vein" d="M4,0 Q55,-4 101,0 M32,-2 Q48,-25 72,-33 M32,-2 Q48,23 72,31 M62,-2 Q77,-16 94,-20 M62,-2 Q77,14 94,18" fill="none" stroke="#e4f6bc" stroke-width="8" stroke-linecap="round"/>
+<path id="globe" d="M0,-27 C17,-27 28,-15 28,1 C28,17 18,27 9,27 Q5,23 0,27 Q-5,23 -9,27 C-18,27 -28,17 -28,1 C-28,-15 -17,-27 0,-27Z" fill="url(#gl)"/>
+<g id="marks"><path d="M9,-17 Q19,-2 11,21 M-12,-16 Q-20,0 -11,20" fill="none" stroke="#E9A3A8" stroke-width="4" stroke-linecap="round"/><ellipse cx="0" cy="25" rx="12" ry="6.5" fill="#B9485A"/><ellipse cx="-11" cy="-6" rx="7" ry="9" fill="#fff0ee" opacity=".8"/></g>
+<path id="cap" d="M0,-33 C10,-33 17,-26 19,-14 Q11,-18 8,-20 Q5,-14 0,-10 Q-5,-14 -8,-20 Q-11,-18 -19,-14 C-17,-26 -10,-33 0,-33Z" fill="#B9485A"/>
+</defs>
+<g id="leaves-back">
+<path d="M256,436 L213,403 M256,436 L299,403" stroke="#3f8c34" stroke-width="15" stroke-linecap="round"/>
+<use href="#blade" fill="url(#lb)" transform="translate(256,436) rotate(218) translate(42,0)"/>
+<use href="#blade" fill="url(#lb)" transform="translate(256,436) rotate(-38) translate(42,0)"/>
+</g>
+<g id="stalk"><path d="M249,440 C253,330 249,230 252,130 C253,85 251,55 253,30 Q256,23 260,30 C262,70 263,110 264,150 C262,260 268,340 265,440 Q257,450 249,440Z" fill="#A34A3C"/></g>
+<g id="stalklets" fill="none" stroke="#A34A3C" stroke-width="10" stroke-linecap="round">
+<path d="M257,54 Q283,28 283,52"/><path d="M256,54 Q229,28 229,52"/>
+<path d="M256,88 Q317,76 317,100"/><path d="M256,88 Q195,76 195,100"/>
+<path d="M256,136 Q294,123 294,148"/><path d="M256,136 Q220,123 220,148"/>
+<path d="M256,126 Q257,130 257,154"/>
+</g>
+<g id="globes-back">
+<use href="#globe" transform="translate(283,75) scale(.9)"/>
+<use href="#globe" transform="translate(229,75) scale(.9)"/>
+<use href="#globe" transform="translate(317,123) scale(.9)"/>
+<use href="#globe" transform="translate(294,171) scale(.9)"/>
+</g>
+<g id="globes-front">
+<use href="#globe" transform="translate(195,123) scale(.9)"/>
+<use href="#globe" transform="translate(220,171) scale(.9)"/>
+<use href="#globe" transform="translate(257,177) scale(.92)"/>
+</g>
+<g id="globe-shading">
+<use href="#marks" transform="translate(283,75) scale(.9)"/>
+<use href="#marks" transform="translate(229,75) scale(.9)"/>
+<use href="#marks" transform="translate(317,123) scale(.9)"/>
+<use href="#marks" transform="translate(294,171) scale(.9)"/>
+<use href="#marks" transform="translate(195,123) scale(.9)"/>
+<use href="#marks" transform="translate(220,171) scale(.9)"/>
+<use href="#marks" transform="translate(257,177) scale(.92)"/>
+</g>
+<g id="sepals">
+<use href="#cap" transform="translate(283,75) scale(.9)"/>
+<use href="#cap" transform="translate(229,75) scale(.9)"/>
+<use href="#cap" transform="translate(317,123) scale(.9)"/>
+<use href="#cap" transform="translate(294,171) scale(.9)"/>
+<use href="#cap" transform="translate(195,123) scale(.9)"/>
+<use href="#cap" transform="translate(220,171) scale(.9)"/>
+<use href="#cap" transform="translate(257,177) scale(.92)"/>
+</g>
+<g id="top-buds">
+<path d="M256,46 L237,32 M257,38 L277,29" fill="none" stroke="#A34A3C" stroke-width="10" stroke-linecap="round"/>
+<g fill="#B9485A"><ellipse cx="256" cy="23" rx="11" ry="13"/><ellipse cx="230" cy="30" rx="12" ry="13"/><ellipse cx="282" cy="28" rx="11" ry="12"/></g>
+<g fill="#E9A3A8"><circle cx="252" cy="18" r="4.5"/><circle cx="226" cy="25" r="4.5"/><circle cx="278" cy="23" r="4.5"/></g>
+</g>
+<g id="leaves-front">
+<path d="M256,436 L207,444 M256,436 L305,444" stroke="#4a9a3a" stroke-width="15" stroke-linecap="round"/>
+<use href="#blade" fill="url(#lf)" transform="translate(256,436) rotate(171) translate(44,0)"/>
+<use href="#blade" fill="url(#lf)" transform="translate(256,436) rotate(9) translate(44,0)"/>
+</g>
+<g id="leaf-veins">
+<use href="#vein" transform="translate(256,436) rotate(218) translate(42,0)"/>
+<use href="#vein" transform="translate(256,436) rotate(-38) translate(42,0)"/>
+<use href="#vein" transform="translate(256,436) rotate(171) translate(44,0)"/>
+<use href="#vein" transform="translate(256,436) rotate(9) translate(44,0)"/>
+</g>
+</svg>

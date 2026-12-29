@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="p" d="M-13,-22 C-22,-56 -55,-84 -55,-122 C-55,-143 -47,-157 -33,-159 Q-25,-160 -19,-147 Q-11,-168 1,-167 Q13,-167 19,-148 Q25,-161 34,-159 C47,-156 55,-142 55,-122 C55,-84 22,-56 13,-22 Z"/>
+  <path id="c" d="M-5,-34 Q-28,-84 -24,-134 Q-12,-86 3,-37 Z M5,-34 Q28,-84 25,-133 Q12,-86 -3,-37 Z"/>
+  <path id="h" d="M0,-66 C-14,-96 -14,-132 0,-150 C14,-132 14,-96 0,-66 Z"/>
+  <radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="168">
+    <stop offset="0.2" stop-color="#6E1A2E"/><stop offset="0.6" stop-color="#872038"/><stop offset="1" stop-color="#962842"/>
+  </radialGradient>
+  <radialGradient id="pf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="168">
+    <stop offset="0.2" stop-color="#A32C3A"/><stop offset="0.6" stop-color="#B33542"/><stop offset="1" stop-color="#B83C46"/>
+  </radialGradient>
+  <radialGradient id="d" cx="0.38" cy="0.32" r="0.75">
+    <stop offset="0" stop-color="#5A1C27"/><stop offset="0.55" stop-color="#2E0B12"/><stop offset="1" stop-color="#1E060B"/>
+  </radialGradient>
+  <radialGradient id="b" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#DC748A"/><stop offset="0.5" stop-color="#A32B45"/><stop offset="1" stop-color="#6E1228"/>
+  </radialGradient>
+  <linearGradient id="l" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B4DA7C"/><stop offset="1" stop-color="#76A84C"/>
+  </linearGradient>
+</defs>
+<g id="stem">
+  <path d="M256,200 C244,300 232,380 270,492" fill="none" stroke="#AD6E4C" stroke-width="17" stroke-linecap="round"/>
+</g>
+<g id="bud-stem">
+  <path d="M251,437 C310,438 388,440 404,392" fill="none" stroke="#AD6E4C" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="leaves" fill="url(#l)">
+  <path d="M250,450 C225,449 196,442 173,421" fill="none" stroke="#86B455" stroke-width="12" stroke-linecap="round"/>
+  <path d="M184,431 C154,437 132,421 125,394 C155,391 179,404 184,431 Z"/>
+  <path d="M199,434 C193,405 204,383 228,372 C238,401 226,425 199,434 Z"/>
+  <path d="M215,442 C204,469 180,479 153,472 C164,446 188,435 215,442 Z"/>
+</g>
+<g id="bud">
+  <circle cx="408" cy="368" r="32" fill="url(#b)"/>
+  <path d="M376,366 Q389,377 394,366 Q401,383 409,376 Q419,387 424,370 Q431,377 440,366 C444,391 427,406 407,406 C387,406 373,390 376,366 Z" fill="url(#l)"/>
+</g>
+<g id="petals-back" transform="translate(256,192) rotate(10)" fill="url(#pb)">
+  <use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(135)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(315)"/>
+</g>
+<g id="petals-front" transform="translate(256,192) rotate(10)" fill="url(#pf)">
+  <use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/>
+</g>
+<g id="petal-creases" transform="translate(256,192) rotate(10)" fill="#560E20">
+  <use href="#c"/><use href="#c" transform="rotate(45)"/><use href="#c" transform="rotate(90)"/><use href="#c" transform="rotate(135)"/><use href="#c" transform="rotate(180)"/><use href="#c" transform="rotate(225)"/><use href="#c" transform="rotate(270)"/><use href="#c" transform="rotate(315)"/>
+</g>
+<g id="petal-highlights" transform="translate(256,192) rotate(10)" fill="#D4605C">
+  <use href="#h"/><use href="#h" transform="rotate(45)" opacity="0.5"/><use href="#h" transform="rotate(90)" opacity="0.7"/><use href="#h" transform="rotate(135)" opacity="0.3"/><use href="#h" transform="rotate(180)" opacity="0.55"/><use href="#h" transform="rotate(225)" opacity="0.5"/><use href="#h" transform="rotate(270)"/><use href="#h" transform="rotate(315)" opacity="0.8"/>
+</g>
+<g id="disc">
+  <circle cx="256" cy="192" r="42" fill="url(#d)"/>
+</g>
+<g id="anther-tips" fill="#EDBA52">
+  <circle cx="256" cy="165" r="7.5"/><circle cx="275" cy="173" r="7.5"/><circle cx="283" cy="192" r="7.5"/><circle cx="275" cy="211" r="7.5"/><circle cx="256" cy="219" r="7.5"/><circle cx="237" cy="211" r="7.5"/><circle cx="229" cy="192" r="7.5"/><circle cx="237" cy="173" r="7.5"/>
+</g>
+</svg>

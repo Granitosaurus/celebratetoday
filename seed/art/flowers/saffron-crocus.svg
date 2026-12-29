@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="p" d="M0,0C-22,-30 -53,-82 -53,-134C-53,-178 -20,-198 0,-218C20,-198 53,-178 53,-134C53,-82 22,-30 0,0Z"/>
+<path id="v" d="M-7,-20L-3,-100L0,-188L3,-100L7,-20ZM-8,-28Q-30,-75 -31,-158Q-19,-80 4,-36ZM8,-28Q30,-75 31,-158Q19,-80 -4,-36Z"/>
+<linearGradient id="o" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#A57DDD"/><stop offset=".5" stop-color="#C09BF2"/><stop offset="1" stop-color="#CFB4F6"/></linearGradient>
+<linearGradient id="i" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#BA96EC"/><stop offset=".55" stop-color="#DBC6FA"/><stop offset="1" stop-color="#EBDFFC"/></linearGradient>
+<radialGradient id="t" cx="256" cy="228" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#55298E"/><stop offset=".55" stop-color="#6B3FA0"/><stop offset="1" stop-color="#6B3FA0" stop-opacity="0"/></radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EEF2D8"/><stop offset=".55" stop-color="#DDE3C0"/><stop offset="1" stop-color="#A3B276"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC256"/><stop offset="1" stop-color="#478C35"/></linearGradient>
+</defs>
+<g id="leaves-back" fill="url(#l)">
+<path d="M243,492C225,370 150,240 24,188C132,252 205,370 224,492Z"/>
+<path d="M268,492C285,370 362,240 488,190C380,257 307,370 287,492Z"/>
+</g>
+<g id="stalk"><path d="M232,300L280,300C276,370 275,430 279,480Q278,494 256,494Q234,494 233,480C237,430 236,370 232,300Z" fill="url(#s)"/></g>
+<g id="petals-outer" fill="url(#o)">
+<use xlink:href="#p" transform="translate(256,228) scale(1,.95)"/>
+<use xlink:href="#p" transform="translate(256,228) rotate(114) scale(1.02,1.09)"/>
+<use xlink:href="#p" transform="translate(256,228) rotate(-114) scale(1.02,1.09)"/>
+</g>
+<g id="petals-inner">
+<g fill="#8558BC">
+<use xlink:href="#p" transform="translate(256,228) rotate(66) scale(1.06,1.14)"/>
+<use xlink:href="#p" transform="translate(256,228) rotate(-66) scale(1.06,1.14)"/>
+<use xlink:href="#p" transform="translate(256,232) rotate(180) scale(1.07,.78)"/>
+</g>
+<g fill="url(#i)">
+<use xlink:href="#p" transform="translate(256,228) rotate(66) scale(.97,1.12)"/>
+<use xlink:href="#p" transform="translate(256,228) rotate(-66) scale(.97,1.12)"/>
+<use xlink:href="#p" transform="translate(256,232) rotate(180) scale(.98,.75)"/>
+</g>
+</g>
+<g id="petal-veins" fill="#6B3FA0">
+<use xlink:href="#v" transform="translate(256,228) scale(1,.95)"/>
+<use xlink:href="#v" transform="translate(256,228) rotate(114) scale(1,1.09)"/>
+<use xlink:href="#v" transform="translate(256,228) rotate(-114) scale(1,1.09)"/>
+<use xlink:href="#v" transform="translate(256,228) rotate(66) scale(1,1.12)"/>
+<use xlink:href="#v" transform="translate(256,228) rotate(-66) scale(1,1.12)"/>
+<use xlink:href="#v" transform="translate(256,232) rotate(180) scale(1,.75)"/>
+</g>
+<g id="throat"><ellipse cx="256" cy="228" rx="60" ry="53" fill="url(#t)"/></g>
+<g id="stamens">
+<g fill="none" stroke="#F5B216" stroke-width="15" stroke-linecap="round">
+<path d="M250,232Q232,205 220,180"/><path d="M256,230Q256,200 260,166"/><path d="M263,232Q283,208 297,186"/>
+</g>
+<g fill="#FFC928">
+<ellipse cx="218" cy="173" rx="13" ry="22" transform="rotate(-30 218 173)"/>
+<ellipse cx="261" cy="160" rx="13" ry="22" transform="rotate(8 261 160)"/>
+<ellipse cx="300" cy="180" rx="13" ry="22" transform="rotate(40 300 180)"/>
+</g>
+</g>
+<g id="stigmas" fill="#E3260F">
+<g fill="none" stroke="#E3260F" stroke-width="13" stroke-linecap="round">
+<path d="M254,230C204,210 156,232 108,297"/>
+<path d="M255,232C255,286 233,318 226,378"/>
+<path d="M258,230C314,214 366,246 406,308"/>
+</g>
+<path d="M112,285L86,309Q91,327 113,321L124,298Z"/>
+<path d="M220,361L209,394Q225,409 245,394L235,364Z"/>
+<path d="M401,295L393,322Q413,338 430,320L414,297Z"/>
+<circle cx="256" cy="230" r="11"/>
+</g>
+<g id="leaves-front" fill="url(#l)">
+<path d="M246,494C225,440 170,385 62,376C155,405 202,452 225,494Z"/>
+<path d="M266,494C287,440 342,385 450,374C357,405 310,452 287,494Z"/>
+</g>
+</svg>

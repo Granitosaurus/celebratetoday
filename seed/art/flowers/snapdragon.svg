@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB5DF"/><stop offset="1" stop-color="#F267B7"/></linearGradient>
+<linearGradient id="lo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F457B0"/><stop offset="1" stop-color="#D52E91"/></linearGradient>
+<linearGradient id="tu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C02D89"/><stop offset="1" stop-color="#8E1865"/></linearGradient>
+<radialGradient id="pa" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFF3A0"/><stop offset="1" stop-color="#FFCB22"/></radialGradient>
+<radialGradient id="bu" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#E4EC9C"/><stop offset="1" stop-color="#9FAD49"/></radialGradient>
+<linearGradient id="le" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4DA6E"/><stop offset="1" stop-color="#57A044"/></linearGradient>
+<!-- profile bloom, mouth facing left -->
+<path id="T" d="M-6,-18 C22,-26 52,-10 62,18 C70,44 50,58 32,46 C20,36 4,28 -10,16 Z"/>
+<path id="U" d="M16,2 C4,-10 -14,-6 -30,-7 C-46,-7 -58,-22 -47,-31 C-41,-36 -33,-33 -30,-29 C-34,-50 -10,-62 10,-52 C32,-40 36,-14 16,2 Z"/>
+<path id="L" d="M10,6 C-8,6 -22,10 -36,13 C-56,12 -66,34 -49,41 C-55,58 -32,66 -23,52 C-20,68 7,68 7,48 C24,42 30,16 10,6 Z"/>
+<path id="P" d="M-37,12 C-37,-4 -20,-10 -6,-6 C6,-2 10,6 8,10 C-6,10 -22,13 -37,18 Z"/>
+<path id="C" d="M-22,-44 C-8,-36 -2,-22 2,-8 C-8,-20 -18,-28 -28,-32 Z"/>
+</defs>
+<g id="stem">
+<path d="M249,492 C247,400 251,200 253,36 L261,36 C265,200 267,400 265,492 Z" fill="#5E8C3A"/>
+</g>
+<g id="leaves" fill="url(#le)">
+<path d="M254,438 C216,398 164,392 122,404 C156,434 208,454 254,450 Z"/>
+<path d="M260,430 C292,390 346,378 390,388 C360,422 308,446 260,444 Z"/>
+<path d="M252,462 C218,452 176,462 148,492 C190,496 232,488 256,476 Z"/>
+<path d="M262,458 C298,446 342,456 368,488 C328,494 284,486 260,473 Z"/>
+</g>
+<g id="buds" fill="url(#bu)">
+<path d="M257,20 C270,30 275,45 268,55 C262,62 250,62 245,54 C240,42 247,30 257,20 Z"/>
+<ellipse cx="238" cy="76" rx="18" ry="21" transform="rotate(-25 238 76)"/>
+<ellipse cx="277" cy="89" rx="20" ry="23" transform="rotate(25 277 89)"/>
+<ellipse cx="236" cy="115" rx="22" ry="25" transform="rotate(-28 236 115)"/>
+<ellipse cx="279" cy="132" rx="23" ry="27" transform="rotate(28 279 132)"/>
+<g fill="#E0409F">
+<path d="M220,104 C219,88 236,85 247,99 C240,99 229,101 220,104 Z"/>
+<path d="M265,115 C276,100 296,105 295,122 C286,117 275,115 265,115 Z"/>
+</g>
+</g>
+<g id="back-blooms">
+<g transform="translate(222 180) scale(.82)"><use href="#T" fill="url(#lo)"/><use href="#U" fill="url(#up)"/><use href="#L" fill="url(#lo)"/><use href="#P" fill="url(#pa)"/></g>
+<g transform="translate(298 196) scale(-.85 .85)"><use href="#T" fill="url(#lo)"/><use href="#U" fill="url(#up)"/><use href="#L" fill="url(#lo)"/><use href="#P" fill="url(#pa)"/></g>
+</g>
+<g id="side-bloom-tubes" fill="url(#tu)">
+<use href="#T" transform="translate(207 259) scale(.98)"/>
+<use href="#T" transform="translate(308 274) scale(-.98 .98)"/>
+<use href="#T" transform="translate(214 358)"/>
+<use href="#T" transform="translate(302 371) scale(-1 1)"/>
+</g>
+<g id="side-bloom-upper-lips" fill="url(#up)">
+<use href="#U" transform="translate(207 259) scale(.98)"/>
+<use href="#U" transform="translate(308 274) scale(-.98 .98)"/>
+<use href="#U" transform="translate(214 358)"/>
+<use href="#U" transform="translate(302 371) scale(-1 1)"/>
+<g fill="#C83A92">
+<use href="#C" transform="translate(207 259) scale(.98)"/>
+<use href="#C" transform="translate(308 274) scale(-.98 .98)"/>
+<use href="#C" transform="translate(214 358)"/>
+<use href="#C" transform="translate(302 371) scale(-1 1)"/>
+</g>
+</g>
+<g id="side-bloom-lower-lips" fill="url(#lo)">
+<use href="#L" transform="translate(207 259) scale(.98)"/>
+<use href="#L" transform="translate(308 274) scale(-.98 .98)"/>
+<use href="#L" transform="translate(214 358)"/>
+<use href="#L" transform="translate(302 371) scale(-1 1)"/>
+</g>
+<g id="side-bloom-palates" fill="url(#pa)">
+<use href="#P" transform="translate(207 259) scale(.98)"/>
+<use href="#P" transform="translate(308 274) scale(-.98 .98)"/>
+<use href="#P" transform="translate(214 358)"/>
+<use href="#P" transform="translate(302 371) scale(-1 1)"/>
+</g>
+<g id="front-bloom-upper-lip">
+<ellipse cx="257" cy="308" rx="47" ry="30" fill="#8E1865"/>
+<path d="M218,308 C196,292 192,256 216,248 C236,242 252,252 257,265 C262,252 278,242 298,248 C322,256 318,292 296,308 C276,298 238,298 218,308 Z" fill="url(#up)"/>
+<path d="M257,263 C263,274 264,288 257,300 C250,288 251,274 257,263 Z" fill="#C83A92"/>
+</g>
+<g id="front-bloom-lower-lip">
+<path d="M220,312 C196,302 180,326 193,343 C201,353 214,353 224,346 C218,374 234,392 257,392 C280,392 296,374 290,346 C300,353 313,353 321,343 C334,326 318,302 294,312 C272,322 242,322 220,312 Z" fill="url(#lo)"/>
+<path d="M222,348 Q228,338 236,334 M292,348 Q286,338 278,334" fill="none" stroke="#8E1865" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="front-bloom-palate">
+<path d="M224,321 C224,304 244,300 257,310 C270,300 290,304 290,321 C288,337 270,341 257,333 C244,341 226,337 224,321 Z" fill="url(#pa)"/>
+</g>
+</svg>

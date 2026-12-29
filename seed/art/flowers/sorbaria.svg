@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6E377"/><stop offset="1" stop-color="#74C552"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55A544"/><stop offset="1" stop-color="#3F8A36"/></linearGradient>
+<radialGradient id="fl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFCF1"/><stop offset="1" stop-color="#F4ECCF"/></radialGradient>
+<g id="lt">
+<path d="M0,0 L9,-7 L13,-6 L20,-12 L22,-8.5 L32,-12.5 L33,-9 L42,-11 L43,-7.5 L51,-7.5 L50,-4.5 L65,0 L50,4.5 L51,7.5 L43,7.5 L42,11 L33,9 L32,12.5 L22,8.5 L20,12 L13,6 L9,7Z"/>
+<path d="M0,0 L65,0 L50,4.5 L51,7.5 L43,7.5 L42,11 L33,9 L32,12.5 L22,8.5 L20,12 L13,6 L9,7Z" fill="#2F6B2C" opacity=".25"/>
+</g>
+<g id="leaf">
+<use href="#lt" transform="translate(228,354) rotate(265)"/><use href="#lt" transform="translate(228,354) rotate(155)"/>
+<use href="#lt" transform="translate(200,341) rotate(251)"/><use href="#lt" transform="translate(200,341) rotate(141)"/>
+<use href="#lt" transform="translate(169,336) rotate(237)"/><use href="#lt" transform="translate(169,336) rotate(127)"/>
+<use href="#lt" transform="translate(138,339) rotate(224)"/><use href="#lt" transform="translate(138,339) rotate(114)"/>
+<use href="#lt" transform="translate(105,348) rotate(213)"/><use href="#lt" transform="translate(105,348) rotate(103) scale(.93)"/>
+<use href="#lt" transform="translate(74,364) rotate(202) scale(.82)"/><use href="#lt" transform="translate(74,364) rotate(98) scale(.8)"/>
+<use href="#lt" transform="translate(70,367) rotate(148) scale(.9)"/>
+</g>
+<path id="rib" d="M254,372 Q170,300 68,368" fill="none" stroke="#C6E58A" stroke-width="9" stroke-linecap="round"/>
+<g id="f">
+<circle cx="0" cy="-6" r="7"/><circle cx="5.7" cy="-1.8" r="7"/><circle cx="3.5" cy="4.9" r="7"/><circle cx="-3.5" cy="4.9" r="7"/><circle cx="-5.7" cy="-1.8" r="7"/>
+</g>
+</defs>
+<g id="leaf-back-left"><use href="#leaf" fill="url(#gb)" transform="translate(1,-72) rotate(22 254 372)"/></g>
+<g id="leaf-back-right"><use href="#leaf" fill="url(#gb)" transform="translate(512,-37) scale(-1,1) rotate(17 254 372)"/></g>
+<g id="stem"><path d="M251,492 Q263,380 256,230" fill="none" stroke="#7E8F45" stroke-width="10" stroke-linecap="round"/></g>
+<g id="leaf-front-left"><use href="#leaf" fill="url(#gf)"/></g>
+<g id="leaf-front-right"><use href="#leaf" fill="url(#gf)" transform="translate(512,44) scale(-1,1) rotate(-4 254 372)"/></g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(1,-72) rotate(22 254 372)"/>
+<use href="#rib" transform="translate(512,-37) scale(-1,1) rotate(17 254 372)"/>
+<use href="#rib"/>
+<use href="#rib" transform="translate(512,44) scale(-1,1) rotate(-4 254 372)"/>
+</g>
+<g id="plume-branches" transform="translate(25.6,0) scale(.9,1)" fill="none" stroke="#7E8F45" stroke-width="7" stroke-linecap="round">
+<path d="M256,250 L256,50 M256,242 Q235,232 214,207 M257,230 Q280,218 301,195 M256,205 Q232,192 217,167 M256,190 Q280,178 297,153 M256,164 Q238,148 226,124 M256,148 Q276,132 287,112 M256,122 Q242,106 236,86 M256,110 Q272,94 276,74"/>
+</g>
+<g id="plume-shadow" fill="#CBBC85">
+<g transform="translate(27.6,3) scale(.9,1)">
+<circle cx="256" cy="39" r="15"/><circle cx="251" cy="54" r="16"/><circle cx="263" cy="60" r="16"/><circle cx="254" cy="74" r="18"/>
+<circle cx="236" cy="87" r="16"/><circle cx="247" cy="99" r="18"/><circle cx="276" cy="76" r="15"/><circle cx="266" cy="90" r="18"/><circle cx="256" cy="108" r="20"/>
+<circle cx="287" cy="113" r="16"/><circle cx="274" cy="124" r="19"/><circle cx="262" cy="134" r="20"/><circle cx="226" cy="125" r="16"/><circle cx="240" cy="134" r="19"/><circle cx="252" cy="146" r="20"/>
+<circle cx="296" cy="154" r="17"/><circle cx="283" cy="160" r="19"/><circle cx="268" cy="168" r="20"/><circle cx="217" cy="167" r="17"/><circle cx="232" cy="173" r="19"/><circle cx="246" cy="182" r="20"/><circle cx="256" cy="160" r="20"/>
+<circle cx="301" cy="195" r="17"/><circle cx="286" cy="198" r="19"/><circle cx="271" cy="203" r="20"/><circle cx="213" cy="207" r="17"/><circle cx="229" cy="209" r="19"/><circle cx="244" cy="215" r="20"/><circle cx="259" cy="193" r="22"/>
+<circle cx="258" cy="220" r="20"/><circle cx="276" cy="226" r="16"/><circle cx="290" cy="220" r="14"/><circle cx="236" cy="228" r="15"/>
+</g>
+</g>
+<g id="plume-flowers" transform="translate(25.6,0) scale(.9,1)" fill="url(#fl)">
+<use href="#f" x="255" y="39"/><use href="#f" x="250" y="54"/><use href="#f" x="263" y="62"/><use href="#f" x="252" y="77"/>
+<use href="#f" x="235" y="87"/><use href="#f" x="247" y="101"/><use href="#f" x="276" y="76"/><use href="#f" x="265" y="92"/><use href="#f" x="255" y="115"/>
+<use href="#f" x="287" y="112"/><use href="#f" x="272" y="124"/><use href="#f" x="225" y="124"/><use href="#f" x="240" y="134"/><use href="#f" x="257" y="140"/>
+<use href="#f" x="296" y="153"/><use href="#f" x="280" y="161"/><use href="#f" x="216" y="166"/><use href="#f" x="233" y="173"/><use href="#f" x="249" y="164"/><use href="#f" x="265" y="175"/>
+<use href="#f" x="301" y="194"/><use href="#f" x="284" y="199"/><use href="#f" x="212" y="206"/><use href="#f" x="230" y="209"/><use href="#f" x="248" y="192"/><use href="#f" x="265" y="207"/><use href="#f" x="246" y="218"/><use href="#f" x="274" y="227"/><use href="#f" x="291" y="218"/><use href="#f" x="236" y="229"/><use href="#f" x="257" y="231"/>
+</g>
+<g id="flower-centres" transform="translate(25.6,0) scale(.9,1)" fill="#E3CB62">
+<circle cx="250" cy="54" r="4"/><circle cx="252" cy="77" r="4"/><circle cx="235" cy="87" r="4"/><circle cx="276" cy="76" r="4"/><circle cx="255" cy="115" r="4"/><circle cx="287" cy="112" r="4.5"/><circle cx="225" cy="124" r="4.5"/><circle cx="257" cy="140" r="4.5"/><circle cx="296" cy="153" r="4.5"/><circle cx="265" cy="92" r="4"/><circle cx="240" cy="134" r="4.5"/><circle cx="280" cy="161" r="4.5"/><circle cx="216" cy="166" r="4.5"/><circle cx="249" cy="164" r="4.5"/><circle cx="301" cy="194" r="4.5"/><circle cx="265" cy="207" r="4.5"/><circle cx="212" cy="206" r="4.5"/><circle cx="248" cy="192" r="4.5"/><circle cx="284" cy="199" r="4.5"/><circle cx="230" cy="209" r="4.5"/><circle cx="274" cy="227" r="4.5"/><circle cx="246" cy="218" r="4.5"/><circle cx="233" cy="173" r="4.5"/><circle cx="272" cy="124" r="4.5"/>
+</g>
+<g id="plume-buds" transform="translate(25.6,0) scale(.9,1)" fill="#EBD98C">
+<circle cx="256" cy="27" r="7"/><circle cx="244" cy="39" r="5"/><circle cx="268" cy="47" r="5"/><circle cx="223" cy="79" r="6"/><circle cx="286" cy="66" r="6"/><circle cx="212" cy="115" r="6"/><circle cx="300" cy="102" r="6"/><circle cx="202" cy="157" r="6"/><circle cx="311" cy="143" r="6"/><circle cx="198" cy="198" r="6"/><circle cx="316" cy="186" r="6"/>
+</g>
+</svg>

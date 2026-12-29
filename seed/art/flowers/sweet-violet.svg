@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="u" gradientUnits="userSpaceOnUse" x1="140" y1="30" x2="370" y2="220"><stop offset="0" stop-color="#C4A6FC"/><stop offset="1" stop-color="#9C74EC"/></linearGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="120" y1="150" x2="390" y2="300"><stop offset="0" stop-color="#9A6CF0"/><stop offset="1" stop-color="#7A4CD6"/></linearGradient>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="-60" y1="-40" x2="50" y2="140"><stop offset="0" stop-color="#C2EC8A"/><stop offset="1" stop-color="#8FD062"/></linearGradient>
+<path id="leaf" d="M0 0 Q6 -30 30 -46 Q44 -66 64 -52 Q90 -55 90 -28 Q113 -18 98 6 Q114 26 94 43 Q102 68 78 76 Q78 101 54 104 Q48 127 28 130 Q14 152 0 180 Q-14 152 -28 130 Q-48 127 -54 104 Q-78 101 -78 76 Q-102 68 -94 43 Q-114 26 -98 6 Q-113 -18 -90 -28 Q-90 -55 -64 -52 Q-44 -66 -30 -46 Q-6 -30 0 0Z"/>
+<path id="up" d="M-10 0 C-22 -40 -43 -80 -43 -122 C-43 -156 -24 -172 0 -172 C24 -172 43 -156 43 -122 C43 -80 22 -40 10 0Z"/>
+<path id="side" d="M-12 0 C-24 -38 -43 -72 -42 -106 C-41 -137 -23 -152 0 -152 C23 -152 41 -137 42 -106 C43 -72 24 -38 12 0Z"/>
+</defs>
+<g id="stalk" fill="none" stroke="#3F7434" stroke-linecap="round">
+<path d="M256 190 C258 280 254 390 256 484" stroke-width="22"/>
+<path d="M256 444 C244 362 204 342 168 383 M256 444 C268 362 308 342 344 383" stroke-width="15"/>
+</g>
+<g id="leaf-left"><use href="#leaf" fill="url(#g)" transform="translate(166 385) rotate(52) scale(.93)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#g)" transform="translate(346 385) rotate(-52) scale(.93)"/></g>
+<g id="leaf-veins" fill="none" stroke="#3F7434" stroke-width="11" stroke-linecap="round">
+<path d="M166 385 Q120 410 66 463 M135 409 Q105 390 89 368 M134 410 Q144 440 141 464"/>
+<path d="M346 385 Q392 410 446 463 M377 409 Q407 390 423 368 M378 410 Q368 440 371 464"/>
+</g>
+<g id="petals-upper" fill="url(#u)">
+<use href="#up" transform="translate(249 184) rotate(-29)"/>
+<use href="#up" transform="translate(263 184) rotate(29)"/>
+</g>
+<g id="petals-side" fill="url(#s)">
+<use href="#side" transform="translate(248 184) rotate(-103)"/>
+<use href="#side" transform="translate(264 184) rotate(103)"/>
+</g>
+<g id="petal-lip"><path fill="url(#s)" d="M240 182 C228 214 199 236 201 268 C203 297 231 311 256 302 C281 311 309 297 311 268 C313 236 284 214 272 182Z"/></g>
+<g id="throat"><path fill="#F6F2FC" d="M256 147 C270 147 279 161 291 170 C308 180 308 193 291 201 C285 221 279 242 256 249 C233 242 227 221 221 201 C204 193 204 180 221 170 C233 161 242 147 256 147Z"/></g>
+<g id="lip-veins" fill="#35206F">
+<path d="M250 206 L262 206 L259 272 Q256 279 253 272Z"/>
+<path d="M235 207 Q244 202 246 208 Q238 237 227 260 Q219 265 219 257 Q224 230 235 207Z"/>
+<path d="M277 207 Q268 202 266 208 Q274 237 285 260 Q293 265 293 257 Q288 230 277 207Z"/>
+</g>
+<g id="flower-centre"><path fill="#F08A32" d="M256 162 C270 162 277 172 275 182 C272 194 263 203 256 207 C249 203 240 194 237 182 C235 172 242 162 256 162Z"/><circle cx="250" cy="174" r="6" fill="#FFB866"/></g>
+</svg>

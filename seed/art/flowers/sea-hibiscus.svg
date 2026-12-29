@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <path id="p" d="M0,0 C-35,-20 -108,-75 -104,-125 C-100,-166 -55,-182 -8,-168 C35,-184 94,-164 101,-122 C108,-72 35,-20 0,0Z"/>
+  <path id="l" d="M0,0 C10,-56 108,-52 114,32 C120,108 36,136 0,208 C-36,136 -120,108 -114,32 C-108,-52 -10,-56 0,0Z"/>
+  <linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="-100" y1="-130" x2="105" y2="-90">
+    <stop offset="0" stop-color="#FFF478"/><stop offset=".45" stop-color="#FCE536"/><stop offset="1" stop-color="#E6BC1A"/>
+  </linearGradient>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A3D576"/><stop offset="1" stop-color="#6CAB50"/>
+  </linearGradient>
+  <radialGradient id="eg" cx=".4" cy=".35" r=".7">
+    <stop offset="0" stop-color="#5A0C1A"/><stop offset="1" stop-color="#771626"/>
+  </radialGradient>
+  <clipPath id="p0"><use xlink:href="#p"/></clipPath>
+  <clipPath id="p1"><use xlink:href="#p" transform="rotate(72)"/></clipPath>
+  <clipPath id="p2"><use xlink:href="#p" transform="rotate(144)"/></clipPath>
+  <clipPath id="p3"><use xlink:href="#p" transform="rotate(216)"/></clipPath>
+  <clipPath id="p4"><use xlink:href="#p" transform="rotate(288)"/></clipPath>
+  <clipPath id="c"><path d="M256,192 L256,-20 L40,-20 L40,100Z"/></clipPath>
+</defs>
+<g id="stem" fill="none" stroke="#6F7F3F" stroke-linecap="round">
+  <path d="M256,230 C256,320 262,400 254,450" stroke-width="22"/>
+  <path d="M256,375 C225,330 185,325 155,365 M257,375 C287,330 327,325 357,365" stroke-width="17"/>
+</g>
+<g id="leaf-left"><use xlink:href="#l" fill="url(#lg)" transform="translate(155,365) rotate(45) scale(.97)"/></g>
+<g id="leaf-right"><use xlink:href="#l" fill="url(#lg)" transform="translate(357,365) rotate(-45) scale(.97)"/></g>
+<g id="leaf-veins" fill="none" stroke="#DCEDC0" stroke-width="10" stroke-linecap="round">
+  <g transform="translate(155,365) rotate(45)"><path d="M0,8 Q5,90 0,168 M0,10 Q25,70 75,90 M0,10 Q-25,70 -75,90 M0,10 Q35,5 78,15 M0,10 Q-35,5 -78,15"/></g>
+  <g transform="translate(357,365) rotate(-45)"><path d="M0,8 Q-5,90 0,168 M0,10 Q25,70 75,90 M0,10 Q-25,70 -75,90 M0,10 Q35,5 78,15 M0,10 Q-35,5 -78,15"/></g>
+</g>
+<g id="petals-back" transform="translate(256,192) scale(.95)">
+  <use xlink:href="#p" fill="url(#pg)"/>
+  <g clip-path="url(#p0)"><use xlink:href="#p" fill="#B98C08" opacity=".5" transform="rotate(66)"/></g>
+  <use xlink:href="#p" fill="url(#pg)" transform="rotate(72)"/>
+  <g clip-path="url(#p1)"><use xlink:href="#p" fill="#B98C08" opacity=".5" transform="rotate(138)"/></g>
+  <use xlink:href="#p" fill="url(#pg)" transform="rotate(144)"/>
+</g>
+<g id="petals-front">
+  <g transform="translate(256,192) scale(.95)">
+    <g clip-path="url(#p2)"><use xlink:href="#p" fill="#B98C08" opacity=".5" transform="rotate(210)"/></g>
+    <use xlink:href="#p" fill="url(#pg)" transform="rotate(216)"/>
+    <g clip-path="url(#p3)"><use xlink:href="#p" fill="#B98C08" opacity=".5" transform="rotate(282)"/></g>
+    <use xlink:href="#p" fill="url(#pg)" transform="rotate(288)"/>
+  </g>
+  <g clip-path="url(#c)"><g transform="translate(256,192) scale(.95)">
+    <g clip-path="url(#p4)"><use xlink:href="#p" fill="#B98C08" opacity=".5" transform="rotate(-6)"/></g>
+    <use xlink:href="#p" fill="url(#pg)"/>
+  </g></g>
+</g>
+<g id="petal-veins" fill="none" stroke="#D9B31C" stroke-width="10" stroke-linecap="round">
+  <g id="v" transform="translate(256,192)"><path d="M-9,-60 Q-15,-100 -12,-140 M-24,-57 Q-42,-85 -55,-119 M7,-60 Q16,-95 31,-127"/></g>
+  <use xlink:href="#v" transform="rotate(72 256 192)"/>
+  <use xlink:href="#v" transform="rotate(144 256 192)"/>
+  <use xlink:href="#v" transform="rotate(216 256 192)"/>
+  <use xlink:href="#v" transform="rotate(288 256 192)"/>
+</g>
+<g id="maroon-eye">
+  <path fill="url(#eg)" transform="translate(256,190)" d="M-22,-31 C-28,-76 28,-76 22,-31 C58,-62 93,-6 38,9 C78,31 35,83 0,39 C-35,83 -78,31 -38,9 C-93,-6 -58,-62 -22,-31Z"/>
+</g>
+<g id="stamen-column" transform="translate(0,-13)">
+  <path d="M237,180 C247,174 259,179 266,190 L295,243 C300,256 283,265 275,255 L240,199 C232,192 231,184 237,180Z" fill="#FFE97A"/>
+</g>
+<g id="anthers" fill="#FFE97A" transform="translate(0,-13)">
+  <circle cx="269" cy="204" r="11"/><circle cx="249" cy="213" r="11"/>
+  <circle cx="282" cy="224" r="11"/><circle cx="261" cy="233" r="11"/>
+  <circle cx="294" cy="243" r="11"/><circle cx="274" cy="253" r="11"/>
+  <circle cx="290" cy="261" r="10"/>
+</g>
+</svg>

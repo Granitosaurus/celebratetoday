@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="b" d="M0 0C-18 -14 -29 -52 -26 -84C-23 -112 -8 -128 0 -150C8 -128 23 -112 26 -84C29 -52 18 -14 0 0Z"/>
+<path id="h" d="M-6 -126C-15 -110 -20 -94 -19 -74C-18 -55 -14 -42 -9 -34C-9 -60 -10 -92 -6 -126Z"/>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9EA2"/><stop offset=".5" stop-color="#F57782"/><stop offset="1" stop-color="#D24656"/></linearGradient>
+<linearGradient id="front" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD5D0"/><stop offset=".55" stop-color="#FF9EA4"/><stop offset="1" stop-color="#E25B69"/></linearGradient>
+<linearGradient id="low" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFAEB3"/><stop offset=".5" stop-color="#F8828C"/><stop offset="1" stop-color="#D04555"/></linearGradient>
+<linearGradient id="tip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B42C40"/><stop offset="1" stop-color="#C9414F" stop-opacity="0"/></linearGradient>
+<path id="t" d="M0 -150C6 -133 17 -119 22 -104C8 -98 -8 -98 -22 -104C-17 -119 -6 -133 0 -150Z"/>
+<radialGradient id="dome" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFCFD"/><stop offset=".6" stop-color="#F3E9EC"/><stop offset="1" stop-color="#CDBBCB"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CCB66"/><stop offset="1" stop-color="#4C9342"/></linearGradient>
+</defs>
+<g id="stem"><path d="M228 350L284 350L280 478Q256 494 232 478Z" fill="#3F7A3A"/><path d="M234 360L248 360L250 478L238 474Z" fill="#69A453"/></g>
+<g id="leaves">
+<path d="M248 424C206 368 132 374 78 430C128 478 206 482 248 444Z" fill="url(#leaf)"/>
+<path d="M264 424C306 368 380 374 434 430C384 478 306 482 264 444Z" fill="url(#leaf)"/>
+<path d="M92 430Q166 420 242 436M420 430Q346 420 270 436" fill="none" stroke="#D3EDA6" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="bracts-back" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<g transform="translate(185 215) rotate(-17) scale(1 1.04)"><use href="#b" fill="url(#back)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(328 215) rotate(17) scale(1 1.03)"><use href="#b" fill="url(#back)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(215 190) rotate(-10) scale(1 1.05)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(298 190) rotate(10) scale(1 1.04)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(243 182) rotate(-4) scale(1 1.05)"><use href="#b" fill="url(#back)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(270 182) rotate(5) scale(1 1.04)"><use href="#b" fill="url(#back)"/><use href="#t" fill="url(#tip)"/></g>
+</g>
+<g id="bracts-side" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<g transform="translate(170 238) rotate(-39) scale(1.05 1.16)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(342 238) rotate(39) scale(1.05 1.16)"><use href="#b" fill="url(#back)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(167 277) rotate(-53) scale(1.05 1.16)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(345 277) rotate(53) scale(1.05 1.16)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+</g>
+<g id="fringe" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<path fill="#C7A845" d="M136 232L128 180L158 202L156 148L184 178L190 122L212 162L224 118L240 160L272 160L290 118L302 162L324 122L328 178L356 148L354 202L384 180L376 232C384 290 330 340 300 370Q256 398 212 370C182 340 128 290 136 232Z"/>
+<path fill="none" stroke="#FBF0B4" stroke-width="12" stroke-linecap="round" d="M155 236L139 190M172 222L164 166M193 208L191 142M214 190L218 134M298 190L294 134M319 208L321 142M340 222L348 166M357 236L373 190M160 272L148 230M184 288L174 240M208 300L201 248M233 306L230 254M257 308L257 256M281 306L284 254M306 300L313 248M330 288L340 240M353 272L366 230"/>
+</g>
+<g id="dome" transform="matrix(1.04 0 0 .95 -10.24 19.5)"><path d="M256 100C278 102 346 154 348 210C350 252 308 268 256 268C204 268 162 252 164 210C166 154 234 102 256 100Z" fill="url(#dome)"/></g>
+<g id="dome-streaks" fill="#B9A3B8" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<path d="M256 104Q202 142 174 224Q180 234 188 228Q206 160 256 104Z"/>
+<path d="M256 104Q218 168 208 250Q215 260 223 252Q224 176 256 104Z"/>
+<path d="M256 104Q245 180 249 260Q256 270 263 260Q267 180 256 104Z"/>
+<path d="M256 104Q288 176 289 252Q297 260 304 250Q294 168 256 104Z"/>
+<path d="M256 104Q306 160 324 228Q332 234 338 224Q310 142 256 104Z"/>
+</g>
+<g id="bracts-front-inner" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<g transform="translate(202 347) rotate(-44) scale(1 1.03)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(310 347) rotate(44) scale(1 1.03)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(223 382) rotate(-25) scale(1 .86)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(289 382) rotate(25) scale(1 .86)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(256 390) scale(1.02 .86)"><use href="#b" fill="url(#front)"/><use href="#t" fill="url(#tip)"/></g>
+</g>
+<g id="bracts-front-outer" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<path d="M178 340Q256 372 334 340Q322 392 256 400Q190 392 178 340Z" fill="#E9707A"/>
+<g transform="translate(183 346) rotate(-61) scale(.95 .93)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(329 346) rotate(61) scale(.95 .93)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(249 394) rotate(-68) scale(.92 .84)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+<g transform="translate(263 394) rotate(68) scale(.92 .84)"><use href="#b" fill="url(#low)"/><use href="#t" fill="url(#tip)"/></g>
+</g>
+<g id="bract-highlights" fill="#FFE0DC" transform="matrix(1.04 0 0 .95 -10.24 19.5)">
+<use href="#h" transform="translate(256 390) scale(1.02 .86)"/>
+<use href="#h" transform="translate(223 382) rotate(-25) scale(1 .86)"/>
+<use href="#h" transform="translate(289 382) rotate(25) scale(1 .86)"/>
+<use href="#h" transform="translate(202 347) rotate(-44) scale(1 1.03)"/>
+<use href="#h" transform="translate(170 238) rotate(-39) scale(1.05 1.16)"/>
+<use href="#h" transform="translate(215 190) rotate(-10) scale(1 1.05)"/>
+</g>
+</svg>

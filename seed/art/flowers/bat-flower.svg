@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="br" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="360" y2="230">
+<stop offset="0" stop-color="#80507a"/><stop offset=".5" stop-color="#5c3756"/><stop offset="1" stop-color="#432840"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a88462"/><stop offset="1" stop-color="#664a35"/></linearGradient>
+<linearGradient id="pf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1e8fa"/><stop offset="1" stop-color="#bfa7d8"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d6c5e8"/><stop offset="1" stop-color="#a28bbd"/></linearGradient>
+<path id="lobe" d="M0,0 L-10,-15 C-15,-25 -7,-32 0,-44 C7,-32 15,-25 10,-15 Z"/>
+<g id="star"><use href="#lobe"/><use href="#lobe" transform="rotate(60)"/><use href="#lobe" transform="rotate(120)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(240)"/><use href="#lobe" transform="rotate(300)"/></g>
+<g id="eye"><circle r="14" fill="#e8eb8e"/><circle r="7" fill="#2E1D2B"/></g>
+</defs>
+
+<g id="stalk"><path d="M241,190 L271,190 C268,290 269,390 273,485 Q258,496 243,485 C245,390 245,290 241,190Z" fill="url(#st)"/></g>
+
+<g id="bract-left"><path d="M254,192 C262,105 222,34 150,36 C105,38 58,48 20,23 C46,70 24,136 66,190 C110,244 206,236 254,192Z" fill="url(#br)"/></g>
+<g id="bract-right"><path d="M258,192 C250,105 290,34 362,36 C407,38 454,48 492,23 C466,70 488,136 446,190 C402,244 306,236 258,192Z" fill="url(#br)"/></g>
+
+<g id="bract-veins" fill="#b07fa6">
+<path d="M236,171 C180,120 100,68 30,33 C90,82 160,130 228,185Z"/>
+<path d="M190,135 C180,95 160,70 128,50 C152,78 164,105 169,134Z"/>
+<path d="M165,135 C125,135 90,150 68,172 C100,158 135,152 185,153Z"/>
+<path d="M276,171 C332,120 412,68 482,33 C422,82 352,130 284,185Z"/>
+<path d="M322,135 C332,95 352,70 384,50 C360,78 348,105 343,134Z"/>
+<path d="M347,135 C387,135 422,150 444,172 C412,158 377,152 327,153Z"/>
+</g>
+
+<g id="whiskers-back" fill="none" stroke="#80507e" stroke-width="8.5" stroke-linecap="round">
+<path d="M225,170 C130,125 25,190 27,335 C28,385 40,405 36,437"/>
+<path d="M230,185 C150,160 62,220 65,350 C67,420 52,450 62,484"/>
+<path d="M230,205 C170,200 105,260 103,350 C101,410 118,440 108,466"/>
+<path d="M287,170 C382,125 487,190 485,335 C484,385 472,405 476,437"/>
+<path d="M282,185 C362,160 450,220 447,350 C445,420 460,450 450,484"/>
+<path d="M282,205 C342,200 407,260 409,350 C411,410 394,440 404,466"/>
+</g>
+
+<g id="buds">
+<path d="M250,150 L232,100 M258,150 L257,84 M264,150 L282,98" stroke="#80507e" stroke-width="9" fill="none"/>
+<g fill="#b9b566">
+<path d="M232,111 C213,100 215,82 222,68 C238,77 247,93 232,111Z"/>
+<path d="M257,96 C240,82 245,62 257,48 C269,62 274,82 257,96Z"/>
+<path d="M282,109 C267,91 276,75 292,66 C299,80 301,98 282,109Z"/>
+</g>
+</g>
+
+<g id="flowers-back">
+<g transform="translate(200,134) rotate(12) scale(.86)"><use href="#star" fill="#432840" stroke="#432840" stroke-width="7" stroke-linejoin="round"/><use href="#star" fill="url(#pb)"/><circle r="19" fill="url(#pb)"/></g>
+<g transform="translate(313,132) rotate(-8) scale(.86)"><use href="#star" fill="#432840" stroke="#432840" stroke-width="7" stroke-linejoin="round"/><use href="#star" fill="url(#pb)"/><circle r="19" fill="url(#pb)"/></g>
+</g>
+
+<g id="flowers-front">
+<g transform="translate(204,203) rotate(-5) scale(.86)"><use href="#star" fill="#432840" stroke="#432840" stroke-width="7" stroke-linejoin="round"/><use href="#star" fill="url(#pf)"/><circle r="19" fill="url(#pf)"/></g>
+<g transform="translate(312,197) rotate(20) scale(.86)"><use href="#star" fill="#432840" stroke="#432840" stroke-width="7" stroke-linejoin="round"/><use href="#star" fill="url(#pf)"/><circle r="19" fill="url(#pf)"/></g>
+<g transform="translate(257,167) rotate(4) scale(.86)"><use href="#star" fill="#432840" stroke="#432840" stroke-width="7" stroke-linejoin="round"/><use href="#star" fill="url(#pf)"/><circle r="19" fill="url(#pf)"/></g>
+</g>
+
+<g id="flower-centres">
+<use href="#eye" x="200" y="134"/><use href="#eye" x="313" y="132"/>
+<use href="#eye" x="204" y="203"/><use href="#eye" x="312" y="197"/><use href="#eye" x="257" y="167"/>
+</g>
+
+<g id="whiskers-front" fill="none" stroke="#6f4270" stroke-width="8.5" stroke-linecap="round">
+<path d="M222,222 C185,240 142,290 144,370 C146,430 130,460 142,495"/>
+<path d="M235,228 C212,255 180,300 186,365 C192,420 176,435 182,460"/>
+<path d="M248,215 C238,260 214,300 218,380 C222,430 208,460 216,486"/>
+<path d="M294,222 C331,240 372,290 370,370 C368,430 384,460 372,495"/>
+<path d="M281,228 C304,255 334,300 328,365 C322,420 338,435 332,460"/>
+<path d="M266,215 C278,260 300,300 296,380 C292,430 306,460 298,486"/>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="132"><stop offset=".2" stop-color="#DFCB62"/><stop offset=".65" stop-color="#EFE284"/><stop offset="1" stop-color="#F4E88C"/></radialGradient>
+<radialGradient id="pf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="132"><stop offset=".2" stop-color="#EEDF7C"/><stop offset=".55" stop-color="#FBF4B4"/><stop offset="1" stop-color="#F9F0A2"/></radialGradient>
+<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC80C"/><stop offset=".55" stop-color="#F5AE00"/><stop offset="1" stop-color="#D28800"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CCB60"/><stop offset="1" stop-color="#6F9A45"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A3D0AC"/><stop offset="1" stop-color="#6C9C7C"/></linearGradient>
+<path id="pt" d="M0,-16 C28,-34 62,-43 88,-30 C106,-21 118,-7 132,0 C118,7 106,21 88,30 C62,43 28,34 0,16 Z"/>
+</defs>
+<g id="leaves-back" fill="#6E9F7E">
+<path d="M202,492 C190,360 160,240 98,128 C92,119 101,115 108,123 C185,215 228,360 236,492 Z"/>
+<path d="M230,492 C240,400 270,320 340,270 C349,264 355,272 348,279 C295,330 275,410 264,492 Z"/>
+</g>
+<g id="stem"><path d="M216,492 C214,370 188,230 193,130 C196,70 236,55 262,100 L286,140 L266,152 L245,115 C232,90 213,88 211,130 C208,230 236,370 236,492 Z" fill="url(#s)"/></g>
+<g id="papery-sheath"><path d="M213,84 C232,70 260,86 270,118 C274,132 276,144 272,156 C262,132 250,120 234,108 C224,102 215,96 213,84 Z" fill="#B99463"/></g>
+<g id="petals-back" transform="translate(308,166) rotate(18) scale(.8,1)" fill="url(#pb)">
+<use href="#pt" transform="rotate(-30)"/><use href="#pt" transform="rotate(90)"/><use href="#pt" transform="rotate(210)"/>
+</g>
+<g id="flower-base"><path d="M236,96 C254,92 270,108 278,126 L316,156 L302,180 L264,144 C246,136 232,112 236,96 Z" fill="url(#s)"/></g>
+<g id="petals-front" transform="translate(308,166) rotate(18) scale(.8,1)" fill="url(#pf)">
+<use href="#pt" transform="rotate(-90)"/><use href="#pt" transform="rotate(30)"/><use href="#pt" transform="rotate(150)"/>
+</g>
+<g id="trumpet" transform="translate(308,166) rotate(18)">
+<path d="M-2,-28 C25,-33 65,-27 106,-41 L106,41 C65,27 25,33 -2,28 C-12,14 -12,-14 -2,-28 Z" fill="url(#t)"/>
+<path d="M14,-10 C42,-9 68,-13 92,-20 M12,13 C40,12 66,17 90,25" fill="none" stroke="#E09A00" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+</g>
+<g id="trumpet-mouth" transform="translate(308,166) rotate(18)"><ellipse cx="108" cy="0" rx="23" ry="40" fill="#D88C00"/></g>
+<g id="trumpet-frill" transform="translate(308,166) rotate(18) translate(-7,0) scale(1,.82)">
+<path fill="#FFC40A" fill-rule="evenodd" stroke="#FFC40A" stroke-width="5" stroke-linejoin="round" d="M145,15 L135,23 L137,42 L126,41 L123,58 L115,48 L107,58 L104,41 L93,42 L95,23 L85,15 L92,0 L85,-15 L95,-23 L93,-42 L104,-41 L107,-58 L115,-48 L123,-58 L126,-41 L137,-42 L135,-23 L145,-15 L138,0 Z M115,-34 C104,-34 99,-18 99,0 C99,18 104,34 115,34 C126,34 131,18 131,0 C131,-18 126,-34 115,-34 Z"/>
+</g>
+<g id="stamens" transform="translate(308,166) rotate(18)"><ellipse cx="111" cy="4" rx="11" ry="9" fill="#FFE466"/></g>
+<g id="leaves-front" fill="url(#l)">
+<path d="M196,492 C190,420 150,340 66,274 C58,267 64,261 73,265 C160,308 222,400 228,492 Z"/>
+<path d="M214,492 C185,370 180,260 140,190 C135,180 143,176 150,183 C205,250 222,370 246,492 Z"/>
+<path d="M236,492 C268,420 326,362 420,338 C430,336 432,344 424,348 C350,390 296,432 268,492 Z"/>
+</g>
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6DC68"/><stop offset=".5" stop-color="#7CC04A"/><stop offset="1" stop-color="#5A9E3A"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66A842"/><stop offset="1" stop-color="#447F30"/></linearGradient>
+<radialGradient id="bl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F6F9D8"/><stop offset=".45" stop-color="#E4ECB8"/><stop offset="1" stop-color="#A9BF68"/></radialGradient>
+<path id="leaf" d="M0 0Q2-10 14-10L13-14Q19-24 30-23L29-27Q37-35 48-33L47-37Q57-43 68-37L67-41Q78-43 87-35L87-39Q98-38 105-29L106-33Q116-29 121-20L122-23Q130-15 150 0Q130 15 122 23L121 20Q116 29 106 33L105 29Q98 38 87 39L87 35Q78 43 67 41L68 37Q57 43 47 37L48 33Q37 35 29 27L30 23Q19 24 13 14L14 10Q2 10 0 0Z"/>
+<path id="rib" d="M2 0Q65-7 126 0" fill="none" stroke="#CBE6A0" stroke-width="9" stroke-linecap="round"/>
+<path id="bell" d="M-9-28C-25-27-31-10-30 8C-30 18-29 25-25 31Q-15 29-11 22Q-6 31 0 32Q6 31 11 22Q15 29 25 31C29 25 30 18 30 8C31-10 25-27 9-28Q0-31-9-28Z"/>
+<g id="shade" fill="none" stroke-linecap="round"><path d="M-10-18Q-16-3-11 17M10-18Q16-3 11 17" stroke="#B5C878" stroke-width="6"/><path d="M25-10Q31 8 24 27" stroke="#8CA248" stroke-width="7"/><path d="M-24 27Q-15 26-11 19Q-6 28 0 28Q6 28 11 19Q15 26 24 27" stroke="#94AC4E" stroke-width="6"/></g>
+</defs>
+<g id="leaves-back">
+<path d="M173 424L152 405M173 424L198 413" fill="none" stroke="#548C34" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(154 407) rotate(-142) scale(.94 1.02)"><use href="#leaf" fill="url(#lb)"/></g>
+<g transform="translate(196 414) rotate(-13) scale(.88 .98)"><use href="#leaf" fill="url(#lb)"/></g>
+</g>
+<g id="stalk"><path d="M172 430C164 380 166 260 180 170C192 85 232 42 300 42C385 42 445 110 468 212" fill="none" stroke="#87A043" stroke-width="14" stroke-linecap="round"/></g>
+<g id="stalk-bracts" fill="#9DB45A">
+<path d="M168 310Q143 297 143 273Q165 284 171 305Z"/>
+<path d="M183 166Q193 140 214 135Q208 158 185 178Z"/>
+</g>
+<g id="flower-stems" fill="none" stroke="#94AC50" stroke-width="11" stroke-linecap="round">
+<path d="M181 172Q218 172 218 230"/>
+<path d="M213 80Q248 78 247 124"/>
+<path d="M292 43Q308 52 305 82"/>
+<path d="M356 57Q374 70 370 114"/>
+<path d="M422 107Q432 118 429 138"/>
+<path d="M467 208Q470 235 456 256"/>
+</g>
+<g id="styles" fill="none" stroke="#8CA248" stroke-width="11" stroke-linecap="round">
+<path d="M218 275V329M247 169V223M305 127V181M370 159V213M429 183V237M456 301V355"/>
+</g>
+<g id="style-tips" fill="#5A4030">
+<ellipse cx="218" cy="329" rx="11" ry="7.5"/><ellipse cx="247" cy="223" rx="11" ry="7.5"/><ellipse cx="305" cy="181" rx="11" ry="7.5"/><ellipse cx="370" cy="213" rx="11" ry="7.5"/><ellipse cx="429" cy="237" rx="11" ry="7.5"/><ellipse cx="456" cy="355" rx="11" ry="7.5"/>
+</g>
+<g id="bells" fill="url(#bl)">
+<use href="#bell" x="218" y="256"/><use href="#bell" x="247" y="150"/><use href="#bell" x="305" y="108"/><use href="#bell" x="370" y="140"/><use href="#bell" x="429" y="164"/><use href="#bell" x="456" y="282"/>
+</g>
+<g id="bell-shading">
+<use href="#shade" x="218" y="256"/><use href="#shade" x="247" y="150"/><use href="#shade" x="305" y="108"/><use href="#shade" x="370" y="140"/><use href="#shade" x="429" y="164"/><use href="#shade" x="456" y="282"/>
+</g>
+<g id="leaves-front">
+<path d="M173 422L151 431M173 422L196 435" fill="none" stroke="#6BAA40" stroke-width="12" stroke-linecap="round"/>
+<g transform="translate(153 430) rotate(167) scale(.92 1.05)"><use href="#leaf" fill="url(#lf)"/></g>
+<g transform="translate(193 433) rotate(22) scale(1.02 1.1)"><use href="#leaf" fill="url(#lf)"/></g>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(154 407) rotate(-142) scale(.94 1.02)"/><use href="#rib" transform="translate(196 414) rotate(-13) scale(.88 .98)"/><use href="#rib" transform="translate(153 430) rotate(167) scale(.92 1.05)"/><use href="#rib" transform="translate(193 433) rotate(22) scale(1.02 1.1)"/>
+</g>
+</svg>

@@ -3,6 +3,7 @@ calendar (national days + public holidays tagged `holiday`); the front page's th
 through the country calendars with something on the day."""
 
 import json
+import re
 from pathlib import Path
 
 SEED = Path(__file__).parent.parent / "seed"
@@ -247,6 +248,57 @@ def test_of_the_day_cards_step_through_the_day(client):
     assert "2 / 3" in client.get("/?date=10-01&feat=animals.1").text
     assert "1 / 3" in client.get("/?date=10-01&feat=animals.9").text  # out of range: first
     assert 'class="masthead-title"><a href="/">' in page
+
+
+def test_country_and_name_day_ads_lead_to_their_tag(client):
+    from celebratetoday import db, services
+
+    with db.connect() as conn:
+        services.import_calendar_spec(conn, LT_SPEC)
+        for country, cc in (("Lithuania", "LT"), ("Latvia", "LV")):
+            services.import_calendar_spec(
+                conn, {"title": f"Name Days: {country}", "events": [_ev(f"Ona {cc}", 10, 1, cc)]}
+            )
+    ads = client.get("/?date=10-01").text.split('class="classifieds"')[1]
+    assert 'class="ad" href="/calendars?tag=national"' in ads
+    assert 'class="ad" href="/calendars?tag=namedays"' in ads
+
+
+def test_of_the_day_row_goes_round(client):
+    from celebratetoday import db, services
+
+    titles = ["Animals", "Fruit", "Mushrooms", "Flowers", "Emoji", "Cities"]
+
+    def order(query):
+        page = client.get("/?date=10-01" + query).text
+        return re.findall(r'class="feature" id="feat-([a-z]+)"', page), page
+
+    with db.connect() as conn:
+        for t in titles[:4]:
+            events = [_ev(f"{t} {n}", 10, 1, "WW", "🦊", "animals") for n in (1, 2)]
+            services.import_calendar_spec(
+                conn, {"title": t, "blurb": "", "emoji": "🐾", "events": events}
+            )
+    assert "data-feats-step" not in order("")[1]  # all four fit
+    with db.connect() as conn:
+        for t in titles[4:]:
+            services.import_calendar_spec(
+                conn,
+                {"title": t, "blurb": "", "emoji": "🐾",
+                 "events": [_ev(f"{t} 1", 10, 1, "WW", "🦊", "animals")]},
+            )  # fmt: skip
+    slugs = [t.lower() for t in titles]
+    shown, page = order("")
+    assert shown == slugs
+    assert "4 / 6" in page and 'href="/calendars?tag=oftheday"' in page
+    assert "?date=10-01&amp;feats=cities#feats" in page  # back from the first: the last
+    assert "?date=10-01&amp;feats=fruit#feats" in page
+    shown, page = order("&feats=cities")
+    assert shown == ["cities", *slugs[:5]]
+    assert "?date=10-01&amp;feats=animals#feats" in page
+    # a card's own arrows keep the row where it is
+    assert "?date=10-01&amp;feats=cities&amp;feat=animals.1#feat-animals" in page
+    assert order("&feats=nonsense")[0] == slugs
 
 
 def test_todays_stories_step_in_place(client):

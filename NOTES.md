@@ -113,9 +113,14 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   fetched until shown. The classifieds show the country calendars as one "Countries" ad.
 - **Front page widgets** (2026-12-22): "of the day" cards carry up to `FRONT_FEATURE_MAX`
   events and step through them with ↑/↓ (`data-cycle` in app.js; `?feat=<slug>.<n>` without
-  JS). Today's stories (the lead) step the same way with ‹/› (`?story=<n>`), and the list under
+  JS). Six cards, four on show: the arrows in the heading move the end card to the other end
+  (`data-feats`; `?feats=<slug>` names the first card without JS). Today's stories (the lead) step the same way with ‹/› (`?story=<n>`), and the list under
   them picks one directly (`data-cycle-pick`). The country row pads a short day with `cta_card` invitations; the first links to
   `/events/new?date=mm-dd&country=XX`, which preselects the scope.
+- **Calendar tags** (2026-12-29): `services.CALENDAR_TAGS`, read as `shown_tag` from
+  `CALENDAR_SELECT`. Country and name-day calendars get theirs from `country` and the slug; the
+  rest have `"tag"` in their spec (stored in `calendars.tag` by the import). The rules are in
+  `docs/front-page.md`.
 - **Name-day country** comes from the calendar's slug, not the first event's scope: a name in
   two countries' sets (Ieva, Adomas) is one event scoped to whichever set added it first.
 - Likes replace the prototype's votes. They rank events on day pages.
@@ -744,8 +749,8 @@ iNaturalist and `draw_events.py --photos` draws with them (about 20% dearer, bet
 `scripts/daily_sets.py` from `seed/flowers.jsonl`, `seed/dishes.jsonl` and `seed/minerals.jsonl`;
 edit those, not the calendars. Lines without `pick` are spares. The script keeps an entry off a
 date where the library or another calendar already has it, and `PINNED` holds the few that belong to
-a day (haggis on Burns Night). Every fact comes from the linked Wikipedia article. Like Mushrooms
-they are not on the front page yet: that waits for the owner.
+a day (haggis on Burns Night). Every fact comes from the linked Wikipedia article. Mushrooms and
+Flowers are on the front page (2026-12-29); Dishes and Minerals wait for the owner.
 
 ### Set roadmap (agreed 2026-12-16)
 

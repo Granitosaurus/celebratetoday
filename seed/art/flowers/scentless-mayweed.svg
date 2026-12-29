@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#E9ECF5"/><stop offset=".7" stop-color="#CBD2E5"/><stop offset="1" stop-color="#99A4C6"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDE1EE"/><stop offset="1" stop-color="#AFB8D2"/></linearGradient>
+<radialGradient id="d" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFDC55"/><stop offset=".55" stop-color="#F5BE1B"/><stop offset="1" stop-color="#E6A712"/></radialGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="60" y1="200" x2="360" y2="500"><stop offset="0" stop-color="#B4D870"/><stop offset="1" stop-color="#9CC455"/></linearGradient>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="20" y1="300" x2="480" y2="500"><stop offset="0" stop-color="#7DB94E"/><stop offset="1" stop-color="#5E9C3C"/></linearGradient>
+<path id="ray" d="M-8,-36 C-11,-70 -15,-105 -15,-132 C-15,-147 -8,-153 0,-153 C9,-153 15,-146 15,-132 C15,-105 11,-70 8,-36 Z"/>
+</defs>
+<g id="side-branch" fill="none" stroke="url(#s)" stroke-width="17" stroke-linecap="round">
+<path d="M262,424 C200,370 92,330 82,238"/>
+</g>
+<g id="stem" fill="none" stroke="url(#s)" stroke-width="23" stroke-linecap="round">
+<path d="M250,490 C262,420 268,340 300,200"/>
+</g>
+<g id="leaves-back" fill="none" stroke="url(#l)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M264,400 C320,385 370,375 420,330 C440,312 462,305 488,304"/>
+<path d="M305,385 C318,362 320,345 318,326 M319,353 L342,330"/>
+<path d="M350,377 C380,382 405,390 424,408 M390,388 L428,383"/>
+<path d="M385,360 C388,340 386,325 378,308 M387,336 L406,314"/>
+<path d="M420,330 C445,340 465,350 492,350 M454,346 L474,370"/>
+<path d="M440,314 C444,296 446,286 458,270"/>
+</g>
+<g id="leaves-front" fill="none" stroke="url(#l)" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M255,458 C200,448 150,440 108,405 C82,383 55,372 24,372"/>
+<path d="M210,447 C190,465 170,478 142,482 M177,474 L170,495"/>
+<path d="M205,446 C200,420 190,404 174,390 M195,411 L202,385"/>
+<path d="M150,431 C122,440 100,445 72,438 M110,441 L90,464"/>
+<path d="M140,427 C136,398 125,380 104,362 M128,383 L134,356"/>
+<path d="M88,389 C66,400 46,405 22,402"/>
+<path d="M65,378 C55,358 45,345 27,334 M47,349 L50,324"/>
+<path d="M254,472 C310,462 355,455 395,438 C425,425 455,422 488,430"/>
+<path d="M300,462 C325,478 348,488 378,490 M340,484 L358,466"/>
+<path d="M322,458 C335,438 348,424 370,414 M344,429 L340,408"/>
+<path d="M397,437 C420,452 438,468 448,488 M431,464 L462,470"/>
+<path d="M420,427 C436,405 452,394 478,388"/>
+</g>
+<g id="bud-base">
+<path fill="url(#s)" d="M34,196 C34,228 55,252 82,252 C109,252 130,228 130,196 C100,210 64,210 34,196 Z"/>
+<path fill="none" stroke="#5F8A30" stroke-width="7" stroke-linecap="round" d="M59,214 Q62,230 72,240 M84,214 L84,238 M108,213 Q105,229 96,240"/>
+</g>
+<g id="bud-rays" transform="translate(82,203) scale(.95)">
+<g fill="url(#rb)">
+<path d="M-11,0 L-11,-58 C-11,-74 11,-74 11,-58 L11,0 Z" transform="rotate(-50)"/>
+<path d="M-11,0 L-11,-58 C-11,-74 11,-74 11,-58 L11,0 Z" transform="rotate(50)"/>
+<path d="M-11,0 L-11,-58 C-11,-74 11,-74 11,-58 L11,0 Z" transform="rotate(-25) scale(1.06)"/>
+<path d="M-11,0 L-11,-58 C-11,-74 11,-74 11,-58 L11,0 Z" transform="scale(1.1)"/>
+<path d="M-11,0 L-11,-58 C-11,-74 11,-74 11,-58 L11,0 Z" transform="rotate(25) scale(1.06)"/>
+</g>
+</g>
+<g id="bud-top">
+<path fill="url(#d)" d="M46,204 C46,186 61,176 82,176 C103,176 118,186 118,204 C97,213 67,213 45,204 Z"/>
+</g>
+<g id="rays-back" fill="url(#rb)" transform="translate(304,172)">
+<use href="#ray" transform="rotate(11)"/><use href="#ray" transform="rotate(56) scale(.97)"/><use href="#ray" transform="rotate(101)"/><use href="#ray" transform="rotate(146) scale(.97)"/>
+<use href="#ray" transform="rotate(191)"/><use href="#ray" transform="rotate(236) scale(.97)"/><use href="#ray" transform="rotate(281)"/><use href="#ray" transform="rotate(326) scale(.97)"/>
+</g>
+<g id="rays-front" fill="url(#rf)" transform="translate(304,172)">
+<use href="#ray" transform="rotate(-11.5)"/><use href="#ray" transform="rotate(33.5) scale(.98)"/><use href="#ray" transform="rotate(78.5)"/><use href="#ray" transform="rotate(123.5) scale(.98)"/>
+<use href="#ray" transform="rotate(168.5)"/><use href="#ray" transform="rotate(213.5) scale(.98)"/><use href="#ray" transform="rotate(258.5)"/><use href="#ray" transform="rotate(303.5) scale(.98)"/>
+</g>
+<g id="disc">
+<ellipse cx="304" cy="172" rx="52" ry="50" fill="url(#d)"/>
+</g>
+<g id="disc-shading">
+<path fill="#D08F0C" d="M352,153 C366,192 340,222 304,222 C285,222 269,213 260,199 C285,210 315,208 333,192 C345,181 351,168 352,153 Z"/>
+<ellipse cx="286" cy="153" rx="17" ry="11" fill="#FFE57A" opacity=".8" transform="rotate(-35 286 153)"/>
+</g>
+</svg>

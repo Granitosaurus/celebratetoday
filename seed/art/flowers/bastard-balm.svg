@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BCEC9C"/><stop offset="1" stop-color="#7CCB66"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6E886"/><stop offset="1" stop-color="#8DB850"/></linearGradient>
+<radialGradient id="pt" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#EFE6EF"/><stop offset=".72" stop-color="#D3C3D6"/><stop offset="1" stop-color="#9678A6"/></radialGradient>
+<linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9A3C0"/><stop offset="1" stop-color="#EDE3EC"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8E3A86"/><stop offset=".5" stop-color="#B65BAA"/><stop offset="1" stop-color="#C66DBA"/></linearGradient>
+<path id="blade" d="M14 0Q20 -28 44 -41Q53 -64 82 -71L79 -59Q91 -80 116 -80L113 -68Q128 -83 152 -78L147 -66Q166 -77 187 -66L181 -55Q200 -63 217 -51L212 -40Q231 -44 247 -31L242 -22Q261 -18 280 0Q261 18 242 22L247 31Q231 44 212 40L217 51Q200 63 181 55L187 66Q166 77 147 66L152 78Q128 83 113 68L116 80Q91 80 79 59L82 71Q53 64 44 41Q20 28 14 0Z"/>
+<g id="half"><path d="M14 0Q60 10 140 6L280 0Q261 18 242 22L247 31Q231 44 212 40L217 51Q200 63 181 55L187 66Q166 77 147 66L152 78Q128 83 113 68L116 80Q91 80 79 59L82 71Q53 64 44 41Q20 28 14 0Z"/></g>
+<g id="veins" fill="none" stroke="#256329" stroke-linecap="round"><path d="M4 0L250 0" stroke-width="13"/><path d="M60 0Q80 -28 106 -48M115 0Q138 -26 164 -46M170 0Q188 -17 210 -28M60 0Q80 28 106 48M115 0Q138 26 164 46M170 0Q188 17 210 28" stroke-width="8"/></g>
+<path id="side" d="M-22 66C-50 44 -100 56 -106 98C-111 135 -88 158 -62 152C-36 148 -18 128 -8 108Z"/>
+<path id="mid" d="M-28 100C-32 140 -44 170 -52 208C-62 238 -46 256 -24 250Q-10 246 0 254Q10 246 24 250C46 256 62 238 52 208C44 170 32 140 28 100Z"/>
+<path id="blotch" d="M-20 90C-22 80 22 80 20 90C20 130 31 170 34 200C38 228 20 236 8 228Q0 222 -8 228C-20 236 -38 228 -34 200C-31 170 -20 130 -20 90Z"/>
+<g id="hood"><path d="M-52 62Q-28 80 0 68Q28 80 52 62L44 78Q0 90 -44 78Z" fill="#A98FB5" opacity=".55"/><path d="M-54 56C-56 18 -30 0 0 0C30 0 56 18 54 56Q56 70 40 66Q20 52 0 57Q-20 52 -40 66Q-56 70 -54 56Z" fill="url(#pt)"/></g>
+<g id="cup"><path d="M-14 -46C14 -52 48 -30 56 4L76 44L46 28L28 46L4 24L-24 46L-44 28L-74 44L-54 2C-48 -28 -36 -42 -14 -46Z"/></g>
+</defs>
+<g id="stem" fill="none" stroke="url(#st)" stroke-linecap="round">
+<path d="M253 492C260 420 260 300 256 182" stroke="#86B049" stroke-width="26"/>
+<path d="M256 184Q215 170 176 196M256 184Q297 170 336 196" stroke="#8DB850" stroke-width="20"/>
+</g>
+<g id="leaf-left" transform="translate(256 180) scale(-1 1) rotate(-33)"><path d="M0 0H30" stroke="#8DB850" stroke-width="18"/><use xlink:href="#blade" fill="url(#lg)"/><use xlink:href="#half" fill="#256329" opacity=".12"/></g>
+<g id="leaf-right" transform="translate(256 180) rotate(-33)"><path d="M0 0H30" stroke="#8DB850" stroke-width="18"/><use xlink:href="#blade" fill="url(#lg)"/><use xlink:href="#half" fill="#256329" opacity=".25"/></g>
+<g id="leaf-veins"><use xlink:href="#veins" transform="translate(256 180) scale(-1 1) rotate(-33)"/><use xlink:href="#veins" transform="translate(256 180) rotate(-33)"/></g>
+<g id="calyx-left"><use xlink:href="#cup" transform="translate(158 228) rotate(12)" fill="url(#st)"/></g>
+<g id="calyx-right"><use xlink:href="#cup" transform="translate(354 228) rotate(-12)" fill="url(#st)"/></g>
+<g id="side-lobes-left" transform="translate(146 222)" fill="url(#pt)"><use xlink:href="#side"/><use xlink:href="#side" transform="scale(-1 1)"/><path d="M-38 48Q0 30 38 48L40 110Q0 140 -40 110Z" fill="url(#th)"/></g>
+<g id="side-lobes-right" transform="translate(366 222)" fill="url(#pt)"><use xlink:href="#side"/><use xlink:href="#side" transform="scale(-1 1)"/><path d="M-38 48Q0 30 38 48L40 110Q0 140 -40 110Z" fill="url(#th)"/></g>
+<g id="middle-lobe-left" transform="translate(146 222)"><use xlink:href="#mid" fill="url(#pt)"/></g>
+<g id="middle-lobe-right" transform="translate(366 222)"><use xlink:href="#mid" fill="url(#pt)"/></g>
+<g id="lip-blotches" fill="url(#bl)"><use xlink:href="#blotch" transform="translate(146 222)"/><use xlink:href="#blotch" transform="translate(366 222)"/></g>
+<g id="stamens" fill="#B99A5B"><g transform="translate(146 222)"><ellipse cx="-8" cy="67" rx="10" ry="8"/><ellipse cx="8" cy="67" rx="10" ry="8"/><ellipse cy="75" rx="9" ry="8"/></g><g transform="translate(366 222)"><ellipse cx="-8" cy="67" rx="10" ry="8"/><ellipse cx="8" cy="67" rx="10" ry="8"/><ellipse cy="75" rx="9" ry="8"/></g></g>
+<g id="upper-lip-left"><use xlink:href="#hood" transform="translate(146 222)"/></g>
+<g id="upper-lip-right"><use xlink:href="#hood" transform="translate(366 222)"/></g>
+</svg>

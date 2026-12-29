@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="gFruit" cx="0.34" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#DDAE82"/>
+      <stop offset="0.5" stop-color="#B07B50"/>
+      <stop offset="1" stop-color="#7A4C2F"/>
+    </radialGradient>
+    <linearGradient id="gStem" gradientUnits="userSpaceOnUse" x1="180" y1="60" x2="420" y2="330">
+      <stop offset="0" stop-color="#C6BF58"/>
+      <stop offset="0.5" stop-color="#A9A044"/>
+      <stop offset="1" stop-color="#8F7440"/>
+    </linearGradient>
+    <radialGradient id="gBud" cx="0.34" cy="0.28" r="0.8">
+      <stop offset="0" stop-color="#F1EDA6"/>
+      <stop offset="0.45" stop-color="#CFC95F"/>
+      <stop offset="1" stop-color="#8E8A34"/>
+    </radialGradient>
+    <linearGradient id="gBack" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="-168">
+      <stop offset="0" stop-color="#8F1D2C"/>
+      <stop offset="0.5" stop-color="#B92935"/>
+      <stop offset="1" stop-color="#D64A4C"/>
+    </linearGradient>
+    <linearGradient id="gFront" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="-168">
+      <stop offset="0" stop-color="#A82432"/>
+      <stop offset="0.45" stop-color="#DC4448"/>
+      <stop offset="1" stop-color="#F28D84"/>
+    </linearGradient>
+    <linearGradient id="gBase" gradientUnits="userSpaceOnUse" x1="0" y1="-30" x2="0" y2="-125">
+      <stop offset="0" stop-color="#7E1626"/>
+      <stop offset="0.5" stop-color="#8F1D2C" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#8F1D2C" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="gDisc" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#F4D35E"/>
+      <stop offset="1" stop-color="#D79A35"/>
+    </radialGradient>
+    <linearGradient id="gHood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F0B4CF"/>
+      <stop offset="0.5" stop-color="#D677A6"/>
+      <stop offset="1" stop-color="#A33C70"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8 0)">
+  <g id="fruit">
+    <circle cx="388" cy="400" r="86" fill="url(#gFruit)"/>
+  </g>
+  <g id="fruit-texture" transform="translate(-15 -6)">
+    <path d="M428 350C444 352 458 364 460 378C446 380 430 368 428 350Z" fill="#7A4C2F" opacity="0.5"/>
+    <path d="M376 394C392 386 408 394 410 406C396 414 380 410 376 394Z" fill="#7A4C2F" opacity="0.45"/>
+    <path d="M430 408C446 402 462 412 460 426C446 432 430 424 430 408Z" fill="#6B4027" opacity="0.5"/>
+    <path d="M384 446C398 436 418 444 420 458C406 468 388 462 384 446Z" fill="#6B4027" opacity="0.5"/>
+    <path d="M388 362C398 354 412 358 414 368C404 376 390 374 388 362Z" fill="#EBC49B" opacity="0.6"/>
+    <path d="M346 424C358 418 370 426 370 438C358 444 346 438 346 424Z" fill="#E3B88D" opacity="0.5"/>
+  </g>
+  <g id="stem" fill="none" stroke="url(#gStem)" stroke-linecap="round">
+    <path d="M214 142C300 156 384 190 390 316" stroke-width="15"/>
+    <path d="M190 250C192 190 224 140 240 60" stroke-width="23"/>
+    <path d="M221 128C212 108 198 96 178 84M230 104C254 100 280 94 302 82M216 146C236 146 254 142 268 134" stroke-width="13"/>
+    <path d="M375 320Q390 313 405 320" stroke-width="15"/>
+  </g>
+  <g id="buds" fill="url(#gBud)">
+    <circle cx="270" cy="137" r="28"/>
+    <circle cx="308" cy="78" r="31"/>
+    <circle cx="172" cy="82" r="31"/>
+    <circle cx="241" cy="51" r="31"/>
+  </g>
+  <g id="back-petals" fill="url(#gBack)">
+    <path transform="translate(188 318) rotate(31)" d="M-16 -20C-42 -50 -65 -80 -63 -112C-60 -146 -30 -166 2 -168C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+    <path transform="translate(188 318) rotate(149)" d="M-16 -20C-42 -50 -65 -80 -62 -112C-58 -146 -30 -168 0 -168C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+    <path transform="translate(188 318) rotate(270)" d="M-16 -20C-42 -50 -65 -80 -62 -112C-58 -146 -30 -166 0 -167C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+  </g>
+  <g id="front-petals" fill="url(#gFront)">
+    <path transform="translate(188 318) rotate(330)" d="M-16 -20C-42 -50 -65 -80 -62 -112C-58 -146 -30 -167 0 -168C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+    <path transform="translate(188 318) rotate(90)" d="M-16 -20C-42 -50 -65 -80 -62 -112C-58 -146 -30 -166 0 -167C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+    <path transform="translate(188 318) rotate(211)" d="M-16 -20C-42 -50 -65 -80 -62 -112C-58 -146 -30 -167 0 -168C32 -166 60 -144 61 -112C63 -80 40 -50 16 -20Z"/>
+  </g>
+  <g id="petal-shading">
+    <g fill="url(#gBase)">
+      <path transform="translate(188 318) rotate(31)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+      <path transform="translate(188 318) rotate(90)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+      <path transform="translate(188 318) rotate(149)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+      <path transform="translate(188 318) rotate(211)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+      <path transform="translate(188 318) rotate(270)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+      <path transform="translate(188 318) rotate(330)" d="M-14 -20C-34 -60 -28 -104 0 -128C28 -104 34 -60 14 -20Z"/>
+    </g>
+    <g fill="#F9B5AA" opacity="0.75">
+      <path transform="translate(188 318) rotate(31)" d="M-50 -122C-44 -148 -22 -161 2 -161C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+      <path transform="translate(188 318) rotate(90)" d="M-50 -122C-44 -148 -22 -160 0 -160C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+      <path transform="translate(188 318) rotate(149)" d="M-50 -122C-44 -148 -22 -161 0 -161C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+      <path transform="translate(188 318) rotate(211)" d="M-50 -122C-44 -148 -22 -161 0 -161C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+      <path transform="translate(188 318) rotate(270)" d="M-50 -122C-44 -148 -22 -160 0 -160C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+      <path transform="translate(188 318) rotate(330)" d="M-50 -122C-44 -148 -22 -161 0 -161C22 -160 40 -150 48 -132C22 -148 -20 -148 -50 -122Z"/>
+    </g>
+    <path d="M188 258C232 258 248 290 250 330C274 370 256 432 188 436C120 432 102 370 126 330C128 290 144 258 188 258Z" fill="#7E1626" opacity="0.55"/>
+  </g>
+  <g id="stamen-disc">
+    <circle cx="188" cy="310" r="44" fill="url(#gDisc)"/>
+    <circle cx="188" cy="310" r="42" fill="none" stroke="#FBE58F" stroke-width="14" stroke-linecap="round" stroke-dasharray="0.1 18.75"/>
+    <circle cx="188" cy="310" r="25" fill="none" stroke="#FFF0B0" stroke-width="13" stroke-linecap="round" stroke-dasharray="0.1 17.35"/>
+  </g>
+  <g id="disc-centre">
+    <circle cx="188" cy="310" r="13" fill="#C65A5E"/>
+  </g>
+  <g id="stamen-hood">
+    <path d="M134 354C146 342 162 352 188 352C214 352 230 342 242 354C258 378 238 416 188 418C138 416 118 378 134 354Z" fill="url(#gHood)"/>
+  </g>
+  <g id="hood-filaments" stroke-linecap="round">
+    <path d="M150 372Q138 374 131 384M160 382Q146 394 139 411M174 388Q166 412 162 431M188 388L189 439M202 388Q212 412 216 431M216 382Q232 394 239 410M226 372Q238 374 245 383" fill="none" stroke="#C65F94" stroke-width="13"/>
+    <path d="M131 384h.1M139 411h.1M162 431h.1M189 439h.1M216 431h.1M239 410h.1M245 383h.1" fill="none" stroke="#F9DC6C" stroke-width="20"/>
+    <path d="M156 380h.1M171 405h.1M190 388h.1M207 407h.1M222 381h.1" fill="none" stroke="#F4D35E" stroke-width="15"/>
+  </g>
+  </g>
+</svg>

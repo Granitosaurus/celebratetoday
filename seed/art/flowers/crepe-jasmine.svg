@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leafL" gradientUnits="userSpaceOnUse" x1="120" y1="60" x2="240" y2="-60">
+    <stop offset="0" stop-color="#55A457"/><stop offset="1" stop-color="#2F6B3A"/>
+  </linearGradient>
+  <linearGradient id="leafR" gradientUnits="userSpaceOnUse" x1="180" y1="-60" x2="240" y2="60">
+    <stop offset="0" stop-color="#4C984F"/><stop offset="1" stop-color="#2B6236"/>
+  </linearGradient>
+  <linearGradient id="petal" gradientUnits="userSpaceOnUse" x1="-40" y1="-170" x2="50" y2="-30">
+    <stop offset="0" stop-color="#FDFDF8"/><stop offset="0.45" stop-color="#EEF1F1"/><stop offset="1" stop-color="#BFCBD7"/>
+  </linearGradient>
+  <linearGradient id="bud" x1="0" y1="1" x2="0" y2="0">
+    <stop offset="0" stop-color="#7FAE35"/><stop offset="0.42" stop-color="#9CC451"/><stop offset="0.66" stop-color="#F3F3D6"/><stop offset="1" stop-color="#D3DE9C"/>
+  </linearGradient>
+  <radialGradient id="eye" cx="0.38" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#FBE275"/><stop offset="0.6" stop-color="#F2CF4A"/><stop offset="1" stop-color="#D9A51E"/>
+  </radialGradient>
+  <path id="p" d="M-14,-8 C-18,-55 -40,-88 -40,-124 C-40,-156 -16,-160 8,-164 C24,-169 38,-182 50,-172 C70,-154 74,-122 62,-96 C50,-68 22,-50 16,-8 Z"/>
+</defs>
+<g id="stem">
+  <path d="M250,260 C246,350 250,420 270,486" fill="none" stroke="#86B043" stroke-width="22" stroke-linecap="round"/>
+</g>
+<g id="leaf-left">
+  <path transform="translate(290,250) rotate(145)" d="M0,0 C70,-76 210,-86 338,0 C220,80 80,76 0,0 Z" fill="url(#leafL)"/>
+</g>
+<g id="leaf-right">
+  <path transform="translate(215,250) rotate(35)" d="M0,0 C70,-76 210,-86 338,0 C220,80 80,76 0,0 Z" fill="url(#leafR)"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#B5DC84" stroke-linecap="round">
+  <g transform="translate(290,250) rotate(145)">
+    <path d="M50,0 Q180,-9 312,-1" stroke-width="16"/>
+    <path d="M150,-5 Q186,-12 208,-40 M216,-5 Q244,-10 262,-30 M150,-5 Q186,4 208,37 M216,-5 Q244,3 262,27" stroke-width="12"/>
+  </g>
+  <g transform="translate(215,250) rotate(35)">
+    <path d="M50,0 Q180,-9 312,-1" stroke-width="16"/>
+    <path d="M150,-5 Q186,-12 208,-40 M216,-5 Q244,-10 262,-30 M150,-5 Q186,4 208,37 M216,-5 Q244,3 262,27" stroke-width="12"/>
+  </g>
+</g>
+<g id="bud-stems" fill="none" stroke="#86B043" stroke-width="15" stroke-linecap="round">
+  <path d="M260,220 C290,180 300,150 308,122"/>
+  <path d="M265,230 C310,185 345,160 377,120"/>
+  <path d="M270,240 C330,200 370,190 414,174"/>
+</g>
+<g id="buds" fill="url(#bud)">
+  <path transform="translate(306,128) rotate(10)" d="M0,6 C-28,-8 -24,-60 2,-108 C24,-64 28,-10 0,6 Z"/>
+  <path transform="translate(372,126) rotate(40)" d="M0,6 C-28,-8 -24,-60 2,-112 C24,-66 28,-10 0,6 Z"/>
+  <path transform="translate(408,177) rotate(68)" d="M0,6 C-25,-8 -22,-52 2,-90 C22,-54 25,-10 0,6 Z"/>
+</g>
+<g id="petals" fill="url(#petal)" transform="translate(250,252)">
+  <use href="#p" transform="rotate(-10)"/>
+  <use href="#p" transform="rotate(62)"/>
+  <use href="#p" transform="rotate(134)"/>
+  <use href="#p" transform="rotate(206)"/>
+  <use href="#p" transform="rotate(278)"/>
+  <circle r="34" fill="#E4E9EC"/>
+</g>
+<g id="petal-shading" transform="translate(250,252)" fill="#C3CEDA">
+  <path id="s" transform="rotate(-10)" d="M-12,-20 C-18,-60 -40,-92 -40,-124 C-40,-138 -35,-147 -28,-152 C-28,-115 -12,-75 4,-32 Z"/>
+  <use href="#s" transform="rotate(72)"/>
+  <use href="#s" transform="rotate(144)"/>
+  <use href="#s" transform="rotate(216)"/>
+  <use href="#s" transform="rotate(288)"/>
+</g>
+<g id="flower-eye">
+  <circle cx="250" cy="252" r="23" fill="url(#eye)"/>
+</g>
+</svg>

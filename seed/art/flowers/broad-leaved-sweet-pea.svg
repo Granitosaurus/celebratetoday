@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="bn" x1="0.2" y1="0" x2="0.65" y2="1">
+    <stop offset="0" stop-color="#FFC2EC"/><stop offset="0.45" stop-color="#F572CD"/><stop offset="1" stop-color="#D945AD"/>
+  </linearGradient>
+  <linearGradient id="bk" x1="0.2" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#D944AE"/><stop offset="1" stop-color="#B3208A"/>
+  </linearGradient>
+  <linearGradient id="wg" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#E0389F"/><stop offset="1" stop-color="#B3187A"/>
+  </linearGradient>
+  <linearGradient id="kl" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#FFE6F4"/><stop offset="1" stop-color="#F7B5DC"/>
+  </linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F5C0CE"/><stop offset="1" stop-color="#D98AA0"/>
+  </linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#B2E690"/><stop offset="1" stop-color="#76BE5C"/>
+  </linearGradient>
+  <path id="banner" d="M0,-37 C6,-52 24,-60 43,-53 C64,-45 74,-20 67,6 C58,35 30,49 0,50 C-30,49 -58,35 -67,6 C-74,-20 -64,-45 -43,-53 C-24,-60 -6,-52 0,-37Z"/>
+  <g id="veins" fill="none" stroke="#C02C96" stroke-width="5" stroke-linecap="round">
+    <path d="M0,4 L0,-24"/>
+    <path d="M-9,6 Q-18,-18 -36,-34"/>
+    <path d="M9,6 Q18,-18 36,-34"/>
+    <path d="M-22,10 Q-36,0 -50,-4"/>
+    <path d="M22,10 Q36,0 50,-4"/>
+  </g>
+  <g id="wk">
+    <path fill="url(#wg)" d="M-3,6 C-23,-3 -44,12 -41,32 C-38,50 -20,58 -7,48 C1,36 3,18 -3,6Z"/>
+    <path fill="url(#wg)" d="M3,6 C23,-3 44,12 41,32 C38,50 20,58 7,48 C-1,36 -3,18 3,6Z"/>
+    <path fill="url(#kl)" d="M0,15 C10,23 16,39 12,52 C8,67 -8,67 -12,52 C-16,39 -10,23 0,15Z"/>
+  </g>
+</defs>
+<g id="tendril" fill="none" stroke="#93C263" stroke-width="13" stroke-linecap="round">
+  <path d="M258,464 C300,438 312,408 332,388 C354,366 390,370 390,344 C390,318 350,316 346,339 C343,356 362,362 370,349"/>
+</g>
+<g id="stem" fill="none" stroke="#93C263" stroke-linecap="round">
+  <path stroke-width="19" d="M250,492 C262,440 250,390 254,330 C258,250 262,150 254,52"/>
+  <path stroke-width="12" d="M258,118 Q236,108 226,88 M258,92 Q280,80 288,62"/>
+</g>
+<g id="leaflet-left">
+  <path fill="url(#lf)" d="M253,470 C206,427 124,374 26,378 C70,452 168,500 253,470Z"/>
+  <path fill="none" stroke="#D2F0B0" stroke-width="8" stroke-linecap="round" d="M243,464 Q152,426 58,390"/>
+</g>
+<g id="leaflet-right">
+  <path fill="url(#lf)" d="M255,470 C300,422 386,376 486,388 C440,462 340,504 255,470Z"/>
+  <path fill="none" stroke="#D2F0B0" stroke-width="8" stroke-linecap="round" d="M267,465 Q358,432 454,398"/>
+</g>
+<g id="buds">
+  <path fill="url(#bd)" d="M254,20 C274,32 280,56 267,72 C257,82 241,76 239,62 C237,45 243,31 254,20Z"/>
+  <path fill="url(#bd)" transform="translate(-4,13)" d="M204,48 C225,48 244,62 244,80 C243,94 228,99 217,90 C206,80 203,64 204,48Z"/>
+  <path fill="url(#bd)" transform="translate(2,-11)" d="M308,44 C311,65 303,85 287,90 C273,92 266,79 273,67 C281,54 293,47 308,44Z"/>
+  <path fill="#86B85C" d="M240,65 Q254,75 270,65 Q266,86 255,86 Q242,84 240,65Z"/>
+  <path fill="#86B85C" transform="translate(-4,13)" d="M220,93 Q233,90 243,77 Q250,98 238,102 Q227,104 220,93Z"/>
+  <path fill="#86B85C" transform="translate(2,-11)" d="M269,74 Q277,87 292,89 Q284,102 274,97 Q265,90 269,74Z"/>
+</g>
+<g id="blossoms-back">
+  <use href="#banner" fill="url(#bk)" transform="translate(208,160) rotate(-24) scale(0.93)"/>
+  <use href="#banner" fill="url(#bn)" transform="translate(276,139) rotate(10)"/>
+</g>
+<g id="blossom-left">
+  <use href="#banner" fill="url(#bn)" transform="translate(199,226) rotate(-12)"/>
+</g>
+<g id="blossom-right">
+  <use href="#banner" fill="url(#bn)" transform="translate(314,247) rotate(13)"/>
+</g>
+<g id="blossom-front">
+  <use href="#banner" fill="url(#bn)" transform="translate(236,343) rotate(-4) scale(1.04)"/>
+</g>
+<g id="banner-veins">
+  <use href="#veins" transform="translate(276,139) rotate(10)"/>
+  <use href="#veins" transform="translate(199,226) rotate(-12)"/>
+  <use href="#veins" transform="translate(314,247) rotate(13)"/>
+  <use href="#veins" transform="translate(236,343) rotate(-4) scale(1.04)"/>
+</g>
+<g id="wings-and-keel">
+  <use href="#wk" transform="translate(276,139) rotate(10)"/>
+  <use href="#wk" transform="translate(199,226) rotate(-12)"/>
+  <use href="#wk" transform="translate(314,247) rotate(13)"/>
+  <use href="#wk" transform="translate(236,343) rotate(-4) scale(1.04)"/>
+</g>
+</svg>

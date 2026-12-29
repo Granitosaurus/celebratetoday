@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7DA70"/><stop offset="1" stop-color="#86B44C"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#84C962"/><stop offset="1" stop-color="#519C44"/></linearGradient>
+<linearGradient id="lfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67AD4E"/><stop offset="1" stop-color="#438A3A"/></linearGradient>
+<linearGradient id="bf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DDF288"/><stop offset="1" stop-color="#9CC652"/></linearGradient>
+<linearGradient id="bb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9DC558"/><stop offset="1" stop-color="#6A9C3C"/></linearGradient>
+<radialGradient id="pt" cx="0" cy="0" r="100" gradientUnits="userSpaceOnUse"><stop offset="0.2" stop-color="#EBC812"/><stop offset="0.65" stop-color="#FBE522"/><stop offset="1" stop-color="#FFF04A"/></radialGradient>
+<radialGradient id="th"><stop offset="0" stop-color="#9DA428"/><stop offset="0.65" stop-color="#BDBB28"/><stop offset="1" stop-color="#C9B514" stop-opacity="0"/></radialGradient>
+<!-- petal points up from the flower centre, notched outer edge -->
+<path id="p" d="M0,6 C-18,-8 -61,-42 -58,-70 C-56,-98 -27,-104 -9,-93 Q-3,-88 0,-78 Q3,-88 9,-93 C27,-104 56,-98 58,-70 C61,-42 18,-8 0,6Z"/>
+<!-- blade from base (0,0) to tip (170,0) -->
+<path id="l" d="M0,-5 C35,-32 85,-34 172,0 C90,32 35,30 0,5Z"/>
+<path id="m" d="M0,-7 C50,-9 100,-5 148,0 C100,4 50,6 0,7Z"/>
+<path id="b" d="M0,0 C-20,-14 -20,-48 -9,-72 Q-3,-88 1,-102 Q5,-86 11,-72 C21,-46 19,-14 0,0Z"/>
+</defs>
+<g id="stem"><path d="M229,492 C233,400 233,260 237,130 L257,130 C259,260 259,400 257,492 Q243,498 229,492Z" fill="url(#st)"/></g>
+<g id="leaves-back">
+<use xlink:href="#l" transform="translate(246,322) rotate(-12) scale(0.82)" fill="url(#lfb)"/>
+<use xlink:href="#l" transform="translate(244,392) rotate(195) scale(0.95,-0.95)" fill="url(#lfb)"/>
+</g>
+<g id="leaves-front">
+<use xlink:href="#l" transform="translate(246,369) rotate(7)" fill="url(#lf)"/>
+<use xlink:href="#l" transform="translate(243,329) rotate(163) scale(1,-1)" fill="url(#lf)"/>
+<use xlink:href="#l" transform="translate(246,453) rotate(-9)" fill="url(#lf)"/>
+<use xlink:href="#l" transform="translate(242,450) rotate(170) scale(1,-1)" fill="url(#lf)"/>
+</g>
+<g id="leaf-midribs" fill="#D8F0A0">
+<use xlink:href="#m" transform="translate(246,369) rotate(7)"/>
+<use xlink:href="#m" transform="translate(243,329) rotate(163)"/>
+<use xlink:href="#m" transform="translate(246,453) rotate(-9)"/>
+<use xlink:href="#m" transform="translate(242,450) rotate(170)"/>
+</g>
+<g id="buds-back" fill="url(#bb)">
+<use xlink:href="#b" transform="translate(236,140) rotate(-43) scale(1.05)"/>
+<use xlink:href="#b" transform="translate(258,140) rotate(43) scale(1.05)"/>
+<use xlink:href="#b" transform="translate(239,125) rotate(-18) scale(1.08)"/>
+<use xlink:href="#b" transform="translate(256,125) rotate(18) scale(1.08)"/>
+</g>
+<g id="buds-front">
+<path d="M239,175 C215,160 185,157 164,142 C194,134 222,140 248,155 C270,138 298,132 328,139 C308,157 278,160 255,176Z" fill="url(#lf)"/>
+<use xlink:href="#b" transform="translate(236,153) rotate(-68) scale(0.88)" fill="url(#bf)"/>
+<use xlink:href="#b" transform="translate(258,153) rotate(68) scale(0.88)" fill="url(#bf)"/>
+<use xlink:href="#b" transform="translate(247,142) rotate(0) scale(1.1,1.18)" fill="url(#bf)"/>
+<use xlink:href="#b" transform="translate(241,164) rotate(-27) scale(0.9)" fill="url(#bf)"/>
+<use xlink:href="#b" transform="translate(253,164) rotate(27) scale(0.9)" fill="url(#bf)"/>
+</g>
+<g id="flower-tubes" fill="none" stroke-linecap="round">
+<path d="M247,312 C285,298 300,260 345,238" stroke="#8DB548" stroke-width="18"/>
+<path d="M243,285 C200,278 180,230 125,220" stroke="#8DB548" stroke-width="17"/>
+</g>
+<g id="side-flower">
+<g transform="translate(120,216) rotate(-26) scale(0.67,0.88)">
+<use xlink:href="#p" transform="rotate(-90)" fill="#DDB90F"/>
+<use xlink:href="#p" transform="rotate(90)" fill="#DDB90F"/>
+<use xlink:href="#p" transform="rotate(0)" fill="url(#pt)"/>
+<use xlink:href="#p" transform="rotate(180)" fill="url(#pt)"/>
+<circle r="36" fill="url(#th)"/>
+<path d="M-27,-18 L27,18 M-27,18 L27,-18" stroke="#FBF8B8" stroke-width="15" stroke-linecap="round" fill="none"/>
+</g>
+</g>
+<g id="main-flower-petals">
+<g transform="translate(362,232) rotate(8) scale(0.91)">
+<use xlink:href="#p" transform="rotate(0)" fill="url(#pt)"/>
+<use xlink:href="#p" transform="rotate(90) translate(0,-3) scale(1.05)" fill="#D3AD0C"/>
+<use xlink:href="#p" transform="rotate(90)" fill="url(#pt)"/>
+<use xlink:href="#p" transform="rotate(180) translate(0,-3) scale(1.05)" fill="#D3AD0C"/>
+<use xlink:href="#p" transform="rotate(180)" fill="url(#pt)"/>
+<use xlink:href="#p" transform="rotate(270) translate(0,-3) scale(1.05)" fill="#D3AD0C"/>
+<use xlink:href="#p" transform="rotate(270)" fill="url(#pt)"/>
+<!-- tuck the first petal's left side over the last one -->
+<path d="M0,6 C-18,-8 -40,-25 -50,-45 L-40,-75 L0,-60Z" fill="url(#pt)" opacity="0.6"/>
+</g>
+</g>
+<g id="petal-shading">
+<g transform="translate(362,232) rotate(8) scale(0.91)" fill="#DDB90F">
+<path id="v" d="M-4,-25 Q-2,-50 0,-68 Q2,-50 4,-25Z M-10,-27 Q-22,-42 -29,-64 Q-16,-48 -5,-31Z M10,-27 Q22,-42 29,-64 Q16,-48 5,-31Z"/>
+<use xlink:href="#v" transform="rotate(90)"/>
+<use xlink:href="#v" transform="rotate(180)"/>
+<use xlink:href="#v" transform="rotate(270)"/>
+</g>
+</g>
+<g id="flower-throat"><circle cx="362" cy="232" r="44" fill="url(#th)"/></g>
+<g id="stamens" transform="translate(362,232) rotate(8) scale(0.91)">
+<g stroke="#F6F2A0" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M0,0 L18,-44 M0,0 L44,-18 M0,0 L44,18 M0,0 L18,44 M0,0 L-18,44 M0,0 L-44,18 M0,0 L-44,-18 M0,0 L-18,-44"/>
+</g>
+<g stroke="#FCF9BC" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M18,-44 h0.1 M44,-18 h0.1 M44,18 h0.1 M18,44 h0.1 M-18,44 h0.1 M-44,18 h0.1 M-44,-18 h0.1 M-18,-44 h0.1"/>
+</g>
+</g>
+<g id="stigma" transform="translate(362,232) rotate(8) scale(0.91)" fill="none" stroke-linecap="round">
+<path d="M-28,0 H28 M0,-28 V28" stroke="#77791A" stroke-width="23"/>
+<path d="M-28,0 H28 M0,-28 V28" stroke="#FCFAC4" stroke-width="14"/>
+</g>
+</svg>

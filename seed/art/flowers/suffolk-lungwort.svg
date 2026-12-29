@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6F086"/><stop offset="1" stop-color="#84CE55"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CD868"/><stop offset="1" stop-color="#64B047"/></linearGradient>
+<radialGradient id="v" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="39"><stop offset="0.15" stop-color="#8E66D6"/><stop offset="0.6" stop-color="#B496F4"/><stop offset="1" stop-color="#DED0FD"/></radialGradient>
+<linearGradient id="vs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4C2FB"/><stop offset="1" stop-color="#A382E8"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA8CC"/><stop offset="1" stop-color="#F0609A"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9E5067"/><stop offset="1" stop-color="#76384C"/></linearGradient>
+<path id="leaf" d="M0,0 C12,-52 80,-60 184,0 C100,56 18,50 0,0Z"/>
+<path id="rib" d="M2,0 Q70,-7 148,-1" fill="none" stroke-linecap="round"/>
+<path id="cal" d="M0,-7 C10,-17 22,-16 44,-19 L31,-7 L45,0 L31,7 L44,19 C22,16 10,17 0,7Z" fill="url(#c)"/>
+<path id="fun" d="M22,-9 L42,-10 C54,-13 57,-24 71,-27 Q84,-28 79,-14 Q90,-7 80,0 Q90,8 79,14 Q84,28 71,27 C57,24 54,13 42,10 L22,9Z"/>
+<path id="pet" d="M0,0 C-23,-9 -29,-37 0,-38 C29,-37 23,-9 0,0Z"/>
+</defs>
+<g id="back-leaves">
+<use xlink:href="#leaf" fill="url(#lb)" transform="translate(235,262) rotate(-20) scale(.9)"/>
+<use xlink:href="#leaf" fill="url(#lb)" transform="translate(236,215) rotate(-140) scale(.76)"/>
+</g>
+<g id="stem">
+<path d="M242,486 C230,400 218,300 228,220 C236,130 276,66 374,88" fill="none" stroke="#9AB05A" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="front-leaves">
+<use xlink:href="#leaf" fill="url(#lf)" transform="translate(232,442) rotate(-160)"/>
+<use xlink:href="#leaf" fill="url(#lf)" transform="translate(225,388) rotate(-8) scale(1.04)"/>
+<use xlink:href="#leaf" fill="url(#lf)" transform="translate(223,312) rotate(-156) scale(1.04)"/>
+</g>
+<g id="leaf-midribs" stroke="#DCF0A6" stroke-width="7">
+<use xlink:href="#rib" transform="translate(235,262) rotate(-20) scale(.9)"/>
+<use xlink:href="#rib" transform="translate(236,215) rotate(-140) scale(.76)"/>
+<use xlink:href="#rib" transform="translate(232,442) rotate(-160)"/>
+<use xlink:href="#rib" transform="translate(225,388) rotate(-8) scale(1.04)"/>
+<use xlink:href="#rib" transform="translate(223,312) rotate(-156) scale(1.04)"/>
+</g>
+<g id="calyces">
+<path d="M296,98 L286,112 M335,80 L325,92 M370,88 L382,96" fill="none" stroke="#9AB05A" stroke-width="12" stroke-linecap="round"/>
+<use xlink:href="#cal" transform="translate(296,94) rotate(-148)"/>
+<use xlink:href="#cal" transform="translate(358,84) rotate(-48)"/>
+<use xlink:href="#cal" transform="translate(316,82) rotate(82) scale(1.15)"/>
+<use xlink:href="#cal" transform="translate(372,90) rotate(52) scale(1.15)"/>
+<use xlink:href="#cal" transform="translate(284,112) rotate(122)"/>
+<use xlink:href="#cal" transform="translate(378,94) rotate(4)"/>
+<use xlink:href="#cal" transform="translate(326,80) rotate(-97) scale(.85)"/>
+</g>
+<g id="pink-buds" fill="url(#p)">
+<path transform="translate(378,94) rotate(4)" d="M30,-10 C46,-19 66,-14 72,0 C66,14 46,19 30,10Z"/>
+<path transform="translate(326,80) rotate(-97) scale(.85)" d="M30,-10 C46,-19 66,-14 71,0 C66,14 46,19 30,10Z"/>
+</g>
+<g id="pink-flowers">
+<use xlink:href="#fun" fill="url(#p)" transform="translate(284,112) rotate(122) scale(1.08)"/>
+<ellipse transform="translate(284,112) rotate(122) scale(1.08)" cx="78" cy="0" rx="6" ry="17" fill="#D04880"/>
+</g>
+<g id="violet-flowers-side">
+<use xlink:href="#fun" fill="url(#vs)" transform="translate(296,94) rotate(-148)"/>
+<ellipse transform="translate(296,94) rotate(-148)" cx="77" cy="0" rx="6" ry="18" fill="#8058C0"/>
+<use xlink:href="#fun" fill="url(#vs)" transform="translate(358,84) rotate(-48)"/>
+<ellipse transform="translate(358,84) rotate(-48)" cx="77" cy="0" rx="6" ry="18" fill="#8058C0"/>
+</g>
+<g id="violet-flowers-front" fill="url(#v)" stroke="#F0EAFF" stroke-width="3">
+<g transform="translate(326,166) rotate(12) scale(1.05)"><use xlink:href="#pet"/><use xlink:href="#pet" transform="rotate(72)"/><use xlink:href="#pet" transform="rotate(144)"/><use xlink:href="#pet" transform="rotate(216)"/><use xlink:href="#pet" transform="rotate(288)"/></g>
+<g transform="translate(417,152) rotate(44) scale(1.05)"><use xlink:href="#pet"/><use xlink:href="#pet" transform="rotate(72)"/><use xlink:href="#pet" transform="rotate(144)"/><use xlink:href="#pet" transform="rotate(216)"/><use xlink:href="#pet" transform="rotate(288)"/></g>
+</g>
+<g id="petal-veins" stroke="#7A4CBA" stroke-width="3.5" stroke-linecap="round">
+<path transform="translate(326,166) rotate(12)" d="M0,-10V-20 M9.5,-3L19,-6 M6,8L12,16 M-6,8L-12,16 M-9.5,-3L-19,-6"/>
+<path transform="translate(417,152) rotate(44)" d="M0,-10V-20 M9.5,-3L19,-6 M6,8L12,16 M-6,8L-12,16 M-9.5,-3L-19,-6"/>
+</g>
+<g id="flower-throats" fill="#552C86">
+<circle cx="326" cy="166" r="9"/>
+<circle cx="417" cy="152" r="9"/>
+</g>
+</svg>

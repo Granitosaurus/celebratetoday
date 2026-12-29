@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B4D47E"/><stop offset="1" stop-color="#7A9C4C"/></linearGradient>
+<linearGradient id="bu" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#DDB0F8"/><stop offset="1" stop-color="#AA6ADC"/></linearGradient>
+<linearGradient id="up" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#C792CE"/><stop offset="1" stop-color="#96609F"/></linearGradient>
+<linearGradient id="lo" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F0DFA2"/><stop offset="1" stop-color="#C6AC68"/></linearGradient>
+<path id="bud" d="M-6,4C-8,-6 -15,-16 -14,-27C-13,-41 13,-41 14,-27C15,-16 8,-6 6,4Z"/>
+<path id="tip" d="M-13,-30C-13,-37 -10,-40 -7,-41L-4,-35L0,-42L4,-35L7,-41C10,-40 13,-37 13,-30Q0,-23 -13,-30Z"/>
+<path id="bell" d="M-8,0C-17,4 -18,18 -16,32L-17,52Q0,58 17,52L16,32C18,18 17,4 8,0Q0,-4 -8,0Z"/>
+<path id="rim" d="M-15,51L-8,55L0,52L8,55L15,51" fill="none" stroke="#8A6B3E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</defs>
+<g id="stem"><path d="M243,215L269,215L270,484Q256,496 242,484Z" fill="url(#st)"/><path d="M256,150C249,180 243,210 243,254Q256,266 269,254C269,210 263,180 256,150Z" fill="#8766DC"/></g>
+<g id="tassel-stalks-back" fill="none" stroke="#8766DC" stroke-width="12" stroke-linecap="round">
+<path d="M256,190C255,150 254,110 254,76"/>
+<path d="M256,205C262,155 282,115 304,86"/>
+<path d="M256,205C248,155 228,115 208,86"/>
+<path d="M258,220C302,200 334,150 350,112"/>
+<path d="M254,220C210,200 178,150 162,112"/>
+<path d="M258,232C310,230 360,195 382,156"/>
+<path d="M254,232C202,230 152,195 130,156"/>
+<path d="M258,242C296,258 346,250 377,214"/>
+<path d="M254,242C216,258 166,250 135,214"/>
+</g>
+<g id="tassel-buds-back" fill="url(#bu)">
+<use href="#bud" transform="translate(254,76)"/>
+<use href="#bud" transform="translate(304,86) rotate(33)"/>
+<use href="#bud" transform="translate(208,86) rotate(-33)"/>
+<use href="#bud" transform="translate(350,112) rotate(24)"/>
+<use href="#bud" transform="translate(162,112) rotate(-24)"/>
+<use href="#bud" transform="translate(382,156) rotate(33)"/>
+<use href="#bud" transform="translate(130,156) rotate(-33)"/>
+<use href="#bud" transform="translate(377,214) rotate(48)"/>
+<use href="#bud" transform="translate(135,214) rotate(-48)"/>
+</g>
+<g id="lower-bell-stalks" fill="none" stroke="#8CB05C" stroke-width="12" stroke-linecap="round">
+<path d="M256,372Q236,346 214,356"/><path d="M256,378Q278,352 298,362"/><path d="M256,424Q238,398 216,408"/><path d="M256,434Q276,406 296,416"/><path d="M256,398Q270,378 258,386"/>
+</g>
+<g id="lower-bells" fill="url(#lo)">
+<use href="#bell" transform="translate(214,355) rotate(34)"/><use href="#bell" transform="translate(298,361) rotate(-34)"/><use href="#bell" transform="translate(217,407) rotate(26)"/><use href="#bell" transform="translate(295,415) rotate(-28)"/><use href="#bell" transform="translate(258,383) rotate(-5)" stroke="#A88E50" stroke-width="4"/>
+</g>
+<g id="lower-bell-rims">
+<use href="#rim" transform="translate(214,355) rotate(34)"/><use href="#rim" transform="translate(298,361) rotate(-34)"/><use href="#rim" transform="translate(217,407) rotate(26)"/><use href="#rim" transform="translate(295,415) rotate(-28)"/><use href="#rim" transform="translate(258,383) rotate(-5)"/>
+</g>
+<g id="upper-bell-stalks" fill="none" stroke="#9A68A4" stroke-width="12" stroke-linecap="round">
+<path d="M256,272Q238,252 222,264"/><path d="M256,272Q274,252 290,264"/><path d="M256,318Q236,296 216,308"/><path d="M256,320Q278,298 298,312"/><path d="M256,300Q266,292 262,304"/>
+</g>
+<g id="upper-bells" fill="url(#up)">
+<use href="#bell" transform="translate(222,262) rotate(43)"/><use href="#bell" transform="translate(290,262) rotate(-43)"/><use href="#bell" transform="translate(216,307) rotate(24)"/><use href="#bell" transform="translate(298,311) rotate(-28)"/><use href="#bell" transform="translate(261,299) rotate(5)" stroke="#7D4C87" stroke-width="4"/>
+</g>
+<g id="tassel-stalks-front" fill="none" stroke="#9B7BE8" stroke-width="12" stroke-linecap="round">
+<path d="M256,238C286,220 306,188 312,150"/>
+<path d="M256,238C226,220 206,188 200,150"/>
+<path d="M256,215C260,180 270,155 281,130"/>
+</g>
+<g id="tassel-buds-front" fill="url(#bu)">
+<use href="#bud" transform="translate(312,150) rotate(10)"/>
+<use href="#bud" transform="translate(200,150) rotate(-10)"/>
+<use href="#bud" transform="translate(281,130) rotate(22)"/>
+</g>
+<g id="tassel-bud-tips" fill="#6A347E">
+<use href="#tip" transform="translate(254,76)"/>
+<use href="#tip" transform="translate(304,86) rotate(33)"/>
+<use href="#tip" transform="translate(208,86) rotate(-33)"/>
+<use href="#tip" transform="translate(350,112) rotate(24)"/>
+<use href="#tip" transform="translate(162,112) rotate(-24)"/>
+<use href="#tip" transform="translate(382,156) rotate(33)"/>
+<use href="#tip" transform="translate(130,156) rotate(-33)"/>
+<use href="#tip" transform="translate(377,214) rotate(48)"/>
+<use href="#tip" transform="translate(135,214) rotate(-48)"/>
+<use href="#tip" transform="translate(312,150) rotate(10)"/>
+<use href="#tip" transform="translate(200,150) rotate(-10)"/>
+<use href="#tip" transform="translate(281,130) rotate(22)"/>
+</g>
+</svg>

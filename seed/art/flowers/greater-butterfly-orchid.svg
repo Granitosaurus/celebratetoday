@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B2E276"/><stop offset=".55" stop-color="#72C04C"/><stop offset="1" stop-color="#55A440"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93C75C"/><stop offset="1" stop-color="#62983C"/></linearGradient>
+<radialGradient id="sp" gradientUnits="userSpaceOnUse" cx="-8" cy="-6" r="50"><stop offset="0" stop-color="#FBFCF2"/><stop offset=".6" stop-color="#EDF2D2"/><stop offset="1" stop-color="#C6D78A"/></radialGradient>
+<linearGradient id="lp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6EEBC"/><stop offset="1" stop-color="#B4CB5C"/></linearGradient>
+<path id="spur" d="M0 0C24 -2 42 10 48 28C53 43 56 54 66 59" fill="none" stroke="#93B23E" stroke-width="11" stroke-linecap="round"/>
+<g id="sep" fill="url(#sp)" stroke="#89A348" stroke-width="4" stroke-linejoin="round"><path d="M-6 -9C-19 -12 -33 -2 -45 13C-30 21 -13 20 -3 9Z"/><path d="M6 -9C19 -12 33 -2 45 13C30 21 13 20 3 9Z"/></g>
+<g id="hood"><path d="M-19 -6C-18 -22 -9 -31 0 -31C9 -31 18 -22 19 -6C13 -2 7 3 0 3C-7 3 -13 -2 -19 -6Z" fill="url(#sp)" stroke="#92AA52" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -7C-9 -18 -4 -21 0 -21C4 -21 9 -18 12 -7L14 6C5 11 -5 11 -14 6Z" fill="#7C9A3A"/></g>
+<path id="lip" d="M-7 6C-3 3 3 3 7 6C7 22 8 36 8 47C8 58 -8 58 -8 47C-8 36 -7 22 -7 6Z" fill="url(#lp)" stroke="#8CA844" stroke-width="2.5"/>
+<path id="pol" d="M-3 -15L-10 5M3 -15L10 5" fill="none" stroke="#F5C13A" stroke-width="6" stroke-linecap="round"/>
+</defs>
+<g id="leaf-back">
+<path d="M259 484C272 425 340 374 448 368C438 440 356 490 259 484Z" fill="url(#lf)"/>
+<path d="M270 477C314 440 370 404 432 382C392 405 325 432 270 477Z" fill="#CDEE9C"/>
+</g>
+<g id="leaf-front">
+<path d="M255 490C163 503 83 462 66 386C166 381 241 428 255 490Z" fill="url(#lf)"/>
+<path d="M244 482C200 440 143 411 83 397C128 392 207 418 244 482Z" fill="#CDEE9C"/>
+</g>
+<g id="stem"><path d="M248 488C250 360 251 180 253 44C254 36 262 36 263 44C264 180 265 360 266 488C261 496 253 496 248 488Z" fill="url(#st)"/></g>
+<g id="bracts">
+<g fill="none" stroke="#7BAE46" stroke-width="9" stroke-linecap="round">
+<path d="M258 104Q283 90 308 74"/><path d="M258 138Q231 122 204 106"/><path d="M258 172Q283 156 309 138"/><path d="M258 204Q229 190 202 170"/><path d="M258 236Q284 220 310 202"/><path d="M258 268Q231 252 204 234"/><path d="M258 298Q282 284 306 266"/>
+</g>
+<g fill="#72A842">
+<path d="M258 118Q277 108 277 88Q262 100 258 106Z"/><path d="M258 152Q239 142 239 122Q254 134 258 140Z"/><path d="M258 186Q277 176 277 156Q262 168 258 174Z"/><path d="M258 218Q239 208 239 188Q254 200 258 206Z"/><path d="M258 250Q277 240 277 220Q262 232 258 238Z"/><path d="M258 282Q239 272 239 252Q254 264 258 270Z"/><path d="M258 312Q277 302 277 282Q262 294 258 300Z"/>
+<path d="M256 404C234 388 232 366 235 352C250 364 259 380 260 398Z"/>
+</g>
+</g>
+<g id="spurs">
+<use href="#spur" transform="translate(308 74)"/>
+<use href="#spur" transform="translate(204 106) scale(-1 1)"/>
+<use href="#spur" transform="translate(309 138)"/>
+<use href="#spur" transform="translate(202 170) scale(-1 1)"/>
+<use href="#spur" transform="translate(310 202)"/>
+<use href="#spur" transform="translate(204 234) scale(-1 1)"/>
+<use href="#spur" transform="translate(306 266)"/>
+</g>
+<g id="flowers-back"><g transform="translate(228 56) rotate(-24) scale(.6)"><use href="#spur" transform="scale(-1 1)"/><use href="#sep"/><use href="#hood"/><use href="#lip"/></g></g>
+<g id="sepals">
+<use href="#sep" transform="translate(308 74) rotate(8)"/>
+<use href="#sep" transform="translate(204 106) rotate(-10)"/>
+<use href="#sep" transform="translate(309 138) rotate(7)"/>
+<use href="#sep" transform="translate(202 170) rotate(-7)"/>
+<use href="#sep" transform="translate(310 202) rotate(10)"/>
+<use href="#sep" transform="translate(204 234) rotate(-9)"/>
+<use href="#sep" transform="translate(306 266) rotate(7)"/>
+</g>
+<g id="hoods">
+<use href="#hood" transform="translate(308 74) rotate(8) scale(.95)"/>
+<use href="#hood" transform="translate(204 106) rotate(-10) scale(.95)"/>
+<use href="#hood" transform="translate(309 138) rotate(7) scale(.95)"/>
+<use href="#hood" transform="translate(202 170) rotate(-7) scale(.95)"/>
+<use href="#hood" transform="translate(310 202) rotate(10) scale(.95)"/>
+<use href="#hood" transform="translate(204 234) rotate(-9) scale(.95)"/>
+<use href="#hood" transform="translate(306 266) rotate(7) scale(.95)"/>
+</g>
+<g id="lips">
+<use href="#lip" transform="translate(308 74) rotate(8) scale(.95)"/>
+<use href="#lip" transform="translate(204 106) rotate(-10) scale(.95)"/>
+<use href="#lip" transform="translate(309 138) rotate(7) scale(.95)"/>
+<use href="#lip" transform="translate(202 170) rotate(-7) scale(.95)"/>
+<use href="#lip" transform="translate(310 202) rotate(10) scale(.95)"/>
+<use href="#lip" transform="translate(204 234) rotate(-9) scale(.95)"/>
+<use href="#lip" transform="translate(306 266) rotate(7) scale(.95)"/>
+</g>
+<g id="pollinia">
+<use href="#pol" transform="translate(308 74) rotate(8) scale(.95)"/>
+<use href="#pol" transform="translate(204 106) rotate(-10) scale(.95)"/>
+<use href="#pol" transform="translate(309 138) rotate(7) scale(.95)"/>
+<use href="#pol" transform="translate(202 170) rotate(-7) scale(.95)"/>
+<use href="#pol" transform="translate(310 202) rotate(10) scale(.95)"/>
+<use href="#pol" transform="translate(204 234) rotate(-9) scale(.95)"/>
+<use href="#pol" transform="translate(306 266) rotate(7) scale(.95)"/>
+</g>
+<g id="buds" fill="#CBDA8E" stroke="#8AA644" stroke-width="3"><path d="M258 50C244 42 248 26 260 20C271 29 271 42 258 50Z"/><path d="M262 62C262 48 272 39 283 39C284 53 276 61 262 62Z"/></g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC65A"/><stop offset="1" stop-color="#4C9C42"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E478"/><stop offset="1" stop-color="#6CBA4A"/></linearGradient>
+<linearGradient id="tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96746A"/><stop offset="1" stop-color="#69483E"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100"><stop offset=".15" stop-color="#EBCFD3"/><stop offset=".55" stop-color="#FBF7F5"/><stop offset=".85" stop-color="#FBF7F5"/><stop offset="1" stop-color="#F0D5DA"/></radialGradient>
+<radialGradient id="bd" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFDFB"/><stop offset=".6" stop-color="#F8E6E8"/><stop offset="1" stop-color="#E3ACB9"/></radialGradient>
+<path id="leaf" d="M0,-6 L20,-17 L39,-34 L40,-28 L61,-46 L62,-40 L85,-55 L86,-49 L109,-61 L110,-55 L134,-64 L134,-58 L159,-63 L158,-57 L183,-58 L181,-51 L205,-49 L202,-42 L224,-36 L220,-30 L242,-21 L238,-16 L268,0 L238,16 L242,21 L220,30 L224,36 L202,42 L205,49 L181,51 L183,58 L158,57 L159,63 L134,58 L134,64 L110,55 L109,61 L86,49 L85,55 L62,40 L61,46 L40,28 L39,34 L20,17 L0,6 Z"/>
+<path id="rib" d="M0,-8 Q120,-7 244,-1 Q247,0 244,1 Q120,7 0,8 Z"/>
+<path id="petal" d="M-6,-10 C-12,-30 -35,-42 -34,-66 C-33,-87 -18,-97 0,-97 C18,-97 33,-87 34,-66 C35,-42 12,-30 6,-10 Z"/>
+<path id="shade" d="M4,-14 C12,-32 33,-43 33,-66 C33,-75 30,-82 25,-87 C29,-55 8,-45 4,-14 Z"/>
+</defs>
+<g id="twig" fill="url(#tw)">
+<path d="M22,470 C80,435 130,400 175,360 C200,335 225,300 248,268 L272,282 C250,320 228,352 198,382 C150,428 100,462 40,496 C24,504 12,480 22,470 Z"/></g>
+<g id="leaves-back" fill="url(#lb)">
+<use xlink:href="#leaf" transform="translate(256 256) rotate(-135)"/>
+<use xlink:href="#leaf" transform="translate(256 262) rotate(35)"/>
+<use xlink:href="#leaf" transform="translate(250 262) rotate(177) scale(.9)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(262 250) rotate(-44)"/>
+<use xlink:href="#leaf" transform="translate(258 270) rotate(94) scale(.9)"/>
+</g>
+<g id="leaf-midribs" fill="#E4F3B6">
+<use xlink:href="#rib" transform="translate(256 256) rotate(-135)"/>
+<use xlink:href="#rib" transform="translate(256 262) rotate(35)"/>
+<use xlink:href="#rib" transform="translate(250 262) rotate(177) scale(.9)"/>
+<use xlink:href="#rib" transform="translate(262 250) rotate(-44)"/>
+<use xlink:href="#rib" transform="translate(258 270) rotate(94) scale(.9)"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#9DB462" stroke-width="13" stroke-linecap="round">
+<path d="M258,276 Q225,240 192,212"/><path d="M258,276 Q295,275 328,298"/>
+<path d="M258,276 Q275,220 300,170"/><path d="M258,276 Q310,220 368,194"/><path d="M258,276 Q222,300 206,344"/>
+</g>
+<g id="buds" fill="url(#bd)">
+<circle cx="303" cy="160" r="31"/><circle cx="377" cy="191" r="30"/><circle cx="201" cy="353" r="31"/>
+</g>
+<g id="bud-blush">
+<g fill="#E58AA0">
+<path d="M275,152 C274,128 292,123 308,129 C330,135 335,152 333,166 C318,142 297,138 275,152 Z"/>
+<path d="M360,167 C384,153 410,173 407,201 C398,178 382,169 360,167 Z"/>
+<path d="M172,362 C165,338 181,321 204,322 C188,332 176,344 172,362 Z"/>
+</g>
+<g fill="#8FAE50">
+<path d="M278,176 Q290,184 294,174 Q303,194 314,184 Q300,204 283,189 Z"/>
+<path d="M350,194 Q360,208 367,202 Q368,218 383,219 Q360,232 350,210 Z"/>
+<path d="M197,385 Q209,377 206,367 Q225,370 230,354 Q236,384 209,389 Z"/>
+</g>
+</g>
+<g id="petals" fill="url(#pt)" stroke="none">
+<g transform="translate(180 204) rotate(-8) scale(.94)"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/></g>
+<g transform="translate(336 302) rotate(20) scale(.94)"><use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/></g>
+</g>
+<g id="petal-shading" fill="#F2B8C2" opacity=".95">
+<g transform="translate(180 204) rotate(-8) scale(.94)"><use xlink:href="#shade"/><use xlink:href="#shade" transform="rotate(72)"/><use xlink:href="#shade" transform="rotate(144)"/><use xlink:href="#shade" transform="rotate(216)"/><use xlink:href="#shade" transform="rotate(288)"/></g>
+<g transform="translate(336 302) rotate(20) scale(.94)"><use xlink:href="#shade"/><use xlink:href="#shade" transform="rotate(72)"/><use xlink:href="#shade" transform="rotate(144)"/><use xlink:href="#shade" transform="rotate(216)"/><use xlink:href="#shade" transform="rotate(288)"/></g>
+</g>
+<g id="flower-centres" fill="#B9CC5C">
+<circle cx="180" cy="204" r="21"/><circle cx="336" cy="302" r="21"/>
+</g>
+<g id="filaments" fill="none" stroke="#B4C486" stroke-width="4" stroke-linecap="round">
+<path id="f1" d="M180,204 l0,-45 M180,204 l23,-37 M180,204 l40,-23 M180,204 l44,2 M180,204 l37,24 M180,204 l21,41 M180,204 l-2,43 M180,204 l-24,39 M180,204 l-40,22 M180,204 l-45,-1 M180,204 l-37,-25 M180,204 l-21,-40"/>
+<path d="M336,302 l12,-44 M336,302 l33,-31 M336,302 l44,-9 M336,302 l41,17 M336,302 l29,35 M336,302 l8,43 M336,302 l-13,44 M336,302 l-33,30 M336,302 l-45,9 M336,302 l-40,-18 M336,302 l-29,-34 M336,302 l-9,-43"/>
+</g>
+<g id="anthers" fill="#CF4F7C">
+<g transform="translate(180 204)"><circle cy="-45" r="8"/><circle cx="23" cy="-37" r="8"/><circle cx="40" cy="-23" r="8"/><circle cx="44" cy="2" r="8"/><circle cx="37" cy="24" r="8"/><circle cx="21" cy="41" r="8"/><circle cx="-2" cy="43" r="8"/><circle cx="-24" cy="39" r="8"/><circle cx="-40" cy="22" r="8"/><circle cx="-45" cy="-1" r="8"/><circle cx="-37" cy="-25" r="8"/><circle cx="-21" cy="-40" r="8"/></g>
+<g transform="translate(336 302)"><circle cx="12" cy="-44" r="8"/><circle cx="33" cy="-31" r="8"/><circle cx="44" cy="-9" r="8"/><circle cx="41" cy="17" r="8"/><circle cx="29" cy="35" r="8"/><circle cx="8" cy="43" r="8"/><circle cx="-13" cy="44" r="8"/><circle cx="-33" cy="30" r="8"/><circle cx="-45" cy="9" r="8"/><circle cx="-40" cy="-18" r="8"/><circle cx="-29" cy="-34" r="8"/><circle cx="-9" cy="-43" r="8"/></g>
+</g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8DB35C"/><stop offset="1" stop-color="#5F803B"/></linearGradient>
+<linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="-150" y1="-180" x2="150" y2="180"><stop offset="0" stop-color="#E0D2FA"/><stop offset="1" stop-color="#BEA6EC"/></linearGradient>
+<linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="-150" y1="-180" x2="150" y2="180"><stop offset="0" stop-color="#C3ACEE"/><stop offset="1" stop-color="#A88CDD"/></linearGradient>
+<radialGradient id="dome" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FAF6FF"/><stop offset=".6" stop-color="#E9DFF6"/><stop offset="1" stop-color="#C9B3E6"/></radialGradient>
+<!-- one outer floret, pointing up from the head centre: three lobes of unequal length -->
+<g id="floret">
+<path d="M-6-112C-9-135-17-154-17-171C-17-183-9-189 0-189S17-183 17-171C17-154 9-135 6-112Z"/>
+<path d="M-6-112C-9-135-17-150-17-164C-17-175-9-181 0-181S17-175 17-164C17-150 9-135 6-112Z" transform="rotate(12)"/>
+<path d="M-6-112C-9-132-16-142-16-153C-16-164-9-170 0-170S16-164 16-153C16-142 9-132 6-112Z" transform="rotate(-12)"/>
+<path d="M-18-50L-28-114Q-16-128 0-122Q16-130 28-116L18-50Z"/>
+</g>
+</defs>
+<g id="stem">
+<path d="M247 250C252 330 268 410 252 486C250 496 266 498 269 488C287 410 270 330 265 250Z" fill="url(#st)"/>
+</g>
+<g id="outer-florets-back">
+<g transform="translate(256 172) scale(1 .81)" fill="url(#pb)">
+<use href="#floret" transform="rotate(27)"/>
+<use href="#floret" transform="rotate(99)"/>
+<use href="#floret" transform="rotate(171)"/>
+<use href="#floret" transform="rotate(243)"/>
+<use href="#floret" transform="rotate(315)"/>
+</g>
+</g>
+<g id="outer-florets-front">
+<g transform="translate(256 172) scale(1 .81)">
+<!-- gradient is applied per floret, so lightness is set by position -->
+<use href="#floret" transform="rotate(-9)" fill="#E4D7FB"/>
+<use href="#floret" transform="rotate(63)" fill="#D9C8F8"/>
+<use href="#floret" transform="rotate(135)" fill="#CFBAF5"/>
+<use href="#floret" transform="rotate(207)" fill="#D9C8F8"/>
+<use href="#floret" transform="rotate(279)" fill="#E6DAFC"/>
+</g>
+</g>
+<g id="petal-shading">
+<g transform="translate(256 172) scale(1 .81)" fill="#9C82CC">
+<g id="crease">
+<path d="M-4-103Q0-145 0-150Q3-135 4-103Z"/>
+</g>
+<use href="#crease" transform="rotate(27)"/><use href="#crease" transform="rotate(63)"/><use href="#crease" transform="rotate(99)"/><use href="#crease" transform="rotate(135)"/><use href="#crease" transform="rotate(171)"/><use href="#crease" transform="rotate(207)"/><use href="#crease" transform="rotate(243)"/><use href="#crease" transform="rotate(279)"/><use href="#crease" transform="rotate(315)"/>
+</g>
+<ellipse cx="260" cy="176" rx="103" ry="86" fill="#9C82CC"/>
+</g>
+<g id="inner-florets">
+<g fill="url(#dome)">
+<ellipse cx="256" cy="165" rx="88" ry="73"/>
+<circle cx="256" cy="99" r="20"/><circle cx="291" cy="106" r="20"/><circle cx="320" cy="126" r="20"/><circle cx="335" cy="156" r="20"/><circle cx="330" cy="189" r="20"/><circle cx="307" cy="215" r="20"/><circle cx="274" cy="229" r="20"/><circle cx="237" cy="229" r="20"/><circle cx="204" cy="214" r="20"/><circle cx="182" cy="188" r="20"/><circle cx="177" cy="155" r="20"/><circle cx="192" cy="125" r="20"/><circle cx="220" cy="106" r="20"/>
+</g>
+</g>
+<g id="centre-buds">
+<g id="buds" fill="#E3C3D6">
+<circle cx="245" cy="130" r="15"/><circle cx="281" cy="138" r="15"/><circle cx="215" cy="150" r="15"/><circle cx="254" cy="163" r="16"/><circle cx="294" cy="172" r="15"/><circle cx="224" cy="186" r="15"/><circle cx="265" cy="197" r="15"/>
+</g>
+<!-- small paler florets between the buds -->
+<g fill="#F6EFFC">
+<circle cx="216" cy="122" r="10"/><circle cx="264" cy="115" r="10"/><circle cx="306" cy="140" r="10"/><circle cx="194" cy="170" r="10"/><circle cx="265" cy="142" r="9"/><circle cx="312" cy="194" r="10"/><circle cx="286" cy="215" r="10"/><circle cx="245" cy="212" r="10"/><circle cx="205" cy="198" r="10"/><circle cx="234" cy="164" r="8"/><circle cx="270" cy="180" r="8"/>
+</g>
+</g>
+<g id="stamens">
+<g stroke="#B0559F" stroke-width="6" stroke-linecap="round" fill="none">
+<path d="M247 112L244 87M292 126L307 104M318 155L347 145M316 190L344 201M292 215L305 240M248 219L244 246M207 205L188 227M192 174L163 179M196 138L171 124M218 119L204 98M270 114L274 97M234 160L224 151M276 160L287 149M244 190L238 177M283 194L296 196"/>
+</g>
+<g fill="#B0559F">
+<circle cx="244" cy="86" r="9"/><circle cx="308" cy="103" r="9"/><circle cx="348" cy="145" r="9"/><circle cx="345" cy="202" r="9"/><circle cx="306" cy="241" r="9"/><circle cx="244" cy="247" r="9"/><circle cx="187" cy="228" r="9"/><circle cx="162" cy="179" r="9"/><circle cx="170" cy="123" r="9"/><circle cx="203" cy="97" r="9"/><circle cx="274" cy="96" r="8"/><circle cx="223" cy="150" r="8"/><circle cx="288" cy="148" r="8"/><circle cx="237" cy="176" r="8"/><circle cx="297" cy="197" r="8"/>
+</g>
+</g>
+</svg>

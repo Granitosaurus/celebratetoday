@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A3DC74"/><stop offset="1" stop-color="#6DB550"/>
+  </linearGradient>
+  <linearGradient id="stemG" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#A9855D"/><stop offset="1" stop-color="#76583C"/>
+  </linearGradient>
+  <linearGradient id="baseG" x1="0" y1="0" x2=".4" y2="1">
+    <stop offset="0" stop-color="#E0E7AE"/><stop offset="1" stop-color="#B4C672"/>
+  </linearGradient>
+  <linearGradient id="subG" x1="0" y1="0" x2=".3" y2="1">
+    <stop offset="0" stop-color="#EEF0C4"/><stop offset=".55" stop-color="#C9D58A"/><stop offset="1" stop-color="#8FA550"/>
+  </linearGradient>
+  <radialGradient id="stG" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFFFFC"/><stop offset=".6" stop-color="#FFFDF4"/><stop offset="1" stop-color="#E2E3C8"/>
+  </radialGradient>
+  <!-- leaf outline: base at 0,0, tip at 214,0 -->
+  <path id="blade" d="M0 0 C0 -20 4 -40 18 -56 Q22 -72 36 -81 L40 -73 Q47 -87 64 -90 L66 -80 Q78 -92 96 -87 L94 -77 Q109 -85 126 -75 L122 -66 Q138 -72 154 -59 L148 -50 Q163 -55 176 -41 L170 -33 Q182 -35 193 -22 L187 -16 Q204 -5 228 0 Q204 5 187 16 L193 22 Q182 35 170 33 L176 41 Q163 55 148 50 L154 59 Q138 72 122 66 L126 75 Q109 85 94 77 L96 87 Q78 92 66 80 L64 90 Q47 87 40 73 L36 81 Q22 72 18 56 C4 40 0 20 0 0 Z"/>
+  <!-- veins -->
+  <g id="veins" fill="none" stroke="#EFF8CF" stroke-linecap="round">
+    <path d="M2 -6 Q90 -6 204 0 Q90 6 2 6 Z" fill="#EFF8CF" stroke-width="4"/>
+    <g stroke-width="9">
+      <path d="M18 0 Q36 -30 34 -62 M54 0 Q80 -28 86 -68 M94 0 Q120 -22 130 -55 M134 0 Q154 -13 168 -30"/>
+      <path d="M18 0 Q36 30 34 62 M54 0 Q80 28 86 68 M94 0 Q120 22 130 55 M134 0 Q154 13 168 30"/>
+    </g>
+  </g>
+  <!-- one sub-cluster of tiny flowers -->
+  <g id="dots">
+    <g fill="#A8B872">
+      <circle cx="-22" cy="-22" r="6"/><circle cx="11" cy="-24" r="6"/><circle cx="-35" cy="-3" r="6"/><circle cx="-2" cy="-5" r="6"/><circle cx="31" cy="-2" r="6"/><circle cx="-17" cy="17" r="6"/><circle cx="16" cy="16" r="6"/><circle cx="38" cy="15" r="5"/>
+    </g>
+    <g fill="#F4F0D2">
+      <circle cx="-24" cy="-27" r="6"/><circle cx="-7" cy="-31" r="6"/><circle cx="9" cy="-29" r="6"/><circle cx="25" cy="-23" r="5.5"/>
+      <circle cx="-37" cy="-9" r="6"/><circle cx="-19" cy="-13" r="6"/><circle cx="-2" cy="-11" r="6.5"/><circle cx="15" cy="-14" r="6"/><circle cx="33" cy="-7" r="6"/>
+      <circle cx="-29" cy="6" r="6"/><circle cx="-11" cy="3" r="6"/><circle cx="6" cy="4" r="6"/><circle cx="23" cy="3" r="6"/><circle cx="42" cy="8" r="5.5"/>
+      <circle cx="-37" cy="20" r="5.5"/><circle cx="-18" cy="22" r="6"/><circle cx="0" cy="17" r="5.5"/><circle cx="15" cy="21" r="6"/><circle cx="31" cy="21" r="5.5"/>
+    </g>
+  </g>
+  <!-- sterile flower: 4 sepals -->
+  <g id="sterile">
+    <g fill="#819A4C" transform="translate(1 2) scale(1.22)">
+      <ellipse cx="0" cy="-11" rx="10.5" ry="12"/><ellipse cx="11" cy="0" rx="12" ry="10.5"/><ellipse cx="0" cy="11" rx="10.5" ry="12"/><ellipse cx="-11" cy="0" rx="12" ry="10.5"/>
+    </g>
+    <g fill="url(#stG)">
+      <ellipse cx="0" cy="-11.5" rx="10.5" ry="12"/><ellipse cx="11.5" cy="0" rx="12" ry="10.5"/><ellipse cx="0" cy="11.5" rx="10.5" ry="12"/><ellipse cx="-11.5" cy="0" rx="12" ry="10.5"/>
+    </g>
+    <circle r="5" fill="#B5C27C"/>
+  </g>
+</defs>
+
+<g id="stem">
+  <path d="M249 492 Q245 390 249 285 L249 180 L263 180 L263 285 Q260 390 264 492 Q257 497 249 492 Z" fill="url(#stemG)"/>
+  <ellipse cx="256" cy="298" rx="11" ry="8" fill="#8A6B4A"/>
+</g>
+<g id="leaf-stalks" fill="none" stroke="#769455" stroke-width="13" stroke-linecap="round">
+  <path d="M254 298 Q222 289 190 310"/>
+  <path d="M258 298 Q290 289 322 310"/>
+</g>
+<g id="leaf-left">
+  <g transform="translate(193 308) rotate(145) scale(.93 .87)">
+    <use href="#blade" fill="url(#leafG)"/>
+    <path d="M0 0 C0 -20 4 -40 18 -56 Q22 -72 36 -81 L40 -73 Q47 -87 64 -90 L66 -80 Q78 -92 96 -87 L94 -77 Q109 -85 126 -75 L122 -66 Q138 -72 154 -59 L148 -50 Q163 -55 176 -41 L170 -33 Q182 -35 193 -22 L187 -16 Q204 -5 228 0 Z" fill="#3F7A3A" opacity=".4"/>
+  </g>
+</g>
+<g id="leaf-right">
+  <g transform="translate(319 308) rotate(35) scale(.93 .87)">
+    <use href="#blade" fill="url(#leafG)"/>
+    <path d="M0 0 C0 20 4 40 18 56 Q22 72 36 81 L40 73 Q47 87 64 90 L66 80 Q78 92 96 87 L94 77 Q109 85 126 75 L122 66 Q138 72 154 59 L148 50 Q163 55 176 41 L170 33 Q182 35 193 22 L187 16 Q204 5 228 0 Z" fill="#3F7A3A" opacity=".5"/>
+  </g>
+</g>
+<g id="leaf-veins">
+  <use href="#veins" transform="translate(193 308) rotate(145) scale(.93 .87)"/>
+  <use href="#veins" transform="translate(319 308) rotate(35) scale(.93 .87)"/>
+</g>
+<g id="cluster-branches" fill="none" stroke="#829553" stroke-width="10" stroke-linecap="round">
+  <path d="M256 234 Q215 195 150 160 M256 225 Q230 170 200 125 M256 220 V110 M256 225 Q285 170 318 125 M256 234 Q300 195 362 160"/>
+</g>
+<g id="cluster-base" fill="url(#baseG)">
+  <path d="M106 150 Q96 130 114 118 Q116 94 142 92 Q149 70 174 71 Q188 48 216 54 Q233 34 258 42 Q284 32 303 51 Q331 46 343 68 Q370 68 375 91 Q401 96 399 119 Q420 132 408 151 Q418 176 392 182 Q381 202 355 192 Q338 204 318 190 Q300 205 279 198 Q260 214 238 199 Q216 208 196 191 Q173 204 158 189 Q133 198 123 180 Q98 175 106 150 Z"/>
+  <g fill="url(#subG)">
+    <ellipse cx="200" cy="100" rx="52" ry="40"/><ellipse cx="316" cy="101" rx="52" ry="40"/><ellipse cx="260" cy="80" rx="52" ry="39"/>
+    <ellipse cx="153" cy="147" rx="52" ry="39"/><ellipse cx="360" cy="148" rx="52" ry="39"/><ellipse cx="257" cy="157" rx="57" ry="43"/>
+  </g>
+</g>
+<g id="fertile-flowers">
+  <use href="#dots" transform="translate(200 98)"/>
+  <use href="#dots" transform="translate(316 99) scale(-1 1)"/>
+  <use href="#dots" transform="translate(152 146) scale(1.02)"/>
+  <use href="#dots" transform="translate(361 147) scale(-1.02 1)"/>
+  <use href="#dots" transform="translate(259 78) scale(-1 1)"/>
+  <use href="#dots" transform="translate(257 154) scale(1.08)"/>
+</g>
+<g id="sterile-flowers">
+  <use href="#sterile" transform="translate(115 154) rotate(12)"/>
+  <use href="#sterile" transform="translate(167 79) rotate(-25)"/>
+  <use href="#sterile" transform="translate(356 72) rotate(30)"/>
+  <use href="#sterile" transform="translate(401 152) rotate(-10)"/>
+  <use href="#sterile" transform="translate(318 195) rotate(40)"/>
+</g>
+</svg>

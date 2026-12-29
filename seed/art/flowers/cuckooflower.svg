@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="pet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="64">
+    <stop offset="0.2" stop-color="#F6EAF4"/><stop offset="0.65" stop-color="#ECCBE8"/><stop offset="1" stop-color="#D3A0D6"/>
+  </radialGradient>
+  <linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A4CC50"/><stop offset="1" stop-color="#6F9A32"/></linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#69AC3E"/><stop offset="1" stop-color="#417A2C"/></linearGradient>
+  <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0B6E2"/><stop offset="1" stop-color="#A66BB0"/></linearGradient>
+  <linearGradient id="sep" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BEDB45"/><stop offset="1" stop-color="#769C24"/></linearGradient>
+  <path id="p" d="M0 0C-6-12-23-24-23-43C-23-57-12-64 0-63C12-64 23-57 23-43C23-24 6-12 0 0Z"/>
+  <g id="bloom" fill="url(#pet)">
+    <use href="#p"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(270)"/>
+  </g>
+  <g id="veins" fill="none" stroke="#AC74B7" stroke-width="4.2" stroke-linecap="round">
+    <path id="v" d="M0-16V-49M-3-20Q-12-31-13-45M3-20Q12-31 13-45"/>
+    <use href="#v" transform="rotate(90)"/><use href="#v" transform="rotate(180)"/><use href="#v" transform="rotate(270)"/>
+  </g>
+  <g id="ctr">
+    <circle r="16" fill="#D3E066"/>
+    <g fill="#E8BC14"><circle cx="-6" cy="-6" r="6"/><circle cx="7" cy="-5" r="6"/><circle cx="-5" cy="7" r="6"/><circle cx="7" cy="7" r="6"/></g>
+  </g>
+  <path id="l" d="M0 0C10-12 34-12 54 0C34 12 10 12 0 0Z"/>
+  <g id="leaf">
+    <path d="M0 0Q42-6 86 0" fill="none" stroke="#5E9836" stroke-width="12" stroke-linecap="round"/>
+    <g fill="url(#lf)">
+      <use href="#l" transform="translate(36 -3) rotate(-50)"/>
+      <use href="#l" transform="translate(36 -3) rotate(50)"/>
+      <use href="#l" transform="translate(73 -2) rotate(-43)"/>
+      <use href="#l" transform="translate(73 -2) rotate(43)"/>
+      <use href="#l" transform="translate(80 0) scale(1.05)"/>
+    </g>
+  </g>
+  <g id="budshape">
+    <path d="M0-30C15-30 19-10 15 6H-15C-19-10-15-30 0-30Z" fill="url(#bud)"/>
+    <path d="M-17-3Q-8 5 0-6Q8 5 17-3C19 17 10 27 0 27C-10 27-19 17-17-3Z" fill="url(#sep)"/>
+  </g>
+</defs>
+<g id="stem"><path d="M253 286C256 350 251 420 244 490Q251 496 259 491C265 420 269 350 267 286Q260 278 253 286Z" fill="url(#stm)"/></g>
+<g id="leaf-left"><use href="#leaf" transform="translate(257 390) rotate(202)"/></g>
+<g id="leaf-right"><use href="#leaf" transform="translate(258 434) rotate(-28)"/></g>
+<g id="flower-stalks" fill="none" stroke="#7FA63C" stroke-width="12" stroke-linecap="round">
+  <path d="M260 295C250 230 215 180 182 112"/>
+  <path d="M260 295C272 235 312 185 338 114"/>
+  <path d="M260 295Q257 250 258 200"/>
+  <path d="M259 270C262 190 248 120 241 66"/>
+  <path d="M260 260C270 170 270 100 286 52"/>
+  <path d="M262 296C295 260 345 260 388 226"/>
+</g>
+<g id="buds">
+  <use href="#budshape" transform="translate(238 55) rotate(-16)"/>
+  <use href="#budshape" transform="translate(289 51) rotate(16)"/>
+  <use href="#budshape" transform="translate(395 216) rotate(40) scale(1.05)"/>
+</g>
+<g id="flower-back-left"><use href="#bloom" transform="translate(177 116) rotate(-8) scale(.96)"/></g>
+<g id="flower-back-right"><use href="#bloom" transform="translate(342 118) rotate(12) scale(.96)"/></g>
+<g id="flower-front"><use href="#bloom" transform="translate(259 196) rotate(1) scale(1.02)"/></g>
+<g id="petal-veins">
+  <use href="#veins" transform="translate(177 116) rotate(-8) scale(.96)"/>
+  <use href="#veins" transform="translate(342 118) rotate(12) scale(.96)"/>
+  <use href="#veins" transform="translate(259 196) rotate(1) scale(1.02)"/>
+</g>
+<g id="flower-centres">
+  <use href="#ctr" transform="translate(177 116) rotate(-8)"/>
+  <use href="#ctr" transform="translate(342 118) rotate(12)"/>
+  <use href="#ctr" transform="translate(259 196)"/>
+</g>
+</svg>

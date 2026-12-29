@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6F58E"/><stop offset="1" stop-color="#9CD650"/></linearGradient>
+<linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="-55" y1="-115" x2="55" y2="-65"><stop offset="0" stop-color="#E29BEA"/><stop offset="0.5" stop-color="#CB62D5"/><stop offset="1" stop-color="#A83CB5"/></linearGradient>
+<path id="leaf" d="M0,-8C30,-35 53,-85 51,-138C49,-192 22,-222 0,-256C-22,-222 -49,-192 -51,-138C-53,-85 -30,-35 0,-8Z"/>
+<g id="v" fill="none" stroke="#5C9F3A" stroke-linecap="round" stroke-width="12"><path d="M0,-30Q4,-135 0,-232"/><path d="M-4,-45C-37,-90 -37,-175 -5,-226M4,-45C37,-90 37,-175 5,-226"/></g>
+<path id="petal" d="M0,0C-13,-20 -52,-60 -53,-94C-54,-122 -29,-137 0,-137C29,-137 54,-122 53,-94C52,-60 13,-20 0,0Z"/>
+<path id="vein" d="M0,-30Q-3,-60 0,-94M-5,-32Q-22,-54 -27,-80M5,-32Q22,-54 27,-80"/>
+</defs>
+<g id="leaf-left"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(256 200) rotate(-112)"/></g>
+<g id="leaf-right"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(256 200) rotate(112)"/></g>
+<g id="leaf-bottom"><use xlink:href="#leaf" fill="url(#lg)" transform="translate(256 206) rotate(180) scale(1.04)"/></g>
+<g id="leaf-veins">
+<use xlink:href="#v" transform="translate(256 200) rotate(-112)"/>
+<use xlink:href="#v" transform="translate(256 200) rotate(112)"/>
+<use xlink:href="#v" transform="translate(256 206) rotate(180) scale(1.04)"/>
+</g>
+<g id="petals" fill="url(#pg)">
+<use xlink:href="#petal" transform="translate(256 200)"/>
+<use xlink:href="#petal" transform="translate(256 200) rotate(72)"/>
+<use xlink:href="#petal" transform="translate(256 200) rotate(144)"/>
+<use xlink:href="#petal" transform="translate(256 200) rotate(216)"/>
+<use xlink:href="#petal" transform="translate(256 200) rotate(288)"/>
+</g>
+<g id="petal-shading" fill="#EDB6F2" stroke="#EDB6F2" stroke-width="6" stroke-linejoin="round">
+<path d="M213,104C217,83 235,73 257,73C245,82 228,89 213,104Z"/>
+<path d="M140,183C131,169 134,152 146,138C146,153 146,168 140,183Z"/>
+<path d="M334,141C354,134 372,142 382,157C367,151 352,146 334,141Z"/>
+</g>
+<g id="petal-veins" fill="none" stroke="#8E2F9E" stroke-width="6" stroke-linecap="round" opacity="0.7">
+<use xlink:href="#vein" transform="translate(256 200)"/>
+<use xlink:href="#vein" transform="translate(256 200) rotate(72)"/>
+<use xlink:href="#vein" transform="translate(256 200) rotate(144)"/>
+<use xlink:href="#vein" transform="translate(256 200) rotate(216)"/>
+<use xlink:href="#vein" transform="translate(256 200) rotate(288)"/>
+</g>
+<g id="stamens-long-pink" fill="none" stroke="#FBCBE0" stroke-width="15.5" stroke-linecap="round" transform="translate(256 204) scale(0.8) translate(-256 -204)">
+<path d="M248,204C224,200 204,190 197,174C194,166 197,159 204,158"/>
+<path d="M248,210C222,215 202,216 189,230C184,236 184,244 190,247"/>
+<path d="M252,214C236,230 220,242 215,260C213,269 218,275 226,274"/>
+<path d="M259,215C255,237 249,255 254,271C258,280 267,281 272,275"/>
+<path d="M266,212C276,229 280,248 294,256C302,260 309,256 310,249"/>
+</g>
+<g id="stamens-short-yellow" fill="none" stroke="#F6CF2E" stroke-width="17" stroke-linecap="round" transform="translate(256 204) scale(0.8) translate(-256 -204)">
+<path d="M244,193L222,169M254,187L247,152M268,188L282,155M276,198L307,179M278,211L313,217"/>
+<circle cx="259" cy="203" r="13" fill="#F6CF2E" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#B2D666"/><stop offset="1" stop-color="#7BA53C"/></linearGradient>
+<linearGradient id="lfL" gradientUnits="userSpaceOnUse" x1="60" y1="30" x2="200" y2="170"><stop offset="0" stop-color="#B6E57F"/><stop offset="1" stop-color="#6CB553"/></linearGradient>
+<linearGradient id="lfR" gradientUnits="userSpaceOnUse" x1="200" y1="30" x2="60" y2="170"><stop offset="0" stop-color="#B6E57F"/><stop offset="1" stop-color="#6CB553"/></linearGradient>
+<linearGradient id="sh" gradientUnits="userSpaceOnUse" x1="0" y1="75" x2="0" y2="155"><stop offset="0" stop-color="#3F7F3C" stop-opacity="0"/><stop offset="1" stop-color="#3F7F3C" stop-opacity=".8"/></linearGradient>
+<radialGradient id="pf" gradientUnits="userSpaceOnUse" cx="-6" cy="-36" r="50"><stop offset="0" stop-color="#FFFFF8"/><stop offset=".6" stop-color="#F8F8EC"/><stop offset="1" stop-color="#D5DDC5"/></radialGradient>
+<radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="-20" r="56"><stop offset="0" stop-color="#C9D3B8"/><stop offset="1" stop-color="#EEF1E2"/></radialGradient>
+<path id="pet" d="M0 0C-16-6-36-32-34-53C-33-69-17-75-4-70C9-77 32-70 34-53C36-32 16-6 0 0Z"/>
+<path id="blade" d="M20 108Q30 70 84 60L56 47L73 43L76 30Q110 28 133 46Q154 25 192 28L195 41L214 46L188 61Q238 70 250 108L234 107L232 125Q212 104 182 99Q212 117 215 152L199 147L185 166Q154 148 144 110Q139 144 101 165L95 149L74 153Q73 118 94 99Q62 102 43 131L36 115Z"/>
+<g id="veins"><path d="M133 67Q80 73 40 110L43 113Q84 83 137 77ZM131 71Q110 51 82 43L80 46Q106 59 133 77ZM133 70Q156 47 187 40L189 43Q164 56 141 76ZM137 68Q196 75 229 108L226 110Q192 87 135 78ZM142 71Q183 100 197 144L193 145Q170 107 133 78ZM132 71Q97 100 91 144L95 145Q108 109 143 78Z"/><ellipse cx="137" cy="72" rx="14" ry="10"/></g>
+</defs>
+<g id="main-stem"><path d="M248 494Q252 370 248.500 236Q256 222 263.500 236Q261 370 265 494Q256 498 248 494Z" fill="url(#st)"/></g>
+<g id="leaf-stalks" fill="none" stroke="#8DB549" stroke-width="14" stroke-linecap="round"><path d="M255 240C246 180 196 140 140 84"/><path d="M257 240C266 180 316 140 372 84"/></g>
+<g id="leaf-left"><use href="#blade" fill="url(#lfL)"/></g>
+<g id="leaf-left-shade"><use href="#blade" fill="url(#sh)"/></g>
+<g id="leaf-left-veins"><use href="#veins" fill="#DCF0B4"/></g>
+<g id="leaf-right"><use href="#blade" fill="url(#lfR)" transform="translate(512 0) scale(-1 1)"/></g>
+<g id="leaf-right-shade"><use href="#blade" fill="url(#sh)" transform="translate(512 0) scale(-1 1)"/></g>
+<g id="leaf-right-veins"><use href="#veins" fill="#CDE6A3" transform="translate(512 0) scale(-1 1)"/></g>
+<g id="flower-stalk"><path d="M255 238C290 236 302 262 282 294" fill="none" stroke="#7FA842" stroke-width="14" stroke-linecap="round"/></g>
+<g id="petals-back" fill="url(#pb)" stroke="#AEBB99" stroke-width="3" transform="translate(256 340)"><use href="#pet"/><use href="#pet" transform="rotate(120)"/><use href="#pet" transform="rotate(240)"/></g>
+<g id="petals-front" fill="url(#pf)" stroke="#B4C09F" stroke-width="3" transform="translate(256 340)"><use href="#pet" transform="rotate(60)"/><use href="#pet" transform="rotate(180)"/><use href="#pet" transform="rotate(300)"/></g>
+<g id="petal-shade" fill="#D5DDC5" transform="translate(256 340)"><circle r="29" opacity=".8"/></g>
+<g id="pistil" transform="translate(256 340)"><circle r="15" fill="#AFC23A"/><circle cx="-4" cy="-4" r="6" fill="#DCE878"/></g>
+<g id="stamens" fill="#E9B52B" transform="translate(256 340)">
+<ellipse id="s" cx="0" cy="-20" rx="4.800" ry="7.500"/>
+<use href="#s" transform="rotate(33)"/><use href="#s" transform="rotate(65)"/><use href="#s" transform="rotate(98)"/><use href="#s" transform="rotate(131)"/><use href="#s" transform="rotate(164)"/><use href="#s" transform="rotate(196)"/><use href="#s" transform="rotate(229)"/><use href="#s" transform="rotate(262)"/><use href="#s" transform="rotate(295)"/><use href="#s" transform="rotate(327)"/>
+</g>
+</svg>

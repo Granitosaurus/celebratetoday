@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="br" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFC4EB"/><stop offset=".55" stop-color="#FF7ACF"/><stop offset="1" stop-color="#F056B9"/>
+  </linearGradient>
+  <linearGradient id="bk" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#E440AE"/><stop offset="1" stop-color="#B82389"/>
+  </linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#CBF595"/><stop offset="1" stop-color="#80CF5A"/>
+  </linearGradient>
+  <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#78C255"/><stop offset="1" stop-color="#4C9A3B"/>
+  </linearGradient>
+  <path id="bract" d="M0,0C-30,-6 -73,-34 -69,-84C-65,-126 -24,-148 0,-181C24,-148 65,-126 69,-84C73,-34 30,-6 0,0Z"/>
+  <path id="leaf" d="M0,0C-42,-22 -68,-64 -60,-108C-52,-150 -18,-166 0,-196C18,-166 52,-150 60,-108C68,-64 42,-22 0,0Z"/>
+  <path id="star" d="M0,-25Q9,-22 8,-11Q18,-17 24,-8Q23,1 13,4Q22,12 15,20Q6,24 0,13Q-6,24 -15,20Q-22,12 -13,4Q-23,1 -24,-8Q-18,-17 -8,-11Q-9,-22 0,-25Z"/>
+</defs>
+
+<g id="stem" fill="none" stroke="#2F6B2C" stroke-linecap="round">
+  <path d="M272,490C248,440 256,370 256,268" stroke-width="22"/>
+  <path d="M256,350C220,300 180,220 145,165M256,330C300,290 340,220 372,180" stroke-width="15"/>
+</g>
+
+<g id="leaves-back">
+  <g transform="translate(222,310) rotate(-84)"><use href="#leaf" fill="url(#lf)"/><path d="M0,-4Q6,-90 0,-168" fill="none" stroke="#2F6B2C" stroke-width="12" stroke-linecap="round"/></g>
+  <g transform="translate(296,314) rotate(96)"><use href="#leaf" fill="url(#lb)"/><path d="M0,-4Q-6,-90 0,-168" fill="none" stroke="#9BDB75" stroke-width="12" stroke-linecap="round"/></g>
+</g>
+
+<g id="cluster-left" transform="translate(145,165)">
+  <g transform="rotate(20) scale(.7)"><use href="#bract" fill="url(#bk)"/><path d="M0,-12V-148" stroke="#7E1260" stroke-width="13" stroke-linecap="round"/></g>
+  <g transform="rotate(260) scale(.7)"><use href="#bract" fill="url(#br)"/><path d="M0,-12V-148" stroke="#A81F7D" stroke-width="13" stroke-linecap="round"/></g>
+  <g transform="rotate(140) scale(.7)"><use href="#bract" fill="url(#bk)"/></g>
+  <use href="#star" fill="#FFF8E7" transform="translate(-6,-10) scale(.9)"/><circle cx="-6" cy="-10" r="7" fill="#D9A93A"/>
+</g>
+
+<g id="cluster-right" transform="translate(372,180)">
+  <g transform="rotate(280) scale(.7)"><use href="#bract" fill="url(#bk)"/></g>
+  <g transform="rotate(40) scale(.7)"><use href="#bract" fill="url(#br)"/><path d="M0,-12V-148" stroke="#A81F7D" stroke-width="13" stroke-linecap="round"/></g>
+  <g transform="rotate(160) scale(.7)"><use href="#bract" fill="url(#bk)"/><path d="M0,-12V-148" stroke="#7E1260" stroke-width="13" stroke-linecap="round"/></g>
+  <use href="#star" fill="#FFF8E7" transform="translate(12,-6) rotate(25) scale(.9)"/><circle cx="12" cy="-6" r="7" fill="#D9A93A"/>
+</g>
+
+<g id="leaves-front">
+  <g transform="translate(252,390) rotate(-114)"><use href="#leaf" fill="url(#lf)"/><path d="M0,-4Q8,-90 0,-168" fill="none" stroke="#2F6B2C" stroke-width="12" stroke-linecap="round"/></g>
+  <g transform="translate(266,394) rotate(114)"><use href="#leaf" fill="url(#lf)"/><path d="M0,-4Q-8,-90 0,-168" fill="none" stroke="#2F6B2C" stroke-width="12" stroke-linecap="round"/></g>
+</g>
+
+<g id="front-bract-top">
+  <use href="#bract" transform="translate(256,268)" fill="url(#br)" stroke="#FFDAF2" stroke-width="7"/>
+</g>
+<g id="front-bract-left">
+  <use href="#bract" transform="translate(256,268) rotate(240)" fill="url(#br)" stroke="#FFDAF2" stroke-width="7"/>
+</g>
+<g id="front-bract-right">
+  <use href="#bract" transform="translate(256,268) rotate(120)" fill="url(#br)" stroke="#FFDAF2" stroke-width="7"/>
+</g>
+
+<g id="bract-veins" fill="none" stroke="#B82389" stroke-linecap="round">
+  <g transform="translate(256,268)">
+    <path d="M0,-8Q4,-90 0,-158" stroke-width="12"/>
+    <path d="M1,-55Q-18,-72 -42,-78M2,-55Q20,-72 44,-78M2,-98Q-12,-112 -30,-120M2,-98Q16,-112 32,-120" stroke-width="8"/>
+  </g>
+  <g transform="translate(256,268) rotate(240)">
+    <path d="M0,-8Q4,-90 0,-158" stroke-width="12"/>
+    <path d="M1,-55Q-18,-72 -42,-78M2,-55Q20,-72 44,-78M2,-98Q-12,-112 -30,-120M2,-98Q16,-112 32,-120" stroke-width="8"/>
+  </g>
+  <g transform="translate(256,268) rotate(120)">
+    <path d="M0,-8Q4,-90 0,-158" stroke-width="12"/>
+    <path d="M1,-55Q-18,-72 -42,-78M2,-55Q20,-72 44,-78M2,-98Q-12,-112 -30,-120M2,-98Q16,-112 32,-120" stroke-width="8"/>
+  </g>
+</g>
+
+<g id="flower-tubes">
+  <circle cx="256" cy="268" r="34" fill="#A81F7D"/>
+  <g fill="none" stroke="#E9C46A" stroke-width="17" stroke-linecap="round">
+    <path d="M256,272Q250,240 227,232M258,272Q275,252 301,252M255,272Q267,294 256,318"/>
+  </g>
+</g>
+
+<g id="tiny-flowers">
+  <g transform="translate(224,230) rotate(-18)"><use href="#star" fill="#8E1869" transform="translate(2,3) scale(1.14)"/><use href="#star" fill="#FFF8E7"/><circle r="7.5" fill="#D9A93A"/></g>
+  <g transform="translate(304,251) rotate(20)"><use href="#star" fill="#8E1869" transform="translate(2,3) scale(1.14)"/><use href="#star" fill="#FFF8E7"/><circle r="7.5" fill="#D9A93A"/></g>
+  <g transform="translate(255,319) rotate(8)"><use href="#star" fill="#8E1869" transform="translate(2,3) scale(1.14)"/><use href="#star" fill="#FFF8E7"/><circle r="7.5" fill="#D9A93A"/></g>
+</g>
+</svg>

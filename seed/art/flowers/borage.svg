@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pg" gradientUnits="userSpaceOnUse" x1="60" y1="40" x2="370" y2="390"><stop offset="0" stop-color="#85ACFF"/><stop offset=".5" stop-color="#5A82EE"/><stop offset="1" stop-color="#4568D6"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBE89C"/><stop offset="1" stop-color="#98BC70"/></linearGradient>
+<radialGradient id="wg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5CEEA"/></radialGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A3A66"/><stop offset=".6" stop-color="#2A1F3D"/><stop offset="1" stop-color="#1A1228"/></linearGradient>
+<path id="sep" d="M-22,-20C-30,-75 -18,-122 0,-154C18,-122 30,-75 22,-20Z"/>
+<path id="hair" d="M-16,-76L-40,-96L-18,-97ZM-18,-96L-38,-121L-14,-114ZM-12,-119L-27,-147L-6,-137ZM16,-76L40,-96L18,-97ZM18,-96L38,-121L14,-114ZM12,-119L27,-147L6,-137ZM-8,-142L0,-171L8,-142Z"/>
+<path id="mid" d="M-7,-36C-8,-90 -4,-125 0,-160C4,-125 8,-90 7,-36Z"/>
+<path id="scale" d="M-22,-20C-24,-38 -10,-50 0,-49C10,-50 24,-38 22,-20C12,-12 -12,-12 -22,-20Z"/>
+</defs>
+<g id="stem" fill="none" stroke-linecap="round">
+<path d="M218,250C196,340 188,420 222,486" stroke="#BD737C" stroke-width="28"/>
+<path d="M203,418C232,345 304,282 352,283C385,284 397,302 397,326" stroke="#BD737C" stroke-width="22"/>
+<path d="M210,270C190,348 182,420 215,484" stroke="#E2AAA9" stroke-width="9"/>
+</g>
+<g id="stem-hairs" fill="#B98E9C">
+<path d="M190,380L164,369L189,396ZM187,416L160,414L190,432ZM195,452L170,462L202,467ZM214,398L239,402L210,413ZM207,438L234,434L209,454ZM221,465L248,461L229,480ZM258,332L247,307L272,321ZM298,300L293,274L313,293ZM338,280L343,254L355,280ZM376,285L397,266L391,295Z"/>
+</g>
+<g id="bud" transform="translate(411 399) rotate(-12) scale(1.1)">
+<path d="M0,-70C36,-70 53,-35 50,-2C47,38 20,58 4,83C-14,60 -48,40 -50,-2C-53,-37 -36,-70 0,-70Z" fill="url(#sg)"/>
+<path d="M-4,-62C-28,-30 -28,30 3,76C-9,30 -12,-20 -4,-62ZM10,-60C34,-30 34,20 12,62C20,20 21,-20 10,-60Z" fill="#AC656E"/>
+<path d="M-32,-52C-18,-76 20,-76 33,-52C18,-58 12,-42 0,-48C-12,-42 -18,-58 -32,-52Z" fill="#BD737C"/>
+</g>
+<g id="bud-hairs" transform="translate(411 399) rotate(-12) scale(1.1)" fill="#A8A593">
+<path d="M-40,-48L-63,-56L-46,-32ZM-48,-22L-70,-24L-49,-5ZM-49,6L-70,12L-46,23ZM-41,30L-57,45L-30,44ZM-25,49L-35,69L-12,61ZM40,-48L63,-56L46,-32ZM48,-22L70,-24L49,-5ZM49,6L70,12L46,23ZM41,30L57,45L30,44ZM25,49L35,69L12,61Z"/>
+</g>
+<g id="sepals" transform="translate(215 215)" fill="url(#sg)">
+<use xlink:href="#sep" transform="rotate(36)"/><use xlink:href="#sep" transform="rotate(108)"/><use xlink:href="#sep" transform="rotate(180)"/><use xlink:href="#sep" transform="rotate(252)"/><use xlink:href="#sep" transform="rotate(324)"/>
+</g>
+<g id="sepal-hairs" transform="translate(215 215)" fill="#A6AD90">
+<use xlink:href="#hair" transform="rotate(36)"/><use xlink:href="#hair" transform="rotate(108)"/><use xlink:href="#hair" transform="rotate(180)"/><use xlink:href="#hair" transform="rotate(252)"/><use xlink:href="#hair" transform="rotate(324)"/>
+</g>
+<g id="petals" fill="url(#pg)">
+<path transform="translate(215 215)" d="M0,-192C17,-156 56,-135 57,-96C58,-70 45,-52 40,-50C60,-55 90,-78 128,-70C150,-63 165,-62 183,-59C153,-42 144,0 108,18C84,30 66,22 64,20C70,38 98,55 102,90C104,115 108,130 113,155C83,135 40,138 18,108C6,90 3,70 0,66C-3,70 -6,90 -18,108C-40,138 -83,135 -113,155C-108,130 -104,115 -102,90C-98,55 -70,38 -64,20C-66,22 -84,30 -108,18C-144,0 -153,-42 -183,-59C-165,-62 -150,-63 -128,-70C-90,-78 -60,-55 -40,-50C-45,-52 -58,-70 -57,-96C-56,-135 -17,-156 0,-192Z"/>
+</g>
+<g id="petal-shading" transform="translate(215 215)" fill="#3450B8">
+<use xlink:href="#mid"/><use xlink:href="#mid" transform="rotate(72)"/><use xlink:href="#mid" transform="rotate(144)"/><use xlink:href="#mid" transform="rotate(216)"/><use xlink:href="#mid" transform="rotate(288)"/>
+<circle r="46" opacity=".55"/>
+</g>
+<g id="white-centre" transform="translate(215 215) scale(.89)" fill="url(#wg)" stroke="#A99CD0" stroke-width="4">
+<circle r="34" stroke="none"/>
+<use xlink:href="#scale"/><use xlink:href="#scale" transform="rotate(72)"/><use xlink:href="#scale" transform="rotate(144)"/><use xlink:href="#scale" transform="rotate(216)"/><use xlink:href="#scale" transform="rotate(288)"/>
+</g>
+<g id="stamen-base" transform="translate(215 215) scale(.74)">
+<path d="M0,-33L10,-13L31,-10L17,5L20,27L0,18L-20,27L-17,5L-31,-10L-10,-13Z" fill="#5B2FA8"/>
+</g>
+<g id="stamen-cone" transform="translate(215 215) scale(.76 .73)">
+<path d="M-21,-6C-22,-23 -8,-28 3,-24C17,-20 22,-9 21,2C20,23 18,39 19,58C4,42 -20,19 -21,-6Z" fill="url(#cg)"/>
+<path d="M-11,-11C-10,6 1,26 11,39C5,17 2,0 -1,-15Z" fill="#6E58A0"/>
+</g>
+</svg>

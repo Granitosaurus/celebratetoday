@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="redL" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#FF7482"/><stop offset=".55" stop-color="#EA485E"/><stop offset="1" stop-color="#AC2845"/></linearGradient>
+<linearGradient id="redR" x1="0" y1="0" x2="1" y2=".3"><stop offset="0" stop-color="#EE5066"/><stop offset=".55" stop-color="#D93851"/><stop offset="1" stop-color="#A22340"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF376"/><stop offset="1" stop-color="#C9DB45"/></linearGradient>
+<linearGradient id="tooth" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="300" y2="340"><stop offset="0" stop-color="#BCD033"/><stop offset="1" stop-color="#91AB25"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BCE768"/><stop offset="1" stop-color="#83BE40"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#73AF3E"/><stop offset="1" stop-color="#538A31"/></linearGradient>
+<path id="lobe" d="M256 315C196 312 136 270 124 204C112 132 130 78 172 80C218 84 250 130 256 180Z"/>
+<path id="face" d="M256 293C206 287 158 254 144 199C133 141 146 100 173 101C208 104 241 144 256 200Z"/>
+<path id="sideteeth" d="M186 293L171 333Q170 344 179 338L206 305ZM137 242L106 272Q102 281 112 279L151 262ZM121 158L79 165Q69 170 79 175L121 182ZM143 88L105 71Q93 70 100 79L131 108ZM192 81L185 39Q180 29 175 39L168 81ZM241 118L251 76Q251 65 242 73L219 108Z"/>
+<g id="sidetrap">
+<use href="#lobe" fill="#759B2C" transform="translate(0 16)"/><use href="#lobe" fill="#759B2C" transform="matrix(-1 0 0 1 512 16)"/>
+<use href="#sideteeth" fill="url(#tooth)"/><use href="#sideteeth" fill="url(#tooth)" transform="matrix(-1 0 0 1 512 0)"/>
+<use href="#lobe" fill="url(#rim)"/><use href="#lobe" fill="url(#rim)" transform="matrix(-1 0 0 1 512 0)"/>
+<use href="#face" fill="url(#redL)"/><use href="#face" fill="url(#redR)" transform="matrix(-1 0 0 1 512 0)"/>
+<path d="M256 186Q272 250 256 308Q240 250 256 186Z" fill="#8E1B35"/>
+</g>
+</defs>
+<g id="back-leaves" fill="url(#back)">
+<path d="M256 470C200 492 90 500 26 456C70 420 170 425 256 458Z"/>
+<path d="M256 470C312 492 422 500 486 456C442 420 342 425 256 458Z"/>
+<path d="M250 466C200 440 150 370 166 318C214 326 250 390 264 458Z"/>
+<path d="M262 466C312 440 362 370 346 318C298 326 262 390 248 458Z"/>
+</g>
+<g id="left-stalk"><path d="M258 478C200 490 148 474 149 424L149 396L167 392L173 412C200 408 236 430 266 458Z" fill="url(#leaf)"/><path d="M164 422C190 442 215 455 260 468" fill="none" stroke="#5E9630" stroke-width="10" stroke-linecap="round"/></g>
+<g id="right-stalk"><path d="M254 478C312 490 364 474 363 424L363 396L345 392L339 412C312 408 276 430 246 458Z" fill="url(#leaf)"/><path d="M348 422C322 442 297 455 252 468" fill="none" stroke="#5E9630" stroke-width="10" stroke-linecap="round"/></g>
+<g id="left-trap"><use href="#sidetrap" transform="translate(158 405) rotate(-40) scale(.48) translate(-256 -312)"/></g>
+<g id="right-trap"><use href="#sidetrap" transform="translate(354 405) rotate(40) scale(.48) translate(-256 -312)"/></g>
+<g id="main-stalk"><path d="M242 482C224 450 208 420 210 385C214 350 246 345 247 325L246 300L266 300L265 325C266 345 298 350 302 385C304 420 288 450 270 482Q256 496 242 482Z" fill="url(#leaf)"/><path d="M256 322Q262 400 256 476" fill="none" stroke="#5E9630" stroke-width="10" stroke-linecap="round"/></g>
+<g id="main-trap-outer" fill="#7FA530"><use href="#lobe" transform="translate(0 16)"/><use href="#lobe" transform="matrix(-1 0 0 1 512 16)"/></g>
+<g id="main-trap-teeth" fill="url(#tooth)">
+<path id="mteeth" d="M223 311L219 353Q221 359 225 354L237 314ZM196 299L181 338Q181 345 187 341L210 305ZM159 272L135 307Q133 314 139 311L171 282ZM135 238L101 262Q98 268 105 268L143 250ZM123 198L83 210Q78 214 85 216L127 212ZM121 153L79 155Q73 158 79 161L121 167ZM131 107L90 97Q83 98 88 103L125 121ZM154 81L123 52Q117 49 119 56L142 91ZM188 81L183 39Q180 33 177 39L172 81ZM218 98L229 57Q228 50 223 55L204 92ZM243 124L250 82Q249 75 244 80L229 120Z"/>
+<use href="#mteeth" transform="matrix(-1 0 0 1 512 0)"/>
+</g>
+<g id="main-trap-rim" fill="url(#rim)"><use href="#lobe"/><use href="#lobe" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="main-trap-inner"><use href="#face" fill="url(#redL)"/><use href="#face" fill="url(#redR)" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="main-trap-hinge"><path d="M256 184Q272 250 256 308Q240 250 256 184Z" fill="#8E1B35"/></g>
+<g id="trigger-hairs" fill="#FFE0C8">
+<path d="M181 172L167 147Q168 142 174 144L191 167Q189 176 181 172ZM214 214L200 189Q201 184 207 186L224 209Q222 218 214 214ZM175 231L161 206Q162 201 168 203L185 226Q183 235 175 231Z"/>
+<path d="M331 172L345 147Q344 142 338 144L321 167Q323 176 331 172ZM298 214L312 189Q311 184 305 186L288 209Q290 218 298 214ZM337 231L351 206Q350 201 344 203L327 226Q329 235 337 231Z"/>
+</g>
+</svg>

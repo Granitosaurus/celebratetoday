@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="-90" y1="-260" x2="90" y2="-40"><stop offset="0" stop-color="#62B877"/><stop offset="1" stop-color="#347A4C"/></linearGradient>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="180"><stop offset=".25" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F6F3FC"/><stop offset=".78" stop-color="#CCC2E8"/><stop offset="1" stop-color="#9A8AC8"/></radialGradient>
+<linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6F2AC"/><stop offset="1" stop-color="#84BE6A"/></linearGradient>
+<path id="leaf" d="M0,0 C28,-10 58,-26 68,-52 L112,-60 C88,-80 82,-96 86,-116 L118,-154 C88,-152 70,-164 64,-188 L80,-224 C54,-216 36,-228 30,-248 L34,-272 C18,-272 8,-284 0,-306 C-8,-280 -20,-264 -40,-260 L-38,-232 C-48,-216 -62,-212 -86,-214 L-70,-180 C-74,-160 -90,-148 -118,-142 L-88,-112 C-84,-92 -92,-72 -108,-54 L-68,-48 C-56,-22 -28,-8 0,0Z"/>
+<g id="veins" fill="none" stroke="#CBE9B0" stroke-linecap="round" stroke-linejoin="round"><path d="M0,-10 Q7,-140 0,-270" stroke-width="15"/><path d="M3,-85 L68,-132 M2,-160 L48,-202 M3,-105 L-70,-132 M3,-180 L-46,-214" stroke-width="10"/></g>
+<path id="lobe" d="M0,0 L-60,-82 C-58,-108 -36,-132 -12,-141 C2,-154 8,-176 38,-185 C26,-168 22,-154 23,-138 C40,-126 62,-108 60,-82Z"/>
+<g id="fold"><path d="M0,-20 Q38,-58 60,-82 Q28,-72 0,-20Z" fill="#CFC8E6"/><path d="M0,-20 Q-36,-56 -60,-82 Q-45,-48 0,-20Z" fill="#E4DFF4"/><path d="M-6,-58 Q-8,-122 25,-172 Q9,-115 7,-58Z" fill="#BFB4E0"/></g>
+<path id="patch" d="M0,-70 C4,-50 10,-34 25,-33 L15,-10 L-15,-10 L-25,-33 C-10,-34 -4,-50 0,-70Z"/>
+</defs>
+<g id="stems" fill="none" stroke="#8A466C" stroke-linecap="round"><path d="M285,290 C325,370 330,450 410,450" stroke-width="20"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lg)" transform="translate(245 228) rotate(-47)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lg)" transform="translate(245 228) rotate(49) scale(-1 1)"/></g>
+<g id="leaf-bottom"><use href="#leaf" fill="url(#lg)" transform="translate(245 228) rotate(-134)"/></g>
+<g id="leaf-veins"><use href="#veins" transform="translate(245 228) rotate(-47)"/><use href="#veins" transform="translate(245 228) rotate(49) scale(-1 1)"/><use href="#veins" transform="translate(245 228) rotate(-134)"/></g>
+<g id="capsule-spines" fill="#5E9C48" stroke="#5E9C48" stroke-width="3" stroke-linejoin="round">
+<path d="M409,344 L420,311 L431,344Z M437,347 L463,323 L456,361Z M459,366 L492,359 L470,386Z M468,391 L498,404 L468,413Z M465,418 L488,443 L454,437Z M446,440 L453,474 L428,452Z M394,442 L378,469 L378,429Z M376,421 L345,431 L370,399Z M372,398 L341,386 L373,376Z M376,376 L353,349 L389,357Z M389,357 L383,324 L409,345Z"/>
+</g>
+<g id="capsule-body"><ellipse cx="420" cy="398" rx="52" ry="60" fill="url(#cg)"/>
+<g fill="#4F8A40"><path d="M398,377 L389,350 L413,370Z M432,371 L445,345 L449,377Z M416,402 L408,374 L432,394Z M449,407 L470,387 L463,418Z M386,411 L372,387 L399,401Z M407,436 L394,412 L422,427Z M441,437 L449,410 L458,436Z"/></g></g>
+<g id="corolla" transform="translate(245 228) rotate(-7)" fill="url(#pg)"><circle r="99"/><use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/></g>
+<g id="corolla-folds" transform="translate(245 228) rotate(-7)"><use href="#fold"/><use href="#fold" transform="rotate(72)"/><use href="#fold" transform="rotate(144)"/><use href="#fold" transform="rotate(216)"/><use href="#fold" transform="rotate(288)"/></g>
+<g id="throat-star" transform="translate(245 228) rotate(-7)" fill="#7A2F9E"><circle r="24"/><use href="#patch"/><use href="#patch" transform="rotate(72)"/><use href="#patch" transform="rotate(144)"/><use href="#patch" transform="rotate(216)"/><use href="#patch" transform="rotate(288)"/></g>
+<g id="flower-centre"><circle cx="245" cy="228" r="21" fill="#B9CC5A"/></g>
+<g id="stamens" fill="#F1F2B8" transform="translate(245 228) rotate(29)"><circle cy="-10" r="5"/><circle cx="9.5" cy="-3" r="5"/><circle cx="6" cy="8" r="5"/><circle cx="-6" cy="8" r="5"/><circle cx="-9.5" cy="-3" r="5"/></g>
+</svg>

@@ -104,6 +104,7 @@ def main() -> None:
         "stinkhorns, puffballs and jelly fungi, each with its Latin name and a small "
         "fact. The dates are picked at random, not by season. Not a foraging guide.",
         "emoji": "🍄",
+        "tag": "oftheday",
         "events": events,
     }
     OUT.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")

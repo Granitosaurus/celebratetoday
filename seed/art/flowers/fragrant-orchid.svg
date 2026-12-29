@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E39BEA"/><stop offset="1" stop-color="#C976D4"/></linearGradient>
+  <linearGradient id="petb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BC6CCB"/><stop offset="1" stop-color="#9C4FAC"/></linearGradient>
+  <linearGradient id="lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E6FB"/><stop offset="1" stop-color="#E6BDEB"/></linearGradient>
+  <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DA6AC6"/><stop offset="1" stop-color="#B0429F"/></linearGradient>
+  <linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BEDC74"/><stop offset="1" stop-color="#94B450"/></linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2DA72"/><stop offset="1" stop-color="#70B250"/></linearGradient>
+  <!-- side sepals spread left and right -->
+  <g id="sepals">
+    <path d="M-4 -5C-11 -12 -21 -14 -26 -8C-22 0 -12 3 -3 2Z"/>
+    <path d="M4 -5C11 -12 21 -14 26 -8C22 0 12 3 3 2Z"/>
+  </g>
+  <!-- small hood on top -->
+  <path id="hood" d="M-10 -3C-11 -13 -6 -19 0 -19C6 -19 11 -13 10 -3Q0 -8 -10 -3Z"/>
+  <!-- lower lip: narrow base, three rounded lobes of similar size -->
+  <path id="lobes" d="M-5 -3C-6 3 -12 4 -18 7C-27 12 -23 24 -15 22C-11 21 -8 18 -6 15C-11 24 -8 33 0 33C8 33 11 24 6 15C8 18 11 21 15 22C23 24 27 12 18 7C12 4 6 3 5 -3Z"/>
+</defs>
+
+<g id="leaves-back">
+  <path d="M252 488C220 456 188 405 178 335C218 370 252 424 265 482Z" fill="#5C9A48"/>
+  <path d="M258 488C276 432 302 384 342 352C336 414 307 462 267 490Z" fill="#5C9A48"/>
+</g>
+
+<g id="stem">
+  <path d="M248 491C252 400 249 300 252 190L254 70L260 70L263 190C268 300 265 400 266 491Q257 495 248 491Z" fill="url(#stm)"/>
+</g>
+
+<g id="spurs" fill="none" stroke="#934BA3" stroke-width="8.5" stroke-linecap="round">
+  <path d="M240 134C222 133 209 144 206 166"/>
+  <path d="M266 156C285 155 299 167 302 191"/>
+  <path d="M236 182C215 181 200 194 197 219"/>
+  <path d="M270 207C292 206 309 219 312 244"/>
+  <path d="M236 233C214 232 198 245 195 271"/>
+  <path d="M270 258C291 257 307 270 310 295"/>
+</g>
+
+<g id="flowers-back" fill="url(#petb)">
+  <g transform="translate(266 112) scale(.64) rotate(12)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(242 136) scale(.72) rotate(-18)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(270 162) scale(.8) rotate(18)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(240 190) scale(.84) rotate(-20)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(272 217) scale(.88) rotate(20)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(240 243) scale(.88) rotate(-20)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+  <g transform="translate(269 266) scale(.82) rotate(18)"><use href="#sepals"/><use href="#hood"/><use href="#lobes"/></g>
+</g>
+
+<g id="buds" fill="url(#bud)">
+  <ellipse cx="257" cy="33" rx="9" ry="13"/>
+  <ellipse cx="247" cy="52" rx="9" ry="13" transform="rotate(-28 247 52)"/>
+  <ellipse cx="266" cy="55" rx="9" ry="13" transform="rotate(28 266 55)"/>
+  <ellipse cx="254" cy="72" rx="9" ry="14" transform="rotate(-8 254 72)"/>
+  <ellipse cx="240" cy="83" rx="9" ry="14" transform="rotate(-42 240 83)"/>
+  <ellipse cx="272" cy="86" rx="9" ry="14" transform="rotate(40 272 86)"/>
+</g>
+
+<g id="flowers-front" fill="url(#pet)">
+  <use href="#sepals" transform="translate(246 112) scale(.76) rotate(-6)"/>
+  <use href="#sepals" transform="translate(266 137) scale(.84) rotate(8)"/>
+  <use href="#sepals" transform="translate(242 164) scale(.9) rotate(-8)"/>
+  <use href="#sepals" transform="translate(270 190) scale(.94) rotate(9)"/>
+  <use href="#sepals" transform="translate(241 216) scale(.96) rotate(-9)"/>
+  <use href="#sepals" transform="translate(271 242) scale(.96) rotate(8)"/>
+  <use href="#sepals" transform="translate(248 268) scale(.92) rotate(-4)"/>
+</g>
+
+<!-- each hood and lip is drawn top to bottom, so every hood stays visible over the lip above it -->
+<g id="lip-highlights" fill="url(#lip)">
+  <g transform="translate(246 112) scale(.76) rotate(-6)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(266 137) scale(.84) rotate(8)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(242 164) scale(.9) rotate(-8)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(270 190) scale(.94) rotate(9)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(241 216) scale(.96) rotate(-9)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(271 242) scale(.96) rotate(8)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+  <g transform="translate(248 268) scale(.92) rotate(-4)"><use href="#hood" fill="url(#pet)"/><use href="#lobes" transform="scale(.86)"/></g>
+</g>
+
+<g id="leaves-front">
+  <path d="M254 491C218 479 182 446 155 390C206 405 245 440 266 483Z" fill="url(#leaf)"/>
+  <path d="M257 491C270 454 309 420 359 408C337 454 303 484 263 494Z" fill="url(#leaf)"/>
+  <path d="M250 492C236 448 232 402 240 363C261 402 270 446 265 492Z" fill="url(#leaf)"/>
+</g>
+</svg>

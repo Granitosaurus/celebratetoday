@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#A8E678"/><stop offset="1" stop-color="#72BC50"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C4E47C"/><stop offset="1" stop-color="#8FB848"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#EC5AA2"/><stop offset="1" stop-color="#C42C76"/></linearGradient>
+<linearGradient id="hd" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#B23272"/><stop offset="1" stop-color="#80184A"/></linearGradient>
+<path id="leaf" d="M0 0C4-10 14-18 10-29Q8-42-6-46L-13-56L-22-50L-38-60L-44-50L-64-57L-69-46L-90-49L-94-37L-114-37L-116-25L-135-22L-136-13Q-147-8-160 0Q-147 8-136 13L-135 22L-116 25L-114 37L-94 37L-90 49L-69 46L-64 57L-44 50L-38 60L-22 50L-13 56L-6 46Q8 42 10 29C14 18 4 10 0 0Z"/>
+<path id="vein" d="M2-6Q-70-8-140 0Q-70 8 2 6ZM-28 0Q-46-16-52-38Q-32-24-14-2ZM-68 0Q-84-14-91-32Q-70-20-53-1ZM-28 0Q-46 16-52 38Q-32 24-14 2ZM-68 0Q-84 14-91 32Q-70 20-53 1Z"/>
+<path id="bract" d="M-4 2Q-28 2-52 24Q-40 24-36 29Q-18 24-3 13Z"/>
+<path id="calyx" d="M-3-9L-22-16L-30-31L-33-15L-47-12L-37-5L-48 6L-31 6L-29 18L-19 7L-3 9Z"/>
+<g id="side">
+ <path fill="url(#pt)" d="M-28-10C-42-14-48-30-64-32L-70-10C-58-8-48 4-32 3Z"/>
+ <path fill="url(#pt)" d="M-62-18C-78-14-80 0-86 13Q-90 25-80 27Q-78 36-69 31Q-59 32-61 20Q-55 14-60 7Q-52 2-52-12Z"/>
+ <path fill="url(#hd)" d="M-52-25C-58-39-76-37-83-25Q-87-16-80-12Q-72-21-58-14Z"/>
+ <path fill="none" stroke="#F8E6EE" stroke-width="6" stroke-linecap="round" d="M-63-7Q-73-2-71 6Q-70 13-76 19"/>
+</g>
+<!-- front flower: origin at top of hood -->
+<path id="lip" d="M-9 23C-12 29-23 30-22 40Q-22 49-12 48Q-12 52-16 57C-25 68-19 79-8 78Q-3 77 0 73Q3 77 8 78C19 79 25 68 16 57Q12 52 12 48Q22 49 22 40C23 30 12 29 9 23Z"/>
+<g id="hood"><path fill="url(#hd)" d="M-16 27C-22 10-13 0 0 0S22 10 16 27Q8 20 0 21Q-8 20-16 27Z"/><path fill="#DA5C9C" d="M-12 15C-11 6-5 3 2 4Q-6 9-7 17Z"/><ellipse cx="0" cy="25" rx="9" ry="5" fill="#63103A"/></g>
+<g id="mark" fill="none" stroke="#FBEAF2" stroke-linecap="round" stroke-linejoin="round">
+ <path stroke-width="6.5" d="M-11 38Q-7 34-3 37T7 36M-15 52Q-10 46-5 50T5 50T14 46M-11 64Q-8 70-3 65T6 66T12 68"/>
+ <path stroke-width="5" d="M2 43L0 45M-1 57L1 59"/>
+</g>
+</defs>
+<g id="leaves">
+ <path fill="none" stroke="#86B048" stroke-width="12" stroke-linecap="round" d="M256 424Q240 420 224 430M256 424Q272 420 288 430"/>
+ <use href="#leaf" fill="url(#lf)" transform="translate(228 429) rotate(-10)"/>
+ <use href="#leaf" fill="url(#lf)" transform="translate(284 429) scale(-1 1) rotate(-10)"/>
+</g>
+<g id="leaf-veins" fill="#E2F8BC">
+ <use href="#vein" transform="translate(228 429) rotate(-10)"/>
+ <use href="#vein" transform="translate(284 429) scale(-1 1) rotate(-10)"/>
+</g>
+<g id="stem"><path fill="url(#st)" d="M246 492Q248 260 251 44L261 44Q264 260 266 492Q256 497 246 492Z"/></g>
+<g id="small-bracts" fill="#8CCB5C">
+ <use href="#bract" transform="translate(256 118)"/><use href="#bract" transform="translate(256 118) scale(-1 1)"/>
+ <use href="#bract" transform="translate(256 238)"/><use href="#bract" transform="translate(256 238) scale(-1 1)"/>
+ <use href="#bract" transform="translate(256 358)"/><use href="#bract" transform="translate(256 358) scale(-1 1)"/>
+</g>
+<g id="top-buds">
+ <path fill="#9CC45A" d="M255 55Q236 52 228 38Q245 39 256 48Q267 39 284 38Q276 52 257 55Z"/>
+ <path fill="#8A4C5C" d="M256 66Q238 66 231 52Q245 49 252 56Q243 38 256 20Q269 38 260 56Q267 49 281 52Q274 66 256 66Z"/>
+ <ellipse cx="256" cy="44" rx="6" ry="11" fill="#D0548E"/>
+</g>
+<g id="calyces" fill="#9A5C6E">
+ <use href="#calyx" transform="translate(256 113) scale(.9)"/><use href="#calyx" transform="translate(256 113) scale(-.9 .9)"/>
+ <use href="#calyx" transform="translate(256 233) scale(.96)"/><use href="#calyx" transform="translate(256 233) scale(-.96 .96)"/>
+ <use href="#calyx" transform="translate(256 353)"/><use href="#calyx" transform="translate(256 353) scale(-1 1)"/>
+</g>
+<g id="side-flowers">
+ <use href="#side" transform="translate(256 113) scale(.88)"/><use href="#side" transform="translate(256 113) scale(-.88 .88)"/>
+ <use href="#side" transform="translate(256 233) scale(.94)"/><use href="#side" transform="translate(256 233) scale(-.94 .94)"/>
+ <use href="#side" transform="translate(256 353)"/><use href="#side" transform="translate(256 353) scale(-1 1)"/>
+</g>
+<g id="front-flowers" fill="url(#pt)">
+ <use href="#lip" transform="translate(256 80) translate(0 23) scale(1 1.1) translate(0 -23)"/>
+ <use href="#lip" transform="translate(256 200) translate(0 23) scale(1.02 1.1) translate(0 -23)"/>
+ <use href="#lip" transform="translate(256 320) translate(0 23) scale(1.04 1.1) translate(0 -23)"/>
+</g>
+<g id="flower-hoods">
+ <use href="#hood" transform="translate(256 80)"/>
+ <use href="#hood" transform="translate(256 200)"/>
+ <use href="#hood" transform="translate(256 320)"/>
+</g>
+<g id="lip-markings">
+ <use href="#mark" transform="translate(256 80) translate(0 23) scale(1 1.1) translate(0 -23)"/>
+ <use href="#mark" transform="translate(256 200) translate(0 23) scale(1.02 1.1) translate(0 -23)"/>
+ <use href="#mark" transform="translate(256 320) translate(0 23) scale(1.04 1.1) translate(0 -23)"/>
+</g>
+</svg>

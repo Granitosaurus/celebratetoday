@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="lobe" d="M0,0 L52,-72 C61,-88 60,-108 52,-125 C40,-155 16,-170 12,-198 C9,-218 6,-232 0,-246 C-6,-232 -9,-218 -12,-198 C-16,-170 -40,-155 -52,-125 C-60,-108 -61,-88 -52,-72 Z"/>
+<clipPath id="lc"><use href="#lobe"/></clipPath>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="245"><stop offset=".25" stop-color="#FFE98F"/><stop offset=".65" stop-color="#FFF0A6"/><stop offset="1" stop-color="#F2CC62"/></radialGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="-55" y1="0" x2="55" y2="0"><stop offset="0" stop-color="#FFFBE0" stop-opacity=".5"/><stop offset=".45" stop-color="#E9BE55" stop-opacity="0"/><stop offset="1" stop-color="#D9A33F" stop-opacity=".75"/></linearGradient>
+<radialGradient id="fl"><stop offset="0" stop-color="#A8343C"/><stop offset=".48" stop-color="#C4524F"/><stop offset=".75" stop-color="#D56A55" stop-opacity=".7"/><stop offset="1" stop-color="#E58A55" stop-opacity="0"/></radialGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F7A8"/><stop offset=".55" stop-color="#C2E47C"/><stop offset="1" stop-color="#9CC862"/></linearGradient>
+<path id="stem" d="M-22,0 V-198 C-22,-228 22,-228 22,-198 V0 Z"/>
+<path id="teeth" d="M-19,-55 L-36,-77 L-19,-82Z M-19,-105 L-36,-127 L-19,-132Z M-19,-155 L-36,-177 L-19,-182Z M19,-70 L36,-92 L19,-97Z M19,-120 L36,-142 L19,-147Z M19,-170 L36,-192 L19,-197Z"/>
+</defs>
+<g id="stems-back">
+<g transform="translate(160 260) rotate(-10)"><use href="#stem" fill="url(#sg)"/><use href="#teeth" fill="#9CC862"/></g>
+<g transform="translate(354 260) rotate(9)"><use href="#stem" fill="url(#sg)"/><use href="#teeth" fill="#9CC862"/></g>
+<g transform="translate(414 252) rotate(18) scale(.88)"><use href="#stem" fill="url(#sg)"/><use href="#teeth" fill="#9CC862"/></g>
+</g>
+<g id="stem-ridges" fill="none" stroke="#6F9C48" stroke-width="12" stroke-linecap="round">
+<path transform="translate(160 260) rotate(-10)" d="M0,-40 V-202"/>
+<path transform="translate(354 260) rotate(9)" d="M0,-40 V-202"/>
+<path transform="translate(414 252) rotate(18) scale(.88)" d="M0,-40 V-202"/>
+</g>
+<g id="hair-fringe" transform="translate(256 274) scale(.97)" fill="none" stroke="#D1B394" stroke-width="26" stroke-linejoin="bevel" stroke-dasharray="7 9">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<g id="petal-lobes" transform="translate(256 274) scale(.97)" fill="url(#pg)">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<g id="lobe-shading" transform="translate(256 274) scale(.97)" fill="url(#side)">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<g id="ripple-lines" transform="translate(256 274) scale(.97)" fill="none" stroke="#BC6844" stroke-width="10" stroke-linecap="round">
+<defs><g id="rip" clip-path="url(#lc)"><path d="M-66,-97 q11,-11 22,0 t22,0 t22,0 t22,0 t22,0 t22,0 M-66,-129 q11,-11 22,0 t22,0 t22,0 t22,0 t22,0 t22,0 M-55,-161 q11,-11 22,0 t22,0 t22,0 t22,0 t22,0 M-33,-192 q11,-10 22,0 t22,0 t22,0 M-22,-219 q11,-8 22,0 t22,0"/></g></defs>
+<use href="#rip"/><use href="#rip" transform="rotate(72)"/><use href="#rip" transform="rotate(144)"/><use href="#rip" transform="rotate(216)"/><use href="#rip" transform="rotate(288)"/>
+</g>
+<g id="center-flush"><circle cx="256" cy="274" r="78" fill="url(#fl)"/></g>
+<g id="center-opening"><path fill="#4A0E1A" stroke="#4A0E1A" stroke-width="8" stroke-linejoin="round" d="M256,250 Q265,261 279,267 Q270,279 270,293 Q256,288 242,293 Q242,279 233,267 Q247,261 256,250Z"/></g>
+<g id="corona"><path fill="#1F0309" d="M256,260 L261,269 L271,271 L264,278 L265,288 L256,283 L247,288 L248,278 L241,271 L251,269Z"/></g>
+</svg>

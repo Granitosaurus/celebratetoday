@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="ban" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#EDE8FD"/><stop offset="1" stop-color="#C6B6F2"/>
+  </linearGradient>
+  <linearGradient id="low" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#9567D6"/><stop offset="1" stop-color="#6E42B4"/>
+  </linearGradient>
+  <linearGradient id="bud" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8A4CC0"/><stop offset="1" stop-color="#55248A"/>
+  </linearGradient>
+  <linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#DCEF82"/><stop offset="1" stop-color="#ACCF48"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C8946A"/><stop offset="1" stop-color="#8E603F"/>
+  </linearGradient>
+  <path id="lf" d="M0,0 C14,-19 48,-19 76,0 C48,19 14,19 0,0Z" fill="url(#leafA)"/>
+  <g id="leaf">
+    <path d="M186,73 Q110,80 66,178" fill="none" stroke="#B9D05C" stroke-width="12" stroke-linecap="round"/>
+    <use href="#lf" transform="translate(149,80) rotate(220) scale(.9)"/>
+    <use href="#lf" transform="translate(149,82) rotate(96)"/>
+    <use href="#lf" transform="translate(111,108) rotate(204) scale(.95)"/>
+    <use href="#lf" transform="translate(113,109) rotate(72)"/>
+    <use href="#lf" transform="translate(82,146) rotate(177) scale(.82)"/>
+    <use href="#lf" transform="translate(84,147) rotate(55) scale(.92)"/>
+    <use href="#lf" transform="translate(68,172) rotate(110) scale(.98)"/>
+  </g>
+  <!-- open flower, about 58 wide -->
+  <g id="fl">
+    <path d="M-15,3 C-20,17 -9,31 2,36 C11,28 20,15 15,3 Z" fill="url(#low)"/>
+    <path d="M0,-24 C10,-34 31,-24 30,-7 C29,9 13,14 0,10 C-13,14 -29,9 -30,-7 C-31,-24 -10,-34 0,-24Z" fill="url(#ban)"/>
+    <path d="M-13,8 C-13,19 -5,27 1,29 C1,20 -1,12 -3,8Z M13,8 C13,18 8,24 4,27 C3,19 3,13 4,8Z" fill="#8A5FCB"/>
+  </g>
+  <!-- shaded flower behind -->
+  <g id="bk">
+    <path d="M-15,3 C-20,17 -9,31 2,36 C11,28 20,15 15,3 Z" fill="#7246B5"/>
+    <path d="M0,-24 C10,-34 31,-24 30,-7 C29,9 13,14 0,10 C-13,14 -29,9 -30,-7 C-31,-24 -10,-34 0,-24Z" fill="#AD94E4"/>
+  </g>
+  <path id="bd" d="M0,-16 C11,-13 16,0 10,10 C6,16 2,19 0,23 C-4,18 -14,10 -13,-1 C-12,-10 -7,-15 0,-16Z" fill="url(#bud)"/>
+  <path id="bl" d="M0,-7 C5,-6 10,1 8,6 C4,10 -4,10 -8,6 C-10,1 -5,-6 0,-7Z" fill="#F6F0D2"/>
+</defs>
+
+<g id="vine">
+  <path d="M34,90 C90,70 150,74 214,67 C262,60 300,66 356,57 C400,50 440,54 480,38" fill="none" stroke="url(#wood)" stroke-width="23" stroke-linecap="round"/>
+  <path d="M400,54 Q420,70 438,72" fill="none" stroke="#A87750" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="leaf-left"><use href="#leaf"/></g>
+<g id="leaf-right"><use href="#leaf" transform="translate(512,-11) scale(-1,1)"/></g>
+<g id="cluster-stem">
+  <path d="M250,64 C266,90 258,130 256,180 C254,270 262,360 254,472" fill="none" stroke="#A9B85A" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="flowers-back">
+  <use href="#bk" transform="translate(224,150) rotate(20)"/>
+  <use href="#bk" transform="translate(292,154) rotate(-20)"/>
+  <use href="#bk" transform="translate(196,200) rotate(26)"/>
+  <use href="#bk" transform="translate(316,204) rotate(-28)"/>
+  <use href="#bk" transform="translate(256,196)"/>
+  <use href="#bk" transform="translate(210,252) rotate(16)"/>
+  <use href="#bk" transform="translate(300,256) rotate(-18)"/>
+  <use href="#bk" transform="translate(252,272)"/>
+  <use href="#bk" transform="translate(228,320) rotate(20) scale(.9)"/>
+  <use href="#bk" transform="translate(284,318) rotate(-20) scale(.9)"/>
+  <use href="#bk" transform="translate(256,352) scale(.85)"/>
+</g>
+<g id="buds-tip">
+  <path d="M255,372 L236,388 M257,392 L278,404 M255,414 L237,425 M256,434 L272,444" stroke="#A9B85A" stroke-width="8" stroke-linecap="round"/>
+  <use href="#bd" transform="translate(228,383) rotate(30) scale(1.15)"/>
+  <use href="#bd" transform="translate(285,386) rotate(-32) scale(1.15)"/>
+  <use href="#bd" transform="translate(256,402) rotate(4) scale(1.1)"/>
+  <use href="#bd" transform="translate(233,422) rotate(28)"/>
+  <use href="#bd" transform="translate(276,426) rotate(-28)"/>
+  <use href="#bd" transform="translate(251,447) rotate(10) scale(.95)"/>
+  <use href="#bd" transform="translate(268,458) rotate(-18) scale(.8)"/>
+  <use href="#bd" transform="translate(254,475) scale(.85)"/>
+</g>
+<g id="flowers-middle">
+  <use href="#fl" transform="translate(256,138) scale(.92)"/>
+  <use href="#fl" transform="translate(196,177) rotate(18)"/>
+  <use href="#fl" transform="translate(315,180) rotate(-18)"/>
+  <use href="#fl" transform="translate(184,231) rotate(20) scale(.93)"/>
+  <use href="#fl" transform="translate(327,234) rotate(-20) scale(.93)"/>
+  <use href="#fl" transform="translate(205,289) rotate(18) scale(.93)"/>
+  <use href="#fl" transform="translate(308,290) rotate(-18) scale(.93)"/>
+  <use href="#fl" transform="translate(228,347) rotate(14) scale(.84)"/>
+  <use href="#fl" transform="translate(286,345) rotate(-16) scale(.84)"/>
+</g>
+<g id="flowers-front">
+  <use href="#fl" transform="translate(231,184) rotate(8)"/>
+  <use href="#fl" transform="translate(285,213) rotate(-8)"/>
+  <use href="#fl" transform="translate(233,248) rotate(5)"/>
+  <use href="#fl" transform="translate(276,299) rotate(-6) scale(.95)"/>
+  <use href="#fl" transform="translate(240,321) rotate(8) scale(.9)"/>
+</g>
+<g id="banner-blotches">
+  <use href="#bl" transform="translate(256,139) scale(.92)"/>
+  <use href="#bl" transform="translate(196,177) rotate(18)"/>
+  <use href="#bl" transform="translate(315,180) rotate(-18)"/>
+  <use href="#bl" transform="translate(231,184) rotate(8)"/>
+  <use href="#bl" transform="translate(285,213) rotate(-8)"/>
+  <use href="#bl" transform="translate(184,231) rotate(20)"/>
+  <use href="#bl" transform="translate(327,234) rotate(-20)"/>
+  <use href="#bl" transform="translate(233,248) rotate(5)"/>
+  <use href="#bl" transform="translate(276,299) rotate(-6)"/>
+  <use href="#bl" transform="translate(240,321) rotate(8) scale(.9)"/>
+</g>
+</svg>

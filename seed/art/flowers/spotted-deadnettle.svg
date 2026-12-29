@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="hood" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F0A6E6"/><stop offset="0.5" stop-color="#D77FD0"/><stop offset="1" stop-color="#BC58B8"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#BC4CBA"/><stop offset="1" stop-color="#983598"/></linearGradient>
+<linearGradient id="thr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4A6E0"/><stop offset="0.4" stop-color="#F6D6F4"/><stop offset="1" stop-color="#D58AD0"/></linearGradient>
+<linearGradient id="sthr" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F6D6F4"/><stop offset="0.5" stop-color="#EBB6E7"/><stop offset="1" stop-color="#CF7CCA"/></linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="0" y1="-70" x2="120" y2="70"><stop offset="0" stop-color="#86C669"/><stop offset="1" stop-color="#55944C"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AC7C92"/><stop offset="1" stop-color="#75505F"/></linearGradient>
+<linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A87768"/><stop offset="1" stop-color="#75483F"/></linearGradient>
+
+<!-- leaf: base at origin, tip at 204,0 -->
+<path id="blade" d="M6,0 C-4,-22 0,-50 30,-58 L50,-72 L57,-61 L82,-74 L86,-61 L112,-65 L114,-51 L140,-50 L138,-37 L165,-31 L162,-20 L204,0 L162,20 L165,31 L138,37 L140,50 L114,51 L112,65 L86,61 L82,74 L57,61 L50,72 L30,58 C0,50 -4,22 6,0Z"/>
+<path id="stripe" d="M10,0 C30,-12 52,-21 66,-16 L80,-19 L90,-13 L106,-15 L116,-9 C138,-8 154,-3 168,0 C154,3 138,8 116,9 L106,15 L90,13 L80,19 L66,16 C52,21 30,12 10,0Z"/>
+
+<!-- front flower -->
+<path id="f-thr" d="M-27,38 L27,38 C27,60 19,74 21,88 C10,98 -10,98 -21,88 C-19,74 -27,60 -27,38Z"/>
+<path id="f-lip" d="M-11,82 C-22,82 -29,96 -26,109 C-23,123 -6,123 -3,111 L0,99 L3,111 C6,123 23,123 26,109 C29,96 22,82 11,82 C5,89 -5,89 -11,82Z"/>
+<path id="f-hood" d="M-40,45 C-42,17 -23,-1 0,-1 C23,-1 42,17 40,45 C36,56 22,52 14,46 C7,42 -7,42 -14,46 C-22,52 -36,56 -40,45Z"/>
+<path id="f-shade" d="M-27,45 C-20,50 -14,46 -14,46 C-7,42 7,42 14,46 C14,46 20,50 27,45 L26,55 C12,49 -12,49 -26,55Z"/>
+
+<!-- profile flower facing left -->
+<path id="s-thr" d="M-52,36 C-48,54 -46,70 -52,84 C-44,94 -28,92 -20,90 C-4,96 14,110 36,126 L56,108 C32,90 17,66 15,40Z"/>
+<path id="s-lip" d="M-34,82 C-52,78 -66,91 -65,106 C-64,121 -49,123 -46,111 L-43,101 L-38,112 C-32,126 -19,123 -16,110 C-14,98 -16,90 -20,85 C-25,88 -30,87 -34,82Z"/>
+<path id="s-hood" d="M-64,49 C-68,19 -48,-1 -20,-1 C8,-1 24,22 19,52 C10,60 2,46 -14,43 C-32,40 -46,62 -58,60 C-62,58 -64,54 -64,49Z"/>
+<path id="s-shade" d="M-52,57 C-42,52 -30,42 -14,43 C-2,45 6,54 12,55 L10,62 C-4,52 -16,50 -26,53 C-36,57 -44,66 -50,68Z"/>
+<path id="s-cal" d="M24,110 L48,90 L51,103 L76,100 L66,114 L84,128 L58,128 L48,142 L38,126Z"/>
+<path id="whorlcal" d="M-12,6 L-52,-16 L-30,10 L-56,28 L-22,26 L-28,48 L0,30 L28,48 L22,26 L56,28 L30,10 L52,-16 L12,6 L0,-20Z"/>
+</defs>
+
+<g id="stem"><path d="M247,496 C244,380 248,200 251,62 L263,62 C266,200 268,380 265,496 C259,499 253,499 247,496Z" fill="url(#stm)"/></g>
+
+<g id="lower-leaves" fill="url(#leaf)">
+<use href="#blade" transform="translate(254,408) rotate(160) scale(0.99)"/>
+<use href="#blade" transform="translate(258,408) rotate(20) scale(0.99,-0.99)"/>
+</g>
+<g id="lower-leaf-stripes" fill="#E3EEDB">
+<use href="#stripe" transform="translate(254,408) rotate(160) scale(0.99)"/>
+<use href="#stripe" transform="translate(258,408) rotate(20) scale(0.99,-0.99)"/>
+</g>
+
+<g id="lower-whorl-calyces" fill="url(#top)">
+<use href="#whorlcal" transform="translate(256,362) scale(1.15)"/>
+<use href="#s-cal" transform="translate(160,249) scale(1.1)"/>
+<use href="#s-cal" transform="translate(352,249) scale(-1.1,1.1)"/>
+</g>
+<g id="lower-whorl-throats">
+<use href="#s-thr" fill="url(#sthr)" transform="translate(160,249) scale(1.1)"/>
+<use href="#s-thr" fill="url(#sthr)" transform="translate(352,249) scale(-1.1,1.1)"/>
+<use href="#f-thr" fill="url(#thr)" transform="translate(256,272) scale(1.14)"/>
+</g>
+<g id="lower-whorl-lips" fill="url(#lip)">
+<use href="#s-lip" transform="translate(160,249) scale(1.1)"/>
+<use href="#s-lip" transform="translate(352,249) scale(-1.1,1.1)"/>
+<use href="#f-lip" transform="translate(256,272) scale(1.14)"/>
+</g>
+<g id="lower-whorl-hoods">
+<g fill="#B044B0">
+<use href="#s-shade" transform="translate(160,249) scale(1.1)"/>
+<use href="#s-shade" transform="translate(352,249) scale(-1.1,1.1)"/>
+<use href="#f-shade" transform="translate(256,272) scale(1.14)"/>
+</g>
+<g fill="url(#hood)">
+<use href="#s-hood" transform="translate(160,249) scale(1.1)"/>
+<use href="#s-hood" transform="translate(352,249) scale(-1.1,1.1)"/>
+<use href="#f-hood" transform="translate(256,272) scale(1.14)"/>
+</g>
+</g>
+
+<g id="upper-leaves" fill="url(#leaf)">
+<use href="#blade" transform="translate(253,224) rotate(187) scale(0.77)"/>
+<use href="#blade" transform="translate(259,224) rotate(-7) scale(0.77,-0.77)"/>
+</g>
+<g id="upper-leaf-stripes" fill="#E3EEDB">
+<use href="#stripe" transform="translate(253,224) rotate(187) scale(0.77)"/>
+<use href="#stripe" transform="translate(259,224) rotate(-7) scale(0.77,-0.77)"/>
+</g>
+
+<g id="upper-whorl-calyces" fill="url(#top)">
+<use href="#whorlcal" transform="translate(256,180)"/>
+<use href="#s-cal" transform="translate(172,75) scale(0.98)"/>
+<use href="#s-cal" transform="translate(340,75) scale(-0.98,0.98)"/>
+</g>
+<g id="upper-whorl-throats">
+<use href="#s-thr" fill="url(#sthr)" transform="translate(172,75) scale(0.98)"/>
+<use href="#s-thr" fill="url(#sthr)" transform="translate(340,75) scale(-0.98,0.98)"/>
+<use href="#f-thr" fill="url(#thr)" transform="translate(256,94)"/>
+</g>
+<g id="upper-whorl-lips" fill="url(#lip)">
+<use href="#s-lip" transform="translate(172,75) scale(0.98)"/>
+<use href="#s-lip" transform="translate(340,75) scale(-0.98,0.98)"/>
+<use href="#f-lip" transform="translate(256,94)"/>
+</g>
+<g id="upper-whorl-hoods">
+<g fill="#B044B0">
+<use href="#s-shade" transform="translate(172,75) scale(0.98)"/>
+<use href="#s-shade" transform="translate(340,75) scale(-0.98,0.98)"/>
+<use href="#f-shade" transform="translate(256,94)"/>
+</g>
+<g fill="url(#hood)">
+<use href="#s-hood" transform="translate(172,75) scale(0.98)"/>
+<use href="#s-hood" transform="translate(340,75) scale(-0.98,0.98)"/>
+<use href="#f-hood" transform="translate(256,94)"/>
+</g>
+</g>
+
+<g id="top-leaves" fill="url(#top)">
+<use href="#blade" transform="translate(252,88) rotate(196) scale(0.43)"/>
+<use href="#blade" transform="translate(260,88) rotate(-16) scale(0.43,-0.43)"/>
+<use href="#blade" fill="#8E6276" transform="translate(257,90) rotate(-90) scale(0.33,0.26)"/>
+</g>
+</svg>

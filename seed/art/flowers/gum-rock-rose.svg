@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="p" d="M0 0C-30 -22 -88 -80 -102 -135C-111 -162 -102 -184 -88 -194C-83 -213 -68 -214 -56 -217C-42 -234 -22 -220 -8 -227C10 -239 26 -221 41 -226C61 -225 66 -208 83 -203C101 -189 111 -171 102 -141C89 -84 34 -24 0 0Z"/>
+<path id="leaf" d="M0 -110C16 -150 29 -200 26 -240C22 -276 9 -302 0 -324C-9 -302 -22 -276 -26 -240C-29 -200 -16 -150 0 -110Z"/>
+<path id="rib" d="M-4 -150Q-5 -240 0 -306Q5 -240 4 -150Z"/>
+<path id="blot" d="M0 -62C11 -62 16 -70 15 -81C14 -94 7 -103 0 -120C-7 -103 -14 -94 -15 -81C-16 -70 -11 -62 0 -62Z"/>
+<!-- creases: tapered wedges -->
+<path id="c1" d="M-30 -92Q-70 -130 -68 -158L-88 -188Q-55 -163 -57 -138Q-50 -115 -30 -92ZM4 -138Q18 -170 6 -190L12 -221Q29 -188 18 -169Q18 -153 4 -138ZM34 -86Q55 -138 80 -154L93 -181Q60 -167 55 -143Q37 -120 34 -86Z"/>
+<path id="c2" d="M-32 -96Q-50 -140 -80 -154L-95 -178Q-57 -168 -49 -142Q-35 -125 -32 -96ZM-5 -141Q-24 -167 -18 -188L-31 -220Q-1 -193 -7 -171Q-10 -155 -5 -141ZM31 -90Q68 -125 63 -156L80 -195Q83 -152 68 -134Q55 -105 31 -90Z"/>
+<radialGradient id="w" gradientUnits="userSpaceOnUse" cx="0" cy="-80" r="170">
+<stop offset="0" stop-color="#FFFFFC"/><stop offset=".6" stop-color="#FAFAF7"/><stop offset="1" stop-color="#BFC3CF"/>
+</radialGradient>
+<radialGradient id="w2" gradientUnits="userSpaceOnUse" cx="0" cy="-80" r="170">
+<stop offset="0" stop-color="#F6F6F4"/><stop offset=".6" stop-color="#E8E9EB"/><stop offset="1" stop-color="#C0C4D0"/>
+</radialGradient>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="-26" y1="-260" x2="26" y2="-225">
+<stop offset="0" stop-color="#4F7D4C"/><stop offset="1" stop-color="#2F4C32"/>
+</linearGradient>
+<radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="256" cy="254" r="108">
+<stop offset="0" stop-color="#F6E680"/><stop offset=".55" stop-color="#F6EBA0" stop-opacity=".9"/><stop offset="1" stop-color="#F6EBA0" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="k" cx=".38" cy=".35" r=".7">
+<stop offset="0" stop-color="#FFFAC0"/><stop offset=".6" stop-color="#FBE450"/><stop offset="1" stop-color="#EBC424"/>
+</radialGradient>
+</defs>
+
+<g id="leaves" fill="url(#lf)" transform="translate(256 254)">
+<use href="#leaf" transform="rotate(-49)"/>
+<use href="#leaf" transform="rotate(44)"/>
+<use href="#leaf" transform="rotate(137)"/>
+<use href="#leaf" transform="rotate(-128)"/>
+<use href="#leaf" transform="rotate(-76) scale(.9 .84)"/>
+</g>
+<g id="leaf-midribs" fill="#8DB378" transform="translate(256 254)">
+<use href="#rib" transform="rotate(-49)"/>
+<use href="#rib" transform="rotate(44)"/>
+<use href="#rib" transform="rotate(137)"/>
+<use href="#rib" transform="rotate(-128)"/>
+<use href="#rib" transform="rotate(-76) scale(.9 .84)"/>
+</g>
+<g id="petals-back" transform="translate(256 254) scale(.95)">
+<use href="#p" transform="rotate(-36)" fill="url(#w)"/>
+<use href="#p" transform="rotate(108)" fill="url(#w2)"/>
+</g>
+<g id="petals-front" transform="translate(256 254) scale(.95)">
+<!-- soft cast shadows separate the petals -->
+<use href="#p" transform="rotate(36) translate(-9 2)" fill="#9DA2B2" opacity=".65"/>
+<use href="#p" transform="rotate(36)" fill="url(#w)"/>
+<use href="#p" transform="rotate(-108) translate(9 2)" fill="#9DA2B2" opacity=".65"/>
+<use href="#p" transform="rotate(-108)" fill="url(#w)"/>
+<use href="#p" transform="rotate(180) translate(9 0)" fill="#9DA2B2" opacity=".65"/>
+<use href="#p" transform="rotate(180) translate(-9 0)" fill="#9DA2B2" opacity=".65"/>
+<use href="#p" transform="rotate(180)" fill="url(#w2)"/>
+</g>
+<g id="petal-creases" fill="#C0C4CF" transform="translate(256 254) scale(.95)">
+<use href="#c1" transform="rotate(-36)"/>
+<use href="#c2" transform="rotate(36)"/>
+<use href="#c1" transform="rotate(108)" fill="#ADB2C0"/>
+<use href="#c2" transform="rotate(-108)"/>
+<use href="#c1" transform="rotate(180)" fill="#ADB2C0"/>
+</g>
+<g id="petal-base-glow">
+<circle cx="256" cy="254" r="108" fill="url(#glow)"/>
+</g>
+<g id="blotches" fill="#5A0A24" transform="translate(256 254)">
+<use href="#blot" transform="rotate(-36)"/>
+<use href="#blot" transform="rotate(36)"/>
+<use href="#blot" transform="rotate(108)"/>
+<use href="#blot" transform="rotate(-108)"/>
+<use href="#blot" transform="rotate(180)"/>
+</g>
+<g id="stamens" fill="none">
+<circle cx="256" cy="254" r="36" fill="#E3940C"/>
+<circle cx="256" cy="254" r="39" stroke="#F8BC1E" stroke-width="28" stroke-dasharray="6 4.21"/>
+</g>
+<g id="stamen-tips" fill="none" stroke-linecap="round">
+<circle cx="256" cy="254" r="54" stroke="#EBA10C" stroke-width="11" stroke-dasharray=".1 14.03"/>
+<circle cx="256" cy="254" r="39" stroke="#FFD038" stroke-width="8" stroke-dasharray=".1 13.5"/>
+</g>
+<g id="central-knob">
+<circle cx="256" cy="254" r="24" fill="#C98008"/>
+<circle cx="255" cy="253" r="20" fill="url(#k)"/>
+</g>
+</svg>

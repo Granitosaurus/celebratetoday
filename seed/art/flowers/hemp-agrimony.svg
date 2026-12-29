@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BC6074"/><stop offset="1" stop-color="#8A3B4C"/></linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9DB6E"/><stop offset="1" stop-color="#6FB044"/></linearGradient>
+  <linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#78B74E"/><stop offset="1" stop-color="#528F3A"/></linearGradient>
+  <radialGradient id="cl" cx="0.34" cy="0.26" r="0.85"><stop offset="0" stop-color="#FADCEE"/><stop offset="0.55" stop-color="#EAB2D2"/><stop offset="1" stop-color="#B56390"/></radialGradient>
+  <!-- bumpy dome, 132 x 102, centred on 0,0 -->
+  <path id="dome" d="M-58 26 C-70 20 -68 4 -60 0 C-66 -12 -56 -24 -45 -24 C-46 -38 -30 -45 -19 -39 C-14 -53 8 -55 17 -41 C28 -49 46 -40 44 -26 C57 -28 66 -12 59 -1 C70 6 68 22 56 27 C56 41 40 47 29 40 C22 52 4 53 -3 43 C-12 53 -32 50 -34 39 C-46 45 -59 38 -58 26 Z"/>
+  <ellipse id="bud" rx="8" ry="11.5"/>
+  <ellipse id="tip" rx="4.5" ry="4"/>
+  <g id="budset">
+    <use href="#bud" transform="translate(-20,-31) rotate(-18)"/>
+    <use href="#bud" transform="translate(5,-35) rotate(6)"/>
+    <use href="#bud" transform="translate(29,-25) rotate(30)"/>
+    <use href="#bud" transform="translate(-43,-10) rotate(-42)"/>
+    <use href="#bud" transform="translate(-13,-9) rotate(-10)"/>
+    <use href="#bud" transform="translate(16,-9) rotate(14)"/>
+    <use href="#bud" transform="translate(45,-3) rotate(46)"/>
+    <use href="#bud" transform="translate(-48,16) rotate(-55)"/>
+    <use href="#bud" transform="translate(-25,13) rotate(-24)"/>
+    <use href="#bud" transform="translate(3,17) rotate(0)"/>
+    <use href="#bud" transform="translate(30,16) rotate(24)"/>
+    <use href="#bud" transform="translate(51,19) rotate(52)"/>
+    <use href="#bud" transform="translate(-32,34) rotate(-22)"/>
+    <use href="#bud" transform="translate(-10,35) rotate(-6)"/>
+    <use href="#bud" transform="translate(18,35) rotate(12)"/>
+  </g>
+  <g id="tipset">
+    <use href="#tip" transform="translate(-22,-37) rotate(-18)"/>
+    <use href="#tip" transform="translate(4,-41) rotate(6)"/>
+    <use href="#tip" transform="translate(29,-31) rotate(30)"/>
+    <use href="#tip" transform="translate(-46,-15) rotate(-42)"/>
+    <use href="#tip" transform="translate(-15,-15) rotate(-10)"/>
+    <use href="#tip" transform="translate(15,-15) rotate(14)"/>
+    <use href="#tip" transform="translate(45,-8) rotate(46)"/>
+    <use href="#tip" transform="translate(-51,11) rotate(-55)"/>
+    <use href="#tip" transform="translate(-28,7) rotate(-24)"/>
+    <use href="#tip" transform="translate(2,11) rotate(0)"/>
+    <use href="#tip" transform="translate(29,10) rotate(24)"/>
+  </g>
+  <!-- toothed lance leaf, base at 0,0, pointing +x -->
+  <path id="blade" d="M0 -5 Q16 -18 30 -17 L34 -27 Q48 -25 59 -19 L65 -28 Q79 -25 87 -15 L94 -20 Q115 -10 144 0 Q115 11 96 18 L90 12 Q79 23 65 25 L61 18 Q48 25 35 24 L32 16 Q15 16 0 5 Z"/>
+  <path id="rib" d="M0 0 Q55 -4 112 0"/>
+</defs>
+
+<g id="main-stem">
+  <path d="M247 480 C250 430 246 370 250 300 L263 300 C266 370 263 430 265 480 Q256 488 247 480 Z" fill="url(#st)"/>
+</g>
+
+<g id="branches" fill="none" stroke="#9C4558" stroke-width="14" stroke-linecap="round">
+  <path d="M256 350 C248 290 160 278 134 206"/>
+  <path d="M256 330 L256 140" stroke-width="15"/>
+  <path d="M256 320 C270 260 350 240 378 180"/>
+  <path d="M257 362 C290 318 350 328 386 292"/>
+</g>
+
+<g id="leaves-back" fill="url(#lb)">
+  <use href="#blade" transform="translate(253,423) rotate(147)"/>
+  <use href="#blade" transform="translate(259,423) rotate(33)"/>
+</g>
+
+<g id="leaves-front" fill="url(#lf)">
+  <use href="#blade" transform="translate(252,372) rotate(164)"/>
+  <use href="#blade" transform="translate(260,378) rotate(17)"/>
+</g>
+
+<g id="leaf-midribs" fill="none" stroke="#4A8234" stroke-width="6" stroke-linecap="round">
+  <use href="#rib" transform="translate(253,423) rotate(147)"/>
+  <use href="#rib" transform="translate(259,423) rotate(33)"/>
+  <use href="#rib" transform="translate(252,372) rotate(164)"/>
+  <use href="#rib" transform="translate(260,378) rotate(17)"/>
+</g>
+
+<g id="cluster-left" transform="translate(132,180)">
+  <use href="#dome" fill="url(#cl)"/>
+</g>
+<g id="cluster-right" transform="translate(382,149)">
+  <use href="#dome" fill="url(#cl)"/>
+</g>
+<g id="cluster-lower-right" transform="translate(389,273)">
+  <use href="#dome" fill="url(#cl)"/>
+</g>
+<g id="cluster-center" transform="translate(256,103) scale(1.32)">
+  <use href="#dome" fill="url(#cl)"/>
+</g>
+
+<g id="buds" fill="#C46D98">
+  <use href="#budset" transform="translate(132,180)"/>
+  <use href="#budset" transform="translate(382,149)"/>
+  <use href="#budset" transform="translate(389,273)"/>
+  <use href="#budset" transform="translate(256,103) scale(1.32)"/>
+</g>
+
+<g id="floret-highlights" fill="#F3CDE2">
+  <use href="#tipset" transform="translate(132,180)"/>
+  <use href="#tipset" transform="translate(382,149)"/>
+  <use href="#tipset" transform="translate(389,273)"/>
+  <use href="#tipset" transform="translate(256,103) scale(1.32)"/>
+</g>
+
+<g id="style-threads" fill="none" stroke-linecap="round">
+  <!-- fringe of single curling styles around the rims -->
+  <path id="th" stroke="#C0739F" stroke-width="9" d="
+   M183 108 Q168 108 158 114 M184 93 Q170 85 160 87 M192 80 Q180 73 175 63 M200 68 Q185 58 182 49 M213 60 Q209 45 199 38 M228 52 Q225 39 227 27 M244 48 Q240 35 232 26 M261 46 Q262 32 270 22 M278 49 Q280 35 278 25 M294 55 Q305 45 307 32 M309 65 Q318 52 329 47 M320 78 Q334 74 342 64 M327 92 Q341 87 354 91 M330 108 Q344 109 353 118
+   M80 164 Q68 161 58 167 M87 151 Q73 145 68 135 M101 141 Q96 127 86 122 M118 134 Q118 121 111 112 M136 132 Q138 119 147 112
+   M378 101 Q374 89 376 78 M396 104 Q403 92 400 81 M412 111 Q418 98 429 94 M426 123 Q439 120 445 110 M433 139 Q446 136 457 141
+   M430 242 Q440 232 452 232 M440 256 Q453 253 462 245 M443 273 Q456 272 466 279"/>
+  <path stroke="#F8E6F0" stroke-width="3.5" d="
+   M183 108 Q168 108 158 114 M184 93 Q170 85 160 87 M192 80 Q180 73 175 63 M200 68 Q185 58 182 49 M213 60 Q209 45 199 38 M228 52 Q225 39 227 27 M244 48 Q240 35 232 26 M261 46 Q262 32 270 22 M278 49 Q280 35 278 25 M294 55 Q305 45 307 32 M309 65 Q318 52 329 47 M320 78 Q334 74 342 64 M327 92 Q341 87 354 91 M330 108 Q344 109 353 118
+   M80 164 Q68 161 58 167 M87 151 Q73 145 68 135 M101 141 Q96 127 86 122 M118 134 Q118 121 111 112 M136 132 Q138 119 147 112
+   M378 101 Q374 89 376 78 M396 104 Q403 92 400 81 M412 111 Q418 98 429 94 M426 123 Q439 120 445 110 M433 139 Q446 136 457 141
+   M430 242 Q440 232 452 232 M440 256 Q453 253 462 245 M443 273 Q456 272 466 279"/>
+</g>
+</svg>

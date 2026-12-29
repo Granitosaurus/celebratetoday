@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leafL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6e274"/><stop offset="1" stop-color="#5cb044"/></linearGradient>
+  <linearGradient id="leafR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd463"/><stop offset="1" stop-color="#4E9A3B"/></linearGradient>
+  <linearGradient id="tFront" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0"><stop offset="0" stop-color="#8E90F2"/><stop offset="1" stop-color="#b4b8ff"/></linearGradient>
+  <linearGradient id="tSide" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0"><stop offset="0" stop-color="#6d70e6"/><stop offset="1" stop-color="#9698f8"/></linearGradient>
+  <linearGradient id="tBack" gradientUnits="userSpaceOnUse" x1="0" x2="100" y1="0" y2="0"><stop offset="0" stop-color="#4a47bc"/><stop offset="1" stop-color="#6c6ee8"/></linearGradient>
+  <path id="t" d="M6,-8 C28,-18 58,-22 82,-14 C93,-9 100,-4 100,0 C100,4 93,9 82,14 C58,22 28,18 6,8 Z"/>
+  <path id="v" d="M20,-5 Q52,-5 84,0 Q52,5 20,5 Z"/>
+  <g id="s"><path d="M12,-6 L48,-4.500 L48,4.500 L12,6 Z" fill="#e4e1ff"/><ellipse cx="52" cy="0" rx="9.500" ry="8.500" fill="#2E2459"/></g>
+  <g id="six"><use href="#t"/><use href="#t" transform="rotate(60)"/><use href="#t" transform="rotate(120)"/><use href="#t" transform="rotate(180)"/><use href="#t" transform="rotate(240)"/><use href="#t" transform="rotate(300)"/></g>
+  <g id="veins6"><use href="#v"/><use href="#v" transform="rotate(60)"/><use href="#v" transform="rotate(120)"/><use href="#v" transform="rotate(180)"/><use href="#v" transform="rotate(240)"/><use href="#v" transform="rotate(300)"/></g>
+  <g id="stam6" transform="rotate(16)"><use href="#s"/><use href="#s" transform="rotate(60)"/><use href="#s" transform="rotate(120)"/><use href="#s" transform="rotate(180)"/><use href="#s" transform="rotate(240)"/><use href="#s" transform="rotate(300)"/></g>
+</defs>
+<g id="leaf-left">
+  <path d="M268,490 C238,350 155,198 36,264 C135,245 205,364 243,492 Q256,499 268,490 Z" fill="url(#leafL)"/>
+</g>
+<g id="leaf-right">
+  <path d="M244,490 C274,350 357,198 476,264 C377,245 307,364 269,492 Q256,499 244,490 Z" fill="url(#leafR)"/>
+</g>
+<g id="stem">
+  <path d="M256,488 C264,420 248,340 256,264" fill="none" stroke="#9c5141" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#9c5141" stroke-width="13" stroke-linecap="round">
+  <path d="M256,274 Q252,220 256,164"/>
+  <path d="M254,298 C230,240 160,235 110,164"/>
+  <path d="M255,282 C285,232 355,220 402,152"/>
+  <path d="M255,266 C240,200 200,140 178,80"/>
+  <path d="M256,266 C270,200 312,140 338,76"/>
+</g>
+<g id="flowers-back" fill="url(#tBack)">
+  <use href="#six" transform="translate(178,80) scale(.69,.64) rotate(-62)"/>
+  <use href="#six" transform="translate(338,76) scale(.69,.64) rotate(-56)"/>
+</g>
+<g id="flowers-side" fill="url(#tSide)">
+  <use href="#six" transform="translate(108,164) rotate(40) scale(.84,.73) rotate(-112)"/>
+  <use href="#six" transform="translate(404,152) rotate(-38) scale(.84,.73) rotate(-68)"/>
+</g>
+<g id="flower-front" fill="url(#tFront)">
+  <use href="#six" transform="translate(256,164) scale(.95,.9) rotate(-90)"/>
+</g>
+<g id="tepal-veins" fill="#4b47bd">
+  <use href="#veins6" transform="translate(108,164) rotate(40) scale(.84,.73) rotate(-112)"/>
+  <use href="#veins6" transform="translate(404,152) rotate(-38) scale(.84,.73) rotate(-68)"/>
+  <use href="#veins6" transform="translate(256,164) scale(.95,.9) rotate(-90)"/>
+</g>
+<g id="stamens">
+  <use href="#stam6" transform="translate(178,80) scale(.69,.64) rotate(-62)"/>
+  <use href="#stam6" transform="translate(338,76) scale(.69,.64) rotate(-56)"/>
+  <use href="#stam6" transform="translate(108,164) rotate(40) scale(.84,.73) rotate(-112)"/>
+  <use href="#stam6" transform="translate(404,152) rotate(-38) scale(.84,.73) rotate(-68)"/>
+  <use href="#stam6" transform="translate(256,164) scale(.95,.9) rotate(-90)"/>
+</g>
+<g id="ovaries">
+  <g fill="#2E2459">
+    <circle cx="178" cy="80" r="10"/><circle cx="338" cy="76" r="10"/>
+    <circle cx="108" cy="164" r="13"/><circle cx="404" cy="152" r="13"/>
+    <circle cx="256" cy="164" r="16"/>
+  </g>
+  <g fill="#7a6ab8">
+    <circle cx="175" cy="77" r="3.500"/><circle cx="335" cy="73" r="3.500"/>
+    <circle cx="104" cy="160" r="4.500"/><circle cx="400" cy="148" r="4.500"/>
+    <circle cx="251" cy="159" r="5.500"/>
+  </g>
+</g>
+</svg>

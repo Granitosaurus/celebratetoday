@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="leaf" d="M0,-16 C40,-22 58,-56 92,-56 C112,-56 116,-72 140,-68 C162,-65 166,-52 187,-53 C213,-52 205,-24 221,-12 C236,4 214,16 213,31 C213,56 187,47 171,62 C151,76 132,55 110,62 C82,68 64,42 42,30 C28,21 12,17 0,16Z"/>
+  <path id="rim" d="M0,-16 C40,-22 58,-56 92,-56 C112,-56 116,-72 140,-68 C162,-65 166,-52 187,-53 C213,-52 205,-24 221,-12 C236,4 214,16 213,31 C213,56 187,47 171,62 C151,76 132,55 110,62 C82,68 64,42 42,30"/>
+  <path id="rib" d="M10,-11 C70,-9 130,-8 180,-2 Q188,1 180,4 C130,8 70,10 10,11Z M80,-5 Q112,-18 132,-38 Q140,-40 137,-33 Q118,-10 94,2Z M100,4 Q128,16 142,36 Q141,43 135,39 Q116,20 84,6Z"/>
+  <linearGradient id="gBack" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="440" y2="360">
+    <stop offset="0" stop-color="#BCDF70"/><stop offset="1" stop-color="#86B443"/>
+  </linearGradient>
+  <linearGradient id="gFront" gradientUnits="userSpaceOnUse" x1="80" y1="290" x2="420" y2="440">
+    <stop offset="0" stop-color="#D8F092"/><stop offset="1" stop-color="#A5CF5A"/>
+  </linearGradient>
+  <radialGradient id="gEdge" gradientUnits="userSpaceOnUse" cx="256" cy="262" r="230">
+    <stop offset="0.42" stop-color="#D8506C" stop-opacity="0"/><stop offset="0.72" stop-color="#D8506C" stop-opacity="0.9"/><stop offset="1" stop-color="#C83F5E"/>
+  </radialGradient>
+  <radialGradient id="gBud" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#F58398"/><stop offset="0.55" stop-color="#CC3F5E"/><stop offset="1" stop-color="#9C2845"/>
+  </radialGradient>
+  <radialGradient id="gDrop" cx="0.62" cy="0.68" r="0.7">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.45" stop-color="#DDF3F7"/><stop offset="1" stop-color="#A8D8E4"/>
+  </radialGradient>
+  <radialGradient id="gCentre" cx="0.4" cy="0.35" r="0.7">
+    <stop offset="0" stop-color="#FFF380"/><stop offset="1" stop-color="#E3C43A"/>
+  </radialGradient>
+  <g id="budShape">
+    <path fill="url(#gBud)" d="M-22,30 C-42,18 -42,-10 -30,-24 L-32,-50 L-12,-33 L0,-56 L12,-33 L32,-50 L30,-24 C42,-10 42,18 22,30 C10,40 -10,40 -22,30Z"/>
+    <path fill="#BCCB80" d="M-26,26 Q-12,20 -9,4 Q-3,20 0,22 Q3,18 11,2 Q12,20 26,26 C14,44 -14,44 -26,26Z"/>
+  </g>
+  <g id="drop">
+    <circle cx="2" cy="3" r="12.5" fill="#46702A" opacity="0.65"/>
+    <circle r="12" fill="url(#gDrop)"/>
+  </g>
+  <circle id="glint" cx="-3.5" cy="-4" r="5" fill="#FFFFFF"/>
+  <mask id="behind" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <use href="#leaf" fill="#000" transform="translate(256 262) rotate(49) scale(.95)"/>
+    <use href="#leaf" fill="#000" transform="translate(256 262) rotate(135)"/>
+  </mask>
+  <clipPath id="cR"><use href="#leaf" transform="translate(256 262) rotate(13) scale(1.04)"/></clipPath>
+  <clipPath id="cL"><use href="#leaf" transform="translate(256 262) rotate(171) scale(.93)"/></clipPath>
+  <clipPath id="cUL"><use href="#leaf" transform="translate(256 262) rotate(225) scale(1.02)"/></clipPath>
+  <clipPath id="cUR"><use href="#leaf" transform="translate(256 262) rotate(326) scale(.95)"/></clipPath>
+  <clipPath id="cLR"><use href="#leaf" transform="translate(256 262) rotate(49) scale(.95)"/></clipPath>
+  <clipPath id="cLL"><use href="#leaf" transform="translate(256 262) rotate(135)"/></clipPath>
+</defs>
+
+<g id="stems" fill="none" stroke="#BCCB80" stroke-width="22" stroke-linecap="round">
+  <path d="M256,262 Q244,200 254,155"/>
+  <path d="M256,262 Q262,330 254,374"/>
+  <path d="M256,262 Q190,240 140,214"/>
+  <path d="M256,262 Q320,260 382,240"/>
+</g>
+
+<g id="back-leaves" fill="url(#gBack)">
+  <use href="#leaf" transform="translate(256 262) rotate(225) scale(1.02)"/>
+  <use href="#leaf" transform="translate(256 262) rotate(326) scale(.95)"/>
+  <use href="#leaf" transform="translate(256 262) rotate(171) scale(.93)"/>
+  <use href="#leaf" transform="translate(256 262) rotate(13) scale(1.04)"/>
+</g>
+
+<g id="front-leaves">
+  <use href="#leaf" fill="#628A35" transform="translate(259 269) rotate(49) scale(.95)"/>
+  <use href="#leaf" fill="#628A35" transform="translate(253 269) rotate(135)"/>
+  <use href="#leaf" fill="url(#gFront)" transform="translate(256 262) rotate(49) scale(.95)"/>
+  <use href="#leaf" fill="url(#gFront)" transform="translate(256 262) rotate(135)"/>
+</g>
+
+<g id="leaf-edges" fill="none" stroke="url(#gEdge)" stroke-width="26">
+  <g mask="url(#behind)">
+    <g clip-path="url(#cUL)"><use href="#rim" transform="translate(256 262) rotate(225) scale(1.02)"/></g>
+    <g clip-path="url(#cUR)"><use href="#rim" transform="translate(256 262) rotate(326) scale(.95)"/></g>
+    <g clip-path="url(#cL)"><use href="#rim" transform="translate(256 262) rotate(171) scale(.93)"/></g>
+    <g clip-path="url(#cR)"><use href="#rim" transform="translate(256 262) rotate(13) scale(1.04)"/></g>
+  </g>
+  <g clip-path="url(#cLR)"><use href="#rim" transform="translate(256 262) rotate(49) scale(.95)"/></g>
+  <g clip-path="url(#cLL)"><use href="#rim" transform="translate(256 262) rotate(135)"/></g>
+</g>
+
+<g id="leaf-veins" fill="#E6F6B4" opacity="0.85">
+  <use href="#rib" transform="translate(256 262) rotate(225)"/>
+  <use href="#rib" transform="translate(256 262) rotate(326) scale(.95)"/>
+  <use href="#rib" transform="translate(256 262) rotate(171) scale(.93)"/>
+  <use href="#rib" transform="translate(256 262) rotate(13)"/>
+  <use href="#rib" transform="translate(256 262) rotate(49) scale(.95)"/>
+  <use href="#rib" transform="translate(256 262) rotate(135)"/>
+</g>
+
+<g id="buds">
+  <use href="#budShape" transform="translate(254 134) rotate(-4)"/>
+  <use href="#budShape" transform="translate(136 212) rotate(-66)"/>
+  <use href="#budShape" transform="translate(386 239) rotate(80)"/>
+  <use href="#budShape" transform="translate(254 384) rotate(186)"/>
+</g>
+
+<g id="petals">
+  <radialGradient id="gShade" gradientUnits="userSpaceOnUse" cx="256" cy="260" r="112">
+    <stop offset="0.6" stop-color="#426B25"/><stop offset="0.8" stop-color="#4F7A2B" stop-opacity="0.85"/><stop offset="1" stop-color="#55792F" stop-opacity="0"/>
+  </radialGradient>
+  <circle cx="256" cy="260" r="112" fill="url(#gShade)"/>
+  <g transform="translate(256 260)">
+    <g fill="#FBF8EC">
+      <g id="q">
+        <path id="p" d="M-3,-22 L-6,-83 Q0,-96 6,-83 L3,-22Z"/>
+        <use href="#p" transform="rotate(16.4)"/><use href="#p" transform="rotate(32.7) scale(0.95)"/><use href="#p" transform="rotate(49.1)"/><use href="#p" transform="rotate(65.5) scale(0.96)"/><use href="#p" transform="rotate(81.8)"/>
+        <use href="#p" transform="rotate(98.2) scale(0.95)"/><use href="#p" transform="rotate(114.5)"/><use href="#p" transform="rotate(130.9) scale(0.97)"/><use href="#p" transform="rotate(147.3)"/><use href="#p" transform="rotate(163.6) scale(0.95)"/>
+      </g>
+      <use href="#q" transform="rotate(180)"/>
+    </g>
+    <g fill="#E4E6DA">
+      <g id="h" transform="rotate(8)">
+        <path id="s" d="M-3,-20 L-5,-55 Q0,-65 5,-55 L3,-20Z"/>
+        <use href="#s" transform="rotate(22.5)"/><use href="#s" transform="rotate(45)"/><use href="#s" transform="rotate(67.5)"/><use href="#s" transform="rotate(90)"/><use href="#s" transform="rotate(112.5)"/><use href="#s" transform="rotate(135)"/><use href="#s" transform="rotate(157.5)"/>
+      </g>
+      <use href="#h" transform="rotate(180)"/>
+    </g>
+  </g>
+</g>
+
+<g id="flower-centre">
+  <circle cx="256" cy="260" r="32" fill="url(#gCentre)"/>
+  <circle cx="256" cy="260" r="11" fill="#B9C846"/>
+  <g fill="#FFF8B0">
+    <circle cx="256" cy="240" r="6"/><circle cx="273" cy="249" r="6"/><circle cx="274" cy="270" r="6"/><circle cx="257" cy="280" r="6"/><circle cx="239" cy="271" r="6"/><circle cx="238" cy="250" r="6"/>
+  </g>
+</g>
+
+<g id="bubbles">
+  <!-- right leaf -->
+  <use href="#drop" x="364" y="276"/><use href="#drop" x="431" y="276"/><use href="#drop" x="434" y="325"/><use href="#drop" x="385" y="317"/>
+  <!-- left leaf -->
+  <use href="#drop" x="149" y="304"/><use href="#drop" x="103" y="316"/><use href="#drop" x="73" y="272"/><use href="#drop" x="108" y="266"/>
+  <!-- upper left -->
+  <use href="#drop" x="185" y="164"/><use href="#drop" x="144" y="124"/><use href="#drop" x="103" y="144"/><use href="#drop" x="184" y="124"/>
+  <!-- upper right -->
+  <use href="#drop" x="324" y="172"/><use href="#drop" x="357" y="140"/><use href="#drop" x="407" y="170"/><use href="#drop" x="404" y="136"/>
+  <!-- lower right -->
+  <use href="#drop" x="355" y="327"/><use href="#drop" x="384" y="363"/><use href="#drop" x="355" y="402"/><use href="#drop" x="312" y="368"/>
+  <!-- lower left -->
+  <use href="#drop" x="196" y="359"/><use href="#drop" x="162" y="398"/><use href="#drop" x="111" y="376"/><use href="#drop" x="142" y="338"/>
+  <!-- buds -->
+  <use href="#drop" x="240" y="128"/><use href="#drop" x="126" y="198"/><use href="#drop" x="399" y="229"/><use href="#drop" x="273" y="385"/><use href="#drop" x="236" y="401"/>
+</g>
+
+<g id="bubble-highlights">
+  <use href="#glint" x="364" y="276"/><use href="#glint" x="431" y="276"/><use href="#glint" x="434" y="325"/><use href="#glint" x="385" y="317"/>
+  <use href="#glint" x="149" y="304"/><use href="#glint" x="103" y="316"/><use href="#glint" x="73" y="272"/><use href="#glint" x="108" y="266"/>
+  <use href="#glint" x="185" y="164"/><use href="#glint" x="144" y="124"/><use href="#glint" x="103" y="144"/><use href="#glint" x="184" y="124"/>
+  <use href="#glint" x="324" y="172"/><use href="#glint" x="357" y="140"/><use href="#glint" x="407" y="170"/><use href="#glint" x="404" y="136"/>
+  <use href="#glint" x="355" y="327"/><use href="#glint" x="384" y="363"/><use href="#glint" x="355" y="402"/><use href="#glint" x="312" y="368"/>
+  <use href="#glint" x="196" y="359"/><use href="#glint" x="162" y="398"/><use href="#glint" x="111" y="376"/><use href="#glint" x="142" y="338"/>
+  <use href="#glint" x="240" y="128"/><use href="#glint" x="126" y="198"/><use href="#glint" x="399" y="229"/><use href="#glint" x="273" y="385"/><use href="#glint" x="236" y="401"/>
+</g>
+</svg>
