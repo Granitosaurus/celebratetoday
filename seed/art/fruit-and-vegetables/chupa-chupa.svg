@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rind" gradientUnits="userSpaceOnUse" cx="110" cy="170" r="300">
+<stop offset="0" stop-color="#E4D282"/><stop offset=".5" stop-color="#CDB65C"/><stop offset="1" stop-color="#A89143"/>
+</radialGradient>
+<linearGradient id="cal" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#85824A"/><stop offset="1" stop-color="#4E4A25"/>
+</linearGradient>
+<linearGradient id="hr" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#9C8942"/><stop offset="1" stop-color="#6E5D28"/>
+</linearGradient>
+<radialGradient id="fl" gradientUnits="userSpaceOnUse" cx="325" cy="320" r="170">
+<stop offset="0" stop-color="#FFAE35"/><stop offset=".6" stop-color="#F99A20"/><stop offset="1" stop-color="#EE8314"/>
+</radialGradient>
+</defs>
+<g id="whole-fruit-knob">
+<path d="M141 406 C143 432 150 450 167 450 C184 450 191 432 193 406 Z" fill="#A38D42"/>
+</g>
+<g id="whole-fruit-body">
+<path d="M167 70 C260 70 312 145 312 240 C312 345 250 428 167 428 C84 428 22 345 22 240 C22 145 74 70 167 70 Z" fill="url(#rind)"/>
+</g>
+<g id="whole-fruit-shade">
+<path d="M37 302 C58 375 108 428 167 428 C215 428 256 400 282 358 C245 385 205 398 165 396 C110 393 65 360 37 302 Z" fill="#94803A" opacity=".65"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="86" cy="216" rx="27" ry="55" transform="rotate(20 86 216)" fill="#EFE09A" opacity=".75"/>
+</g>
+<g id="stem">
+<path d="M150 82 C154 62 152 42 143 30 C149 18 171 18 178 27 C186 43 183 64 184 82 Z" fill="#6E6A3A"/>
+</g>
+<g id="calyx-cap">
+<path d="M167 60 C204 60 238 76 242 101 C244 118 244 133 232 138 C218 142 213 123 201 114 C193 116 196 149 175 150 C154 151 154 119 141 115 C131 120 129 142 112 140 C96 138 95 117 94 103 C94 78 128 60 167 60 Z" fill="url(#cal)"/>
+<path d="M108 93 C118 75 140 69 163 69" fill="none" stroke="#A29D62" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="half-rind">
+<circle cx="363" cy="364" r="124" fill="url(#hr)"/>
+</g>
+<g id="half-flesh">
+<circle cx="363" cy="364" r="103" fill="url(#fl)"/>
+</g>
+<g id="flesh-fibres" transform="translate(363 364)" fill="none" stroke="#FFCB58" stroke-width="9" stroke-linecap="round">
+<g id="f"><path d="M14 -80 Q22 -84 31 -93 M-14 -80 Q-22 -84 -31 -93 M0 -86 L1 -99 M17 -60 Q28 -59 38 -68 M-17 -60 Q-28 -59 -38 -68"/></g>
+<use href="#f" transform="rotate(72)"/><use href="#f" transform="rotate(144)"/><use href="#f" transform="rotate(216)"/><use href="#f" transform="rotate(288)"/>
+</g>
+<g id="seeds" transform="translate(363 364)" fill="#80501F">
+<path id="s" d="M0 -25 C7 -25 21 -62 19 -74 C17 -90 -17 -90 -19 -74 C-21 -62 -7 -25 0 -25 Z"/>
+<use href="#s" transform="rotate(72)"/><use href="#s" transform="rotate(144)"/><use href="#s" transform="rotate(216)"/><use href="#s" transform="rotate(288)"/>
+</g>
+<g id="flesh-highlight">
+<path d="M281 345 C287 315 310 291 340 282" fill="none" stroke="#FFD576" stroke-width="12" stroke-linecap="round"/>
+</g>
+</svg>

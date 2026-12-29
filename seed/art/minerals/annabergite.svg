@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC7AA"/><stop offset="1" stop-color="#BDA488"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#D2F59C"/><stop offset=".55" stop-color="#B6E878"/><stop offset="1" stop-color="#96D65C"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6FFE6"/><stop offset="1" stop-color="#D0F5A0"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD35A"/><stop offset="1" stop-color="#5FA83E"/></linearGradient>
+<!-- flat blade with chisel tip: b = light face leading, d = darker blade -->
+<g id="b">
+<path d="M-4 0L-17 -52L-17 -130L17 -150L17 -52L4 0Z" fill="url(#bd)"/>
+<path d="M-3 -3L-15 -52L-15 -128L7 -141L7 -52L2 -3Z" fill="url(#bl)"/>
+</g>
+<g id="d">
+<path d="M-4 0L-17 -52L-17 -130L17 -150L17 -52L4 0Z" fill="#65B043"/>
+<path d="M-3 -3L-14 -52L-14 -128L-3 -134L-3 -10Z" fill="#9ADB64"/>
+</g>
+</defs>
+<g id="rock-base">
+<path d="M22 364L48 280L84 232L150 208L230 196L316 198L392 212L450 246L490 330L472 404L432 436L92 437L40 414Z" fill="url(#rk)" stroke="url(#rk)" stroke-width="4" stroke-linejoin="round"/>
+</g>
+<g id="rock-facets">
+<path d="M22 364L48 280L104 318L92 437L40 414Z" fill="#E0CDB2"/>
+<path d="M92 437L104 318L190 370L214 437Z" fill="#BFA589"/>
+<path d="M190 370L292 330L352 437L214 437Z" fill="#D0B99D"/>
+<path d="M352 437L382 338L490 330L472 404L432 436Z" fill="#9C826A"/>
+<path d="M292 330L382 338L352 437Z" fill="#B59B80"/>
+</g>
+<g id="green-crust">
+<path d="M46 286Q50 240 86 228Q110 202 152 207Q188 184 234 194Q276 180 316 196Q364 188 396 213Q444 218 456 254Q478 278 474 304Q458 328 438 308Q420 292 404 312Q386 338 362 312Q344 294 322 308Q298 334 274 312Q254 294 232 314Q206 340 184 308Q166 288 142 304Q114 326 100 298Q86 278 70 296Q50 310 46 286Z" fill="url(#cr)"/>
+</g>
+<g id="crust-bumps">
+<g fill="#D6F6A4">
+<path d="M58 264Q66 244 86 252Q108 250 108 268Q84 260 58 264Z"/>
+<path d="M164 272Q176 250 196 260Q218 258 222 280Q196 266 164 272Z"/>
+<path d="M294 274Q304 254 322 262Q342 260 346 280Q320 268 294 274Z"/>
+<path d="M418 274Q428 258 444 264Q460 266 462 286Q442 272 418 274Z"/>
+</g>
+<g fill="#8CCB5E">
+<path d="M112 290Q132 304 158 286Q152 306 132 308Q118 306 112 290Z"/>
+<path d="M236 292Q256 306 282 290Q276 308 258 308Q242 308 236 292Z"/>
+<path d="M356 294Q376 310 402 292Q396 314 378 314Q362 310 356 294Z"/>
+</g>
+</g>
+<g id="spray-left">
+<ellipse cx="126" cy="244" rx="28" ry="11" fill="#6DB246"/>
+<g transform="translate(126 244) scale(.75)">
+<use href="#b" transform="rotate(-64) scale(.93)"/>
+<use href="#d" transform="rotate(-35)"/>
+<use href="#d" transform="rotate(54) scale(.88)"/>
+<use href="#d" transform="rotate(23) scale(.96)"/>
+<use href="#b" transform="rotate(-6) scale(1.04)"/>
+</g>
+</g>
+<g id="spray-right">
+<ellipse cx="388" cy="246" rx="28" ry="11" fill="#6DB246"/>
+<g transform="translate(388 246) scale(.75)">
+<use href="#b" transform="rotate(64) scale(.93)"/>
+<use href="#d" transform="rotate(35)"/>
+<use href="#d" transform="rotate(-54) scale(.88)"/>
+<use href="#d" transform="rotate(-23) scale(.96)"/>
+<use href="#b" transform="rotate(6) scale(1.04)"/>
+</g>
+</g>
+<g id="spray-center">
+<ellipse cx="257" cy="240" rx="36" ry="13" fill="#6DB246"/>
+<g transform="translate(257 240)">
+<use href="#b" transform="rotate(-62) scale(.86)"/>
+<use href="#b" transform="rotate(62) scale(.84)"/>
+<use href="#d" transform="rotate(-33) scale(.98)"/>
+<use href="#d" transform="rotate(32) scale(.96)"/>
+<use href="#b" transform="rotate(-2) scale(1.11)"/>
+</g>
+</g>
+<g id="blade-highlights" fill="#FFFFFA">
+<path transform="translate(257 240) rotate(-2) scale(1.11)" d="M-11 -122L-2 -127L-2 -60L-11 -70Z"/>
+<path transform="translate(126 244) scale(.75) rotate(-6) scale(1.04)" d="M-11 -122L-2 -127L-2 -60L-11 -70Z"/>
+<path transform="translate(388 246) scale(.75) rotate(6) scale(1.04)" d="M-11 -122L-2 -127L-2 -60L-11 -70Z"/>
+</g>
+<g id="small-patches">
+<g fill="#5A9E38"><ellipse cx="139" cy="379" rx="33" ry="20"/><ellipse cx="301" cy="392" rx="28" ry="19"/><ellipse cx="427" cy="366" rx="27" ry="17"/></g>
+<g fill="#C4EE88"><ellipse cx="136" cy="374" rx="31" ry="17"/><ellipse cx="298" cy="387" rx="26" ry="16"/><ellipse cx="424" cy="362" rx="25" ry="14"/></g>
+<g fill="#E4FABF"><circle cx="127" cy="370" r="11"/><circle cx="291" cy="383" r="10"/><circle cx="418" cy="359" r="9"/></g>
+</g>
+</svg>

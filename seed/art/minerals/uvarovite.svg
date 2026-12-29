@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="ul" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0FFEC"/><stop offset="1" stop-color="#A2F5C2"/></linearGradient>
+  <linearGradient id="fr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#78EDA8"/><stop offset="1" stop-color="#48DA87"/></linearGradient>
+  <linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35C876"/><stop offset="1" stop-color="#22B163"/></linearGradient>
+  <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#149A53"/><stop offset="1" stop-color="#0A7C45"/></linearGradient>
+  <linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAE2D6"/><stop offset="1" stop-color="#C6BCB0"/></linearGradient>
+  <!-- rhombic dodecahedron seen face-on, unit radius 100 -->
+  <g id="x">
+    <path fill="url(#md)" d="M0-100 100-50V50L0 100-100 50V-50Z"/>
+    <path fill="url(#ul)" d="M0-100 0-50-100 0V-50Z"/>
+    <path fill="url(#md)" d="M0-100 100-50V0L0-50Z"/>
+    <path fill="url(#md)" d="M-100 0 0 50V100L-100 50Z"/>
+    <path fill="url(#sh)" d="M100 0V50L0 100V50Z"/>
+    <path fill="url(#fr)" d="M0-50 100 0 0 50-100 0Z"/>
+  </g>
+  <!-- same solid, one tone deeper, for the crystals behind -->
+  <g id="b">
+    <path fill="url(#sh)" d="M0-100 100-50V50L0 100-100 50V-50Z"/>
+    <path fill="url(#fr)" d="M0-100 0-50-100 0V-50Z"/>
+    <path fill="url(#sh)" d="M0-100 100-50V0L0-50Z"/>
+    <path fill="url(#sh)" d="M-100 0 0 50V100L-100 50Z"/>
+    <path fill="#07623A" d="M100 0V50L0 100V50Z"/>
+    <path fill="url(#md)" d="M0-50 100 0 0 50-100 0Z"/>
+  </g>
+</defs>
+<g id="rock-base">
+  <path fill="url(#rk)" d="M20 302 50 244 112 214 206 196 334 194 438 216 492 272 480 350 432 402 344 428 244 410 156 424 72 396 30 354Z"/>
+</g>
+<g id="rock-shadow">
+  <path fill="#B5AA9F" d="M20 302 92 324 172 310 252 330 340 312 418 318 492 272 480 350 432 402 344 428 244 410 156 424 72 396 30 354Z"/>
+  <path fill="#94897F" d="M340 312 418 318 492 272 480 350 432 402 344 428 362 368Z"/>
+  <path fill="#CEC4B8" d="M20 302 92 324 110 372 72 396 30 354Z"/>
+</g>
+<g id="chromite-specks" fill="#2B2829">
+  <path d="M54 334 76 330 82 346 64 354Z"/>
+  <path d="M140 352 166 342 178 362 158 376 142 368Z"/>
+  <path d="M236 364 254 358 264 374 244 382Z"/>
+  <path d="M296 388 322 380 330 398 308 406Z"/>
+  <path d="M392 346 418 338 426 360 402 370Z"/>
+  <path d="M448 300 466 290 468 312 452 320Z"/>
+</g>
+<g id="crystals-back">
+  <use xlink:href="#b" transform="translate(132 172) rotate(-13) scale(.52)"/>
+  <use xlink:href="#b" transform="translate(203 132) rotate(10) scale(.43)"/>
+  <use xlink:href="#b" transform="translate(320 142) rotate(14) scale(.55)"/>
+</g>
+<g id="crystals-middle">
+  <use xlink:href="#b" transform="translate(90 224) rotate(11) scale(.50)"/>
+  <use xlink:href="#b" transform="translate(376 206) rotate(-11) scale(.64)"/>
+</g>
+<g id="crystal-main">
+  <use xlink:href="#x" transform="translate(239 192) rotate(-6) scale(.82)"/>
+</g>
+<g id="crystals-front">
+  <use xlink:href="#x" transform="translate(66 268) rotate(-9) scale(.28)"/>
+  <use xlink:href="#x" transform="translate(147 258) rotate(14) scale(.48)"/>
+  <use xlink:href="#x" transform="translate(432 256) rotate(12) scale(.40)"/>
+  <use xlink:href="#x" transform="translate(320 260) rotate(-15) scale(.50)"/>
+  <use xlink:href="#x" transform="translate(226 280) rotate(-6) scale(.31)"/>
+</g>
+<g id="glints" fill="#E4FCEC">
+  <path d="M188 147Q201 148 213 131Q212 149 228 155Q211 155 204 173Q202 156 188 147Z"/>
+  <path d="M342 184Q353 184 360 172Q361 184 373 188Q361 190 356 203Q353 190 342 184Z"/>
+  <path d="M112 236Q122 236 128 225Q129 236 140 241Q129 242 123 254Q121 242 112 236Z"/>
+</g>
+</svg>

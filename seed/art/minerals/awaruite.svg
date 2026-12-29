@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="ng" cx="0.34" cy="0.28" r="0.8">
+    <stop offset="0" stop-color="#C9C8C2"/>
+    <stop offset="0.55" stop-color="#C6C5BF"/>
+    <stop offset="1" stop-color="#ACABA5"/>
+  </radialGradient>
+  <radialGradient id="bg"><stop offset="0" stop-color="#F4F3EC" stop-opacity="0.9"/><stop offset="1" stop-color="#F4F3EC" stop-opacity="0"/></radialGradient>
+  <linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="200" y1="220" x2="330" y2="390"><stop offset="0.35" stop-color="#7C7B78" stop-opacity="0"/><stop offset="1" stop-color="#7C7B78" stop-opacity="0.8"/></linearGradient>
+  <linearGradient id="pg" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#7FAE93"/>
+    <stop offset="1" stop-color="#4F8269"/>
+  </linearGradient>
+  <clipPath id="nc"><path id="np" d="M60 262C54 210 80 158 136 146C164 140 182 150 204 140C232 114 290 110 322 140C342 156 366 146 396 166C424 182 428 208 440 222C466 244 468 296 438 318C420 334 402 332 380 346C346 380 290 384 254 366C228 362 208 392 160 390C112 390 92 362 88 340C66 320 63 292 60 262Z"/></clipPath>
+</defs>
+<g id="ground-shadow"/>
+<g id="pebbles" fill="url(#pg)">
+  <path d="M44 372C54 338 98 322 138 336C172 348 186 378 174 404C158 432 106 434 72 422C44 412 36 394 44 372Z"/>
+  <path d="M174 400C182 370 222 356 272 362C316 366 342 386 334 414C322 444 270 446 228 440C192 436 168 422 174 400Z"/>
+  <path d="M332 382C340 346 374 318 420 320C458 322 482 344 474 374C462 408 422 426 382 420C348 416 326 404 332 382Z"/>
+</g>
+<g id="pebble-highlights" fill="#BEDAC9">
+  <ellipse cx="80" cy="389" rx="21" ry="10" transform="rotate(-25 80 389)"/>
+  <ellipse cx="227" cy="412" rx="27" ry="11" transform="rotate(-8 227 412)"/>
+  <ellipse cx="441" cy="366" rx="20" ry="11" transform="rotate(-35 441 366)"/>
+</g>
+<g id="nugget-base">
+  <use href="#np" fill="url(#ng)"/>
+</g>
+<g id="nugget-shade" clip-path="url(#nc)">
+  <rect x="40" y="100" width="440" height="300" fill="url(#sg)"/>
+</g>
+<g id="nugget-bulges" clip-path="url(#nc)" fill="url(#bg)">
+  <ellipse cx="398" cy="222" rx="56" ry="46"/>
+  <ellipse cx="136" cy="332" rx="62" ry="42"/>
+  <ellipse cx="304" cy="348" rx="66" ry="30" opacity="0.6"/>
+</g>
+<g id="pits">
+  <g fill="#55534F">
+    <ellipse cx="164" cy="284" rx="20" ry="16" transform="rotate(-20 164 284)"/>
+    <ellipse cx="270" cy="223" rx="19" ry="15" transform="rotate(15 270 223)"/>
+    <ellipse cx="368" cy="265" rx="21" ry="17" transform="rotate(30 368 265)"/>
+    <ellipse cx="262" cy="313" rx="17" ry="13"/>
+    <ellipse cx="342" cy="183" rx="15" ry="12" transform="rotate(25 342 183)"/>
+  </g>
+  <g fill="none" stroke="#F4F3EC" stroke-width="6" stroke-linecap="round">
+    <path d="M151 301Q170 308 185 290"/>
+    <path d="M255 238Q276 246 290 232"/>
+    <path d="M348 280Q370 290 389 275"/>
+    <path d="M250 328Q266 333 278 321"/>
+  </g>
+</g>
+<g id="nugget-highlights" fill="#FFFEF8">
+  <path d="M90 240C90 200 112 173 148 167C170 165 174 182 154 189C128 196 118 214 112 240C106 260 90 260 90 240Z"/>
+  <path d="M216 156C236 134 276 130 300 146C312 158 300 170 284 163C266 155 248 157 232 170C216 180 204 170 216 156Z"/>
+  <ellipse cx="202" cy="222" rx="27" ry="16" transform="rotate(-32 202 222)"/>
+</g>
+</svg>

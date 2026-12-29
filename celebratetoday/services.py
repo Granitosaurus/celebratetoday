@@ -2184,19 +2184,17 @@ def subscribed_calendars(conn: sqlite3.Connection, user: dict) -> list[dict]:
     return [c for c in rows if can_subscribe_calendar(c, user)]
 
 
-def today_payload(
+def today_events(
     conn: sqlite3.Connection, calendars: list[dict], day: date, lang: str = i18n.SOURCE_LANG
-) -> dict:
-    """One day's events across some calendars, for a phone widget (`/today.json`).
+) -> list[dict]:
+    """One day's events across some calendars (My today and `/today.json`).
 
-    Readable keys (unlike the watch export) and absolute links, since a widget opens them.
-    An event in several of the calendars is listed once, with every calendar's id, and
-    takes the emoji of the first calendar that holds it. Order: the calendars' order, then
-    likes, then name. Same event rules as the export: hidden events and banned owners' are
-    out, a floating event only on its own year. Names, descriptions and calendar names are
-    in `lang` where translated (approved, then machine, then the source text); the order
-    stays the source one, so it doesn't change between languages."""
-    calendars = translate_calendars(conn, [dict(c) for c in calendars], lang)
+    An event in several of the calendars is listed once, with every calendar's id in
+    `calendars`, and takes the emoji of the first calendar that holds it. Order: the calendars'
+    order, then likes, then name. Same event rules as the export: hidden events and banned
+    owners' are out, a floating event only on its own year. Names and descriptions are in `lang`
+    where translated (approved, then machine, then the source text); the order stays the source
+    one, so it doesn't change between languages."""
     ids = [c["id"] for c in calendars]
     rank = {cid: i for i, cid in enumerate(ids)}
     events: dict[int, dict] = {}
@@ -2220,15 +2218,17 @@ def today_payload(
             if r["id"] in events:
                 events[r["id"]]["calendars"].append(r["calendar_id"])
                 continue
-            events[r["id"]] = {
-                "id": r["id"],
-                "name": r["name"],
-                "emoji": r["emoji_override"] or r["emoji"],
-                "scope": r["scope"],
-                "description": r["description"],
-                "url": settings.url(event_url(r)),
-                "calendars": [r["calendar_id"]],
-            }
+            r["shown_emoji"] = r["emoji_override"] or r["emoji"]
+            events[r["id"]] = r | {"calendars": [r["calendar_id"]]}
+    return list(events.values())
+
+
+def today_payload(
+    conn: sqlite3.Connection, calendars: list[dict], day: date, lang: str = i18n.SOURCE_LANG
+) -> dict:
+    """`today_events` for a phone widget (`/today.json`): readable keys (unlike the watch export)
+    and absolute links, since a widget opens them. Calendar names are in `lang` too."""
+    calendars = translate_calendars(conn, [dict(c) for c in calendars], lang)
     key = dates.key(day.month, day.day)
     return {
         "v": 1,
@@ -2245,7 +2245,18 @@ def today_payload(
             }
             for c in calendars
         ],
-        "events": list(events.values()),
+        "events": [
+            {
+                "id": e["id"],
+                "name": e["name"],
+                "emoji": e["shown_emoji"],
+                "scope": e["scope"],
+                "description": e["description"],
+                "url": settings.url(event_url(e)),
+                "calendars": e["calendars"],
+            }
+            for e in today_events(conn, calendars, day, lang)
+        ],
     }
 
 
@@ -3094,9 +3105,11 @@ def stats(conn: sqlite3.Connection) -> dict:
 # The front page is laid out from named site calendars, each themed into its own section,
 # rather than from whatever happens to be popular. A calendar that doesn't exist (yet) leaves
 # its section out. Stories come from International Days.
-# Four show at a time on a wide screen; the arrows bring in the rest (`.features-grid`).
-FRONT_FEATURES = ("animals", "fruit", "mushrooms", "flowers", "emoji", "cities")
-FRONT_FEATURES_SHOWN = 4
+# Two rows of four on a wide screen, four rows of two on a narrow one (`.features-grid`).
+FRONT_FEATURES = (
+    *("animals", "fruit", "mushrooms", "flowers"),
+    *("dishes", "minerals", "emoji", "cities"),
+)
 FRONT_SKY = "astronomy"
 FRONT_FEATURE_MAX = 12  # events per "of the day" card, stepped through with arrows
 # Name days: every site calendar whose slug starts with this, one country each, stepped through

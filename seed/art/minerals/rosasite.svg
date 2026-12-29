@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="ball" cx="0.34" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#D4F8F2"/>
+    <stop offset="0.55" stop-color="#74DED5"/>
+    <stop offset="1" stop-color="#2F9FA6"/>
+  </radialGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C4F1EB"/>
+    <stop offset="0.5" stop-color="#70D6CF"/>
+    <stop offset="1" stop-color="#22858C"/>
+  </linearGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#EDAE6E"/>
+    <stop offset="1" stop-color="#BC7745"/>
+  </linearGradient>
+  <mask id="m-back" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <circle cx="124" cy="267" r="62"/><circle cx="392" cy="273" r="55"/><circle cx="256" cy="262" r="105"/>
+  </mask>
+  <mask id="m-b" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <circle cx="164" cy="191" r="77"/><circle cx="352" cy="189" r="75"/><circle cx="256" cy="262" r="105"/>
+  </mask>
+  <mask id="m-mid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <circle cx="256" cy="262" r="105"/>
+  </mask>
+</defs>
+
+<g id="rock-shadow">
+  <path d="M20 372 L46 322 L104 296 L200 312 L300 306 L408 294 L466 324 L492 376 L470 428 L400 448 L318 440 L232 456 L140 440 L62 438 L28 410 Z" fill="#7C4626" stroke="#7C4626" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="rock-base">
+  <path d="M22 370 L48 323 L104 298 L200 314 L300 308 L408 296 L464 325 L488 372 L440 400 L372 396 L300 424 L214 408 L132 422 L70 400 Z" fill="url(#rock)" stroke="url(#rock)" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="rock-facets">
+  <path d="M48 323 L104 298 L146 326 L88 350 Z" fill="#F7C48A"/>
+  <path d="M408 296 L464 325 L426 346 L378 324 Z" fill="#F2BC80"/>
+  <path d="M132 422 L214 408 L232 454 L142 438 Z" fill="#A86438"/>
+  <path d="M300 424 L372 396 L400 446 L320 438 Z" fill="#C47F4B"/>
+  <path d="M440 400 L488 373 L470 426 L402 447 Z" fill="#96552F"/>
+</g>
+<g id="calcite-crystals" stroke="#7C4626" stroke-width="5" stroke-linejoin="round">
+  <path d="M66 394 L74 356 L106 326 L134 362 L128 404 L96 418 Z" fill="#F4EBDC"/>
+  <path d="M376 398 L388 358 L422 332 L446 372 L434 410 L400 420 Z" fill="#F4EBDC"/>
+  <path d="M164 420 L172 390 L200 366 L218 398 L210 428 L184 436 Z" fill="#F4EBDC"/>
+  <g fill="#CDB99C" stroke="none">
+    <path d="M106 330 L131 363 L125 401 L100 414 Z"/>
+    <path d="M422 336 L443 372 L431 407 L405 416 Z"/>
+    <path d="M200 370 L215 398 L208 425 L190 431 Z"/>
+  </g>
+</g>
+<g id="balls-back">
+  <circle cx="258" cy="134" r="72" fill="url(#ball)"/>
+  <circle cx="168" cy="196" r="75" fill="#17656D" opacity="0.6"/>
+  <circle cx="348" cy="194" r="73" fill="#17656D" opacity="0.6"/>
+  <circle cx="164" cy="191" r="72" fill="url(#ball)"/>
+  <circle cx="352" cy="189" r="70" fill="url(#ball)"/>
+</g>
+<g id="balls-middle">
+  <circle cx="128" cy="262" r="61" fill="#17656D" opacity="0.6"/>
+  <circle cx="388" cy="268" r="55" fill="#17656D" opacity="0.6"/>
+  <circle cx="124" cy="267" r="58" fill="url(#ball)"/>
+  <circle cx="392" cy="273" r="51" fill="url(#ball)"/>
+</g>
+<g id="ball-fibre-rims" fill="none" stroke="url(#rim)" stroke-width="18" stroke-dasharray="5 4">
+  <g mask="url(#m-b)"><circle cx="258" cy="134" r="69"/></g>
+  <g mask="url(#m-back)">
+    <circle cx="164" cy="191" r="69"/>
+    <circle cx="352" cy="189" r="67"/>
+  </g>
+  <g mask="url(#m-mid)">
+    <circle cx="124" cy="267" r="55"/>
+    <circle cx="392" cy="273" r="48"/>
+  </g>
+</g>
+<g id="ball-highlights" fill="#EEFCF9">
+  <ellipse cx="232" cy="104" rx="24" ry="14" transform="rotate(-35 232 104)" opacity="0.8"/>
+  <ellipse cx="136" cy="164" rx="23" ry="13" transform="rotate(-38 136 164)" opacity="0.75"/>
+  <ellipse cx="338" cy="158" rx="21" ry="12" transform="rotate(-35 338 158)" opacity="0.7"/>
+  <ellipse cx="103" cy="246" rx="16" ry="10" transform="rotate(-38 103 246)" opacity="0.75"/>
+  <ellipse cx="389" cy="248" rx="14" ry="9" transform="rotate(-30 389 248)" opacity="0.6"/>
+</g>
+<g id="broken-ball">
+  <circle cx="258" cy="265" r="105" fill="#125860"/>
+  <circle cx="256" cy="262" r="94" fill="url(#ball)"/>
+  <circle cx="256" cy="262" r="91" fill="none" stroke="url(#rim)" stroke-width="18" stroke-dasharray="5 4"/>
+  <path d="M252 182 L272 189 L296 191 L309 210 L332 224 L329 247 L340 267 L326 287 L325 312 L301 319 L287 338 L262 333 L240 344 L221 328 L196 326 L191 303 L172 287 L180 264 L173 242 L190 226 L192 202 L217 199 L231 183 Z" fill="#2A959B"/>
+</g>
+<g id="broken-ball-fibres">
+  <g transform="translate(246 276)" fill="#DDFAF5">
+    <path transform="rotate(5)" d="M0 0 L84 -11 L92 -1 L82 9 Z"/>
+    <path transform="rotate(27)" d="M0 0 L66 -10 L75 2 L68 10 Z"/>
+    <path transform="rotate(50)" d="M0 0 L58 -10 L62 -1 L54 9 Z"/>
+    <path transform="rotate(75)" d="M0 0 L55 -10 L64 1 L56 9 Z"/>
+    <path transform="rotate(99)" d="M0 0 L48 -9 L57 0 L50 9 Z"/>
+    <path transform="rotate(123)" d="M0 0 L55 -10 L60 1 L54 9 Z"/>
+    <path transform="rotate(148)" d="M0 0 L58 -9 L69 0 L60 10 Z"/>
+    <path transform="rotate(170)" d="M0 0 L58 -10 L66 -1 L60 9 Z"/>
+    <path transform="rotate(193)" d="M0 0 L68 -11 L74 2 L66 10 Z"/>
+    <path transform="rotate(215)" d="M0 0 L72 -10 L81 0 L73 10 Z"/>
+    <path transform="rotate(237)" d="M0 0 L82 -11 L90 -1 L81 10 Z"/>
+    <path transform="rotate(258)" d="M0 0 L80 -10 L86 1 L78 10 Z"/>
+    <path transform="rotate(278)" d="M0 0 L88 -11 L95 0 L85 10 Z"/>
+    <path transform="rotate(299)" d="M0 0 L87 -10 L93 -1 L86 10 Z"/>
+    <path transform="rotate(320)" d="M0 0 L96 -11 L101 1 L92 10 Z"/>
+    <path transform="rotate(342)" d="M0 0 L84 -10 L94 0 L86 10 Z"/>
+  </g>
+</g>
+</svg>

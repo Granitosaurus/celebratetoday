@@ -35,3 +35,17 @@ def test_phone_menu_works_without_javascript(client):
     page = client.get("/calendars").text
     assert 'id="dateline-more" class="burger-toggle"' in page
     assert 'for="dateline-more" class="burger"' in page
+
+
+def test_admin_is_in_the_phone_menu_for_admins_only(client):
+    from conftest import login_as, make_user
+
+    from celebratetoday import db
+
+    user = make_user()
+    login_as(client, user)
+    assert 'href="/admin"' not in client.get("/calendars").text
+    with db.connect() as conn:
+        conn.execute("UPDATE users SET is_admin = 1 WHERE id = ?", (user["id"],))
+    menu = client.get("/calendars").text.split('<div class="tools">')[1].split("</header>")[0]
+    assert 'href="/admin"' in menu

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="gl" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#5CFF3B" stop-opacity=".9"/><stop offset=".74" stop-color="#5CFF3B" stop-opacity=".7"/><stop offset="1" stop-color="#5CFF3B" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6FD9A"/><stop offset=".55" stop-color="#E2F235"/><stop offset="1" stop-color="#C6DF22"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CBE032"/><stop offset="1" stop-color="#9DB91C"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#EAD9C0"/><stop offset="1" stop-color="#C0AA90"/></linearGradient>
+<path id="p" d="M-41-50H41L50-41V41L41 50H-41L-50 41V-41Z" stroke-linejoin="round"/>
+</defs>
+<g id="glow"><ellipse cx="256" cy="222" rx="236" ry="204" fill="url(#gl)"/></g>
+<g id="rock-base"><path d="M96 414Q94 386 128 372L172 342Q200 330 236 340L300 332Q340 330 362 352L404 374Q426 392 418 420L396 466Q380 488 346 484L280 494Q236 498 200 486L140 478Q112 468 108 446Z" fill="url(#r)"/></g>
+<g id="rock-shadow"><path d="M418 420L396 466Q380 488 346 484L280 494Q236 498 200 486L140 478Q112 468 108 446L150 450L204 468L272 458L330 466L376 438Z" fill="#867462"/></g>
+<g id="plates-back">
+ <g transform="translate(162 173) rotate(-33) scale(1.36)"><use href="#p" x="-10" y="-7" fill="#5C7A14"/><use href="#p" fill="url(#b)"/></g>
+ <g transform="translate(352 170) rotate(32) scale(1.36)"><use href="#p" x="10" y="-7" fill="#5C7A14"/><use href="#p" fill="url(#b)"/></g>
+ <g transform="translate(268 126) rotate(11) scale(1.38)"><use href="#p" x="10" y="-8" fill="#5C7A14"/><use href="#p" fill="url(#f)"/></g>
+</g>
+<g id="plates-left">
+ <g transform="translate(151 282) rotate(-58) scale(1.38)"><use href="#p" x="5" y="-3" fill="#5C7A14" stroke="#5C7A14" stroke-width="7"/><use href="#p" x="-10" y="-7" fill="#809E18"/><use href="#p" fill="url(#f)"/></g>
+</g>
+<g id="plates-right">
+ <g transform="translate(362 281) rotate(56) scale(1.38)"><use href="#p" x="-5" y="-3" fill="#5C7A14" stroke="#5C7A14" stroke-width="7"/><use href="#p" x="10" y="-7" fill="#809E18"/><use href="#p" fill="url(#b)"/></g>
+</g>
+<g id="plate-center">
+ <g transform="translate(248 224) rotate(-9) skewY(-3) scale(1.84)"><use href="#p" x="2" y="-2" fill="#5C7A14" stroke="#5C7A14" stroke-width="8"/><use href="#p" x="10" y="-7" fill="#8FAE1B"/><use href="#p" fill="url(#f)"/></g>
+</g>
+<g id="plates-front">
+ <g transform="translate(192 326) rotate(-28) skewY(5) scale(1.12)"><use href="#p" x="1" y="-3" fill="#5C7A14" stroke="#5C7A14" stroke-width="10"/><use href="#p" x="-10" y="-9" fill="#8FAE1B"/><use href="#p" fill="url(#b)"/></g>
+ <g transform="translate(314 323) rotate(21) skewY(-6) scale(1.16)"><use href="#p" x="-1" y="-3" fill="#5C7A14" stroke="#5C7A14" stroke-width="10"/><use href="#p" x="10" y="-9" fill="#8FAE1B"/><use href="#p" fill="url(#f)"/></g>
+ <path d="M122 398Q150 366 196 380L228 364L262 390L300 372L338 384Q372 362 402 394L370 424L300 414L256 434L204 416L150 424Z" fill="url(#r)"/>
+</g>
+<g id="plate-edges">
+ <g fill="none" stroke="#8FAE1B" stroke-width="5" stroke-linecap="round">
+  <path transform="translate(192 326) rotate(-28) skewY(5) scale(1.12)" d="M-48 14V-40L-40-48H38"/>
+  <path transform="translate(314 323) rotate(21) skewY(-6) scale(1.16)" d="M-38-48H40L48-40V22"/>
+ </g>
+</g>
+<g id="plate-highlights" fill="#FCFFC4">
+ <path transform="translate(248 224) rotate(-9) skewY(-3) scale(1.84)" d="M-42-36Q-42-43-35-43H12Q-24-26-42 14Z"/>
+ <path transform="translate(314 323) rotate(21) skewY(-6) scale(1.16)" d="M-39-32Q-39-40-31-40H6Q-24-24-39 6Z"/>
+ <path transform="translate(151 282) rotate(-58) scale(1.38)" d="M-40 6V-32Q-40-40-32-40H0Q-27-27-40 6Z"/>
+</g>
+</svg>

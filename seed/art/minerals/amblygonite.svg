@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFAD8"/><stop offset="1" stop-color="#F4F0B4"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#F0F3B2"/><stop offset="1" stop-color="#DAE082"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BBC462"/><stop offset="1" stop-color="#9BA546"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#D6D3CC"/><stop offset="1" stop-color="#B4B1AA"/></linearGradient>
+<radialGradient id="h"><stop offset=".5" stop-color="#FFFFF5"/><stop offset="1" stop-color="#FFFFF5" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="rock-base" transform="translate(0 87.8) scale(1 .82)">
+<path fill="url(#r)" stroke="url(#r)" stroke-width="10" stroke-linejoin="round" d="M36 440 L66 400 L130 382 L250 398 L360 366 L440 380 L481 434 L450 476 L346 488 L216 478 L104 487 L46 468 Z"/>
+<path fill="#E6E3DC" d="M66 400 L130 382 L152 414 L84 434 Z M400 374 L440 380 L481 434 L420 414 Z"/>
+</g>
+<g id="rock-shadow" transform="translate(0 87.8) scale(1 .82)">
+<path fill="#8E8B86" d="M41 466 L126 448 L226 458 L354 450 L481 434 L450 476 L346 488 L216 478 L104 487 L46 468 Z"/>
+<path fill="#8E8B86" d="M80 408 L282 424 L374 364 L400 378 L292 450 L90 432 Z"/>
+</g>
+<g id="side-face">
+<path fill="url(#s)" d="M331 204 L421 144 L372 368 L282 428 Z"/>
+</g>
+<g id="front-face">
+<path fill="url(#f)" d="M90 412 L154 120 L264 128 L256 163 L302 166 L294 201 L331 204 L282 428 Z"/>
+</g>
+<g id="top-face">
+<path fill="url(#t)" d="M154 120 L244 60 L354 68 L264 128 Z"/>
+</g>
+<g id="cleavage-steps">
+<path fill="#FAF8D0" d="M256 163 L302 166 L392 106 L346 103 Z M294 201 L331 204 L421 144 L384 141 Z"/>
+<path fill="#AAB354" d="M264 128 L256 163 L346 103 L354 68 Z M302 166 L294 201 L384 141 L392 106 Z"/>
+</g>
+<g id="cleavage-lines" stroke="#979D5C" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M135 285 L231 292"/>
+<path d="M126 366 L245 375"/>
+<path d="M293 254 L271 355"/>
+</g>
+<g id="pearly-highlight">
+<ellipse cx="185" cy="197" rx="34" ry="66" transform="rotate(13 185 197)" fill="url(#h)"/>
+</g>
+<g id="edge-highlights" stroke="#FFFFF5" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M154 120 L264 128 M256 163 L302 166 M294 201 L331 204"/>
+<path d="M331 204 L284 420" opacity=".8"/>
+</g>
+</svg>

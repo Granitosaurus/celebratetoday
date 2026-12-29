@@ -38,7 +38,7 @@ for today: it should make a visitor smile, learn one thing, and find a day worth
 | Military, royal or political, in one country | its country's calendar only if a public holiday there |
 | Military, royal or political, worldwide | no site calendar (library only) |
 | A public holiday (a day off by law) | its country's calendar, tagged `holiday` |
-| A themed daily pick (animal, city, emoji, flower, fruit, mushroom) | its "of the day" calendar, unchanged |
+| A themed daily pick (animal, city, dish, emoji, flower, fruit, mineral, mushroom) | its "of the day" calendar, unchanged |
 | A name day | that country's name-day calendar |
 
 - A country calendar mixes official holidays with popular unofficial days. That is wanted:
@@ -85,9 +85,9 @@ Of the day (`oftheday`), Countries (`national`), Name days (`namedays`), Sky (`s
    than three events fills the gaps with muted, story-shaped invitations: the first gap asks
    for a day in that country on that date (the new-event form opens with both filled in),
    the second for a day of your own.
-6. **Of the day**: one card each for Animals, Fruit, Mushrooms, Flowers, Emoji and Cities, in
-   that order. A wide screen shows four, and arrows move the row on by one, wrapping around;
-   in two columns (tablets, phones) all six show and there are no arrows. The heading leads to
+6. **Of the day**: one card each for Animals, Fruit, Mushrooms, Flowers, Dishes, Minerals, Emoji
+   and Cities, in that order: two rows of four, or two columns on tablets and phones. The
+   heading leads to
    every calendar of that kind (`/calendars?tag=oftheday`).
    Explicit curated calendars, never dynamic picks. A card shows the calendar's first
    event of the day with "1 / 5 ↑ ↓" to step through the rest (they slide in vertically),

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1FAFC"/><stop offset="1" stop-color="#D3EAF1"/></linearGradient>
+<linearGradient id="lidg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#718794"/><stop offset=".35" stop-color="#4A5A66"/><stop offset="1" stop-color="#2F3B45"/></linearGradient>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9566"/><stop offset="1" stop-color="#F4734A"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDCC2"/><stop offset="1" stop-color="#FFB68C"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9573A"/><stop offset="1" stop-color="#BC422E"/></linearGradient>
+</defs>
+<g id="jar-back">
+<path d="M126 84H386V112C386 134 450 138 450 184V440C450 476 370 494 256 494S62 476 62 440V184C62 138 126 134 126 112Z" fill="url(#glass)"/>
+<ellipse cx="256" cy="448" rx="180" ry="30" fill="#EAF7FA"/>
+</g>
+<g id="puddle">
+<path d="M100 453C100 442 136 444 170 440C220 435 310 436 356 440C390 442 414 442 413 452C412 463 372 460 336 465C280 470 220 468 172 465C136 462 100 464 100 453Z" fill="#4FA6CB"/>
+</g>
+<g id="mineral-base" transform="translate(256 450) scale(.91 .81) translate(-256 -450)">
+<path d="M110 370L118 292Q120 280 130 272L158 248L170 200Q173 190 183 187L226 176Q236 173 245 179L282 204L340 208Q350 209 355 218L374 258L398 290Q404 298 402 308L392 398Q391 408 382 413L340 440Q334 444 324 444L230 450L160 440Q150 438 144 430L114 388Q109 380 110 370Z" fill="url(#base)"/>
+</g>
+<g id="mineral-shadow-faces" transform="translate(256 450) scale(.91 .81) translate(-256 -450)">
+<path d="M306 320L402 298L392 400Q390 409 382 413L338 442L290 446Z" fill="url(#dark)"/>
+<path d="M112 372L188 384L230 450L160 440Q149 438 144 430L114 388Z" fill="#D9573A"/>
+<path d="M282 204L340 208Q351 209 356 219L374 260L308 262Z" fill="#DE6040"/>
+</g>
+<g id="mineral-light-faces" transform="translate(256 450) scale(.91 .81) translate(-256 -450)">
+<path d="M172 199Q175 190 184 187L228 176Q237 174 245 180L282 204L234 250L160 248Z" fill="url(#light)"/>
+<path d="M120 290Q121 280 130 272L158 249L234 250L188 318L114 338Z" fill="#FFB991"/>
+<path d="M308 262L374 259L400 297L306 320Z" fill="#FFC29C"/>
+</g>
+<g id="mineral-pale-patches" transform="translate(256 450) scale(.91 .81) translate(-256 -450)">
+<path d="M184 202Q204 186 230 190Q250 200 232 214Q214 218 204 232Q180 240 178 224Z" fill="#FFF0E4"/>
+<path d="M208 344Q232 332 250 348Q262 362 286 368Q308 384 288 398Q266 400 252 384Q232 378 214 374Q194 358 208 344Z" fill="#FFF0E4" opacity=".92"/>
+<path d="M326 274Q354 264 370 280Q372 296 348 298Q320 298 326 274Z" fill="#FFF0E4" opacity=".9"/>
+</g>
+<g id="mineral-shine" transform="translate(256 450) scale(.91 .81) translate(-256 -450)">
+<path d="M134 320Q132 292 156 272Q166 266 168 274Q150 294 145 320Q135 332 134 320Z" fill="#FFF6EE" opacity=".4"/>
+</g>
+<g id="droplets">
+<ellipse cx="130" cy="450" rx="17" ry="10" fill="#F4FCFF"/>
+<ellipse cx="385" cy="451" rx="14" ry="9" fill="#F4FCFF"/>
+</g>
+<g id="jar-front">
+<path d="M126 112C126 134 62 138 62 184V440C62 476 142 494 256 494S450 476 450 440V184C450 138 386 134 386 112" fill="#CFE6EC" opacity=".1"/>
+<path d="M62 184V440C62 476 142 494 256 494S450 476 450 440V184C450 158 428 146 410 137C425 153 432 164 432 188V436C432 470 362 486 256 486S80 470 80 436V188C80 164 87 153 102 137C84 146 62 158 62 184Z" fill="#83B3C6"/>
+<path d="M126 100V112C126 128 112 133 102 137L126 142C140 134 146 124 146 100ZM386 100V112C386 128 400 133 410 137L386 142C372 134 366 124 366 100Z" fill="#83B3C6"/>
+</g>
+<g id="jar-highlights">
+<path d="M94 196Q94 176 106 170Q116 168 116 184V398Q116 416 105 416Q94 416 94 398Z" fill="#fff" opacity=".85"/>
+<path d="M409 198Q418 198 418 210V300Q418 312 409 312T400 300V210Q400 198 409 198Z" fill="#fff" opacity=".55"/>
+</g>
+<g id="lid">
+<rect x="108" y="20" width="296" height="86" rx="20" fill="url(#lidg)"/>
+<rect x="134" y="35" width="150" height="16" rx="8" fill="#9DB1BC"/>
+<rect x="108" y="82" width="296" height="24" rx="11" fill="#35424D"/>
+</g>
+</svg>

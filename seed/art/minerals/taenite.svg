@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M38 146Q42 134 54 126L126 70Q138 62 154 62L282 52Q296 51 309 57L420 108Q434 115 439 128L473 232Q478 246 471 259L424 359Q418 372 404 377L299 418Q286 423 272 421L144 407Q130 405 121 394L32 284Q23 272 24 258Z"/>
+<clipPath id="c"><use href="#o" transform="translate(250 240) scale(.898 .875) translate(-250 -240)"/></clipPath>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="200" y1="200" x2="450" y2="450"><stop offset="0" stop-color="#48362a"/><stop offset="1" stop-color="#2F231C"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="440" y2="420"><stop offset="0" stop-color="#6a4a35"/><stop offset=".6" stop-color="#4A3528"/><stop offset="1" stop-color="#3f2d22"/></linearGradient>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="440" y2="420"><stop offset="0" stop-color="#a3afbb"/><stop offset="1" stop-color="#8996a3"/></linearGradient>
+<linearGradient id="k" gradientUnits="userSpaceOnUse" x1="-200" y1="-170" x2="200" y2="170"><stop offset="0" stop-color="#d0d9e1"/><stop offset="1" stop-color="#b3bec8"/></linearGradient>
+<linearGradient id="sheen" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="330" y2="330"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="slab-side" transform="translate(-2 8) scale(.975)" fill="url(#side)">
+<use href="#o" transform="translate(25 32)"/><use href="#o" transform="translate(17 22)"/><use href="#o" transform="translate(8 11)"/>
+</g>
+<g id="crust-rim" transform="translate(-2 8) scale(.975)"><use href="#o" fill="url(#rim)"/></g>
+<g id="cut-face" transform="translate(-2 8) scale(.975)"><g clip-path="url(#c)"><rect width="512" height="512" fill="url(#face)"/></g></g>
+<g id="kamacite-bands" transform="translate(-2 8) scale(.975)"><g clip-path="url(#c)"><g transform="translate(250 240) rotate(-8)" fill="none" stroke-width="42">
+<path stroke="#99a5b2" d="M-180 -208L60 208M40 -208L-200 208"/>
+<path stroke="#a9b5c1" d="M-45 -208L195 208M235 -208L-5 208"/>
+<path stroke="url(#k)" d="M-280 -80H280M-280 75H280"/>
+<path stroke="#bcc6d0" stroke-width="32" d="M-260 12H-134M88 12H260"/>
+</g></g></g>
+<g id="plessite-patches" transform="translate(-2 8) scale(.975)"><g transform="translate(250 240) rotate(-8)" fill="#4B545E" stroke="#4B545E" stroke-width="8" stroke-linejoin="round">
+<path d="M-118 -46H-62L-90 2Z"/>
+<path d="M5 -48L31 -5L5 37L-21 -5Z"/>
+<path d="M80 -145L97 -118H63Z"/>
+<path d="M-27 103H32L2.5 153Z"/>
+</g></g>
+<g id="taenite-ribbons" transform="translate(-2 8) scale(.975)"><g clip-path="url(#c)"><g transform="translate(250 240) rotate(-8)" fill="none" stroke="#F1F4F7" stroke-width="13" stroke-linecap="round">
+<path d="M-280 -106H280"/>
+<path d="M-280 49H280"/>
+<path d="M-261 -208L-21 208"/>
+<path d="M-19 -208L221 208"/>
+<path d="M81 -208L-159 208"/>
+<path d="M209 -208L-31 208"/>
+<path d="M-240 -12H-134M90 -12H230"/>
+</g></g></g>
+<g id="crust-highlights" transform="translate(-2 8) scale(.975)" fill="none" stroke="#8A5A3A" stroke-width="10" stroke-linecap="round">
+<path d="M41 150Q45 141 58 132L112 90"/>
+<path d="M160 72L274 63"/>
+<path d="M35 258Q35 267 42 275"/>
+<path d="M340 82L408 114" opacity=".8"/>
+</g>
+<g id="face-sheen" transform="translate(-2 8) scale(.975)"><g clip-path="url(#c)"><rect width="512" height="512" fill="url(#sheen)"/></g></g>
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <!-- blades point up from the rosette centre; left and right halves are two facets -->
+  <g id="bo"><path d="M-13 0 L-20 -111 L0 -161 L20 -111 L13 0 Z"/><path d="M0 -161 L20 -111 L13 0 L0 0 Z" fill="#0B3F91" opacity=".35"/></g>
+  <g id="bm"><path d="M-10 0 L-18 -78 L0 -112 L18 -78 L10 0 Z"/><path d="M0 -112 L18 -78 L10 0 L0 0 Z" fill="#1268C9" opacity=".4"/></g>
+  <g id="bi"><path d="M-8 0 L-16 -46 L0 -72 L16 -46 L8 0 Z"/><path d="M0 -72 L16 -46 L8 0 L0 0 Z" fill="#3FA4F0" opacity=".5"/></g>
+  <linearGradient id="mb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF1"/><stop offset=".55" stop-color="#EFE6D8"/><stop offset="1" stop-color="#C9B9A6"/></linearGradient>
+  <linearGradient id="mf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFAF1"/><stop offset="1" stop-color="#EFE6D8"/></linearGradient>
+  <linearGradient id="ms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B9A6"/><stop offset="1" stop-color="#A8957E"/></linearGradient>
+</defs>
+
+<g id="matrix-back">
+  <path d="M40 396 L66 338 L118 304 L172 318 L256 306 L338 314 L394 298 L446 336 L472 402 L442 456 L370 484 L268 472 L170 488 L80 454 Z" fill="url(#mb)" stroke="#A8957E" stroke-width="7" stroke-linejoin="round"/>
+</g>
+
+<g id="matrix-facets">
+  <path d="M40 396 L112 390 L170 488 L80 454 Z" fill="#C9B9A6"/>
+  <path d="M394 298 L446 336 L472 402 L400 384 Z" fill="#C9B9A6"/>
+  <path d="M400 384 L472 402 L442 456 L370 484 Z" fill="url(#ms)"/>
+  <path d="M66 338 L118 304 L172 318 L112 390 Z" fill="#FFFAF1"/>
+</g>
+
+<g id="crystals-outer" transform="translate(256 187)">
+  <!-- upper left lit, lower right shaded -->
+  <g fill="#2483E2">
+    <use href="#bo" transform="rotate(0)"/>
+    <use href="#bo" transform="rotate(-36)"/>
+    <use href="#bo" transform="rotate(-72)"/>
+    <use href="#bo" transform="rotate(-108)"/>
+    <use href="#bo" transform="rotate(36)"/>
+  </g>
+  <g fill="#1872D4">
+    <use href="#bo" transform="rotate(-18) scale(.97)"/>
+    <use href="#bo" transform="rotate(-54) scale(.98)"/>
+    <use href="#bo" transform="rotate(-90) scale(.96)"/>
+    <use href="#bo" transform="rotate(18) scale(.96)"/>
+    <use href="#bo" transform="rotate(54) scale(.98)"/>
+  </g>
+  <g fill="#1268C9">
+    <use href="#bo" transform="rotate(72)"/>
+    <use href="#bo" transform="rotate(90) scale(.96)"/>
+    <use href="#bo" transform="rotate(108)"/>
+    <use href="#bo" transform="rotate(126) scale(.97)"/>
+    <use href="#bo" transform="rotate(144)"/>
+    <use href="#bo" transform="rotate(162)"/>
+    <use href="#bo" transform="rotate(180)"/>
+    <use href="#bo" transform="rotate(-162)"/>
+    <use href="#bo" transform="rotate(-144)"/>
+    <use href="#bo" transform="rotate(-126) scale(.97)"/>
+  </g>
+</g>
+
+<g id="crystals-middle" transform="translate(253 184)">
+  <g fill="#55B5F7">
+    <use href="#bm" transform="rotate(-9)"/>
+    <use href="#bm" transform="rotate(-35)"/>
+    <use href="#bm" transform="rotate(-61)"/>
+    <use href="#bm" transform="rotate(-86)"/>
+    <use href="#bm" transform="rotate(17)"/>
+    <use href="#bm" transform="rotate(-112)"/>
+  </g>
+  <g fill="#3FA4F0">
+    <use href="#bm" transform="rotate(43)"/>
+    <use href="#bm" transform="rotate(69)"/>
+    <use href="#bm" transform="rotate(95)"/>
+    <use href="#bm" transform="rotate(121)"/>
+    <use href="#bm" transform="rotate(147)"/>
+    <use href="#bm" transform="rotate(173)"/>
+    <use href="#bm" transform="rotate(-161)"/>
+    <use href="#bm" transform="rotate(-136)"/>
+  </g>
+</g>
+
+<g id="crystals-inner" transform="translate(251 182)">
+  <g fill="#A8DDFF">
+    <use href="#bi" transform="rotate(4)"/>
+    <use href="#bi" transform="rotate(-41)"/>
+    <use href="#bi" transform="rotate(-86)"/>
+    <use href="#bi" transform="rotate(49)"/>
+  </g>
+  <g fill="#7CC8FB">
+    <use href="#bi" transform="rotate(94)"/>
+    <use href="#bi" transform="rotate(139)"/>
+    <use href="#bi" transform="rotate(184)"/>
+    <use href="#bi" transform="rotate(-131)"/>
+  </g>
+</g>
+
+<g id="rosette-core">
+  <path d="M237 171 L255 160 L271 174 L267 195 L247 201 L234 188 Z" fill="#082C6B"/>
+</g>
+
+<g id="crystal-highlights" transform="translate(256 187)" fill="#B4E2FF">
+  <path transform="rotate(-36)" d="M-14 -113 L-2 -148 L-2 -102 L-12 -90 Z"/>
+  <path transform="rotate(-72)" d="M-14 -113 L-2 -148 L-2 -102 L-12 -90 Z"/>
+  <path transform="rotate(0)" d="M-14 -113 L-2 -148 L-2 -102 L-12 -90 Z"/>
+</g>
+
+<g id="matrix-front">
+  <path d="M62 372 L104 340 L150 342 L186 308 L222 324 L260 310 L296 326 L334 306 L368 346 L416 340 L452 384 L432 448 L368 472 L268 460 L172 476 L90 444 L56 402 Z" fill="url(#mf)"/>
+  <path d="M62 372 L104 340 L150 342 L130 420 L90 444 L56 402 Z" fill="#EFE6D8"/>
+  <path d="M150 342 L222 324 L248 398 L172 476 L130 420 Z" fill="url(#mf)"/>
+  <path d="M296 326 L368 346 L352 416 L268 460 L248 398 Z" fill="#E3D6C3"/>
+  <path d="M368 346 L416 340 L452 384 L432 448 L368 472 L352 416 Z" fill="url(#ms)"/>
+  <path d="M130 420 L172 476 L90 444 Z M248 398 L268 460 L172 476 Z M352 416 L368 472 L268 460 Z" fill="#C9B9A6"/>
+  <path d="M186 308 L222 324 L150 342 Z M334 306 L296 326 L260 310 Z" fill="#FFFAF1"/>
+  <path d="M334 306 L368 346 L296 326 Z" fill="#C9B9A6"/>
+  <path d="M222 324 L260 310 L296 326 L248 398 Z" fill="#EFE6D8"/>
+</g>
+</svg>

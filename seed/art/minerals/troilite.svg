@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4a40"/><stop offset="1" stop-color="#2c2420"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8cfd5"/><stop offset="1" stop-color="#a9b2bb"/></linearGradient>
+<radialGradient id="nod" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#f0c476"/><stop offset="0.55" stop-color="#d09c4e"/><stop offset="1" stop-color="#9a6e34"/></radialGradient>
+<clipPath id="face"><path d="M62 108Q76 82 112 77L256 62Q290 58 322 70L432 99Q464 110 468 142L478 270Q480 298 462 320L420 378Q404 400 374 402L212 414Q182 418 154 404L68 362Q40 348 39 316L32 196Q32 172 43 150Z"/></clipPath>
+</defs>
+<g id="crust-edge">
+<path fill="url(#crust)" d="M62 108Q76 82 112 77L256 62Q290 58 322 70L440 101Q486 114 490 154L497 282Q500 316 480 342L440 402Q420 436 380 438L216 450Q180 454 148 438L66 394Q40 378 39 340L32 196Q32 172 43 150Z"/>
+</g>
+<g id="metal-face">
+<path fill="url(#metal)" d="M62 108Q76 82 112 77L256 62Q290 58 322 70L432 99Q464 110 468 142L478 270Q480 298 462 320L420 378Q404 400 374 402L212 414Q182 418 154 404L68 362Q40 348 39 316L32 196Q32 172 43 150Z"/>
+</g>
+<g id="metal-bands" clip-path="url(#face)" fill="none" stroke-linecap="round">
+<g stroke="#eef1f3" stroke-width="21">
+<path d="M70 98H250M300 120H475M30 200H125M345 250H475M45 345H185M220 375H425M300 70L400 243M375 258L445 379M42 160L140 330M150 310L218 428M105 75L160 170M28 285L125 117M335 190L420 43M345 400L462 197M92 420L165 294M205 150L268 41"/>
+</g>
+<g stroke="#848d96" stroke-width="7">
+<path d="M70 113H250M300 135H475M30 215H125M345 265H475M45 360H185M220 390H425M317 70L417 243M392 258L462 379M59 160L157 330M167 310L235 428M122 75L177 170M45 285L142 117M352 190L437 43M362 400L479 197M109 420L182 294M222 150L285 41"/>
+</g>
+</g>
+<g id="small-inclusions" stroke="#747c85" stroke-width="8">
+<path fill="#b88a47" d="M400 147C417 143 434 154 433 169C433 185 420 193 405 191C389 190 380 179 382 166C383 155 389 149 400 147Z"/>
+<path fill="#b88a47" d="M99 334C110 326 131 330 134 342C137 355 124 362 110 361C96 360 90 342 99 334Z"/>
+</g>
+<g id="nodule-rim">
+<path fill="#68707a" d="M232 129C264 127 288 137 309 155C332 172 341 201 338 232C340 265 325 292 302 312C281 334 254 339 224 336C193 340 166 325 147 305C124 285 118 258 121 229C118 198 132 174 153 156C175 134 202 126 232 129Z"/>
+</g>
+<g id="troilite-nodule">
+<path fill="url(#nod)" d="M232 143C260 141 282 150 299 166C319 181 327 205 324 232C326 260 313 283 293 301C274 320 252 325 225 322C197 326 175 313 159 295C139 278 132 255 135 230C132 203 144 182 163 167C182 148 205 140 232 143Z"/>
+</g>
+<g id="nodule-cracks" fill="none" stroke="#6f5230" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-width="8" d="M322 221L297 230L283 251L258 259"/>
+<path stroke-width="6" d="M283 251L288 272"/>
+<path stroke-width="7" d="M176 298L191 281L190 267"/>
+</g>
+<g id="nodule-highlight">
+<path fill="#efd29a" opacity="0.85" d="M165 213C169 185 193 164 224 161C242 160 249 171 236 179C214 184 195 196 185 218C177 232 163 229 165 213Z"/>
+</g>
+</svg>

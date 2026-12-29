@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6DFC0"/><stop offset="1" stop-color="#E6C49A"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDB183"/><stop offset="1" stop-color="#C08F62"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6A8"/><stop offset=".5" stop-color="#FDEB62"/><stop offset="1" stop-color="#F7DC3C"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7DC3C"/><stop offset="1" stop-color="#E5B81A"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF08A"/><stop offset="1" stop-color="#F7DC3C"/></linearGradient>
+<!-- hide edges and highlights that lie behind nearer plates -->
+<mask id="behindFront" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M159 183L181 170L355 146L379 320L357 333L183 357Z" fill="#000"/></mask>
+<mask id="behindMid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><path d="M159 183L181 170L355 146L379 320L357 333L183 357Z" fill="#000"/><path d="M103 243L184 154L199 141L288 222L273 235L193 323Z" fill="#000"/><path d="M239 256L316 157L333 145L432 222L415 234L338 333Z" fill="#000"/></mask>
+</defs>
+<g id="rock-base">
+<path d="M52 312L84 260Q94 248 112 246L190 224L300 232L374 222Q390 220 402 230L456 280Q466 290 466 304L458 410Q456 426 444 436L392 480Q382 488 368 486L236 492L112 478Q98 476 90 466L52 424Q46 416 46 404Z" fill="url(#top)"/>
+</g>
+<g id="rock-shadow">
+<path d="M52 312L132 380L258 398L386 372L466 296L458 410Q456 426 444 436L392 480Q382 488 368 486L236 492L112 478Q98 476 90 466L52 424Q46 416 46 404Z" fill="url(#side)"/>
+<path d="M386 372L466 296L458 410Q456 426 444 436L392 480Q382 488 368 486Z" fill="#A97C55"/>
+</g>
+<g id="rock-grains" fill="#8A6142">
+<circle cx="86" cy="292" r="9"/><circle cx="436" cy="290" r="9"/><circle cx="88" cy="384" r="11"/><circle cx="150" cy="426" r="9"/><circle cx="116" cy="455" r="8"/><circle cx="222" cy="424" r="10"/><circle cx="264" cy="464" r="11"/><circle cx="334" cy="418" r="9"/><circle cx="352" cy="460" r="8"/><circle cx="196" cy="468" r="7"/>
+<g fill="#6E482C"><circle cx="426" cy="382" r="10"/><circle cx="406" cy="436" r="9"/></g>
+</g>
+<g id="yellow-crust">
+<g transform="translate(0 12)">
+<path d="M108 284Q106 258 138 262Q160 232 200 252L320 236Q356 228 370 262Q412 258 408 292Q422 320 384 324Q372 354 334 342Q310 368 274 352Q240 372 210 352Q174 364 158 336Q118 340 126 312Q100 304 108 284Z" fill="#E8C22E"/>
+<path d="M126 312Q118 340 158 336Q174 364 210 352Q240 372 274 352Q310 368 334 342Q372 354 384 324Q422 320 408 292Q402 314 374 310Q360 338 328 327Q306 352 272 336Q238 356 210 336Q178 346 162 320Q136 326 126 312Z" fill="#B58A14"/>
+</g>
+</g>
+<g id="plates-back">
+<path d="M107 101L231 35L297 159L173 225Z" fill="url(#back)"/>
+<path d="M278 35L400 79L356 201L234 157Z" fill="url(#mid)"/>
+</g>
+<g id="plates-middle">
+<path d="M103 243L184 154L273 235L193 323Z" fill="url(#mid)"/>
+<path d="M316 157L415 234L338 333L239 256Z" fill="url(#back)"/>
+</g>
+<g id="plate-front">
+<path d="M159 183L333 159L357 333L183 357Z" fill="url(#face)"/>
+</g>
+<g id="plate-edges">
+<g mask="url(#behindMid)">
+<path d="M107 101L231 35L297 159L312 148L243 23L231 22L107 87Z" fill="#B5890A"/>
+<path d="M278 35L400 79L356 201L372 195L418 72L290 23Z" fill="#B5890A"/>
+</g>
+<g mask="url(#behindFront)">
+<path d="M103 243L184 154L273 235L288 222L199 141L185 140L103 229Z" fill="#B5890A"/>
+<path d="M316 157L415 234L338 333L354 325L432 222L333 145Z" fill="#B5890A"/>
+</g>
+<path d="M159 183L181 170L355 146L333 159Z" fill="#CFA315"/>
+<path d="M333 159L355 146L379 320L357 333Z" fill="#A87D08"/>
+</g>
+<g id="highlights" fill="#FFFCDD">
+<path d="M176 200L232 192L184 264L173 201Z"/>
+<path d="M260 188L286 184L197 314L193 286Z" opacity=".85"/>
+<g mask="url(#behindMid)"><path d="M126 103L222 52L232 70L140 119Z"/><path d="M285 49L379 83L372 101L278 67Z"/></g>
+<g mask="url(#behindFront)"><path d="M120 241L180 175L193 187L133 253Z" opacity=".8"/><path d="M337 176L394 221L383 235L326 190Z" opacity=".8"/></g>
+</g>
+</svg>

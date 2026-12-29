@@ -368,12 +368,6 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .features { grid-column: 1 / -1; }
 .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
 .features-grid p { font-size: 0.93rem; }
-.features .section-head { align-items: center; }
-/* One row of four (services.FRONT_FEATURES_SHOWN): the arrows bring in the rest. In two columns
-   there is room for all of them. */
-@media (min-width: 901px) { .features-grid > :nth-child(n+5) { display: none; } }
-@media (max-width: 900px) { .features .names-nav { display: none; } }
-.features .names-nav .kicker { min-width: 3rem; }
 .feature { min-width: 0; }
 .feature-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; min-height: 1.6rem; }
 .feature-head .story-kicker { margin-bottom: 0; }
@@ -390,8 +384,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
   .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
 }
-.lead-cycle .cycle-down, .features-grid > .cycle-down { animation-name: cycle-from-right; }
-.lead-cycle .cycle-up, .features-grid > .cycle-up { animation-name: cycle-from-left; }
+.lead-cycle .cycle-down { animation-name: cycle-from-right; }
+.lead-cycle .cycle-up { animation-name: cycle-from-left; }
 @keyframes cycle-from-below { from { opacity: 0; transform: translateY(1.2rem); } }
 @keyframes cycle-from-above { from { opacity: 0; transform: translateY(-1.2rem); } }
 /* Placeholders in a short row of stories: shaped like a story, muted, an invitation. */
@@ -498,9 +492,6 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 }
 
 /* /my: today from the calendars you follow, the follow list, then ledgers of what you made. */
-.my-today { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2.5rem; }
-.my-today li { display: flex; gap: 0.8rem; padding: 0.7rem 0; border-top: 1px solid var(--rule); }
-@media (max-width: 760px) { .my-today { grid-template-columns: minmax(0, 1fr); } }
 .following { list-style: none; margin: 0; padding: 0; columns: 2 20rem; column-gap: 2.5rem; }
 .following li { break-inside: avoid; display: grid; grid-template-columns: 1.25rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; padding: 0.45rem 0; border-bottom: 1px dotted var(--rule); }
 .following li > .hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -528,6 +519,17 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 
 /* An event in a list: a story in miniature, ruled off from the one above. */
 .event-card { position: relative; display: flex; gap: 0.8rem; padding: 0.8rem 0.4rem 0.9rem; border-top: 1px solid var(--rule); }
+/* On /events a click anywhere on a card selects it, and a mouse drag selects the ones it crosses
+   (app.js, which adds `picking`; without it the checkbox shows). Selected: highlighter and a
+   solid line. The checkbox stays for the keyboard and screen readers. */
+.picking .event-card { cursor: pointer; }
+.picking .event-card:hover { background: color-mix(in srgb, var(--color-marker) 14%, transparent); }
+.picking .event-card:has([data-sel]:checked) { background: color-mix(in srgb, var(--color-marker) 50%, transparent); }
+.picking .event-card:has([data-sel]:checked)::after { border: 1.5px solid var(--color-ink); }
+.picking .event-card:has([data-sel]:focus-visible) { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }
+.picking [data-sel] { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.picking.dragging { user-select: none; }
+@media (pointer: coarse) { .pick-drag { display: none; } }
 .event-card h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1.15; margin: 0; font-variation-settings: "SOFT" 100; }
 .event-cal { flex: 0 1 auto; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-press-blue); text-decoration: underline dotted; text-underline-offset: 3px; }
 .event-cal:hover { text-decoration-style: solid; }
@@ -707,6 +709,7 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
 /* The menu button of the dateline (base.html.jinja): hidden until the phone layout. */
 .burger-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .burger { display: none; }
+.dateline .tools .tools-admin { display: none; }
 
 @media (max-width: 900px) {
   /* The almanac's first box has its own rule on top: no second one above it. */
@@ -731,6 +734,9 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .dateline .date:empty { display: none; }
   .dateline .tools { display: none; flex-basis: 100%; justify-content: center; }
   .burger-toggle:checked ~ .tools { display: flex; padding-bottom: 0.3rem; }
+  /* Admin goes behind the button too: with it the sections don't fit on one line. */
+  .dateline nav .nav-admin { display: none; }
+  .dateline .tools .tools-admin { display: inline-flex; }
 
   /* Fewer rules: one strong line per section instead of double lines stacked on boxes. */
   .section-head { border-top-width: 2px; border-top-style: solid; margin-top: 0.4rem; }

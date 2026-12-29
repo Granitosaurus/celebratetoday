@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#343a47"/><stop offset=".55" stop-color="#23262E"/><stop offset="1" stop-color="#1a1d24"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77839a"/><stop offset="1" stop-color="#4A5160"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1f26"/><stop offset="1" stop-color="#121419"/></linearGradient>
+<radialGradient id="white"><stop offset="0" stop-color="#F4F2EC"/><stop offset=".55" stop-color="#e9e8e5"/><stop offset="1" stop-color="#C9CBD0"/></radialGradient>
+<path id="rosette" stroke="#C9CBD0" stroke-width="6" stroke-linejoin="round" d="M76 0L61 13L66 30L51 39L58 62L32 54L22 68L7 55L-8 73L-19 62L-40 70L-38 45L-55 41L-54 25L-77 17L-66 1L-83-17L-60-26L-60-44L-41-43L-52-59L-30-54L-21-67L-6-55L9-80L19-62L38-65L36-47L60-42L52-23L71-17L58-9Z"/>
+<path id="blob" stroke="#C9CBD0" stroke-width="5" stroke-linejoin="round" d="M28 2L17 8L22 21L8 18L3 31L-6 19L-21 24L-17 9L-30 2L-18-6L-23-20L-8-17L-2-30L7-18L22-22L17-8Z"/>
+</defs>
+<g id="chunk-base">
+<path fill="url(#base)" d="M22 332L66 174L190 66L292 92L366 80L462 196L490 356L400 448L118 450Z"/>
+</g>
+<g id="chunk-shadow-facets" fill="url(#dark)">
+<path d="M366 80L462 196L490 356L400 448L426 300L382 160Z"/>
+<path d="M22 332L134 410L400 448L118 450Z"/>
+</g>
+<g id="chunk-lit-facets" fill="url(#lit)">
+<path d="M66 174L190 66L210 142L92 216Z"/>
+<path d="M190 66L292 92L366 80L382 160L210 142Z" opacity=".75"/>
+<path d="M22 332L66 174L92 216L64 322Z" opacity=".8"/>
+</g>
+<g id="fracture-lines" fill="none" stroke="#7b89a1" stroke-width="11" stroke-linecap="round">
+<path d="M146 350Q208 362 230 424"/>
+<path d="M132 388Q170 394 186 426"/>
+<path d="M394 140Q396 184 446 206"/>
+</g>
+<g id="clusters-small" fill="url(#white)">
+<use href="#blob" transform="translate(132 184) rotate(10)"/>
+<use href="#blob" transform="translate(92 350) rotate(75) scale(1.03)"/>
+<use href="#blob" transform="translate(438 320) rotate(200) scale(.98)"/>
+</g>
+<g id="clusters-medium" fill="url(#white)">
+<use href="#rosette" transform="translate(348 224) rotate(100) scale(.66)"/>
+<use href="#rosette" transform="translate(322 374) rotate(222) scale(.66)"/>
+</g>
+<g id="cluster-large" fill="url(#white)">
+<use href="#rosette" transform="translate(212 262)"/>
+</g>
+<g id="cluster-centres" fill="#F4F2EC">
+<path d="M180 244L204 238L218 224L228 244L252 254L234 268L240 290L216 282L198 296L194 274L172 266L190 258Z"/>
+<path d="M330 212L346 214L356 202L360 220L372 230L354 232L350 248L340 234L324 232L336 224Z"/>
+<path d="M308 362L322 364L332 352L336 368L350 376L334 382L332 398L320 384L304 384L314 374Z"/>
+</g>
+<g id="glass-highlights" fill="#A9B8CC">
+<path d="M86 172L182 88Q192 84 190 96L100 178Q86 188 86 172Z" fill="#d3deee"/>
+<path d="M298 106L354 98Q368 104 354 114L300 120Q286 114 298 106Z"/>
+<path d="M448 232Q466 270 470 312Q466 324 458 312Q452 270 440 240Q440 226 448 232Z"/>
+</g>
+</svg>

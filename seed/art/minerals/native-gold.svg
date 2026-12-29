@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#FFC62E"/><stop offset="0.55" stop-color="#F2B01E"/><stop offset="1" stop-color="#D98F12"/>
+</linearGradient>
+<radialGradient id="lit" cx="0.38" cy="0.32" r="0.66">
+<stop offset="0" stop-color="#FFE066"/><stop offset="0.6" stop-color="#FFD04A"/><stop offset="1" stop-color="#FFD04A" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="hi" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFBE0"/><stop offset="0.6" stop-color="#FFF0A8"/><stop offset="1" stop-color="#FFF0A8" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="small" x1="0.2" y1="0" x2="0.7" y2="1">
+<stop offset="0" stop-color="#FFD04A"/><stop offset="0.45" stop-color="#E9A219"/><stop offset="1" stop-color="#B5700C"/>
+</linearGradient>
+</defs>
+<g id="small-nugget-left">
+<path fill="url(#small)" d="M40 405C45 385 64 376 82 383C92 374 112 382 112 399C127 409 122 433 103 437C90 449 67 446 59 436C40 436 32 419 40 405Z"/>
+<ellipse cx="68" cy="398" rx="20" ry="13" fill="url(#hi)"/>
+</g>
+<g id="small-nugget-right">
+<path fill="url(#small)" d="M406 410C406 393 424 383 439 390C454 379 476 391 473 408C485 420 476 440 458 440C448 450 427 448 421 438C404 440 394 422 406 410Z"/>
+<ellipse cx="431" cy="403" rx="19" ry="12" fill="url(#hi)"/>
+</g>
+<g id="nugget-base">
+<!-- seven lobes -->
+<path fill="url(#base)" d="M36 232C22 180 52 98 128 88C178 79 222 103 236 134C262 118 318 122 346 160C378 154 418 164 434 191C478 194 502 236 490 272C500 312 476 350 440 355C424 392 370 408 326 393C290 428 204 432 166 396C118 414 58 392 56 337C24 318 20 264 36 232Z"/>
+</g>
+<g id="nugget-shade" fill="#C97F0E">
+<path d="M490 272C500 312 476 350 440 355C424 392 370 408 326 393C290 428 204 432 166 396C118 414 62 392 56 339C86 378 126 378 162 370C204 406 282 404 320 376C356 388 412 376 428 336C462 336 484 308 490 272Z"/>
+<path opacity="0.55" d="M236 134C246 172 232 208 190 232C244 228 280 184 262 123Z"/>
+<path opacity="0.5" d="M434 191C430 224 408 244 372 252C420 266 460 236 458 199Z"/>
+</g>
+<g id="lit-lobes" fill="url(#lit)">
+<path d="M50 215C48 140 100 98 160 104C215 112 232 155 200 195C170 240 56 275 50 215Z"/>
+<path d="M255 150C290 126 345 150 352 186C350 224 300 218 270 228C235 225 225 175 255 150Z"/>
+<path d="M370 190C410 165 465 205 478 245C470 285 430 260 395 262C360 250 345 210 370 190Z"/>
+<path d="M75 290C120 250 180 280 215 262C280 225 375 280 355 325C330 375 275 335 225 362C170 385 160 320 110 342C70 345 55 315 75 290Z"/>
+</g>
+<g id="pits-and-creases" fill="#8A5208">
+<path d="M126 243C142 228 171 232 178 249C174 262 160 258 148 268C132 272 116 257 126 243Z"/>
+<path d="M294 242C309 239 318 255 334 263C350 269 348 285 333 285C316 285 295 270 286 257C282 249 286 243 294 242Z"/>
+<path d="M186 333C198 325 214 333 211 345C204 356 184 353 186 333Z"/>
+<path d="M370 312C382 298 408 296 411 309C408 325 392 320 381 329C370 332 363 322 370 312Z"/>
+<ellipse cx="311" cy="164" rx="14" ry="10" transform="rotate(30 311 164)"/>
+</g>
+<g id="highlights" fill="url(#hi)">
+<ellipse cx="107" cy="146" rx="58" ry="33" transform="rotate(-32 107 146)"/>
+<ellipse cx="260" cy="162" rx="33" ry="20" transform="rotate(-18 260 162)"/>
+<ellipse cx="100" cy="307" rx="35" ry="20" transform="rotate(-25 100 307)"/>
+</g>
+</svg>

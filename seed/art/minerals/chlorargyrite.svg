@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8EBD2"/><stop offset="1" stop-color="#CDD4B0"/></linearGradient>
+  <linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DACFA6"/><stop offset="1" stop-color="#BDAF86"/></linearGradient>
+  <linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C088B2"/><stop offset="1" stop-color="#98668C"/></linearGradient>
+  <radialGradient id="violet"><stop offset="0" stop-color="#946592" stop-opacity=".85"/><stop offset=".65" stop-color="#9A769A" stop-opacity=".6"/><stop offset="1" stop-color="#8E6C8C" stop-opacity="0"/></radialGradient>
+  <radialGradient id="wax"><stop offset="0" stop-color="#FFFDEF"/><stop offset=".45" stop-color="#F4F1E0" stop-opacity=".9"/><stop offset="1" stop-color="#F4F1E0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E49452"/><stop offset="1" stop-color="#C47240"/></linearGradient>
+  <g id="cube">
+    <path fill="#B9A294" d="M11,-79 L76,-47 Q86,-40 87,-29.5 L87,45.5 Q85,58 76,63 L11,95 Q0,99 -11,95 L-76,63 Q-85,58 -87,45.5 L-87,-29.5 Q-86,-40 -76,-47 L-11,-79 Q0,-83 11,-79Z"/>
+    <path fill="url(#top)" d="M-11,-79 Q0,-83 11,-79 L76,-47 Q84,-42 76,-37 L11,-5 Q0,0 -11,-5 L-76,-37 Q-84,-42 -76,-47Z"/>
+    <path fill="url(#lit)" d="M-11,-5 L0,12.5 L0,95 Q-5,97 -11,95 L-76,63 Q-85,58 -87,45.5 L-87,-29.5 Q-85,-40 -76,-37Z"/>
+    <path fill="url(#shade)" d="M11,-5 L76,-37 Q85,-40 87,-29.5 L87,45.5 Q85,58 76,63 L11,95 Q5,97 0,95 L0,12.5Z"/>
+    <path fill="#CCC3A4" d="M-11,-5 Q0,0 11,-5 L0,12.5Z"/>
+  </g>
+</defs>
+<g id="matrix-shadow">
+  <path fill="#8C4E30" d="M22,362 Q24,344 52,340 L462,330 Q490,340 490,362 L466,406 Q456,420 420,422 L370,438 Q350,444 316,436 L214,440 Q180,444 150,430 L82,420 Q56,414 48,396Z"/>
+</g>
+<g id="matrix-rock">
+  <path fill="url(#rock)" d="M22,358 Q26,338 58,326 L104,290 Q118,280 144,284 L232,270 Q256,266 280,276 L372,272 Q396,272 412,288 L464,314 Q492,330 490,356 L446,378 Q430,386 404,384 L340,402 Q320,408 296,402 L206,404 Q180,408 156,396 L80,388 Q40,380 22,358Z"/>
+</g>
+<g id="matrix-facets">
+  <path fill="#F3AE6C" d="M34,350 Q42,336 62,328 L106,294 Q118,284 144,288 L112,338 Q80,358 34,350Z"/>
+  <path fill="#F3AE6C" d="M416,296 L462,318 Q480,328 484,346 L436,344Z"/>
+  <path fill="#A45F38" d="M80,388 L112,362 L156,396 L150,428 L84,418Z"/>
+  <path fill="#AB653C" d="M340,402 L388,366 L404,384 L372,434 Q356,440 338,436Z"/>
+  <path fill="#8C4E30" opacity=".6" d="M100,314 Q150,324 214,358 Q240,352 260,338 Q296,360 340,346 Q372,318 432,300 Q330,284 220,288Z"/>
+</g>
+<g id="cube-medium">
+  <use href="#cube" transform="translate(357 232) scale(.9)"/>
+</g>
+<g id="cube-large">
+  <use href="#cube" transform="translate(215 187) scale(1.35)"/>
+</g>
+<g id="cube-small">
+  <ellipse cx="300" cy="343" rx="58" ry="18" fill="#6E3E26" opacity=".45"/>
+  <use href="#cube" transform="translate(300 297) scale(.54)"/>
+</g>
+<g id="darkened-patches" fill="url(#violet)">
+  <ellipse cx="260" cy="140" rx="46" ry="23" transform="rotate(27 260 140)"/>
+  <ellipse cx="233" cy="129" rx="27" ry="16"/>
+  <ellipse cx="180" cy="267" rx="31" ry="34"/>
+  <ellipse cx="156" cy="265" rx="31" ry="21" transform="rotate(27 156 265)"/>
+  <ellipse cx="392" cy="212" rx="32" ry="16" transform="rotate(20 392 212)"/>
+  <ellipse cx="316" cy="276" rx="18" ry="10" transform="rotate(-20 316 276)"/>
+</g>
+<g id="waxy-highlights">
+  <ellipse cx="142" cy="188" rx="42" ry="28" transform="rotate(26 142 188)" fill="url(#wax)"/>
+  <ellipse cx="338" cy="203" rx="29" ry="17" transform="rotate(-20 338 203)" fill="url(#wax)"/>
+  <ellipse cx="274" cy="301" rx="18" ry="14" transform="rotate(26 274 301)" fill="url(#wax)"/>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D0EAFF"/><stop offset="1" stop-color="#98CBFA"/></linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#68ACFA"/><stop offset="1" stop-color="#4C8EEA"/></linearGradient>
+<linearGradient id="shad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3368C8"/><stop offset="1" stop-color="#2854AC"/></linearGradient>
+<linearGradient id="mf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F3EC"/><stop offset="1" stop-color="#DEDAD2"/></linearGradient>
+</defs>
+<g id="marble-back">
+<path fill="#B9B4AC" d="M62 370 L124 325 L204 338 L310 320 L408 345 L452 392 L256 430 Z"/>
+</g>
+<!-- crystal drawn upright, then leaned 15 degrees about its base; full width 200, visible height about 360 -->
+<g id="crystal-shadow-face">
+<path fill="url(#shad)" transform="rotate(15 240 390) translate(16.8 0) scale(.93 1)" d="M294 120 L340 138 L340 440 L294 440 Z"/>
+</g>
+<g id="crystal-main-face">
+<path fill="url(#main)" transform="rotate(15 240 390) translate(16.8 0) scale(.93 1)" d="M190 120 L294 120 L294 440 L190 440 Z"/>
+</g>
+<g id="crystal-lit-face">
+<path fill="url(#lit)" transform="rotate(15 240 390) translate(16.8 0) scale(.93 1)" d="M140 138 L190 120 L190 440 L140 440 Z"/>
+</g>
+<g id="crystal-tip">
+<g transform="rotate(15 240 390) translate(16.8 0) scale(.93 1)" stroke-linejoin="round">
+<path fill="#D0E9FF" d="M140 138 L207 37 L219 46 L190 120 Z"/>
+<path fill="#A4D2FC" d="M219 46 L265 46 L294 120 L190 120 Z"/>
+<path fill="#427AD2" d="M265 46 L277 37 L340 138 L294 120 Z"/>
+<path fill="#E6F4FF" d="M207 37 L277 37 L265 46 L219 46 Z"/>
+</g>
+</g>
+<g id="crystal-highlight">
+<g transform="rotate(15 240 390) translate(16.8 0) scale(.93 1)" fill="#D6ECFF">
+<path d="M155 154 Q163 146 171 150 L171 300 Q163 312 155 300 Z"/>
+<path opacity=".55" d="M208 140 L228 140 L208 230 Q203 238 200 230 L200 150 Q201 141 208 140 Z"/>
+</g>
+</g>
+<g id="marble-front">
+<path fill="url(#mf)" d="M54 378 L112 346 L160 362 L212 340 L268 372 L330 352 L372 372 L420 356 L458 396 L436 454 L356 490 L214 480 L102 490 L44 434 Z"/>
+</g>
+<g id="marble-shadow">
+<path fill="#CBC7C0" d="M268 372 L330 352 L372 372 L348 420 L356 490 L214 480 L252 430 Z" opacity=".65"/>
+<path fill="#B5B0A8" d="M372 372 L420 356 L458 396 L436 454 L356 490 L348 420 Z"/>
+<path fill="#CBC7C0" d="M44 434 L120 428 L214 480 L102 490 Z"/>
+</g>
+<g id="pyrite-grains" stroke-linejoin="round">
+<path fill="#C9A544" d="M100 394 L122 381 L140 395 L133 416 L108 415 Z"/>
+<path fill="#F0D57C" d="M100 394 L122 381 L140 395 L118 399 Z"/>
+<path fill="#C9A544" d="M295 437 L317 427 L332 443 L320 462 L298 458 Z"/>
+<path fill="#F0D57C" d="M295 437 L317 427 L332 443 L311 444 Z"/>
+<path fill="#A8852C" d="M386 405 L405 394 L421 409 L411 429 L390 424 Z"/>
+<path fill="#E2C264" d="M386 405 L405 394 L421 409 L401 410 Z"/>
+</g>
+</svg>

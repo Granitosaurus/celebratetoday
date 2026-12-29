@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rock" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#8E654C"/><stop offset="1" stop-color="#5A4032"/></linearGradient>
+<linearGradient id="lit" gradientUnits="userSpaceOnUse" x1="0" y1="-370" x2="0" y2="0"><stop offset="0" stop-color="#FF8A2E"/><stop offset="1" stop-color="#EC5A1C"/></linearGradient>
+<linearGradient id="dark" gradientUnits="userSpaceOnUse" x1="0" y1="-370" x2="0" y2="0"><stop offset="0" stop-color="#CF4817"/><stop offset="1" stop-color="#B93A12"/></linearGradient>
+<radialGradient id="ball" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#EEEFE7"/><stop offset="1" stop-color="#BBC3BA"/></radialGradient>
+<radialGradient id="core" cx=".38" cy=".34" r=".65"><stop offset="0" stop-color="#FFFEF8"/><stop offset=".6" stop-color="#EDECDF" stop-opacity=".8"/><stop offset="1" stop-color="#CFD3CC" stop-opacity="0"/></radialGradient>
+<radialGradient id="eye"><stop offset="0" stop-color="#CBCCB9"/><stop offset="1" stop-color="#E3E2D3" stop-opacity="0"/></radialGradient>
+<path id="n" d="M0,-14L100,-2V2L0,14Z"/>
+<g id="ring">
+<use href="#n"/><use href="#n" transform="rotate(18)"/><use href="#n" transform="rotate(36)"/><use href="#n" transform="rotate(54)"/><use href="#n" transform="rotate(72)"/><use href="#n" transform="rotate(90)"/><use href="#n" transform="rotate(108)"/><use href="#n" transform="rotate(126)"/><use href="#n" transform="rotate(144)"/><use href="#n" transform="rotate(162)"/><use href="#n" transform="rotate(180)"/><use href="#n" transform="rotate(198)"/><use href="#n" transform="rotate(216)"/><use href="#n" transform="rotate(234)"/><use href="#n" transform="rotate(252)"/><use href="#n" transform="rotate(270)"/><use href="#n" transform="rotate(288)"/><use href="#n" transform="rotate(306)"/><use href="#n" transform="rotate(324)"/><use href="#n" transform="rotate(342)"/>
+</g>
+<g id="tuft">
+<circle r="68" fill="url(#ball)"/>
+<use href="#ring" transform="rotate(9)" fill="#929E96"/>
+<use href="#ring" fill="#F7F5EC"/>
+<circle r="58" fill="url(#core)"/>
+<g fill="#C3C9C0"><path d="M12,-4L74,0L12,4Z" transform="rotate(27)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(63)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(99)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(135)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(171)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(315)"/><path d="M12,-4L74,0L12,4Z" transform="rotate(351)"/></g>
+</g>
+</defs>
+<g id="rock-base"><path fill="url(#rock)" d="M20,438L46,391L96,376L134,350L188,366L246,348L308,372L362,356L408,384L462,388L492,434L470,473L404,492L300,480L214,492L112,478L48,486Z"/></g>
+<g id="rock-highlights" fill="#AE886C"><path d="M46,394L96,379L134,354L146,390L104,410L60,418Z"/><path d="M410,388L460,391L482,428L440,420Z"/><path d="M180,438L232,424L264,452L212,460Z" opacity=".8"/></g>
+<g id="crocoite-back" fill="url(#lit)">
+<path transform="translate(205 415) rotate(-48)" d="M-26,-40V-214L-5,-244L26,-226V-40Z"/>
+<path transform="translate(325 420) rotate(56)" d="M-22,-40V-166L-5,-196L22,-178V-40Z"/>
+<path transform="translate(262 400) rotate(-8)" d="M-37,-25V-346L-5,-376L37,-358V-25Z"/>
+</g>
+<g id="crocoite-front" fill="url(#lit)">
+<path transform="translate(218 405) rotate(-28)" d="M-31,-30V-288L-5,-318L31,-300V-30Z"/>
+<path transform="translate(292 405) rotate(28)" d="M-34,-30V-312L-5,-342L34,-324V-30Z"/>
+</g>
+<g id="crocoite-shading" fill="url(#dark)">
+<path transform="translate(205 415) rotate(-48)" d="M1,-40V-240L26,-226V-40Z"/>
+<path transform="translate(325 420) rotate(56)" d="M1,-40V-192L22,-178V-40Z"/>
+<path transform="translate(262 400) rotate(-8)" d="M2,-25V-372L37,-358V-25Z"/>
+<path transform="translate(218 405) rotate(-28)" d="M2,-30V-314L31,-300V-30Z"/>
+<path transform="translate(292 405) rotate(28)" d="M2,-30V-338L34,-324V-30Z"/>
+</g>
+<g id="tuft-small"><use href="#tuft" transform="translate(122 353) scale(.57)"/></g>
+<g id="tuft-medium"><use href="#tuft" transform="translate(368 335) scale(.73)"/></g>
+<g id="tuft-large"><use href="#tuft" transform="translate(232 258) scale(1.08)"/></g>
+<g id="tuft-centres" fill="url(#eye)"><circle cx="122" cy="353" r="14"/><circle cx="368" cy="335" r="19"/><circle cx="232" cy="258" r="28"/></g>
+</svg>

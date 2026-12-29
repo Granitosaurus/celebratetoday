@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="base" cx="0.38" cy="0.34" r="0.72"><stop offset="0" stop-color="#F6FAFA"/><stop offset="0.55" stop-color="#EAF1F2"/><stop offset="0.82" stop-color="#C6D8E3"/><stop offset="1" stop-color="#8FAAC1"/></radialGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="160" y2="200"><stop offset="0" stop-color="#8FABC2" stop-opacity="0"/><stop offset="0.35" stop-color="#8FABC2"/><stop offset="1" stop-color="#6F8DAA"/></linearGradient>
+<radialGradient id="glow" cx="0.4" cy="0.38" r="0.55"><stop offset="0" stop-color="#fff" stop-opacity="0.3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="blue" gradientUnits="userSpaceOnUse" x1="-160" y1="-200" x2="140" y2="210"><stop offset="0" stop-color="#62AEF2"/><stop offset="0.5" stop-color="#3A8DE0"/><stop offset="1" stop-color="#3380D6"/></linearGradient>
+<linearGradient id="green" gradientUnits="userSpaceOnUse" x1="-160" y1="-200" x2="140" y2="210"><stop offset="0" stop-color="#62E0AC"/><stop offset="0.5" stop-color="#35C48D"/><stop offset="1" stop-color="#2BB583"/></linearGradient>
+<linearGradient id="violet" gradientUnits="userSpaceOnUse" x1="-160" y1="-200" x2="140" y2="210"><stop offset="0" stop-color="#D592EC"/><stop offset="0.5" stop-color="#B972D9"/><stop offset="1" stop-color="#AA66CC"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#7F9DB8" stop-opacity="0.85"/><stop offset="0.6" stop-color="#8FABC2" stop-opacity="0.55"/><stop offset="1" stop-color="#A9BFD0" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="stone-base" transform="translate(256 256) rotate(15)"><ellipse rx="181" ry="235" fill="url(#base)"/></g>
+<g id="rim-shade" transform="translate(256 256) rotate(15)"><path d="M150,-131C170,-95 181,-50 181,0C181,130 100,235 0,235C-50,235 -95,214 -128,166C-90,192 -50,204 -5,202C80,198 147,112 151,0C153,-50 154,-92 150,-131Z" fill="url(#rim)"/></g>
+<g id="patches-blue" transform="translate(256 256) rotate(15)" fill="url(#blue)" stroke="url(#blue)" stroke-width="8" stroke-linejoin="round">
+<path d="M-4,-208L48,-196L66,-158L30,-134L14,-160L-12,-168Z"/>
+<path d="M-160,-30L-112,-52L-78,-18L-96,8L-92,34L-150,30Z"/>
+<path d="M22,-32L70,-52L104,-10L78,36L46,22L14,28Z"/>
+<path d="M-56,120L-10,132L14,176L-22,196L-72,170L-48,150Z"/>
+</g>
+<g id="patches-green" transform="translate(256 256) rotate(15)" fill="url(#green)" stroke="url(#green)" stroke-width="8" stroke-linejoin="round">
+<path d="M-44,-118L4,-138L44,-96L22,-58L-8,-70L-42,-60Z"/>
+<path d="M-132,48L-82,42L-50,82L-72,126L-102,106L-138,108Z"/>
+<path d="M32,116L74,102L110,130L76,178L30,188L46,152Z"/>
+</g>
+<g id="patches-violet" transform="translate(256 256) rotate(15)" fill="url(#violet)" stroke="url(#violet)" stroke-width="8" stroke-linejoin="round">
+<path d="M-148,-78L-112,-118L-60,-96L-62,-52L-96,-70L-122,-52Z"/>
+<path d="M66,-134L112,-136L148,-80L112,-56L98,-86L58,-84Z"/>
+<path d="M-70,-30L-22,-48L8,-4L-12,42L-40,26L-72,32L-56,0Z"/>
+<path d="M42,50L90,42L118,92L84,110L66,90L30,96Z"/>
+</g>
+<g id="patches-yellow" transform="translate(256 256) rotate(15)" fill="#F7CF4A" stroke="#F7CF4A" stroke-width="8" stroke-linejoin="round">
+<path d="M-34,58L12,48L20,100L-18,118L-24,88L-46,92Z"/>
+<path d="M114,58L144,46L138,76L120,84Z"/>
+</g>
+<g id="patches-orange" transform="translate(256 256) rotate(15)" fill="#F4683C" stroke="#F4683C" stroke-width="8" stroke-linejoin="round">
+<path d="M-82,-172L-38,-196L-18,-152L-44,-138L-52,-118L-92,-132Z"/>
+<path d="M68,-54L100,-72L146,-48L126,-20L104,-30L92,-20Z"/>
+<path d="M-124,126L-90,122L-60,142L-84,168L-112,152Z"/>
+</g>
+<g id="milky-glow" transform="translate(256 256) rotate(15)"><ellipse rx="181" ry="235" fill="url(#glow)"/></g>
+<g id="highlight" transform="translate(256 256) rotate(15)">
+<ellipse transform="translate(-92 -132) rotate(-50)" rx="100" ry="50" fill="url(#halo)"/>
+<path d="M-138,-86C-135,-130 -107,-169 -64,-186C-48,-191 -42,-173 -55,-165C-86,-148 -105,-121 -113,-86C-119,-67 -138,-68 -138,-86Z" fill="#fff"/>
+</g>
+</svg>

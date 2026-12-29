@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="180" cy="270" r="290">
+<stop offset="0" stop-color="#FF9A45"/><stop offset=".55" stop-color="#FF7430"/><stop offset="1" stop-color="#EA521E"/>
+</radialGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFE0BC"/><stop offset=".4" stop-color="#FFB27A" stop-opacity=".85"/><stop offset="1" stop-color="#FFB27A" stop-opacity="0"/></radialGradient>
+<clipPath id="c"><path id="o" d="M232 90C242 80 270 80 281 90C295 128 312 174 368 221C420 265 456 303 456 357C456 430 404 476 324 490Q256 496 188 490C108 476 56 430 56 357C56 303 92 265 144 221C200 174 218 128 232 90Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="stem"><path d="M232 92C234 72 239 48 250 27Q254 20 262 22L298 32Q307 35 302 43C290 60 282 74 282 92Z" fill="#E8D29C"/></g>
+<g id="body"><path d="M232 90C242 80 270 80 281 90C295 128 312 174 368 221C420 265 456 303 456 357C456 430 404 476 324 490Q256 496 188 490C108 476 56 430 56 357C56 303 92 265 144 221C200 174 218 128 232 90Z" fill="url(#skin)"/></g>
+<g id="body-shadow" clip-path="url(#c)"><path d="M281 90C295 128 312 174 368 221C420 265 456 303 456 357C456 430 404 476 324 490Q230 500 140 468C290 484 412 430 410 348C407 292 355 252 326 212C300 175 284 130 281 90Z" fill="#C43A14" opacity=".75"/></g>
+<g id="body-light" clip-path="url(#c)"><ellipse cx="160" cy="330" rx="115" ry="135" fill="url(#hl)" opacity=".4"/></g>
+<g id="faint-streaks" fill="none" stroke="#FFB066" stroke-width="14" stroke-linecap="round" opacity=".75">
+<path d="M243 118C224 200 114 270 112 368Q112 428 164 466"/>
+<path d="M257 118C255 220 232 300 234 380Q235 440 246 470"/>
+<path d="M271 118C292 205 366 275 368 368Q368 424 336 462"/>
+</g>
+<g id="highlight"><ellipse cx="148" cy="307" rx="36" ry="62" transform="rotate(35 148 307)" fill="url(#hl)"/></g>
+<g id="stem-shading"><path d="M282 92C282 74 290 60 302 43Q307 35 298 32L285 28C272 50 264 70 264 92Z" fill="#BDA06A"/><path d="M250 27Q254 20 262 22L298 32Q307 35 302 43Q272 42 250 27Z" fill="#F4E5B8"/><path d="M229 96Q238 80 256 80Q276 80 284 96Q270 90 256 98Q242 90 229 96Z" fill="#CDB27C"/></g>
+</svg>

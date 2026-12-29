@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#EC5477"/><stop offset="1" stop-color="#C81E47"/>
+</linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FCD5DD"/><stop offset="1" stop-color="#F5A3B7"/>
+</linearGradient>
+<linearGradient id="white" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFAF8"/><stop offset="1" stop-color="#F3DCDD"/>
+</linearGradient>
+<radialGradient id="cab" cx="0.36" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#FF819E"/><stop offset="0.55" stop-color="#EE4770"/><stop offset="1" stop-color="#C81D4A"/>
+</radialGradient>
+<clipPath id="rock"><path d="M22 300 L60 152 L172 70 L282 112 L386 104 L474 208 L462 362 L352 420 L92 412 Z"/></clipPath>
+<clipPath id="stone"><ellipse cx="374" cy="380" rx="108" ry="83"/></clipPath>
+</defs>
+<g id="chunk-base">
+<path d="M22 300 L60 152 L172 70 L282 112 L386 104 L474 208 L462 362 L352 420 L92 412 Z" fill="url(#base)"/>
+</g>
+<g id="chunk-shadow-planes" fill="#AD1D45" clip-path="url(#rock)">
+<path d="M386 104 L474 208 L462 362 L352 420 L370 290 L400 200 Z"/>
+<path d="M22 300 L110 334 L220 350 L352 420 L92 412 Z"/>
+</g>
+<g id="chunk-pink-zones" fill="#EE7F9B" clip-path="url(#rock)">
+<path d="M50 190 C100 170 140 200 150 240 C160 285 110 290 80 330 L22 300 Z"/>
+<path d="M230 90 C270 130 330 120 350 160 C370 200 320 230 280 210 C240 190 200 160 230 90 Z"/>
+<path d="M170 300 C210 270 260 290 300 270 C350 260 370 300 340 340 C310 380 260 350 220 370 C180 370 150 330 170 300 Z"/>
+<path d="M420 190 C450 200 480 230 470 270 C440 280 410 250 420 190 Z"/>
+</g>
+<g id="chunk-crimson-zones" fill="#D42A52" clip-path="url(#rock)">
+<path d="M130 160 C175 145 215 185 205 225 C200 265 150 255 130 225 C115 200 105 170 130 160 Z"/>
+<path d="M300 220 C340 195 400 215 395 260 C380 300 340 265 310 275 C275 275 270 240 300 220 Z"/>
+<path d="M90 330 C130 300 170 340 210 385 L100 400 Z"/>
+</g>
+<g id="chunk-white-patches" fill="url(#white)" clip-path="url(#rock)">
+<path d="M40 232 C80 220 100 252 140 262 C180 270 190 232 230 230 C270 232 262 196 300 180 C330 168 335 135 388 100 L420 135 C385 160 385 188 345 205 C305 215 318 262 268 272 C225 275 215 312 160 310 C110 306 90 270 30 275 Z"/>
+<path d="M208 122 C235 105 285 122 312 128 C338 140 322 166 296 162 C270 160 262 184 236 178 C212 172 190 140 208 122 Z"/>
+<path d="M120 342 C142 318 172 338 204 330 C240 322 262 348 236 366 C216 378 220 398 186 396 C156 394 164 374 138 374 C114 372 108 356 120 342 Z"/>
+</g>
+<g id="chunk-lit-planes" clip-path="url(#rock)">
+<path d="M60 152 L172 70 L250 100 L170 124 L100 190 L22 300 Z" fill="url(#lit)" opacity="0.85"/>
+<path d="M282 112 L386 104 L352 140 Z" fill="url(#lit)" opacity="0.8"/>
+</g>
+<g id="matrix-specks" fill="#4A4348">
+<path d="M80 340 q10 -12 19 -3 q9 8 -3 14 q-14 5 -16 -11 Z"/>
+<path d="M350 143 q9 -9 15 0 q3 12 -9 11 q-11 -2 -6 -11 Z"/>
+<path d="M420 250 q10 -6 14 5 q-1 12 -11 8 q-9 -5 -3 -13 Z"/>
+</g>
+<g id="cabochon-shadow" transform="translate(386 397) scale(0.85) translate(-374 -380)">
+<ellipse cx="374" cy="380" rx="119" ry="94" fill="#FBD3DB"/>
+</g>
+<g id="cabochon-body" transform="translate(386 397) scale(0.85) translate(-374 -380)">
+<ellipse cx="374" cy="380" rx="108" ry="83" fill="url(#cab)"/>
+</g>
+<g id="cabochon-mottling" transform="translate(386 397) scale(0.85) translate(-374 -380)" clip-path="url(#stone)">
+<path d="M375 390 C400 355 430 375 450 345 C475 335 495 370 470 385 C440 395 440 420 405 425 C375 430 360 410 375 390 Z" fill="#F38FA8"/>
+<path d="M420 372 C438 355 458 362 472 350 L482 368 C460 375 445 392 425 392 Z" fill="#F9C3CF"/>
+<path d="M280 395 C310 380 335 400 340 425 C345 450 315 455 295 440 Z" fill="#F07C99"/>
+<path d="M385 300 C410 310 430 305 440 325 C420 345 390 335 385 300 Z" fill="#A80F37"/>
+</g>
+<g id="cabochon-highlight" transform="translate(386 397) scale(0.85) translate(-374 -380)">
+<ellipse cx="329" cy="344" rx="39" ry="22" transform="rotate(-30 329 344)" fill="#FFF4F3" opacity="0.96"/>
+<circle cx="297" cy="377" r="9" fill="#FFF4F3" opacity="0.85"/>
+</g>
+</svg>

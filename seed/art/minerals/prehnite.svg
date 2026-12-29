@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="dome" cx="0.45" cy="0.42" r="0.6">
+    <stop offset="0" stop-color="#E4F6BE"/>
+    <stop offset="0.45" stop-color="#C0E396"/>
+    <stop offset="0.8" stop-color="#A6D282"/>
+    <stop offset="1" stop-color="#7DAF64"/>
+  </radialGradient>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#F6FFD2" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#F6FFD2" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="hi" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFFFF6"/>
+    <stop offset="0.55" stop-color="#F6FCE8" stop-opacity="0.95"/>
+    <stop offset="1" stop-color="#E6F3D3" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="rock" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#DCCBB2"/>
+    <stop offset="1" stop-color="#BCA892"/>
+  </linearGradient>
+</defs>
+<!-- each part shares one fit transform -->
+<g id="rock-base" transform="matrix(1.025 0 0 0.95 -12 12)">
+  <path fill="url(#rock)" stroke="url(#rock)" stroke-width="10" stroke-linejoin="round" d="M31 348 L78 322 L150 330 L256 316 L370 326 L440 312 L484 350 L462 392 L476 408 L414 438 L340 430 L274 450 L186 434 L112 440 L70 410 L40 396 Z"/>
+</g>
+<g id="rock-shade" transform="matrix(1.025 0 0 0.95 -12 12)">
+  <path fill="#817363" d="M40 396 L98 384 L112 440 L70 410 Z M186 434 L228 392 L274 450 Z M340 430 L372 390 L462 392 L476 408 L414 438 Z M440 312 L484 350 L462 392 L432 362 Z"/>
+  <path fill="#E0D2BC" d="M31 348 L78 322 L96 362 L48 374 Z M112 396 L176 390 L150 420 Z M290 404 L346 396 L316 426 Z"/>
+</g>
+<g id="domes-back" transform="matrix(1.025 0 0 0.95 -12 12)" fill="url(#dome)">
+  <circle cx="155" cy="182" r="86"/>
+  <circle cx="311" cy="176" r="94"/>
+</g>
+<g id="epidote-needles" transform="matrix(1.025 0 0 0.95 -12 12)" fill="#2F4A2C" stroke="#2F4A2C" stroke-linejoin="round" stroke-width="4">
+  <path d="M220 150 L185 80 L192 69 L204 73 L240 142 Z"/>
+  <path d="M230 142 L233 70 L243 61 L253 70 L252 142 Z"/>
+  <path d="M388 250 L456 168 L467 166 L469 177 L404 262 Z"/>
+  <path d="M394 268 L482 228 L492 233 L488 243 L402 286 Z"/>
+</g>
+<g id="domes-middle" transform="matrix(1.025 0 0 0.95 -12 12)" fill="url(#dome)">
+  <circle cx="102" cy="284" r="72"/>
+  <circle cx="392" cy="286" r="82"/>
+</g>
+<g id="domes-front" transform="matrix(1.025 0 0 0.95 -12 12)" fill="url(#dome)">
+  <circle cx="220" cy="254" r="112"/>
+  <circle cx="323" cy="311" r="69"/>
+  <circle cx="142" cy="338" r="42"/>
+</g>
+<g id="dome-creases" transform="matrix(1.025 0 0 0.95 -12 12)" fill="none" stroke="#5C8A52" stroke-width="10" stroke-linecap="round" opacity="0.72">
+  <path d="M125 312 A112 112 0 0 1 118 213"/>
+  <path d="M272 155 A112 112 0 0 1 332 248"/>
+  <path d="M255 318 A69 69 0 0 1 345 246"/>
+  <path d="M111 309 A44 44 0 0 1 176 310"/>
+  <path d="M327 230 A82 82 0 0 0 312 263"/>
+</g>
+<g id="dome-shading" transform="matrix(1.025 0 0 0.95 -12 12)" fill="#5C8A52" opacity="0.38">
+  <path d="M31 290 C40 338 90 370 147 350 C110 350 55 335 31 290Z"/>
+  <path d="M122 325 C170 380 268 384 316 312 C270 354 180 364 122 325Z"/>
+  <path d="M262 342 C290 390 365 388 389 331 C360 370 300 376 262 342Z"/>
+  <path d="M387 364 C440 372 478 325 473 272 C462 325 430 355 387 364Z"/>
+  <path d="M100 353 C112 390 166 394 185 350 C160 376 125 378 100 353Z"/>
+</g>
+<g id="dome-highlights" transform="matrix(1.025 0 0 0.95 -12 12)">
+  <ellipse cx="245" cy="290" rx="75" ry="58" fill="url(#glow)"/>
+  <ellipse cx="405" cy="310" rx="48" ry="40" fill="url(#glow)"/>
+  <g fill="url(#hi)">
+    <ellipse cx="174" cy="203" rx="43" ry="29" transform="rotate(-38 174 203)"/>
+    <ellipse cx="284" cy="126" rx="34" ry="22" transform="rotate(-34 284 126)"/>
+    <ellipse cx="118" cy="142" rx="31" ry="20" transform="rotate(-38 118 142)"/>
+    <ellipse cx="367" cy="245" rx="30" ry="20" transform="rotate(-36 367 245)"/>
+    <ellipse cx="75" cy="254" rx="25" ry="17" transform="rotate(-40 75 254)"/>
+    <ellipse cx="300" cy="284" rx="22" ry="15" transform="rotate(-38 300 284)"/>
+  </g>
+</g>
+</svg>

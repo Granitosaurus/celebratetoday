@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rind" cx="0.36" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFEBA8"/><stop offset="0.55" stop-color="#F9D270"/><stop offset="1" stop-color="#E09C50"/>
+</radialGradient>
+<radialGradient id="blush" cx="0.74" cy="0.68" r="0.52">
+<stop offset="0" stop-color="#EA6E6E" stop-opacity="0.95"/><stop offset="0.5" stop-color="#EE8074" stop-opacity="0.6"/><stop offset="1" stop-color="#EE8C7C" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="matte">
+<stop offset="0" stop-color="#FFF4CC" stop-opacity="0.75"/><stop offset="1" stop-color="#FFF4CC" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="open" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F9C766"/><stop offset="0.45" stop-color="#EA8470"/><stop offset="1" stop-color="#C45844"/>
+</linearGradient>
+<radialGradient id="seg" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FDF2EC"/><stop offset="1" stop-color="#EFD0C6"/>
+</radialGradient>
+<linearGradient id="leafg" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#C2EA82"/><stop offset="1" stop-color="#7CBC50"/>
+</linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#B58A5E"/><stop offset="1" stop-color="#84603E"/>
+</linearGradient>
+</defs>
+<g id="branch">
+<path d="M170 36 C210 22 270 22 344 28 Q358 30 356 43 Q354 55 340 54 C280 48 220 50 180 62 Q166 66 162 53 Q158 41 170 36Z" fill="url(#wood)"/>
+</g>
+<g id="leaves" fill="url(#leafg)">
+<path d="M190 48 C160 16 101 25 64 102 C121 116 175 93 190 48Z"/>
+<path d="M322 40 C357 12 421 26 450 104 C390 112 335 88 322 40Z"/>
+</g>
+<g id="main-stalk">
+<path d="M254 40 C266 110 248 180 256 250 C260 295 256 320 262 344" fill="none" stroke="#8C6337" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="fruit-stems" fill="none" stroke="#8C6337" stroke-width="12" stroke-linecap="round">
+<path d="M256 66 Q218 64 207 94"/>
+<path d="M255 98 Q296 92 305 122"/>
+<path d="M254 180 Q210 178 198 210"/>
+<path d="M254 206 Q300 204 312 238"/>
+<path d="M256 292 Q212 290 198 322"/>
+<path d="M258 312 Q302 312 314 344"/>
+</g>
+<g id="fruits-back" fill="url(#rind)">
+<ellipse cx="193" cy="146" rx="48" ry="57" transform="rotate(14 193 146)"/>
+<ellipse cx="319" cy="174" rx="48" ry="57" transform="rotate(-14 319 174)"/>
+<ellipse cx="335" cy="392" rx="48" ry="57" transform="rotate(-18 335 392)"/>
+</g>
+<g id="fruits-front" fill="url(#rind)">
+<ellipse cx="184" cy="262" rx="48" ry="57" transform="rotate(12 184 262)"/>
+<ellipse cx="326" cy="290" rx="48" ry="57" transform="rotate(-12 326 290)"/>
+<ellipse cx="177" cy="372" rx="48" ry="57" transform="rotate(14 177 372)"/>
+</g>
+<g id="fruit-blush" fill="url(#blush)">
+<ellipse cx="193" cy="146" rx="48" ry="57" transform="rotate(14 193 146)"/>
+<ellipse cx="319" cy="174" rx="48" ry="57" transform="rotate(-14 319 174)"/>
+<ellipse cx="335" cy="392" rx="48" ry="57" transform="rotate(-18 335 392)"/>
+<ellipse cx="184" cy="262" rx="48" ry="57" transform="rotate(12 184 262)"/>
+<ellipse cx="326" cy="290" rx="48" ry="57" transform="rotate(-12 326 290)"/>
+<ellipse cx="177" cy="372" rx="48" ry="57" transform="rotate(14 177 372)"/>
+</g>
+<g id="fruit-highlights" fill="url(#matte)">
+<ellipse cx="176" cy="124" rx="27" ry="31"/>
+<ellipse cx="301" cy="150" rx="27" ry="31"/>
+<ellipse cx="325" cy="368" rx="24" ry="27"/>
+<ellipse cx="167" cy="240" rx="27" ry="31"/>
+<ellipse cx="307" cy="267" rx="27" ry="31"/>
+<ellipse cx="160" cy="350" rx="27" ry="31"/>
+</g>
+<g id="open-fruit-rind">
+<ellipse cx="261" cy="414" rx="70" ry="79" fill="url(#open)"/>
+<ellipse cx="261" cy="414" rx="56" ry="65" fill="#CB7A68"/>
+</g>
+<g id="open-fruit-segments" fill="url(#seg)" transform="rotate(17 261 414)">
+<path d="M266 406 L266 359 Q267 353 274 355 C299 363 314 387 314 414 Q314 426 312 434 Q310 440 304 436 L270 417 Q266 414 266 406Z"/>
+<path d="M265 422 L300 442 Q306 445 302 450 C292 466 278 475 261 475 C244 475 230 466 220 450 Q216 445 222 442 L257 422 Q261 420 265 422Z"/>
+<path d="M256 406 L256 359 Q255 353 248 355 C223 363 208 387 208 414 Q208 426 210 434 Q212 440 218 436 L252 417 Q256 414 256 406Z"/>
+</g>
+<g id="segment-lines" fill="none" stroke="#E3BFB4" stroke-width="5" stroke-linecap="round" transform="rotate(17 261 414)">
+<path d="M272 408 Q282 397 295 392"/>
+<path d="M261 427 Q264 440 261 454"/>
+<path d="M250 408 Q240 397 227 392"/>
+</g>
+</svg>

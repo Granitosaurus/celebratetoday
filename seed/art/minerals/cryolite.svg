@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1F7F9"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9EAF2"/><stop offset="1" stop-color="#C3DAE6"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#99BACD"/><stop offset="1" stop-color="#7C9FB5"/></linearGradient>
+<radialGradient id="g"><stop offset="0" stop-color="#FAFDFE"/><stop offset=".55" stop-color="#F3F9FB" stop-opacity=".85"/><stop offset="1" stop-color="#EDF6F8" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<!-- Front face steps: high block x 80-245, then down twice; depth vector (+64,-44) -->
+<g id="chunk-base">
+<path d="M78 128 L130 90 L242 90 L242 150 L332 150 L332 210 L430 210 L474 380 L422 426 L58 424 L34 392 Z" fill="#99BACD" stroke="#99BACD" stroke-width="6" stroke-linejoin="round"/></g>
+<g id="side-faces" fill="url(#s)">
+<path d="M190 128 L242 90 L242 150 L190 188 Z"/>
+<path d="M280 188 L332 150 L332 210 L280 248 Z"/>
+<path d="M380 248 L430 210 L474 380 L422 426 Z"/></g>
+<g id="front-faces" fill="url(#f)">
+<path d="M78 128 L190 128 L190 188 L280 188 L280 248 L380 248 L422 426 L58 424 L34 392 Z"/></g>
+<g id="inner-glow" fill="url(#g)">
+<ellipse cx="135" cy="245" rx="80" ry="92"/>
+<ellipse cx="283" cy="345" rx="88" ry="60"/></g>
+<g id="top-faces" fill="url(#t)">
+<path d="M78 128 L130 90 L242 90 L190 128 Z"/>
+<path d="M190 188 L242 150 L332 150 L280 188 Z"/>
+<path d="M280 248 L332 210 L430 210 L380 248 Z"/></g>
+<g id="cleavage-lines" stroke="#8CA3B0" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M99 150 L130 305"/>
+<path d="M58 300 L238 255"/>
+<path d="M214 206 L251 388"/>
+<path d="M150 365 L385 306"/>
+<path d="M322 263 L349 396"/>
+</g>
+<g id="siderite-patches">
+<path fill="#B06A34" d="M50 372 Q68 345 96 360 Q130 356 136 386 Q150 410 122 422 L60 421 L37 392 Q38 378 50 372 Z"/>
+<path fill="#7D4622" d="M51 408 Q86 392 134 406 Q132 418 122 422 L60 421 Z"/>
+<path fill="#B06A34" d="M330 423 Q326 394 354 388 Q372 366 394 386 Q418 386 420 424 Z"/>
+<path fill="#7D4622" d="M420 424 L412 390 Q430 370 450 378 Q462 388 450 399 L422 424 Z"/></g>
+<g id="highlights" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" fill="none">
+<path d="M86 133 L182 133"/>
+<path d="M198 193 L272 193"/>
+<path d="M288 253 L372 253"/></g>
+</svg>

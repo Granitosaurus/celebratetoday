@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#DCF7A0"/><stop offset="1" stop-color="#8CD05C"/>
+ </linearGradient>
+ <linearGradient id="lb" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#83C25A"/><stop offset="1" stop-color="#53933F"/>
+ </linearGradient>
+ <radialGradient id="bg" cx="0.36" cy="0.32" r="0.7">
+  <stop offset="0" stop-color="#3A3449"/><stop offset="0.55" stop-color="#1E1A26"/><stop offset="1" stop-color="#15111D"/>
+ </radialGradient>
+ <!-- needle: 100 long, 23 wide, blunt tip -->
+ <path id="n" d="M0 -6 C22 -12 68 -13 88 -11 C104 -9 104 9 88 11 C68 13 22 12 0 6 Z"/>
+</defs>
+
+<g id="leaves-back" fill="url(#lb)">
+ <use href="#n" transform="translate(105 432) rotate(-98)"/>
+ <use href="#n" transform="translate(115 425) rotate(20)"/>
+ <use href="#n" transform="translate(145 405) rotate(-112)"/>
+ <use href="#n" transform="translate(175 383) rotate(38)"/>
+ <use href="#n" transform="translate(210 352) rotate(-140)"/>
+ <use href="#n" transform="translate(240 325) rotate(16)"/>
+ <use href="#n" transform="translate(280 290) rotate(-148)"/>
+ <use href="#n" transform="translate(315 248) rotate(18)"/>
+ <use href="#n" transform="translate(340 220) rotate(-120)"/>
+ <use href="#n" transform="translate(370 185) rotate(8)"/>
+ <use href="#n" transform="translate(385 160) rotate(-112)"/>
+</g>
+
+<g id="stem" fill="none" stroke-linecap="round">
+ <path d="M52 468 C60 462 66 459 70 456 C180 380 300 290 415 116" stroke="#B45A3A" stroke-width="20"/>
+ <path d="M54 464 C62 458 66 455 70 452 C180 376 298 287 413 114" stroke="#E69466" stroke-width="7"/>
+</g>
+
+<g id="berries-back" fill="url(#bg)">
+ <circle cx="186" cy="286" r="55"/>
+ <circle cx="368" cy="263" r="55"/>
+</g>
+
+<g id="leaves-middle" fill="url(#lf)">
+ <use href="#n" transform="translate(92 442) rotate(-80) scale(.92)"/>
+ <use href="#n" transform="translate(100 436) rotate(6) scale(.92)"/>
+ <use href="#n" transform="translate(132 414) rotate(-86)"/>
+ <use href="#n" transform="translate(140 408) rotate(14)"/>
+ <use href="#n" transform="translate(300 266) rotate(45)"/>
+ <use href="#n" transform="translate(364 195) rotate(-98)"/>
+ <use href="#n" transform="translate(372 182) rotate(-12)"/>
+</g>
+
+<g id="berries-front" fill="url(#bg)">
+ <circle cx="166" cy="383" r="56"/>
+ <circle cx="293" cy="346" r="56"/>
+ <circle cx="275" cy="229" r="56"/>
+</g>
+
+<g id="berry-sheens" fill="none" stroke-linecap="round">
+ <!-- soft reflected light, lower right -->
+ <g stroke="#5A5470" stroke-width="11">
+  <path d="M208 393 Q199 417 175 426"/>
+  <path d="M335 356 Q326 380 302 389"/>
+  <path d="M408 274 Q400 298 376 307"/>
+  <path d="M317 239 Q309 263 285 272"/>
+ </g>
+ <!-- edge light that parts one berry from the next -->
+ <g stroke="#A7A0C2" stroke-width="12">
+  <path d="M120 368 A48 48 0 0 1 183 338"/>
+  <path d="M247 331 A48 48 0 0 1 310 301"/>
+  <path d="M231 210 A48 48 0 0 1 313 198"/>
+ </g>
+</g>
+
+<g id="berry-highlights" fill="#E6E4F0">
+ <ellipse cx="164" cy="264" rx="17" ry="14" transform="rotate(-40 164 264)"/>
+ <ellipse cx="371" cy="239" rx="17" ry="14" transform="rotate(-40 371 239)"/>
+ <ellipse cx="145" cy="366" rx="17" ry="14" transform="rotate(-40 145 366)"/>
+ <ellipse cx="272" cy="329" rx="17" ry="14" transform="rotate(-40 272 329)"/>
+ <ellipse cx="254" cy="212" rx="17" ry="14" transform="rotate(-40 254 212)"/>
+</g>
+
+<g id="leaves-front" fill="url(#lf)">
+ <use href="#n" transform="translate(76 452) rotate(-64) scale(.88)"/>
+ <use href="#n" transform="translate(84 448) rotate(-4) scale(.86)"/>
+ <use href="#n" transform="translate(213 364) rotate(54) scale(.95)"/>
+ <use href="#n" transform="translate(335 208) rotate(-112) scale(.95)"/>
+</g>
+
+<g id="leaf-tip-tuft">
+ <g fill="url(#lb)">
+  <use href="#n" transform="translate(410 123) rotate(-132) scale(.94)"/>
+  <use href="#n" transform="translate(412 122) rotate(8) scale(.92)"/>
+  <use href="#n" transform="translate(412 118) rotate(-76)"/>
+  <use href="#n" transform="translate(414 118) rotate(-32)"/>
+ </g>
+ <g fill="url(#lf)">
+  <use href="#n" transform="translate(408 126) rotate(-103) scale(.98)"/>
+  <use href="#n" transform="translate(412 122) rotate(-54)"/>
+  <use href="#n" transform="translate(410 126) rotate(-13) scale(.92)"/>
+ </g>
+</g>
+</svg>

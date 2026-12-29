@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0D4C6"/><stop offset="1" stop-color="#B3A395"/></linearGradient>
+<linearGradient id="bl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-230"><stop offset="0" stop-color="#BE1C60"/><stop offset=".45" stop-color="#DD2A72"/><stop offset="1" stop-color="#F884B4"/></linearGradient>
+<linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-230"><stop offset="0" stop-color="#B4195C"/><stop offset=".6" stop-color="#D62870"/><stop offset="1" stop-color="#EC5C95"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FCC6DA"/><stop offset="1" stop-color="#F194B8"/></linearGradient>
+</defs>
+<g id="rock-base" transform="matrix(1 0 0 .92 0 19)">
+<path d="M22 390 L70 292 L160 254 L300 248 L420 276 L490 366 L464 456 L388 490 L122 490 L44 460 Z" fill="url(#rk)" stroke="url(#rk)" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="rock-facets" transform="matrix(1 0 0 .92 0 19)">
+<path d="M22 390 L70 292 L150 370 L122 490 L44 460 Z" fill="#D3C6B8"/>
+<path d="M150 370 L330 392 L388 490 L122 490 Z" fill="#B9AA9D"/>
+<path d="M330 392 L420 276 L490 366 L464 456 L388 490 Z" fill="#8A7A70"/>
+</g>
+<g id="pink-crust" transform="matrix(1 0 0 .92 0 19)">
+<path d="M66 300 L160 252 L300 246 L422 274 L456 318 L424 330 L404 318 L382 352 L350 338 L322 362 L286 340 L246 358 L214 336 L180 354 L146 330 L112 342 L96 316 Z" fill="url(#cr)" stroke="url(#cr)" stroke-width="10" stroke-linejoin="round"/>
+</g>
+<g id="crust-spots" transform="matrix(1 0 0 .92 0 19)" fill="#E8739F">
+<ellipse cx="110" cy="385" rx="17" ry="13"/>
+<ellipse cx="214" cy="397" rx="20" ry="14"/>
+<ellipse cx="301" cy="420" rx="14" ry="13"/>
+<ellipse cx="413" cy="370" rx="17" ry="14"/>
+</g>
+<!-- blades: length L, half width w, drawn upward from the spray base -->
+<g id="spray-left" transform="translate(150 290) scale(1.03)">
+<path transform="rotate(-72)" d="M-6 0 L-14 -100 L-11 -125 L13 -108 L6 0 Z" fill="url(#bd)"/>
+<path transform="rotate(14)" d="M-6 0 L-14 -105 L8 -130 L14 -110 L6 0 Z" fill="url(#bd)"/>
+<path transform="rotate(-55)" d="M-7 0 L-15 -133 L6 -160 L15 -138 L7 0 Z" fill="url(#bl)"/>
+<path transform="rotate(-9)" d="M-7 0 L-15 -130 L-10 -155 L15 -135 L7 0 Z" fill="url(#bl)"/>
+<path transform="rotate(-32)" d="M-7 0 L-16 -146 L3 -175 L16 -149 L7 0 Z" fill="url(#bl)"/>
+</g>
+<g id="spray-right" transform="translate(362 290) scale(1.03)">
+<path transform="rotate(72)" d="M-6 0 L-13 -100 L11 -122 L14 -101 L6 0 Z" fill="url(#bd)"/>
+<path transform="rotate(-14)" d="M-6 0 L-14 -110 L-8 -132 L14 -106 L6 0 Z" fill="url(#bd)"/>
+<path transform="rotate(55)" d="M-7 0 L-15 -138 L-6 -160 L15 -133 L7 0 Z" fill="url(#bl)"/>
+<path transform="rotate(9)" d="M-7 0 L-15 -135 L10 -156 L15 -130 L7 0 Z" fill="url(#bl)"/>
+<path transform="rotate(32)" d="M-7 0 L-16 -149 L-3 -175 L16 -146 L7 0 Z" fill="url(#bl)"/>
+</g>
+<g id="spray-center" transform="translate(256 285) scale(.8)">
+<path transform="rotate(-49)" d="M-7 0 L-16 -158 L5 -185 L16 -163 L7 0 Z" fill="url(#bd)"/>
+<path transform="rotate(49)" d="M-7 0 L-16 -163 L-5 -185 L16 -158 L7 0 Z" fill="url(#bd)"/>
+<path transform="rotate(-32)" d="M-8 0 L-18 -194 L-10 -222 L18 -197 L8 0 Z" fill="url(#bl)"/>
+<path transform="rotate(32)" d="M-8 0 L-18 -197 L10 -222 L18 -194 L8 0 Z" fill="url(#bl)"/>
+<path transform="rotate(-15)" d="M-8 0 L-19 -215 L6 -248 L19 -220 L8 0 Z" fill="url(#bl)"/>
+<path transform="rotate(15)" d="M-8 0 L-19 -220 L-6 -248 L19 -215 L8 0 Z" fill="url(#bd)"/>
+<path transform="rotate(0)" d="M-9 0 L-21 -240 L5 -274 L21 -245 L9 0 Z" fill="url(#bl)"/>
+<path d="M-24 8 Q0 -30 24 8 Q0 22 -24 8Z" fill="#BE1C60"/>
+</g>
+<g id="blade-highlights" fill="#FFB8D3">
+<path transform="translate(256 285) scale(.8)" d="M-13 -234 L1 -256 L-1 -100 L-6 -100 Z"/>
+<path transform="translate(256 285) scale(.8) rotate(-15)" d="M-12 -212 L2 -232 L-1 -110 L-5 -110 Z"/>
+<path transform="translate(256 285) scale(.8) rotate(-32)" d="M-11 -198 L-7 -205 L1 -110 L-5 -110 Z"/>
+<path transform="translate(150 290) scale(1.03) rotate(-32)" d="M-10 -140 L1 -160 L-1 -75 L-5 -75 Z"/>
+<path transform="translate(362 290) scale(1.03) rotate(9)" d="M-10 -130 L4 -144 L0 -70 L-5 -70 Z"/>
+<path transform="translate(362 290) scale(1.03) rotate(32)" d="M-10 -142 L-3 -158 L0 -75 L-5 -75 Z"/>
+</g>
+</svg>

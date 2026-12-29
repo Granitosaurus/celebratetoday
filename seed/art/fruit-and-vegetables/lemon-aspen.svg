@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EE8C"/><stop offset="1" stop-color="#8FD468"/></linearGradient>
+<radialGradient id="f" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#FFFDE8"/><stop offset=".6" stop-color="#FCF3B6"/><stop offset="1" stop-color="#E8D778"/></radialGradient>
+<radialGradient id="b" cx=".36" cy=".3" r=".78"><stop offset="0" stop-color="#FAF0AE"/><stop offset=".65" stop-color="#EDDB7C"/><stop offset="1" stop-color="#CBB44E"/></radialGradient>
+<path id="fr" d="M0-50C16-55 42-53 54-33C65-13 63 18 50 35Q41 51 25 50Q13 56 0 52Q-13 56-25 50Q-41 51-50 35C-63 18-65-13-54-33C-42-53-16-55 0-50Z"/>
+<path id="lf" d="M0 0C34-78 170-92 240 0C170 92 34 78 0 0Z"/>
+<g id="gv" fill="#D3C268">
+<path d="M-15-49C-37-31-44 10-27 49C-29 14-28-19-15-49Z" stroke="#D3C268" stroke-width="5" stroke-linejoin="round"/>
+<path d="M15-49C37-31 44 10 27 49C29 14 28-19 15-49Z" stroke="#D3C268" stroke-width="5" stroke-linejoin="round"/>
+<ellipse cx="0" cy="-45" rx="10" ry="6" fill="#A8953F"/>
+</g>
+</defs>
+<g id="twig" fill="none" stroke="#8F8150" stroke-linecap="round">
+<path d="M253 32C262 70 250 100 256 130" stroke-width="18"/>
+<path d="M256 125C259 165 253 200 256 238" stroke-width="15"/>
+</g>
+<g id="leaf-left">
+<use href="#lf" transform="translate(249 126) rotate(166)" fill="url(#lg)"/>
+<path transform="translate(249 126) rotate(166) scale(1 -1)" d="M0 0C34 78 170 92 240 0C160 22 70 16 0 0Z" fill="#7CC45A"/>
+</g>
+<g id="leaf-right">
+<use href="#lf" transform="translate(263 126) rotate(14)" fill="url(#lg)"/>
+<path transform="translate(263 126) rotate(14)" d="M0 0C34 78 170 92 240 0C160 22 70 16 0 0Z" fill="#7CC45A"/>
+</g>
+<g id="leaf-veins" fill="#FAFDDC">
+<path transform="translate(249 126) rotate(166)" d="M0-8C60-11 140-10 208-4Q216 0 208 4C140 10 60 11 0 8Z"/>
+<path transform="translate(263 126) rotate(14)" d="M0-8C60-11 140-10 208-4Q216 0 208 4C140 10 60 11 0 8Z"/>
+</g>
+<g id="stalks" fill="none" stroke="#8F8150" stroke-width="12" stroke-linecap="round">
+<path d="M256 232Q205 236 171 278"/>
+<path d="M256 232Q307 236 341 278"/>
+<path d="M256 230V300"/>
+</g>
+<g id="fruits-back">
+<use href="#fr" transform="translate(159 320)" fill="url(#b)"/>
+<use href="#fr" transform="translate(353 320)" fill="url(#b)"/>
+</g>
+<g id="fruits-front" stroke="#C4AD48" stroke-width="6">
+<use href="#fr" transform="translate(256 345)" fill="url(#f)"/>
+<use href="#fr" transform="translate(198 429)" fill="url(#f)"/>
+<use href="#fr" transform="translate(314 429)" fill="url(#f)"/>
+</g>
+<g id="fruit-grooves">
+<use href="#gv" transform="translate(256 345)"/>
+<use href="#gv" transform="translate(198 429)"/>
+<use href="#gv" transform="translate(314 429)"/>
+</g>
+<g id="fruit-highlights" fill="#FFFEF2">
+<ellipse cx="129" cy="300" rx="9" ry="15" transform="rotate(38 129 300)"/>
+<ellipse cx="373" cy="293" rx="13" ry="8" transform="rotate(20 373 293)"/>
+<ellipse cx="246" cy="328" rx="9" ry="13" transform="rotate(30 246 328)"/>
+<ellipse cx="188" cy="412" rx="9" ry="13" transform="rotate(30 188 412)"/>
+<ellipse cx="304" cy="412" rx="9" ry="13" transform="rotate(30 304 412)"/>
+</g>
+</svg>

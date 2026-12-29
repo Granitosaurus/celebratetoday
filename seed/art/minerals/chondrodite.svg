@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F5EE"/><stop offset="1" stop-color="#DED8CD"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3CCC0"/><stop offset="1" stop-color="#BBB3A7"/></linearGradient>
+<linearGradient id="lite" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFBF7"/><stop offset="1" stop-color="#EFEADF"/></linearGradient>
+<linearGradient id="gy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD45E"/><stop offset=".55" stop-color="#F2AC2E"/><stop offset="1" stop-color="#CF8417"/></linearGradient>
+<linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFA447"/><stop offset=".55" stop-color="#EE7720"/><stop offset="1" stop-color="#BF4F12"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4702F"/><stop offset=".55" stop-color="#BC461A"/><stop offset="1" stop-color="#8F3414"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="marble-base">
+<path fill="url(#rock)" stroke="#C9C1B4" stroke-width="7" stroke-linejoin="round" d="M25 328 L42 270 L70 250 L76 212 L132 172 L172 178 L214 148 L304 160 L338 188 L378 176 L442 210 L454 260 L488 308 L470 352 L470 394 L402 434 L330 422 L282 432 L202 422 L134 434 L50 402 L44 362 Z"/>
+</g>
+<g id="marble-shadow-planes" fill="url(#shade)">
+<path d="M442 210 L454 260 L488 308 L470 352 L470 394 L402 434 L392 370 L426 318 L416 262 Z"/>
+<path d="M25 328 L90 372 L160 364 L238 402 L322 388 L392 370 L402 434 L330 422 L282 432 L202 422 L134 434 L50 402 L44 362 Z"/>
+</g>
+<g id="marble-light-planes" fill="url(#lite)">
+<path d="M76 212 L132 172 L172 178 L214 148 L196 224 L120 250 L42 270 L70 250 Z"/>
+<path d="M338 188 L378 176 L442 210 L416 262 L362 232 Z"/>
+</g>
+<g id="small-grains" stroke="#B3AA9D" stroke-width="6" stroke-linejoin="round">
+<path fill="url(#gy)" d="M102 222 L120 202 Q138 196 150 209 L160 228 Q154 249 134 250 L110 246 Q98 236 102 222Z"/>
+<path fill="url(#gr)" d="M44 316 L62 298 L88 300 Q104 310 98 328 L86 348 Q66 354 52 344 Q40 332 44 316Z"/>
+<path fill="url(#go)" d="M192 368 L210 350 Q230 352 250 362 L244 386 L218 398 Q196 394 188 384Z"/>
+<path fill="url(#gy)" d="M420 312 L438 294 L462 302 Q470 320 462 334 L440 350 Q422 344 416 332Z"/>
+<path fill="url(#gr)" d="M348 214 L368 196 L392 200 Q406 214 400 232 L382 248 Q360 246 350 234Z"/>
+<path fill="url(#go)" d="M320 382 L342 366 Q364 366 384 378 Q386 394 374 408 L346 418 L324 402Z"/>
+</g>
+<g id="medium-grains" stroke="#B3AA9D" stroke-width="6" stroke-linejoin="round">
+<path fill="url(#go)" d="M108 290 L130 266 Q152 258 172 270 L196 284 Q198 308 186 328 L160 346 Q136 350 122 336 L104 316Z"/>
+<path fill="url(#gr)" d="M230 268 Q242 250 264 254 L298 250 L316 276 Q308 296 312 312 L288 334 L254 328 Q232 322 234 300Z"/>
+<path fill="url(#gy)" d="M328 278 L352 260 L378 266 Q404 278 404 300 L386 334 Q362 344 346 334 L322 320 Q316 298 328 278Z"/>
+<path fill="url(#go)" d="M84 382 L100 362 L134 358 Q158 368 170 388 L154 414 Q130 424 108 416 L88 404Z"/>
+</g>
+<g id="grain-highlights" fill="#FFE9BD" stroke="#FFE9BD" stroke-width="5" stroke-linejoin="round">
+<path d="M126 290 L142 275 L160 275 L134 300Z"/>
+<path d="M246 272 L262 265 L280 266 L250 288Z"/>
+<path d="M338 284 L354 272 L370 275 L342 298Z"/>
+<path d="M100 383 L112 372 L130 371 L104 394Z"/>
+<path d="M114 222 L124 212 L136 211 L117 232Z"/>
+<path d="M202 370 L212 362 L226 363 L206 378Z"/>
+<path d="M360 215 L370 207 L382 207 L362 227Z"/>
+</g>
+<g id="large-crystal-body">
+<path fill="#E87A24" stroke="#A8461A" stroke-width="7" stroke-linejoin="round" d="M176 122 L212 82 L294 76 L334 118 L328 204 L288 236 L206 232 L172 188 Z"/>
+</g>
+<g id="large-crystal-facets" stroke-linejoin="round" stroke-width="2">
+<path fill="#FFC052" stroke="#FFC052" d="M176 122 L212 82 L294 76 L276 120 L210 134 Z"/>
+<path fill="#FB9C35" stroke="#FB9C35" d="M176 122 L210 134 L206 196 L172 188 Z"/>
+<path fill="#E87722" stroke="#E87722" d="M210 134 L276 120 L288 192 L206 196 Z"/>
+<path fill="#B94C1A" stroke="#B94C1A" d="M276 120 L294 76 L334 118 L328 204 L288 192 Z"/>
+<path fill="#CE5E1C" stroke="#CE5E1C" d="M172 188 L206 196 L206 232 Z"/>
+<path fill="#A33F17" stroke="#A33F17" d="M206 196 L288 192 L328 204 L288 236 L206 232 Z"/>
+</g>
+<g id="large-crystal-highlight" fill="#FFE9BD" stroke="#FFE9BD" stroke-width="6" stroke-linejoin="round">
+<path d="M208 108 L223 92 L260 89 L228 114 Z"/>
+<path d="M222 145 L243 141 L224 172 Z"/>
+</g>
+</svg>

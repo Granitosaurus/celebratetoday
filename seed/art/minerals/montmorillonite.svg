@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" gradientUnits="userSpaceOnUse" x1="80" y1="70" x2="330" y2="450">
+    <stop offset="0" stop-color="#FAE9E0"/><stop offset="0.5" stop-color="#EFCBBC"/><stop offset="1" stop-color="#D9A695"/>
+  </linearGradient>
+  <linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="420" y2="0">
+    <stop offset="0" stop-color="#C58F7E" stop-opacity="0"/><stop offset="1" stop-color="#C58F7E"/>
+  </linearGradient>
+  <linearGradient id="gap" gradientUnits="userSpaceOnUse" x1="256" y1="0" x2="420" y2="0">
+    <stop offset="0" stop-color="#BC8C7C"/><stop offset="1" stop-color="#9A6E62"/>
+  </linearGradient>
+  <radialGradient id="water" cx="0.38" cy="0.55" r="0.7">
+    <stop offset="0" stop-color="#C4ECFF"/><stop offset="0.5" stop-color="#62C2F2"/><stop offset="1" stop-color="#369FDC"/>
+  </radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="clay-body">
+  <path fill="url(#body)" d="M256 74
+  C320 70 390 68 458 74 C498 78 498 126 460 128 C390 138 320 156 256 165
+  C320 172 394 176 466 177 C504 179 504 229 468 230 C394 236 320 248 256 256
+  C320 264 394 278 468 282 C504 284 504 333 466 335 C394 336 320 340 256 347
+  C320 356 390 376 458 384 C498 388 496 436 458 438 C380 446 200 446 112 436
+  C50 428 22 374 22 300 C22 176 118 78 256 74 Z"/>
+</g>
+<g id="gap-shadows" fill="url(#gap)">
+  <path d="M256 165 C310 157 370 144 420 136 Q410 156 428 176 C370 175 310 171 256 165 Z"/>
+  <path d="M256 256 C310 249 370 240 426 234 Q416 255 434 279 C370 274 310 263 256 256 Z"/>
+  <path d="M256 347 C310 341 370 338 420 337 Q410 357 428 380 C370 371 310 355 256 347 Z"/>
+</g>
+<g id="sheet-bottom" fill="url(#shade)">
+  <path d="M230 420 C310 424 400 420 486 410 C490 426 478 437 458 438 C390 445 300 445 230 443 Z"/>
+</g>
+<g id="sheet-lower-middle" fill="url(#shade)">
+  <path d="M240 330 C320 318 420 310 495 308 C498 324 486 334 466 335 C394 336 320 340 256 347 Z"/>
+</g>
+<g id="sheet-upper-middle" fill="url(#shade)">
+  <path d="M240 238 C320 222 420 206 495 204 C498 219 486 229 468 230 C394 236 320 248 256 256 Z"/>
+</g>
+<g id="sheet-top" fill="url(#shade)">
+  <path d="M240 147 C320 128 420 104 488 103 C490 118 478 127 460 128 C390 138 320 156 256 165 Z"/>
+</g>
+<g id="water-drops" fill="url(#water)">
+  <path d="M443 116 C451 135 474 145 474 162 C474 179 461 191 443 191 C425 191 412 179 412 162 C412 145 435 135 443 116 Z"/>
+  <path d="M449 219 C457 238 481 250 481 268 C481 286 468 299 449 299 C430 299 417 286 417 268 C417 250 441 238 449 219 Z"/>
+  <path d="M443 324 C451 342 474 353 474 370 C474 387 461 399 443 399 C425 399 412 387 412 370 C412 353 435 342 443 324 Z"/>
+</g>
+<g id="water-highlights" fill="#FFFFFF" opacity="0.85">
+  <ellipse cx="431" cy="160" rx="7" ry="11" transform="rotate(30 431 160)"/>
+  <ellipse cx="436" cy="265" rx="7" ry="11" transform="rotate(30 436 265)"/>
+  <ellipse cx="431" cy="367" rx="7" ry="11" transform="rotate(30 431 367)"/>
+</g>
+<g id="clay-highlights" fill="#FDF1EA" opacity="0.6">
+  <ellipse cx="136" cy="182" rx="66" ry="38" transform="rotate(-38 136 182)"/>
+  <path d="M270 84 C330 77 420 76 460 84 C478 96 464 108 440 106 C390 104 330 110 280 118 C250 116 248 90 270 84 Z"/>
+  <path d="M304 185 C350 187 420 185 466 187 C482 195 472 207 450 207 C410 205 350 207 312 208 C290 205 288 189 304 185 Z"/>
+</g>
+</svg>

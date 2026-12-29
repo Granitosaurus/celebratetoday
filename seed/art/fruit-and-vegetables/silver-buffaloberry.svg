@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#E2F0E7"/><stop offset=".55" stop-color="#BDD6C9"/><stop offset="1" stop-color="#95B2A4"/></linearGradient>
+<radialGradient id="bf" cx=".36" cy=".32" r=".72"><stop offset="0" stop-color="#FF8A6A"/><stop offset=".5" stop-color="#F53A2A"/><stop offset="1" stop-color="#C11C18"/></radialGradient>
+<radialGradient id="bb" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#E02C20"/><stop offset="1" stop-color="#A31515"/></radialGradient>
+<path id="leaf" d="M0 0C14 -5 30 -23 66 -23L128 -22C148 -21 158 -12 158 0C158 12 148 21 128 22L66 23C30 23 14 5 0 0Z"/>
+<path id="rib" d="M2 0Q70 -4 132 0" fill="none" stroke="#7F968A" stroke-width="8" stroke-linecap="round"/>
+</defs>
+<g id="twig" fill="none" stroke="#8C8078" stroke-linecap="round">
+<path d="M42 470Q130 388 215 297T404 108" stroke-width="15"/>
+<path d="M42 470L120 392" stroke-width="18"/>
+<path d="M166 348L203 373" stroke-width="14"/>
+<path d="M266 244L239 214" stroke-width="14"/>
+</g>
+<g id="thorns" fill="#8C8078">
+<path d="M199 379L207 367L238 397Z"/>
+<path d="M245 209L233 219L215 185Z"/>
+</g>
+<g id="leaves-back" fill="url(#lf)">
+<use href="#leaf" transform="translate(120 392) rotate(-112)"/>
+<use href="#leaf" transform="translate(215 297) rotate(-115)"/>
+<use href="#leaf" transform="translate(316 196) rotate(-113)"/>
+<use href="#leaf" transform="translate(400 112) rotate(-90) scale(.62 .7)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(120 392) rotate(20)"/>
+<use href="#leaf" transform="translate(215 297) rotate(23)"/>
+<use href="#leaf" transform="translate(316 196) rotate(22)"/>
+<use href="#leaf" transform="translate(400 112) rotate(0) scale(.62 .7)"/>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(120 392) rotate(-112)"/>
+<use href="#rib" transform="translate(215 297) rotate(-115)"/>
+<use href="#rib" transform="translate(316 196) rotate(-113)"/>
+<use href="#rib" transform="translate(400 112) rotate(-90) scale(.62 .7)"/>
+<use href="#rib" transform="translate(120 392) rotate(20)"/>
+<use href="#rib" transform="translate(215 297) rotate(23)"/>
+<use href="#rib" transform="translate(316 196) rotate(22)"/>
+<use href="#rib" transform="translate(400 112) rotate(0) scale(.62 .7)"/>
+</g>
+<g id="berry-stalks" fill="none" stroke="#8C8078" stroke-width="10" stroke-linecap="round">
+<path d="M120 392L90 372M120 392L135 359M120 392L99 420M120 392L153 407"/>
+<path d="M316 196L284 176M316 196L326 158M316 196L358 188M316 196L300 228M316 196L346 230"/>
+</g>
+<g id="berries-back" fill="url(#bb)">
+<circle cx="86" cy="370" r="25"/><circle cx="135" cy="353" r="25"/>
+<circle cx="279" cy="175" r="25"/><circle cx="326" cy="149" r="25"/><circle cx="365" cy="185" r="25"/>
+</g>
+<g id="berries-front" fill="url(#bf)">
+<circle cx="92" cy="421" r="27"/><circle cx="159" cy="402" r="27"/><circle cx="119" cy="388" r="28"/>
+<circle cx="291" cy="230" r="27"/><circle cx="352" cy="235" r="27"/><circle cx="321" cy="193" r="29"/>
+</g>
+<g id="berry-speckles" fill="#F7B9A0">
+<circle cx="125" cy="398" r="4"/><circle cx="135" cy="386" r="3.5"/><circle cx="115" cy="406" r="3.5"/>
+<circle cx="327" cy="204" r="4"/><circle cx="338" cy="191" r="3.5"/><circle cx="316" cy="211" r="3.5"/>
+<circle cx="96" cy="434" r="3.5"/><circle cx="106" cy="424" r="3.5"/>
+<circle cx="164" cy="414" r="3.5"/><circle cx="173" cy="403" r="3.5"/>
+<circle cx="295" cy="243" r="3.5"/><circle cx="305" cy="233" r="3.5"/>
+<circle cx="357" cy="247" r="3.5"/><circle cx="366" cy="236" r="3.5"/>
+</g>
+<g id="berry-highlights" fill="#F7B9A0">
+<circle cx="109" cy="377" r="9"/><circle cx="83" cy="411" r="8.5"/><circle cx="150" cy="392" r="8.5"/>
+<circle cx="311" cy="182" r="9"/><circle cx="282" cy="220" r="8.5"/><circle cx="343" cy="225" r="8.5"/>
+<circle cx="78" cy="361" r="6"/><circle cx="128" cy="343" r="6"/><circle cx="272" cy="166" r="6"/><circle cx="320" cy="139" r="6"/><circle cx="361" cy="174" r="6"/>
+</g>
+</svg>

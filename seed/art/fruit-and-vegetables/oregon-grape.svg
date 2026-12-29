@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FCE72"/><stop offset="1" stop-color="#58A85A"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ABE087"/><stop offset="1" stop-color="#66B766"/></linearGradient>
+<radialGradient id="bf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8AA8E6"/><stop offset=".55" stop-color="#5A76BC"/><stop offset="1" stop-color="#3F5488"/></radialGradient>
+<radialGradient id="bb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6A84C2"/><stop offset="1" stop-color="#35477C"/></radialGradient>
+<radialGradient id="dust"><stop offset="0" stop-color="#D5E0F5"/><stop offset=".65" stop-color="#C3D2EE" stop-opacity=".9"/><stop offset="1" stop-color="#C3D2EE" stop-opacity="0"/></radialGradient>
+<path id="leaf" d="M0,0 Q4,-18 22,-30 Q34,-38 40,-60 Q45,-43 55,-43 Q68,-49 76,-69 Q79,-50 89,-49 Q103,-52 116,-69 Q114,-51 123,-47 Q138,-46 154,-60 Q149,-42 155,-37 Q167,-35 185,-43 Q177,-28 181,-21 Q193,-10 214,0 Q193,10 181,21 Q177,28 185,43 Q167,35 155,37 Q149,42 154,60 Q138,46 123,47 Q114,51 116,69 Q103,52 89,49 Q79,50 76,69 Q68,49 55,43 Q45,43 40,60 Q34,38 22,30 Q4,18 0,0Z"/>
+<path id="rib" d="M2,-8 Q90,-10 180,0 Q90,9 2,8Z" fill="#E4F6C8"/>
+<ellipse id="b" rx="27" ry="31"/>
+<ellipse id="bl" cx="-6" cy="-9" rx="21" ry="20" fill="url(#dust)"/>
+</defs>
+<g id="stem"><path d="M46,306 Q52,252 84,214" fill="none" stroke="#9C5542" stroke-width="24" stroke-linecap="round"/></g>
+<g id="leaf-stalk"><path d="M80,220 Q172,166 284,187" fill="none" stroke="#AC604A" stroke-width="17" stroke-linecap="round"/></g>
+<g id="leaflets-back" fill="url(#lb)">
+<use href="#leaf" transform="translate(134,192) rotate(-112) scale(.9)"/>
+<use href="#leaf" transform="translate(260,183) rotate(-64) scale(.9)"/>
+</g>
+<g id="leaflets-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(132,194) rotate(113) scale(.9)"/>
+<use href="#leaf" transform="translate(268,190) rotate(41) scale(.92)"/>
+<use href="#leaf" transform="translate(276,186) rotate(-10) scale(.9)"/>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(134,192) rotate(-112) scale(.9)"/>
+<use href="#rib" transform="translate(260,183) rotate(-64) scale(.9)"/>
+<use href="#rib" transform="translate(132,194) rotate(113) scale(.9)"/>
+<use href="#rib" transform="translate(268,190) rotate(41) scale(.92)"/>
+<use href="#rib" transform="translate(276,186) rotate(-10) scale(.9)"/>
+</g>
+<g id="berry-stalks" transform="translate(250,176) scale(1.07) translate(-266,-189)" fill="none" stroke="#B5644C" stroke-linecap="round">
+<path d="M226,192 Q256,220 254,290 Q252,370 262,440" stroke-width="17"/>
+<path d="M248,212 L222,220 M254,236 L304,234 M252,250 L184,264 M255,278 L346,290 M253,320 L170,334 M253,340 L226,354 M253,350 L338,366 M253,382 L192,410 M256,402 L300,428" stroke-width="12"/>
+</g>
+<g id="berries-back" transform="translate(250,176) scale(1.07) translate(-266,-189)" fill="url(#bb)">
+<use href="#b" x="215" y="222"/><use href="#b" x="305" y="232"/><use href="#b" x="345" y="293"/><use href="#b" x="168" y="336"/><use href="#b" x="304" y="432"/>
+</g>
+<g id="berries-front" transform="translate(250,176) scale(1.07) translate(-266,-189)" fill="url(#bf)">
+<use href="#b" x="180" y="267"/><use href="#b" x="261" y="275"/><use href="#b" x="300" y="342"/><use href="#b" x="223" y="357"/><use href="#b" x="345" y="375"/><use href="#b" x="190" y="420"/><use href="#b" x="260" y="452"/>
+</g>
+<g id="berry-bloom" transform="translate(250,176) scale(1.07) translate(-266,-189)">
+<use href="#bl" x="215" y="222"/><use href="#bl" x="305" y="232"/><use href="#bl" x="345" y="293"/><use href="#bl" x="168" y="336"/><use href="#bl" x="304" y="432"/>
+<use href="#bl" x="180" y="267"/><use href="#bl" x="261" y="275"/><use href="#bl" x="300" y="342"/><use href="#bl" x="223" y="357"/><use href="#bl" x="345" y="375"/><use href="#bl" x="190" y="420"/><use href="#bl" x="260" y="452"/>
+</g>
+</svg>

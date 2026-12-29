@@ -66,7 +66,7 @@
     {% set n = events | length %}{% set shown = story_shown if story_shown < n else 0 %}
     {{ browse_cycle(events, shown, 0, n, events_url(base, page=page, story=(shown - 1) % n) if n, events_url(base, page=page, story=(shown + 1) % n) if n, liked, clipped, user, show_date=(view == 'all')) }}
 
-    <div class="grid xl:grid-cols-2 gap-3">
+    <div class="grid xl:grid-cols-2 gap-3" data-pick-list>
       {% for e in events %}{{ event_card(e, e.id in liked, clipped, user, show_date=(view == 'all'), selectable=(user and my_calendars)) }}{% else %}
       <div class="panel p-6 xl:col-span-2">{{ t('No events match on {day}.', day=day_label) if view == 'day' else t('No events match.') }}
         {% if user %}<a class="link" href="/events/new{{ ('?date=' ~ day_key) if day_key }}">{{ t('Add one.') }}</a>{% endif %}</div>{% endfor %}
@@ -79,6 +79,7 @@
       {% for k, v in base.items() if k != 'sort' and v %}<input type="hidden" name="{{ k }}" value="{{ v }}" />{% endfor %}
       <label class="label cursor-pointer gap-2 text-sm"><input type="checkbox" class="checkbox checkbox-sm" data-select-all /> {{ t('Select all on this page') }}</label>
       <span class="text-sm text-base-content/70" data-selected-count>{{ t('0 selected') }}</span>
+      <span class="text-sm text-base-content/70" data-select-hint hidden>{{ t('Click an event to select it.') }} <span class="pick-drag">{{ t('Drag to select several.') }}</span></span>
       <span class="flex-1"></span>
       <select name="calendar_id" class="select select-sm w-48" aria-label="{{ t('Add to calendar') }}">
         {% for c in my_calendars %}<option value="{{ c.id }}">{{ c.emoji }} {{ c.title }}</option>{% endfor %}

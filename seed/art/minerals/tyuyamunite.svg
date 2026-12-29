@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0E1C6"/><stop offset="1" stop-color="#DEC9AA"/></linearGradient>
+<linearGradient id="mf" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#D6C0A0"/><stop offset="1" stop-color="#C2AB8C"/></linearGradient>
+<linearGradient id="rf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A8947B"/><stop offset="1" stop-color="#8F7D68"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFEA45"/><stop offset="0.55" stop-color="#FFDC10"/><stop offset="1" stop-color="#E9C200"/></linearGradient>
+<linearGradient id="pl" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FFF68A"/><stop offset="1" stop-color="#FFE326"/></linearGradient>
+<!-- one tabular plate: flat angular face and a narrow edge -->
+<g id="plate">
+<path d="M-14,-63 L-2,-69 L38,-57 L34,-9 L23,0 L26,-52 Z" fill="#8C7000" stroke="#8C7000" stroke-width="4"/>
+<path d="M-28,-8 L-29,-50 L-14,-63 L26,-52 L23,0 Z" fill="url(#pl)" stroke="#D9B200" stroke-width="3"/>
+</g>
+</defs>
+
+<g id="ground-shadow"></g>
+
+<g id="rock-base">
+<path d="M21,312 L48,232 L104,170 L190,138 L258,146 L326,136 L408,166 L456,228 L491,322 L464,378 L432,424 L80,424 L44,378 Z" fill="#C2AB8C" stroke="#A8947B" stroke-width="6" stroke-linejoin="round"/>
+</g>
+
+<g id="rock-faces">
+<path d="M21,312 L48,232 L104,170 L150,240 L172,330 L142,424 L80,424 L44,378 Z" fill="url(#lf)"/>
+<path d="M104,170 L190,138 L258,146 L326,136 L370,230 L352,332 L374,424 L142,424 L172,330 L150,240 Z" fill="url(#mf)"/>
+<path d="M326,136 L408,166 L456,228 L491,322 L464,378 L432,424 L374,424 L352,332 L370,230 Z" fill="url(#rf)"/>
+<path d="M44,378 L142,398 L142,424 L80,424 Z" fill="#CDB797"/>
+<path d="M142,398 L260,384 L374,424 L142,424 Z" fill="#B39D81"/>
+</g>
+
+<g id="rock-cracks" fill="#66574A">
+<path d="M172,328 L198,362 L190,392 L200,424 L184,424 L177,391 L185,365 Z"/>
+<path d="M491,322 L440,338 L416,370 L409,366 L433,328 Z" fill="#4C4137"/>
+</g>
+
+<g id="yellow-specks" fill="#FFE01A" stroke="#FFE01A" stroke-width="5" stroke-linejoin="round">
+<path d="M86,342 L101,334 L110,346 L99,358 L87,354 Z"/>
+<path d="M236,344 L249,338 L257,349 L246,357 Z"/>
+<path d="M305,371 L321,364 L332,377 L319,388 L307,384 Z"/>
+<path d="M135,378 L145,373 L151,383 L141,389 Z"/>
+<path d="M404,325 L418,319 L427,331 L414,340 Z"/>
+</g>
+
+<g id="crust">
+<path d="M44,240 L104,168 L190,135 L258,144 L326,133 L410,164 L458,230 L472,274 L440,268 L424,297 L394,284 L364,294 L346,322 L320,314 L307,284 L272,292 L246,315 L220,306 L208,280 L175,287 L151,312 L128,301 L122,272 L92,281 L74,260 L46,268 Z" fill="url(#cr)" stroke="url(#cr)" stroke-width="7" stroke-linejoin="round"/>
+</g>
+
+<g id="crust-shadow">
+<path d="M326,135 L410,164 L458,230 L472,274 L440,268 L424,297 L394,284 L364,294 L346,322 L356,268 L376,212 Z" fill="#D1B000"/>
+<path d="M46,268 L74,260 L92,281 L122,272 L128,301 L151,312 L175,287 L208,280 L220,306 L246,315 L272,292 L307,284 L320,314 L346,322 L346,307 L325,300 L309,270 L270,278 L245,299 L229,293 L214,265 L172,273 L149,296 L139,291 L132,256 L94,267 L77,246 L47,252 Z" fill="#D1B000"/>
+<!-- seats under the clusters -->
+<path d="M62,248 Q128,232 208,260 Q180,280 128,272 Q84,272 62,248 Z" fill="#B89600"/>
+<path d="M180,190 Q250,168 334,190 Q310,218 256,215 Q206,218 180,190 Z" fill="#B89600"/>
+<path d="M316,266 Q382,246 458,262 Q432,288 388,286 Q344,288 316,266 Z" fill="#A88900"/>
+</g>
+
+<g id="crystal-cluster-left">
+<use href="#plate" transform="translate(91,249) rotate(-27) scale(0.9,0.95)"/>
+<use href="#plate" transform="translate(131,258) rotate(-5) scale(0.9,1.12)"/>
+<use href="#plate" transform="translate(174,265) rotate(22) scale(0.86,0.9)"/>
+</g>
+
+<g id="crystal-cluster-right">
+<use href="#plate" transform="translate(347,268) rotate(-24) scale(0.9,0.95)"/>
+<use href="#plate" transform="translate(388,275) rotate(-1) scale(0.9,1.12)"/>
+<use href="#plate" transform="translate(429,267) rotate(23) scale(0.8,0.9)"/>
+</g>
+
+<g id="crystal-cluster-center">
+<use href="#plate" transform="translate(209,190) rotate(-31) scale(0.92,1.08)"/>
+<use href="#plate" transform="translate(250,188) rotate(-7) scale(0.95,1.4)"/>
+<use href="#plate" transform="translate(300,194) rotate(22) scale(0.92,1.14)"/>
+<use href="#plate" transform="translate(258,210) rotate(5) scale(0.86,0.8)"/>
+</g>
+
+<g id="crystal-highlights" fill="#FFFCD0">
+<path d="M113,214 L116,204 L128,194 L133,201 L123,209 L121,222 Z"/>
+<path d="M229,145 L230,131 L245,115 L251,123 L238,138 L237,156 Z"/>
+<path d="M370,231 L372,221 L384,211 L389,218 L379,226 L377,239 Z"/>
+</g>
+</svg>

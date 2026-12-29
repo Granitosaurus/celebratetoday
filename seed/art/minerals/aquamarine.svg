@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#CBF5F9"/><stop offset="1" stop-color="#B2ECF3"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#A2EAF3"/><stop offset="1" stop-color="#8CE0ED"/></linearGradient>
+<linearGradient id="sha" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#5CC2DA"/><stop offset="1" stop-color="#44A8C6"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4FEFE"/><stop offset="1" stop-color="#CBF2F5"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#F3EFE6"/><stop offset="1" stop-color="#CFC6B7"/></linearGradient>
+<linearGradient id="rockb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9C0B1"/><stop offset="1" stop-color="#998F82"/></linearGradient>
+</defs>
+<g id="rock-base-back">
+<path fill="url(#rockb)" d="M108 420Q108 385 130 378Q138 355 166 364L200 376L290 374Q312 350 338 366Q356 356 372 374Q396 386 394 420L390 450L120 450Z"/>
+</g>
+<g id="small-crystal-sides" transform="rotate(7 320 390)">
+<path fill="url(#lit)" d="M278 215L299 229V420H278Z"/>
+<path fill="url(#mid)" d="M299 229H341V420H299Z"/>
+<path fill="url(#sha)" d="M341 229L362 215V420H341Z"/>
+</g>
+<g id="small-crystal-top" transform="rotate(7 320 390)">
+<path fill="url(#top)" stroke="#3796AF" stroke-width="7" stroke-linejoin="round" d="M278 215L299 201H341L362 215L341 229H299Z"/>
+</g>
+<g id="main-crystal-shaded-face"><path fill="url(#sha)" d="M248 66L280 45V430H248Z"/></g>
+<g id="main-crystal-middle-face"><path fill="url(#mid)" d="M187 66H249V430H187Z"/></g>
+<g id="main-crystal-lit-face"><path fill="url(#lit)" d="M156 45L188 66V430H156Z"/></g>
+<g id="main-crystal-top">
+<path fill="url(#top)" stroke="#3796AF" stroke-width="8" stroke-linejoin="round" d="M156 45L187 24H249L280 45L249 66H187Z"/>
+</g>
+<g id="lengthwise-lines" stroke="#62BBD0" stroke-linecap="round" fill="none">
+<path stroke-width="12" d="M187 70V400"/>
+<path stroke="#3F9DB6" stroke-width="12" d="M248 70V400"/>
+<path stroke-width="12" d="M226 130V320"/>
+</g>
+<g id="highlights" stroke="#FFFFFF" stroke-linecap="round" fill="none">
+<path stroke-width="12" opacity=".9" d="M170 84V245"/>
+<path stroke-width="12" opacity=".9" d="M170 275V300"/>
+<path stroke-width="8" opacity=".7" d="M186 43L200 34H228"/>
+</g>
+<g id="rock-base-front" transform="translate(0 -2)">
+<path fill="url(#rock)" d="M112 450Q104 418 128 406Q130 376 162 378Q184 362 206 384Q228 394 248 382Q270 366 290 382Q310 372 328 382Q358 366 370 396Q398 408 390 444Q398 478 362 484Q340 498 304 488Q270 500 232 490Q196 500 170 486Q130 492 120 474Q108 466 112 450Z"/>
+<path fill="#C4BBAD" d="M248 438Q290 414 330 428Q368 418 390 444Q398 478 362 484Q340 498 304 488Q270 500 232 490Q262 470 248 438Z"/>
+<path fill="#B3A999" d="M112 450Q140 440 160 456Q178 470 170 486Q130 492 120 474Q108 466 112 450Z"/>
+<path fill="#FCFAF5" d="M138 408Q148 386 172 390Q192 388 200 402Q176 400 164 412Q150 416 138 408Z"/>
+</g>
+</svg>

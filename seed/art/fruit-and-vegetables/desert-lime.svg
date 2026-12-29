@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="fr" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#EEF98C"/><stop offset=".55" stop-color="#D3E654"/><stop offset="1" stop-color="#AAC438"/></radialGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9DC50"/><stop offset="1" stop-color="#98B030"/></linearGradient>
+<linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE044"/><stop offset="1" stop-color="#E2F170"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4E0BA"/><stop offset="1" stop-color="#94B892"/></linearGradient>
+<linearGradient id="lf2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AFCFA8"/><stop offset="1" stop-color="#7FA481"/></linearGradient>
+<path id="leaf" d="M0,-5 C35,-17 70,-22 115,-21 L175,-20 C208,-19 208,19 175,20 L115,21 C70,22 35,17 0,5 Z"/>
+<path id="rib" d="M8,0 C60,3 120,3 168,0 C120,11 60,12 8,0 Z" fill="#6C8E6D"/>
+<path id="thorn" d="M0,-14 L128,0 L0,14 Z"/>
+<path id="wedge" d="M0,-11 L-28.6,-51.6 Q-30,-59 -22,-60 A64,64 0 0 1 22,-60 Q30,-59 28.6,-51.6 Z" fill="url(#fl)"/>
+</defs>
+<g id="twig">
+<path d="M24,246 Q250,200 486,150" fill="none" stroke="#AD9970" stroke-width="20" stroke-linecap="round"/>
+<path d="M119,229 Q122,240 118,250 M397,170 Q402,195 398,220" fill="none" stroke="#AD9970" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g id="thorns" fill="#AD9970">
+<use href="#thorn" transform="translate(78 234) rotate(-111)"/>
+<use href="#thorn" transform="translate(272 195) rotate(-80)"/>
+<use href="#thorn" transform="translate(426 163) rotate(-60)"/>
+</g>
+<g id="leaves-back">
+<g transform="translate(192 211) rotate(-146)"><use href="#leaf" fill="url(#lf)"/><use href="#rib"/></g>
+<g transform="translate(240 202) rotate(-117)"><use href="#leaf" fill="url(#lf2)"/><use href="#rib"/></g>
+<g transform="translate(316 187) rotate(-48)"><use href="#leaf" fill="url(#lf)"/><use href="#rib"/></g>
+</g>
+<g id="fruit-left"><ellipse cx="118" cy="311" rx="67" ry="70" fill="url(#fr)"/></g>
+<g id="fruit-right"><ellipse cx="398" cy="281" rx="67" ry="70" fill="url(#fr)"/></g>
+<g id="fruit-dimples" fill="#6F8A1E">
+<circle cx="86" cy="311" r="8"/><circle cx="117" cy="326" r="8"/><circle cx="93" cy="348" r="8"/><circle cx="133" cy="357" r="8"/><circle cx="127" cy="294" r="8"/><circle cx="153" cy="319" r="8"/>
+<circle cx="385" cy="290" r="8"/><circle cx="421" cy="266" r="8"/><circle cx="442" cy="298" r="8"/><circle cx="411" cy="311" r="8"/><circle cx="432" cy="333" r="8"/><circle cx="391" cy="332" r="8"/>
+</g>
+<g id="leaves-front">
+<g transform="translate(247 200) rotate(66)"><use href="#leaf" fill="url(#lf)"/><use href="#rib"/></g>
+</g>
+<g id="half-rind">
+<ellipse cx="265" cy="408" rx="90" ry="88" fill="#819C28"/>
+<circle cx="258" cy="404" r="87" fill="url(#rd)"/>
+<circle cx="258" cy="404" r="73" fill="#F6F7DC"/>
+</g>
+<g id="half-segments" transform="translate(258 404)">
+<use href="#wedge"/><use href="#wedge" transform="rotate(72)"/><use href="#wedge" transform="rotate(144)"/><use href="#wedge" transform="rotate(216)"/><use href="#wedge" transform="rotate(288)"/>
+</g>
+<g id="highlights" fill="#FBFDD6" opacity=".85">
+<ellipse cx="90" cy="276" rx="22" ry="13" transform="rotate(-38 90 276)"/>
+<ellipse cx="370" cy="246" rx="22" ry="13" transform="rotate(-38 370 246)"/>
+</g>
+</svg>

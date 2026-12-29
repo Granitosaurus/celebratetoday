@@ -46,7 +46,7 @@
       <p class="motto">{{ t('Something worth celebrating, every day of the year') }}</p>
     </div>
     <div class="dateline">
-      {# On phones the date, language and account fold behind a menu button: a checkbox and its
+      {# On phones Admin, the language and the account fold behind a menu button: a checkbox and its
          label, so it works without JavaScript. Both are hidden on wider screens. #}
       <input type="checkbox" id="dateline-more" class="burger-toggle" aria-label="{{ t('Menu') }}" />
       <nav class="lbl" aria-label="{{ t('Sections') }}">
@@ -54,11 +54,13 @@
         <a href="/events"{% if path.startswith('/events') %} aria-current="page"{% endif %}>{{ t('Events') }}</a>
         <a href="/calendars"{% if path.startswith('/calendar') %} aria-current="page"{% endif %}>{{ t('Calendars') }}</a>
         {% if user %}<a href="/my"{% if path.startswith('/my') %} aria-current="page"{% endif %}>{{ t('Mine') }}</a>{% endif %}
-        {% if is_admin %}<a href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
+        {% if is_admin %}<a class="nav-admin" href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
       </nav>
       <label for="dateline-more" class="burger" title="{{ t('Menu') }}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="burger-lines" d="M4 7h16M4 12h16M4 17h16"/><path class="burger-x" d="M6 6l12 12M18 6L6 18"/></svg></label>
       <div class="date">{% block dateline %}<a href="{{ dateline_href or '/' }}">{{ long_date(dateline_day) }}</a>{% endblock %}</div>
       <div class="tools">
+        {# phones only, where the sections above leave it out #}
+        {% if is_admin %}<a class="tools-admin btn btn-ghost btn-sm" href="/admin"{% if path.startswith('/admin') %} aria-current="page"{% endif %}>{{ t('Admin') }}</a>{% endif %}
         <div class="dropdown dropdown-end">
           <div tabindex="0" role="button" class="btn btn-ghost btn-sm gap-1 px-2" title="{{ t('Language') }}" aria-label="{{ t('Language') }}">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>

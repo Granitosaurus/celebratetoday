@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skinG" gradientUnits="userSpaceOnUse" x1="0" y1="-150" x2="0" y2="150">
+<stop offset="0" stop-color="#9CBE30"/><stop offset=".3" stop-color="#C2D436"/><stop offset=".65" stop-color="#DEE442"/><stop offset="1" stop-color="#E8E950"/></linearGradient>
+<radialGradient id="shadeG" gradientUnits="userSpaceOnUse" cx="-35" cy="-35" r="200">
+<stop offset=".55" stop-color="#9DB52F" stop-opacity="0"/><stop offset="1" stop-color="#8FAA2A" stop-opacity=".8"/></radialGradient>
+<radialGradient id="hiG"><stop offset="0" stop-color="#FCFCC0"/><stop offset=".55" stop-color="#F0F08A" stop-opacity=".9"/><stop offset="1" stop-color="#F0F08A" stop-opacity="0"/></radialGradient>
+<linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C9440"/><stop offset="1" stop-color="#35752E"/></linearGradient>
+<linearGradient id="rindG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3E03E"/><stop offset="1" stop-color="#A9C02E"/></linearGradient>
+<linearGradient id="pulpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DBEE8A"/><stop offset="1" stop-color="#C4DD64"/></linearGradient>
+</defs>
+<g id="stem"><path d="M126 122 Q124 98 110 80" fill="none" stroke="#6B7A3A" stroke-width="22" stroke-linecap="round"/></g>
+<g id="leaf"><path d="M119 90 C152 26 246 6 320 52 C276 116 180 132 119 90 Z" fill="url(#leafG)"/></g>
+<g id="leaf-vein"><path d="M122 89 Q205 54 290 56 Q205 72 122 93 Z" fill="#9CCB6C" stroke="#9CCB6C" stroke-width="7" stroke-linejoin="round"/></g>
+<g id="whole-fruit"><ellipse transform="translate(177 258) rotate(-20)" rx="115" ry="150" fill="url(#skinG)"/></g>
+<g id="whole-shade"><ellipse transform="translate(177 258) rotate(-20)" rx="115" ry="150" fill="url(#shadeG)"/></g>
+<g id="whole-highlight"><ellipse transform="translate(129 219) rotate(10)" rx="50" ry="78" fill="url(#hiG)"/></g>
+<g id="half-rind" transform="translate(347 343) rotate(-14)"><ellipse rx="123" ry="158" fill="#7C9828" opacity=".8"/><ellipse rx="115" ry="150" fill="url(#rindG)"/></g>
+<g id="half-pith"><ellipse transform="translate(347 343) rotate(-14)" rx="100" ry="135" fill="#F8F6D2"/></g>
+<g id="half-pulp" transform="translate(347 343) rotate(-14)" fill="url(#pulpG)">
+<path d="M-13 -119 C-62 -115 -88 -62 -88 0 C-88 62 -62 115 -13 119 C-8 80 -8 -80 -13 -119 Z"/>
+<path d="M13 -119 C62 -115 88 -62 88 0 C88 62 62 115 13 119 C8 80 8 -80 13 -119 Z"/>
+</g>
+<g id="half-centre-line" transform="translate(347 343) rotate(-14)"><path d="M0 -128 C12 -70 12 70 0 128 C-12 70 -12 -70 0 -128 Z" fill="#F8F6D2" stroke="#F8F6D2" stroke-width="5"/></g>
+<g id="half-seeds" transform="translate(347 343) rotate(-14)" fill="#FFF6CC" stroke="#86A02A" stroke-width="7">
+<path transform="translate(-22 -40) rotate(-24)" d="M0 -26 C7 -18 17 -3 16 9 C15 28 -15 28 -16 9 C-17 -3 -7 -18 0 -26Z"/>
+<path transform="translate(24 4) rotate(24)" d="M0 -26 C7 -18 17 -3 16 9 C15 28 -15 28 -16 9 C-17 -3 -7 -18 0 -26Z"/>
+<path transform="translate(-21 50) rotate(-18)" d="M0 -24 C7 -16 15 -3 14 8 C13 25 -13 25 -14 8 C-15 -3 -7 -16 0 -24Z"/>
+</g>
+</svg>

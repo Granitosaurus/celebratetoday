@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="cap" cx="0.32" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFA244"/><stop offset="0.55" stop-color="#FA6C24"/><stop offset="1" stop-color="#DC4A18"/>
+</radialGradient>
+<radialGradient id="crown" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFF6D2"/><stop offset="0.6" stop-color="#F3E3B0"/><stop offset="1" stop-color="#D2B873"/>
+</radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.3" stop-color="#B53616" stop-opacity="0"/><stop offset="1" stop-color="#B53616" stop-opacity="0.7"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="cap-base">
+<path fill="url(#cap)" d="M256 196C388 196 492 232 492 316C492 408 388 440 256 440C124 440 20 408 20 316C20 232 124 196 256 196Z"/>
+</g>
+<g id="cap-shade">
+<path fill="url(#shade)" d="M256 196C388 196 492 232 492 316C492 408 388 440 256 440C124 440 20 408 20 316C20 232 124 196 256 196Z"/>
+</g>
+<g id="cap-ribs" fill="none" stroke="#C8401A" stroke-width="13" stroke-linecap="round" opacity="0.7">
+<path d="M90 250C54 294 56 362 98 408"/>
+<path d="M178 282C162 330 164 390 182 424"/>
+<path d="M334 282C350 330 348 390 330 424"/>
+<path d="M422 250C458 294 456 362 414 408"/>
+</g>
+<g id="cap-highlight">
+<ellipse cx="90" cy="296" rx="46" ry="26" transform="rotate(-35 90 296)" fill="#FFA85C" opacity="0.8"/>
+</g>
+<g id="ring-scar">
+<path fill="#FBEFC9" d="M88 196Q100 180 122 188Q180 176 256 178Q332 176 390 188Q412 180 424 196Q434 210 414 217Q404 232 382 226Q366 240 340 232Q318 246 292 236Q274 248 256 240Q236 248 218 236Q192 246 172 232Q146 240 130 226Q108 232 98 217Q78 210 88 196Z"/>
+</g>
+<g id="crown-lobes" transform="translate(256 78) scale(0.95 0.68) translate(-256 -68)" fill="url(#crown)">
+<path d="M180 98C130 96 90 148 92 208C92 258 130 288 178 282C212 280 230 250 226 190C224 130 214 100 180 98Z"/>
+<path d="M332 98C382 96 422 148 420 208C420 258 382 288 334 282C300 280 282 250 286 190C288 130 298 100 332 98Z"/>
+<path d="M256 68C310 68 338 120 338 195C338 260 310 298 256 298C202 298 174 260 174 195C174 120 202 68 256 68Z"/>
+</g>
+<g id="crown-shade" transform="translate(256 78) scale(0.95 0.68) translate(-256 -68)" fill="none" stroke="#B89A52" stroke-width="14" stroke-linecap="round">
+<path d="M196 112C170 160 166 232 191 279"/>
+<path d="M316 112C342 160 346 232 321 279"/>
+<path stroke-width="12" d="M106 256Q128 284 178 281Q200 280 212 270Q228 297 256 297Q284 297 300 270Q312 280 334 281Q384 284 406 256"/>
+</g>
+<g id="crown-stripes" transform="translate(256 78) scale(0.95 0.68) translate(-256 -68)" fill="#3F6B35">
+<path d="M135 135Q152 128 147 148Q133 170 130 188Q116 196 116 182Q120 154 135 135ZM125 210Q142 207 142 222Q145 245 156 260Q154 274 141 265Q126 242 125 210Z"/>
+<path d="M162 118Q176 112 172 128Q164 148 162 170Q150 180 147 166Q149 138 162 118ZM157 194Q172 188 171 206Q171 224 176 240Q168 254 160 240Q154 218 157 194Z"/>
+<path d="M224 90Q242 80 237 100Q224 125 221 152Q208 164 205 148Q208 112 224 90ZM204 178Q221 172 219 192Q218 215 222 234Q214 248 206 234Q200 207 204 178Z"/>
+<path d="M256 76Q270 78 266 104Q264 125 266 140Q256 156 248 140Q245 100 256 76ZM249 174Q262 164 266 182Q266 220 262 244Q268 270 259 290Q248 292 247 272Q251 245 248 222Z"/>
+<path d="M288 90Q300 86 309 108Q317 132 316 154Q304 166 298 150Q294 122 286 104Q282 94 288 90ZM297 180Q313 174 314 192Q315 222 307 248Q294 260 294 242Q300 212 297 180Z"/>
+<path d="M352 120Q368 126 374 150Q380 172 370 180Q360 180 359 164Q355 140 348 130Q344 118 352 120ZM360 202Q376 196 375 214Q371 236 360 254Q346 262 350 246Q360 226 360 202Z"/>
+<path d="M386 148Q400 160 402 188Q396 202 389 188Q386 168 380 156Q378 144 386 148Z"/>
+</g>
+<g id="crown-flecks" transform="translate(256 78) scale(0.95 0.68) translate(-256 -68)" fill="#E8792B">
+<circle cx="188" cy="263" r="10"/><circle cx="235" cy="270" r="9"/><circle cx="286" cy="258" r="11"/><circle cx="386" cy="234" r="10"/><circle cx="111" cy="232" r="8"/>
+</g>
+<g id="crown-highlight" transform="translate(256 78) scale(0.95 0.68) translate(-256 -68)">
+<ellipse cx="232" cy="124" rx="13" ry="28" transform="rotate(20 232 124)" fill="#FFFBE6" opacity="0.6"/>
+</g>
+</svg>

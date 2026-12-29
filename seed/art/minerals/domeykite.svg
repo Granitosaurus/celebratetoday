@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0D47C"/><stop offset=".55" stop-color="#DDB650"/><stop offset="1" stop-color="#AD8236"/></linearGradient>
+<radialGradient id="lump" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FBE9A4"/><stop offset=".55" stop-color="#E4BC55"/><stop offset="1" stop-color="#A87C32"/></radialGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF9F3"/><stop offset="1" stop-color="#DDDCD6"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="specimen-base">
+<path fill="url(#base)" d="M70 440 C38 425 20 380 24 320 C26 255 48 205 82 180 C105 125 135 100 180 100 C235 100 270 125 300 160 C340 165 380 185 405 225 C450 245 475 290 472 335 C500 375 490 425 448 442 Q436 446 415 446 L100 446 Q82 446 70 440 Z"/>
+</g>
+<g id="tarnish-lumps" fill="url(#lump)">
+<ellipse cx="94" cy="219" rx="55" ry="60" transform="rotate(25 94 219)"/>
+<ellipse cx="180" cy="142" rx="66" ry="62"/>
+<ellipse cx="280" cy="187" rx="59" ry="49" transform="rotate(18 280 187)"/>
+<ellipse cx="374" cy="236" rx="58" ry="55"/>
+<ellipse cx="428" cy="316" rx="54" ry="60" transform="rotate(-15 428 316)"/>
+<ellipse cx="431" cy="392" rx="58" ry="52"/>
+</g>
+<g id="tarnish-shadows" fill="none" stroke="#9A702E" stroke-width="13" stroke-linecap="round" opacity=".8">
+<path d="M126 181 Q123 207 137 229"/>
+<path d="M233 152 Q222 170 224 191"/>
+<path d="M331 195 Q316 209 318 232"/>
+<path d="M419 265 Q392 260 376 278"/>
+<path d="M465 355 Q440 341 410 352"/>
+</g>
+<g id="tarnish-highlights" fill="#FFF0B4">
+<ellipse cx="73" cy="197" rx="19" ry="13" transform="rotate(-42 73 197)"/>
+<ellipse cx="156" cy="116" rx="28" ry="16" transform="rotate(-30 156 116)"/>
+<ellipse cx="272" cy="163" rx="23" ry="11" transform="rotate(5 272 163)"/>
+<ellipse cx="371" cy="207" rx="23" ry="13" transform="rotate(12 371 207)"/>
+<ellipse cx="438" cy="291" rx="15" ry="20" transform="rotate(-35 438 291)"/>
+</g>
+<g id="tarnish-edge">
+<path fill="#7A5528" stroke="#7A5528" stroke-width="28" stroke-linejoin="round" d="M72 299 L128 260 L165 266 L209 217 L258 260 L313 263 L330 314 L381 355 L358 388 L376 432 L112 432 L68 396 L82 362 L54 333 Z"/>
+</g>
+<g id="fresh-face">
+<path fill="url(#face)" d="M72 299 L128 260 L165 266 L209 217 L258 260 L313 263 L330 314 L381 355 L358 388 L376 432 L112 432 L68 396 L82 362 L54 333 Z"/>
+</g>
+<g id="fresh-facets">
+<path fill="#FAF9F3" d="M72 299 L128 260 L165 266 L209 217 L198 325 L112 345 L54 333 Z"/>
+<path fill="#E8E7E1" d="M209 217 L258 260 L313 263 L330 314 L198 325 Z"/>
+<path fill="#C9C8C3" d="M54 333 L112 345 L198 325 L181 432 L112 432 L68 396 L82 362 Z"/>
+<path fill="#F1F0EA" d="M198 325 L330 314 L273 383 L181 432 Z"/>
+<path fill="#A9A8A4" d="M330 314 L381 355 L358 388 L376 432 L273 383 Z"/>
+<path fill="#D3D2CC" d="M181 432 L273 383 L376 432 Z"/>
+</g>
+<g id="metal-glints" fill="#FFFFFF">
+<path d="M198 290 Q204 319 233 325 Q204 331 198 360 Q192 331 163 325 Q192 319 198 290 Z"/>
+<path d="M122 271 Q126 286 141 290 Q126 294 122 309 Q118 294 103 290 Q118 286 122 271 Z"/>
+<ellipse cx="163" cy="113" rx="13" ry="9" transform="rotate(-30 163 113)"/>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leafg" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#62AA46"/><stop offset="1" stop-color="#3F7D32"/></linearGradient>
+<radialGradient id="baseg" gradientUnits="userSpaceOnUse" cx="190" cy="220" r="300"><stop offset="0" stop-color="#E6F270"/><stop offset="0.55" stop-color="#C4DA3E"/><stop offset="1" stop-color="#9DB830"/></radialGradient>
+<radialGradient id="shadeg" gradientUnits="userSpaceOnUse" cx="200" cy="230" r="270"><stop offset="0.6" stop-color="#93AD2E" stop-opacity="0"/><stop offset="1" stop-color="#93AD2E"/></radialGradient>
+<radialGradient id="grooveg" gradientUnits="userSpaceOnUse" cx="190" cy="220" r="290"><stop offset="0" stop-color="#8CA82C"/><stop offset="1" stop-color="#6C881E"/></radialGradient>
+<path id="c" d="M-14 6 Q0 -16 14 6"/>
+<path id="s" d="M-18 8 C-8 -20 8 20 18 -8"/>
+<path id="k" d="M-13 -10 Q-9 11 16 9"/>
+<path id="h" d="M-10 1 Q-3 -9 7 -5"/>
+</defs>
+<g id="twig">
+<path d="M245 140 C248 100 246 66 258 30 Q268 18 280 30 C270 62 270 100 269 140 Z" fill="#8A6239"/>
+</g>
+<g id="leaf-left">
+<path d="M246 84 C226 36 168 22 130 34 C100 43 80 56 50 62 C82 76 100 112 148 118 C200 124 236 108 246 84 Z" fill="url(#leafg)"/>
+<path d="M254 86 Q170 62 84 64" fill="none" stroke="#A4CE72" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="leaf-right">
+<path d="M270 84 C290 36 348 22 386 34 C416 43 436 56 466 62 C434 76 416 112 368 118 C316 124 280 108 270 84 Z" fill="url(#leafg)"/>
+<path d="M262 86 Q346 62 432 64" fill="none" stroke="#A4CE72" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="fruit-base">
+<path fill="url(#baseg)" d="M436 298 A32 32 0 0 1 430 345 A32 32 0 0 1 412 388 A32 32 0 0 1 383 425 A32 32 0 0 1 346 454 A32 32 0 0 1 303 472 A32 32 0 0 1 256 478 A32 32 0 0 1 209 472 A32 32 0 0 1 166 454 A32 32 0 0 1 129 425 A32 32 0 0 1 100 388 A32 32 0 0 1 82 345 A32 32 0 0 1 76 298 A32 32 0 0 1 82 251 A32 32 0 0 1 100 208 A32 32 0 0 1 129 171 A32 32 0 0 1 166 142 A32 32 0 0 1 209 124 A32 32 0 0 1 256 118 A32 32 0 0 1 303 124 A32 32 0 0 1 346 142 A32 32 0 0 1 383 171 A32 32 0 0 1 412 208 A32 32 0 0 1 430 251 A32 32 0 0 1 436 298 Z"/>
+</g>
+<g id="fruit-shadow">
+<circle cx="256" cy="298" r="180" fill="url(#shadeg)"/>
+</g>
+<g id="grooves">
+<circle cx="256" cy="298" r="167" fill="url(#grooveg)"/>
+</g>
+<g id="bumps" transform="translate(256 298)" fill="none" stroke-width="37" stroke-linecap="round" stroke-linejoin="round">
+<!-- rim: right, bottom -->
+<use href="#c" stroke="#B9D038" transform="rotate(0) translate(160 0) rotate(90)"/>
+<use href="#s" stroke="#AAC434" transform="rotate(22.5) translate(161 0) rotate(100)"/>
+<use href="#c" stroke="#A6C032" transform="rotate(45) translate(160 0) rotate(84)"/>
+<use href="#k" stroke="#A6C032" transform="rotate(67.5) translate(161 0) rotate(95)"/>
+<use href="#c" stroke="#AAC434" transform="rotate(90) translate(160 0) rotate(96)"/>
+<use href="#s" stroke="#B4CC36" transform="rotate(112.5) translate(161 0) rotate(80)"/>
+<use href="#c" stroke="#BDD33A" transform="rotate(135) translate(160 0) rotate(90)"/>
+<use href="#k" stroke="#C9DE42" transform="rotate(157.5) translate(161 0) rotate(85)"/>
+<!-- rim: left, top -->
+<use href="#c" stroke="#D6E853" transform="rotate(180) translate(160 0) rotate(96)"/>
+<use href="#s" stroke="#DFEE5E" transform="rotate(202.5) translate(161 0) rotate(80)"/>
+<use href="#c" stroke="#E4F166" transform="rotate(225) translate(160 0) rotate(88)"/>
+<use href="#k" stroke="#E2F062" transform="rotate(247.5) translate(161 0) rotate(95)"/>
+<use href="#c" stroke="#DCEB59" transform="rotate(270) translate(160 0) rotate(84)"/>
+<use href="#s" stroke="#D2E54E" transform="rotate(292.5) translate(161 0) rotate(100)"/>
+<use href="#c" stroke="#C7DD40" transform="rotate(315) translate(160 0) rotate(90)"/>
+<use href="#k" stroke="#BED43A" transform="rotate(337.5) translate(161 0) rotate(85)"/>
+<!-- middle ring -->
+<use href="#s" stroke="#BFD53B" transform="translate(108 0) rotate(65)"/>
+<use href="#c" stroke="#B5CC3A" transform="translate(91 58) rotate(-20)"/>
+<use href="#s" stroke="#B5CC3A" transform="translate(45 98) rotate(35)"/>
+<use href="#k" stroke="#BDD33A" transform="translate(-15 107) rotate(-30)"/>
+<use href="#c" stroke="#C9DE42" transform="translate(-71 82) rotate(55)"/>
+<use href="#s" stroke="#D4E750" transform="translate(-104 30) rotate(-45)"/>
+<use href="#c" stroke="#E0EF60" transform="translate(-104 -30) rotate(40)"/>
+<use href="#s" stroke="#E4F166" transform="translate(-71 -82) rotate(5)"/>
+<use href="#k" stroke="#DCEB59" transform="translate(-15 -107) rotate(30)"/>
+<use href="#s" stroke="#D2E54E" transform="translate(45 -98) rotate(-40)"/>
+<use href="#c" stroke="#C7DD40" transform="translate(91 -58) rotate(20)"/>
+<!-- inner -->
+<use href="#c" stroke="#C9DE42" transform="translate(55 9) rotate(-60)"/>
+<use href="#s" stroke="#C9DE42" transform="translate(8 55) rotate(75)"/>
+<use href="#c" stroke="#D8E955" transform="translate(-50 24) rotate(-15)"/>
+<use href="#s" stroke="#E0EF60" transform="translate(-39 -40) rotate(-70)"/>
+<use href="#c" stroke="#DCEB59" transform="translate(26 -49) rotate(50)"/>
+<use href="#s" stroke="#D8E955" transform="translate(0 0) rotate(15)"/>
+</g>
+<g id="bump-highlights" transform="translate(251 292)" fill="none" stroke="#F6FBB4" stroke-width="12" stroke-linecap="round">
+<use href="#h" transform="translate(-160 0) rotate(-70)"/><use href="#h" transform="translate(-148 -61) rotate(-55)"/><use href="#h" transform="translate(-113 -113) rotate(-35)"/><use href="#h" transform="translate(-61 -148) rotate(-15)"/><use href="#h" transform="translate(0 -160)"/>
+<use href="#h" transform="translate(-104 -30) rotate(30)"/><use href="#h" transform="translate(-71 -82)"/><use href="#h" transform="translate(-15 -107) rotate(20)"/><use href="#h" transform="translate(45 -98) rotate(-30)"/>
+<use href="#h" transform="translate(-39 -40) rotate(-50)"/><use href="#h" transform="translate(-104 30) rotate(-25)"/><use href="#h" transform="translate(0 0)"/><use href="#h" transform="translate(-50 24) rotate(-15)"/>
+</g>
+</svg>
