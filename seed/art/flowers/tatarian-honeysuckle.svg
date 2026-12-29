@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEB9C"/><stop offset="1" stop-color="#72C260"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6DF89"/><stop offset="1" stop-color="#5FB052"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBCBE0"/><stop offset="1" stop-color="#F28BBC"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F276B0"/><stop offset="1" stop-color="#DE4A92"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EC5C96"/><stop offset="1" stop-color="#C82C6A"/></linearGradient>
+<path id="lobe" d="M-9,0C-10,-28 -20,-52 -18,-74C-16,-101 16,-101 18,-74C20,-52 10,-28 9,0Z"/>
+<path id="stripe" d="M-4,-6C-5,-30 -11,-52 -10,-73C-9,-90 9,-90 10,-73C11,-52 5,-30 4,-6Z"/>
+<path id="leaf" d="M0,0C4,-50 40,-76 90,-74C155,-70 210,-30 264,0C210,30 155,70 90,74C40,76 4,50 0,0Z"/>
+<path id="bud" d="M-7,0C-9,-25 -20,-46 -18,-64C-16,-93 16,-93 18,-64C20,-46 9,-25 7,0Z"/>
+</defs>
+<g id="leaves-back"><use xlink:href="#leaf" fill="url(#lb)" transform="translate(252,338) rotate(-3) scale(.96)"/></g>
+<g id="twig"><path d="M172,488C222,455 252,405 250,335" fill="none" stroke="#A8805A" stroke-width="26" stroke-linecap="round"/><ellipse cx="250" cy="340" rx="21" ry="15" fill="#94714F"/></g>
+<g id="leaves-front"><use xlink:href="#leaf" fill="url(#lf)" transform="translate(242,346) rotate(157)"/></g>
+<g id="leaf-midribs" fill="none" stroke="#EAF8D8" stroke-width="13" stroke-linecap="round">
+<path d="M232,353Q140,378 40,438"/><path d="M270,337Q370,318 470,328"/></g>
+<g id="flower-stalks" fill="none" stroke-linecap="round">
+<g stroke="#9DAA50" stroke-width="16"><path d="M246,338Q198,318 184,255"/><path d="M254,338Q310,305 318,245"/><path d="M250,336Q240,240 250,130"/><path d="M248,340Q170,330 107,292"/><path d="M254,338Q330,295 405,280"/></g>
+<g stroke="#E45C9E" stroke-width="24"><path d="M185,258Q180,205 152,166"/><path d="M318,248Q320,190 350,154"/></g></g>
+<g id="buds" fill="url(#bd)">
+<use xlink:href="#bud" transform="translate(250,120) rotate(2)"/>
+<use xlink:href="#bud" transform="translate(107,292) rotate(-60)"/>
+<use xlink:href="#bud" transform="translate(405,280) rotate(70)"/>
+<g fill="#9DAA50"><circle cx="250" cy="120" r="11"/><circle cx="107" cy="292" r="11"/><circle cx="405" cy="280" r="11"/></g></g>
+<g id="flower-left-petals" fill="url(#pt)" transform="translate(150,164) rotate(-9)">
+<use xlink:href="#lobe" transform="rotate(-94)"/><use xlink:href="#lobe" transform="rotate(-33)"/><use xlink:href="#lobe" transform="rotate(31)"/><use xlink:href="#lobe" transform="rotate(94)"/><use xlink:href="#lobe" transform="rotate(182)"/><circle r="20"/></g>
+<g id="flower-left-stripes" fill="url(#st)" transform="translate(150,164) rotate(-9)">
+<use xlink:href="#stripe" transform="rotate(-94)"/><use xlink:href="#stripe" transform="rotate(-33)"/><use xlink:href="#stripe" transform="rotate(31)"/><use xlink:href="#stripe" transform="rotate(94)"/><use xlink:href="#stripe" transform="rotate(182)"/><circle r="16"/></g>
+<g id="flower-left-stamens" transform="translate(150,164)">
+<path d="M0,0Q-30,4 -52,31M0,0Q-24,16 -28,58M0,0Q-4,32 4,66M0,0Q20,22 36,52M0,0Q32,6 56,24" fill="none" stroke="#A3245F" stroke-width="8" stroke-linecap="round"/>
+<g fill="#FFC81E"><circle cx="-52" cy="31" r="12"/><circle cx="-28" cy="59" r="12"/><circle cx="4" cy="68" r="12"/><circle cx="36" cy="53" r="12"/><circle cx="57" cy="24" r="12"/></g></g>
+<g id="flower-right-petals" fill="url(#pt)" transform="translate(354,152) rotate(10)">
+<use xlink:href="#lobe" transform="rotate(-94)"/><use xlink:href="#lobe" transform="rotate(-31)"/><use xlink:href="#lobe" transform="rotate(33)"/><use xlink:href="#lobe" transform="rotate(94)"/><use xlink:href="#lobe" transform="rotate(178)"/><circle r="20"/></g>
+<g id="flower-right-stripes" fill="url(#st)" transform="translate(354,152) rotate(10)">
+<use xlink:href="#stripe" transform="rotate(-94)"/><use xlink:href="#stripe" transform="rotate(-31)"/><use xlink:href="#stripe" transform="rotate(33)"/><use xlink:href="#stripe" transform="rotate(94)"/><use xlink:href="#stripe" transform="rotate(178)"/><circle r="16"/></g>
+<g id="flower-right-stamens" transform="translate(354,152)">
+<path d="M0,0Q-32,6 -56,24M0,0Q-20,22 -36,52M0,0Q4,32 -4,66M0,0Q24,16 28,58M0,0Q30,4 52,31" fill="none" stroke="#A3245F" stroke-width="8" stroke-linecap="round"/>
+<g fill="#FFC81E"><circle cx="-57" cy="24" r="12"/><circle cx="-36" cy="53" r="12"/><circle cx="-4" cy="68" r="12"/><circle cx="28" cy="59" r="12"/><circle cx="52" cy="31" r="12"/></g></g>
+</svg>

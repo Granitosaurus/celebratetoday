@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC04A"/><stop offset="1" stop-color="#5E9A3C"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6F09A"/><stop offset="1" stop-color="#A2D45C"/></linearGradient>
+<radialGradient id="br" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FF5A4C"/><stop offset="0.6" stop-color="#EA2C34"/><stop offset="1" stop-color="#BC1826"/></radialGradient>
+<radialGradient id="fl" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFF9B0"/><stop offset="0.55" stop-color="#FBDD3C"/><stop offset="1" stop-color="#C98A0C"/></radialGradient>
+<linearGradient id="tw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AD8F6C"/><stop offset="1" stop-color="#7F6146"/></linearGradient>
+<path id="leaf" d="M-5,2 C-6,-40 -14,-66 -27,-92 L-39,-101 L-35,-109 L-46,-123 L-40,-129 L-48,-145 L-40,-149 L-44,-166 L-34,-167 L-32,-182 L-22,-180 L-14,-194 L-6,-189 L0,-199 L6,-189 L14,-194 L22,-180 L32,-182 L34,-167 L44,-166 L40,-149 L48,-145 L40,-129 L46,-123 L35,-109 L39,-101 L27,-92 C14,-66 6,-40 5,2 Z"/>
+<path id="vein" d="M-6,-6 Q-4,-90 0,-168 Q5,-90 6,-6 Z"/>
+<rect id="berry" x="-17" y="-33" width="34" height="66" rx="17" fill="url(#br)"/>
+<ellipse id="shine" cx="-6" cy="-12" rx="7" ry="15" fill="#FF9B8E"/>
+<g id="bloom">
+<path d="M0,-27 C19,-27 30,-12 30,4 C32,18 24,27 15,22 C10,31 -10,31 -15,22 C-24,27 -32,18 -30,4 C-30,-12 -19,-27 0,-27 Z" fill="url(#fl)"/>
+<ellipse cx="0" cy="12" rx="19" ry="11" fill="#E59A12"/>
+<ellipse cx="0" cy="15" rx="8" ry="5" fill="#FBE266"/>
+</g>
+</defs>
+<g id="leaves-back" fill="url(#lb)">
+<use href="#leaf" transform="translate(250 214) rotate(-39)"/>
+<use href="#leaf" transform="translate(250 214) rotate(38)"/>
+</g>
+<g id="twig" fill="none" stroke-linecap="round">
+<path d="M22,258 C120,212 330,190 490,248" stroke="#9A7B5B" stroke-width="17"/>
+<path d="M26,253 C122,209 328,187 486,243" stroke="#B89B77" stroke-width="5"/>
+<path d="M192,218 L196,218 M410,227 L415,228" stroke="#9A7B5B" stroke-width="25"/>
+</g>
+<g id="spines" fill="url(#tw)">
+<path d="M401,225 L442,171 L419,232 Z M409,217 L478,204 L415,237 Z M402,228 L434,292 L421,221 Z"/>
+<path d="M183,219 L208,279 L202,214 Z M192,210 L149,181 L186,228 Z M194,209 L234,251 L187,225 Z"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#B5474A" stroke-linecap="round">
+<path d="M112,232 Q104,290 106,368" stroke-width="12"/>
+<path d="M109,252 Q84,255 78,282 M108,268 Q134,268 138,292 M106,310 Q76,312 70,338 M106,322 Q132,324 136,346" stroke-width="10"/>
+</g>
+<g id="flowers">
+<use href="#bloom" transform="translate(76 295) rotate(18)"/>
+<use href="#bloom" transform="translate(142 304) rotate(-18)"/>
+<use href="#bloom" transform="translate(69 351) rotate(14)"/>
+<use href="#bloom" transform="translate(141 359) rotate(-14)"/>
+<use href="#bloom" transform="translate(106 387)"/>
+</g>
+<g id="berry-stalks" fill="none" stroke="#B5474A" stroke-linecap="round">
+<path d="M298,214 Q306,300 303,425" stroke-width="13"/>
+<path d="M300,234 Q272,238 265,262 M301,232 Q334,235 339,258 M303,290 Q267,298 261,326 M304,286 Q340,292 344,322 M303,354 Q276,366 272,390 M304,350 Q332,362 334,387" stroke-width="10"/>
+</g>
+<g id="berries">
+<use href="#berry" transform="translate(262 289) rotate(14)"/>
+<use href="#berry" transform="translate(342 285) rotate(-14)"/>
+<use href="#berry" transform="translate(256 356) rotate(9)"/>
+<use href="#berry" transform="translate(349 352) rotate(-10)"/>
+<use href="#berry" transform="translate(302 322)"/>
+<use href="#berry" transform="translate(268 421) rotate(10)"/>
+<use href="#berry" transform="translate(338 417) rotate(-9)"/>
+<use href="#berry" transform="translate(303 387)"/>
+<use href="#berry" transform="translate(303 454)"/>
+</g>
+<g id="berry-highlights">
+<use href="#shine" transform="translate(262 289) rotate(14)"/>
+<use href="#shine" transform="translate(342 285) rotate(-14)"/>
+<use href="#shine" transform="translate(256 356) rotate(9)"/>
+<use href="#shine" transform="translate(349 352) rotate(-10)"/>
+<use href="#shine" transform="translate(302 322)"/>
+<use href="#shine" transform="translate(268 421) rotate(10)"/>
+<use href="#shine" transform="translate(338 417) rotate(-9)"/>
+<use href="#shine" transform="translate(303 387)"/>
+<use href="#shine" transform="translate(303 454)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(250 214) rotate(-76)"/>
+<use href="#leaf" transform="translate(250 214)"/>
+<use href="#leaf" transform="translate(250 214) rotate(76)"/>
+</g>
+<g id="leaf-veins">
+<g fill="#F1FACB">
+<use href="#vein" transform="translate(250 214) rotate(-76)"/>
+<use href="#vein" transform="translate(250 214)"/>
+<use href="#vein" transform="translate(250 214) rotate(76)"/>
+</g>
+<g fill="#B9E07E">
+<use href="#vein" transform="translate(250 214) rotate(-39)"/>
+<use href="#vein" transform="translate(250 214) rotate(38)"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#E2D4FF"/><stop offset=".5" stop-color="#B48CF5"/><stop offset="1" stop-color="#9466E0"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EC88"/><stop offset="1" stop-color="#8CC456"/></linearGradient>
+<path id="bk" d="M-32 58C-34 84-30 100-34 114C-18 110-9 96-5 84L5 84C9 96 18 110 34 114C30 100 34 84 32 58Z"/>
+<path id="fr" d="M0 0C-24 0-35 16-36 40C-37 58-42 74-63 82C-54 96-35 93-21 72C-19 92-10 104 0 117C10 104 19 92 21 72C35 93 54 96 63 82C42 74 37 58 36 40C35 16 24 0 0 0Z"/>
+<g id="rib" fill="none" stroke="#7048BC" stroke-width="6" stroke-linecap="round"><path d="M0 34V98M-14 30C-20 56-30 74-50 83M14 30C20 56 30 74 50 83"/></g>
+<g id="sep" fill="#739A45"><path d="M0-9C-18-11-30-4-32 10C-33 17-42 17-44 9C-40 12-39 8-38 3C-36 18-24 26-28 17C-24 6-14 3 0 7Z"/><path d="M0-9C18-11 30-4 32 10C33 17 42 17 44 9C40 12 39 8 38 3C36 18 24 26 28 17C24 6 14 3 0 7Z"/><path d="M-9-2C-8 12-5 24 1 34C5 38 9 35 7 30C5 20 7 10 9-2C6-11-6-11-9-2Z"/></g>
+<path id="leaf" d="M30 0L10-18L-9-20L-4-34L-17-46L-2-53L-3-69L15-66L24-79L37-68L53-73L60-59L77-58L79-43L95-39L94-26L112-22L111-11L142 0L111 11L112 22L94 26L95 39L79 43L77 58L60 59L53 73L37 68L24 79L15 66L-3 69L-2 53L-17 46L-4 34L-9 20L10 18Z" stroke-linejoin="round"/>
+<path id="vein" d="M30 0H116M42 0L66-36M42 0L66 36M72 0L92-22M72 0L92 22M32 0L14-40M32 0L14 40" fill="none" stroke="#E4F6C4" stroke-width="7" stroke-linecap="round"/>
+<path id="bud" d="M0 0C13 2 19 24 15 50C12 68 5 82 0 100C-5 82-12 68-15 50C-19 24-13 2 0 0Z"/>
+</defs>
+<g id="basal-leaves">
+<use href="#leaf" fill="url(#l)" transform="translate(132 437) rotate(186) scale(.8)"/>
+<use href="#leaf" fill="url(#l)" transform="translate(167 437) rotate(8) scale(.8)"/>
+<path d="M144 488Q140 444 110 435M146 488Q156 444 193 441" fill="none" stroke="#739A45" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="leaf-veins">
+<use href="#vein" transform="translate(132 437) rotate(186) scale(.8)"/>
+<use href="#vein" transform="translate(167 437) rotate(8) scale(.8)"/>
+</g>
+<g id="stem" fill="none" stroke="#739A45" stroke-linecap="round">
+<path d="M144 488C154 370 140 240 166 154C192 70 270 38 345 45" stroke-width="11"/>
+<path d="M345 45C420 52 468 110 468 196" stroke-width="10"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#739A45" stroke-width="9" stroke-linecap="round">
+<path d="M205 90Q245 70 250 96M325 45Q356 66 357 104M162 168Q192 152 215 186M185 116Q300 140 332 212M150 262Q190 252 208 290M150 294Q290 250 318 312M400 60Q422 62 420 82M448 94Q466 100 462 122M465 140Q483 148 482 166"/>
+</g>
+<g id="bells-back" fill="#6D42B8">
+<use href="#bk" transform="translate(250 96) rotate(-18)"/>
+<use href="#bk" transform="translate(357 104) rotate(-20)"/>
+<use href="#bk" transform="translate(215 186) rotate(-16)"/>
+<use href="#bk" transform="translate(332 212) rotate(-20)"/>
+<use href="#bk" transform="translate(208 290) rotate(-14)"/>
+<use href="#bk" transform="translate(318 312) rotate(-20)"/>
+</g>
+<g id="styles" fill="none" stroke="#C7A9E6" stroke-width="10" stroke-linecap="round">
+<path d="M0 90Q0 114 7 126" transform="translate(250 96) rotate(-18)"/>
+<path d="M0 90Q0 114 7 126" transform="translate(357 104) rotate(-20)"/>
+<path d="M0 90Q0 114 7 126" transform="translate(215 186) rotate(-16)"/>
+<path d="M0 90Q0 114 7 126" transform="translate(332 212) rotate(-20)"/>
+<path d="M0 90Q0 114 7 126" transform="translate(208 290) rotate(-14)"/>
+<path d="M0 90Q0 114 7 126" transform="translate(318 312) rotate(-20)"/>
+</g>
+<g id="bells-front" fill="url(#p)">
+<use href="#fr" transform="translate(250 96) rotate(-18)"/>
+<use href="#fr" transform="translate(357 104) rotate(-20)"/>
+<use href="#fr" transform="translate(215 186) rotate(-16)"/>
+<use href="#fr" transform="translate(332 212) rotate(-20)"/>
+<use href="#fr" transform="translate(208 290) rotate(-14)"/>
+<use href="#fr" transform="translate(318 312) rotate(-20)"/>
+</g>
+<g id="petal-midribs" opacity=".75">
+<use href="#rib" transform="translate(250 96) rotate(-18)"/>
+<use href="#rib" transform="translate(357 104) rotate(-20)"/>
+<use href="#rib" transform="translate(215 186) rotate(-16)"/>
+<use href="#rib" transform="translate(332 212) rotate(-20)"/>
+<use href="#rib" transform="translate(208 290) rotate(-14)"/>
+<use href="#rib" transform="translate(318 312) rotate(-20)"/>
+</g>
+<g id="sepals">
+<use href="#sep" transform="translate(250 96) rotate(-18)"/>
+<use href="#sep" transform="translate(357 104) rotate(-20)"/>
+<use href="#sep" transform="translate(215 186) rotate(-16)"/>
+<use href="#sep" transform="translate(332 212) rotate(-20)"/>
+<use href="#sep" transform="translate(208 290) rotate(-14)"/>
+<use href="#sep" transform="translate(318 312) rotate(-20)"/>
+</g>
+<g id="buds">
+<use href="#bud" fill="#7A4CC4" transform="translate(420 78) rotate(-12) scale(.95 .8)"/>
+<use href="#bud" fill="#8A5CD0" transform="translate(462 118) rotate(-8) scale(.78 .6)"/>
+<use href="#bud" fill="#90B855" transform="translate(481 163) rotate(-3) scale(.6 .43)"/>
+<use href="#bud" fill="#90B855" transform="translate(468 192) scale(.56 .32)"/>
+<path fill="#739A45" d="M408 82Q420 66 433 80L430 96L423 84L417 98L413 84Z"/>
+</g>
+</svg>

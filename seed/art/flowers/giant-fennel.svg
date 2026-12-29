@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="f" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFE566"/><stop offset=".55" stop-color="#F2C81E"/><stop offset="1" stop-color="#CF9A12"/></radialGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="240" x2="272" y1="0" y2="0"><stop offset="0" stop-color="#D2E885"/><stop offset="1" stop-color="#A0C254"/></linearGradient>
+<path id="frond" fill="none" stroke-linecap="round" d="M0,0Q-6,-55 4,-110M-1,-20Q-20,-28 -34,-52M-18,-33L-40,-32M-1,-28Q18,-36 30,-60M15,-41L38,-39M-2,-46Q-18,-56 -28,-82M-15,-59L-33,-63M-1,-55Q16,-66 24,-92M13,-69L32,-73M-1,-72Q-12,-84 -18,-106M0,-80Q12,-90 17,-110"/>
+<g id="rays" fill="none" stroke-linecap="round"><path d="M0,0Q-30,-12 -55,-37M0,0Q-20,-27 -37,-60M0,0Q-7,-35 -14,-72M0,0Q7,-35 14,-72M0,0Q20,-27 37,-60M0,0Q30,-12 55,-37"/></g>
+<g id="head" fill="url(#f)"><circle cx="-47" cy="-42" r="14"/><circle cx="47" cy="-42" r="14"/><circle cx="-35" cy="-60" r="16"/><circle cx="35" cy="-60" r="16"/><circle cx="-13" cy="-72" r="17"/><circle cx="15" cy="-72" r="17"/><circle cx="-22" cy="-52" r="13"/><circle cx="24" cy="-51" r="13"/><circle cx="1" cy="-57" r="15"/></g>
+<g id="glint" fill="#FFE566"><circle cx="-51" cy="-47" r="5"/><circle cx="-40" cy="-66" r="6.5"/><circle cx="-18" cy="-79" r="7"/><circle cx="10" cy="-79" r="6.5"/><circle cx="-4" cy="-62" r="5.5"/></g>
+</defs>
+
+<g id="leaves-back" stroke="#55A63E" stroke-width="7" transform="translate(33.3,0) scale(.87,1)">
+<use href="#frond" transform="translate(250,483) rotate(-83) scale(1.03)"/>
+<use href="#frond" transform="translate(262,483) rotate(83) scale(1.03)"/>
+<use href="#frond" transform="translate(248,484) rotate(-57) scale(1.14)"/>
+<use href="#frond" transform="translate(264,484) rotate(57) scale(1.14)"/>
+<use href="#frond" transform="translate(248,482) rotate(-28) scale(1.07)"/>
+<use href="#frond" transform="translate(264,482) rotate(28) scale(1.07)"/>
+</g>
+
+<g id="side-branches" fill="none" stroke="#A0C254" stroke-width="15" stroke-linecap="round">
+<path d="M254,365C200,362 150,338 142,290"/>
+<path d="M254,265C202,254 162,222 154,182"/>
+<path d="M258,384C312,384 362,366 368,325"/>
+<path d="M258,306C312,298 366,274 372,236"/>
+<path d="M258,214C302,208 346,186 354,146"/>
+</g>
+
+<g id="main-stalk"><path fill="url(#s)" d="M240,478L248.5,108Q256,100 263.5,108L272,478Q256,488 240,478Z"/></g>
+
+<g id="stalk-shading"><path fill="#7A9A42" d="M259,110L263.5,108L272,478L261,482Z"/></g>
+
+<g id="leaf-sheaths" fill="#DCE096">
+<path d="M256,396C241,390 237,374 232,350Q241,363 254,363Q265,375 256,396Z"/>
+<path d="M256,296C241,290 237,274 232,250Q241,263 254,263Q265,275 256,296Z"/>
+<path d="M256,415C271,409 275,393 280,369Q271,382 258,382Q247,394 256,415Z"/>
+<path d="M256,337C271,331 275,315 280,291Q271,304 258,304Q247,316 256,337Z"/>
+<path d="M256,245C271,239 275,223 280,199Q271,212 258,212Q247,224 256,245Z"/>
+</g>
+
+<g id="leaves-front" stroke="#8AD05A" stroke-width="7" transform="translate(33.3,0) scale(.87,1)">
+<use href="#frond" transform="translate(250,488) rotate(-72) scale(.84)"/>
+<use href="#frond" transform="translate(262,488) rotate(72) scale(.84)"/>
+<use href="#frond" transform="translate(248,490) rotate(-38) scale(.82)"/>
+<use href="#frond" transform="translate(264,490) rotate(38) scale(.82)"/>
+<use href="#frond" transform="translate(231,488) rotate(-9) scale(.68)"/>
+<use href="#frond" transform="translate(281,488) rotate(9) scale(.68)"/>
+</g>
+
+<g id="umbel-rays" stroke="#9ABB4C">
+<use href="#rays" transform="translate(256,111)" stroke-width="8"/>
+<use href="#rays" transform="translate(354,148) scale(.76)" stroke-width="10"/>
+<use href="#rays" transform="translate(154,184) scale(.76)" stroke-width="10"/>
+<use href="#rays" transform="translate(372,238) scale(.76)" stroke-width="10"/>
+<use href="#rays" transform="translate(142,292) scale(.76)" stroke-width="10"/>
+<use href="#rays" transform="translate(368,327) scale(.76)" stroke-width="10"/>
+<g fill="#9ABB4C" stroke="none"><circle cx="256" cy="111" r="9"/><circle cx="354" cy="148" r="8"/><circle cx="154" cy="184" r="8"/><circle cx="372" cy="238" r="8"/><circle cx="142" cy="292" r="8"/><circle cx="368" cy="327" r="8"/></g>
+</g>
+
+<g id="side-umbels">
+<use href="#head" transform="translate(354,148) scale(.76)"/>
+<use href="#head" transform="translate(154,184) scale(.76)"/>
+<use href="#head" transform="translate(372,238) scale(.76)"/>
+<use href="#head" transform="translate(142,292) scale(.76)"/>
+<use href="#head" transform="translate(368,327) scale(.76)"/>
+</g>
+
+<g id="top-umbel"><use href="#head" transform="translate(256,111)"/></g>
+
+<g id="umbel-highlights">
+<use href="#glint" transform="translate(256,111)"/>
+<use href="#glint" transform="translate(354,148) scale(.76)"/>
+<use href="#glint" transform="translate(154,184) scale(.76)"/>
+<use href="#glint" transform="translate(372,238) scale(.76)"/>
+<use href="#glint" transform="translate(142,292) scale(.76)"/>
+<use href="#glint" transform="translate(368,327) scale(.76)"/>
+</g>
+</svg>

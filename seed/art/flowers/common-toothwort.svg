@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pink" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#C66F8E"/><stop offset="0.45" stop-color="#F3AFC3"/><stop offset="1" stop-color="#FFDDE5"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FCF3EE"/><stop offset="1" stop-color="#F1D9D6"/></linearGradient>
+<linearGradient id="bract" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E08FAB"/><stop offset="1" stop-color="#C36F8E"/></linearGradient>
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F3DDD5"/><stop offset="1" stop-color="#D5A3A6"/></linearGradient>
+<linearGradient id="core" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E29DB4"/><stop offset="1" stop-color="#C8758F"/></linearGradient>
+<linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A4B38"/><stop offset="1" stop-color="#4F382B"/></linearGradient>
+<linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2C185"/><stop offset="1" stop-color="#D89A62"/></linearGradient>
+<linearGradient id="leafB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCA16A"/><stop offset="1" stop-color="#B47A4E"/></linearGradient>
+<path id="shade" d="M0,-9 C18,-18 40,-22 55,-15 C64,-5 63,13 52,21 C32,24 12,17 0,9 Z"/>
+<path id="tube" d="M0,-10 C16,-19 38,-22 54,-16 C62,-6 62,9 52,17 C34,20 14,13 0,7 Z"/>
+<path id="cup" d="M-2,-11 C7,-17 17,-18 24,-16 Q19,-4 27,4 Q17,6 18,14 C10,14 3,11 -2,8 Z"/>
+<path id="mouth" d="M41,-20 C57,-25 70,-12 67,3 C66,16 57,22 45,19 C51,8 50,-8 41,-20 Z"/>
+</defs>
+
+<g id="soil-mound">
+<path d="M28,480 C42,436 112,412 190,412 C250,402 340,408 400,418 C448,428 478,452 486,480 C420,496 90,496 28,480 Z" fill="url(#soil)"/>
+</g>
+
+<g id="litter-back">
+<path d="M42,452 C54,416 92,404 140,414 C128,438 90,456 42,452 Z" fill="url(#leafB)"/>
+<path d="M150,432 C170,396 218,398 242,416 C222,440 186,446 150,432 Z" fill="url(#leafA)"/>
+<path d="M286,424 C308,398 350,398 372,424 C344,444 310,442 286,424 Z" fill="url(#leafB)"/>
+<path d="M400,426 C436,404 466,424 484,458 C446,462 416,450 400,426 Z" fill="url(#leafA)"/>
+</g>
+
+<g id="spike-left-stem">
+<path d="M106,450 C104,410 104,370 108,320 L124,230 L138,234 L130,330 C128,376 130,410 134,450 Z" fill="url(#stem)"/>
+</g>
+<g id="spike-left-flowers">
+<path d="M126,178 C140,200 146,250 142,300 C141,332 136,362 120,370 C106,354 100,320 102,284 C104,240 112,196 126,178 Z" fill="url(#core)"/>
+<g transform="translate(114,230) scale(-.6,.6) rotate(22)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(110,282) scale(-.62,.62) rotate(28)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(110,332) scale(-.6,.6) rotate(32)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(122,343) scale(.73) rotate(30)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(122,307) scale(.75) rotate(27)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(122,271) scale(.73) rotate(24)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(122,236) scale(.69) rotate(18)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(120,207) scale(.6) rotate(4)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(122,201) scale(.55) rotate(-62)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+</g>
+
+<g id="spike-right-stem">
+<path d="M380,452 C386,418 386,390 382,350 L378,290 L392,288 L400,350 C406,394 406,420 406,452 Z" fill="url(#stem)"/>
+</g>
+<g id="spike-right-flowers">
+<path d="M388,240 C402,260 408,296 406,330 C405,354 400,376 386,384 C372,370 366,344 368,316 C369,284 376,254 388,240 Z" fill="url(#core)"/>
+<g transform="translate(378,286) scale(-.55,.55) rotate(24)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(376,338) scale(-.58,.58) rotate(30)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(384,361) scale(.68) rotate(30)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(384,328) scale(.69) rotate(26)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(384,296) scale(.65) rotate(20)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(383,267) scale(.57) rotate(6)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/><use href="#mouth" fill="url(#lip)"/></g>
+<g transform="translate(385,263) scale(.53) rotate(-60)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+</g>
+
+<g id="main-stem">
+<path d="M229,462 C232,420 230,380 232,320 L262,320 C262,380 264,420 270,462 Z" fill="url(#stem)"/>
+</g>
+<g id="main-stem-scales">
+<path d="M237,412 C221,408 220,388 228,370 C242,380 250,400 237,412 Z" fill="#B4647F"/>
+<path d="M237,404 C227,400 225,389 229,377 C238,385 243,396 237,404 Z" fill="#FBE4E2"/>
+<path d="M261,432 C278,428 280,406 272,388 C258,400 250,420 261,432 Z" fill="#B4647F"/>
+<path d="M261,424 C271,420 275,408 271,395 C263,404 256,416 261,424 Z" fill="#FBE4E2"/>
+</g>
+
+<g id="main-bracts" transform="matrix(.92 0 0 1 19.6 0)">
+<path d="M270,44 C286,70 278,110 282,160 C288,230 288,300 268,350 C258,366 240,368 230,352 C214,310 214,240 218,170 C220,110 236,56 270,44 Z" fill="url(#core)"/>
+</g>
+
+<g id="main-flowers" transform="matrix(.92 0 0 1 19.6 0)">
+<!-- far side, turned left -->
+<g transform="translate(232,104) scale(-.72,.72) rotate(18)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(228,162) scale(-.82,.82) rotate(24)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(228,220) scale(-.84,.84) rotate(28)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(228,278) scale(-.84,.84) rotate(31)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(232,326) scale(-.76,.76) rotate(34)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<!-- near side, turned right, bottom to top -->
+<g transform="translate(240,322) rotate(32)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(241,281) scale(1.04) rotate(29)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(241,240) scale(1.05) rotate(27)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(241,199) scale(1.04) rotate(25)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(241,159) rotate(23)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(242,121) scale(.95) rotate(20)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(245,87) scale(.87) rotate(14)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(250,62) scale(.74) rotate(0)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<!-- nodding tip buds -->
+<g transform="translate(256,60) scale(.66) rotate(-70)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+<g transform="translate(266,48) scale(.6) rotate(-26)"><use href="#shade" fill="#8A4F68"/><use href="#tube" fill="url(#pink)"/><use href="#cup" fill="url(#bract)"/></g>
+</g>
+
+<g id="main-flower-lips" fill="url(#lip)" transform="matrix(.92 0 0 1 19.6 0)">
+<use href="#mouth" transform="translate(232,104) scale(-.72,.72) rotate(18)"/>
+<use href="#mouth" transform="translate(228,162) scale(-.82,.82) rotate(24)"/>
+<use href="#mouth" transform="translate(228,220) scale(-.84,.84) rotate(28)"/>
+<use href="#mouth" transform="translate(228,278) scale(-.84,.84) rotate(31)"/>
+<use href="#mouth" transform="translate(232,326) scale(-.76,.76) rotate(34)"/>
+<use href="#mouth" transform="translate(240,322) rotate(32)"/>
+<use href="#mouth" transform="translate(241,281) scale(1.04) rotate(29)"/>
+<use href="#mouth" transform="translate(241,240) scale(1.05) rotate(27)"/>
+<use href="#mouth" transform="translate(241,199) scale(1.04) rotate(25)"/>
+<use href="#mouth" transform="translate(241,159) rotate(23)"/>
+<use href="#mouth" transform="translate(242,121) scale(.95) rotate(20)"/>
+<use href="#mouth" transform="translate(245,87) scale(.87) rotate(14)"/>
+<use href="#mouth" transform="translate(250,62) scale(.74)"/>
+</g>
+
+<g id="litter-front">
+<path d="M26,478 C50,444 100,432 160,448 C142,478 80,494 26,478 Z" fill="url(#leafA)"/>
+<path d="M118,472 C140,434 172,446 190,432 C206,438 236,430 262,448 C272,458 290,456 296,468 C254,498 170,498 118,472 Z" fill="url(#leafB)"/>
+<path d="M248,470 C270,438 300,446 318,434 C344,446 370,432 402,452 C376,492 300,498 248,470 Z" fill="url(#leafA)"/>
+<path d="M366,474 C390,446 436,438 486,478 C450,494 396,494 366,474 Z" fill="url(#leafB)"/>
+<path d="M44,477 Q90,460 140,452 M262,470 Q320,462 380,452" fill="none" stroke="#7C5236" stroke-width="6" stroke-linecap="round"/>
+</g>
+</svg>

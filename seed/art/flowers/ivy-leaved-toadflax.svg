@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9DCFC"/><stop offset="1" stop-color="#C3A6F0"/></linearGradient>
+<linearGradient id="u" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCC8FA"/><stop offset="1" stop-color="#B592EA"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFCF0"/><stop offset="1" stop-color="#FFEDB8"/></radialGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4EA80"/><stop offset="1" stop-color="#6CC060"/></linearGradient>
+<path id="leaf" d="M0,32 C10,62 50,62 50,30 C78,24 76,-30 36,-27 C36,-68 -36,-68 -36,-27 C-76,-30 -78,24 -50,30 C-50,62 -10,62 0,32Z"/>
+<path id="lv" d="M0,32 L0,-36 M0,32 L46,-6 M0,32 L-46,-6 M0,32 L28,40 M0,32 L-28,40"/>
+<g id="upper">
+<path d="M-5,0 C-30,-4 -50,-44 -48,-82 C-46,-116 -14,-118 -8,-90 C-2,-64 -1,-28 -5,0Z" fill="url(#u)"/>
+<path d="M5,0 C30,-4 50,-44 48,-82 C46,-116 14,-118 8,-90 C2,-64 1,-28 5,0Z" fill="url(#u)"/>
+</g>
+<path id="lower" d="M-26,-18 C-60,-42 -102,-16 -92,20 C-84,50 -52,52 -31,34 C-48,76 -32,108 0,108 C32,108 48,76 31,34 C52,52 84,50 92,20 C102,-16 60,-42 26,-18 C12,-8 -12,-8 -26,-18Z" fill="url(#p)"/>
+<g id="veins" fill="none" stroke="#8E6BBF" stroke-linecap="round">
+<path d="M-14,-22 C-24,-40 -28,-58 -28,-84 M14,-22 C24,-40 28,-58 28,-84" stroke-width="7"/>
+<path d="M-31,34 C-38,24 -42,18 -48,14 M31,34 C38,24 42,18 48,14" stroke-width="7"/>
+</g>
+<g id="throat">
+<path d="M-44,10 C-48,-14 -24,-24 0,-14 C24,-24 48,-14 44,10 C48,40 14,46 0,32 C-14,46 -48,40 -44,10Z" fill="#8E6BBF" opacity=".55" transform="translate(0,5)"/>
+<path d="M-40,2 C-40,-22 -16,-24 0,-12 C16,-24 40,-22 40,2 L0,22Z" fill="#F5C330"/>
+<path d="M-1,4 C-12,-8 -42,-8 -42,16 C-42,42 -4,44 -1,22Z" fill="url(#b)"/>
+<path d="M1,4 C12,-8 42,-8 42,16 C42,42 4,44 1,22Z" fill="url(#b)"/>
+<path d="M0,-6 L0,36" stroke="#F5C330" stroke-width="8" stroke-linecap="round"/>
+</g>
+</defs>
+<g id="stem"><path d="M24,220 C70,165 160,200 156,290 C152,365 98,415 118,490" fill="none" stroke="#AD5E5B" stroke-width="16" stroke-linecap="round"/></g>
+<g id="leaf-stalks" fill="none" stroke="#AD5E5B" stroke-width="12" stroke-linecap="round"><path d="M80,188 C70,170 78,150 88,126"/><path d="M148,336 C120,330 90,350 62,382"/><path d="M122,412 C135,440 160,462 180,456"/></g>
+<g id="flower-stalks" fill="none" stroke="#AD5E5B" stroke-width="12" stroke-linecap="round"><path d="M118,197 C120,70 260,15 350,42 C402,58 420,88 416,125"/><path d="M153,265 C225,255 172,138 260,138 C335,138 332,240 330,360"/></g>
+<g id="leaves" fill="url(#g)"><use xlink:href="#leaf" transform="translate(88,97) rotate(-18) scale(1.06)"/><use xlink:href="#leaf" transform="translate(74,358) rotate(32) scale(1.06)"/><use xlink:href="#leaf" transform="translate(197,431) rotate(-28) scale(1.06)"/></g>
+<g id="leaf-veins" fill="none" stroke="#3F8448" stroke-width="7" stroke-linecap="round"><use xlink:href="#lv" transform="translate(88,97) rotate(-18) scale(1.06)"/><use xlink:href="#lv" transform="translate(74,358) rotate(32) scale(1.06)"/><use xlink:href="#lv" transform="translate(197,431) rotate(-28) scale(1.06)"/></g>
+<g id="small-flower" transform="translate(418,128) rotate(14) scale(.67)"><use xlink:href="#upper"/><use xlink:href="#lower"/><use xlink:href="#veins"/><use xlink:href="#throat"/></g>
+<g id="main-flower-spur" transform="translate(330,374)"><path d="M22,-28 C40,-34 56,-46 66,-62 C72,-40 60,-20 36,-10Z" fill="#8E6BBF"/></g>
+<g id="main-flower-upper-lip" transform="translate(330,374)"><use xlink:href="#upper"/></g>
+<g id="main-flower-lower-lip" transform="translate(330,374)"><use xlink:href="#lower"/></g>
+<g id="main-flower-veins" transform="translate(330,374)"><use xlink:href="#veins"/></g>
+<g id="main-flower-throat" transform="translate(330,374)"><use xlink:href="#throat"/></g>
+</svg>

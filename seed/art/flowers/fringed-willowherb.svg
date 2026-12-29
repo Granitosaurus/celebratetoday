@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ACE275"/><stop offset="1" stop-color="#74BA50"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6DE88"/><stop offset="1" stop-color="#9FBB60"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="225" cy="85" r="150"><stop offset="0" stop-color="#F8BCEE"/><stop offset="1" stop-color="#E288D8"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC74D2"/><stop offset="1" stop-color="#B94DB0"/></linearGradient>
+<path id="leaf" d="M0,-7 Q14,-28 38,-32 L57,-44 L62,-33 Q76,-33 88,-31 L109,-41 L111,-27 L133,-22 L154,-31 L154,-17 L174,-13 L193,-19 L191,-8 Q207,-4 228,0 Q207,4 191,8 L193,19 L174,13 L154,17 L154,31 L133,22 L111,27 L109,41 L88,31 Q76,33 62,33 L57,44 L38,32 Q14,28 0,7 Z"/>
+<path id="petal" d="M0,0 C-12,-20 -34,-48 -33,-76 C-33,-98 -19,-104 -12,-97 L0,-64 L12,-97 C19,-104 33,-98 33,-76 C34,-48 12,-20 0,0 Z"/>
+<path id="vein" d="M0,-20 L0,-54 M-3,-25 Q-17,-48 -18,-74 M3,-25 Q17,-48 18,-74"/>
+<path id="bud" d="M-9,-6 C-27,-22 -32,-50 -28,-72 Q-19,-83 -13,-68 Q-7,-84 0,-77 L0,-65 L4,-79 Q14,-87 14,-69 Q20,-83 28,-72 C32,-48 25,-22 9,-6 Z"/>
+<path id="bud-front" d="M-6,-12 C-18,-34 -16,-58 -11,-70 Q-4,-75 0,-59 Q5,-75 12,-69 C17,-52 16,-32 6,-12 Z"/>
+<path id="sepals" d="M-7,4 C-22,-6 -28,-22 -27,-47 Q-15,-32 -9,-18 Q-5,-33 0,-43 Q5,-31 9,-18 Q15,-34 27,-47 C28,-22 22,-6 7,4 Z"/>
+</defs>
+<g id="stem"><path d="M247,498 Q250,300 250,135 L262,135 Q265,300 266,498 Q256,504 247,498 Z" fill="url(#st)"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lf)" transform="translate(253,455) rotate(197)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lf)" transform="translate(260,455) rotate(-17)"/></g>
+<g id="leaf-midribs" fill="#E4F2B4">
+<path d="M0,-6 Q90,-6 188,0 Q90,6 0,6 Z" transform="translate(253,455) rotate(197)"/>
+<path d="M0,-6 Q90,-6 188,0 Q90,6 0,6 Z" transform="translate(260,455) rotate(-17)"/>
+</g>
+<g id="pod-left"><path d="M254,438 L108,248" fill="none" stroke="#A2BE62" stroke-width="12.5" stroke-linecap="round"/></g>
+<g id="pod-right"><path d="M260,420 L408,230" fill="none" stroke="#A2BE62" stroke-width="12.5" stroke-linecap="round"/></g>
+<g id="side-flower-left"><g transform="translate(108,248) rotate(-37) scale(.9)"><use href="#bud" fill="url(#bd)"/><use href="#bud-front" fill="#EDA2E4"/></g></g>
+<g id="side-flower-right"><g transform="translate(408,230) rotate(37) scale(.9)"><use href="#bud" fill="url(#bd)"/><use href="#bud-front" fill="#EDA2E4"/></g></g>
+<g id="side-sepals" fill="#BC6C72">
+<use href="#sepals" transform="translate(108,248) rotate(-37) scale(.9)"/>
+<use href="#sepals" transform="translate(408,230) rotate(37) scale(.9)"/>
+</g>
+<g id="main-petals" fill="url(#pt)">
+<g transform="translate(256,127)">
+<path d="M0,0 C-12,-20 -34,-48 -33,-76 C-33,-98 -19,-104 -12,-97 L0,-64 L12,-97 C19,-104 33,-98 33,-76 C34,-48 12,-20 0,0 Z"/>
+<path transform="rotate(90)" d="M0,0 C-12,-20 -34,-48 -33,-76 C-33,-98 -19,-104 -12,-97 L0,-64 L12,-97 C19,-104 33,-98 33,-76 C34,-48 12,-20 0,0 Z"/>
+<path transform="rotate(180)" d="M0,0 C-12,-20 -34,-48 -33,-76 C-33,-98 -19,-104 -12,-97 L0,-64 L12,-97 C19,-104 33,-98 33,-76 C34,-48 12,-20 0,0 Z"/>
+<path transform="rotate(270)" d="M0,0 C-12,-20 -34,-48 -33,-76 C-33,-98 -19,-104 -12,-97 L0,-64 L12,-97 C19,-104 33,-98 33,-76 C34,-48 12,-20 0,0 Z"/>
+</g>
+</g>
+<g id="petal-veins" fill="none" stroke="#C45CBA" stroke-width="5" stroke-linecap="round">
+<g transform="translate(256,127)"><use href="#vein"/><use href="#vein" transform="rotate(90)"/><use href="#vein" transform="rotate(180)"/><use href="#vein" transform="rotate(270)"/></g>
+</g>
+<g id="flower-centre"><circle cx="256" cy="127" r="22" fill="#C45CBA"/><circle cx="256" cy="127" r="17" fill="#FBF3D6"/></g>
+<g id="stamens" fill="#FBF3D6">
+<g transform="translate(256,127)">
+<circle cx="23" cy="-23" r="7"/><circle cx="23" cy="23" r="7"/><circle cx="-23" cy="23" r="7"/><circle cx="-23" cy="-23" r="7"/>
+<path d="M11,-11 L23,-23 M11,11 L23,23 M-11,11 L-23,23 M-11,-11 L-23,-23" stroke="#FBF3D6" stroke-width="6"/>
+</g>
+</g>
+</svg>

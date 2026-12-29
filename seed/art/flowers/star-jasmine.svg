@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="lobe" d="M-11,0 C-15,-40 -27,-78 -36,-108 C-43,-132 -30,-146 -10,-141 C10,-136 26,-140 42,-157 C48,-132 40,-100 29,-76 C19,-52 12,-28 11,0 Z"/>
+<path id="fold" d="M42,-157 C48,-132 40,-100 29,-76 C19,-52 12,-28 9,-4 C5,-40 12,-72 21,-96 C30,-118 33,-138 42,-157 Z"/>
+<radialGradient id="pm" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="155">
+<stop offset="0" stop-color="#DDDCC0"/><stop offset=".45" stop-color="#FFFDF2"/><stop offset="1" stop-color="#FFFDF2"/></radialGradient>
+<radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="155">
+<stop offset="0" stop-color="#C6C5A2"/><stop offset=".55" stop-color="#F1EFDA"/><stop offset="1" stop-color="#FFFDF2"/></radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4DE62"/><stop offset="1" stop-color="#6CBC45"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D5E39A"/><stop offset="1" stop-color="#8DA552"/></linearGradient>
+</defs>
+<g id="stems" fill="none" stroke="#8FA855" stroke-width="16" stroke-linecap="round">
+<path d="M256,300 Q180,230 122,135"/><path d="M256,300 Q330,230 390,135"/><path d="M256,270 Q250,190 258,122"/><path d="M256,270 Q252,360 270,408"/>
+</g>
+<g id="leaf-left" transform="translate(246,312) rotate(147)">
+<path fill="url(#lf)" d="M0,0 C55,-82 175,-82 260,0 C175,82 55,82 0,0Z"/>
+<path fill="#4E9A34" d="M0,0 C80,-6 180,-6 260,0 C175,-82 55,-82 0,0Z" opacity=".4"/>
+</g>
+<g id="leaf-right" transform="translate(266,312) rotate(27)">
+<path fill="url(#lf)" d="M0,0 C55,-82 175,-82 260,0 C175,82 55,82 0,0Z"/>
+<path fill="#4E9A34" d="M0,0 C80,6 180,6 260,0 C175,82 55,82 0,0Z" opacity=".4"/>
+</g>
+<g id="leaf-midribs" fill="#F4FBC8">
+<path transform="translate(246,312) rotate(147)" d="M8,-13 Q130,-24 244,0 Q130,10 8,13Z"/>
+<path transform="translate(266,312) rotate(27)" d="M8,-13 Q130,-24 244,0 Q130,10 8,13Z"/>
+</g>
+<g id="buds" fill="url(#bd)">
+<path d="M258,134 C236,112 240,70 258,22 C278,68 282,112 258,134Z"/>
+<path transform="translate(268,398) rotate(162)" d="M0,8 C-22,-16 -18,-52 0,-98 C20,-54 24,-14 0,8Z"/>
+</g>
+<g id="flower-back-left" transform="translate(120,134) rotate(-14) scale(.68 .65)">
+<g fill="url(#pb)" stroke="#AFAD84" stroke-width="7" stroke-linejoin="round">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<circle r="27" fill="#E9CF6A"/><circle r="10" fill="#A98F2E"/>
+</g>
+<g id="flower-back-right" transform="translate(392,134) rotate(16) scale(.68 .65)">
+<g fill="url(#pb)" stroke="#AFAD84" stroke-width="7" stroke-linejoin="round">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<circle r="27" fill="#E9CF6A"/><circle r="10" fill="#A98F2E"/>
+</g>
+<g id="flower-main-lobes" transform="translate(256,268) rotate(4)">
+<g fill="#8F9068" opacity=".55" transform="translate(5,9)">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+<g fill="url(#pm)" stroke="#B5B48E" stroke-width="5" stroke-linejoin="round">
+<use href="#lobe"/><use href="#lobe" transform="rotate(72)"/><use href="#lobe" transform="rotate(144)"/><use href="#lobe" transform="rotate(216)"/><use href="#lobe" transform="rotate(288)"/>
+</g>
+</g>
+<g id="flower-main-shading" transform="translate(256,268) rotate(4)" fill="#DDDCC0">
+<use href="#fold"/><use href="#fold" transform="rotate(72)"/><use href="#fold" transform="rotate(144)"/><use href="#fold" transform="rotate(216)"/><use href="#fold" transform="rotate(288)"/>
+</g>
+<g id="flower-main-throat" transform="translate(256,268)">
+<circle r="23" fill="#E9CF6A" stroke="#C7A93F" stroke-width="5"/>
+<path d="M0,-10 L3,-3 L10,-3 L4,2 L6,9 L0,5 L-6,9 L-4,2 L-10,-3 L-3,-3Z" fill="#8C7424" stroke="#8C7424" stroke-width="3" stroke-linejoin="round"/>
+</g>
+</svg>

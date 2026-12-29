@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bell" x1="0" y1="0" x2="1" y2="0.7"><stop offset="0" stop-color="#DCD7FA"/><stop offset="0.45" stop-color="#BBB0F8"/><stop offset="1" stop-color="#9C8DEA"/></linearGradient>
+<linearGradient id="bud" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#AEA1EE"/><stop offset="1" stop-color="#7A69CC"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0" stop-color="#97C457"/><stop offset="1" stop-color="#7BAA45"/></linearGradient>
+<path id="bud-shape" d="M0,0 C-20,-6 -25,-30 -22,-48 C-19,-70 -8,-86 0,-95 C8,-86 19,-70 22,-48 C25,-30 20,-6 0,0 Z"/>
+<path id="bud-cup" d="M0,8 C-13,8 -19,-3 -19,-14 L-24,-42 L-9,-17 L0,-36 L9,-17 L24,-42 L19,-14 C19,-3 13,8 0,8 Z"/>
+<path id="bell-shape" d="M0,2 C27,2 39,20 41,48 C43,78 52,103 75,131 C56,132 41,119 28,101 C22,119 13,134 0,146 C-13,134 -22,119 -28,101 C-41,119 -56,132 -75,131 C-52,103 -43,78 -41,48 C-39,20 -27,2 0,2 Z"/>
+<g id="back"><path d="M-42,88 L-27,129 L0,108 L27,129 L42,88 Z" fill="#7462C6"/></g>
+<g id="tips"><path d="M75,131 C61,128 50,118 43,105 C51,121 61,129 75,131 Z M75,131 C63,116 55,104 50,91 L42,110 C52,123 62,130 75,131 Z" fill="#D5CFF8"/><path d="M-75,131 C-63,116 -55,104 -50,91 L-42,110 C-52,123 -62,130 -75,131 Z M0,146 C-9,138 -16,126 -20,117 C-7,121 7,121 20,117 C16,126 9,138 0,146 Z" fill="#E0DCFA"/></g>
+<g id="veins" fill="none" stroke-linecap="round"><path d="M16,38 C20,66 24,84 28,99 M-16,38 C-20,66 -24,84 -28,99" stroke="#7C6CD0" stroke-width="7"/><path d="M0,48 L0,108" stroke="#8D7EDC" stroke-width="5"/></g>
+<path id="shine" d="M-26,32 C-31,54 -31,70 -36,86" fill="none" stroke="#EEECFD" stroke-width="10" stroke-linecap="round"/>
+<path id="calyx" d="M-12,-5 C-4,-10 4,-10 12,-5 C19,-1 22,6 22,12 L46,29 L16,21 L8,18 L1,39 L-7,18 L-16,21 L-46,29 L-22,12 C-22,6 -19,-1 -12,-5 Z"/>
+</defs>
+<g id="leaves" stroke-width="5" stroke-linejoin="round"><path d="M240,468 C190,455 125,425 82,366 C140,402 195,436 246,448 Z" fill="#A9D568" stroke="#A9D568"/><path d="M249,398 C225,375 196,350 182,305 C210,340 235,360 255,378 Z" fill="#98C85A" stroke="#98C85A"/></g>
+<g id="main-stem" fill="none" stroke="url(#st)" stroke-linecap="round"><path d="M234,491 C248,420 263,320 262,240 C262,180 252,145 237,112" stroke-width="13.5"/><path d="M261,190 C264,160 280,148 292,128" stroke-width="12.5"/></g>
+<g id="flower-stalks" fill="none" stroke="url(#st)" stroke-width="12" stroke-linecap="round"><path d="M262,252 C244,170 180,100 148,157"/><path d="M261,262 C280,150 350,88 366,157"/><path d="M258,332 C285,294 338,296 344,352"/></g>
+<g id="buds"><g transform="translate(237 116) rotate(-9)"><use href="#bud-shape" fill="url(#bud)"/><path d="M-5,-20 C-11,-45 -8,-66 0,-84" fill="none" stroke="#DCD7FA" stroke-width="7" stroke-linecap="round"/></g><g transform="translate(292 132) rotate(16)"><use href="#bud-shape" fill="url(#bud)"/><path d="M-5,-20 C-11,-45 -8,-66 0,-84" fill="none" stroke="#DCD7FA" stroke-width="7" stroke-linecap="round"/></g></g>
+<g id="bud-calyxes" fill="#6A9F49"><use href="#bud-cup" transform="translate(237 116) rotate(-9)"/><use href="#bud-cup" transform="translate(292 132) rotate(16)"/></g>
+<g id="bells-back"><use href="#back" transform="translate(148 155) rotate(26)"/><use href="#back" transform="translate(366 155) rotate(-26)"/><use href="#back" transform="translate(344 350) rotate(-7)"/></g>
+<g id="bells-front" fill="url(#bell)"><use href="#bell-shape" transform="translate(148 155) rotate(26)"/><use href="#bell-shape" transform="translate(366 155) rotate(-26)"/><use href="#bell-shape" transform="translate(344 350) rotate(-7)"/></g>
+<g id="bell-lobes"><use href="#tips" transform="translate(148 155) rotate(26)"/><use href="#tips" transform="translate(366 155) rotate(-26)"/><use href="#tips" transform="translate(344 350) rotate(-7)"/></g>
+<g id="bell-veins"><use href="#veins" transform="translate(148 155) rotate(26)"/><use href="#veins" transform="translate(366 155) rotate(-26)"/><use href="#veins" transform="translate(344 350) rotate(-7)"/></g>
+<g id="bell-highlights"><use href="#shine" transform="translate(148 155) rotate(26)"/><use href="#shine" transform="translate(366 155) rotate(-26)"/><use href="#shine" transform="translate(344 350) rotate(-7)"/></g>
+<g id="calyxes" fill="#6A9F49"><use href="#calyx" transform="translate(148 155) rotate(26)"/><use href="#calyx" transform="translate(366 155) rotate(-26)"/><use href="#calyx" transform="translate(344 350) rotate(-7)"/></g>
+</svg>

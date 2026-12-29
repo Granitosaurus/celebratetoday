@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="g" cx="0.34" cy="0.22" r="0.85">
+<stop offset="0" stop-color="#D2F766"/><stop offset="0.6" stop-color="#AADD48"/><stop offset="1" stop-color="#80BA38"/>
+</radialGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0.3" y2="1">
+<stop offset="0" stop-color="#F0F1F2"/><stop offset="0.6" stop-color="#D0D3D6"/><stop offset="1" stop-color="#999DA2"/>
+</linearGradient>
+<radialGradient id="p" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="28">
+<stop offset="0.15" stop-color="#C955A8"/><stop offset="0.55" stop-color="#EC8BD3"/><stop offset="1" stop-color="#F6ACE2"/>
+</radialGradient>
+<path id="pt" d="M-3 -3 C-5 -10 -12 -17 -11 -22 C-10 -28 -4 -28 0 -25 C4 -28 10 -28 11 -22 C12 -17 5 -10 3 -3 Z"/>
+<g id="f" fill="url(#p)">
+<use href="#pt"/><use href="#pt" transform="rotate(72)"/><use href="#pt" transform="rotate(144)"/><use href="#pt" transform="rotate(216)"/><use href="#pt" transform="rotate(288)"/>
+</g>
+<g id="c"><circle r="7" fill="#F9E3F1"/><circle r="2.8" fill="#7A2E4A"/></g>
+<g id="b"><path d="M-7 3 Q0 14 7 3 Z" fill="#7A2E4A"/><ellipse cy="-2" rx="7" ry="9" fill="#B8489A"/></g>
+</defs>
+
+<g id="stones-back" fill="url(#s)">
+<path d="M22 394 Q24 366 50 362 Q74 364 80 396 Q50 408 22 394Z"/>
+<path d="M434 392 Q444 360 468 362 Q492 372 492 396 Q464 408 434 392Z"/>
+</g>
+
+<g id="cushion-base">
+<path d="M36 372 C40 264 140 176 256 176 C372 176 472 264 476 372 C470 398 400 406 256 406 C112 406 42 398 36 372Z" fill="url(#g)"/>
+<path fill="#80B93A" d="M37 368 L24 355 L40 348 L30 330 L46 325 L39 305 L56 302 L52 282 L69 280 L68 261 L85 260 L86 240 L102 242 L106 222 L121 227 L128 207 L141 213 L151 194 L163 202 L177 183 L187 194 L204 175 L212 188 L232 170 L238 184 L256 167 L266 182 L284 170 L292 185 L312 175 L318 190 L339 184 L343 200 L364 195 L366 212 L387 210 L386 227 L408 228 L404 244 L426 246 L421 262 L443 267 L436 281 L458 289 L448 302 L469 313 L458 325 L478 340 L464 348 L482 366 L468 374 L440 340 L380 240 L256 190 L132 240 L72 340Z"/>
+</g>
+
+<g id="cushion-shadow">
+<path d="M476 372 C473 290 428 228 372 200 C416 260 420 316 380 350 C320 392 150 392 37 374 C46 398 112 406 256 406 C400 406 470 398 476 372Z" fill="#5C942E" opacity="0.75"/>
+</g>
+
+<g id="cushion-highlight">
+<ellipse cx="196" cy="226" rx="90" ry="34" transform="rotate(-20 196 226)" fill="#A5D556" opacity="0.4"/>
+</g>
+
+<g id="leaf-texture" fill="none" stroke-width="7" stroke-linecap="round">
+<path stroke="#DCF794" d="M172 200 l-5 -11 M214 196 l1 -12 M255 200 l5 -11 M298 204 l3 -12 M128 232 l-9 -9 M286 232 l6 -11 M330 228 l7 -10 M356 252 l9 -8 M308 266 l4 -12 M344 290 l9 -8 M394 272 l10 -7 M286 316 l3 -12 M376 322 l10 -6 M320 350 l5 -11 M262 364 l1 -12 M80 290 l-10 -7 M416 310 l11 -5"/>
+<path stroke="#4E8628" d="M236 224 l-2 -12 M320 246 l5 -11 M372 236 l7 -9 M332 272 l5 -11 M370 290 l9 -8 M416 284 l9 -8 M308 302 l3 -12 M350 326 l7 -10 M398 342 l10 -6 M442 340 l11 -4 M286 350 l2 -12 M338 372 l5 -11 M380 374 l8 -9 M212 378 l-2 -12 M150 380 l-4 -11 M436 372 l10 -6 M96 374 l-7 -9 M298 390 l2 -11"/>
+</g>
+
+<g id="buds">
+<use href="#b" transform="translate(304 214) rotate(20)"/>
+<use href="#b" transform="translate(348 318) rotate(30)"/>
+<use href="#b" transform="translate(92 368) rotate(-30)"/>
+<use href="#b" transform="translate(272 376) rotate(10)"/>
+</g>
+
+<g id="flowers-sparse">
+<use href="#f" transform="translate(344 250) rotate(18) scale(0.92 0.86)"/>
+<use href="#f" transform="translate(422 326) rotate(40) scale(0.72 0.9)"/>
+<use href="#f" transform="translate(318 340) rotate(-12) scale(0.95)"/>
+</g>
+
+<g id="flowers-dense">
+<use href="#f" transform="translate(170 218) rotate(-10) scale(0.95 0.82)"/>
+<use href="#f" transform="translate(223 209) rotate(22) scale(0.95 0.8)"/>
+<use href="#f" transform="translate(121 248) rotate(14) scale(0.86 0.92)"/>
+<use href="#f" transform="translate(199 253) rotate(40)"/>
+<use href="#f" transform="translate(257 240) rotate(-6) scale(1 0.92)"/>
+<use href="#f" transform="translate(82 292) rotate(-25) scale(0.76 0.95)"/>
+<use href="#f" transform="translate(147 289) rotate(5) scale(1.04)"/>
+<use href="#f" transform="translate(239 290) rotate(30) scale(1.04)"/>
+<use href="#f" transform="translate(194 309) rotate(-18) scale(1.04)"/>
+<use href="#f" transform="translate(98 339) rotate(20) scale(0.9 0.98)"/>
+<use href="#f" transform="translate(147 341) rotate(48) scale(1.04)"/>
+<use href="#f" transform="translate(245 338) rotate(8) scale(1.04)"/>
+<use href="#f" transform="translate(196 362) rotate(-32)"/>
+</g>
+
+<g id="flower-centres">
+<use href="#c" x="344" y="250"/><use href="#c" x="422" y="326"/><use href="#c" x="318" y="340"/>
+<use href="#c" x="170" y="218"/><use href="#c" x="223" y="209"/><use href="#c" x="121" y="248"/><use href="#c" x="199" y="253"/><use href="#c" x="257" y="240"/><use href="#c" x="82" y="292"/><use href="#c" x="147" y="289"/><use href="#c" x="239" y="290"/><use href="#c" x="194" y="309"/><use href="#c" x="98" y="339"/><use href="#c" x="147" y="341"/><use href="#c" x="245" y="338"/><use href="#c" x="196" y="362"/>
+</g>
+
+<g id="stones-front" fill="url(#s)">
+<path d="M54 414 Q58 384 96 382 Q134 386 142 414 Q100 428 54 414Z"/>
+<path d="M132 420 Q146 394 184 396 Q216 402 218 420 Q176 432 132 420Z"/>
+<path d="M298 418 Q308 390 346 388 Q382 394 388 418 Q342 432 298 418Z"/>
+<path d="M378 414 Q392 388 424 384 Q456 390 462 410 Q422 428 378 414Z"/>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8ee6a"/><stop offset="1" stop-color="#6cc43c"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6cc03c"/><stop offset="1" stop-color="#4c9a2e"/></linearGradient>
+<linearGradient id="bf" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#ff7ea2"/><stop offset=".55" stop-color="#f23f6e"/><stop offset="1" stop-color="#d92b5a"/></linearGradient>
+<linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cc2a58"/><stop offset="1" stop-color="#a81c45"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbdd0"/><stop offset="1" stop-color="#f57da0"/></linearGradient>
+<path id="leaf" d="M0,0 Q10,20 30,19 L37,11 Q52,20 63,8 L66,-1 Q82,0 86,-16 L83,-24 Q98,-28 100,-44 L93,-49 Q104,-58 103,-76 Q88,-73 80,-79 L74,-72 Q56,-70 30,-56 Q36,-80 52,-90 L47,-97 Q52,-112 42,-118 L35,-116 Q35,-134 20,-138 L15,-134 Q12,-150 0,-160 Q-12,-150 -15,-134 L-20,-138 Q-35,-134 -35,-116 L-42,-118 Q-52,-112 -47,-97 L-52,-90 Q-36,-80 -30,-56 Q-56,-70 -74,-72 L-80,-79 Q-88,-73 -103,-76 Q-104,-58 -93,-49 L-100,-44 Q-98,-28 -83,-24 L-86,-16 Q-82,0 -66,-1 L-63,8 Q-52,20 -37,11 L-30,19 Q-10,20 0,0Z"/>
+<path id="veins" d="M-8,0 L-4,-128 Q0,-134 4,-128 L8,0Z M-3,-8 L74,-60 Q81,-60 78,-53 L6,6Z M3,-8 L-74,-60 Q-81,-60 -78,-53 L-6,6Z M0,-7 L54,-1 Q60,4 53,7 L0,8Z M0,-7 L-54,-1 Q-60,4 -53,7 L0,8Z"/>
+<path id="bud" d="M0,0 C6,6 15.5,32 15,51 C14.5,67 7,76 0,76 C-7,76 -14.5,67 -15,51 C-15.5,32 -6,6 0,0Z"/>
+<path id="star" d="M0,-31 Q9,-20 9.5,-12 Q18,-14 29.5,-9.5 Q23,3 15,5 Q21,13 18,25 Q6,22 0,16 Q-6,22 -18,25 Q-21,13 -15,5 Q-23,3 -29.5,-9.5 Q-18,-14 -9.5,-12 Q-9,-20 0,-31Z"/>
+</defs>
+<g id="twig" fill="none" stroke-linecap="round">
+<path d="M28,226 Q140,196 262,180 T486,136" stroke="#8d5f43" stroke-width="17"/>
+<path d="M30,222 Q140,192 262,176 T484,133" stroke="#bd8c6c" stroke-width="7"/>
+</g>
+<g id="leaf-back"><use href="#leaf" fill="url(#lb)" transform="translate(263,126) rotate(4) scale(.66)"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lf)" transform="translate(170,144) rotate(-55) scale(.9)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lf)" transform="translate(354,128) rotate(56) scale(.9)"/></g>
+<g id="leaf-veins">
+<use href="#veins" fill="#c4e88a" transform="translate(263,126) rotate(4) scale(.66)"/>
+<use href="#veins" fill="#eefcc8" transform="translate(170,144) rotate(-55) scale(.9)"/>
+<use href="#veins" fill="#eefcc8" transform="translate(354,128) rotate(56) scale(.9)"/>
+</g>
+<g id="shoot-stalks" fill="none" stroke="#b9e27a" stroke-width="10" stroke-linecap="round">
+<path d="M262,180 Q256,152 263,126"/><path d="M262,180 Q214,180 170,144"/><path d="M262,180 Q316,170 354,128"/><path d="M262,178 L262,182" stroke-width="18"/>
+</g>
+<g id="cluster-stem" fill="none" stroke="#A9D46A" stroke-linecap="round">
+<path d="M262,180 Q278,198 262,232 Q252,280 258,390" stroke-width="11"/>
+<path d="M263,212 L240,218 M265,218 L282,214 M258,262 L238,263 M256,268 L280,259" stroke-width="8"/>
+</g>
+<g id="buds-back">
+<use href="#bud" fill="url(#bb)" transform="translate(240,216) rotate(50)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(282,212) rotate(-48)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(236,264) rotate(30)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(282,260) rotate(-28)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(238,322) rotate(19)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(278,320) rotate(-19)"/>
+<use href="#bud" fill="url(#bb)" transform="translate(257,338)"/>
+</g>
+<g id="buds-front">
+<use href="#bud" fill="url(#bf)" transform="translate(229,291) rotate(17)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(287,295) rotate(-16)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(258,299) rotate(2)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(241,352) rotate(8)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(275,354) rotate(-10)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(263,389) rotate(4)"/>
+<use href="#bud" fill="url(#bf)" transform="translate(254,416) rotate(-1)"/>
+</g>
+<g id="bud-highlights" fill="#ffc0d2">
+<ellipse transform="translate(229,291) rotate(17)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(258,299) rotate(2)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(241,352) rotate(8)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(263,389) rotate(4)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(254,416) rotate(-1)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(287,295) rotate(-16)" cx="-5" cy="49" rx="4.5" ry="15"/>
+<ellipse transform="translate(275,354) rotate(-10)" cx="-5" cy="49" rx="4.5" ry="15"/>
+</g>
+<g id="open-flowers">
+<path fill="#a81c45" d="M250,210 L214,231 L232,251Z M268,208 L304,225 L285,247Z M258,238 L245,271 L272,272Z M276,269 L310,276 L294,297Z"/>
+<use href="#star" fill="url(#pt)" transform="translate(223,240) rotate(-18) scale(.92)"/>
+<use href="#star" fill="url(#pt)" transform="translate(294,233) rotate(20) scale(.92)"/>
+<use href="#star" fill="url(#pt)" transform="translate(258,269) rotate(4) scale(.92)"/>
+<use href="#star" fill="url(#pt)" transform="translate(299,283) rotate(34) scale(.92)"/>
+</g>
+<g id="flower-centres">
+<g fill="#fff0f3"><circle cx="223" cy="240" r="10"/><circle cx="294" cy="233" r="10"/><circle cx="258" cy="269" r="10"/><circle cx="299" cy="283" r="10"/></g>
+<g fill="#c84a74"><circle cx="223" cy="240" r="3.5"/><circle cx="294" cy="233" r="3.5"/><circle cx="258" cy="269" r="3.5"/><circle cx="299" cy="283" r="3.5"/></g>
+</g>
+</svg>

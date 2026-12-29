@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="lf" d="M16 -5 L40 -24 Q48 -38 64 -44 L63 -37 Q72 -52 87 -56 L86 -49 Q97 -63 111 -64 L109 -57 Q122 -69 136 -67 L133 -61 Q148 -70 161 -63 L157 -58 Q172 -63 183 -52 L178 -49 Q193 -50 203 -38 L198 -37 Q212 -35 218 -23 L214 -23 Q227 -15 246 0 Q227 15 214 23 L218 23 Q212 35 198 37 L203 38 Q193 50 178 49 L183 52 Q172 63 157 58 L161 63 Q148 70 133 61 L136 67 Q122 69 109 57 L111 64 Q97 63 86 49 L87 56 Q72 52 63 37 L64 44 Q48 38 40 24 L16 5Z"/>
+<linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="180" y2="-60"><stop offset="0" stop-color="#bdea90"/><stop offset="1" stop-color="#72bd5a"/></linearGradient>
+<linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="60" y1="-60" x2="180" y2="60"><stop offset="0" stop-color="#c0ec93"/><stop offset="1" stop-color="#6cb455"/></linearGradient>
+<linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="180" y2="-60"><stop offset="0" stop-color="#96d273"/><stop offset="1" stop-color="#55a047"/></linearGradient>
+<linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="60" y1="-60" x2="180" y2="60"><stop offset="0" stop-color="#fb8a55"/><stop offset="1" stop-color="#d8432f"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#514368"/><stop offset=".55" stop-color="#2a2139"/><stop offset="1" stop-color="#17131f"/></radialGradient>
+<path id="v1" d="M2 0 Q110 -5 218 0"/>
+<path id="v2" d="M58 -2 Q82 -12 94 -37 M58 -2 Q82 8 94 35 M100 -3 Q125 -14 138 -42 M100 -3 Q125 8 138 40 M145 -2 Q166 -12 177 -33 M145 -2 Q166 8 177 31"/>
+<path id="c" d="M0 -17 L5 -7 L16 -9 L10 1 L15 12 L3 9 L-4 18 L-7 7 L-18 6 L-9 -2 L-13 -13 L-3 -8Z" fill="#94695a" stroke="#94695a" stroke-width="3" stroke-linejoin="round"/>
+<circle id="d" r="6" fill="#20141a"/>
+</defs>
+<g id="twig" fill="none" stroke-linecap="round">
+<path d="M190 172 Q236 156 262 146 T326 122" stroke="#7a5241" stroke-width="22"/>
+<path d="M192 166 Q236 150 262 140 T322 118" stroke="#a87b62" stroke-width="7"/>
+</g>
+<g id="leaf-back"><use href="#lf" fill="url(#g3)" transform="translate(246 148) rotate(-149) scale(.97)"/></g>
+<g id="leaf-left"><use href="#lf" fill="url(#g1)" transform="translate(236 156) rotate(156) scale(.95)"/></g>
+<g id="leaf-right"><use href="#lf" fill="url(#g2)" transform="translate(278 144) rotate(22) scale(.92)"/></g>
+<g id="leaf-red"><use href="#lf" fill="url(#gr)" transform="translate(276 134) rotate(-29) scale(.95)"/></g>
+<g id="leaf-veins" fill="none" stroke-linecap="round">
+<g stroke="#def4bc" transform="translate(246 148) rotate(-149) scale(.97)"><use href="#v1" stroke-width="12"/><use href="#v2" stroke-width="8.5"/></g>
+<g stroke="#eefad6" transform="translate(236 156) rotate(156) scale(.95)"><use href="#v1" stroke-width="12"/><use href="#v2" stroke-width="8.5"/></g>
+<g stroke="#eefad6" transform="translate(278 144) rotate(22) scale(.92)"><use href="#v1" stroke-width="12"/><use href="#v2" stroke-width="8.5"/></g>
+<g stroke="#ffd6ae" transform="translate(276 134) rotate(-29) scale(.95)"><use href="#v1" stroke-width="12"/><use href="#v2" stroke-width="8.5"/></g>
+</g>
+<g id="berry-stalks" fill="none" stroke="#c4604a" stroke-linecap="round" stroke-linejoin="round">
+<path d="M258 148 Q250 196 256 248" stroke-width="17"/>
+<path stroke-width="12" d="M255 226 Q190 240 160 300 M256 230 Q322 244 352 314 M256 248 Q270 290 263 348 M255 240 Q180 290 164 386 M256 248 Q222 330 232 430 M256 244 Q324 300 328 404"/>
+</g>
+<g id="berries-back" fill="url(#b)">
+<circle cx="160" cy="302" r="37"/><circle cx="352" cy="316" r="37"/><circle cx="263" cy="346" r="37"/>
+</g>
+<g id="berries-front" fill="url(#b)">
+<circle cx="164" cy="388" r="39"/><circle cx="232" cy="432" r="39"/><circle cx="328" cy="406" r="39"/>
+</g>
+<g id="berry-crowns">
+<g transform="translate(145 336) scale(.92)"><use href="#c"/><use href="#d"/></g>
+<g transform="translate(365 351) scale(.92)"><use href="#c"/><use href="#d"/></g>
+<g transform="translate(265 382) scale(.92)"><use href="#c"/><use href="#d"/></g>
+<g transform="translate(150 426) scale(.92)"><use href="#c"/><use href="#d"/></g>
+<g transform="translate(231 471) scale(.92)"><use href="#c"/><use href="#d"/></g>
+<g transform="translate(339 445) scale(.92)"><use href="#c"/><use href="#d"/></g>
+</g>
+<g id="berry-highlights" fill="#bebcda">
+<ellipse cx="147" cy="290" rx="15" ry="11" transform="rotate(-35 147 290)"/>
+<ellipse cx="339" cy="304" rx="15" ry="11" transform="rotate(-35 339 304)"/>
+<ellipse cx="250" cy="334" rx="15" ry="11" transform="rotate(-35 250 334)"/>
+<ellipse cx="150" cy="375" rx="16" ry="12" transform="rotate(-35 150 375)"/>
+<ellipse cx="218" cy="419" rx="16" ry="12" transform="rotate(-35 218 419)"/>
+<ellipse cx="314" cy="393" rx="16" ry="12" transform="rotate(-35 314 393)"/>
+</g>
+</svg>

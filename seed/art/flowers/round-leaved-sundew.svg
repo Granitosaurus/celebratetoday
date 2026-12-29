@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bl" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF79A"/><stop offset="0.65" stop-color="#F2DA45"/><stop offset="1" stop-color="#C9B234"/></radialGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="120" y1="220" x2="390" y2="480"><stop offset="0" stop-color="#D6E66C"/><stop offset="1" stop-color="#A3BA3C"/></linearGradient>
+<radialGradient id="dw" cx="0.4" cy="0.35" r="0.65"><stop offset="0" stop-color="#FFE4E6"/><stop offset="0.6" stop-color="#FFB4BC"/><stop offset="1" stop-color="#E4596E"/></radialGradient>
+<path id="hair" fill="none" stroke="#D4213D" stroke-linecap="round" d="M0-55Q0-88 2-121M17-52Q27-84 38-103M32-44Q52-71 68-93M44-32Q71-52 93-66M52-17Q84-27 112-34M55 0Q88 0 106 3M52 17Q84 27 115 40M44 32Q71 52 86 65M32 44Q52 71 72 99M17 52Q27 84 33 101M0 55Q0 88-3 118M-17 52Q-27 84-36 106M-32 44Q-52 71-67 94M-44 32Q-71 52-92 66M-52 17Q-84 27-111 34M-55 0Q-88 0-107-2M-52-17Q-84-27-116-39M-44-32Q-71-52-86-65M-32-44Q-52-71-71-99M-17-52Q-27-84-32-103"/>
+<g id="dew" fill="url(#dw)"><circle cx="2" cy="-121" r="11"/><circle cx="38" cy="-103" r="10"/><circle cx="68" cy="-93" r="11"/><circle cx="93" cy="-66" r="10"/><circle cx="112" cy="-34" r="11"/><circle cx="106" cy="3" r="10"/><circle cx="115" cy="40" r="11"/><circle cx="86" cy="65" r="10"/><circle cx="72" cy="99" r="11"/><circle cx="33" cy="101" r="10"/><circle cx="-3" cy="118" r="11"/><circle cx="-36" cy="106" r="10"/><circle cx="-67" cy="94" r="11"/><circle cx="-92" cy="66" r="10"/><circle cx="-111" cy="34" r="11"/><circle cx="-107" cy="-2" r="10"/><circle cx="-116" cy="-39" r="11"/><circle cx="-86" cy="-65" r="10"/><circle cx="-71" cy="-99" r="11"/><circle cx="-32" cy="-103" r="10"/></g>
+<g id="shine" fill="#FFFFFF"><circle cx="-1" cy="-125" r="4"/><circle cx="35" cy="-107" r="4"/><circle cx="65" cy="-97" r="4"/><circle cx="90" cy="-70" r="4"/><circle cx="109" cy="-38" r="4"/><circle cx="103" cy="-1" r="4"/><circle cx="112" cy="36" r="4"/><circle cx="83" cy="61" r="4"/><circle cx="69" cy="95" r="4"/><circle cx="30" cy="97" r="4"/><circle cx="-6" cy="114" r="4"/><circle cx="-39" cy="102" r="4"/><circle cx="-70" cy="90" r="4"/><circle cx="-95" cy="62" r="4"/><circle cx="-114" cy="30" r="4"/><circle cx="-110" cy="-6" r="4"/><circle cx="-119" cy="-43" r="4"/><circle cx="-89" cy="-69" r="4"/><circle cx="-74" cy="-103" r="4"/><circle cx="-35" cy="-107" r="4"/></g>
+<g id="blade"><circle r="63" fill="url(#bl)"/><circle r="61" fill="none" stroke="#B5A432" stroke-width="5"/></g>
+<g id="dots" fill="#8E1B2C"><circle cx="4" cy="2" r="5.5"/><circle cx="14" cy="-25" r="5.5"/><circle cx="-22" cy="-10" r="5.5"/><circle cx="-6" cy="27" r="5.5"/><circle cx="31" cy="10" r="5.5"/><circle cx="41" cy="-21" r="5"/><circle cx="-14" cy="-43" r="5"/><circle cx="-43" cy="14" r="5"/><circle cx="23" cy="41" r="5"/><circle cx="-40" cy="-27" r="4.5"/><circle cx="-27" cy="42" r="4.5"/></g>
+</defs>
+<g id="stalks-back" fill="none" stroke="url(#st)" stroke-width="20" stroke-linecap="round">
+<path d="M250 470C205 420 148 345 124 246"/><path d="M262 470C307 420 364 345 388 246"/>
+</g>
+<g id="leaf-back-left" transform="translate(124 246)"><use href="#hair" transform="scale(.8)" stroke-width="10"/><use href="#blade" transform="scale(.8)"/><use href="#dots" transform="scale(.8)"/></g>
+<g id="leaf-back-right" transform="translate(388 246)"><use href="#hair" transform="scale(-.8 .8)" stroke-width="10"/><use href="#blade" transform="scale(.8)"/><use href="#dots" transform="scale(.8) rotate(70)"/></g>
+<g id="stalks-front" fill="none" stroke="url(#st)" stroke-width="17" stroke-linecap="round">
+<path d="M248 472C200 464 140 440 108 394"/><path d="M264 472C312 464 372 440 404 394"/>
+</g>
+<g id="leaf-front-left" transform="translate(108 394)"><use href="#hair" transform="scale(.66)" stroke-width="11"/><use href="#blade" transform="scale(.66)"/><use href="#dots" transform="scale(.66) rotate(-40)"/></g>
+<g id="leaf-front-right" transform="translate(404 394)"><use href="#hair" transform="scale(-.66 .66)" stroke-width="11"/><use href="#blade" transform="scale(.66)"/><use href="#dots" transform="scale(.66) rotate(130)"/></g>
+<g id="stalk-center"><path fill="url(#st)" d="M244 205C248 290 242 390 242 470L270 470C270 390 264 290 268 205Z"/></g>
+<g id="hairs-center" transform="translate(256 148)"><use href="#hair" stroke-width="9"/></g>
+<g id="blade-center" transform="translate(256 148)"><use href="#blade"/></g>
+<g id="dots-center" transform="translate(256 148)"><use href="#dots"/></g>
+<g id="droplets">
+<use href="#dew" transform="translate(124 246) scale(.8)"/><use href="#dew" transform="translate(388 246) scale(-.8 .8)"/>
+<use href="#dew" transform="translate(108 394) scale(.66)"/><use href="#dew" transform="translate(404 394) scale(-.66 .66)"/>
+<use href="#dew" transform="translate(256 148)"/>
+</g>
+<g id="droplet-highlights">
+<use href="#shine" transform="translate(124 246) scale(.8)"/><use href="#shine" transform="translate(383 246) scale(-.8 .8)"/>
+<use href="#shine" transform="translate(108 394) scale(.66)"/><use href="#shine" transform="translate(400 394) scale(-.66 .66)"/>
+<use href="#shine" transform="translate(256 148)"/>
+</g>
+<g id="rosette-base"><ellipse cx="256" cy="472" rx="34" ry="19" fill="#A9BC42"/><ellipse cx="248" cy="466" rx="20" ry="10" fill="#D3E272"/></g>
+</svg>

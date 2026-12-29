@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ADDB72"/><stop offset="1" stop-color="#70A84C"/></linearGradient>
+  <linearGradient id="tw" gradientUnits="userSpaceOnUse" x1="200" y1="150" x2="300" y2="360"><stop offset="0" stop-color="#A9604A"/><stop offset="1" stop-color="#7C3F31"/></linearGradient>
+  <radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="0" cy="-130" r="84"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#FBF8F5"/><stop offset="1" stop-color="#C5B6BF"/></radialGradient>
+  <radialGradient id="bd" cx="0.36" cy="0.32" r="0.72"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.55" stop-color="#EFE8E9"/><stop offset="1" stop-color="#BBAAB3"/></radialGradient>
+  <radialGradient id="cup" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#4E0A1C"/><stop offset="0.65" stop-color="#6B1228"/><stop offset="1" stop-color="#8E2440"/></radialGradient>
+  <radialGradient id="dc" cx="0.36" cy="0.32" r="0.75"><stop offset="0" stop-color="#E6F58C"/><stop offset="1" stop-color="#A9C840"/></radialGradient>
+  <path id="leaf" d="M0 0C26 -23 68 -25 122 0C68 25 26 23 0 0Z"/>
+  <path id="petal" d="M-17 -44C-22 -64 -69 -68 -69 -123C-69 -165 -39 -194 0 -194C39 -194 69 -165 69 -123C69 -68 22 -64 17 -44Z"/>
+  <g id="st"><path d="M0 -55Q3 -68 0 -80" fill="none" stroke="#F0B4BC" stroke-width="7" stroke-linecap="round"/><circle cy="-82" r="7.5" fill="#EB9AA8"/></g>
+</defs>
+
+<g id="twig" fill="none" stroke="url(#tw)" stroke-linecap="round">
+  <path d="M40 472C130 400 190 330 256 256S390 110 462 44" stroke-width="22"/>
+  <path d="M232 250C190 190 150 140 134 92" stroke-width="15"/>
+  <path d="M236 278C262 340 254 400 262 450" stroke-width="15"/>
+</g>
+
+<g id="leaves" fill="url(#lf)">
+  <use xlink:href="#leaf" transform="translate(88 434) rotate(-106)"/>
+  <use xlink:href="#leaf" transform="translate(89 433) rotate(8)"/>
+  <use xlink:href="#leaf" transform="translate(418 88) rotate(-169)"/>
+  <use xlink:href="#leaf" transform="translate(414 92) rotate(56)"/>
+  <use xlink:href="#leaf" transform="translate(152 135) rotate(178) scale(.92)"/>
+</g>
+
+<g id="leaf-veins" fill="none" stroke="#DCF0B0" stroke-width="5" stroke-linecap="round">
+  <path d="M12 0H92" transform="translate(88 434) rotate(-106)"/>
+  <path d="M12 0H92" transform="translate(89 433) rotate(8)"/>
+  <path d="M12 0H92" transform="translate(418 88) rotate(-169)"/>
+  <path d="M12 0H92" transform="translate(414 92) rotate(56)"/>
+  <path d="M12 0H84" transform="translate(152 135) rotate(178)"/>
+</g>
+
+<g id="buds">
+  <circle cx="129" cy="70" r="35" fill="url(#bd)"/>
+  <path d="M101 90Q116 92 125 82Q133 98 143 88Q154 92 160 79Q159 108 136 112Q110 116 101 90Z" fill="#94503D"/>
+  <circle cx="263" cy="455" r="35" fill="url(#bd)"/>
+  <path d="M230 442Q241 434 251 442Q263 425 274 441Q286 433 296 442Q290 415 263 414Q236 415 230 442Z" fill="#94503D"/>
+</g>
+
+<g id="petals" fill="url(#pt)">
+  <use xlink:href="#petal" transform="translate(256 252)"/>
+  <use xlink:href="#petal" transform="translate(256 252) rotate(72)"/>
+  <use xlink:href="#petal" transform="translate(256 252) rotate(144)"/>
+  <use xlink:href="#petal" transform="translate(256 252) rotate(216)"/>
+  <use xlink:href="#petal" transform="translate(256 252) rotate(288)"/>
+</g>
+
+<g id="petal-shading" fill="#CDC0C8" opacity="0.7">
+  <path id="sh" d="M66 -140C76 -96 52 -76 26 -61C20 -55 18 -50 17 -46L8 -60C12 -74 32 -80 48 -92C62 -104 67 -120 66 -140Z" transform="translate(256 252)"/>
+  <use xlink:href="#sh" transform="rotate(72 256 252)"/>
+  <use xlink:href="#sh" transform="rotate(144 256 252)"/>
+  <use xlink:href="#sh" transform="rotate(216 256 252)"/>
+  <use xlink:href="#sh" transform="rotate(288 256 252)"/>
+</g>
+
+<g id="centre-cup">
+  <circle cx="256" cy="252" r="67" fill="url(#cup)"/>
+</g>
+
+<g id="stamens" transform="translate(256 252)">
+  <use xlink:href="#st"/><use xlink:href="#st" transform="rotate(16.36)"/><use xlink:href="#st" transform="rotate(32.73)"/><use xlink:href="#st" transform="rotate(49.09)"/><use xlink:href="#st" transform="rotate(65.45)"/><use xlink:href="#st" transform="rotate(81.82)"/><use xlink:href="#st" transform="rotate(98.18)"/><use xlink:href="#st" transform="rotate(114.55)"/><use xlink:href="#st" transform="rotate(130.91)"/><use xlink:href="#st" transform="rotate(147.27)"/><use xlink:href="#st" transform="rotate(163.64)"/><use xlink:href="#st" transform="rotate(180)"/><use xlink:href="#st" transform="rotate(196.36)"/><use xlink:href="#st" transform="rotate(212.73)"/><use xlink:href="#st" transform="rotate(229.09)"/><use xlink:href="#st" transform="rotate(245.45)"/><use xlink:href="#st" transform="rotate(261.82)"/><use xlink:href="#st" transform="rotate(278.18)"/><use xlink:href="#st" transform="rotate(294.55)"/><use xlink:href="#st" transform="rotate(310.91)"/><use xlink:href="#st" transform="rotate(327.27)"/><use xlink:href="#st" transform="rotate(343.64)"/>
+</g>
+
+<g id="central-disc">
+  <circle cx="256" cy="252" r="26" fill="url(#dc)"/>
+</g>
+
+<g id="stigma">
+  <circle cx="256" cy="252" r="9" fill="#44511A"/>
+</g>
+</svg>

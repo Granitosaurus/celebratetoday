@@ -1,5 +1,9 @@
 """/calendars: the Public and Mine tabs."""
 
+import re
+import sqlite3
+
+import pytest
 from conftest import login_as, make_user
 from test_flow import make_event, post
 
@@ -41,3 +45,50 @@ def test_a_new_calendar_that_fails_comes_back_to_the_form(client):
     r = post(client, "/my/calendars", {"title": " "})
     assert r.headers["location"] == "/calendars?tab=mine#new-calendar"
     assert "/calendars?tab=mine" in client.get("/my").text
+
+
+def test_calendars_filter_by_tag(client):
+    ev = {"name": "Fox", "emoji": "🦊", "month": 10, "day": 1, "scope": "LT", "tags": "animals"}
+    specs = [
+        {"title": "Animals", "tag": "oftheday", "events": [ev]},
+        {"title": "Moon", "tag": "sky", "events": [ev]},
+        {"title": "Name Days: Lithuania", "events": [ev]},
+        {"title": "Lithuania", "country": "LT", "events": [ev]},
+        {"title": "Odds", "events": [ev]},
+    ]
+    bob = make_user("bob@example.social")
+    with db.connect() as conn:
+        for spec in specs:
+            services.import_calendar_spec(conn, spec)
+        mine = services.create_calendar(conn, bob, "Bob days")
+        conn.execute("UPDATE calendars SET tag = 'sky' WHERE id = ?", (mine["id"],))
+        assert services.get_calendar(conn, mine["id"])["shown_tag"] == ""  # site calendars only
+        with pytest.raises(services.InputError):
+            services.import_calendar_spec(conn, {"title": "X", "tag": "food", "events": []})
+
+    def titles(query):
+        main = client.get("/calendars" + query).text.split("<main")[1].split("</main>")[0]
+        return set(re.findall(r'class="cal-link"[^>]*>([^<]+)<', main)), main
+
+    everything, main = titles("")
+    assert {s["title"] for s in specs} <= everything
+    assert main.count('class="tag-chip" href="/calendars?tag=sky"') == 2  # the filter, the card
+    assert titles("?tag=oftheday")[0] == {"Animals"}
+    assert titles("?tag=sky")[0] == {"Moon"}
+    assert titles("?tag=namedays")[0] == {"Name Days: Lithuania"}
+    assert titles("?tag=national")[0] == {"Lithuania"}
+    assert titles("?tag=nonsense")[0] == everything
+    # sorting keeps the tag, and the other way round
+    main = titles("?tag=sky&sort=newest")[1]
+    assert 'name="tag" value="sky"' in main and "?tag=national&amp;sort=newest" in main
+
+
+def test_the_calendar_tag_comes_with_an_upgrade(tmp_path):
+    path = tmp_path / "old.sqlite3"
+    db.init_db(path)
+    with sqlite3.connect(path) as conn:
+        conn.execute("ALTER TABLE calendars DROP COLUMN tag")
+        conn.execute("PRAGMA user_version = 13")
+    db.init_db(path)
+    with sqlite3.connect(path) as conn:
+        assert "tag" in {r[1] for r in conn.execute("PRAGMA table_info(calendars)")}

@@ -142,13 +142,24 @@
   {% endif %}
 
   {% if features %}
-  <section class="features" aria-labelledby="feat-h">
-    <header class="section-head"><h2 class="section-title" id="feat-h">{{ t('Of the day') }}</h2><a class="more lbl" href="/calendars">{{ t('All ready-made calendars →') }}</a></header>
+  {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+  <section class="features" id="feats" aria-labelledby="feat-h" data-feats>
+    <header class="section-head">
+      <h2 class="section-title" id="feat-h"><a href="/calendars?tag=oftheday">{{ t('Of the day') }}</a></h2>
+      {# Four cards fit; the arrows move the row on by one, round and round (links without JS). #}
+      {% if features | length > feats_max %}
+      <nav class="names-nav" aria-label="{{ t('Of the day') }}">
+        <a class="names-arrow" rel="nofollow" href="?{{ dq }}feats={{ features[-1].calendar.slug }}#feats" data-feats-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">‹</a>
+        <span class="lbl kicker">{{ feats_max }} / {{ features | length }}</span>
+        <a class="names-arrow" rel="nofollow" href="?{{ dq }}feats={{ features[1].calendar.slug }}#feats" data-feats-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">›</a>
+      </nav>
+      {% endif %}
+    </header>
     <div class="features-grid">
       {% for f in features %}
       {% set slug = f.calendar.slug %}{% set n = f.events | length %}
       {% set shown = feat_shown.get(slug, 0) if feat_shown.get(slug, 0) < n else 0 %}
-      {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
+      {% set dq = (('date=' ~ scoped_key ~ '&amp;' if scoped_key else '') ~ ('feats=' ~ feats_from ~ '&amp;' if feats_from else '')) | safe %}
       {# One card per calendar; its arrows step through the day's events (links without JS). #}
       <div class="feature" id="feat-{{ slug }}" data-cycle>
         <div class="feature-head">
@@ -216,20 +227,19 @@
       <div class="classifieds">
         {% if intl %}{{ calendar_card(intl, covers, liked_calendars, followed) }}{% endif %}
         {% for c in calendars %}{{ calendar_card(c, covers, liked_calendars, followed) }}{% endfor %}
-        {% if home_country %}
-        <a class="ad" href="{{ calendar_url(home_country) }}">
+        {% if country_count %}
+        <a class="ad" href="/calendars?tag=national">
           <strong>{{ t('Countries') }}</strong>
-          {{ t('Public holidays and national days, one calendar per country ({n} so far), starting with {country}.', n=country_count, country=home_country.title) }}
-          <span class="owner"><span>{{ t('official') }}</span><span class="go">{{ t('Open calendar →') }}</span></span>
+          {{ t('Public holidays and national days, one calendar per country ({n} so far).', n=country_count) }}
+          <span class="owner"><span>{{ t('official') }}</span><span class="go">{{ t('Browse Calendars') }} →</span></span>
         </a>
         {% endif %}
         {% if name_days | length > 1 %}
-        {% set shown = name_days | selectattr('country', 'equalto', names_shown) | first %}
-        <a class="ad" href="{{ calendar_url(shown.calendar) }}">
+        <a class="ad" href="/calendars?tag=namedays">
           <strong>{{ t('Name days') }}</strong>
           {{ t('Who to congratulate today, in {n} countries:', n=name_days | length) }}
           {% for nd in name_days %}{{ country_name(nd.country, countries.get(nd.country, "")) }}{{ ', ' if not loop.last else '.' }}{% endfor %}
-          <span class="owner"><span>{{ t('official') }}</span><span class="go">{{ t('Open calendar →') }}</span></span>
+          <span class="owner"><span>{{ t('official') }}</span><span class="go">{{ t('Browse Calendars') }} →</span></span>
         </a>
         {% endif %}
       </div>

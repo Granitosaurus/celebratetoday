@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ABA36A"/><stop offset="1" stop-color="#746E45"/></linearGradient>
+<linearGradient id="gb" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFF18A"/><stop offset=".5" stop-color="#FFDF30"/><stop offset="1" stop-color="#FFC91A"/></linearGradient>
+<linearGradient id="gk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD21F"/><stop offset="1" stop-color="#F0A810"/></linearGradient>
+<path id="s" d="M-7,0 L0,-80 L7,0 Z"/>
+<!-- pea flower facing right: raised banner behind, folded wings and keel in front -->
+<g id="f">
+<path fill="url(#gb)" transform="rotate(14)" d="M0,2 C-16,-8 -34,-40 -32,-67 C-29,-93 -10,-100 1,-87 C11,-100 31,-93 33,-68 C35,-42 20,-12 8,2Z"/>
+<path fill="url(#gk)" stroke="#E89A0C" stroke-width="4" stroke-linejoin="round" d="M-3,2 C3,-22 24,-38 50,-36 C71,-34 82,-37 94,-48 C103,-24 88,6 58,15 C32,22 8,16 -3,2Z"/>
+</g>
+<path id="c" d="M-15,-23 C-18,-7 -9,5 0,5 C9,5 18,-7 15,-23 L7,-16 L0,-27 L-7,-16 Z" fill="#B98A3A"/>
+</defs>
+
+<g id="stem">
+<path fill="url(#gs)" d="M244,492 C246,400 250,250 251,100 L261,100 C263,250 268,400 266,492 Q255,497 244,492Z"/>
+</g>
+
+<g id="spines-back" fill="#47794E">
+<use href="#s" transform="translate(252,140) rotate(-58) scale(1.2)"/>
+<use href="#s" transform="translate(260,128) rotate(56) scale(1.15)"/>
+<use href="#s" transform="translate(252,215) rotate(-68) scale(1.3,1.75)"/>
+<use href="#s" transform="translate(260,195) rotate(68) scale(1.3,1.7)"/>
+<use href="#s" transform="translate(252,285) rotate(-83) scale(1.3,1.75)"/>
+<use href="#s" transform="translate(260,280) rotate(92) scale(1.3,1.75)"/>
+<use href="#s" transform="translate(253,335) rotate(-107) scale(1.3,1.6)"/>
+<use href="#s" transform="translate(260,345) rotate(108) scale(1.3,1.55)"/>
+<use href="#s" transform="translate(253,395) rotate(-46) scale(1.1)"/>
+<use href="#s" transform="translate(260,420) rotate(52) scale(1.1)"/>
+</g>
+
+<g id="flowers-back">
+<use href="#f" transform="translate(244,162) scale(-.85,.85) rotate(-20)"/>
+<use href="#f" transform="translate(268,238) scale(.85) rotate(4)"/>
+</g>
+
+<g id="spiny-tip">
+<g fill="#47794E">
+<use href="#s" transform="translate(253,110) rotate(-48)"/>
+<use href="#s" transform="translate(259,110) rotate(48)"/>
+</g>
+<g fill="#66A355">
+<use href="#s" transform="translate(256,100) scale(1.3,1)"/>
+<use href="#s" transform="translate(253,108) rotate(-26) scale(1.1,.95)"/>
+<use href="#s" transform="translate(259,108) rotate(26) scale(1.1,.95)"/>
+<path d="M244,150 C240,115 247,90 256,70 C265,90 272,115 268,150Z"/>
+</g>
+</g>
+
+<g id="spines-front" fill="#66A355">
+<use href="#s" transform="translate(258,322) rotate(56) scale(1.1,1.1)"/>
+<use href="#s" transform="translate(254,370) rotate(-78) scale(1.25)"/>
+<use href="#s" transform="translate(259,385) rotate(80) scale(1.25)"/>
+<use href="#s" transform="translate(254,415) rotate(-112) scale(1.2)"/>
+<use href="#s" transform="translate(258,435) rotate(106) scale(1.15)"/>
+<use href="#s" transform="translate(254,455) rotate(-58) scale(1.15)"/>
+<use href="#s" transform="translate(258,465) rotate(62) scale(1.05)"/>
+</g>
+
+<g id="buds">
+<g transform="translate(254,362) rotate(-38)">
+<path fill="#FFD21F" d="M-14,-24 C-19,-46 -7,-58 1,-65 C14,-54 20,-41 14,-24Z"/>
+<path fill="#B98A3A" d="M0,0 C-20,-6 -21,-28 -15,-38 L-5,-29 L2,-39 L8,-29 L16,-36 C21,-22 16,-5 0,0Z"/>
+</g>
+<g transform="translate(259,398) rotate(40)">
+<path fill="#FFD21F" d="M-13,-22 C-17,-41 -7,-52 1,-59 C13,-49 17,-37 13,-22Z"/>
+<path fill="#B98A3A" d="M0,0 C-19,-5 -19,-25 -14,-34 L-5,-26 L2,-35 L8,-26 L15,-32 C19,-20 15,-4 0,0Z"/>
+</g>
+<g transform="translate(253,146) rotate(-6)">
+<path fill="#FFD21F" d="M-11,-18 C-14,-34 -6,-43 1,-49 C11,-41 14,-30 11,-18Z"/>
+<path fill="#B98A3A" d="M0,0 C-16,-4 -16,-21 -12,-28 L-4,-21 L2,-29 L7,-21 L12,-27 C16,-16 12,-3 0,0Z"/>
+</g>
+</g>
+
+<g id="calyces">
+<path fill="none" stroke="#746E45" stroke-width="13" stroke-linecap="round" d="M256,200 L272,188 M256,228 L238,216 M256,294 L272,282 M256,310 L236,298 M256,356 L268,346 M256,175 L242,164 M256,248 L268,238"/>
+<use href="#c" transform="translate(272,188) rotate(62)"/>
+<use href="#c" transform="translate(240,216) rotate(-62)"/>
+<use href="#c" transform="translate(272,282) rotate(62)"/>
+<use href="#c" transform="translate(238,299) rotate(-62)"/>
+<use href="#c" transform="translate(266,346) rotate(70)"/>
+</g>
+
+<g id="flowers-front">
+<use href="#f" transform="translate(275,187) scale(.92) rotate(-20)"/>
+<use href="#f" transform="translate(237,215) scale(-.92,.92) rotate(-14)"/>
+<use href="#f" transform="translate(275,281) scale(.92) rotate(-6)"/>
+<use href="#f" transform="translate(235,298) scale(-.92,.92) rotate(2)"/>
+<use href="#f" transform="translate(270,346) scale(.8) rotate(16)"/>
+</g>
+
+<g id="petal-shading" fill="none" stroke="#EE9D0C" stroke-width="6" stroke-linecap="round">
+<path transform="translate(275,187) scale(.92) rotate(-20)" d="M16,-6 C34,-18 64,-12 86,-30"/>
+<path transform="translate(237,215) scale(-.92,.92) rotate(-14)" d="M16,-6 C34,-18 64,-12 86,-30"/>
+<path transform="translate(275,281) scale(.92) rotate(-6)" d="M16,-6 C34,-18 64,-12 86,-30"/>
+<path transform="translate(235,298) scale(-.92,.92) rotate(2)" d="M16,-6 C34,-18 64,-12 86,-30"/>
+<path transform="translate(270,346) scale(.8) rotate(16)" d="M16,-6 C34,-18 64,-12 86,-30"/>
+</g>
+
+<g id="petal-highlights" fill="#FFF6A8">
+<path transform="translate(275,187) scale(.92) rotate(-6)" d="M-18,-50 C-24,-68 -19,-82 -9,-86 C-8,-72 -11,-60 -18,-50Z"/>
+<path transform="translate(237,215) scale(-.92,.92) rotate(0)" d="M-18,-50 C-24,-68 -19,-82 -9,-86 C-8,-72 -11,-60 -18,-50Z"/>
+<path transform="translate(275,281) scale(.92) rotate(8)" d="M-18,-50 C-24,-68 -19,-82 -9,-86 C-8,-72 -11,-60 -18,-50Z"/>
+<path transform="translate(235,298) scale(-.92,.92) rotate(16)" d="M-18,-50 C-24,-68 -19,-82 -9,-86 C-8,-72 -11,-60 -18,-50Z"/>
+</g>
+</svg>

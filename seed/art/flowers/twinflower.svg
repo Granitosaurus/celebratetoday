@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bell" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#D9728F"/><stop offset=".3" stop-color="#E79AB1"/><stop offset=".62" stop-color="#F6C0CF"/><stop offset=".8" stop-color="#F9D3DD"/><stop offset="1" stop-color="#FCE6EC"/>
+</linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#C45F82" stop-opacity=".6"/>
+</linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="110" y1="370" x2="400" y2="500">
+<stop offset="0" stop-color="#B4EC78"/><stop offset=".5" stop-color="#94DA5E"/><stop offset="1" stop-color="#74C04A"/>
+</linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#70BE4E"/><stop offset="1" stop-color="#55A23F"/>
+</linearGradient>
+<!-- leaf: base at 0,0, tip toward +x -->
+<path id="blade" d="M0 0 C6-34 36-57 72-56 C90-55 102-49 109-40 Q121-40 122-27 Q134-22 131-10 Q140 0 131 10 Q134 22 122 27 Q121 40 109 40 C102 49 90 55 72 56 C36 57 6 34 0 0Z"/>
+<path id="bellshape" d="M-17 4 C-17-7 17-7 17 4 C19 40 27 66 40 88 C46 99 54 106 56 116 C58 128 42 133 31 122 C25 117 22 110 20 102 C22 124 16 141 0 141 C-16 141-22 124-20 102 C-22 110-25 117-31 122 C-42 133-58 128-56 116 C-54 106-46 99-40 88 C-27 66-19 40-17 4Z"/>
+<g id="inner">
+<path d="M-46 108 C-44 90 44 90 46 108 C48 124 36 136 24 128 C12 122-12 122-24 128 C-36 136-48 124-46 108Z" fill="#B4486C"/>
+</g>
+<g id="streak" fill="none" stroke="#D56C8D" stroke-linecap="round">
+<path d="M0 18 C0 45 0 68 0 92" stroke-width="10"/>
+<path d="M-9 24 C-12 48-18 68-27 86" stroke-width="8"/>
+<path d="M9 24 C12 48 18 68 27 86" stroke-width="8"/>
+</g>
+</defs>
+<g id="creeping-stem">
+<path d="M92 478 C150 454 205 470 256 456 C315 440 370 478 428 466" fill="none" stroke="#8A6A40" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g id="leaves-back">
+<use href="#blade" transform="translate(253 432) rotate(-153) scale(.82)" fill="url(#back)"/>
+<use href="#blade" transform="translate(259 432) rotate(-27) scale(.82)" fill="url(#back)"/>
+</g>
+<g id="leaves-front">
+<path transform="translate(250 447) rotate(171) scale(1.08)" fill="url(#leaf)" d="M0 0 C6-34 36-57 72-56 C90-55 102-49 109-40 Q121-40 122-27 Q134-22 131-10 Q140 0 131 10 Q134 22 122 27 Q121 40 109 40 C102 49 90 55 72 56 C36 57 6 34 0 0Z"/>
+<path transform="translate(262 447) rotate(9) scale(1.08)" fill="url(#leaf)" d="M0 0 C6-34 36-57 72-56 C90-55 102-49 109-40 Q121-40 122-27 Q134-22 131-10 Q140 0 131 10 Q134 22 122 27 Q121 40 109 40 C102 49 90 55 72 56 C36 57 6 34 0 0Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#37752F" stroke-width="8" stroke-linecap="round">
+<path d="M248 447 Q195 448 148 463 M214 448 Q196 436 180 427 M200 450 Q188 464 171 476"/>
+<path d="M264 447 Q317 448 364 463 M298 448 Q316 436 332 427 M312 450 Q324 464 341 476"/>
+</g>
+<g id="stalk">
+<path d="M256 458 C262 380 250 250 256 134" fill="none" stroke="#7E8B45" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="fork-arms" fill="none" stroke="#7E8B45" stroke-width="13" stroke-linecap="round">
+<path d="M256 140 C248 82 220 46 190 46 C168 46 158 62 158 82"/>
+<path d="M256 140 C264 82 292 46 322 46 C344 46 354 62 354 82"/>
+</g>
+<g id="bell-left-inside"><use href="#inner" transform="translate(156 96) rotate(17) scale(1.1)"/></g>
+<g id="bell-left"><g transform="translate(156 96) rotate(17) scale(1.1)">
+<use href="#bellshape" fill="url(#bell)"/><use href="#bellshape" fill="url(#side)"/>
+</g></g>
+<g id="bell-left-streaks"><use href="#streak" transform="translate(156 96) rotate(17) scale(1.1)"/></g>
+<g id="bell-right-inside"><use href="#inner" transform="translate(356 96) rotate(-17) scale(1.1)"/></g>
+<g id="bell-right"><g transform="translate(356 96) rotate(-17) scale(1.1)">
+<use href="#bellshape" fill="url(#bell)"/><use href="#bellshape" fill="url(#side)"/>
+</g></g>
+<g id="bell-right-streaks"><use href="#streak" transform="translate(356 96) rotate(-17) scale(1.1)"/></g>
+<g id="calyxes" fill="#8A9A4A">
+<g transform="translate(156 96) rotate(17) scale(1.1)"><ellipse cy="-9" rx="13" ry="15"/><path d="M-17-5 Q0-16 17-5 L19 20 L7 7 L0 22 L-7 7 L-19 20Z"/></g>
+<g transform="translate(356 96) rotate(-17) scale(1.1)"><ellipse cy="-9" rx="13" ry="15"/><path d="M-17-5 Q0-16 17-5 L19 20 L7 7 L0 22 L-7 7 L-19 20Z"/></g>
+</g>
+</svg>

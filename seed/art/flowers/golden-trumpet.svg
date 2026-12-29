@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="lobe" d="M0,0 C30,-48 68,-100 122,-98 C160,-96 184,-62 181,-22 C190,10 180,52 154,76 C125,102 82,82 50,56 C28,38 10,18 0,0Z"/>
+  <path id="edge" d="M32,-52 C56,-88 82,-106 122,-104 C136,-104 148,-101 156,-96"/>
+  <path id="glint" d="M70,-70 Q118,-100 158,-70 Q116,-80 70,-70Z"/>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="100" y1="-100" x2="110" y2="90">
+    <stop offset="0" stop-color="#FFF27C"/><stop offset=".45" stop-color="#FFDB22"/><stop offset="1" stop-color="#EDAE0C"/>
+  </linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#66C152"/><stop offset="1" stop-color="#348A3A"/>
+  </linearGradient>
+  <linearGradient id="tube" gradientUnits="userSpaceOnUse" x1="120" y1="300" x2="230" y2="420">
+    <stop offset="0" stop-color="#FFCB20"/><stop offset="1" stop-color="#CF8C08"/>
+  </linearGradient>
+  <radialGradient id="th" cx=".4" cy=".62" r=".65">
+    <stop offset="0" stop-color="#9A4E08"/><stop offset=".55" stop-color="#CE7710"/><stop offset="1" stop-color="#EFAA0E"/>
+  </radialGradient>
+  <linearGradient id="bud" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EBCB4C"/><stop offset="1" stop-color="#B38D1E"/>
+  </linearGradient>
+  <clipPath id="prev"><use href="#lobe" transform="rotate(-72)"/></clipPath>
+  <clipPath id="wrap"><path d="M0,0 L60,-160 L230,-110 L190,-10Z"/></clipPath>
+</defs>
+<g id="stem" fill="none" stroke="#67A832" stroke-linecap="round">
+  <path d="M64,492 Q86,468 108,440" stroke-width="22"/>
+  <path d="M82,472 Q120,478 172,464" stroke-width="15"/>
+  <path d="M88,465 Q150,420 165,250" stroke-width="13"/>
+  <path d="M100,455 Q200,420 300,360" stroke-width="13"/>
+</g>
+<g id="leaves" fill="url(#leaf)">
+  <path d="M170,262 C92,246 34,170 30,44 C132,66 190,150 170,262Z"/>
+  <path d="M122,420 C58,398 14,334 22,224 C106,252 146,330 122,420Z"/>
+  <path d="M280,370 C346,316 434,354 496,464 C398,490 310,454 280,370Z"/>
+</g>
+<g id="leaf-midribs" fill="#D2F088">
+  <path d="M165,256 Q82,176 36,56 Q124,142 173,250Z"/>
+  <path d="M119,414 Q54,346 28,238 Q98,314 129,407Z"/>
+  <path d="M290,370 Q406,376 484,456 Q380,418 286,383Z"/>
+</g>
+<g id="bud">
+  <path d="M164,464 C196,430 250,432 326,472 C260,500 196,500 164,464Z" fill="url(#bud)"/>
+  <path d="M190,461 Q250,450 312,470 Q250,468 192,477Z" fill="#F7DF70"/>
+</g>
+<g id="calyx" fill="#8CC63F">
+  <path d="M92,427 Q120,410 140,424 Q154,440 138,460 Q112,468 90,454 Q80,440 92,427Z"/>
+  <path d="M106,420 L164,388 L142,440Z M122,452 L174,432 L124,470Z"/>
+  <path d="M158,455 Q184,440 208,442 L184,460 L214,480 Q180,486 158,470Z"/>
+</g>
+<g id="flower-tube">
+  <path d="M104,426 C140,390 150,340 168,262 L300,240 L320,330 C240,350 186,390 140,456 C130,448 114,434 104,426Z" fill="url(#tube)"/>
+  <path d="M122,428 C160,390 178,350 196,300 C190,360 165,400 134,438Z" fill="#FFE75A"/>
+</g>
+<g id="petals-back" transform="translate(296 214) scale(.95 1)">
+  <use href="#lobe" fill="url(#lg)" transform="rotate(166)"/>
+  <use href="#lobe" fill="url(#lg)" transform="rotate(238)"/>
+</g>
+<g id="petals-front" transform="translate(296 214) scale(.95 1)">
+  <use href="#lobe" fill="url(#lg)" transform="rotate(310)"/>
+  <use href="#lobe" fill="url(#lg)" transform="rotate(22)"/>
+  <use href="#lobe" fill="url(#lg)" transform="rotate(94)"/>
+  <g transform="rotate(166)"><g clip-path="url(#wrap)"><use href="#lobe" fill="url(#lg)"/></g></g>
+</g>
+<g id="petal-shading" transform="translate(296 214) scale(.95 1)">
+  <g fill="none" stroke="#DF9807" stroke-width="15" stroke-linecap="round" opacity=".85">
+    <g transform="rotate(166)"><use href="#edge" clip-path="url(#prev)"/></g>
+    <g transform="rotate(238)"><use href="#edge" clip-path="url(#prev)"/></g>
+    <g transform="rotate(310)"><use href="#edge" clip-path="url(#prev)"/></g>
+    <g transform="rotate(22)"><use href="#edge" clip-path="url(#prev)"/></g>
+    <g transform="rotate(94)"><use href="#edge" clip-path="url(#prev)"/></g>
+  </g>
+  <g fill="#FFF8B0">
+    <use href="#glint" transform="rotate(166)"/>
+    <use href="#glint" transform="rotate(238)"/>
+    <use href="#glint" transform="rotate(310)"/>
+  </g>
+</g>
+<g id="throat">
+  <ellipse cx="294" cy="216" rx="46" ry="49" fill="url(#th)"/>
+  <ellipse cx="286" cy="228" rx="21" ry="23" fill="#884205" opacity=".7"/>
+</g>
+<g id="throat-streaks" transform="translate(294 216)" fill="#C8640F">
+  <path transform="rotate(8)" d="M38,-7 L104,-5 Q115,0 104,5 L38,7Z"/>
+  <path transform="rotate(44)" d="M38,-7 L86,-5 Q97,0 86,5 L38,7Z"/>
+  <path transform="rotate(80)" d="M38,-7 L108,-5 Q119,0 108,5 L38,7Z"/>
+  <path transform="rotate(116)" d="M38,-7 L90,-5 Q101,0 90,5 L38,7Z"/>
+  <path transform="rotate(152)" d="M38,-7 L100,-5 Q111,0 100,5 L38,7Z"/>
+  <path transform="rotate(188)" d="M38,-7 L88,-5 Q99,0 88,5 L38,7Z"/>
+  <path transform="rotate(224)" d="M38,-7 L106,-5 Q117,0 106,5 L38,7Z"/>
+  <path transform="rotate(260)" d="M38,-7 L84,-5 Q95,0 84,5 L38,7Z"/>
+  <path transform="rotate(296)" d="M38,-7 L102,-5 Q113,0 102,5 L38,7Z"/>
+  <path transform="rotate(332)" d="M38,-7 L92,-5 Q103,0 92,5 L38,7Z"/>
+</g>
+</svg>

@@ -260,6 +260,7 @@ def main(argv: list[str]) -> None:
             "📅 on World Emoji Day."
         ),
         "emoji": "😀",
+        "tag": "oftheday",
         "events": events,
     }
     OUT.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")

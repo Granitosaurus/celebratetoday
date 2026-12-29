@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4F7E0"/><stop offset="1" stop-color="#B4E0BC"/></linearGradient>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2E8C6"/><stop offset="1" stop-color="#90CCA4"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#98CDAA"/><stop offset="1" stop-color="#6BA384"/></linearGradient>
+<radialGradient id="gy" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#FFF07A"/><stop offset=".55" stop-color="#FFD928"/><stop offset="1" stop-color="#E49C20"/></radialGradient>
+
+<!-- leaf: base at origin, pointing up, broadest beyond the middle; fill is inherited -->
+<path id="s" d="M0,0C-9,-18 -28,-46 -27,-69C-26,-87 -10,-91 0,-103C10,-91 26,-87 27,-69C28,-46 9,-18 0,0Z"/>
+<g id="L"><use href="#s" fill="#55876B" transform="translate(2,3) scale(1.1,1.03)"/><use href="#s"/><path d="M0,-8L0,-60" stroke="#8DB996" stroke-width="4" stroke-linecap="round"/><path d="M-7,-93Q-3,-96 0,-103Q3,-96 7,-93Q0,-89 -7,-93Z" fill="#C08088"/></g>
+
+<g id="pair"><use href="#L" transform="rotate(-48) scale(.92)"/><use href="#L" transform="rotate(48) scale(.92)"/><use href="#L" transform="rotate(-9) scale(.68)"/></g>
+<g id="pair2"><use href="#L" transform="rotate(-40) scale(.96)"/><use href="#L" transform="rotate(40) scale(.96)"/><use href="#L" transform="rotate(9) scale(.7)"/></g>
+<g id="leafy">
+ <use href="#pair" transform="translate(0,-45) scale(.62)"/>
+ <use href="#pair2" transform="translate(0,-95) scale(.75)"/>
+ <use href="#pair" transform="translate(0,-145) scale(.86)"/>
+ <use href="#pair2" transform="translate(0,-193) scale(.94)"/>
+ <use href="#pair" transform="translate(0,-240)"/>
+ <use href="#pair2" transform="translate(0,-283)"/>
+</g>
+<g id="collar">
+ <use href="#L" transform="rotate(-92) scale(.94)"/><use href="#L" transform="rotate(92) scale(.94)"/>
+ <use href="#L" transform="rotate(-62)"/><use href="#L" transform="rotate(62)"/>
+ <use href="#L" transform="rotate(-30) scale(.9)"/><use href="#L" transform="rotate(30) scale(.9)"/>
+</g>
+<g id="front"><use href="#L" transform="translate(0,6) rotate(-115) scale(.66)"/><use href="#L" transform="translate(0,6) rotate(115) scale(.66)"/></g>
+
+<path id="st" d="M0,-21L6,-8L20,-6L10,3L12,18L0,11L-12,18L-10,3L-20,-6L-6,-8Z"/>
+<g id="head">
+ <path d="M-66,30C-72,-18 -40,-44 0,-44C40,-44 72,-18 66,30C50,48 -50,48 -66,30Z" fill="url(#gy)"/>
+ <g fill="#FFD928">
+  <use href="#st" transform="translate(-57,4)"/><use href="#st" transform="translate(-44,-22) rotate(-25)"/><use href="#st" transform="translate(-21,-35) rotate(-10)"/><use href="#st" transform="translate(5,-37) rotate(8)"/><use href="#st" transform="translate(30,-30) rotate(20)"/><use href="#st" transform="translate(49,-14) rotate(35)"/>
+ </g>
+ <g fill="#F2B81E"><use href="#st" transform="translate(59,10) rotate(50)"/><use href="#st" transform="translate(47,30) rotate(10)"/><use href="#st" transform="translate(-52,29) rotate(-15)"/></g>
+ <g fill="#D08A1E"><use href="#st" transform="translate(-27,35)"/><use href="#st" transform="translate(1,38) rotate(30)"/><use href="#st" transform="translate(27,34) rotate(-12)"/></g>
+ <g fill="#E49C20"><circle cx="-32" cy="4" r="9"/><circle cx="2" cy="12" r="9"/><circle cx="33" cy="6" r="9"/></g>
+ <g fill="#FFEC55"><use href="#st" transform="translate(-37,-4) scale(.85)"/><use href="#st" transform="translate(-4,-7) scale(.85) rotate(20)"/><use href="#st" transform="translate(28,-1) scale(.85) rotate(-15)"/><use href="#st" transform="translate(-18,21) scale(.75)"/><use href="#st" transform="translate(17,23) scale(.75) rotate(25)"/></g>
+</g>
+<g id="hl" fill="#FFF8B0"><use href="#st" transform="translate(-33,-23) scale(.7)"/><use href="#st" transform="translate(-4,-31) scale(.65) rotate(25)"/><use href="#st" transform="translate(-47,2) scale(.55)"/></g>
+</defs>
+
+<g id="back-stems" stroke="#55876B" stroke-width="22" stroke-linecap="round" fill="none">
+ <path d="M256,488L135,119"/><path d="M256,488L377,119"/>
+</g>
+<g id="back-leaves" fill="url(#gd)">
+ <g transform="translate(256,490) rotate(-18.2)"><use href="#leafy" transform="scale(.88,1.02)"/><use href="#collar" transform="translate(0,-348) scale(.76)"/></g>
+ <g transform="translate(256,490) rotate(18.2)"><use href="#leafy" transform="scale(.88,1.02)"/><use href="#collar" transform="translate(0,-348) scale(.76)"/></g>
+</g>
+<g id="back-flower-heads">
+ <use href="#head" transform="translate(135,112) rotate(-12) scale(.74)"/>
+ <use href="#head" transform="translate(377,112) rotate(12) scale(.74)"/>
+</g>
+<g id="side-stems" stroke="#8DB996" stroke-width="22" stroke-linecap="round" fill="none">
+ <path d="M256,488L73,234"/><path d="M256,488L439,234"/>
+</g>
+<g id="side-leaves" fill="url(#gm)">
+ <g transform="translate(256,490) rotate(-36)"><use href="#leafy" transform="scale(.86,.79)"/><use href="#collar" transform="translate(0,-274) scale(.7)"/><use href="#front" transform="translate(0,-274) scale(.7)"/></g>
+ <g transform="translate(256,490) rotate(36)"><use href="#leafy" transform="scale(.86,.79)"/><use href="#collar" transform="translate(0,-274) scale(.7)"/><use href="#front" transform="translate(0,-274) scale(.7)"/></g>
+</g>
+<g id="side-flower-heads">
+ <use href="#head" transform="translate(73,230) rotate(-24) scale(.68)"/>
+ <use href="#head" transform="translate(439,230) rotate(24) scale(.68)"/>
+</g>
+<g id="center-stem"><path d="M256,488L256,110" stroke="#8DB996" stroke-width="28" stroke-linecap="round" fill="none"/></g>
+<g id="center-leaves" fill="url(#gl)" transform="translate(256,490)">
+ <use href="#leafy" transform="scale(1.12,1.04)"/>
+ <use href="#L" transform="translate(0,-6) scale(.6)"/>
+</g>
+<g id="center-leaf-collar" fill="url(#gl)" transform="translate(256,135)">
+ <use href="#collar"/><use href="#front"/>
+ <use href="#L" transform="translate(0,58) rotate(-22) scale(.68)"/><use href="#L" transform="translate(0,58) rotate(22) scale(.68)"/>
+</g>
+<g id="center-flower-head"><use href="#head" transform="translate(256,80) scale(.9)"/></g>
+<g id="flower-highlights">
+ <use href="#hl" transform="translate(135,112) rotate(-12) scale(.74)"/>
+ <use href="#hl" transform="translate(377,112) rotate(12) scale(.74)"/>
+ <use href="#hl" transform="translate(73,230) rotate(-24) scale(.68)"/>
+ <use href="#hl" transform="translate(439,230) rotate(24) scale(.68)"/>
+ <use href="#hl" transform="translate(256,80) scale(.9)"/>
+</g>
+</svg>

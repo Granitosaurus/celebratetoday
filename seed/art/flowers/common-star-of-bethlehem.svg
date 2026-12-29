@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="tb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="192">
+<stop offset="0" stop-color="#A9C09C"/><stop offset=".3" stop-color="#C6D6C8"/><stop offset=".58" stop-color="#EAF0EF"/><stop offset="1" stop-color="#AFC3CB"/>
+</radialGradient>
+<radialGradient id="tf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="192">
+<stop offset="0" stop-color="#ADC4A0"/><stop offset=".3" stop-color="#CEDDD0"/><stop offset=".58" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BACDD2"/>
+</radialGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C8540"/><stop offset="1" stop-color="#31602F"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8CB84C"/><stop offset="1" stop-color="#628C35"/></linearGradient>
+<radialGradient id="ov" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#D5E66A"/><stop offset="1" stop-color="#7E9A2A"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#BCCDCB"/></linearGradient>
+<path id="t" d="M0,-18C35,-28 65,-37 100,-36C140,-34 172,-15 193,0C172,15 140,34 100,36C65,37 35,28 0,18Z"/>
+<path id="s" d="M30,0L190,1C170,16 140,34 100,36C70,37 48,31 30,24Z"/>
+</defs>
+<g id="leaves" fill="url(#lf)">
+<path d="M235,494C215,390 150,300 90,302C55,304 28,350 21,436C43,375 64,338 93,334C140,330 196,405 209,492Q222,502 235,494Z"/>
+<path d="M238,490C275,445 345,425 405,434C445,441 474,460 492,492C462,474 436,465 402,462C350,458 300,470 260,497Q245,501 238,490Z"/>
+</g>
+<g id="leaf-midribs" fill="none" stroke="#C9DDC0" stroke-width="10" stroke-linecap="round">
+<path d="M222,483C203,393 145,317 92,318C62,320 40,354 29,405"/>
+<path d="M253,486C290,455 345,444 404,448C436,451 458,463 476,477"/>
+</g>
+<g id="stem" fill="none" stroke="url(#st)" stroke-linecap="round">
+<path d="M225,215C222,310 228,410 238,488" stroke="#6F9A3E" stroke-width="24"/>
+<path d="M229,420C295,430 375,425 402,385" stroke="#6F9A3E" stroke-width="15"/>
+</g>
+<g id="bud" transform="translate(400 390) rotate(18)">
+<path fill="url(#bd)" d="M0,0C-24,-4 -34,-32 -32,-66C-29,-108 -14,-140 0,-170C14,-140 29,-108 32,-66C34,-32 24,-4 0,0Z"/>
+<path fill="#6F9A3E" d="M-18,-7Q0,-22 18,-7Q10,7 0,7Q-10,7 -18,-7Z"/>
+</g>
+<g id="bud-stripe" transform="translate(400 390) rotate(18)">
+<path fill="#6F9A3E" d="M0,-3C-18,-40 -16,-100 0,-168C16,-100 18,-40 0,-3Z"/>
+</g>
+<g id="tepals-back" transform="translate(225 200)" fill="url(#tb)">
+<use href="#t"/><use href="#t" transform="rotate(120)"/><use href="#t" transform="rotate(240)"/>
+</g>
+<g id="tepals-front" transform="translate(225 200)" fill="url(#tf)">
+<use href="#t" transform="rotate(60)"/><use href="#t" transform="rotate(180)"/><use href="#t" transform="rotate(300)"/>
+</g>
+<g id="tepal-shading" transform="translate(225 200)" fill="#A8BDC0" fill-opacity=".36">
+<use href="#s"/>
+<use href="#s" transform="rotate(60) scale(1 -1)"/>
+<use href="#s" transform="rotate(120) scale(1 -1)"/>
+<use href="#s" transform="rotate(180) scale(1 -1)"/>
+<use href="#s" transform="rotate(240)"/>
+<use href="#s" transform="rotate(300)"/>
+</g>
+<g id="filaments" transform="translate(225 200)">
+<g fill="#FFFFFF">
+<path id="f" d="M14,-13L53,-7V7L14,13Z"/>
+<use href="#f" transform="rotate(60)"/><use href="#f" transform="rotate(120)"/><use href="#f" transform="rotate(180)"/><use href="#f" transform="rotate(240)"/><use href="#f" transform="rotate(300)"/>
+</g>
+</g>
+<g id="ovary" transform="translate(225 200)">
+<circle r="28" fill="url(#ov)"/>
+</g>
+<g id="anthers" transform="translate(225 200)" fill="#E3B81F">
+<ellipse id="a" cx="55" cy="0" rx="11" ry="14"/>
+<use href="#a" transform="rotate(60)"/><use href="#a" transform="rotate(120)"/><use href="#a" transform="rotate(180)"/><use href="#a" transform="rotate(240)"/><use href="#a" transform="rotate(300)"/>
+</g>
+</svg>

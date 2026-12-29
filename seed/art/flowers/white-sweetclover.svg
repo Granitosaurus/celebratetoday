@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F8FAFD"/><stop offset="1" stop-color="#D5DCE8"/></linearGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ACDD8C"/><stop offset=".5" stop-color="#85C96C"/><stop offset="1" stop-color="#559E55"/></linearGradient>
+<path id="leaf" transform="scale(1 .86)" fill="url(#lg)" d="M0-4C9-15 20-20 33-20L47-25 49-19 63-26 65-20 79-26 81-20 95-24 96-18 110-20 109-14C121-12 128-7 128 0C128 7 121 12 109 14L110 20 96 18 95 24 81 20 79 26 65 20 63 26 49 19 47 25 33 20C20 20 9 15 0 4Z"/>
+<path id="rib" fill="#F4FBD8" d="M-2-6L108-2.500Q114 0 108 2.500L-2 6Z"/>
+<g id="petals">
+ <g transform="scale(1.14)">
+  <path fill="#8496C6" d="M9 1C18-3 34 3 39 11C38 17 27 17 19 12C14 9 10 6 9 1Z"/>
+  <path fill="#DCE2F1" d="M9 0C17-1 30 3 37 10C36 14 27 14 20 10C14 7 10 4 9 0Z"/>
+  <path fill="#8496C6" d="M8 0C10-12 21-16 30-11C38-6 37 5 28 6C19 8 11 6 8 0Z"/>
+  <path fill="url(#pg)" d="M8-1C10-13 21-16 29-12C36-8 35 2 27 3C19 4 12 3 8-1Z"/>
+ </g>
+</g>
+<path id="cal" fill="#B4D448" d="M-2-3Q3-9 13-6L19-3 14 0 19 5 11 7Q2 8-2 3Z"/>
+<ellipse id="bud" rx="11.500" ry="7.500" fill="#D0E55F"/>
+</defs>
+<g id="side-stem" fill="none" stroke="#94BC4C" stroke-linecap="round">
+ <path stroke-width="11" d="M248 376C268 325 335 310 356 268"/>
+ <path stroke-width="10" d="M356 268Q388 205 405 122"/>
+</g>
+<g id="main-stem" fill="none" stroke="#94BC4C" stroke-linecap="round">
+ <path stroke-width="13" d="M266 490C262 420 238 350 233 275"/>
+ <path stroke-width="11" d="M233 280Q224 170 227 55"/>
+</g>
+<g id="leaf-left">
+ <path d="M251 408Q212 375 165 373L132 364" fill="none" stroke="#94BC4C" stroke-width="10" stroke-linecap="round"/>
+ <use href="#leaf" transform="translate(163 370) rotate(250) scale(.96)"/>
+ <use href="#leaf" transform="translate(165 376) rotate(123) scale(.98)"/>
+ <use href="#leaf" transform="translate(134 365) rotate(196) scale(.95)"/>
+</g>
+<g id="leaf-right">
+ <path d="M260 440Q298 397 345 394L380 389" fill="none" stroke="#94BC4C" stroke-width="10" stroke-linecap="round"/>
+ <use href="#leaf" transform="translate(347 391) rotate(296) scale(.93)"/>
+ <use href="#leaf" transform="translate(345 397) rotate(58) scale(.93)"/>
+ <use href="#leaf" transform="translate(377 389) rotate(-9) scale(.92)"/>
+</g>
+<g id="leaf-midribs">
+ <use href="#rib" transform="translate(163 370) rotate(250) scale(.96)"/>
+ <use href="#rib" transform="translate(165 376) rotate(123) scale(.98)"/>
+ <use href="#rib" transform="translate(134 365) rotate(196) scale(.95)"/>
+ <use href="#rib" transform="translate(347 391) rotate(296) scale(.93)"/>
+ <use href="#rib" transform="translate(345 397) rotate(58) scale(.93)"/>
+ <use href="#rib" transform="translate(377 389) rotate(-9) scale(.92)"/>
+</g>
+<g id="side-spike-flowers">
+ <g transform="translate(363 253) scale(-.82 .82) rotate(40)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(370 238) scale(.82) rotate(52)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(377 222) scale(-.81 .81) rotate(38)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(385 204) scale(.8) rotate(46)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(390 188) scale(-.78 .78) rotate(34)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(395 171) scale(.75) rotate(40)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(398 156) scale(-.71 .71) rotate(28)"><use href="#cal"/><use href="#petals"/></g>
+ <g transform="translate(401 144) scale(.66) rotate(30)"><use href="#cal"/><use href="#petals"/></g>
+</g>
+<g id="side-spike-buds">
+ <use href="#bud" transform="translate(396 135) rotate(55) scale(.9)"/>
+ <use href="#bud" transform="translate(413 130) rotate(-30) scale(.9)"/>
+ <use href="#bud" transform="translate(400 121) rotate(60) scale(.8)"/>
+ <use href="#bud" transform="translate(414 115) rotate(-48) scale(.76)"/>
+ <use href="#bud" transform="translate(408 103) rotate(-78) scale(.76)"/>
+</g>
+<g id="main-spike-flowers-back">
+ <g transform="translate(228 112) scale(.7) rotate(5)"><use href="#petals"/></g>
+ <g transform="translate(228 180) scale(-.7 .7) rotate(10)"><use href="#petals"/></g>
+ <g transform="translate(231 247) scale(.7) rotate(12)"><use href="#petals"/></g>
+</g>
+<g id="main-spike-calyces">
+ <use href="#cal" transform="translate(231 93) rotate(36)"/>
+ <use href="#cal" transform="translate(230 128) rotate(42)"/>
+ <use href="#cal" transform="translate(230 163) rotate(46)"/>
+ <use href="#cal" transform="translate(231 198) rotate(48)"/>
+ <use href="#cal" transform="translate(234 233) rotate(48)"/>
+ <use href="#cal" transform="translate(236 266) rotate(50)"/>
+ <use href="#cal" transform="translate(222 108) scale(-1 1) rotate(38)"/>
+ <use href="#cal" transform="translate(221 143) scale(-1 1) rotate(44)"/>
+ <use href="#cal" transform="translate(222 178) scale(-1 1) rotate(46)"/>
+ <use href="#cal" transform="translate(224 213) scale(-1 1) rotate(48)"/>
+ <use href="#cal" transform="translate(226 248) scale(-1 1) rotate(48)"/>
+ <use href="#cal" transform="translate(222 77) scale(-.8 .8) rotate(25)"/>
+</g>
+<g id="main-spike-flowers-front">
+ <use href="#petals" transform="translate(222 77) scale(-.8 .8) rotate(25)"/>
+ <use href="#petals" transform="translate(231 93) scale(.9) rotate(36)"/>
+ <use href="#petals" transform="translate(222 108) scale(-.96 .96) rotate(38)"/>
+ <use href="#petals" transform="translate(230 128) rotate(42)"/>
+ <use href="#petals" transform="translate(221 143) scale(-1 1) rotate(44)"/>
+ <use href="#petals" transform="translate(230 163) rotate(46)"/>
+ <use href="#petals" transform="translate(222 178) scale(-1 1) rotate(46)"/>
+ <use href="#petals" transform="translate(231 198) rotate(48)"/>
+ <use href="#petals" transform="translate(224 213) scale(-1 1) rotate(48)"/>
+ <use href="#petals" transform="translate(234 233) rotate(48)"/>
+ <use href="#petals" transform="translate(226 248) scale(-1 1) rotate(48)"/>
+ <use href="#petals" transform="translate(236 266) rotate(50)"/>
+</g>
+<g id="main-spike-buds">
+ <use href="#bud" transform="translate(217 68) rotate(50)"/>
+ <use href="#bud" transform="translate(237 70) rotate(-45)"/>
+ <use href="#bud" transform="translate(218 54) rotate(55) scale(.95)"/>
+ <use href="#bud" transform="translate(236 54) rotate(-52) scale(.95)"/>
+ <use href="#bud" transform="translate(220 41) rotate(62) scale(.82)"/>
+ <use href="#bud" transform="translate(234 40) rotate(-60) scale(.82)"/>
+ <use href="#bud" transform="translate(227 29) rotate(-90) scale(.8)"/>
+</g>
+</svg>

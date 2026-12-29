@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE645"/><stop offset="1" stop-color="#FFBC0F"/></linearGradient>
+<linearGradient id="ban" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE945"/><stop offset="1" stop-color="#FFC814"/></linearGradient>
+<linearGradient id="banO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFC021"/><stop offset="1" stop-color="#F47A1C"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2E070"/><stop offset="1" stop-color="#5CB348"/></linearGradient>
+<linearGradient id="pod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4553A"/><stop offset="1" stop-color="#6E3428"/></linearGradient>
+<radialGradient id="flush"><stop offset="0" stop-color="#E8531F" stop-opacity="1"/><stop offset="1" stop-color="#F58A1F" stop-opacity="0"/></radialGradient>
+<!-- one flower, upright, stalk end at 0,0 -->
+<path id="banner" d="M-10-70C-28-78-40-96-38-116C-36-138-20-149-5-147Q0-141 5-147C20-149 36-138 38-116C40-96 28-78 10-70Z"/>
+<path id="wingL" d="M-3-28C-22-38-30-64-26-86C-22-104-8-108 0-98C6-84 6-48-3-28Z"/>
+<path id="wingR" d="M-4-28C-4-52-4-80 0-98C10-110 25-102 27-86C30-62 15-38-4-28Z"/>
+<path id="calyx" d="M-5 2L-10-22Q-18-34-17-52L-8-40L0-56L8-40L17-52Q18-34 10-22L5 2Z"/>
+<path id="leaflet" d="M0 0C12-18 34-26 58-16Q70-9 76 0Q70 9 58 16C34 26 12 18 0 0Z"/>
+</defs>
+
+<g id="pod-stalk" fill="none" stroke="#8DBC54" stroke-width="14" stroke-linecap="round">
+<path d="M218 432C266 408 308 380 332 336"/>
+</g>
+<g id="seed-pods" fill="url(#pod)">
+<g transform="translate(332 336)">
+<path transform="rotate(18)" d="M-6 0L-9-30L-9-148Q-8-160 0-164L3-178L6-162Q10-157 9-148L9-30L6 0Z"/>
+<path transform="rotate(52)" d="M-6 0L-9-30L-9-148Q-8-160 0-164L3-178L6-162Q10-157 9-148L9-30L6 0Z"/>
+<path transform="rotate(87)" d="M-6 0L-9-30L-9-136Q-8-148 0-152L3-164L6-150Q10-145 9-136L9-30L6 0Z"/>
+<path transform="rotate(122)" d="M-6 0L-9-30L-9-134Q-8-146 0-150L3-162L6-148Q10-143 9-134L9-30L6 0Z"/>
+<circle r="13" fill="#8DBC54"/>
+</g>
+</g>
+<g id="main-stem" fill="none" stroke="#8DBC54" stroke-linecap="round">
+<path stroke-width="18" d="M229 494C218 420 212 310 204 232"/>
+</g>
+<g id="leaves">
+<path d="M216 371Q175 345 135 343" fill="none" stroke="#8DBC54" stroke-width="13" stroke-linecap="round"/>
+<g fill="url(#leaf)">
+<use href="#leaflet" transform="translate(212 368) rotate(-126) scale(.86)"/>
+<use href="#leaflet" transform="translate(214 372) rotate(137) scale(.86)"/>
+<use href="#leaflet" transform="translate(138 343) rotate(-109)"/>
+<use href="#leaflet" transform="translate(138 343) rotate(178) scale(1.08)"/>
+<use href="#leaflet" transform="translate(138 343) rotate(107)"/>
+</g>
+<path d="M226 461Q260 468 291 459" fill="none" stroke="#8DBC54" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#leaf)">
+<use href="#leaflet" transform="translate(226 459) rotate(-38) scale(.7)"/>
+<use href="#leaflet" transform="translate(225 463) rotate(150) scale(.72)"/>
+<use href="#leaflet" transform="translate(289 459) rotate(-58) scale(.82)"/>
+<use href="#leaflet" transform="translate(289 459) rotate(2) scale(.9)"/>
+<use href="#leaflet" transform="translate(289 459) rotate(58) scale(.64)"/>
+</g>
+</g>
+<g id="leaf-veins" fill="none" stroke="#3A8A3C" stroke-width="5" stroke-linecap="round">
+<path d="M0 0h46" transform="translate(212 368) rotate(-126)"/>
+<path d="M0 0h46" transform="translate(214 372) rotate(137)"/>
+<path d="M4 0h48" transform="translate(138 343) rotate(-109)"/>
+<path d="M4 0h54" transform="translate(138 343) rotate(178)"/>
+<path d="M4 0h48" transform="translate(138 343) rotate(107)"/>
+<path d="M4 0h42" transform="translate(289 459) rotate(-58)"/>
+<path d="M4 0h48" transform="translate(289 459) rotate(2)"/>
+</g>
+<g id="calyxes">
+<g fill="none" stroke="#8DBC54" stroke-width="12" stroke-linecap="round">
+<path d="M204 236Q188 206 164 195M204 236Q196 200 172 171M204 236L205 163M204 236Q214 200 238 171M204 236Q222 206 246 195"/>
+</g>
+<circle cx="204" cy="236" r="11" fill="#8DBC54"/>
+</g>
+<g id="back-flowers" stroke="#EE8A14" stroke-width="6" stroke-linejoin="round">
+<use href="#banner" fill="url(#banO)" transform="translate(164 195) rotate(-55) scale(.8) translate(0 -12)"/>
+<use href="#banner" fill="url(#ban)" transform="translate(246 195) rotate(55) scale(.8) translate(0 -12)"/>
+<use href="#banner" fill="url(#ban)" transform="translate(172 171) rotate(-28) scale(.8) translate(0 -12)"/>
+<use href="#banner" fill="url(#banO)" transform="translate(238 171) rotate(28) scale(.8) translate(0 -12)"/>
+<use href="#banner" fill="url(#ban)" transform="translate(205 163) scale(.8) translate(0 -12)"/>
+</g>
+<g id="buds">
+<path d="M204 236L156 250M204 236L252 250" fill="none" stroke="#8DBC54" stroke-width="10"/>
+<path d="M162 240C140 232 120 248 116 272C140 278 162 266 162 240Z" fill="#D9482B"/>
+<path d="M170 236L146 242L156 250L154 264Z" fill="#9AC95C"/>
+<path d="M246 240C268 232 288 248 292 272C268 278 246 266 246 240Z" fill="#E8641F"/>
+<path d="M238 236L262 242L252 250L254 264Z" fill="#9AC95C"/>
+</g>
+<g id="front-flowers" stroke-linejoin="round" stroke-width="5">
+<g transform="translate(164 195) rotate(-55) scale(.8)"><use href="#wingL" fill="#FFB81A" stroke="#D9621C"/><use href="#wingR" fill="#F58A1F" stroke="#D9621C"/><use href="#calyx" fill="#9AC95C"/></g>
+<g transform="translate(246 195) rotate(55) scale(.8)"><use href="#wingL" fill="url(#pet)" stroke="#E07D12"/><use href="#wingR" fill="#FFAE14" stroke="#E07D12"/><use href="#calyx" fill="#9AC95C"/></g>
+<g transform="translate(172 171) rotate(-28) scale(.8)"><use href="#wingL" fill="url(#pet)" stroke="#E07D12"/><use href="#wingR" fill="#FFAE14" stroke="#E07D12"/><use href="#calyx" fill="#9AC95C"/></g>
+<g transform="translate(238 171) rotate(28) scale(.8)"><use href="#wingL" fill="#FFB81A" stroke="#D9621C"/><use href="#wingR" fill="#F58A1F" stroke="#D9621C"/><use href="#calyx" fill="#9AC95C"/></g>
+<g transform="translate(205 163) scale(.8)"><use href="#wingL" fill="url(#pet)" stroke="#E07D12"/><use href="#wingR" fill="#FFAE14" stroke="#E07D12"/><use href="#calyx" fill="#9AC95C"/></g>
+</g>
+<g id="orange-flush" fill="none" stroke="#D9482B" stroke-width="7" stroke-linecap="round">
+<path transform="translate(164 195) rotate(-55) scale(.8) translate(0 -12)" d="M0-112v-18M-13-110l-7-13M13-110l7-13"/>
+<path transform="translate(238 171) rotate(28) scale(.8) translate(0 -12)" d="M0-112v-18M-13-110l-7-13M13-110l7-13"/>
+<g transform="translate(205 163) scale(.8) translate(0 -12)"><ellipse cy="-98" rx="27" ry="24" fill="url(#flush)" stroke="none"/><path d="M0-100v-20M-13-98l-6-14M13-98l6-14" stroke="#E8641F"/></g>
+</g>
+</svg>

@@ -155,6 +155,7 @@ CREATE TABLE IF NOT EXISTS calendars (
     emoji       TEXT NOT NULL DEFAULT '',
     source_lang TEXT NOT NULL DEFAULT 'en',      -- language title/blurb are written in
     country     TEXT,                            -- site calendar of one country (ISO code)
+    tag         TEXT NOT NULL DEFAULT '',        -- its spec's; read shown_tag instead (services)
     clippings   INTEGER NOT NULL DEFAULT 0,      -- 1: its owner's default, where Clip puts events
     clipped_at  TEXT,                            -- last clip into it: the next one follows
     is_public   INTEGER NOT NULL DEFAULT 0,
@@ -292,7 +293,7 @@ CREATE INDEX IF NOT EXISTS translations_queue ON translations (status, lang, cre
 CREATE INDEX IF NOT EXISTS translations_author ON translations (author_id, created_at);
 """
 
-SCHEMA_VERSION = 13
+SCHEMA_VERSION = 14
 
 
 def _migrate(conn: sqlite3.Connection, version: int) -> None:
@@ -360,6 +361,11 @@ def _migrate(conn: sqlite3.Connection, version: int) -> None:
             if col not in cols:
                 conn.execute(f"ALTER TABLE events ADD COLUMN {col} TEXT NOT NULL DEFAULT ''")
         _widen_event_dates(conn)
+    if version < 14:
+        # v14: what kind of site calendar it is ("tag" in its spec, filled by `ct load-seeds`).
+        cols = {r[1] for r in conn.execute("PRAGMA table_info(calendars)")}
+        if "tag" not in cols:
+            conn.execute("ALTER TABLE calendars ADD COLUMN tag TEXT NOT NULL DEFAULT ''")
     conn.execute(
         "CREATE UNIQUE INDEX IF NOT EXISTS calendars_clippings ON calendars (owner_id)"
         " WHERE clippings = 1"

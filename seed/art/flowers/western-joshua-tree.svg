@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tk" gradientUnits="userSpaceOnUse" x1="226" y1="0" x2="288" y2="0"><stop offset="0" stop-color="#C39163"/><stop offset=".5" stop-color="#9E6C49"/><stop offset="1" stop-color="#6B4935"/></linearGradient>
+<linearGradient id="br" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="460" y2="380"><stop offset="0" stop-color="#D09C66"/><stop offset="1" stop-color="#A27146"/></linearGradient>
+<linearGradient id="th" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8DC9C"/><stop offset="1" stop-color="#D3A660"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2E65C"/><stop offset="1" stop-color="#85BC45"/></linearGradient>
+<path id="star" d="M0-39L4.2-14.4 21-32.8 11.3-9.8 35.5-16.2 14.8-2.1 38.6 5.6 13.6 6.2 29.5 25.5 8.1 12.6 11 37.4 0 15-11 37.4-8.1 12.6-29.5 25.5-13.6 6.2-38.6 5.6-14.8-2.1-35.5-16.2-11.3-9.8-21-32.8-4.2-14.4Z" stroke-linejoin="round"/>
+<path id="thatch" d="M-22 6Q0-4 22 6L30 37 21 34 27 60 15 50 12 74 3 56-6 76-11 54-25 66-20 42-31 43Z"/>
+</defs>
+<g id="back-branches" fill="none" stroke="#8C6344" stroke-width="28" stroke-linecap="round">
+<path d="M226 300C202 260 172 250 172 172"/>
+<path d="M280 300C300 250 340 250 340 180"/>
+</g>
+<g id="back-thatch" fill="#C49A5C">
+<use href="#thatch" x="172" y="172"/>
+<use href="#thatch" x="340" y="180"/>
+</g>
+<g id="back-rosettes" fill="#55873C" stroke="#55873C" stroke-width="3">
+<use href="#star" x="172" y="170"/>
+<use href="#star" x="340" y="178"/>
+</g>
+<g id="trunk">
+<path fill="url(#tk)" d="M232 300C236 360 234 440 225 475Q219 488 209 492Q235 495 248 488Q262 496 276 490Q292 495 305 492Q291 482 286 468C280 430 280 360 284 300Q258 282 232 300Z"/>
+</g>
+<g id="main-branches" fill="none" stroke="url(#br)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round">
+<path d="M248 326C215 285 175 290 132 282C92 275 80 255 80 208"/>
+<path d="M208 288C175 235 108 240 108 180V112"/>
+<path d="M250 322C248 250 200 240 200 150V62"/>
+<path d="M262 322C260 240 296 230 296 160V82"/>
+<path d="M266 322C290 260 340 275 380 240C412 212 414 180 414 120"/>
+<path d="M268 334C310 310 340 325 385 314C425 304 432 275 432 232"/>
+</g>
+<g id="bark-texture" fill="none" stroke="#553A2A" stroke-width="7" stroke-linecap="round">
+<path d="M247 345l5 22M267 375l-3 28M246 401l4 26M265 434l3 24M244 451l-2 18"/>
+<path d="M145 278l14 6M225 243l8 12M283 228l-5 14M346 266l14-8M366 314l15-2"/>
+</g>
+<g id="front-thatch" fill="url(#th)">
+<use href="#thatch" x="80" y="208"/>
+<use href="#thatch" x="108" y="112"/>
+<use href="#thatch" x="200" y="62"/>
+<use href="#thatch" x="296" y="82"/>
+<use href="#thatch" x="414" y="120"/>
+<use href="#thatch" x="432" y="232"/>
+</g>
+<g id="front-rosettes" fill="url(#lf)" stroke="url(#lf)" stroke-width="3">
+<use href="#star" x="80" y="206"/>
+<use href="#star" x="108" y="108"/>
+<use href="#star" x="200" y="60"/>
+<use href="#star" x="296" y="78"/>
+<use href="#star" x="414" y="116"/>
+<use href="#star" x="432" y="230"/>
+</g>
+<g id="leaf-highlights">
+<path id="hl" fill="#E2F0A0" d="M80 208L46 191 70 198 60 173 77 194 80 167 85 196 101 176 89 200Z"/>
+<use href="#hl" x="28" y="-98"/>
+<use href="#hl" x="120" y="-146"/>
+<use href="#hl" x="216" y="-128"/>
+<use href="#hl" x="334" y="-90"/>
+<use href="#hl" x="352" y="24"/>
+</g>
+</svg>

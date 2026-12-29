@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="u" d="M0,0C21,0 34,19 34,45C34,72 19,85 14,99C12,105 14,111 16,115Q0,120 -16,115C-14,111 -12,105 -14,99C-19,85 -34,72 -34,45C-34,19 -21,0 0,0Z"/>
+<linearGradient id="g88" gradientUnits="userSpaceOnUse" x1="-33" y1="86" x2="33" y2="24"><stop stop-color="#F8D3EA"/><stop offset=".5" stop-color="#EBA6D3"/><stop offset="1" stop-color="#C873AE"/></linearGradient>
+<linearGradient id="gm88" href="#g88" x1="31" y1="22" x2="-31" y2="88"/>
+<linearGradient id="g55" href="#g88" x1="-44" y1="63" x2="44" y2="47"/>
+<linearGradient id="gm55" href="#g88" x1="8" y1="11" x2="-8" y2="99"/>
+<linearGradient id="g25" href="#g88" x1="-42" y1="40" x2="42" y2="70"/>
+<linearGradient id="gm28" href="#g88" x1="-13" y1="12" x2="13" y2="98"/>
+<linearGradient id="g0" href="#g88" x1="-32" y1="23" x2="32" y2="87"/>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C2E0A6"/><stop offset="1" stop-color="#86AD74"/></linearGradient>
+<path id="l" d="M0,0C10,-10 38,-10 62,-1Q65,1 61,3C38,10 12,9 0,0Z"/>
+<g id="w">
+<use href="#l" fill="#6F9661" transform="rotate(-142) scale(.85)"/>
+<use href="#l" fill="#6F9661" transform="rotate(-38) scale(.85)"/>
+<use href="#l" fill="url(#lf)" transform="rotate(163)"/>
+<use href="#l" fill="url(#lf)" transform="rotate(17)"/>
+</g>
+<g id="lip" fill="#C73A82"><circle cx="-13" cy="111" r="8"/><circle cx="13" cy="111" r="8"/><circle cx="-7" cy="123" r="8"/><circle cx="7" cy="123" r="8"/><ellipse cy="116" rx="15" ry="9"/></g>
+<circle id="dot" cy="116.5" r="7" fill="#4A1530"/>
+<!-- soft shaded edge that separates neighbouring bells -->
+<use id="e" href="#u" fill="#B4579A" transform="translate(0,57) scale(1.11,1.055) translate(0,-57)"/>
+</defs>
+<g id="stem"><path d="M249,492C247,430 265,370 256,300C252,240 252,180 256,110" fill="none" stroke="#A07C5E" stroke-width="15" stroke-linecap="round"/></g>
+<g id="leaf-whorl-lower"><use href="#w" transform="translate(251,452)"/></g>
+<g id="leaf-whorl-middle"><use href="#w" transform="translate(257,386)"/></g>
+<g id="leaf-whorl-upper"><use href="#w" transform="translate(257,320)"/></g>
+<g id="gland-hairs">
+<g fill="none" stroke="#A87F8E" stroke-width="7" stroke-linecap="round">
+<path d="M228,74Q217,57 209,42"/><path d="M286,74Q296,56 305,43"/><path d="M212,80Q193,68 185,54"/><path d="M302,80Q319,68 328,55"/>
+<path d="M224,394Q216,383 214,373"/><path d="M283,460Q291,449 295,440"/><path d="M288,328Q295,316 300,308"/>
+</g>
+<g fill="#C9527F"><circle cx="208" cy="40" r="8.5"/><circle cx="306" cy="41" r="8.5"/><circle cx="184" cy="52" r="8.5"/><circle cx="329" cy="53" r="8.5"/><circle cx="214" cy="371" r="8"/><circle cx="296" cy="438" r="8"/><circle cx="301" cy="306" r="8"/></g>
+</g>
+<g id="bells-back">
+<g transform="translate(252,91) rotate(86)"><use href="#e"/><use href="#u" fill="url(#g88)"/></g>
+<g transform="translate(260,91) rotate(-86)"><use href="#e"/><use href="#u" fill="url(#gm88)"/></g>
+</g>
+<g id="bells-middle">
+<g transform="translate(256,44)"><use href="#e"/><use href="#u" fill="url(#g0)"/></g>
+<g transform="translate(238,102) rotate(55)"><use href="#e"/><use href="#u" fill="url(#g55)"/></g>
+<g transform="translate(274,102) rotate(-55)"><use href="#e"/><use href="#u" fill="url(#gm55)"/></g>
+</g>
+<g id="bells-front">
+<g transform="translate(231,123) rotate(24)"><use href="#e"/><use href="#u" fill="url(#g25)"/></g>
+<g transform="translate(281,123) rotate(-26)"><use href="#e"/><use href="#u" fill="url(#gm28)"/></g>
+<g transform="translate(255,146)"><use href="#e"/><use href="#u" fill="url(#g0)"/></g>
+</g>
+<g id="bell-highlights" fill="#FFF0F9" opacity=".6">
+<ellipse rx="7" ry="17" transform="translate(240,79) rotate(20)"/>
+<ellipse rx="15" ry="7" transform="translate(194,80)"/>
+<ellipse rx="15" ry="7" transform="translate(317,78)"/>
+<ellipse rx="7" ry="16" transform="translate(194,121) rotate(52)"/>
+<ellipse rx="6" ry="15" transform="translate(311,118) rotate(-52)"/>
+<ellipse rx="7" ry="17" transform="translate(208,154) rotate(24)"/>
+<ellipse rx="7" ry="17" transform="translate(288,156) rotate(-26)"/>
+<ellipse rx="8" ry="19" transform="translate(241,186) rotate(5)"/>
+</g>
+<g id="bell-lips">
+<use href="#lip" transform="translate(252,91) rotate(86)"/>
+<use href="#lip" transform="translate(260,91) rotate(-86)"/>
+<use href="#lip" transform="translate(256,44)"/>
+<use href="#lip" transform="translate(238,102) rotate(55)"/>
+<use href="#lip" transform="translate(274,102) rotate(-55)"/>
+<use href="#lip" transform="translate(231,123) rotate(24)"/>
+<use href="#lip" transform="translate(281,123) rotate(-26)"/>
+<use href="#lip" transform="translate(255,146)"/>
+</g>
+<g id="style-tips">
+<use href="#dot" transform="translate(252,91) rotate(86)"/>
+<use href="#dot" transform="translate(260,91) rotate(-86)"/>
+<use href="#dot" transform="translate(256,44)"/>
+<use href="#dot" transform="translate(238,102) rotate(55)"/>
+<use href="#dot" transform="translate(274,102) rotate(-55)"/>
+<use href="#dot" transform="translate(231,123) rotate(24)"/>
+<use href="#dot" transform="translate(281,123) rotate(-26)"/>
+<use href="#dot" transform="translate(255,146)"/>
+</g>
+</svg>

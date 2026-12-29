@@ -176,6 +176,7 @@ def main() -> None:
             "fish, insects, sea creatures and a few prehistoric giants, each with one fact."
         ),
         "emoji": "🐾",
+        "tag": "oftheday",
         "events": events,
     }
     OUT.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")

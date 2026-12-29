@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9AD964"/><stop offset="1" stop-color="#5CAA48"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA94A"/><stop offset="1" stop-color="#428838"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="276" y2="0"><stop offset="0" stop-color="#C6D678"/><stop offset="1" stop-color="#93A34E"/></linearGradient>
+<radialGradient id="dc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFEC9C"/><stop offset="1" stop-color="#F2BC48"/></radialGradient>
+<path id="leaf" d="M0,-6C18,-7 28,-10 37,-17L36,-23L45,-19Q49,-17 53,-18C57,-27 64,-31 71,-31L75,-38L81,-30Q85,-25 90,-28C96,-36 105,-37 112,-35L119,-40L121,-31C137,-26 149,-14 150,0C149,14 139,25 125,29L122,37L115,31C106,35 97,35 92,29Q87,23 81,27L74,34L72,27C64,27 58,22 54,17Q48,14 43,18L35,23L35,15C26,10 14,7 0,6Z"/>
+<path id="rib" d="M0,-6.5Q60,-7 128,0Q60,7 0,6.5Z"/>
+<path id="ray" d="M-4,-22L-6.2,-55L-6.4,-101Q-6,-110 -2.5,-110L0,-106L2.5,-110Q6,-110 6.4,-101L6.2,-55L4,-22Z"/>
+<path id="back" d="M-5,-22L-5,-54Q0,-64 5,-54L5,-22Z"/>
+<path id="fl" d="M-3,-22L-4.6,-37Q0,-46 4.6,-37L3,-22Z"/>
+</defs>
+<g id="leaves-back" fill="url(#lb)">
+<use href="#leaf" transform="translate(253,478) rotate(-137)"/>
+<use href="#leaf" transform="translate(260,478) rotate(-47) scale(.92)"/>
+</g>
+<g id="stalk"><path d="M256,480C272,400 274,300 256,130" fill="none" stroke="url(#st)" stroke-width="15" stroke-linecap="round"/></g>
+<g id="leaves-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(256,474) rotate(-170) scale(1.03,-1)"/>
+<use href="#leaf" transform="translate(257,476) rotate(-13) scale(.96)"/>
+</g>
+<g id="leaf-midribs" fill="#E2F2AE">
+<use href="#rib" transform="translate(253,478) rotate(-137)"/>
+<use href="#rib" transform="translate(260,478) rotate(-47) scale(.92)"/>
+<use href="#rib" transform="translate(256,474) rotate(-170)"/>
+<use href="#rib" transform="translate(257,476) rotate(-13) scale(.96)"/>
+</g>
+<g id="rays-back" fill="#D9341F"><g transform="translate(256,130)">
+<use href="#back" transform="rotate(7.5)"/><use href="#back" transform="rotate(22.5)"/><use href="#back" transform="rotate(37.5)"/><use href="#back" transform="rotate(52.5)"/><use href="#back" transform="rotate(67.5)"/><use href="#back" transform="rotate(82.5)"/><use href="#back" transform="rotate(97.5)"/><use href="#back" transform="rotate(112.5)"/><use href="#back" transform="rotate(127.5)"/><use href="#back" transform="rotate(142.5)"/><use href="#back" transform="rotate(157.5)"/><use href="#back" transform="rotate(172.5)"/><use href="#back" transform="rotate(187.5)"/><use href="#back" transform="rotate(202.5)"/><use href="#back" transform="rotate(217.5)"/><use href="#back" transform="rotate(232.5)"/><use href="#back" transform="rotate(247.5)"/><use href="#back" transform="rotate(262.5)"/><use href="#back" transform="rotate(277.5)"/><use href="#back" transform="rotate(292.5)"/><use href="#back" transform="rotate(307.5)"/><use href="#back" transform="rotate(322.5)"/><use href="#back" transform="rotate(337.5)"/><use href="#back" transform="rotate(352.5)"/>
+</g></g>
+<g id="rays-front"><g transform="translate(256,130)">
+<use href="#ray" fill="#FF5A36"/>
+<use href="#ray" fill="#FF5232" transform="rotate(15)"/>
+<use href="#ray" fill="#FC4C30" transform="rotate(30)"/>
+<use href="#ray" fill="#F8482E" transform="rotate(45)"/>
+<use href="#ray" fill="#F4442C" transform="rotate(60)"/>
+<use href="#ray" fill="#F0402A" transform="rotate(75)"/>
+<use href="#ray" fill="#EE3E29" transform="rotate(90)"/>
+<use href="#ray" fill="#EC3C28" transform="rotate(105)"/>
+<use href="#ray" fill="#EC3C28" transform="rotate(120)"/>
+<use href="#ray" fill="#EE3E29" transform="rotate(135)"/>
+<use href="#ray" fill="#F0402A" transform="rotate(150)"/>
+<use href="#ray" fill="#F4442C" transform="rotate(165)"/>
+<use href="#ray" fill="#F8482E" transform="rotate(180)"/>
+<use href="#ray" fill="#FC4C30" transform="rotate(195)"/>
+<use href="#ray" fill="#FF5232" transform="rotate(210)"/>
+<use href="#ray" fill="#FF5A36" transform="rotate(225)"/>
+<use href="#ray" fill="#FF623B" transform="rotate(240)"/>
+<use href="#ray" fill="#FF6A40" transform="rotate(255)"/>
+<use href="#ray" fill="#FF7045" transform="rotate(270)"/>
+<use href="#ray" fill="#FF7448" transform="rotate(285)"/>
+<use href="#ray" fill="#FF7649" transform="rotate(300)"/>
+<use href="#ray" fill="#FF7448" transform="rotate(315)"/>
+<use href="#ray" fill="#FF6C42" transform="rotate(330)"/>
+<use href="#ray" fill="#FF633C" transform="rotate(345)"/>
+</g></g>
+<g id="inner-ray-ring"><circle cx="256" cy="130" r="31" fill="#F0602F"/><g transform="translate(256,130)" fill="#FF8F5C">
+<use href="#fl"/><use href="#fl" transform="rotate(22.5)"/><use href="#fl" transform="rotate(45)"/><use href="#fl" transform="rotate(67.5)"/><use href="#fl" transform="rotate(90)"/><use href="#fl" transform="rotate(112.5)"/><use href="#fl" transform="rotate(135)"/><use href="#fl" transform="rotate(157.5)"/><use href="#fl" transform="rotate(180)"/><use href="#fl" transform="rotate(202.5)"/><use href="#fl" transform="rotate(225)"/><use href="#fl" transform="rotate(247.5)"/><use href="#fl" transform="rotate(270)"/><use href="#fl" transform="rotate(292.5)"/><use href="#fl" transform="rotate(315)"/><use href="#fl" transform="rotate(337.5)"/>
+</g></g>
+<g id="disc"><circle cx="256" cy="130" r="27" fill="url(#dc)"/></g>
+<g id="disc-florets" fill="#D99A30">
+<circle cx="256" cy="113" r="3.4"/><circle cx="268" cy="118" r="3.4"/><circle cx="273" cy="130" r="3.4"/><circle cx="268" cy="142" r="3.4"/><circle cx="256" cy="147" r="3.4"/><circle cx="244" cy="142" r="3.4"/><circle cx="239" cy="130" r="3.4"/><circle cx="244" cy="118" r="3.4"/><circle cx="256" cy="130" r="3.4"/>
+</g>
+</svg>

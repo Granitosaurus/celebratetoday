@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="u" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A6DC54"/><stop offset=".5" stop-color="#82C43C"/><stop offset="1" stop-color="#5EA030"/></linearGradient>
+<linearGradient id="uL" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AEE25A"/><stop offset=".5" stop-color="#8ACB40"/><stop offset="1" stop-color="#65A733"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2E45C"/><stop offset=".5" stop-color="#8DCC40"/><stop offset="1" stop-color="#62A431"/></linearGradient>
+<linearGradient id="fL" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BAE962"/><stop offset=".5" stop-color="#95D244"/><stop offset="1" stop-color="#69AB34"/></linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#4A5075"/><stop offset=".55" stop-color="#23263A"/><stop offset="1" stop-color="#161827"/></radialGradient>
+<path id="blade" d="M0,0 C16,-40 52,-64 94,-63 C140,-62 170,-36 190,-13 Q198,-4 214,0 Q198,4 190,13 C170,36 140,62 94,63 C52,64 16,40 0,0Z"/>
+<g id="vein" fill="none" stroke="#E9F9BC" stroke-linecap="round">
+<path d="M0,0 Q100,-3 182,0" stroke-width="14"/>
+<path stroke-width="12" d="M24,0 C42,-18 54,-34 84,-45 M24,0 C42,18 54,34 84,45 M68,0 C86,-16 98,-32 130,-42 M68,0 C86,16 98,32 130,42 M114,0 C132,-10 144,-21 166,-28 M114,0 C132,10 144,21 166,28"/>
+</g>
+</defs>
+<g id="twig">
+<path d="M250,490 Q263,420 256,382 Q250,320 256,262 L256,210" fill="none" stroke="#9E2B3C" stroke-width="16" stroke-linecap="round"/>
+<ellipse cx="256" cy="262" rx="12" ry="9" fill="#9E2B3C"/><ellipse cx="256" cy="382" rx="12" ry="9" fill="#9E2B3C"/>
+</g>
+<g id="leaf-stalks" stroke="#C23A4C" stroke-width="13" stroke-linecap="round" fill="none">
+<path transform="translate(256,262) rotate(-13)" d="M0,0 H36"/>
+<path transform="translate(256,262) scale(-1,1) rotate(-13)" d="M0,0 H36"/>
+<path transform="translate(256,382) rotate(21)" d="M0,0 H36"/>
+<path transform="translate(256,382) scale(-1,1) rotate(21)" d="M0,0 H36"/>
+</g>
+<g id="leaves-back">
+<g transform="translate(256,262) rotate(-13)"><use href="#blade" x="28" fill="url(#u)"/></g>
+<g transform="translate(256,262) scale(-1,1) rotate(-13)"><use href="#blade" x="28" fill="url(#uL)"/></g>
+</g>
+<g id="leaves-front">
+<g transform="translate(256,382) rotate(21)"><use href="#blade" x="28" fill="url(#f)"/></g>
+<g transform="translate(256,382) scale(-1,1) rotate(21)"><use href="#blade" x="28" fill="url(#fL)"/></g>
+</g>
+<g id="leaf-veins">
+<g transform="translate(256,262) rotate(-13)"><use href="#vein" x="28"/></g>
+<g transform="translate(256,262) scale(-1,1) rotate(-13)"><use href="#vein" x="28"/></g>
+<g transform="translate(256,382) rotate(21)"><use href="#vein" x="28"/></g>
+<g transform="translate(256,382) scale(-1,1) rotate(21)"><use href="#vein" x="28"/></g>
+</g>
+<g id="berry-stalks" fill="none" stroke="#D94A5A" stroke-linecap="round">
+<path stroke-width="13" d="M256,214 Q240,180 222,167 M256,214 L257,176 M256,214 Q272,180 292,160"/>
+<path stroke-width="9" d="M257,176 Q240,132 224,60 M257,176 Q266,129 274,54 M257,176 Q253,151 250,98 M257,176 L258,147 M222,167 Q204,141 186,88 M222,167 Q215,159 208,124 M222,167 Q200,168 178,142 M292,160 Q308,134 324,80 M292,160 L294,110 M292,160 Q315,156 338,124 M292,160 L304,158"/>
+</g>
+<g id="berries" fill="url(#b)">
+<circle cx="224" cy="60" r="18"/><circle cx="274" cy="54" r="18"/><circle cx="186" cy="88" r="18"/><circle cx="324" cy="80" r="18"/><circle cx="250" cy="98" r="18"/><circle cx="294" cy="110" r="18"/><circle cx="208" cy="124" r="18"/><circle cx="338" cy="124" r="18"/><circle cx="178" cy="142" r="18"/><circle cx="258" cy="144" r="18"/><circle cx="308" cy="158" r="18"/>
+</g>
+<g id="berry-highlights" fill="#8F9AC0">
+<circle cx="218" cy="53" r="5.5"/><circle cx="268" cy="47" r="5.5"/><circle cx="180" cy="81" r="5.5"/><circle cx="318" cy="73" r="5.5"/><circle cx="244" cy="91" r="5.5"/><circle cx="288" cy="103" r="5.5"/><circle cx="202" cy="117" r="5.5"/><circle cx="332" cy="117" r="5.5"/><circle cx="172" cy="135" r="5.5"/><circle cx="252" cy="137" r="5.5"/><circle cx="302" cy="151" r="5.5"/>
+</g>
+</svg>

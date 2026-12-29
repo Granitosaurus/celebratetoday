@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDF5AC"/><stop offset="1" stop-color="#A2D27C"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFCDEE"/><stop offset="1" stop-color="#F293D1"/></linearGradient>
+<linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D66FB1"/><stop offset="1" stop-color="#B34C8C"/></linearGradient>
+<path id="bl" d="M244,88C215,102 195,150 160,156C135,160 115,148 98,120C98,175 130,208 172,200C222,188 248,140 274,100Z"/>
+<path id="br" d="M268,88C297,102 317,148 352,153C377,156 398,143 414,115C416,172 383,204 340,197C290,186 264,140 238,100Z"/>
+<path id="bc" d="M232,95C215,150 222,225 180,262C232,288 276,235 280,170C282,135 272,110 265,90Z"/>
+<path id="fl" d="M246,86C205,102 204,180 170,218C155,234 136,236 114,222C125,268 170,282 204,250C243,212 250,150 280,98Z"/>
+<path id="fr" d="M266,86C307,102 308,178 343,215C358,231 377,233 400,217C390,264 345,280 309,249C269,212 262,150 232,98Z"/>
+<path id="fc" d="M238,90C222,140 236,195 290,224C303,185 298,125 274,90Z"/>
+<clipPath id="fb"><use href="#bl"/><use href="#br"/><use href="#bc"/><use href="#fl"/><use href="#fr"/><use href="#fc"/></clipPath>
+<path id="l1" d="M262,484C190,490 75,430 28,300C130,296 245,370 272,468Z"/>
+<path id="l2" d="M258,482C280,390 380,312 492,314C462,430 355,492 262,492Z"/>
+<clipPath id="c1"><use href="#l1"/></clipPath><clipPath id="c2"><use href="#l2"/></clipPath>
+</defs>
+<g id="leaf-back"><use href="#l1" fill="url(#lf)"/></g>
+<g id="leaf-back-mottling" clip-path="url(#c1)" fill="#94526C">
+<path d="M55,318q22,-12 34,4l14,4q-2,20 -24,10l-8,6q-24,-6 -16,-24zM112,342l18,-6q10,14 26,16q-10,18 -24,8q-24,2 -20,-18zM90,378l14,-2q4,14 18,18q-16,14 -24,0zM160,382q20,-8 26,10l20,10q-8,20 -24,6q-26,2 -22,-26zM136,430l16,-8q8,14 28,14q-8,20 -22,8q-16,6 -22,-14zM208,404q18,2 16,16l16,14q-14,12 -22,-4q-16,-10 -10,-26zM198,455q18,-12 28,4l20,6q-16,18 -30,6q-18,0 -18,-16zM176,352l18,4l6,12q-18,6 -24,-16z"/>
+</g>
+<g id="stem" fill="none" stroke-linecap="round">
+<path d="M262,482C285,400 350,310 350,125C350,10 256,6 256,94" stroke="#B2434F" stroke-width="17"/>
+<path d="M258,478C281,398 345,310 345,125C345,50 300,30 275,42" stroke="#DE727A" stroke-width="5"/>
+</g>
+<g id="tepals-back" fill="url(#tb)"><use href="#bl"/><use href="#br"/><use href="#bc"/></g>
+<g id="filaments" fill="none" stroke="#F6E6C4" stroke-width="9" stroke-linecap="round">
+<path d="M246,150Q212,185 204,238M250,160Q232,200 230,262M262,160Q284,200 284,258M268,150Q304,185 310,232M254,165L256,230"/>
+</g>
+<g id="anthers" fill="#3B2454">
+<rect x="192" y="226" width="20" height="62" rx="10" transform="rotate(12 202 232)"/>
+<rect x="219" y="250" width="20" height="66" rx="10" transform="rotate(5 229 256)"/>
+<rect x="246" y="222" width="19" height="56" rx="9.5"/>
+<rect x="275" y="247" width="20" height="66" rx="10" transform="rotate(-5 285 253)"/>
+<rect x="301" y="221" width="20" height="62" rx="10" transform="rotate(-13 311 227)"/>
+</g>
+<g id="style" fill="none" stroke-linecap="round">
+<path d="M255,190C256,250 252,300 259,338" stroke="#A8578A" stroke-width="18"/>
+<path d="M255,190C256,250 252,300 259,338" stroke="#F8E3D8" stroke-width="12"/>
+</g>
+<g id="tepals-front" fill="url(#tf)" stroke="#FFE6F6" stroke-width="3"><use href="#fl"/><use href="#fr"/><use href="#fc"/></g>
+<g id="tepal-shading" fill="none" stroke="#D167AC" stroke-width="7" stroke-linecap="round">
+<path d="M243,135C222,180 200,245 135,238M269,135C292,180 314,245 378,238M259,145Q258,182 280,208M224,135Q180,188 118,145M288,135Q332,188 395,140"/>
+</g>
+<g id="flower-base" clip-path="url(#fb)">
+<path d="M180,60H332V142L314,132L298,160L280,140L263,172L247,142L229,164L214,136L196,148L180,130Z" fill="#FBE7A6"/>
+<path d="M180,60H332V112L305,108L290,134L274,117L259,145L243,118L227,136L215,112L180,108Z" fill="#B24C32"/>
+<ellipse cx="243" cy="100" rx="10" ry="16" fill="#D8765A" transform="rotate(30 243 100)"/>
+</g>
+<g id="leaf-front"><use href="#l2" fill="url(#lf)"/></g>
+<g id="leaf-front-mottling" clip-path="url(#c2)" fill="#94526C">
+<path d="M436,325q18,-14 30,0l14,2q-6,24 -22,12q-24,6 -22,-14zM386,348q22,-18 30,2l18,10q-12,20 -26,6q-22,6 -22,-18zM428,388l18,-10q16,8 2,18l-12,14q-2,-12 -8,-22zM345,378q20,-20 34,0l14,6q-10,20 -26,6q-20,8 -22,-12zM378,424q14,-18 32,-8l8,8q-18,6 -22,18q-4,-16 -18,-18zM306,420q22,-18 28,0l18,10q-16,18 -26,2q-18,6 -20,-12zM330,462q18,-20 28,-4l12,2q-14,18 -40,2zM286,452l18,-6q4,10 8,14q-16,14 -26,-8z"/>
+</g>
+</svg>

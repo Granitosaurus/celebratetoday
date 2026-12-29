@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="leaf" d="M0 0C28-46 65-62 110-61C165-59 210-26 244 0C210 26 165 59 110 61C65 62 28 46 0 0Z"/>
+<g id="veins" fill="none" stroke="#e4f2ba" stroke-linecap="round">
+<path d="M4 0Q110-5 214 0" stroke-width="12"/>
+<path d="M48-2Q76-14 88-42M96-3Q126-14 140-40M144-2Q168-10 182-26M48-2Q76 11 88 42M96-3Q126 12 140 40M144-2Q168 8 182 25" stroke-width="10"/>
+</g>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#72b556"/><stop offset="1" stop-color="#3F7A3F"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e07a"/><stop offset="1" stop-color="#6cb052"/></linearGradient>
+<radialGradient id="bg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#70a8ee"/><stop offset=".55" stop-color="#2e5eb4"/><stop offset="1" stop-color="#172c5c"/></radialGradient>
+<ellipse id="b" rx="26.5" ry="34.5" fill="url(#bg)"/>
+<ellipse id="h" cx="-9" cy="-10" rx="11" ry="15" transform="rotate(35 -9 -10)" fill="#d6e9ff"/>
+</defs>
+<g id="main-stem" fill="none" stroke-linecap="round">
+<path d="M252 488Q264 390 256 270" stroke="#a9533f" stroke-width="22"/>
+</g>
+<g id="leaves-back" fill="url(#lb)">
+<use xlink:href="#leaf" transform="translate(258 324) rotate(-12)"/>
+<use xlink:href="#leaf" transform="translate(254 324) scale(-1 1) rotate(-12)"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(260 376) rotate(30)"/>
+<use xlink:href="#leaf" transform="translate(252 376) scale(-1 1) rotate(30)"/>
+</g>
+<g id="leaf-veins">
+<use xlink:href="#veins" transform="translate(258 324) rotate(-12)"/>
+<use xlink:href="#veins" transform="translate(254 324) scale(-1 1) rotate(-12)"/>
+<use xlink:href="#veins" transform="translate(260 376) rotate(30)"/>
+<use xlink:href="#veins" transform="translate(252 376) scale(-1 1) rotate(30)"/>
+</g>
+<g id="berry-stalks" fill="none" stroke="#c4654c" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+<path d="M256 318V272M256 286Q205 278 170 245M256 286Q310 278 344 244M256 280V235" />
+<path d="M170 245L162 226M170 245Q130 232 94 194M170 245Q150 200 158 146M158 185Q125 160 112 118"/>
+<path d="M344 244L354 228M344 244Q386 236 420 202M344 244Q362 200 354 150M357 185Q395 165 410 124"/>
+<path d="M256 240L258 194M256 250Q225 190 225 122M256 250Q295 195 294 124M225 150Q180 120 170 70M225 140L232 52M294 145L296 54M294 150Q350 120 356 76"/>
+</g>
+<g id="berries-back">
+<use xlink:href="#b" transform="translate(112 118) rotate(-35)"/>
+<use xlink:href="#b" transform="translate(170 70) rotate(-18)"/>
+<use xlink:href="#b" transform="translate(232 52) rotate(-6)"/>
+<use xlink:href="#b" transform="translate(296 54) rotate(8)"/>
+<use xlink:href="#b" transform="translate(356 76) rotate(22)"/>
+<use xlink:href="#b" transform="translate(410 124) rotate(38)"/>
+</g>
+<g id="berries-front">
+<use xlink:href="#b" transform="translate(94 194) rotate(-65)"/>
+<use xlink:href="#b" transform="translate(158 146) rotate(-22)"/>
+<use xlink:href="#b" transform="translate(225 122) rotate(-6)"/>
+<use xlink:href="#b" transform="translate(294 124) rotate(8)"/>
+<use xlink:href="#b" transform="translate(354 150) rotate(25)"/>
+<use xlink:href="#b" transform="translate(420 202) rotate(65)"/>
+<use xlink:href="#b" transform="translate(162 226) rotate(-40)"/>
+<use xlink:href="#b" transform="translate(258 194)"/>
+<use xlink:href="#b" transform="translate(354 228) rotate(45)"/>
+</g>
+<g id="berry-tips" fill="#101B3A">
+<circle cx="93" cy="91" r="9"/><circle cx="160" cy="39" r="9"/><circle cx="229" cy="20" r="9"/><circle cx="301" cy="21" r="9"/><circle cx="369" cy="45" r="9"/><circle cx="431" cy="98" r="9"/>
+<circle cx="63" cy="180" r="9"/><circle cx="145" cy="115" r="9"/><circle cx="222" cy="89" r="9"/><circle cx="299" cy="91" r="9"/><circle cx="368" cy="120" r="9"/><circle cx="451" cy="188" r="9"/><circle cx="141" cy="200" r="9"/><circle cx="258" cy="161" r="9"/><circle cx="378" cy="204" r="9"/>
+</g>
+<g id="berry-highlights">
+<use xlink:href="#h" x="112" y="118"/><use xlink:href="#h" x="170" y="70"/><use xlink:href="#h" x="232" y="52"/><use xlink:href="#h" x="296" y="54"/><use xlink:href="#h" x="356" y="76"/><use xlink:href="#h" x="410" y="124"/>
+<use xlink:href="#h" x="94" y="194"/><use xlink:href="#h" x="158" y="146"/><use xlink:href="#h" x="225" y="122"/><use xlink:href="#h" x="294" y="124"/><use xlink:href="#h" x="354" y="150"/><use xlink:href="#h" x="420" y="202"/><use xlink:href="#h" x="162" y="226"/><use xlink:href="#h" x="258" y="194"/><use xlink:href="#h" x="354" y="228"/>
+</g>
+</svg>

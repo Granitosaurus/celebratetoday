@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF06A"/><stop offset="1" stop-color="#FFDA1A"/></linearGradient>
+ <linearGradient id="gl" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#D2F28A"/><stop offset="1" stop-color="#9BD24C"/></linearGradient>
+ <radialGradient id="go" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#D3E56A"/><stop offset="1" stop-color="#8FA51F"/></radialGradient>
+ <path id="pet" d="M-14 -8 C-30 -40 -41 -70 -39 -104 C-37 -134 -20 -148 0 -148 C20 -148 37 -134 39 -104 C41 -70 30 -40 14 -8 Z"/>
+ <path id="shade" d="M4 -10 C16 -55 20 -105 12 -144 C28 -139 38 -124 39 -104 C41 -70 30 -40 14 -8 Z"/>
+ <g id="marks" fill="#2B2018" stroke="#2B2018" stroke-linecap="round">
+  <path d="M0 -119 L0 -135" stroke-width="8.5"/>
+  <path d="M-19 -108 L-23 -126" stroke-width="8.5"/>
+  <path d="M19 -110 L22 -125" stroke-width="8.5"/>
+  <path d="M-15 -63 L-21 -84" stroke-width="8.5"/>
+  <path d="M15 -65 L21 -83" stroke-width="8.5"/>
+  <path d="M0 -68 L0 -85" stroke-width="8"/>
+  <circle cx="-30" cy="-108" r="5" stroke="none"/>
+  <circle cx="30" cy="-100" r="5" stroke="none"/>
+  <circle cx="0" cy="-48" r="5" stroke="none"/>
+ </g>
+</defs>
+<g id="stem">
+ <path d="M242 170 L260 170 C264 280 263 390 259 494 Q251 498 242 494 C245 390 247 280 242 170Z" fill="#C4EA7E"/>
+ <path d="M256 170 L270 170 C276 280 275 390 270 492 Q265 497 257 495 C262 390 263 280 256 170Z" fill="#76A63C"/>
+</g>
+<g id="stem-ridge">
+ <path d="M256 180 C262 280 262 390 258 492" fill="none" stroke="#F0FBC4" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="leaves-lower" fill="url(#gl)">
+ <path d="M254 448 C230 404 170 392 123 414 C112 420 112 430 120 440 C154 480 222 482 254 448Z"/>
+ <path d="M262 448 C286 404 346 392 393 414 C404 420 404 430 396 440 C362 480 294 482 262 448Z"/>
+</g>
+<g id="leaves-upper" fill="url(#gl)">
+ <path d="M253 362 C236 322 184 305 141 318 C130 323 128 333 135 343 C161 383 222 392 253 362Z"/>
+ <path d="M263 362 C280 322 332 305 375 318 C386 323 388 333 381 343 C355 383 294 392 263 362Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#F0FBC4" stroke-width="7" stroke-linecap="round">
+ <path d="M246 447 Q196 432 137 427"/><path d="M270 447 Q320 432 379 427"/>
+ <path d="M245 360 Q203 337 153 332"/><path d="M271 360 Q313 337 363 332"/>
+</g>
+<g id="side-branch">
+ <path d="M262 322 C320 318 388 306 420 258" fill="none" stroke="#91C24F" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g id="bud">
+ <path d="M403 252 C399 220 417 188 451 168 C465 204 457 244 427 260 Q411 262 403 252Z" fill="url(#gp)"/>
+ <path d="M431 204 L443 188 M434 232 L447 212" stroke="#2B2018" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="sepals" fill="url(#gl)">
+ <path d="M403 258 C387 232 395 208 409 190 C427 214 431 236 421 258Z"/>
+ <path d="M411 266 C427 240 447 228 469 222 C467 250 447 270 421 272Z"/>
+ <path d="M405 264 C405 240 417 228 429 220 C439 240 435 256 421 268Z"/>
+</g>
+<g id="petals" fill="url(#gp)" transform="translate(246 168)">
+ <use xlink:href="#pet"/><use xlink:href="#pet" transform="rotate(72)"/><use xlink:href="#pet" transform="rotate(144)"/><use xlink:href="#pet" transform="rotate(216)"/><use xlink:href="#pet" transform="rotate(288)"/>
+</g>
+<g id="petal-shade" fill="#EDB70F" opacity="0.45" transform="translate(246 168)">
+ <use xlink:href="#shade"/><use xlink:href="#shade" transform="rotate(72)"/><use xlink:href="#shade" transform="rotate(144)"/><use xlink:href="#shade" transform="rotate(216)"/><use xlink:href="#shade" transform="rotate(288)"/>
+</g>
+<g id="petal-streaks" transform="translate(246 168)">
+ <use xlink:href="#marks"/><use xlink:href="#marks" transform="rotate(72)"/><use xlink:href="#marks" transform="rotate(144)"/><use xlink:href="#marks" transform="rotate(216)"/><use xlink:href="#marks" transform="rotate(288)"/>
+</g>
+<g id="stamens" fill="none" stroke="#EDA200" stroke-width="6.5" stroke-linecap="round" transform="translate(246 168)">
+ <path d="M0 0 Q12 -55 16 -101"/>
+ <path d="M0 0 Q36 -42 52 -90"/>
+ <path d="M0 0 Q56 -30 88 -61"/>
+ <path d="M0 0 Q62 -10 101 -22"/>
+ <path d="M0 0 Q60 14 105 19"/>
+ <path d="M0 0 Q46 34 81 57"/>
+ <path d="M0 0 Q30 50 51 92"/>
+ <path d="M0 0 Q6 56 8 98"/>
+ <path d="M0 0 Q-18 56 -36 103"/>
+ <path d="M0 0 Q-38 46 -68 76"/>
+ <path d="M0 0 Q-52 28 -94 49"/>
+ <path d="M0 0 Q-60 6 -98 4"/>
+ <path d="M0 0 Q-58 -16 -101 -37"/>
+ <path d="M0 0 Q-44 -36 -71 -71"/>
+ <path d="M0 0 Q-22 -52 -38 -99"/>
+</g>
+<g id="anthers" fill="#E89400" transform="translate(246 168)">
+ <circle cx="16" cy="-101" r="9.5"/><circle cx="52" cy="-90" r="9.5"/><circle cx="88" cy="-61" r="9.5"/><circle cx="101" cy="-22" r="9.5"/><circle cx="105" cy="19" r="9.5"/><circle cx="81" cy="57" r="9.5"/><circle cx="51" cy="92" r="9.5"/><circle cx="8" cy="98" r="9.5"/><circle cx="-36" cy="103" r="9.5"/><circle cx="-68" cy="76" r="9.5"/><circle cx="-94" cy="49" r="9.5"/><circle cx="-98" cy="4" r="9.5"/><circle cx="-101" cy="-37" r="9.5"/><circle cx="-71" cy="-71" r="9.5"/><circle cx="-38" cy="-99" r="9.5"/>
+</g>
+<g id="ovary" transform="translate(246 168)">
+ <circle r="30" fill="#8A9F1E"/>
+ <circle r="26" fill="url(#go)"/>
+ <path d="M-3 -10 Q-10 -32 -24 -42 M2 -10 Q6 -34 3 -48 M7 -7 Q22 -26 38 -32" fill="none" stroke="#8FA51F" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>

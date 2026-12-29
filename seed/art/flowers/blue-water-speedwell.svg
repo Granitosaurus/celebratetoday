@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="lu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ACE076"/><stop offset="1" stop-color="#76C050"/></linearGradient>
+ <linearGradient id="ll" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CC256"/><stop offset="1" stop-color="#4F9440"/></linearGradient>
+ <radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="-12" cy="-16" r="54"><stop offset="0" stop-color="#EEE8FF"/><stop offset="1" stop-color="#BFA9F0"/></radialGradient>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2E26C"/><stop offset="1" stop-color="#7FAA3A"/></linearGradient>
+ <path id="leaf" d="M0,-19C28,-40 65,-41 105,-33C150,-23 188,-9 220,0C188,10 148,27 105,35C62,42 28,38 0,19Q-9,0 0,-19Z"/>
+ <path id="rib" d="M6,-7C60,-6 130,-4 192,0C130,5 60,7 6,7Z" fill="#E2F4BC"/>
+ <g id="pet">
+  <circle r="11"/>
+  <ellipse cx="0" cy="-18" rx="21" ry="17"/>
+  <ellipse cx="-21" cy="2" rx="17" ry="13.5" transform="rotate(-6 -21 2)"/>
+  <ellipse cx="21" cy="2" rx="17" ry="13.5" transform="rotate(6 21 2)"/>
+  <ellipse cx="0" cy="20" rx="10.5" ry="16"/>
+ </g>
+ <g id="vein" fill="#8059C0">
+  <path d="M-4,-4L-1.8,-29Q0,-31 1.8,-29L4,-4ZM-4,-4L-30,0Q-32,2.5 -29,3.5L-3,5ZM4,-4L30,0Q32,2.5 29,3.5L3,5ZM-4,4L-1.5,28Q0,30 1.5,28L4,4Z"/>
+  <path d="M-3,-5L-13,-23Q-13,-26 -10,-25L1,-7ZM3,-5L13,-23Q13,-26 10,-25L-1,-7Z"/>
+ </g>
+ <g id="eye"><circle r="9.5" fill="#C9D66B"/><circle cx="-2" cy="-2" r="4.5" fill="#F4F7B4"/></g>
+ <g id="sta">
+  <path d="M-5,-3Q-22,-7 -32,-24M5,-3Q22,-7 32,-24" fill="none" stroke="#7650B5" stroke-width="4.5" stroke-linecap="round"/>
+  <circle cx="-32" cy="-25" r="6.5" fill="#6A49A8"/><circle cx="32" cy="-25" r="6.5" fill="#6A49A8"/>
+ </g>
+</defs>
+<g id="main-stem" fill="none" stroke-linecap="round">
+ <path d="M256,488C253,440 258,380 256,306" stroke="#AD7E6C" stroke-width="19"/>
+ <path d="M251,482C249,435 253,380 252,312" stroke="#D2A690" stroke-width="5"/>
+</g>
+<g id="leaves-lower" fill="url(#ll)">
+ <use href="#leaf" transform="translate(256 420) rotate(161)"/>
+ <use href="#leaf" transform="translate(256 420) rotate(17)"/>
+</g>
+<g id="leaves-upper" fill="url(#lu)">
+ <use href="#leaf" transform="translate(256 354) rotate(188)"/>
+ <use href="#leaf" transform="translate(256 354) rotate(-11)"/>
+ <path d="M254,316C232,310 220,294 218,274C240,278 254,292 260,312Z"/>
+ <path d="M258,316C280,310 292,294 294,274C272,278 258,292 252,312Z"/>
+</g>
+<g id="leaf-midribs">
+ <use href="#rib" transform="translate(256 420) rotate(161)"/>
+ <use href="#rib" transform="translate(256 420) rotate(17)"/>
+ <use href="#rib" transform="translate(256 354) rotate(188)"/>
+ <use href="#rib" transform="translate(256 354) rotate(-11)"/>
+</g>
+<g id="spike-stems" fill="none" stroke="#AA7A68" stroke-width="12" stroke-linecap="round">
+ <path d="M253,356C194,328 148,286 136,230C126,180 123,130 120,80"/>
+ <path d="M259,356C318,330 364,290 376,236C386,186 389,136 392,86"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#8DA04C" stroke-width="7" stroke-linecap="round">
+ <path d="M148,275Q120,274 104,255M134,227Q160,224 172,209M127,188Q108,190 98,176"/>
+ <path d="M366,278Q394,278 410,262M378,234Q354,234 342,222M385,194Q406,198 416,184"/>
+</g>
+<g id="buds" fill="url(#bg)">
+ <g id="bl">
+  <ellipse cx="105" cy="142" rx="11" ry="17" transform="rotate(-38 105 142)"/>
+  <ellipse cx="141" cy="134" rx="11" ry="17" transform="rotate(36 141 134)"/>
+  <ellipse cx="122" cy="131" rx="12" ry="20"/>
+  <ellipse cx="107" cy="111" rx="10" ry="17" transform="rotate(-30 107 111)"/>
+  <ellipse cx="134" cy="103" rx="10" ry="17" transform="rotate(30 134 103)"/>
+  <ellipse cx="119" cy="90" rx="11" ry="19" transform="rotate(-4 119 90)"/>
+  <ellipse cx="111" cy="71" rx="8" ry="15" transform="rotate(-20 111 71)"/>
+  <ellipse cx="127" cy="68" rx="8" ry="15" transform="rotate(18 127 68)"/>
+  <path d="M118,28C131,43 131,64 119,70C108,64 108,44 118,28Z"/>
+ </g>
+ <use href="#bl" transform="translate(512 6) scale(-1 1)"/>
+</g>
+<g id="petals" fill="url(#pg)">
+ <use href="#pet" transform="translate(104 255) scale(1.12)"/>
+ <use href="#pet" transform="translate(174 208) rotate(8) scale(1.1)"/>
+ <use href="#pet" transform="translate(97 174) rotate(-10) scale(1.04)"/>
+ <use href="#pet" transform="translate(410 262) scale(1.12)"/>
+ <use href="#pet" transform="translate(340 220) rotate(-8) scale(1.1)"/>
+ <use href="#pet" transform="translate(416 182) rotate(10) scale(1.04)"/>
+</g>
+<g id="petal-veins">
+ <use href="#vein" transform="translate(104 255) scale(1.12)"/>
+ <use href="#vein" transform="translate(174 208) rotate(8) scale(1.1)"/>
+ <use href="#vein" transform="translate(97 174) rotate(-10) scale(1.04)"/>
+ <use href="#vein" transform="translate(410 262) scale(1.12)"/>
+ <use href="#vein" transform="translate(340 220) rotate(-8) scale(1.1)"/>
+ <use href="#vein" transform="translate(416 182) rotate(10) scale(1.04)"/>
+</g>
+<g id="flower-centres">
+ <use href="#eye" transform="translate(104 255)"/>
+ <use href="#eye" transform="translate(174 208)"/>
+ <use href="#eye" transform="translate(97 174)"/>
+ <use href="#eye" transform="translate(410 262)"/>
+ <use href="#eye" transform="translate(340 220)"/>
+ <use href="#eye" transform="translate(416 182)"/>
+</g>
+<g id="stamens">
+ <use href="#sta" transform="translate(104 255) scale(1.12)"/>
+ <use href="#sta" transform="translate(174 208) rotate(8) scale(1.1)"/>
+ <use href="#sta" transform="translate(97 174) rotate(-10) scale(1.04)"/>
+ <use href="#sta" transform="translate(410 262) scale(1.12)"/>
+ <use href="#sta" transform="translate(340 220) rotate(-8) scale(1.1)"/>
+ <use href="#sta" transform="translate(416 182) rotate(10) scale(1.04)"/>
+</g>
+</svg>

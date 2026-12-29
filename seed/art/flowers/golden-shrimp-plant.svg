@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset=".55" stop-color="#FFC629"/><stop offset="1" stop-color="#FBB117"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FAFAF5"/><stop offset="1" stop-color="#D3D9DC"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7CCB68"/><stop offset=".55" stop-color="#4EA34F"/><stop offset="1" stop-color="#3B8C45"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#68B85A"/><stop offset=".55" stop-color="#43964A"/><stop offset="1" stop-color="#317D3D"/></linearGradient>
+<path id="bract" d="M0,0C-22,4 -37,-18 -33,-40C-29,-62 -9,-66 0,-84C9,-66 29,-62 33,-40C37,-18 22,4 0,0Z"/>
+<path id="shine" d="M-3,-72C-10,-60 -27,-54 -26,-33C-18,-48 -6,-54 -3,-72Z"/>
+<g id="bloom">
+<path d="M6,6C-24,2 -38,-36 -72,-38C-98,-40 -118,-24 -120,4C-106,-13 -90,-14 -68,-7C-86,2 -97,18 -94,40C-80,21 -68,13 -54,11C-36,18 -20,34 4,32Z" fill="#7F98A8" transform="translate(0,8)"/>
+<path d="M6,6C-24,2 -38,-36 -72,-38C-98,-40 -118,-24 -120,4C-106,-13 -90,-14 -68,-7C-86,2 -97,18 -94,40C-80,21 -68,13 -54,11C-36,18 -20,34 4,32Z" fill="url(#w)"/>
+<path d="M4,32C-20,34 -36,18 -54,11C-68,13 -80,21 -94,40C-97,18 -86,2 -68,-7C-50,-2 -30,18 4,15Z" fill="#BCD0DC"/>
+</g>
+<path id="bigleaf" d="M0,0C43,-49 143,-52 238,16C152,48 52,46 0,0Z"/>
+<path id="smallleaf" d="M0,0C32,-38 108,-40 180,9C115,37 40,36 0,0Z"/>
+<g id="bigveins" fill="none" stroke="#B9E29C" stroke-linecap="round"><path d="M6,0Q119,-4 208,13" stroke-width="11"/><path stroke-width="7" d="M52,-2q22,-8 36,-23M52,-2q22,8 36,23M100,-2q22,-8 36,-23M100,-2q22,8 36,23M146,0q20,-6 32,-19M146,0q20,8 32,20"/></g>
+<g id="smallveins" fill="none" stroke="#B9E29C" stroke-linecap="round"><path d="M6,0Q90,-4 156,7" stroke-width="11"/><path stroke-width="7" d="M40,-2q16,-6 27,-18M40,-2q16,6 27,18M76,-2q16,-6 27,-18M76,-2q16,6 27,18M110,0q14,-5 24,-14M110,0q14,6 24,15"/></g>
+</defs>
+<g id="stem"><path d="M248,285L264,285C262,360 265,425 270,475Q263,484 253,477C250,420 249,350 248,285Z" fill="#35803F"/></g>
+<g id="leaves-back">
+<use href="#bigleaf" fill="url(#l)" transform="translate(252,340) scale(-1,1) rotate(7)"/>
+<use href="#bigleaf" fill="url(#m)" transform="translate(260,340) rotate(7)"/>
+</g>
+<g id="leaves-front">
+<use href="#smallleaf" fill="url(#m)" transform="translate(252,370) scale(-1,1) rotate(45)"/>
+<use href="#smallleaf" fill="url(#l)" transform="translate(260,370) rotate(45)"/>
+</g>
+<g id="leaf-veins">
+<use href="#bigveins" transform="translate(252,340) scale(-1,1) rotate(7)"/>
+<use href="#bigveins" transform="translate(260,340) rotate(7)"/>
+<use href="#smallveins" transform="translate(252,370) scale(-1,1) rotate(45)"/>
+<use href="#smallveins" transform="translate(260,370) rotate(45)"/>
+</g>
+<g id="flowers-back"><use href="#bloom" transform="translate(268,108) scale(-.82,.82) rotate(6)"/></g>
+<g id="bracts-back"><g transform="translate(44,0) scale(.828,1)">
+<use href="#bract" fill="#E08A0B" transform="translate(256,99) scale(.94,.91)"/><use href="#bract" fill="url(#b)" transform="translate(256,104) scale(.86)"/><use href="#shine" fill="#FFEC99" transform="translate(256,104) scale(.86)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(239,138) rotate(-13) scale(.94,.91)"/><use href="#bract" fill="url(#b)" transform="translate(239,143) rotate(-13) scale(.86)"/><use href="#shine" fill="#FFEC99" transform="translate(239,143) rotate(-13) scale(.86)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(273,138) rotate(13) scale(.94,.91)"/><use href="#bract" fill="url(#b)" transform="translate(273,143) rotate(13) scale(.86)"/><use href="#shine" fill="#FFEC99" transform="translate(273,143) rotate(13) scale(.86)"/>
+</g></g>
+<g id="bracts-middle"><g transform="translate(44,0) scale(.828,1)">
+<use href="#bract" fill="#E08A0B" transform="translate(256,179) scale(1.04,1.01)"/><use href="#bract" fill="url(#b)" transform="translate(256,184) scale(.95)"/><use href="#shine" fill="#FFEC99" transform="translate(256,184) scale(.95)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(230,215) rotate(-15) scale(1.04,1.01)"/><use href="#bract" fill="url(#b)" transform="translate(230,220) rotate(-15) scale(.95)"/><use href="#shine" fill="#FFEC99" transform="translate(230,220) rotate(-15) scale(.95)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(282,215) rotate(15) scale(1.04,1.01)"/><use href="#bract" fill="url(#b)" transform="translate(282,220) rotate(15) scale(.95)"/><use href="#shine" fill="#FFEC99" transform="translate(282,220) rotate(15) scale(.95)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(256,250) scale(1.07,1.04)"/><use href="#bract" fill="url(#b)" transform="translate(256,255) scale(.98)"/><use href="#shine" fill="#FFEC99" transform="translate(256,255) scale(.98)"/>
+</g></g>
+<g id="bracts-front"><g transform="translate(44,0) scale(.828,1)">
+<use href="#bract" fill="#E08A0B" transform="translate(229,282) rotate(-17) scale(1.04,1.01)"/><use href="#bract" fill="url(#b)" transform="translate(229,287) rotate(-17) scale(.95)"/><use href="#shine" fill="#FFEC99" transform="translate(229,287) rotate(-17) scale(.95)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(283,282) rotate(17) scale(1.04,1.01)"/><use href="#bract" fill="url(#b)" transform="translate(283,287) rotate(17) scale(.95)"/><use href="#shine" fill="#FFEC99" transform="translate(283,287) rotate(17) scale(.95)"/>
+<use href="#bract" fill="#E08A0B" transform="translate(256,317) scale(1,.975)"/><use href="#bract" fill="url(#b)" transform="translate(256,322) scale(.92)"/><use href="#shine" fill="#FFEC99" transform="translate(256,322) scale(.92)"/>
+</g></g>
+<g id="bract-shading"><path d="M290,165C307,200 316,235 310,268C304,290 296,298 290,296C301,262 301,215 290,165Z" fill="#E08A0B" opacity=".4"/></g>
+<g id="flowers-front">
+<use href="#bloom" transform="translate(236,176) rotate(4)"/>
+<use href="#bloom" transform="translate(277,229) scale(-1,1) rotate(2)"/>
+</g>
+</svg>

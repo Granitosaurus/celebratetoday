@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M0 0C-12-28-40-62-38-102C-36-137-17-156-8-171Q0-181 8-171C17-156 36-137 38-102C40-62 12-28 0 0Z"/>
+<path id="i" d="M0 0C-16-24-49-60-47-100C-45-138-20-156-9-171Q0-181 9-171C20-156 45-138 47-100C49-60 16-24 0 0Z"/>
+<linearGradient id="go" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F9861A"/><stop offset=".65" stop-color="#F47018"/><stop offset="1" stop-color="#E25018"/></linearGradient>
+<linearGradient id="gi" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFC244"/><stop offset=".65" stop-color="#FFB634"/><stop offset="1" stop-color="#FA7C1E"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#FFEC88"/><stop offset=".6" stop-color="#FFDC58" stop-opacity=".85"/><stop offset="1" stop-color="#FFC840" stop-opacity="0"/></radialGradient>
+<linearGradient id="gs" x1="0" x2="1"><stop offset="0" stop-color="#B2E872"/><stop offset="1" stop-color="#6CB846"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B6EA78"/><stop offset="1" stop-color="#70BC48"/></linearGradient>
+<g id="dots" fill="#8A2612">
+<ellipse cx="-13" cy="-62" rx="5.5" ry="7.5" transform="rotate(-20 -13 -62)"/><ellipse cx="14" cy="-72" rx="5.5" ry="7.5" transform="rotate(20 14 -72)"/>
+<circle cx="-19" cy="-94" r="6"/><circle cx="7" cy="-106" r="5.5"/>
+</g>
+</defs>
+<g id="stem"><path d="M245 270Q247 390 246 491Q256 497 266 491Q265 390 267 270Z" fill="url(#gs)"/></g>
+<g id="leaves" fill="url(#gf)">
+<path d="M250 428C216 428 150 412 96 353C160 358 228 385 254 409Z"/>
+<path d="M262 456C294 458 366 442 418 381C354 385 284 412 258 437Z"/>
+<path d="M251 490C220 497 165 493 112 450C165 444 225 456 254 471Z"/>
+</g>
+<g id="bulbils">
+<g fill="#4A3A2A"><circle cx="236" cy="399" r="16"/><circle cx="276" cy="427" r="16"/><circle cx="236" cy="461" r="15"/></g>
+<g fill="#A88C68"><circle cx="231" cy="394" r="4.5"/><circle cx="271" cy="422" r="4.5"/><circle cx="231" cy="456" r="4"/></g>
+</g>
+<g id="outer-tepals" fill="url(#go)" transform="translate(256 192)">
+<use xlink:href="#o" transform="rotate(60) scale(1.03)"/>
+<use xlink:href="#o" transform="rotate(-60) scale(1.03)"/>
+<use xlink:href="#o" transform="rotate(180) scale(.96)"/>
+</g>
+<g id="inner-tepals" transform="translate(256 192)">
+<g transform="scale(.96)"><use xlink:href="#i" fill="url(#gi)" stroke="#FFD866" stroke-width="7"/></g>
+<g transform="rotate(120)"><use xlink:href="#i" fill="url(#gi)" stroke="#FFD866" stroke-width="7"/></g>
+<g transform="rotate(240)"><use xlink:href="#i" fill="url(#gi)" stroke="#FFD866" stroke-width="7"/></g>
+</g>
+<g id="tepal-glow" fill="url(#gl)" transform="translate(256 192)">
+<ellipse cy="-82" rx="32" ry="72"/><ellipse cy="-82" rx="32" ry="72" transform="rotate(120)"/><ellipse cy="-82" rx="32" ry="72" transform="rotate(240)"/>
+<ellipse cy="-78" rx="20" ry="60" transform="rotate(60)" opacity=".5"/><ellipse cy="-78" rx="20" ry="60" transform="rotate(180)" opacity=".5"/><ellipse cy="-78" rx="20" ry="60" transform="rotate(-60)" opacity=".5"/>
+</g>
+<g id="throat" transform="translate(256 192)"><path fill="#A8341A" d="M0-32Q5-9 28-16Q12 0 28 16Q5 9 0 32Q-5 9-28 16Q-12 0-28-16Q-5-9 0-32Z"/></g>
+<g id="speckles" transform="translate(256 192)">
+<use xlink:href="#dots"/><use xlink:href="#dots" transform="rotate(60)"/><use xlink:href="#dots" transform="rotate(120)"/><use xlink:href="#dots" transform="rotate(180)"/><use xlink:href="#dots" transform="rotate(240)"/><use xlink:href="#dots" transform="rotate(300)"/>
+</g>
+<g id="pistil" fill="none" stroke-linecap="round">
+<path d="M256 194Q252 150 268 96" stroke="#D2561A" stroke-width="26"/>
+<path d="M256 194Q252 150 268 96" stroke="#FFE27A" stroke-width="17"/>
+<circle cx="269" cy="93" r="14" fill="#FF9A28" stroke="#C84A16" stroke-width="5"/>
+</g>
+<g id="stamens" fill="none" stroke="#D2481A" stroke-width="10" stroke-linecap="round">
+<path d="M254 192Q236 154 213 125"/>
+<path d="M258 192Q290 162 312 135"/>
+<path d="M256 192Q305 181 341 193"/>
+<path d="M256 192Q280 220 298 259"/>
+<path d="M256 192Q228 221 216 260"/>
+<path d="M256 192Q209 180 172 192"/>
+</g>
+<g id="anthers" fill="#6B2415">
+<ellipse cx="212" cy="123" rx="22" ry="11.5" transform="rotate(-35 212 123)"/>
+<ellipse cx="314" cy="132" rx="22" ry="11.5" transform="rotate(40 314 132)"/>
+<ellipse cx="343" cy="194" rx="22" ry="11.5" transform="rotate(100 343 194)"/>
+<ellipse cx="299" cy="261" rx="22" ry="11.5" transform="rotate(-28 299 261)"/>
+<ellipse cx="215" cy="262" rx="22" ry="11.5" transform="rotate(22 215 262)"/>
+<ellipse cx="170" cy="193" rx="22" ry="11.5" transform="rotate(80 170 193)"/>
+</g>
+</svg>

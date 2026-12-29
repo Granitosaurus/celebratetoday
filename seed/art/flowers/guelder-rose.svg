@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BDEA7E"/><stop offset="1" stop-color="#83C750"/></linearGradient>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="50"><stop offset="0.15" stop-color="#C9D9C0"/><stop offset="0.6" stop-color="#F6F9F3"/><stop offset="1" stop-color="#FFFFFF"/></radialGradient>
+<radialGradient id="cg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFBE0"/><stop offset="1" stop-color="#EBDD98"/></radialGradient>
+<path id="leaf" d="M0,0 C-25,-3 -48,-5 -62,-25 L-59,-44 L-88,-52 L-82,-76 L-112,-98 L-100,-112 L-122,-156 L-88,-145 L-74,-162 L-57,-137 L-22,-100 L-42,-154 L-30,-160 L-38,-187 L-17,-188 L0,-228 L17,-188 L38,-187 L30,-160 L42,-154 L22,-100 L57,-137 L74,-162 L88,-145 L122,-156 L100,-112 L112,-98 L82,-76 L88,-52 L59,-44 L62,-25 C48,-5 25,-3 0,0Z"/>
+<path id="veins" d="M-5,-6 L-2,-200 L2,-200 L5,-6Z M-3,-24 L-96,-134 L-90,-138 L6,-32Z M3,-24 L96,-134 L90,-138 L-6,-32Z" fill="#3B7030" stroke="#3B7030" stroke-width="6" stroke-linejoin="round"/>
+<path id="petal" d="M0,0 C-8,-8 -23,-23 -23,-37 C-23,-48 -9,-51 0,-47 C9,-51 23,-48 23,-37 C23,-23 8,-8 0,0Z"/>
+<g id="bloom"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+<path id="splits" d="M10,-13.8 L18.8,-25.9 M16.2,5.3 L30.4,9.9 M0,17 L0,32 M-16.2,5.3 L-30.4,9.9 M-10,-13.8 L-18.8,-25.9" fill="none" stroke="#BCD0B4" stroke-width="5" stroke-linecap="round"/>
+<g id="tiny"><circle cy="-8" r="8"/><circle cx="7.6" cy="-2.5" r="8"/><circle cx="4.7" cy="6.5" r="8"/><circle cx="-4.7" cy="6.5" r="8"/><circle cx="-7.6" cy="-2.5" r="8"/></g>
+</defs>
+<g id="stem"><path d="M256,300 C262,370 252,430 262,480" fill="none" stroke="#7A5A45" stroke-width="20" stroke-linecap="round"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lg)" transform="translate(234 362) rotate(-100) scale(.9)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lg)" transform="translate(278 362) rotate(100) scale(.9)"/></g>
+<g id="leaf-veins"><use href="#veins" transform="translate(234 362) rotate(-100) scale(.9)"/><use href="#veins" transform="translate(278 362) rotate(100) scale(.9)"/></g>
+<g id="cluster-stalks" fill="none" stroke="#7A5A45" stroke-width="13" stroke-linecap="round"><path d="M256,366 Q245,320 213,296 M256,366 Q267,320 299,296 M256,366 Q205,315 157,245 M256,366 Q307,315 355,245"/></g>
+<g id="cluster-base-shadow" transform="translate(256 182) scale(.9) translate(-256 -212)">
+<circle cx="256" cy="212" r="120" fill="#83A25A"/>
+<g fill="#8FAA80" stroke="#8FAA80" stroke-width="12" stroke-linejoin="round">
+<use href="#bloom" transform="translate(256 79)"/>
+<use href="#bloom" transform="translate(341.5 110) rotate(40)"/>
+<use href="#bloom" transform="translate(387 189) rotate(8)"/>
+<use href="#bloom" transform="translate(371 278.5) rotate(48)"/>
+<use href="#bloom" transform="translate(301.5 337) rotate(16)"/>
+<use href="#bloom" transform="translate(210.5 337) rotate(56)"/>
+<use href="#bloom" transform="translate(141 278.5) rotate(24)"/>
+<use href="#bloom" transform="translate(125 189) rotate(64)"/>
+<use href="#bloom" transform="translate(170.5 110) rotate(-40)"/>
+</g></g>
+<g id="fertile-flowers" fill="url(#cg)" transform="translate(256 182) scale(.9) translate(-256 -212) rotate(-25 256 212)">
+<use href="#tiny" x="256" y="212"/><use href="#tiny" x="232" y="180"/><use href="#tiny" x="280" y="178"/><use href="#tiny" x="219" y="220"/><use href="#tiny" x="294" y="216"/><use href="#tiny" x="237" y="250"/><use href="#tiny" x="279" y="251"/><use href="#tiny" x="255" y="148"/><use href="#tiny" x="196" y="190"/><use href="#tiny" x="317" y="187"/><use href="#tiny" x="200" y="254"/><use href="#tiny" x="315" y="253"/><use href="#tiny" x="256" y="282"/>
+</g>
+<g id="fertile-buds" fill="url(#cg)" transform="translate(256 182) scale(.9) translate(-256 -212) rotate(-25 256 212)">
+<circle cx="256" cy="180" r="12"/><circle cx="238" cy="214" r="10"/><circle cx="275" cy="213" r="11"/><circle cx="258" cy="244" r="11"/><circle cx="215" cy="154" r="12"/><circle cx="296" cy="152" r="12"/><circle cx="210" cy="180" r="9"/><circle cx="304" cy="182" r="9"/><circle cx="185" cy="222" r="13"/><circle cx="327" cy="220" r="13"/><circle cx="219" cy="281" r="12"/><circle cx="295" cy="281" r="12"/><circle cx="217" cy="243" r="9"/><circle cx="297" cy="240" r="9"/>
+<g fill="#B9C97A"><circle cx="256" cy="212" r="5"/><circle cx="232" cy="180" r="5"/><circle cx="280" cy="178" r="5"/><circle cx="219" cy="220" r="5"/><circle cx="294" cy="216" r="5"/><circle cx="237" cy="250" r="5"/><circle cx="279" cy="251" r="5"/><circle cx="255" cy="148" r="5"/><circle cx="196" cy="190" r="5"/><circle cx="317" cy="187" r="5"/><circle cx="200" cy="254" r="5"/><circle cx="315" cy="253" r="5"/><circle cx="256" cy="282" r="5"/></g>
+</g>
+<g id="sterile-blooms" fill="#FFFFFF" transform="translate(256 182) scale(.9) translate(-256 -212)">
+<use href="#bloom" transform="translate(256 79)"/>
+<use href="#bloom" transform="translate(341.5 110) rotate(40)"/>
+<use href="#bloom" transform="translate(387 189) rotate(8)"/>
+<use href="#bloom" transform="translate(371 278.5) rotate(48)"/>
+<use href="#bloom" transform="translate(301.5 337) rotate(16)"/>
+<use href="#bloom" transform="translate(210.5 337) rotate(56)"/>
+<use href="#bloom" transform="translate(141 278.5) rotate(24)"/>
+<use href="#bloom" transform="translate(125 189) rotate(64)"/>
+<use href="#bloom" transform="translate(170.5 110) rotate(-40)"/>
+</g>
+<g id="sterile-bloom-shading" transform="translate(256 182) scale(.9) translate(-256 -212)">
+<g fill="url(#pg)">
+<use href="#bloom" transform="translate(256 79) scale(.95)"/>
+<use href="#bloom" transform="translate(341.5 110) rotate(40) scale(.95)"/>
+<use href="#bloom" transform="translate(387 189) rotate(8) scale(.95)"/>
+<use href="#bloom" transform="translate(371 278.5) rotate(48) scale(.95)"/>
+<use href="#bloom" transform="translate(301.5 337) rotate(16) scale(.95)"/>
+<use href="#bloom" transform="translate(210.5 337) rotate(56) scale(.95)"/>
+<use href="#bloom" transform="translate(141 278.5) rotate(24) scale(.95)"/>
+<use href="#bloom" transform="translate(125 189) rotate(64) scale(.95)"/>
+<use href="#bloom" transform="translate(170.5 110) rotate(-40) scale(.95)"/>
+</g>
+<use href="#splits" transform="translate(256 79)"/>
+<use href="#splits" transform="translate(341.5 110) rotate(40)"/>
+<use href="#splits" transform="translate(387 189) rotate(8)"/>
+<use href="#splits" transform="translate(371 278.5) rotate(48)"/>
+<use href="#splits" transform="translate(301.5 337) rotate(16)"/>
+<use href="#splits" transform="translate(210.5 337) rotate(56)"/>
+<use href="#splits" transform="translate(141 278.5) rotate(24)"/>
+<use href="#splits" transform="translate(125 189) rotate(64)"/>
+<use href="#splits" transform="translate(170.5 110) rotate(-40)"/>
+</g>
+<g id="sterile-bloom-centres" fill="#B9C97A" transform="translate(256 182) scale(.9) translate(-256 -212)">
+<circle cx="256" cy="79" r="10"/><circle cx="341.5" cy="110" r="10"/><circle cx="387" cy="189" r="10"/><circle cx="371" cy="278.5" r="10"/><circle cx="301.5" cy="337" r="10"/><circle cx="210.5" cy="337" r="10"/><circle cx="141" cy="278.5" r="10"/><circle cx="125" cy="189" r="10"/><circle cx="170.5" cy="110" r="10"/>
+</g>
+</svg>

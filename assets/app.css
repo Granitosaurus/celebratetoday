@@ -362,12 +362,18 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .pick .emoji-flat { flex: none; }
 .row-stack { grid-column: 1 / -1; }
 .row-stack .section-head { align-items: center; }
-.row-stack .section-title a { color: inherit; text-decoration: none; }
-.row-stack .section-title a:hover { text-decoration: underline; }
+:is(.row-stack, .features) .section-title a { color: inherit; text-decoration: none; }
+:is(.row-stack, .features) .section-title a:hover { text-decoration: underline; }
 .trio { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 .features { grid-column: 1 / -1; }
 .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
 .features-grid p { font-size: 0.93rem; }
+.features .section-head { align-items: center; }
+/* One row of four (services.FRONT_FEATURES_SHOWN): the arrows bring in the rest. In two columns
+   there is room for all of them. */
+@media (min-width: 901px) { .features-grid > :nth-child(n+5) { display: none; } }
+@media (max-width: 900px) { .features .names-nav { display: none; } }
+.features .names-nav .kicker { min-width: 3rem; }
 .feature { min-width: 0; }
 .feature-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; min-height: 1.6rem; }
 .feature-head .story-kicker { margin-bottom: 0; }
@@ -384,8 +390,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
   .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
 }
-.lead-cycle .cycle-down { animation-name: cycle-from-right; }
-.lead-cycle .cycle-up { animation-name: cycle-from-left; }
+.lead-cycle .cycle-down, .features-grid > .cycle-down { animation-name: cycle-from-right; }
+.lead-cycle .cycle-up, .features-grid > .cycle-up { animation-name: cycle-from-left; }
 @keyframes cycle-from-below { from { opacity: 0; transform: translateY(1.2rem); } }
 @keyframes cycle-from-above { from { opacity: 0; transform: translateY(-1.2rem); } }
 /* Placeholders in a short row of stories: shaped like a story, muted, an invitation. */
@@ -528,7 +534,7 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 
 /* A calendar card is a classified ad: the title link stretches over the card, the follow
    and like buttons stay clickable on top. */
-.cal-card { position: relative; }
+.cal-card { position: relative; display: flex; flex-direction: column; }
 .cal-link { color: inherit; text-decoration: none; }
 .cal-link::after { content: ""; position: absolute; inset: 0; }
 .card-actions { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; position: relative; z-index: 1; }
@@ -542,7 +548,11 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .follow:hover { background: var(--color-marker); }
 .follow[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper-fresh); }
 .follow-form { display: inline-flex; }
-.cal-card .card-actions { width: fit-content; margin-top: 0.45rem; }
+/* Cards in a row are as tall as the tallest: owner, tag, follow and like along the bottom. */
+.cal-card > .card-foot, .cal-card > .owner { margin-top: auto; padding-top: 0.35rem; }
+.cal-card .card-actions { justify-content: flex-end; margin-top: 0.45rem; pointer-events: none; }  /* between the buttons the card's link still works */
+.cal-card .card-actions > * { pointer-events: auto; }
+.cal-card .card-actions .tag-chip { margin-right: auto; }
 .cal-card:hover { background: color-mix(in srgb, var(--color-marker) 45%, transparent); }
 .cal-card:hover .go, .cal-card:focus-within .go { opacity: 1; }
 .cal-card:focus-within { outline: 2px solid var(--color-press-blue); outline-offset: 2px; }

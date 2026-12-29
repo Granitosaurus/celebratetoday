@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76BC52"/><stop offset="1" stop-color="#458A33"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBD3F0"/><stop offset="1" stop-color="#CC9CD9"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BAD67C"/><stop offset="1" stop-color="#83A548"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B9D477"/><stop offset="1" stop-color="#779A3E"/></linearGradient>
+<path id="leaflet" transform="scale(1,.84)" d="M0,0 C4,-10 9,-15 16,-17 L20,-23 L26,-20 L33,-24 L38,-19 L46,-19 L48,-13 L56,-10 L55,-5 L63,0 L55,5 L56,10 L48,13 L46,19 L38,19 L33,24 L26,20 L20,23 L16,17 C9,15 4,10 0,0Z" fill="url(#lf)" stroke="url(#lf)" stroke-width="2" stroke-linejoin="round"/>
+<path id="petal" d="M-5,-8 C-8,-30 -21,-49 -20,-67 C-19,-82 -10,-89 0,-89 C10,-89 19,-82 20,-67 C21,-49 8,-30 5,-8Z" fill="url(#pt)"/>
+<g id="petalm"><use href="#petal"/><path d="M-6,-10 C-8,-27 -13,-39 -10,-46 L-4,-36 L0,-58 L4,-36 L10,-46 C13,-39 8,-27 6,-10Z" fill="#B565B0"/></g>
+<path id="sepal" d="M-10,-6 C-15,-26 -10,-45 0,-61 C10,-45 15,-26 10,-6Z" fill="url(#sp)"/>
+<g id="sepals5"><use href="#sepal" transform="rotate(36)"/><use href="#sepal" transform="rotate(108)"/><use href="#sepal" transform="rotate(180)"/><use href="#sepal" transform="rotate(252)"/><use href="#sepal" transform="rotate(324)"/></g>
+<g id="petals5"><use href="#petalm"/><use href="#petalm" transform="rotate(72)"/><use href="#petalm" transform="rotate(144)"/><use href="#petalm" transform="rotate(216)"/><use href="#petalm" transform="rotate(288)"/></g>
+<g id="centre"><circle r="17" fill="#A84A9E"/>
+<path d="M0,0V-27M0,0L25.7,-8.3M0,0L15.9,21.8M0,0L-15.9,21.8M0,0L-25.7,-8.3" stroke="#A84A9E" stroke-width="7"/>
+<g fill="#F6BE30"><circle cy="-29" r="10"/><circle cx="27.6" cy="-9" r="10"/><circle cx="17" cy="23.5" r="10"/><circle cx="-17" cy="23.5" r="10"/><circle cx="-27.6" cy="-9" r="10"/></g>
+<circle r="6" fill="#E58BCB"/></g>
+</defs>
+<g id="main-stem"><path d="M270,332 C266,385 272,435 286,488" fill="none" stroke="#8FAE55" stroke-width="19" stroke-linecap="round"/></g>
+<g id="leaf-stalk"><path d="M279,463 Q245,445 213,436 L68,389" fill="none" stroke="#8FAE55" stroke-width="12" stroke-linecap="round"/></g>
+<g id="leaflets">
+<use href="#leaflet" transform="translate(213,436) rotate(146)"/>
+<use href="#leaflet" transform="translate(213,436) rotate(250)"/>
+<use href="#leaflet" transform="translate(160,419) rotate(146)"/>
+<use href="#leaflet" transform="translate(160,419) rotate(250)"/>
+<use href="#leaflet" transform="translate(107,402) rotate(146)"/>
+<use href="#leaflet" transform="translate(107,402) rotate(250)"/>
+<use href="#leaflet" transform="translate(79,393) rotate(198)"/>
+</g>
+<g id="leaflet-veins" fill="none" stroke="#2F6530" stroke-width="5" stroke-linecap="round">
+<path d="M3,0H42" transform="translate(213,436) rotate(146)"/><path d="M3,0H42" transform="translate(213,436) rotate(250)"/>
+<path d="M3,0H42" transform="translate(160,419) rotate(146)"/><path d="M3,0H42" transform="translate(160,419) rotate(250)"/>
+<path d="M3,0H42" transform="translate(107,402) rotate(146)"/><path d="M3,0H42" transform="translate(107,402) rotate(250)"/>
+<path d="M0,0H42" transform="translate(79,393) rotate(198)"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#8FAE55" stroke-width="14" stroke-linecap="round">
+<path d="M270,335 V298"/><path d="M270,335 C225,310 170,250 156,172"/><path d="M270,335 C325,325 385,290 399,224"/>
+</g>
+<g id="fruit-sepals" transform="translate(270,310)">
+<use href="#sepal" transform="rotate(-58) scale(.92)"/><use href="#sepal" transform="rotate(58) scale(.92)"/><use href="#sepal" transform="rotate(-34) scale(1.1)"/><use href="#sepal" transform="rotate(34) scale(1.1)"/>
+</g>
+<g id="fruit-base"><path d="M270,310 C255,304 248,284 252,267 C255,252 263,246 270,243 C277,246 285,252 288,267 C292,284 285,304 270,310Z" fill="#83A446"/>
+<ellipse cx="263" cy="267" rx="6" ry="14" fill="#B9D477"/>
+<path d="M270,318 C255,311 255,295 270,276 C285,295 285,311 270,318Z" fill="url(#sp)"/></g>
+<g id="fruit-beak"><path d="M259,254 C260,190 263,100 271,22 C277,100 280,190 281,254 Q270,263 259,254Z" fill="url(#bk)"/></g>
+<g id="flower-back-sepals" transform="translate(154,166) rotate(-8)"><use href="#sepals5"/></g>
+<g id="flower-back-petals" transform="translate(154,166) rotate(-8)"><use href="#petals5"/></g>
+<g id="flower-back-center" transform="translate(154,166) rotate(-8)"><use href="#centre"/></g>
+<g id="flower-front-sepals" transform="translate(400,220) rotate(14)"><use href="#sepals5"/></g>
+<g id="flower-front-petals" transform="translate(400,220) rotate(14)"><use href="#petals5"/></g>
+<g id="flower-front-center" transform="translate(400,220) rotate(14)"><use href="#centre"/></g>
+</svg>

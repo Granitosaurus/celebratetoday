@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="seg" d="M-16-20C-34-66-52-118-50-166C-48-202-24-222-6-235Q0-238 6-235C24-222 48-202 50-166C52-118 34-66 16-20Z"/>
+  <linearGradient id="pet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FCFDF6"/><stop offset=".55" stop-color="#F4F6EA"/><stop offset="1" stop-color="#D9E3C6"/></linearGradient>
+  <linearGradient id="sep" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3EDCB"/><stop offset="1" stop-color="#CBDBA8"/></linearGradient>
+  <radialGradient id="heart" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="156"><stop offset=".55" stop-color="#8FA870" stop-opacity=".75"/><stop offset="1" stop-color="#8FA870" stop-opacity="0"/></radialGradient>
+  <radialGradient id="disc" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#DDEB98"/><stop offset="1" stop-color="#A9BC55"/></radialGradient>
+  <radialGradient id="ov" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#D5E488"/><stop offset="1" stop-color="#7E9438"/></radialGradient>
+  <linearGradient id="an" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF59A"/><stop offset="1" stop-color="#E6D050"/></linearGradient>
+  <radialGradient id="knob" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#7C3566"/><stop offset=".6" stop-color="#4A1638"/><stop offset="1" stop-color="#340E28"/></radialGradient>
+
+  <g id="tip4" fill="none" stroke-width="9.4" stroke-linecap="round">
+    <path d="M122 0H167"/><path transform="rotate(7.5)" d="M122 0H158"/><path transform="rotate(15)" d="M122 0H165"/><path transform="rotate(22.5)" d="M122 0H156"/>
+  </g>
+  <g id="mid4" fill="none" stroke-width="9.4">
+    <path d="M76 0H125"/><path transform="rotate(7.5)" d="M76 0H125"/><path transform="rotate(15)" d="M76 0H125"/><path transform="rotate(22.5)" d="M76 0H125"/>
+  </g>
+  <g id="base4" fill="none" stroke-width="9.4" stroke-linecap="round">
+    <path d="M40 0H79"/><path transform="rotate(7.5)" d="M40 0H76"/><path transform="rotate(15)" d="M40 0H79"/><path transform="rotate(22.5)" d="M40 0H76"/>
+  </g>
+</defs>
+
+<g id="sepals" fill="url(#sep)" transform="translate(256 256)">
+  <use href="#seg" transform="rotate(36)"/><use href="#seg" transform="rotate(108)"/><use href="#seg" transform="rotate(180)"/><use href="#seg" transform="rotate(252)"/><use href="#seg" transform="rotate(324)"/>
+</g>
+<g id="petals" fill="url(#pet)" transform="translate(256 256)">
+  <use href="#seg"/><use href="#seg" transform="rotate(72)"/><use href="#seg" transform="rotate(144)"/><use href="#seg" transform="rotate(216)"/><use href="#seg" transform="rotate(288)"/>
+</g>
+<g id="petal-shading">
+  <g transform="translate(256 256)">
+    <g fill="#B3C596">
+      <use href="#seg" transform="rotate(72)" opacity=".18"/><use href="#seg" transform="rotate(144)" opacity=".3"/><use href="#seg" transform="rotate(216)" opacity=".15"/>
+    </g>
+    <g fill="none" stroke="#A9BD8A" stroke-width="5" stroke-linecap="round" opacity=".45">
+      <path id="crease" d="M0-160V-218"/><use href="#crease" transform="rotate(72)"/><use href="#crease" transform="rotate(144)"/><use href="#crease" transform="rotate(216)"/><use href="#crease" transform="rotate(288)"/>
+    </g>
+  </g>
+  <circle cx="256" cy="256" r="156" fill="url(#heart)"/>
+</g>
+<g id="filaments-blue-tips" stroke="#6C69D4" transform="translate(256 256) rotate(3)">
+  <use href="#tip4"/><use href="#tip4" transform="rotate(30)"/><use href="#tip4" transform="rotate(60)"/><use href="#tip4" transform="rotate(90)"/><use href="#tip4" transform="rotate(120)"/><use href="#tip4" transform="rotate(150)"/><use href="#tip4" transform="rotate(180)"/><use href="#tip4" transform="rotate(210)"/><use href="#tip4" transform="rotate(240)"/><use href="#tip4" transform="rotate(270)"/><use href="#tip4" transform="rotate(300)"/><use href="#tip4" transform="rotate(330)"/>
+</g>
+<g id="filaments-white-band" stroke="#F3EFFA" transform="translate(256 256) rotate(3)">
+  <use href="#mid4"/><use href="#mid4" transform="rotate(30)"/><use href="#mid4" transform="rotate(60)"/><use href="#mid4" transform="rotate(90)"/><use href="#mid4" transform="rotate(120)"/><use href="#mid4" transform="rotate(150)"/><use href="#mid4" transform="rotate(180)"/><use href="#mid4" transform="rotate(210)"/><use href="#mid4" transform="rotate(240)"/><use href="#mid4" transform="rotate(270)"/><use href="#mid4" transform="rotate(300)"/><use href="#mid4" transform="rotate(330)"/>
+</g>
+<g id="filaments-purple-base" stroke="#4A1638" transform="translate(256 256) rotate(3)">
+  <circle r="68" fill="#4A1638" stroke="none"/>
+  <use href="#base4"/><use href="#base4" transform="rotate(30)"/><use href="#base4" transform="rotate(60)"/><use href="#base4" transform="rotate(90)"/><use href="#base4" transform="rotate(120)"/><use href="#base4" transform="rotate(150)"/><use href="#base4" transform="rotate(180)"/><use href="#base4" transform="rotate(210)"/><use href="#base4" transform="rotate(240)"/><use href="#base4" transform="rotate(270)"/><use href="#base4" transform="rotate(300)"/><use href="#base4" transform="rotate(330)"/>
+</g>
+<g id="central-disc">
+  <circle cx="256" cy="256" r="53" fill="url(#disc)"/>
+</g>
+<g id="stamen-stalks" fill="none" stroke="#BFD070" stroke-width="14" stroke-linecap="round" transform="translate(256 256)">
+  <path id="stalk" d="M0 10V68"/><use href="#stalk" transform="rotate(72)"/><use href="#stalk" transform="rotate(144)"/><use href="#stalk" transform="rotate(216)"/><use href="#stalk" transform="rotate(288)"/>
+</g>
+<g id="anthers" fill="url(#an)" transform="translate(256 256)">
+  <rect id="anther" x="-27" y="60" width="54" height="19" rx="9.5"/><use href="#anther" transform="rotate(72)"/><use href="#anther" transform="rotate(144)"/><use href="#anther" transform="rotate(216)"/><use href="#anther" transform="rotate(288)"/>
+</g>
+<g id="ovary">
+  <circle cx="256" cy="256" r="29" fill="url(#ov)"/>
+</g>
+<g id="stigmas" transform="translate(256 256)">
+  <g fill="none" stroke="#4A1638" stroke-width="12" stroke-linecap="round">
+    <path d="M0-25Q7-62 0-106"/>
+    <path transform="rotate(144)" d="M0-25Q7-62 0-106"/>
+    <path transform="rotate(216)" d="M0-25Q-7-62 0-106"/>
+  </g>
+  <g fill="url(#knob)">
+    <circle cy="-108" r="16"/>
+    <circle cy="-108" r="16" transform="rotate(144)"/>
+    <circle cy="-108" r="16" transform="rotate(216)"/>
+  </g>
+</g>
+</svg>

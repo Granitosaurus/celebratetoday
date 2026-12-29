@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8AD87F"/><stop offset="1" stop-color="#43A254"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4E9F5C"/><stop offset="1" stop-color="#317843"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D99682"/><stop offset="1" stop-color="#A8604F"/></linearGradient>
+<radialGradient id="pt" cx=".45" cy=".55" r=".62"><stop offset="0" stop-color="#FDEAF0"/><stop offset=".65" stop-color="#F8CEDD"/><stop offset="1" stop-color="#E08BAE"/></radialGradient>
+<radialGradient id="cg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#D4EE9C"/><stop offset="1" stop-color="#74AC52"/></radialGradient>
+<path id="leaf" d="M0-6C35-9 65-17 92-23L112-33 115-27 135-38 139-31 158-39 161-32 178-35 179-27 196-27 195-19Q214-12 228 0Q214 12 195 19L196 27 179 27 178 35 161 32 158 39 139 31 135 38 115 27 112 33 92 23C65 17 35 9 0 6Z"/>
+<path id="petal" d="M0-3C-13-7-28-24-23-38C-17-51 17-51 23-38C28-24 13-7 0-3Z" fill="url(#pt)"/>
+<g id="fl"><use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/></g>
+<g id="an" fill="#B84A7D"><circle cx="0" cy="-20" r="5"/><circle cx="11.8" cy="-16.2" r="5"/><circle cx="19" cy="-6.2" r="5"/><circle cx="19" cy="6.2" r="5"/><circle cx="11.8" cy="16.2" r="5"/><circle cx="0" cy="20" r="5"/><circle cx="-11.8" cy="16.2" r="5"/><circle cx="-19" cy="6.2" r="5"/><circle cx="-19" cy="-6.2" r="5"/><circle cx="-11.8" cy="-16.2" r="5"/></g>
+</defs>
+<g id="back-leaves">
+<use href="#leaf" fill="url(#lb)" transform="translate(256 378) rotate(-148) scale(.95 -.82)"/>
+<use href="#leaf" fill="url(#lb)" transform="translate(256 378) rotate(-32) scale(.95 .82)"/>
+</g>
+<g id="stem"><path d="M249 398C246 320 250 240 251 172Q257 164 264 172C263 240 262 320 265 398Z" fill="url(#st)"/></g>
+<g id="front-leaves">
+<use href="#leaf" fill="url(#lf)" transform="translate(256 380) rotate(175) scale(1.03 -.86)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(256 380) rotate(5) scale(1.03 .86)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(254 384) rotate(136) scale(.75 -.8)"/>
+<use href="#leaf" fill="url(#lf)" transform="translate(258 384) rotate(44) scale(.75 .8)"/>
+<circle cx="256" cy="382" r="13" fill="#5C9E50"/>
+</g>
+<g id="leaf-midribs" fill="none" stroke="#B9E2AC" stroke-width="5" stroke-linecap="round">
+<path d="M237 366L104 285M275 366L408 285M236 382L58 397M276 382L454 397M242 396L163 472M270 396L349 472"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#B46C59" stroke-width="10" stroke-linecap="round">
+<path d="M257 178Q232 100 174 114M257 178Q246 120 260 72M257 178Q285 100 342 114M255 196Q225 160 200 190M259 196Q290 160 316 192M257 178Q280 126 292 144"/>
+</g>
+<g id="back-flowers">
+<use href="#fl" transform="translate(172 116) rotate(-18) scale(.9 .84)"/>
+<use href="#fl" transform="translate(260 70) scale(.92 .84)"/>
+<use href="#fl" transform="translate(344 116) rotate(18) scale(.9 .84)"/>
+</g>
+<g id="front-flowers">
+<use href="#fl" transform="translate(196 195) rotate(-12) scale(.93 .86)"/>
+<use href="#fl" transform="translate(320 197) rotate(14) scale(.93 .86)"/>
+</g>
+<g id="anthers">
+<use href="#an" transform="translate(172 116) rotate(-18) scale(.9 .84)"/>
+<use href="#an" transform="translate(260 70) scale(.92 .84)"/>
+<use href="#an" transform="translate(344 116) rotate(18) scale(.9 .84)"/>
+<use href="#an" transform="translate(196 195) rotate(-12) scale(.93 .86)"/>
+<use href="#an" transform="translate(320 197) rotate(14) scale(.93 .86)"/>
+</g>
+<g id="flower-centres" fill="url(#cg)">
+<circle cx="172" cy="116" r="13"/><circle cx="260" cy="70" r="13"/><circle cx="344" cy="116" r="13"/><circle cx="196" cy="195" r="13.5"/><circle cx="320" cy="197" r="13.5"/>
+</g>
+<g id="bud">
+<ellipse cx="292" cy="150" rx="15" ry="17" fill="#E493B3"/>
+<ellipse cx="288" cy="148" rx="7" ry="9" fill="#F8D3DF"/>
+<path d="M278 143Q291 128 307 144Q293 139 278 143Z" fill="#6F9E4C"/>
+</g>
+</svg>

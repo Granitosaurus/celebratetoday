@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BCE285"/><stop offset="1" stop-color="#8AB856"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E4F3B4"/><stop offset="1" stop-color="#AFCC74"/></linearGradient>
+<linearGradient id="core" gradientUnits="userSpaceOnUse" x1="0" y1="20" x2="0" y2="320"><stop offset="0" stop-color="#3A0C1C"/><stop offset=".4" stop-color="#4A0F24"/><stop offset=".5" stop-color="#B8285A"/><stop offset=".64" stop-color="#CE6A8A"/><stop offset="1" stop-color="#D5849E"/></linearGradient>
+<radialGradient id="bd" cx=".35" cy=".28" r=".75"><stop offset="0" stop-color="#8C2C50"/><stop offset=".45" stop-color="#540F29"/><stop offset="1" stop-color="#27070F"/></radialGradient>
+<radialGradient id="op" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#FF86A8"/><stop offset=".5" stop-color="#D83066"/><stop offset="1" stop-color="#921840"/></radialGradient>
+<radialGradient id="hd" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#E24C7A"/><stop offset=".55" stop-color="#AE2050"/><stop offset="1" stop-color="#741034"/></radialGradient>
+<linearGradient id="lp" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFFCFD"/><stop offset=".7" stop-color="#FBF1F4"/><stop offset="1" stop-color="#EDD3DD"/></linearGradient>
+<!-- lip: 2 side arms, lower lobe notched in 2 -->
+<path id="lip" d="M-8,-11 C-4,-13 4,-13 8,-11 L10,-4 C17,-6 24,-1 28,7 C31,13 23,18 19,13 C16,9 13,8 9,8 C11,15 20,22 18,29 C16,36 7,35 5,29 L0,18 L-5,29 C-7,35 -16,36 -18,29 C-20,22 -11,15 -9,8 C-13,8 -16,9 -19,13 C-23,18 -31,13 -28,7 C-24,-1 -17,-6 -10,-4 Z"/>
+<path id="hood" d="M-15,-7 C-16,-19 -8,-26 0,-28 C8,-26 16,-19 15,-7 C10,-4 6,-8 0,-8 C-6,-8 -10,-4 -15,-7 Z"/>
+<g id="spots" fill="#B3164A"><circle cx="-4" cy="-1" r="3.8"/><circle cx="4" cy="7" r="3.8"/><circle cx="-3" cy="14" r="3.4"/></g>
+<ellipse id="b" rx="12" ry="15" fill="url(#bd)"/>
+<path id="o" d="M0,-20 C9,-15 15,-5 13,6 C11,16 4,19 0,19 C-6,19 -13,14 -13,4 C-13,-7 -8,-15 0,-20Z" fill="url(#op)"/>
+</defs>
+<g id="leaves" fill="url(#lf)">
+<path d="M250,500 C206,496 150,472 116,410 C176,418 232,452 264,490Z"/>
+<path d="M262,500 C300,496 364,480 404,426 C338,428 284,458 250,490Z"/>
+<path d="M246,498 C220,470 198,434 198,382 C236,410 262,450 270,496Z"/>
+</g>
+<g id="stem"><path d="M243,300 L269,300 C268,370 270,440 270,498 Q257,503 243,498 C245,430 245,370 243,300Z" fill="url(#st)"/></g>
+<g id="stem-sheath"><path d="M242,499 C241,465 240,430 243,400 C252,414 270,402 278,378 C280,420 272,455 272,499 Q257,504 242,499Z" fill="#93BE5E"/><path d="M247,490 C246,465 245,440 246,418 C252,430 254,460 255,492Z" fill="#CFE99C"/></g>
+<g id="spike-core"><path d="M236,30 C242,14 270,14 276,30 C296,60 310,96 318,136 C328,172 341,212 341,254 C340,298 318,326 290,322 L257,334 L224,324 C194,326 173,298 172,254 C171,212 184,172 194,136 C202,96 216,60 236,30Z" fill="url(#core)"/></g>
+<g id="flowers-back" fill="#EBC3D2">
+<use href="#lip" transform="translate(194,221) rotate(34) scale(.8)"/>
+<use href="#lip" transform="translate(319,219) rotate(-34) scale(.8)"/>
+<use href="#lip" transform="translate(190,292) rotate(36) scale(.8)"/>
+<use href="#lip" transform="translate(323,290) rotate(-36) scale(.8)"/>
+</g>
+<g id="flowers-lower" fill="url(#lp)">
+<use href="#lip" transform="translate(224,293) rotate(9) scale(1.16)"/>
+<use href="#lip" transform="translate(291,291) rotate(-10) scale(1.16)"/>
+</g>
+<g id="flowers-middle" fill="url(#lp)">
+<use href="#lip" transform="translate(223,200) rotate(9) scale(1.08)"/>
+<use href="#lip" transform="translate(291,198) rotate(-10) scale(1.08)"/>
+<use href="#lip" transform="translate(198,248) rotate(16) scale(1.1)"/>
+<use href="#lip" transform="translate(315,246) rotate(-16) scale(1.1)"/>
+<use href="#lip" transform="translate(257,250) rotate(-2) scale(1.18)"/>
+</g>
+<g id="flower-hoods" fill="url(#hd)">
+<use href="#hood" transform="translate(224,200) rotate(9) scale(1)"/>
+<use href="#hood" transform="translate(290,198) rotate(-10) scale(1)"/>
+<use href="#hood" transform="translate(199,247) rotate(16) scale(1.04)"/>
+<use href="#hood" transform="translate(314,245) rotate(-16) scale(1.04)"/>
+<use href="#hood" transform="translate(257,249) rotate(-2) scale(1.1)"/>
+<use href="#hood" transform="translate(225,292) rotate(9) scale(1.08)"/>
+<use href="#hood" transform="translate(290,290) rotate(-10) scale(1.08)"/>
+</g>
+<g id="lip-spots">
+<use href="#spots" transform="translate(224,200) rotate(9) scale(1)"/>
+<use href="#spots" transform="translate(290,198) rotate(-10) scale(1)"/>
+<use href="#spots" transform="translate(199,247) rotate(16) scale(1.04)"/>
+<use href="#spots" transform="translate(314,245) rotate(-16) scale(1.04)"/>
+<use href="#spots" transform="translate(257,249) rotate(-2) scale(1.1)"/>
+<use href="#spots" transform="translate(225,292) rotate(9) scale(1.08)"/>
+<use href="#spots" transform="translate(290,290) rotate(-10) scale(1.08)"/>
+</g>
+<g id="buds-opening">
+<use href="#o" transform="translate(200,180) rotate(-42)"/>
+<use href="#o" transform="translate(312,178) rotate(42)"/>
+<use href="#o" transform="translate(208,157) rotate(-34)"/>
+<use href="#o" transform="translate(304,155) rotate(34)"/>
+<use href="#o" transform="translate(256,169) rotate(3)"/>
+<use href="#o" transform="translate(232,157) rotate(-15)"/>
+<use href="#o" transform="translate(281,156) rotate(15)"/>
+</g>
+<g id="buds-dark">
+<use href="#b" transform="translate(209,136) rotate(-35)"/>
+<use href="#b" transform="translate(303,134) rotate(35)"/>
+<use href="#b" transform="translate(232,139) rotate(-14)"/>
+<use href="#b" transform="translate(281,138) rotate(14)"/>
+<use href="#b" transform="translate(257,143)"/>
+<use href="#b" transform="translate(211,113) rotate(-35)"/>
+<use href="#b" transform="translate(300,111) rotate(35)"/>
+<use href="#b" transform="translate(244,119) rotate(-7)"/>
+<use href="#b" transform="translate(270,118) rotate(9)"/>
+<use href="#b" transform="translate(221,91) rotate(-32)"/>
+<use href="#b" transform="translate(291,89) rotate(32)"/>
+<use href="#b" transform="translate(256,96)"/>
+<use href="#b" transform="translate(234,72) rotate(-25)"/>
+<use href="#b" transform="translate(278,70) rotate(25)"/>
+<use href="#b" transform="translate(256,70)"/>
+<use href="#b" transform="translate(242,50) rotate(-18)"/>
+<use href="#b" transform="translate(270,49) rotate(18)"/>
+<use href="#b" transform="translate(256,33)"/>
+</g>
+<g id="tip-highlights" fill="#B4527A" opacity=".8">
+<ellipse cx="251" cy="27" rx="3.5" ry="6" transform="rotate(30 251 27)"/>
+<ellipse cx="236" cy="66" rx="3.5" ry="6" transform="rotate(25 236 66)"/>
+<ellipse cx="251" cy="90" rx="3.5" ry="6" transform="rotate(30 251 90)"/>
+<ellipse cx="218" cy="110" rx="3.5" ry="6" transform="rotate(15 218 110)"/>
+<ellipse cx="240" cy="113" rx="3.5" ry="6" transform="rotate(25 240 113)"/>
+<ellipse cx="227" cy="134" rx="3.5" ry="6" transform="rotate(20 227 134)"/>
+</g>
+</svg>

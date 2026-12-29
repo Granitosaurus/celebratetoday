@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AEEA6E"/><stop offset="1" stop-color="#7CCB48"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B0DC6C"/><stop offset="1" stop-color="#74A844"/></linearGradient>
+<radialGradient id="fl" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FDFDF8"/><stop offset=".7" stop-color="#F7F8F0"/><stop offset="1" stop-color="#DCE3CF"/></radialGradient>
+<path id="leaflet" d="M0 4C-9 -11 -25 -23 -38 -36C-48 -48 -40 -64 -27 -58Q-20 -52 -12 -43C-27 -60 -19 -83 0 -83C19 -83 27 -60 12 -43Q20 -52 27 -58C40 -64 48 -48 38 -36C25 -23 9 -11 0 4Z"/>
+<path id="veins" d="M0-2V-58M0-18L-27-45M0-18L27-45" fill="none" stroke="#2F6B2A" stroke-width="4.5" stroke-linecap="round"/>
+<g id="puff"><g transform="scale(.95)"><circle r="20"/><circle cx="0" cy="-19" r="7.5"/><circle cx="13.5" cy="-13.5" r="7.5"/><circle cx="19" cy="0" r="7.5"/><circle cx="13.5" cy="13.5" r="7.5"/><circle cx="0" cy="18" r="7.5"/><circle cx="-13.5" cy="13.5" r="7.5"/><circle cx="-19" cy="0" r="7.5"/><circle cx="-13.5" cy="-13.5" r="7.5"/></g></g>
+<g id="shade" fill="none" stroke="#CDD6BE" stroke-width="5" stroke-linecap="round"><path d="M19-2C19 11 9 20-6 19"/></g>
+<g id="dots"><g fill="#C5D07A"><circle cx="-1" cy="-1" r="5"/><circle cx="-9" cy="-11" r="3.2"/><circle cx="11" cy="-7" r="3.2"/><circle cx="6" cy="11" r="3.2"/><circle cx="-12" cy="7" r="3.2"/></g></g>
+</defs>
+<g id="leaves-back">
+<g fill="#58A23A"><use href="#leaflet" transform="translate(200 386) rotate(-2)"/><use href="#leaflet" transform="translate(312 422) rotate(2)"/></g><use href="#veins" transform="translate(200 386) rotate(-2)"/><use href="#veins" transform="translate(312 422) rotate(2)"/>
+</g>
+<g id="stem">
+<path d="M246 264Q247 255 257 255T268 264C266 330 271 420 270 484Q269 492 258 492T246 484C248 410 245 340 246 264Z" fill="url(#st)"/>
+</g>
+<g id="stem-grooves" fill="none" stroke="#4C7C2C" stroke-width="3" stroke-linecap="round">
+<path d="M253 278C253 340 254 420 253 482M262 290C261 350 264 420 263 478"/>
+</g>
+<g id="leaves-front">
+<g fill="none" stroke="#74BE46" stroke-width="13" stroke-linecap="round">
+<path d="M254 436Q212 394 152 366M262 466Q300 430 360 404"/>
+</g>
+<g fill="url(#lf)">
+<use href="#leaflet" transform="translate(154 367) rotate(-60) scale(1.08)"/>
+<use href="#leaflet" transform="translate(198 390) rotate(-122) scale(.98)"/>
+<use href="#leaflet" transform="translate(358 405) rotate(58) scale(1.08)"/>
+<use href="#leaflet" transform="translate(314 426) rotate(122) scale(.9)"/>
+</g>
+</g>
+<g id="leaf-veins">
+<use href="#veins" transform="translate(154 367) rotate(-60) scale(1.08)"/>
+<use href="#veins" transform="translate(198 390) rotate(-122) scale(.98)"/>
+<use href="#veins" transform="translate(358 405) rotate(58) scale(1.08)"/>
+<use href="#veins" transform="translate(314 426) rotate(122) scale(.9)"/>
+</g>
+<g id="spokes" fill="none" stroke="#8DB658" stroke-width="6" stroke-linecap="round">
+<path d="M256 264Q252 150 256 46M256 264Q232 140 198 60M256 264Q280 140 314 60M256 264Q205 160 151 94M256 264Q307 160 361 94M256 264Q241 170 232 100M256 264Q271 170 290 102M256 264Q205 200 146 150M256 264Q307 200 366 150M256 264Q223 195 197 142M256 264Q289 195 316 142M256 264L257 172"/>
+<circle cx="256" cy="263" r="7" fill="#8DB658"/>
+</g>
+<g id="clusters-back">
+<g fill="#C0CBA8"><use href="#puff" x="258" y="49"/><use href="#puff" x="200" y="63"/><use href="#puff" x="316" y="63"/><use href="#puff" x="153" y="97"/><use href="#puff" x="363" y="97"/><use href="#puff" x="234" y="103"/><use href="#puff" x="292" y="105"/></g>
+<g fill="url(#fl)"><use href="#puff" x="256" y="46"/><use href="#puff" x="198" y="60"/><use href="#puff" x="314" y="60"/><use href="#puff" x="151" y="94"/><use href="#puff" x="361" y="94"/><use href="#puff" x="232" y="100"/><use href="#puff" x="290" y="102"/></g>
+</g>
+<g id="clusters-front">
+<g fill="#C0CBA8"><use href="#puff" x="148" y="153"/><use href="#puff" x="368" y="153"/><use href="#puff" x="199" y="145"/><use href="#puff" x="318" y="145"/><use href="#puff" x="259" y="175"/></g>
+<g fill="url(#fl)"><use href="#puff" x="146" y="150"/><use href="#puff" x="366" y="150"/><use href="#puff" x="197" y="142"/><use href="#puff" x="316" y="142"/><use href="#puff" x="257" y="172"/></g>
+</g>
+<g id="cluster-shading">
+<use href="#shade" x="256" y="46"/><use href="#shade" x="198" y="60"/><use href="#shade" x="314" y="60"/><use href="#shade" x="151" y="94"/><use href="#shade" x="361" y="94"/><use href="#shade" x="232" y="100"/><use href="#shade" x="290" y="102"/><use href="#shade" x="146" y="150"/><use href="#shade" x="366" y="150"/><use href="#shade" x="197" y="142"/><use href="#shade" x="316" y="142"/><use href="#shade" x="257" y="172"/>
+</g>
+<g id="flower-dots">
+<use href="#dots" x="256" y="46"/><use href="#dots" x="198" y="60"/><use href="#dots" x="314" y="60"/><use href="#dots" x="151" y="94"/><use href="#dots" x="361" y="94"/><use href="#dots" x="232" y="100"/><use href="#dots" x="290" y="102"/><use href="#dots" x="146" y="150"/><use href="#dots" x="366" y="150"/><use href="#dots" x="197" y="142"/><use href="#dots" x="316" y="142"/><use href="#dots" x="257" y="172"/>
+</g>
+</svg>

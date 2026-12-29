@@ -115,6 +115,24 @@
     });
   }
 
+  // "Of the day": the arrows move the row of cards on by one (links to ?feats=<slug> without
+  // JavaScript). The CSS shows the first four, so the card at one end moves to the other.
+  const feats = document.querySelector("[data-feats]");
+  if (feats) {
+    const grid = feats.querySelector(".features-grid");
+    feats.addEventListener("click", e => {
+      const a = e.target.closest("[data-feats-step]");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const next = a.dataset.featsStep === "1";
+      // moving or showing a card would run its last animation again
+      for (const el of grid.querySelectorAll(".cycle-up, .cycle-down")) el.classList.remove("cycle-up", "cycle-down");
+      if (next) grid.append(grid.firstElementChild); else grid.prepend(grid.lastElementChild);
+      const shown = [...grid.children].filter(c => c.offsetParent);
+      shown.at(next ? -1 : 0)?.classList.add(next ? "cycle-down" : "cycle-up");
+    });
+  }
+
   // <form data-confirm="..."> asks first
   for (const f of document.querySelectorAll("form[data-confirm]")) {
     f.addEventListener("submit", e => { if (!confirm(f.dataset.confirm)) e.preventDefault(); });

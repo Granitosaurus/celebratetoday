@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gm" x1="0" y1="0" x2=".8" y2="1">
+    <stop offset="0" stop-color="#FFF8B0"/><stop offset=".45" stop-color="#FFEC55"/><stop offset="1" stop-color="#FFD91F"/>
+  </linearGradient>
+  <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F8BE18"/><stop offset="1" stop-color="#E5980A"/>
+  </linearGradient>
+  <linearGradient id="gs" x1="0" y1="0" x2=".7" y2="1">
+    <stop offset="0" stop-color="#FFE84A"/><stop offset="1" stop-color="#F5B50F"/>
+  </linearGradient>
+  <radialGradient id="gu" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FAF78C"/><stop offset=".55" stop-color="#E2E040"/><stop offset="1" stop-color="#B7BD2C"/>
+  </radialGradient>
+  <linearGradient id="gl" gradientUnits="userSpaceOnUse" x1="-80" y1="-80" x2="80" y2="80">
+    <stop offset="0" stop-color="#7CC452"/><stop offset="1" stop-color="#4F963C"/>
+  </linearGradient>
+  <path id="lobe" d="M-7,4 C-10,-20 -17,-40 -20,-60 L-33,-75 L-15,-76 L-18,-91 L-7,-89 L0,-108 L7,-89 L18,-91 L15,-76 L33,-75 L20,-60 C17,-40 10,-20 7,4Z"/>
+</defs>
+<g id="side-stem">
+  <path d="M271,450 C215,370 116,372 102,268" fill="none" stroke="#86B448" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="main-stem">
+  <path d="M283,240 C280,320 270,400 268,486" fill="none" stroke="#7FAE42" stroke-width="21" stroke-linecap="round"/>
+  <path d="M278,258 C275,330 266,400 263,482" fill="none" stroke="#A9CF68" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="lower-leaves">
+  <path d="M269,474 Q230,405 152,396" fill="none" stroke="#86B448" stroke-width="14" stroke-linecap="round"/>
+  <g transform="translate(152 396)" fill="url(#gl)">
+    <circle r="23"/>
+    <use href="#lobe" transform="rotate(-150) scale(.86)"/>
+    <use href="#lobe" transform="rotate(-95) scale(.94)"/>
+    <use href="#lobe" transform="rotate(-40)"/>
+    <use href="#lobe" transform="rotate(15) scale(.94)"/>
+    <use href="#lobe" transform="rotate(70) scale(.86)"/>
+    <path d="M0,0 L-34,59 M0,0 L-72,6 M0,0 L-52,-62 M0,0 L20,-73 M0,0 L63,-23" fill="none" stroke="#2C5D29" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+<g id="stem-leaf">
+  <path d="M271,425 Q305,378 368,376" fill="none" stroke="#86B448" stroke-width="14" stroke-linecap="round"/>
+  <g transform="translate(368 376)" fill="url(#gl)">
+    <circle r="24"/>
+    <use href="#lobe" transform="rotate(-62) scale(.92)"/>
+    <use href="#lobe" transform="rotate(-8)"/>
+    <use href="#lobe" transform="rotate(46) scale(1.1)"/>
+    <use href="#lobe" transform="rotate(101)"/>
+    <use href="#lobe" transform="rotate(155) scale(.92)"/>
+    <path d="M0,0 L-64,-34 M0,0 L-11,-79 M0,0 L62,-60 M0,0 L78,15 M0,0 L31,66" fill="none" stroke="#2C5D29" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+<g id="bud">
+  <circle cx="101" cy="232" r="48" fill="url(#gu)"/>
+  <path d="M101,280 C68,250 72,205 108,186 C128,215 130,252 101,280Z" fill="#EDEB5A" stroke="#9EA424" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M80,270 Q101,298 124,269 Q101,282 80,270Z" fill="#7FAE42" stroke="#7FAE42" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g id="sepals-back" fill="url(#gb)" stroke="#E8A00B" stroke-width="5">
+  <path d="M270,245 C180,215 152,100 204,56 C242,28 292,55 296,100Z"/>
+  <path d="M294,245 C386,215 412,100 360,56 C322,28 272,55 268,100Z"/>
+  <path d="M282,190 C215,140 212,34 282,24 C354,32 350,140 282,190Z" fill="#F4B514"/>
+</g>
+<g id="sepals-side" fill="url(#gs)" stroke="#E59C0A" stroke-width="9" stroke-linejoin="round">
+  <path d="M282,256 C205,258 150,195 161,128 C170,78 222,80 248,118 C275,158 292,215 282,256Z"/>
+  <path d="M282,256 C359,258 414,195 403,128 C394,78 342,80 316,118 C289,158 272,215 282,256Z"/>
+</g>
+<g id="sepals-front" fill="url(#gm)" stroke="#E9A20B" stroke-width="9" stroke-linejoin="round">
+  <path d="M284,257 C220,250 184,170 204,103 C222,48 296,46 315,98 C337,160 326,230 284,257Z"/>
+  <path d="M280,257 C236,225 232,125 278,79 C322,42 383,74 381,145 C379,215 335,255 280,257Z"/>
+  <path d="M282,258 C228,253 201,200 214,148 C235,112 275,124 290,135 C310,122 345,128 353,166 C358,215 330,255 282,258Z" stroke="none" fill="#E9A20B" transform="translate(0 -9)"/>
+  <path d="M282,257 C232,252 207,204 218,154 C244,116 318,116 347,160 C357,212 328,253 282,257Z" stroke="none"/>
+</g>
+<g id="sepal-edges" fill="none" stroke="#E9A20B" stroke-width="9" stroke-linecap="round">
+  <path d="M256,56 Q282,38 310,54"/>
+</g>
+<g id="highlight" fill="#FFF9B8" opacity=".9">
+  <ellipse cx="236" cy="99" rx="14" ry="27" transform="rotate(32 236 99)"/>
+  <ellipse cx="322" cy="88" rx="24" ry="10" transform="rotate(8 322 88)"/>
+  <ellipse cx="247" cy="172" rx="12" ry="24" transform="rotate(30 247 172)"/>
+</g>
+</svg>

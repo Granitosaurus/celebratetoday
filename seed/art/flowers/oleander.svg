@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ACB72"/><stop offset="1" stop-color="#569E55"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6DB265"/><stop offset="1" stop-color="#47894B"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#FFF0F3"/><stop offset="0.5" stop-color="#FBC3D2"/><stop offset="1" stop-color="#F08CAB"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="0.25"><stop offset="0" stop-color="#FAC6D4"/><stop offset="0.5" stop-color="#F49AB3"/><stop offset="1" stop-color="#E56A92"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE86A3"/><stop offset="1" stop-color="#C93A64"/></linearGradient>
+<path id="leaf" d="M0 0C55-27 165-32 260 0C165 32 55 27 0 0Z"/>
+<path id="rib" d="M8-6.500L228-3Q236 0 228 3L8 6.500Z" fill="#D5EBB4"/>
+<path id="petal" d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/>
+<g id="flower">
+<use xlink:href="#petal"/><use xlink:href="#petal" transform="rotate(72)"/><use xlink:href="#petal" transform="rotate(144)"/><use xlink:href="#petal" transform="rotate(216)"/><use xlink:href="#petal" transform="rotate(288)"/>
+</g>
+<path id="streak" d="M-7-10L-3-44Q0-49 3-44L7-10Z"/>
+<g id="streaks" fill="#D9476F">
+<use xlink:href="#streak"/><use xlink:href="#streak" transform="rotate(72)"/><use xlink:href="#streak" transform="rotate(144)"/><use xlink:href="#streak" transform="rotate(216)"/><use xlink:href="#streak" transform="rotate(288)"/>
+</g>
+<path id="fringe" fill="#CF3563" d="M0-27L5-15L16-22L14-10L26-8L17 0L26 9L14 11L16 22L5 16L0 27L-5 16L-16 22L-14 11L-26 9L-17 0L-26-8L-14-10L-16-22L-5-15Z"/>
+<g id="centre"><circle r="11" fill="#F8D992"/></g>
+</defs>
+
+<g id="stem"><path d="M244 496C248 420 246 340 244 260L266 260C266 340 266 420 268 494Q256 502 244 496Z" fill="#5E8C46"/></g>
+
+<g id="leaves-back" fill="url(#lb)">
+<use xlink:href="#leaf" transform="translate(252 343) rotate(218) scale(1.13)"/>
+<use xlink:href="#leaf" transform="translate(260 343) rotate(-38) scale(1.13)"/>
+</g>
+
+<g id="leaves-front" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(253 350) rotate(187) scale(0.93)"/>
+<use xlink:href="#leaf" transform="translate(259 350) rotate(-7) scale(0.93)"/>
+<use xlink:href="#leaf" transform="translate(254 353) rotate(147)"/>
+<use xlink:href="#leaf" transform="translate(258 353) rotate(33)"/>
+</g>
+
+<g id="leaf-midribs">
+<use xlink:href="#rib" transform="translate(252 343) rotate(218) scale(1.13)"/>
+<use xlink:href="#rib" transform="translate(260 343) rotate(-38) scale(1.13)"/>
+<use xlink:href="#rib" transform="translate(253 350) rotate(187) scale(0.93)"/>
+<use xlink:href="#rib" transform="translate(259 350) rotate(-7) scale(0.93)"/>
+<use xlink:href="#rib" transform="translate(254 353) rotate(147)"/>
+<use xlink:href="#rib" transform="translate(258 353) rotate(33)"/>
+</g>
+
+<g id="buds">
+<path d="M249 190L251 100L263 100L263 190ZM252 165L220 108L231 102L263 150ZM254 155L286 112L296 120L262 175Z" fill="#5E8C46"/>
+<path d="M257 24C277 48 279 82 265 108L249 108C236 82 238 48 257 24Z" fill="url(#bd)"/>
+<path d="M199 58C224 68 238 90 236 115L220 122C202 106 196 84 199 58Z" fill="url(#bd)"/>
+<path d="M312 64C316 90 309 112 293 129L278 119C276 96 289 75 312 64Z" fill="url(#bd)"/>
+</g>
+
+<g id="flower-left" fill="url(#pb)"><use xlink:href="#flower" transform="translate(170 178) rotate(-12)"/></g>
+<g id="flower-right" fill="url(#pb)"><use xlink:href="#flower" transform="translate(342 178) rotate(14)"/></g>
+<g id="flower-front">
+<g transform="translate(256 270) scale(1.08)" opacity="0.6"><g fill="#C93A64"><path d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/><path transform="rotate(72)" d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/><path transform="rotate(144)" d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/><path transform="rotate(216)" d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/><path transform="rotate(288)" d="M-12 0C-16-24-39-47-37-66C-33-83-6-90 17-83C31-79 43-72 40-64C33-45 14-27 12 0Z"/></g></g>
+<use xlink:href="#flower" transform="translate(256 270)" fill="url(#pt)"/>
+</g>
+
+<g id="petal-streaks">
+<use xlink:href="#streaks" transform="translate(170 178) rotate(-12)"/>
+<use xlink:href="#streaks" transform="translate(342 178) rotate(14)"/>
+<use xlink:href="#streaks" transform="translate(256 270)"/>
+</g>
+<g id="throat-fringes">
+<use xlink:href="#fringe" transform="translate(170 178) rotate(-12)"/>
+<use xlink:href="#fringe" transform="translate(342 178) rotate(14)"/>
+<use xlink:href="#fringe" transform="translate(256 270)"/>
+</g>
+<g id="flower-centres">
+<use xlink:href="#centre" x="170" y="178"/>
+<use xlink:href="#centre" x="342" y="178"/>
+<use xlink:href="#centre" x="256" y="270"/>
+</g>
+</svg>

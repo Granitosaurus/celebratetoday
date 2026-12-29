@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" gradientUnits="userSpaceOnUse" x1="30" y1="60" x2="170" y2="380"><stop offset="0" stop-color="#7cab8c"/><stop offset="1" stop-color="#557f64"/></linearGradient>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="130" y1="350" x2="430" y2="500"><stop offset="0" stop-color="#98bf9b"/><stop offset="1" stop-color="#739f7d"/></linearGradient>
+<radialGradient id="ball" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="#FFEE73"/><stop offset=".5" stop-color="#F9D81F"/><stop offset="1" stop-color="#DDAC10"/></radialGradient>
+<!-- side strip with comb edge, length 86 along +x -->
+<path id="s" d="M0 -3.5 L9 -4.5 L17 -9 Q21 -9 19 -4.5 L28 -9.5 Q32 -9.5 30 -4.5 L39 -9.5 Q43 -9.5 41 -4.5 L50 -9.5 Q54 -9.5 52 -4.5 L61 -9 Q65 -9 63 -4.5 L72 -8.5 Q76 -8 74 -4 Q87 -5 86 0 Q87 5 74 4 Q76 8 72 8.500 L63 4.500 Q65 9 61 9 L52 4.500 Q54 9.500 50 9.500 L41 4.500 Q43 9.500 39 9.500 L30 4.500 Q32 9.500 28 9.500 L19 4.500 Q21 9 17 9 L9 4.500 L0 3.500 Z" stroke-width="1.500" stroke-linejoin="round"/>
+<circle id="f" r="23" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 9.03"/>
+<circle id="t" r="13" fill="none" stroke="#FFEE73" stroke-width="4.500" stroke-linecap="round" stroke-dasharray="0 10.21"/>
+</defs>
+
+<g id="leaves-back" fill="url(#lb)">
+<use href="#s" transform="translate(135 345) rotate(-168) scale(.78)"/><use href="#s" transform="translate(135 345) rotate(-64) scale(.78)"/>
+<use href="#s" transform="translate(126 323) rotate(-165) scale(.9)"/><use href="#s" transform="translate(126 323) rotate(-61) scale(.9)"/>
+<use href="#s" transform="translate(117 300) rotate(-161) scale(.99)"/><use href="#s" transform="translate(117 300) rotate(-57) scale(.99)"/>
+<use href="#s" transform="translate(110 275) rotate(-157) scale(1.03)"/><use href="#s" transform="translate(110 275) rotate(-53) scale(1.03)"/>
+<use href="#s" transform="translate(103 249) rotate(-154) scale(1.03)"/><use href="#s" transform="translate(103 249) rotate(-50) scale(1.03)"/>
+<use href="#s" transform="translate(98 222) rotate(-151) scale(.99)"/><use href="#s" transform="translate(98 222) rotate(-47) scale(.99)"/>
+<use href="#s" transform="translate(94 193) rotate(-149) scale(.93)"/><use href="#s" transform="translate(94 193) rotate(-45) scale(.93)"/>
+<use href="#s" transform="translate(91 163) rotate(-145) scale(.83)"/><use href="#s" transform="translate(91 163) rotate(-43) scale(.83)"/>
+<use href="#s" transform="translate(89 132) rotate(-135) scale(.72)"/><use href="#s" transform="translate(89 132) rotate(-49) scale(.72)"/>
+<use href="#s" transform="translate(89 120) rotate(-91) scale(.7)"/>
+</g>
+<g id="leaf-midribs-back" fill="none" stroke="#B9C8A6" stroke-linecap="round">
+<path d="M150 372 Q85 265 88 90" stroke-width="8"/>
+</g>
+
+<g id="main-stem" fill="none" stroke="#A3AD8C" stroke-linecap="round">
+<path d="M38 484 C105 425 200 320 270 240 Q300 207 345 170" stroke-width="17"/>
+</g>
+
+<g id="leaves-front" fill="url(#lf)" transform="translate(0 -10)">
+<use href="#s" transform="translate(155 418) rotate(-39) scale(.78)"/><use href="#s" transform="translate(155 418) rotate(65) scale(.78)"/>
+<use href="#s" transform="translate(183 424) rotate(-42) scale(.9)"/><use href="#s" transform="translate(183 424) rotate(62) scale(.9)"/>
+<use href="#s" transform="translate(212 428) rotate(-45) scale(.99)"/><use href="#s" transform="translate(212 428) rotate(59) scale(.99)"/>
+<use href="#s" transform="translate(241 431) rotate(-48) scale(1.03)"/><use href="#s" transform="translate(241 431) rotate(56) scale(1.03)"/>
+<use href="#s" transform="translate(270 432) rotate(-51) scale(1.03)"/><use href="#s" transform="translate(270 432) rotate(53) scale(1.03)"/>
+<use href="#s" transform="translate(300 432) rotate(-53) scale(.99)"/><use href="#s" transform="translate(300 432) rotate(51) scale(.99)"/>
+<use href="#s" transform="translate(330 431) rotate(-55) scale(.93)"/><use href="#s" transform="translate(330 431) rotate(48) scale(.93)"/>
+<use href="#s" transform="translate(361 428) rotate(-55) scale(.83)"/><use href="#s" transform="translate(361 428) rotate(43) scale(.83)"/>
+<use href="#s" transform="translate(392 423) rotate(-49) scale(.72)"/><use href="#s" transform="translate(392 423) rotate(33) scale(.72)"/>
+<use href="#s" transform="translate(402 422) rotate(-10) scale(.7)"/>
+</g>
+<g id="leaf-midribs-front" fill="none" stroke="#B9C8A6" stroke-linecap="round">
+<path d="M118 398 Q270 445 430 406" stroke-width="8"/>
+</g>
+
+<g id="flower-stalks" fill="none" stroke="#A3AD8C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+<path d="M300 212 Q400 135 464 46"/>
+<path d="M420 60 L425 92 M444 101 L409 104 M379 99 L395 132 M401 143 L377 148 M345 139 L360 163"/>
+<path d="M272 237 Q370 228 468 238"/>
+<path d="M424 216 L408 235 M430 272 L405 233 M374 201 L370 232 M378 258 L355 232 M322 207 L330 232"/>
+<path d="M264 246 Q202 170 190 58"/>
+<path d="M224 96 L193 106 M176 116 L196 135 M236 150 L203 155 M185 170 L220 190 M243 208 L235 213"/>
+<path d="M188 330 Q290 345 408 370"/>
+<path d="M361 348 L345 358 M330 392 L323 353 M308 320 L290 345 M262 352 L255 340"/>
+</g>
+
+<g id="flower-heads-back" fill="url(#ball)">
+<circle cx="379" cy="99" r="23"/><circle cx="345" cy="139" r="23"/>
+<circle cx="374" cy="201" r="23"/><circle cx="322" cy="207" r="23"/>
+<circle cx="236" cy="150" r="23"/><circle cx="243" cy="208" r="23"/>
+<circle cx="308" cy="320" r="23"/>
+</g>
+<g id="flower-heads-front" fill="url(#ball)">
+<circle cx="464" cy="47" r="23"/><circle cx="419" cy="60" r="23"/><circle cx="445" cy="103" r="23"/><circle cx="401" cy="145" r="23"/>
+<circle cx="424" cy="216" r="23"/><circle cx="465" cy="242" r="23"/><circle cx="430" cy="273" r="23"/><circle cx="377" cy="259" r="23"/>
+<circle cx="190" cy="56" r="23"/><circle cx="224" cy="97" r="23"/><circle cx="173" cy="117" r="23"/><circle cx="184" cy="172" r="23"/>
+<circle cx="262" cy="353" r="23"/><circle cx="361" cy="345" r="23"/><circle cx="329" cy="390" r="23"/><circle cx="409" cy="372" r="23"/>
+</g>
+
+<g id="flower-fuzz">
+<g stroke="#EDC417">
+<use href="#f" x="379" y="99"/><use href="#f" x="345" y="139"/><use href="#f" x="374" y="201"/><use href="#f" x="322" y="207"/><use href="#f" x="236" y="150"/><use href="#f" x="243" y="208"/><use href="#f" x="308" y="320"/>
+</g>
+<g stroke="#F4CE1A">
+<use href="#f" x="464" y="47"/><use href="#f" x="419" y="60"/><use href="#f" x="445" y="103"/><use href="#f" x="401" y="145"/>
+<use href="#f" x="424" y="216"/><use href="#f" x="465" y="242"/><use href="#f" x="430" y="273"/><use href="#f" x="377" y="259"/>
+<use href="#f" x="190" y="56"/><use href="#f" x="224" y="97"/><use href="#f" x="173" y="117"/><use href="#f" x="184" y="172"/>
+<use href="#f" x="262" y="353"/><use href="#f" x="361" y="345"/><use href="#f" x="329" y="390"/><use href="#f" x="409" y="372"/>
+</g>
+</g>
+
+<g id="flower-highlights" fill="none" stroke="#FFF29A" stroke-width="7" stroke-linecap="round">
+<use href="#t" x="379" y="99"/><use href="#t" x="345" y="139"/><use href="#t" x="374" y="201"/><use href="#t" x="322" y="207"/><use href="#t" x="236" y="150"/><use href="#t" x="243" y="208"/><use href="#t" x="308" y="320"/>
+<use href="#t" x="464" y="47"/><use href="#t" x="419" y="60"/><use href="#t" x="445" y="103"/><use href="#t" x="401" y="145"/><use href="#t" x="424" y="216"/><use href="#t" x="465" y="242"/><use href="#t" x="430" y="273"/><use href="#t" x="377" y="259"/><use href="#t" x="190" y="56"/><use href="#t" x="224" y="97"/><use href="#t" x="173" y="117"/><use href="#t" x="184" y="172"/><use href="#t" x="262" y="353"/><use href="#t" x="361" y="345"/><use href="#t" x="329" y="390"/><use href="#t" x="409" y="372"/>
+<path d="M367 94 q3 -8 12 -10 M333 134 q3 -8 12 -10 M362 196 q3 -8 12 -10 M310 202 q3 -8 12 -10 M224 145 q3 -8 12 -10 M231 203 q3 -8 12 -10 M296 315 q3 -8 12 -10"/>
+<path d="M452 42 q3 -8 12 -10 M407 55 q3 -8 12 -10 M433 98 q3 -8 12 -10 M389 140 q3 -8 12 -10 M412 211 q3 -8 12 -10 M453 237 q3 -8 12 -10 M418 268 q3 -8 12 -10 M365 254 q3 -8 12 -10 M178 51 q3 -8 12 -10 M212 92 q3 -8 12 -10 M161 112 q3 -8 12 -10 M172 167 q3 -8 12 -10 M250 348 q3 -8 12 -10 M349 340 q3 -8 12 -10 M317 385 q3 -8 12 -10 M397 367 q3 -8 12 -10"/>
+</g>
+</svg>

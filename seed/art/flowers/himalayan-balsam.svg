@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6E276"/><stop offset="1" stop-color="#5DB452"/></linearGradient>
+<radialGradient id="hd" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#FAD0EA"/><stop offset=".5" stop-color="#EC93CB"/><stop offset="1" stop-color="#CF62A8"/></radialGradient>
+<linearGradient id="lp" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#F8C2E3"/><stop offset=".55" stop-color="#EE9BD0"/><stop offset="1" stop-color="#D66BB0"/></linearGradient>
+<linearGradient id="pc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CF62A8"/><stop offset="1" stop-color="#A93C82"/></linearGradient>
+<path id="leaf" d="M0,0 L22,-15 L50,-37 L48,-26 L80,-49 L78,-38 L111,-55 L109,-43 L143,-55 L141,-43 L175,-51 L173,-39 L206,-42 L203,-31 L235,-30 L232,-21 L260,-18 L257,-11 L292,0 L257,11 L260,18 L232,21 L235,30 L203,31 L206,42 L173,39 L175,51 L141,43 L143,55 L109,43 L111,55 L78,38 L80,49 L48,26 L50,37 L22,15Z"/>
+<path id="hood" d="M256,189 C299,189 320,222 320,264 C320,282 325,292 324,304 C316,318 301,315 292,305 C282,292 270,287 256,287 C242,287 230,292 220,305 C211,315 196,318 188,304 C187,292 192,282 192,264 C192,222 213,189 256,189Z"/>
+<path id="pouch" d="M214,296 C202,330 208,356 232,366 L280,366 C304,356 310,330 298,296 C285,276 227,276 214,296Z"/>
+<path id="throat" d="M256,291 C274,291 284,308 284,325 C284,343 272,354 256,354 C240,354 228,343 228,325 C228,308 238,291 256,291Z"/>
+<path id="lip" d="M256,349 C242,337 224,337 210,342 C178,349 158,373 158,403 C158,437 184,461 215,461 C233,461 247,455 256,444 C265,455 279,461 297,461 C328,461 354,437 354,403 C354,373 334,349 302,342 C288,337 270,337 256,349Z"/>
+</defs>
+<g id="leaves-back" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(256 240) rotate(216)"/>
+<use xlink:href="#leaf" transform="translate(256 240) rotate(-42)"/>
+<use xlink:href="#leaf" transform="translate(256 252) rotate(143)"/>
+<use xlink:href="#leaf" transform="translate(256 252) rotate(39)"/>
+</g>
+<g id="leaf-midribs" stroke="#EAF7C4" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M256,240 L45,87"/><path d="M256,240 L447,68"/><path d="M256,252 L52,406"/><path d="M256,252 L459,416"/>
+</g>
+<g id="stem" fill="none" stroke="#B03A4E" stroke-linecap="round"><path d="M256,490 C254,420 180,270 232,96" stroke-width="20"/></g>
+<g id="flower-stalks" fill="none" stroke="#B03A4E" stroke-width="13" stroke-linecap="round">
+<path d="M232,96 C180,60 104,80 95,176"/>
+<path d="M232,96 C290,48 412,70 417,176"/>
+<path d="M232,108 C270,86 290,140 257,198"/>
+</g>
+<g id="buds"><g transform="translate(-24 4)">
+<path d="M256,92 L218,62 M256,92 L256,52 M256,92 L296,64" stroke="#B03A4E" stroke-width="12" stroke-linecap="round" fill="none"/>
+<g fill="#B03A4E"><path d="M256,22 C274,36 278,66 256,74 C234,66 238,36 256,22Z"/><path d="M194,40 C218,36 240,54 230,72 C214,84 196,66 194,40Z"/><path d="M320,42 C318,68 300,86 284,74 C274,56 296,38 320,42Z"/></g>
+<g fill="#E06C9A"><ellipse cx="251" cy="47" rx="6" ry="13" transform="rotate(15 251 47)"/><ellipse cx="213" cy="54" rx="11" ry="6" transform="rotate(40 213 54)"/><ellipse cx="297" cy="55" rx="11" ry="6" transform="rotate(-40 297 55)"/></g>
+</g></g>
+<g id="flower-left"><g transform="translate(94 166) rotate(7) scale(.68) translate(-256 -190)">
+<use xlink:href="#pouch" fill="url(#pc)"/><use xlink:href="#throat" fill="#8A1F45"/><use xlink:href="#hood" fill="url(#hd)"/><use xlink:href="#lip" fill="url(#lp)"/>
+</g></g>
+<g id="flower-right"><g transform="translate(418 166) rotate(-7) scale(.68) translate(-256 -190)">
+<use xlink:href="#pouch" fill="url(#pc)"/><use xlink:href="#throat" fill="#8A1F45"/><use xlink:href="#hood" fill="url(#hd)"/><use xlink:href="#lip" fill="url(#lp)"/>
+</g></g>
+<g id="flower-center-pouch"><use xlink:href="#pouch" fill="url(#pc)"/></g>
+<g id="flower-center-throat"><use xlink:href="#throat" fill="#8A1F45"/></g>
+<g id="flower-center-hood"><use xlink:href="#hood" fill="url(#hd)"/></g>
+<g id="flower-center-lip"><use xlink:href="#lip" fill="url(#lp)"/><ellipse cx="256" cy="362" rx="34" ry="14" fill="#D262AA" opacity=".55"/></g>
+<g id="petal-highlights" fill="#FDE3F2" opacity=".75">
+<ellipse cx="229" cy="222" rx="24" ry="13" transform="rotate(-40 229 222)"/>
+<ellipse cx="197" cy="381" rx="26" ry="16" transform="rotate(-35 197 381)"/>
+<ellipse cx="80" cy="187" rx="16" ry="9" transform="rotate(-32 80 187)"/>
+<ellipse cx="51" cy="294" rx="16" ry="10" transform="rotate(-28 51 294)"/>
+<ellipse cx="398" cy="189" rx="16" ry="9" transform="rotate(-42 398 189)"/>
+<ellipse cx="385" cy="303" rx="16" ry="10" transform="rotate(-40 385 303)"/>
+</g>
+</svg>

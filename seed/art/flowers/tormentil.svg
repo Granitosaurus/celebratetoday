@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF15A"/><stop offset="1" stop-color="#FFE01A"/></linearGradient>
+  <linearGradient id="pg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE52E"/><stop offset="1" stop-color="#FFD20A"/></linearGradient>
+  <linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="-40" x2="170" y2="40">
+    <stop offset="0" stop-color="#5CB143"/><stop offset="1" stop-color="#86CE5A"/>
+  </linearGradient>
+  <radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="76">
+    <stop offset=".3" stop-color="#F7B705"/><stop offset="1" stop-color="#F2B705" stop-opacity="0"/>
+  </radialGradient>
+  <path id="leaflet" d="M0,-6 C35,-10 62,-21 86,-26 L114,-41 L111,-24 L142,-37 L136,-17 L165,-23 L154,-8 L178,0 L154,8 L165,23 L136,17 L142,37 L111,24 L114,41 L86,26 C62,21 35,10 0,6 Z"/>
+  <path id="petal" d="M-9,-6 C-28,-28 -64,-68 -64,-101 C-64,-135 -26,-146 0,-117 C26,-146 64,-135 64,-101 C64,-68 28,-28 9,-6 Z"/>
+  <path id="sepal" d="M-26,-20 Q-19,-74 0,-115 Q19,-74 26,-20 Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#86A84C" stroke-linecap="round">
+  <path d="M256,160 C274,250 244,350 260,490" stroke-width="19"/>
+</g>
+<g id="leaf-left">
+  <path d="M258,446 Q232,414 202,411" fill="none" stroke="#7EA246" stroke-width="15" stroke-linecap="round"/>
+  <g fill="url(#lg)">
+    <use xlink:href="#leaflet" transform="translate(202,411) rotate(-132) scale(1,.87)"/>
+    <use xlink:href="#leaflet" transform="translate(202,411) rotate(186) scale(1,.87)"/>
+    <use xlink:href="#leaflet" transform="translate(202,411) rotate(146) scale(.93,.82)"/>
+  </g>
+  <circle cx="202" cy="411" r="12" fill="#62B846"/>
+</g>
+<g id="leaf-right">
+  <path d="M257,432 Q280,404 310,403" fill="none" stroke="#7EA246" stroke-width="15" stroke-linecap="round"/>
+  <g fill="url(#lg)">
+    <use xlink:href="#leaflet" transform="translate(310,403) rotate(-48) scale(1,.87)"/>
+    <use xlink:href="#leaflet" transform="translate(310,403) rotate(-6) scale(1,.87)"/>
+    <use xlink:href="#leaflet" transform="translate(310,403) rotate(34) scale(.93,.82)"/>
+  </g>
+  <circle cx="310" cy="403" r="12" fill="#62B846"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#C4EA98" stroke-width="9" stroke-linecap="round">
+  <path d="M202,411 L112,311 M202,411 L60,396 M202,411 L89,487"/>
+  <path d="M310,403 L400,303 M310,403 L452,388 M310,403 L421,478"/>
+</g>
+<g id="sepals" transform="translate(256,160) rotate(10)" fill="#94C24C">
+  <use xlink:href="#sepal" transform="rotate(45)"/>
+  <use xlink:href="#sepal" transform="rotate(135)"/>
+  <use xlink:href="#sepal" transform="rotate(225)"/>
+  <use xlink:href="#sepal" transform="rotate(315)"/>
+</g>
+<g id="petals" transform="translate(256,160) rotate(10)">
+  <use xlink:href="#petal" fill="url(#pg1)"/>
+  <use xlink:href="#petal" fill="url(#pg2)" transform="rotate(90)"/>
+  <use xlink:href="#petal" fill="#FFD50E" transform="rotate(180)"/>
+  <use xlink:href="#petal" fill="#FFE62A" transform="rotate(270)"/>
+</g>
+<g id="petal-shading" transform="translate(256,160) rotate(10)" fill="url(#bg)">
+  <use xlink:href="#petal"/>
+  <use xlink:href="#petal" transform="rotate(90)"/>
+  <use xlink:href="#petal" transform="rotate(180)"/>
+  <use xlink:href="#petal" transform="rotate(270)"/>
+</g>
+<g id="stamens" transform="translate(256,160) rotate(10)">
+  <path d="M0,0 L0,-35 M0,0 L21,-28 M0,0 L33,-11 M0,0 L33,11 M0,0 L21,28 M0,0 L0,35 M0,0 L-21,28 M0,0 L-33,11 M0,0 L-33,-11 M0,0 L-21,-28" stroke="#E8AC08" stroke-width="7" stroke-linecap="round"/>
+  <g fill="#D99A08">
+    <circle cy="-36" r="9"/><circle cx="21" cy="-29" r="9"/><circle cx="34" cy="-11" r="9"/><circle cx="34" cy="11" r="9"/><circle cx="21" cy="29" r="9"/>
+    <circle cy="36" r="9"/><circle cx="-21" cy="29" r="9"/><circle cx="-34" cy="11" r="9"/><circle cx="-34" cy="-11" r="9"/><circle cx="-21" cy="-29" r="9"/>
+  </g>
+</g>
+<g id="flower-centre" transform="translate(256,160)">
+  <circle r="22" fill="#E0A20A"/>
+  <circle cx="-4" cy="-4" r="13" fill="#FFCF2A"/>
+</g>
+</svg>

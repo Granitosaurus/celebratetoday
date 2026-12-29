@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="p" d="M-6-14C-10-55-24-112-23.500-152L-18.500-166L-14-152L-9.200-168L-4.600-153L0-169L4.600-153L9.200-168L14-152L18.500-166L23.500-152C24-112 10-55 6-14Z"/>
+  <linearGradient id="stemg" gradientUnits="userSpaceOnUse" x1="232" y1="0" x2="268" y2="0">
+    <stop offset="0" stop-color="#8FC45C"/><stop offset="1" stop-color="#6C9E46"/>
+  </linearGradient>
+  <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="256" cy="190" r="100">
+    <stop offset="0" stop-color="#F0F2FF"/><stop offset="0.5" stop-color="#D5DCFD"/><stop offset="1" stop-color="#C3CCFA" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="budg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#DDF5A6"/><stop offset="1" stop-color="#A3D066"/>
+  </linearGradient>
+</defs>
+<g id="stem">
+  <path d="M247 200C246 300 240 400 228 488Q228 495 236 495Q244 496 246 489C258 400 264 300 265 200Z" fill="url(#stemg)"/>
+</g>
+<g id="leaf">
+  <path d="M237 478C220 474 204 464 196 450L184 438Q200 437 210 447L213 436C228 445 238 458 242 468Z" fill="#A3D066"/>
+</g>
+<g id="bud">
+  <g transform="translate(264 408) rotate(22)">
+    <path d="M-5 33C-18 27-20 6-16-12Q-11-36 0-36Q11-36 16-12C20 6 18 27 5 33Q0 37-5 33Z" fill="url(#budg)"/>
+    <path d="M-9-31Q0-41 9-31L5-20L0-28L-5-20Z" fill="#8C9EEB"/>
+    <path d="M-15 8Q-9 10-7-12Q0 8 0 15Q3 3 9-9Q9 12 16 8C18 26 9 34 0 36C-11 35-18 25-15 8Z" fill="#6C9E46"/>
+  </g>
+</g>
+<g id="petals-back" fill="#8093E6">
+  <g transform="translate(256 190)">
+    <use href="#p" transform="rotate(28.500) scale(.97)"/>
+    <use href="#p" transform="rotate(73.500) scale(.95)"/>
+    <use href="#p" transform="rotate(118.500) scale(.97)"/>
+    <use href="#p" transform="rotate(163.500) scale(.95)"/>
+    <use href="#p" transform="rotate(208.500) scale(.97)"/>
+    <use href="#p" transform="rotate(253.500) scale(.95)" fill="#8A9DEE"/>
+    <use href="#p" transform="rotate(298.500) scale(.97)" fill="#90A3F2"/>
+    <use href="#p" transform="rotate(343.500) scale(.95)" fill="#8A9DEE"/>
+  </g>
+</g>
+<g id="petals-front">
+  <g transform="translate(256 190)">
+    <use href="#p" transform="rotate(6)" fill="#ADBDFC"/>
+    <use href="#p" transform="rotate(51) scale(.98)" fill="#A2B3F8"/>
+    <use href="#p" transform="rotate(96)" fill="#9DAEF6"/>
+    <use href="#p" transform="rotate(141) scale(.98)" fill="#99ABF4"/>
+    <use href="#p" transform="rotate(186)" fill="#A0B1F7"/>
+    <use href="#p" transform="rotate(231) scale(.98)" fill="#ABBBFB"/>
+    <use href="#p" transform="rotate(276)" fill="#B6C4FD"/>
+    <use href="#p" transform="rotate(321) scale(.98)" fill="#BCC9FE"/>
+  </g>
+</g>
+<g id="petal-lines" fill="none" stroke="#6577CF" stroke-width="5" stroke-linecap="round">
+  <g transform="translate(256 190)">
+    <path transform="rotate(6)" d="M0-62Q2-100 0-135"/>
+    <path transform="rotate(51)" d="M0-62Q-2-100 0-133"/>
+    <path transform="rotate(96)" d="M0-62Q2-100 0-135"/>
+    <path transform="rotate(141)" d="M0-62Q-2-100 0-133"/>
+    <path transform="rotate(186)" d="M0-62Q2-100 0-135"/>
+    <path transform="rotate(231)" d="M0-62Q-2-100 0-133"/>
+    <path transform="rotate(276)" d="M0-62Q2-100 0-135"/>
+    <path transform="rotate(321)" d="M0-62Q-2-100 0-133"/>
+  </g>
+</g>
+<g id="petal-highlights">
+  <circle cx="256" cy="190" r="100" fill="url(#glow)"/>
+</g>
+<g id="stamens" fill="none" stroke="#3F4BA8" stroke-width="7" stroke-linecap="round">
+  <path d="M255 190Q252 172 257 160M258 190Q271 178 280 167M259 192Q275 190 287 195M258 194Q270 204 273 218M255 195Q258 210 249 222M253 194Q242 208 230 210M252 191Q238 193 225 185M253 188Q242 178 235 165M256 191Q264 188 268 184"/>
+  <g stroke="none" fill="#3F4BA8">
+    <circle cx="257" cy="159" r="7.500"/><circle cx="281" cy="166" r="7.500"/><circle cx="288" cy="196" r="7.500"/><circle cx="273" cy="219" r="7.500"/><circle cx="248" cy="223" r="7.500"/><circle cx="229" cy="210" r="7.500"/><circle cx="224" cy="184" r="7.500"/><circle cx="235" cy="164" r="7.500"/><circle cx="268" cy="183" r="6.500"/><circle cx="254" cy="192" r="10"/>
+  </g>
+</g>
+</svg>

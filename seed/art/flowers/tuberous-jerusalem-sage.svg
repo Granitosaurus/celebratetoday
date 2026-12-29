@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="h" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#DA8DEC"/><stop offset="1" stop-color="#A24CBC"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3CBF7"/><stop offset="1" stop-color="#DA98E6"/></linearGradient>
+<linearGradient id="c" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#D3E58C"/><stop offset=".6" stop-color="#A9BC68"/><stop offset="1" stop-color="#A8689A"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2E276"/><stop offset="1" stop-color="#62B64E"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#AC5C6C"/><stop offset="1" stop-color="#7C3A4A"/></linearGradient>
+<path id="hood" d="M-3,3C-3,-16 10,-29 25,-26C38,-23 44,-9 39,4C33,-7 23,-8 14,7Z"/>
+<path id="lip" d="M7,2C17,-2 27,2 31,8C41,7 43,20 33,21C34,31 20,33 17,23C7,26 2,13 7,2Z"/>
+<path id="fr" d="M0,-10Q0,-21 8,-20Q9,-31 18,-27Q24,-36 29,-26Q39,-29 38,-19Q47,-14 40,-6C37,-20 16,-28 0,-10Z"/>
+<path id="bk" d="M0,-42L7,-23L22,-37L20,-19L39,-23L27,-8L45,1L27,8L39,24L19,21L20,39L7,27L0,44L-7,27L-20,39L-19,21L-39,24L-27,8L-45,1L-27,-8L-39,-23L-20,-19L-22,-37L-7,-23Z"/>
+<path id="leaf" d="M14,-5C10,-32 24,-57 46,-53L53,-60L62,-50L75,-52L80,-41L94,-42L98,-31L111,-30L115,-19L129,-16L132,-8L152,2L132,11L129,21L115,21L111,33L98,32L93,44L80,42L74,54L62,50L53,60L46,53C24,57 10,32 14,6Z"/>
+<g id="veins" fill="none" stroke="#D3F0A8" stroke-linecap="round"><path d="M10,0Q70,-4 132,2" stroke-width="10"/><path d="M28,-1Q42,-16 46,-37M28,0Q42,17 46,38M60,-2Q76,-13 81,-28M60,-1Q76,11 81,28M94,-1Q105,-8 110,-17M94,0Q105,9 110,19" stroke-width="7"/><path d="M43,-23L65,-26M43,23L65,27M76,-19L95,-19M76,19L95,21" stroke-width="5"/></g>
+<path id="br" d="M0,-7C28,-18 60,-11 94,12C58,13 24,11 0,7Z"/>
+<g id="backH"><use href="#hood" transform="translate(-13,-15) scale(-1,1) rotate(-58) scale(.9)"/><use href="#hood" transform="translate(13,-15) rotate(-58) scale(.9)"/></g>
+<g id="backL"><use href="#lip" transform="translate(-13,-15) scale(-1,1) rotate(-58) scale(.9)"/><use href="#lip" transform="translate(13,-15) rotate(-58) scale(.9)"/></g>
+<g id="frontH"><use href="#hood" transform="translate(-29,-3) scale(-1,1) rotate(-8)"/><use href="#hood" transform="translate(29,-3) rotate(-8)"/><use href="#hood" transform="translate(-20,19) scale(-1,1) rotate(22) scale(.82)"/><use href="#hood" transform="translate(20,19) rotate(22) scale(.82)"/></g>
+<g id="frontL"><use href="#lip" transform="translate(-29,-3) scale(-1,1) rotate(-8)"/><use href="#lip" transform="translate(29,-3) rotate(-8)"/><use href="#lip" transform="translate(-20,19) scale(-1,1) rotate(22) scale(.82)"/><use href="#lip" transform="translate(20,19) rotate(22) scale(.82)"/></g>
+<g id="fringes"><use href="#fr" transform="translate(-13,-15) scale(-1,1) rotate(-58) scale(.9)"/><use href="#fr" transform="translate(13,-15) rotate(-58) scale(.9)"/><use href="#fr" transform="translate(-29,-3) scale(-1,1) rotate(-8)"/><use href="#fr" transform="translate(29,-3) rotate(-8)"/><use href="#fr" transform="translate(-20,19) scale(-1,1) rotate(22) scale(.82)"/><use href="#fr" transform="translate(20,19) rotate(22) scale(.82)"/></g>
+</defs>
+<g id="stem"><path d="M249,44Q256,36 263,44L264,486Q256,496 248,486Z" fill="url(#s)"/></g>
+<g id="leaves-large" fill="url(#g)">
+<g transform="translate(256,394) rotate(20) scale(1.05,.78)"><path d="M0,-6L22,-5L22,7L0,7Z"/><use href="#leaf"/></g>
+<g transform="translate(256,394) scale(-1,1) rotate(20) scale(1.05,.78)"><path d="M0,-6L22,-5L22,7L0,7Z"/><use href="#leaf"/></g>
+</g>
+<g id="leaf-veins">
+<use href="#veins" transform="translate(256,394) rotate(20) scale(1.05,.8)"/>
+<use href="#veins" transform="translate(256,394) scale(-1,1) rotate(20) scale(1.05,.8)"/>
+</g>
+<g id="bract-leaves" fill="#66B452">
+<use href="#br" transform="translate(258,328) rotate(8)"/>
+<use href="#br" transform="translate(254,328) scale(-1,1) rotate(8)"/>
+<use href="#br" transform="translate(258,230) rotate(3)"/>
+<use href="#br" transform="translate(254,230) scale(-1,1) rotate(3)"/>
+</g>
+<g id="calyx-clusters" fill="url(#c)">
+<ellipse cx="256" cy="42" rx="19" ry="15"/>
+<ellipse cx="256" cy="108" rx="25" ry="20"/>
+<ellipse cx="256" cy="188" rx="31" ry="25"/>
+<ellipse cx="256" cy="280" rx="37" ry="30"/>
+</g>
+<g id="calyx-bristles" fill="url(#c)">
+<use href="#bk" transform="translate(256,42) scale(.54,.47)"/>
+<use href="#bk" transform="translate(256,108) scale(.7,.61)"/>
+<use href="#bk" transform="translate(256,188) scale(.86,.75)"/>
+<use href="#bk" transform="translate(256,280) scale(1.02,.89)"/>
+<path fill="#8E4A7C" d="M235,267L231,249L247,261ZM250,259L256,240L262,259ZM265,261L281,249L277,267ZM236,295L230,313L248,303ZM264,303L282,313L276,295ZM250,305L256,322L262,305ZM240,174L237,160L251,169ZM261,169L275,160L272,174ZM242,96L240,85L251,92ZM261,92L272,85L270,96Z"/>
+<g fill="#E3B4E6"><circle cx="256" cy="272" r="6"/><circle cx="243" cy="283" r="6"/><circle cx="269" cy="284" r="6"/><circle cx="256" cy="295" r="6"/><circle cx="256" cy="182" r="5"/><circle cx="247" cy="194" r="5"/><circle cx="267" cy="193" r="5"/></g>
+</g>
+<g id="flowers-back" fill="url(#h)">
+<g transform="translate(256,42) scale(.54,.46)"><use href="#backH"/><use href="#backL"/></g>
+<g transform="translate(256,108) scale(.7,.6)"><use href="#backH"/><use href="#backL"/></g>
+<g transform="translate(256,188) scale(.86,.74)"><use href="#backH"/><use href="#backL"/></g>
+<g transform="translate(256,280) scale(1.02,.87)"><use href="#backH"/><use href="#backL"/></g>
+</g>
+<g id="flowers-front" fill="url(#h)">
+<use href="#frontH" transform="translate(256,42) scale(.54,.46)"/>
+<use href="#frontH" transform="translate(256,108) scale(.7,.6)"/>
+<use href="#frontH" transform="translate(256,188) scale(.86,.74)"/>
+<use href="#frontH" transform="translate(256,280) scale(1.02,.87)"/>
+</g>
+<g id="flower-lips" fill="url(#l)">
+<use href="#frontL" transform="translate(256,42) scale(.54,.46)"/>
+<use href="#frontL" transform="translate(256,108) scale(.7,.6)"/>
+<use href="#frontL" transform="translate(256,188) scale(.86,.74)"/>
+<use href="#frontL" transform="translate(256,280) scale(1.02,.87)"/>
+</g>
+<g id="hood-fringe" fill="#F5E0F9">
+<use href="#fringes" transform="translate(256,42) scale(.54,.46)"/>
+<use href="#fringes" transform="translate(256,108) scale(.7,.6)"/>
+<use href="#fringes" transform="translate(256,188) scale(.86,.74)"/>
+<use href="#fringes" transform="translate(256,280) scale(1.02,.87)"/>
+</g>
+<g id="top-buds" fill="url(#h)"><path d="M249,32C239,28 240,22 247,22C254,23 256,28 254,34Z"/><path d="M263,32C273,28 272,22 265,22C258,23 256,28 258,34Z"/><path d="M256,35C247,30 249,20 256,20C263,20 265,30 256,35Z"/></g>
+</svg>

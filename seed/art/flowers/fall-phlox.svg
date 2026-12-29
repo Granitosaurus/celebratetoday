@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" x2="1"><stop offset="0" stop-color="#5BA650"/><stop offset="1" stop-color="#2F6E35"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4E68C"/><stop offset="1" stop-color="#72C25C"/></linearGradient>
+<radialGradient id="pf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="54"><stop offset="0.15" stop-color="#E26FB7"/><stop offset="0.6" stop-color="#F49BD0"/><stop offset="1" stop-color="#FBD0EA"/></radialGradient>
+<radialGradient id="pb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="54"><stop offset="0.2" stop-color="#A94089"/><stop offset="1" stop-color="#CF62AB"/></radialGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3A8D6"/><stop offset="1" stop-color="#C45AA2"/></linearGradient>
+<path id="p" d="M0,0 C-6,-9 -23,-26 -23,-37 C-23,-47 -12,-53 0,-53 C12,-53 23,-47 23,-37 C23,-26 6,-9 0,0Z"/>
+<g id="five"><use xlink:href="#p"/><use xlink:href="#p" transform="rotate(72)"/><use xlink:href="#p" transform="rotate(144)"/><use xlink:href="#p" transform="rotate(216)"/><use xlink:href="#p" transform="rotate(288)"/></g>
+<g id="front"><use xlink:href="#five" transform="scale(1.09)" fill="#BC519C"/><use xlink:href="#five" fill="url(#pf)"/></g>
+<path id="hl" d="M-12,-43 C-7,-47 0,-47 6,-45" fill="none" stroke="#F9C6E4" stroke-width="7" stroke-linecap="round"/>
+<g id="bud"><path d="M0,-28 C13,-16 16,0 9,12 L-9,12 C-16,0 -13,-16 0,-28Z" fill="url(#bd)"/><path d="M-12,6 L-4,12 L0,3 L4,12 L12,6 C11,18 6,24 0,25 C-6,24 -11,18 -12,6Z" fill="#4C9A45"/></g>
+</defs>
+<g id="stem"><path d="M248,230 L264,230 L265,486 Q265,492 256,492 Q247,492 247,486Z" fill="url(#st)"/></g>
+<g id="leaves-lower" fill="url(#lf)">
+<path d="M252,438 C220,394 162,382 100,398 C142,436 200,458 252,450Z"/>
+<path d="M260,438 C292,394 350,382 412,398 C370,436 312,458 260,450Z"/>
+</g>
+<g id="leaves-upper" fill="url(#lf)">
+<path d="M252,343 C226,298 172,278 108,285 C143,329 198,358 252,355Z"/>
+<path d="M260,343 C286,298 340,278 404,285 C369,329 314,358 260,355Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#3F8A3E" stroke-width="6" stroke-linecap="round">
+<path d="M253,445 Q197,418 132,404"/><path d="M259,445 Q315,418 380,404"/>
+<path d="M253,349 Q200,313 140,294"/><path d="M259,349 Q312,313 372,294"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#3F8A3E" stroke-width="13" stroke-linecap="round">
+<path d="M256,300 Q245,250 214,222 M256,300 Q265,250 304,220 M256,290 Q210,230 154,184 M256,290 Q300,230 356,184 M256,280 V100 M256,270 Q200,180 122,85 M256,270 Q330,180 406,93 M256,296 Q180,250 107,232"/>
+</g>
+<g id="flowers-back" fill="url(#pb)">
+<use xlink:href="#five" transform="translate(211,74) rotate(20) scale(.9)"/>
+<use xlink:href="#five" transform="translate(304,73) rotate(-14) scale(.9)"/>
+<use xlink:href="#five" transform="translate(139,140) rotate(-30) scale(.9)"/>
+<use xlink:href="#five" transform="translate(373,138) rotate(32) scale(.9)"/></g>
+<g id="buds">
+<use xlink:href="#bud" transform="translate(121,85) rotate(-48) scale(1.3)"/>
+<use xlink:href="#bud" transform="translate(407,93) rotate(48) scale(1.3)"/>
+<use xlink:href="#bud" transform="translate(106,232) rotate(-108) scale(1.3)"/>
+</g>
+<g id="flowers-front">
+<use xlink:href="#front" transform="translate(256,71) rotate(2) scale(.91)"/>
+<use xlink:href="#front" transform="translate(178,113) rotate(-14) scale(.91)"/>
+<use xlink:href="#front" transform="translate(336,111) rotate(15) scale(.91)"/>
+<use xlink:href="#front" transform="translate(256,150) rotate(36) scale(.93)"/>
+<use xlink:href="#front" transform="translate(160,189) rotate(10) scale(.91)"/>
+<use xlink:href="#front" transform="translate(353,187) rotate(-10) scale(.91)"/>
+<use xlink:href="#front" transform="translate(212,231) rotate(-4) scale(.88)"/>
+<use xlink:href="#front" transform="translate(305,230) rotate(6) scale(.88)"/>
+</g>
+<g id="petal-highlights">
+<use xlink:href="#hl" transform="translate(256,71) rotate(2)scale(.91)"/>
+<use xlink:href="#hl" transform="translate(178,113) rotate(-14)scale(.91)"/>
+<use xlink:href="#hl" transform="translate(336,111) rotate(-57)scale(.91)"/>
+<use xlink:href="#hl" transform="translate(256,150) rotate(-36)scale(.93)"/>
+<use xlink:href="#hl" transform="translate(160,189) rotate(-62)scale(.91)"/>
+<use xlink:href="#hl" transform="translate(353,187) rotate(-10)scale(.91)"/>
+<use xlink:href="#hl" transform="translate(212,231) rotate(-76)scale(.88)"/>
+<use xlink:href="#hl" transform="translate(305,230) rotate(-66)scale(.88)"/>
+</g>
+<g id="flower-eyes" fill="#B81F78">
+<circle cx="256" cy="71" r="13"/><circle cx="178" cy="113" r="13"/><circle cx="336" cy="111" r="13"/><circle cx="256" cy="150" r="13.5"/><circle cx="160" cy="189" r="13"/><circle cx="353" cy="187" r="13"/><circle cx="212" cy="231" r="12.5"/><circle cx="305" cy="230" r="12.5"/>
+</g>
+</svg>

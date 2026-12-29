@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="160">
+    <stop offset="0.3" stop-color="#F8C400"/><stop offset="0.65" stop-color="#FFD91A"/><stop offset="1" stop-color="#FFE438"/>
+  </radialGradient>
+  <radialGradient id="cg" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#CBE055"/><stop offset="0.6" stop-color="#9DB82E"/><stop offset="1" stop-color="#718C1E"/>
+  </radialGradient>
+  <radialGradient id="sg" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#E2F29E"/><stop offset="0.65" stop-color="#B5D36C"/><stop offset="1" stop-color="#93B44C"/>
+  </radialGradient>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CCB4E"/><stop offset="1" stop-color="#4F9A3A"/>
+  </linearGradient>
+  <path id="petal" d="M-10,-30 C-28,-60 -69,-82 -69,-114 C-69,-146 -40,-161 -12,-157 Q0,-153 12,-157 C40,-161 69,-146 69,-114 C69,-82 28,-60 10,-30 Z"/>
+  <path id="sepal" d="M-18,-30 Q-13,-90 0,-134 Q13,-90 18,-30 Z"/>
+  <path id="ps" d="M-9,-40 C-16,-62 -30,-82 -24,-98 Q-10,-86 0,-106 Q10,-86 24,-98 C30,-82 16,-62 9,-40 Z"/>
+  <path id="br" d="M-9,-52 Q-2,-68 4,-90 Q5,-68 9,-52 Z"/>
+  <path id="t" d="M-6,3 Q-1,-6 2,-20 Q3,-6 6,3 Z"/>
+</defs>
+<g id="stem">
+  <path d="M200,190 C192,290 232,370 236,488" fill="none" stroke="#8DB34E" stroke-width="24" stroke-linecap="round"/>
+</g>
+<g id="side-stalk">
+  <path d="M229,412 C300,420 370,400 402,330" fill="none" stroke="#8DB34E" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="leaf">
+  <path fill="url(#lg)" d="M234,452
+   C216,434 204,420 196,408 L206,376 L180,382 L180,346 L156,364 L134,322 L122,362 L94,350 L106,386
+   L82,380 L58,356 L55,388 L20,388 L48,412 L22,438 L62,436 L56,470 L92,452 L112,470 L118,442
+   L124,470 L142,496 L152,474 L182,490 L178,462 L208,476 C210,458 222,452 234,452 Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#CDEB8A" stroke-linecap="round">
+  <path d="M230,450 C196,438 164,420 136,352 M186,428 C140,426 96,420 50,406 M190,432 C170,444 156,458 146,474" stroke-width="11"/>
+</g>
+<g id="seed-head-bristles" transform="translate(406,308)" fill="#7FA83A">
+  <use href="#br"/><use href="#br" transform="rotate(18)"/><use href="#br" transform="rotate(36)"/><use href="#br" transform="rotate(54)"/><use href="#br" transform="rotate(72)"/><use href="#br" transform="rotate(90)"/><use href="#br" transform="rotate(108)"/><use href="#br" transform="rotate(126)"/><use href="#br" transform="rotate(144)"/><use href="#br" transform="rotate(162)"/><use href="#br" transform="rotate(180)"/><use href="#br" transform="rotate(198)"/><use href="#br" transform="rotate(216)"/><use href="#br" transform="rotate(234)"/><use href="#br" transform="rotate(252)"/><use href="#br" transform="rotate(270)"/><use href="#br" transform="rotate(288)"/><use href="#br" transform="rotate(306)"/><use href="#br" transform="rotate(324)"/><use href="#br" transform="rotate(342)"/>
+</g>
+<g id="seed-head" transform="translate(406,308)">
+  <circle r="58" fill="url(#sg)"/>
+  <g fill="#7C9F37">
+    <use href="#t" transform="translate(0,-34)"/>
+    <use href="#t" transform="translate(24,-24) rotate(45)"/>
+    <use href="#t" transform="translate(34,0) rotate(90)"/>
+    <use href="#t" transform="translate(24,24) rotate(135)"/>
+    <use href="#t" transform="translate(0,34) rotate(180)"/>
+    <use href="#t" transform="translate(-24,24) rotate(225)"/>
+    <use href="#t" transform="translate(-34,0) rotate(270)"/>
+    <use href="#t" transform="translate(-24,-24) rotate(315)"/>
+    <use href="#t" transform="translate(6,-11) rotate(30)"/>
+    <use href="#t" transform="translate(10,9) rotate(130)"/>
+    <use href="#t" transform="translate(-11,8) rotate(235)"/>
+    <use href="#t" transform="translate(-9,-10) rotate(320)"/>
+  </g>
+</g>
+<g id="sepals" transform="translate(200,180)" fill="#7FA04A">
+  <use href="#sepal" transform="rotate(36)"/><use href="#sepal" transform="rotate(108)"/><use href="#sepal" transform="rotate(180)"/><use href="#sepal" transform="rotate(252)"/><use href="#sepal" transform="rotate(324)"/>
+</g>
+<g id="petals" transform="translate(200,180)" fill="url(#pg)">
+  <use href="#petal"/><use href="#petal" transform="rotate(72)"/><use href="#petal" transform="rotate(144)"/><use href="#petal" transform="rotate(216)"/><use href="#petal" transform="rotate(288)"/>
+</g>
+<g id="petal-shading" transform="translate(200,180)" fill="#F2B900">
+  <use href="#ps"/><use href="#ps" transform="rotate(72)"/><use href="#ps" transform="rotate(144)"/><use href="#ps" transform="rotate(216)"/><use href="#ps" transform="rotate(288)"/>
+</g>
+<g id="stamens" transform="translate(200,180)" fill="#DC9800">
+  <circle id="s" cx="0" cy="-62" r="10.5"/>
+  <use href="#s" transform="rotate(24)"/><use href="#s" transform="rotate(48)"/><use href="#s" transform="rotate(72)"/><use href="#s" transform="rotate(96)"/><use href="#s" transform="rotate(120)"/><use href="#s" transform="rotate(144)"/><use href="#s" transform="rotate(168)"/><use href="#s" transform="rotate(192)"/><use href="#s" transform="rotate(216)"/><use href="#s" transform="rotate(240)"/><use href="#s" transform="rotate(264)"/><use href="#s" transform="rotate(288)"/><use href="#s" transform="rotate(312)"/><use href="#s" transform="rotate(336)"/>
+</g>
+<g id="flower-centre" transform="translate(200,180)">
+  <circle r="50" fill="url(#cg)"/>
+  <g fill="#D3E665">
+    <circle cx="-14" cy="-29" r="7"/><circle cx="12" cy="-30" r="7"/><circle cx="-31" cy="-8" r="7"/><circle cx="-3" cy="-9" r="7"/><circle cx="24" cy="-10" r="7"/><circle cx="-19" cy="13" r="7"/><circle cx="9" cy="12" r="7"/><circle cx="33" cy="13" r="6"/><circle cx="-6" cy="32" r="6"/><circle cx="19" cy="31" r="6"/>
+  </g>
+</g>
+</svg>

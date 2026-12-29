@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="cal" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#FFF3E6"/><stop offset=".5" stop-color="#F8D5D2"/><stop offset="1" stop-color="#E6A9B5"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9D09C"/><stop offset="1" stop-color="#70A06E"/></linearGradient>
+<radialGradient id="pet" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="130"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E5E0F1"/></radialGradient>
+<path id="p" d="M0,-9C22,-10 40,-17 60,-25C92,-38 124,-36 124,-20C124,-6 90,-9 56,0C90,9 124,6 124,20C124,36 92,38 60,25C40,17 22,10 0,9Z"/>
+<path id="b" d="M0,-81C32,-81 50,-48 50,-8C50,34 27,58 17,73L13,86L5,77L0,88L-5,77L-13,86L-17,73C-27,58 -50,34 -50,-8C-50,-48 -32,-81 0,-81Z"/>
+</defs>
+<g id="stem" fill="none" stroke="#739F70" stroke-width="18" stroke-linecap="round">
+<path d="M94,488C112,420 104,330 130,220C150,125 188,38 250,38C280,39 293,57 293,86"/>
+</g>
+<g id="leaves">
+<path fill="url(#leaf)" d="M108,404C62,404 30,372 22,322C68,326 104,356 108,404Z"/>
+<path fill="url(#leaf)" d="M104,408C142,400 194,426 224,480C172,492 122,462 104,408Z"/>
+</g>
+<g id="side-stalks" fill="none" stroke="#739F70" stroke-width="14" stroke-linecap="round">
+<path d="M153,122C130,80 92,72 88,105"/>
+<path d="M248,38C330,15 420,36 424,108"/>
+</g>
+<g id="bladder-left" transform="translate(76 182) rotate(9)"><use href="#b" fill="url(#cal)"/></g>
+<g id="bladder-right" transform="translate(436 184) rotate(-9)"><use href="#b" fill="url(#cal)"/></g>
+<g id="side-bladder-veins" fill="none" stroke="#C17489" stroke-width="8" stroke-linecap="round">
+<g transform="translate(76 182) rotate(9)"><path d="M0,-70V73M-9,-70C-28,-40 -30,30 -11,68M9,-70C28,-40 30,30 11,68M-17,-68C-46,-45 -48,20 -23,54M17,-68C46,-45 48,20 23,54"/><path stroke-width="5" opacity=".5" d="M-38,-12L-24,0L0,-12L24,2L39,-14M-27,34L0,24L27,36"/></g>
+<g transform="translate(436 184) rotate(-9)"><path d="M0,-70V73M-9,-70C-28,-40 -30,30 -11,68M9,-70C28,-40 30,30 11,68M-17,-68C-46,-45 -48,20 -23,54M17,-68C46,-45 48,20 23,54"/><path stroke-width="5" opacity=".5" d="M-38,-12L-24,0L0,-12L24,2L39,-14M-27,34L0,24L27,36"/></g>
+</g>
+<g id="main-calyx" transform="translate(15 0) rotate(10 256 200)">
+<path fill="url(#cal)" d="M256,76C312,76 344,132 343,188C342,246 305,281 289,310L282,330L256,318L230,330L223,310C207,281 170,246 169,188C168,132 200,76 256,76Z"/>
+</g>
+<g id="main-calyx-veins" transform="translate(15 0) rotate(10 256 200)" fill="none" stroke="#BC6E83" stroke-width="9.5" stroke-linecap="round">
+<path d="M256,86V308M241,86C207,120 204,240 240,306M271,86C305,120 308,240 272,306M230,89C176,115 162,220 226,298M282,89C336,115 350,220 286,298"/>
+<path stroke-width="6" opacity=".5" d="M183,170L214,188L256,166L298,190L329,168M190,238L221,229L256,250L291,230L322,240"/>
+</g>
+<g id="calyx-highlight" transform="translate(15 0) rotate(10 256 200)">
+<ellipse cx="216" cy="138" rx="19" ry="40" transform="rotate(36 216 138)" fill="#FFF8EC" opacity=".8"/>
+</g>
+<g id="petals" transform="translate(15 0) rotate(10 256 200)" fill="url(#pet)" stroke="#A89FC0" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(256 326)">
+<use href="#p" transform="rotate(-15) scale(1.05)"/>
+<use href="#p" transform="rotate(195) scale(1.05)"/>
+<use href="#p" transform="rotate(30) scale(1.04)"/>
+<use href="#p" transform="rotate(150) scale(1.04)"/>
+<use href="#p" transform="rotate(90) scale(.76 .95)"/>
+</g>
+</g>
+<g id="petal-shading" transform="translate(15 0) rotate(10 256 200)" fill="none" stroke="#C9C3D3" stroke-width="8" stroke-linecap="round">
+<g transform="translate(256 326)"><path d="M16,-4L44,-12M-16,-4L-44,-12M15,9L40,23M-15,9L-40,23M0,20V42"/></g>
+<ellipse cx="256" cy="326" rx="18" ry="11" fill="#C9C3D3" stroke="none"/>
+</g>
+<g id="stamens" transform="translate(15 0) rotate(10 256 200)" fill="none" stroke="#A5809C" stroke-width="6.5" stroke-linecap="round">
+<path d="M247,330C240,365 222,390 212,422M252,331C252,370 240,405 236,443M258,331C260,375 262,410 264,452M265,330C274,365 286,395 293,432"/>
+</g>
+<g id="stamen-tips" transform="translate(15 0) rotate(10 256 200)" fill="#7A4660">
+<ellipse cx="211" cy="426" rx="9" ry="13" transform="rotate(22 211 426)"/>
+<ellipse cx="235" cy="447" rx="9" ry="13" transform="rotate(5 235 447)"/>
+<ellipse cx="264" cy="456" rx="9" ry="13"/>
+<ellipse cx="295" cy="436" rx="9" ry="13" transform="rotate(-22 295 436)"/>
+</g>
+</svg>

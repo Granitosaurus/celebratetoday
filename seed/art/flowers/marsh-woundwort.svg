@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B2E878"/><stop offset="1" stop-color="#74BC4C"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#BDD066"/><stop offset="1" stop-color="#879C40"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6A4F0"/><stop offset="1" stop-color="#D06ACD"/></linearGradient>
+<linearGradient id="hood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBD3F5"/><stop offset="1" stop-color="#DF91D8"/></linearGradient>
+<linearGradient id="bud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2E278"/><stop offset="1" stop-color="#A3A640"/></linearGradient>
+<path id="leaf" d="M0,-8 C12,-19 25,-24 36,-25 L48,-33 L53,-26 L70,-31 L75,-23 L93,-27 L97,-19 L115,-22 L119,-14 L137,-16 L141,-9 L158,-11 L163,-5 L200,0 L163,5 L158,11 L141,9 L137,16 L119,14 L115,22 L97,19 L93,27 L75,23 L70,31 L53,26 L48,33 L36,25 C25,24 12,19 0,8 Z"/>
+<path id="rib" d="M2,-4 Q70,-5 160,0 Q70,4 2,4 Z"/>
+<path id="low" d="M-10,-4 C-18,4 -32,3 -33,16 C-34,27 -23,31 -16,26 C-22,45 -10,54 0,45 C10,54 22,45 16,26 C23,31 34,27 33,16 C32,3 18,4 10,-4 Z"/>
+<path id="cap" d="M-15,2 C-17,-14 -9,-21 0,-21 C9,-21 17,-14 15,2 C8,-4 -8,-4 -15,2 Z"/>
+<g id="mark"><path d="M-9,17 C-8,9 8,9 9,17 C14,29 10,40 0,39 C-10,40 -14,29 -9,17 Z" fill="#F8D2F2"/><g fill="#7A1F6B"><ellipse cx="-3" cy="17" rx="4.5" ry="8" transform="rotate(-15 -3 17)"/><circle cx="6" cy="25" r="5.5"/><ellipse cx="-4" cy="32" rx="5" ry="6.5" transform="rotate(20 -4 32)"/><circle cx="6" cy="37" r="3.5"/></g></g>
+<path id="tooth" d="M-7,4 L0,-20 L7,4 Z"/>
+</defs>
+<g id="stem"><path d="M249,190 L263,190 C266,300 259,400 266,492 L248,492 C243,400 250,300 249,190 Z" fill="url(#st)"/></g>
+<g id="lower-leaves" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(259,446) rotate(-11) scale(1.14,.92)"/>
+<use xlink:href="#leaf" transform="translate(253,446) scale(-1,1) rotate(-11) scale(1.14,.92)"/>
+</g>
+<g id="upper-leaves" fill="url(#lf)">
+<use xlink:href="#leaf" transform="translate(259,348) rotate(-20) scale(1.02,.84)"/>
+<use xlink:href="#leaf" transform="translate(253,348) scale(-1,1) rotate(-20) scale(1.02,.84)"/>
+</g>
+<g id="leaf-veins" fill="#E4F6B8">
+<use xlink:href="#rib" transform="translate(259,446) rotate(-11) scale(1.14,.92)"/>
+<use xlink:href="#rib" transform="translate(253,446) scale(-1,1) rotate(-11) scale(1.14,.92)"/>
+<use xlink:href="#rib" transform="translate(259,348) rotate(-20) scale(1.02,.84)"/>
+<use xlink:href="#rib" transform="translate(253,348) scale(-1,1) rotate(-20) scale(1.02,.84)"/>
+</g>
+<g id="spike-core"><path d="M256,70 C285,75 297,110 302,150 C312,200 315,240 292,268 Q256,290 220,268 C197,240 200,200 210,150 C215,110 227,75 256,70 Z" fill="#A2587A"/></g>
+<g id="bud-tip" fill="url(#bud)">
+<path d="M256,20 C272,32 288,62 288,92 Q256,108 224,92 C224,62 240,32 256,20 Z"/>
+<ellipse cx="241" cy="80" rx="12" ry="17" transform="rotate(-20 241 80)" fill="#D5D670"/>
+<ellipse cx="272" cy="81" rx="12" ry="17" transform="rotate(20 272 81)"/>
+<ellipse cx="256" cy="57" rx="11" ry="18" fill="#E6E788"/>
+</g>
+<g id="calyx-teeth" fill="#6B3040">
+<use xlink:href="#tooth" transform="translate(237,59) rotate(-40)"/>
+<use xlink:href="#tooth" transform="translate(275,59) rotate(40)"/>
+<use xlink:href="#tooth" transform="translate(229,82) rotate(-62)"/>
+<use xlink:href="#tooth" transform="translate(283,82) rotate(62)"/>
+<use xlink:href="#tooth" transform="translate(249,43) rotate(-18) scale(.8)"/>
+<use xlink:href="#tooth" transform="translate(263,43) rotate(18) scale(.8)"/>
+<use xlink:href="#tooth" transform="translate(256,79) scale(.9)"/>
+<use xlink:href="#tooth" transform="translate(242,99) rotate(-20)"/>
+<use xlink:href="#tooth" transform="translate(270,99) rotate(20)"/>
+<use xlink:href="#tooth" transform="translate(209,151) rotate(-65)"/>
+<use xlink:href="#tooth" transform="translate(303,151) rotate(65)"/>
+<use xlink:href="#tooth" transform="translate(205,210) rotate(-75)"/>
+<use xlink:href="#tooth" transform="translate(307,210) rotate(75)"/>
+<use xlink:href="#tooth" transform="translate(224,268) rotate(-135)"/>
+<use xlink:href="#tooth" transform="translate(288,268) rotate(135)"/>
+</g>
+<g id="flowers-back" fill="#B455B0">
+<use xlink:href="#low" transform="translate(228,120) rotate(75) scale(.62)"/>
+<use xlink:href="#low" transform="translate(284,120) rotate(-75) scale(.62)"/>
+<use xlink:href="#low" transform="translate(220,178) rotate(75) scale(.75)"/>
+<use xlink:href="#low" transform="translate(292,178) rotate(-75) scale(.75)"/>
+</g>
+<g id="flowers-bottom-tier" fill="url(#lip)" stroke="#8E2F82" stroke-width="3" stroke-linejoin="round">
+<use xlink:href="#low" transform="translate(213,230) rotate(40) scale(.92)"/>
+<use xlink:href="#low" transform="translate(299,230) rotate(-40) scale(.92)"/>
+<use xlink:href="#low" transform="translate(256,239)"/>
+</g>
+<g id="flowers-middle-tier" fill="url(#lip)" stroke="#8E2F82" stroke-width="3" stroke-linejoin="round">
+<use xlink:href="#low" transform="translate(215,170) rotate(42) scale(.9)"/>
+<use xlink:href="#low" transform="translate(297,170) rotate(-42) scale(.9)"/>
+<use xlink:href="#low" transform="translate(256,178) scale(.96)"/>
+</g>
+<g id="flowers-top-tier" fill="url(#lip)" stroke="#8E2F82" stroke-width="3" stroke-linejoin="round">
+<use xlink:href="#low" transform="translate(226,115) rotate(44) scale(.73)"/>
+<use xlink:href="#low" transform="translate(286,115) rotate(-44) scale(.73)"/>
+<use xlink:href="#low" transform="translate(256,123) scale(.82)"/>
+</g>
+<g id="flower-hoods" fill="url(#hood)">
+<use xlink:href="#cap" transform="translate(226,115) rotate(25) scale(.76)"/>
+<use xlink:href="#cap" transform="translate(286,115) rotate(-25) scale(.76)"/>
+<use xlink:href="#cap" transform="translate(256,123) scale(.85)"/>
+<use xlink:href="#cap" transform="translate(215,170) rotate(28) scale(.9)"/>
+<use xlink:href="#cap" transform="translate(297,170) rotate(-28) scale(.9)"/>
+<use xlink:href="#cap" transform="translate(256,178)"/>
+<use xlink:href="#cap" transform="translate(213,230) rotate(28) scale(.92)"/>
+<use xlink:href="#cap" transform="translate(299,230) rotate(-28) scale(.92)"/>
+<use xlink:href="#cap" transform="translate(256,239)"/>
+</g>
+<g id="lip-markings">
+<use xlink:href="#mark" transform="translate(226,115) rotate(44) scale(.73)"/>
+<use xlink:href="#mark" transform="translate(286,115) rotate(-44) scale(.73)"/>
+<use xlink:href="#mark" transform="translate(256,123) scale(.82)"/>
+<use xlink:href="#mark" transform="translate(215,170) rotate(42) scale(.9)"/>
+<use xlink:href="#mark" transform="translate(297,170) rotate(-42) scale(.9)"/>
+<use xlink:href="#mark" transform="translate(256,178) scale(.96)"/>
+<use xlink:href="#mark" transform="translate(213,230) rotate(40) scale(.92)"/>
+<use xlink:href="#mark" transform="translate(299,230) rotate(-40) scale(.92)"/>
+<use xlink:href="#mark" transform="translate(256,239)"/>
+</g>
+</svg>

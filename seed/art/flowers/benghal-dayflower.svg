@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A3B6FF"/><stop offset="1" stop-color="#647AF0"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BEEA6E"/><stop offset="1" stop-color="#90CB4C"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#74AE42"/><stop offset="1" stop-color="#57922F"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAFAB8"/><stop offset="1" stop-color="#C0E380"/></linearGradient>
+<path id="leaf" d="M0,0 C16,-38 42,-82 94,-78 C122,-76 134,-60 164,-64 C196,-68 206,-36 236,-30 C260,-24 272,-10 266,4 C260,20 240,14 222,34 C202,58 184,46 162,62 C136,82 112,66 86,74 C42,82 14,38 0,0Z"/>
+<path id="veins" fill="none" d="M8,0 Q130,-4 236,-2 M22,-10 Q90,-58 206,-34 M22,10 Q90,56 196,34"/>
+</defs>
+<g id="stem"><path d="M243,420 C246,445 238,468 228,492 L256,494 C266,472 271,445 270,420Z" fill="#A9D36A"/></g>
+<g id="leaf-back"><use href="#leaf" fill="url(#bk)" transform="translate(250,424) rotate(-52) scale(1.08 1.08)"/></g>
+<g id="leaf-left"><use href="#leaf" fill="url(#lf)" transform="translate(248,424) rotate(203) scale(.94 -.98)"/></g>
+<g id="leaf-right"><use href="#leaf" fill="url(#lf)" transform="translate(264,426) rotate(-23) scale(.94 .98)"/></g>
+<g id="leaf-veins" stroke="#57922F" stroke-width="10" stroke-linecap="round">
+<path d="M302,357 Q356,300 402,232" fill="none" stroke="#A6D666"/>
+<use href="#veins" transform="translate(248,424) rotate(203) scale(.94 -.98)"/>
+<use href="#veins" transform="translate(264,426) rotate(-23) scale(.94 .98)"/>
+</g>
+<g id="spathe">
+<path d="M190,354 C224,372 290,364 342,328 C340,382 310,428 256,458 C222,440 196,404 190,354Z" fill="url(#sp)"/>
+<path d="M342,328 C310,374 282,410 256,458 C312,428 340,382 342,328Z" fill="#9CCB5C"/>
+</g>
+<g id="flower-stalk"><path d="M246,368 C242,336 246,295 248,262 L268,262 C266,295 266,336 272,368 Q259,376 246,368Z" fill="#D5F09A"/></g>
+<g id="sepals" fill="#9FABE2">
+<path d="M248,264 C222,252 200,270 203,300 C228,308 246,290 248,264Z"/>
+<path d="M264,264 C290,252 312,270 309,300 C284,308 266,290 264,264Z"/>
+</g>
+<g id="lower-petal"><path d="M256,262 C282,266 302,286 296,312 C288,338 270,326 256,334 C242,326 224,338 216,312 C210,286 230,266 256,262Z" fill="#D5DAF0"/></g>
+<g id="petal-left">
+<path d="M202,174 C218,204 236,226 260,250 L244,266 C220,238 202,214 184,182Z" fill="#687DEE"/>
+<path d="M194,185 C168,190 146,174 122,172 C98,164 86,138 92,112 C88,82 106,60 130,54 C144,34 176,30 194,40 C222,42 244,62 244,88 C258,108 250,136 238,146 C230,166 216,182 194,185Z" fill="url(#bl)"/>
+</g>
+<g id="petal-right">
+<path d="M310,174 C294,204 276,226 252,250 L268,266 C292,238 310,214 328,182Z" fill="#687DEE"/>
+<path d="M318,185 C344,190 366,174 390,172 C414,164 426,138 420,112 C424,82 406,60 382,54 C368,34 336,30 318,40 C290,42 268,62 268,88 C254,108 262,136 274,146 C282,166 296,182 318,185Z" fill="url(#bl)"/>
+</g>
+<g id="petal-veins" fill="none" stroke="#4A5DC8" stroke-width="8" stroke-linecap="round">
+<path d="M194,174 Q180,120 172,66 M188,170 Q150,130 118,100 M202,168 Q212,120 222,82"/>
+<path d="M318,174 Q332,120 340,66 M324,170 Q362,130 394,100 M310,168 Q300,120 290,82"/>
+</g>
+<g id="filaments" fill="none" stroke="#4A5DC8" stroke-width="12" stroke-linecap="round">
+<path d="M244,276 C220,300 208,352 170,348"/>
+<path d="M258,296 C266,322 264,352 244,372"/>
+<path d="M270,276 C298,290 316,324 346,322"/>
+</g>
+<g id="anthers" fill="#F6CB2E">
+<circle cx="231" cy="264" r="13"/><circle cx="257" cy="252" r="13"/><circle cx="283" cy="264" r="13"/><circle cx="256" cy="288" r="13"/>
+</g>
+</svg>

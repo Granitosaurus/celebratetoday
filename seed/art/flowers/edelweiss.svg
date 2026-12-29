@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" gradientUnits="userSpaceOnUse" x1="90" y1="50" x2="420" y2="370"><stop offset="0" stop-color="#FFFEF6"/><stop offset=".55" stop-color="#F7F6EA"/><stop offset="1" stop-color="#E4E7D8"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="100" y1="60" x2="400" y2="340"><stop offset="0" stop-color="#E3E7D7"/><stop offset="1" stop-color="#C5CDB8"/></linearGradient>
+<radialGradient id="y" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FBE377"/><stop offset=".55" stop-color="#E9BC30"/><stop offset="1" stop-color="#C9961F"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94AF8A"/><stop offset="1" stop-color="#6E8A67"/></linearGradient>
+<path id="p" d="M0,-18 C35,-24 70,-41 112,-38 C148,-35 178,-18 200,-8 Q209,0 200,8 C178,18 148,36 110,38 C70,40 35,24 0,18Z"/>
+<path id="i" d="M0,-14 C35,-19 70,-33 112,-30 C148,-27 172,-14 192,-3 C172,12 148,28 110,30 C70,32 35,18 0,14Z"/>
+<path id="f" d="M0,0 C30,-17 75,-23 120,-19 C150,-15 178,-7 198,0 C175,10 148,19 112,19 C70,20 28,15 0,0Z"/>
+</defs>
+<g id="stem"><path d="M243,230 C248,320 241,410 249,488 Q262,497 274,487 C266,410 273,320 269,230Z" fill="#9DAE93"/></g>
+<g id="leaves-back">
+<use xlink:href="#f" transform="translate(256,474) rotate(177) scale(.93,.88)" fill="#718D6B" stroke="#C3D0BC" stroke-width="7"/>
+</g>
+<g id="leaves-front">
+<use xlink:href="#f" transform="translate(254,436) rotate(208) scale(.98,.88)" fill="url(#l)" stroke="#C3D0BC" stroke-width="7"/>
+<use xlink:href="#f" transform="translate(259,450) rotate(-19) scale(1.02,.88)" fill="url(#l)" stroke="#C3D0BC" stroke-width="7"/>
+</g>
+<g id="leaf-midribs" fill="none" stroke="#C3D0BC" stroke-width="7" stroke-linecap="round">
+<path d="M254,436 Q185,404 106,357"/>
+<path d="M259,450 Q330,412 424,392"/>
+<path d="M256,474 Q180,490 94,481"/>
+</g>
+<g id="bracts-back" fill="url(#b)" stroke="#A3AE97" stroke-width="5">
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(304) scale(.73,.70)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(10) scale(.72,.70)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(91) scale(.68,.70)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(233) scale(.73,.70)"/>
+</g>
+<g id="bracts-front">
+<g fill="#B4BDA6">
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(268) scale(.93,.89)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(340) scale(1.02,.91)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(41) scale(.97,.89)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(141) scale(.98,.89)"/>
+<use xlink:href="#p" transform="translate(256,200) scale(1,.93) rotate(199) scale(1.04,.91)"/>
+</g>
+<g fill="url(#w)">
+<g transform="translate(256,200) scale(1,.93)"><use xlink:href="#i" transform="rotate(268) scale(.93,.89)"/></g>
+<g transform="translate(256,200) scale(1,.93)"><use xlink:href="#i" transform="rotate(340) scale(1.02,.91)"/></g>
+<g transform="translate(256,200) scale(1,.93)"><use xlink:href="#i" transform="rotate(41) scale(.97,.89)"/></g>
+<g transform="translate(256,200) scale(1,.93)"><use xlink:href="#i" transform="rotate(141) scale(.98,.89)"/></g>
+<g transform="translate(256,200) scale(1,.93)"><use xlink:href="#i" transform="rotate(199) scale(1.04,.91)"/></g>
+</g>
+</g>
+<g id="bract-shading">
+<g transform="translate(256,200) scale(1,.93)" fill="#D5DAC8">
+<path transform="rotate(268)" d="M50,0 Q100,-9 160,0 Q100,9 50,0Z"/>
+<path transform="rotate(340)" d="M55,0 Q110,-10 175,0 Q110,9 55,0Z"/>
+<path transform="rotate(41)" d="M55,0 Q105,-10 165,0 Q105,9 55,0Z"/>
+<path transform="rotate(141)" d="M55,0 Q105,-9 165,0 Q105,10 55,0Z"/>
+<path transform="rotate(199)" d="M55,0 Q110,-9 178,0 Q110,10 55,0Z"/>
+</g>
+<ellipse cx="259" cy="205" rx="68" ry="65" fill="#BFC6A8"/>
+</g>
+<g id="heads-outer" fill="url(#y)" stroke="#A8741F" stroke-width="4">
+<circle cx="256" cy="161" r="21"/>
+<circle cx="291" cy="181" r="21"/>
+<circle cx="291" cy="221" r="21"/>
+<circle cx="256" cy="241" r="21"/>
+<circle cx="221" cy="221" r="21"/>
+<circle cx="221" cy="181" r="21"/>
+</g>
+<g id="head-center"><circle cx="256" cy="201" r="22" fill="url(#y)" stroke="#A8741F" stroke-width="4"/></g>
+<g id="head-details" fill="#A8741F">
+<circle cx="250" cy="163" r="4"/><circle cx="262" cy="158" r="4"/><circle cx="259" cy="170" r="4"/>
+<circle cx="285" cy="183" r="4"/><circle cx="297" cy="178" r="4"/><circle cx="294" cy="190" r="4"/>
+<circle cx="285" cy="223" r="4"/><circle cx="297" cy="218" r="4"/><circle cx="294" cy="230" r="4"/>
+<circle cx="250" cy="243" r="4"/><circle cx="262" cy="238" r="4"/><circle cx="259" cy="250" r="4"/>
+<circle cx="215" cy="223" r="4"/><circle cx="227" cy="218" r="4"/><circle cx="224" cy="230" r="4"/>
+<circle cx="215" cy="183" r="4"/><circle cx="227" cy="178" r="4"/><circle cx="224" cy="190" r="4"/>
+<circle cx="250" cy="203" r="4"/><circle cx="262" cy="198" r="4"/><circle cx="259" cy="210" r="4"/>
+</g>
+</svg>

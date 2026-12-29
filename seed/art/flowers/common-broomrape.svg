@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="272" y2="0"><stop offset="0" stop-color="#E49A66"/><stop offset=".55" stop-color="#C96F45"/><stop offset="1" stop-color="#9C4C34"/></linearGradient>
+<radialGradient id="so" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#CBA87A"/><stop offset="1" stop-color="#8B6B4A"/></radialGradient>
+<linearGradient id="fl" gradientUnits="userSpaceOnUse" x1="-34" y1="-18" x2="-10" y2="8"><stop offset="0" stop-color="#F3DCC8"/><stop offset=".45" stop-color="#EBC9BC"/><stop offset="1" stop-color="#A87090"/></linearGradient>
+<linearGradient id="ff" gradientUnits="userSpaceOnUse" x1="-8" y1="0" x2="8" y2="32"><stop offset="0" stop-color="#B98AA0"/><stop offset=".55" stop-color="#EBC9BC"/><stop offset="1" stop-color="#F3DCC8"/></linearGradient>
+<linearGradient id="bu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDAE7C"/><stop offset="1" stop-color="#B8674A"/></linearGradient>
+<!-- side flower: curved tube facing left with a lobed lip, base at 0,0 -->
+<path id="f" d="M3,-3C-5,-20 -20,-24 -32,-17Q-41,-23 -44,-13Q-53,-9 -45,-2Q-52,7 -42,9Q-40,18 -32,12Q-27,9 -28,1C-18,-9 -9,-3 1,6Z"/>
+<!-- front flower: short tube drooping towards the viewer -->
+<path id="g" d="M-6,-3C-9,6 -7,11 -10,17Q-19,21 -12,27Q-12,36 -3,31Q2,38 7,31Q15,33 13,25Q20,20 10,17C7,10 10,3 5,-4Q0,-8 -6,-3Z"/>
+<path id="b" d="M4,-4Q-16,-1 -32,28Q-10,21 7,9Z"/>
+<!-- shaded underside of the lip, plus one vein -->
+<g id="v" fill="none" stroke-linecap="round"><path d="M-45,-2Q-52,7 -42,9Q-40,18 -32,12Q-27,9 -28,1" stroke="#B98AA0" stroke-width="4.5"/><path d="M-10,-9Q-22,-17 -34,-9" stroke="#A96F92" stroke-width="3.4"/></g>
+<path id="w" d="M0,5Q-2,13 -1,23" fill="none" stroke="#B07C99" stroke-width="3.2" stroke-linecap="round"/>
+</defs>
+<g id="soil"><path d="M178,492Q183,473 213,466Q232,449 260,455Q290,450 303,467Q330,473 334,492Z" fill="url(#so)"/></g>
+<g id="stem"><path d="M242,463C245,380 241,300 243,220L246,66L266,66L269,220C271,300 268,380 273,463Q258,470 242,463Z" fill="url(#st)"/></g>
+<g id="stem-scales" fill="#74382A">
+<path d="M245,444Q226,427 234,390Q252,413 255,438Z"/>
+<path d="M268,413Q288,395 280,359Q261,382 259,407Z"/>
+<path d="M244,382Q227,365 233,333Q250,352 253,376Z"/>
+<path d="M267,351Q284,336 280,309Q264,325 260,345Z"/>
+</g>
+<g id="flowers-back" fill="#C39AA6">
+<use href="#f" transform="translate(252 224) rotate(42) scale(.9)"/>
+<use href="#f" transform="translate(261 154) rotate(-42) scale(-.9 .9)"/>
+</g>
+<g id="bracts" fill="#98503A">
+<use href="#b" transform="translate(247 298)"/>
+<use href="#b" transform="translate(247 241)"/>
+<use href="#b" transform="translate(247 193)"/>
+<use href="#b" transform="translate(247 152)"/>
+<use href="#b" transform="translate(248 117) scale(.85)"/>
+<use href="#b" transform="translate(265 272) scale(-1 1)"/>
+<use href="#b" transform="translate(265 219) scale(-1 1)"/>
+<use href="#b" transform="translate(265 173) scale(-1 1)"/>
+<use href="#b" transform="translate(265 134) scale(-.95 .95)"/>
+<use href="#b" transform="translate(264 102) scale(-.8 .8)"/>
+<!-- bracts of the front flowers -->
+<path d="M248,248Q240,274 227,289Q256,281 264,254Z"/>
+<path d="M264,176Q272,202 287,215Q258,209 248,182Z"/>
+<path d="M249,120Q242,142 230,154Q255,149 263,126Z"/>
+</g>
+<g id="flowers-side" fill="url(#fl)">
+<use href="#f" transform="translate(249 296) rotate(-4) scale(1.04)"/>
+<use href="#f" transform="translate(263 270) rotate(4) scale(-1.04 1.04)"/>
+<use href="#f" transform="translate(249 239) rotate(2) scale(1.06)"/>
+<use href="#f" transform="translate(263 217) rotate(-2) scale(-1.06 1.06)"/>
+<use href="#f" transform="translate(249 191) rotate(9) scale(1.04)"/>
+<use href="#f" transform="translate(263 171) rotate(-9) scale(-1.04 1.04)"/>
+<use href="#f" transform="translate(249 150) rotate(16)"/>
+<use href="#f" transform="translate(263 132) rotate(-17) scale(-.95 .95)"/>
+<use href="#f" transform="translate(250 115) rotate(24) scale(.87)"/>
+<use href="#f" transform="translate(262 100) rotate(-28) scale(-.82 .82)"/>
+</g>
+<g id="flowers-front" fill="url(#ff)">
+<use href="#g" transform="translate(255 246) rotate(14)"/>
+<use href="#g" transform="translate(257 174) rotate(-15)"/>
+<use href="#g" transform="translate(255 118) rotate(13) scale(.9)"/>
+</g>
+<g id="flower-veins">
+<use href="#v" transform="translate(249 296) rotate(-4) scale(1.04)"/>
+<use href="#v" transform="translate(263 270) rotate(4) scale(-1.04 1.04)"/>
+<use href="#v" transform="translate(249 239) rotate(2) scale(1.06)"/>
+<use href="#v" transform="translate(263 217) rotate(-2) scale(-1.06 1.06)"/>
+<use href="#v" transform="translate(249 191) rotate(9) scale(1.04)"/>
+<use href="#v" transform="translate(263 171) rotate(-9) scale(-1.04 1.04)"/>
+<use href="#v" transform="translate(249 150) rotate(16)"/>
+<use href="#v" transform="translate(263 132) rotate(-17) scale(-.95 .95)"/>
+<use href="#w" transform="translate(255 246) rotate(14)"/>
+<use href="#w" transform="translate(257 174) rotate(-15)"/>
+<use href="#w" transform="translate(255 118) rotate(13) scale(.9)"/>
+</g>
+<g id="top-buds">
+<path d="M230,92Q229,58 237,39Q243,18 256,18Q269,18 275,39Q283,58 282,92Q270,100 256,95Q242,100 230,92Z" fill="#98503A"/>
+<g fill="url(#bu)">
+<path d="M237,94Q222,79 229,57Q247,67 249,91Z"/>
+<path d="M275,94Q290,79 283,57Q265,67 263,91Z"/>
+<path d="M256,100Q242,83 256,60Q270,83 256,100Z"/>
+<path d="M243,72Q229,57 237,36Q254,48 253,69Z"/>
+<path d="M269,72Q283,57 275,36Q258,48 259,69Z"/>
+<path d="M256,58Q243,43 250,25Q256,15 262,25Q269,43 256,58Z"/>
+</g>
+</g>
+</svg>

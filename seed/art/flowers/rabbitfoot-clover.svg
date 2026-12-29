@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1E3E7"/><stop offset="1" stop-color="#D5BBC6"/></linearGradient>
+<radialGradient id="core" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBCFD8"/><stop offset=".55" stop-color="#DBAFBF"/><stop offset="1" stop-color="#C488A0"/></radialGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="20"><stop offset="0" stop-color="#CDEB9E"/><stop offset="1" stop-color="#9CCB72"/></linearGradient>
+<path id="leaflet" d="M0 0C28-10 70-23 108-20Q138-16 138 0Q138 16 108 20C70 23 28 10 0 0Z"/>
+<path id="rib" d="M8 0Q65-3 116 0" fill="none" stroke="#6C9A58" stroke-width="6" stroke-linecap="round"/>
+<path id="fringe" stroke-width="3" stroke-linejoin="round" d="M0-108L5-94L14-106L17-90L28-102L29-84L41-94L39-74L53-81L47-60L61-62L50-44L64-41L52-26L66-20L52-8L66 1L52 12L65 21L50 32L63 42L47 50L58 62L42 67L50 80L33 80L37 95L22 88L22 104L11 92L6 107L0 93L-6 107L-11 92L-22 104L-22 88L-37 95L-33 80L-50 80L-42 67L-58 62L-47 50L-63 42L-50 32L-65 21L-52 12L-66 1L-52-8L-66-20L-52-26L-64-41L-50-44L-61-62L-47-60L-53-81L-39-74L-41-94L-29-84L-28-102L-17-90L-14-106L-5-94Z"/>
+<path id="coreshape" d="M0-91C32-91 50-62 50-20L49 28C47 68 28 90 0 90C-28 90-47 68-49 28L-50-20C-50-62-32-91 0-91Z"/>
+<g id="tufts" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="9">
+<path stroke-width="12" d="M-21-38l-5-13M17-50l3-14M0-9l-4-13M30 17l6-12M-27 29l-7-11M-1 52l-3-13M28 61l5-12M-24-1l-6-11M22-22l5-12"/>
+</g>
+<g id="shine" fill="none" stroke="#F8F0F1" stroke-linecap="round" stroke-width="7">
+<path d="M-8-72Q-11-88-18-97M15-74Q18-87 26-95M-28-60Q-40-72-50-74M30-55Q40-70 52-73M-37-32Q-48-42-60-43M38-28Q48-41 60-43M-37-2Q-48-11-61-11M37 0Q50-10 61-13M-36 28Q-46 22-60 23M36 30Q48 22 59 20M-33 54Q-42 52-53 60M32 52Q44 50 52 52M-18 72Q-23 80-31 87M16 72Q20 82 27 88M-2-42Q-3-56-10-65M10-20Q14-34 22-40M-18 2Q-22-10-30-16M6 22Q5 8-2 0M-12 68Q-12 56-18 49"/>
+</g>
+</defs>
+<g id="stem" fill="none" stroke-linecap="round">
+<path d="M250 494C262 440 253 360 256 215" stroke="#A6C286" stroke-width="15"/>
+</g>
+<g id="side-branches" fill="none" stroke="#A6C286" stroke-width="13" stroke-linecap="round">
+<path d="M255 370C200 345 130 320 122 253"/>
+<path d="M256 328C310 310 385 300 396 240"/>
+<path d="M253 431Q215 405 172 401M256 396Q300 373 340 374"/>
+</g>
+<g id="stipules" fill="#A8584F">
+<path d="M254 455C231 442 232 421 222 397C245 405 259 424 260 447Z"/>
+<path d="M255 420C278 407 278 386 290 362C266 370 251 390 250 412Z"/>
+<path d="M256 385C238 375 237 357 231 340C249 348 261 362 262 378Z"/>
+<path d="M255 342C272 333 273 317 281 301C263 307 252 321 250 336Z"/>
+</g>
+<g id="leaves-back" fill="url(#leaf)">
+<use href="#leaflet" transform="translate(172 401) rotate(228)"/>
+<use href="#leaflet" transform="translate(172 401) rotate(132) scale(.95)"/>
+<use href="#leaflet" transform="translate(340 374) rotate(-48)"/>
+<use href="#leaflet" transform="translate(340 374) rotate(48) scale(.95)"/>
+</g>
+<g id="leaves-front" fill="url(#leaf)">
+<use href="#leaflet" transform="translate(172 401) rotate(180)"/>
+<use href="#leaflet" transform="translate(340 374)"/>
+</g>
+<g id="leaf-midribs">
+<use href="#rib" transform="translate(172 401) rotate(228)"/>
+<use href="#rib" transform="translate(172 401) rotate(180)"/>
+<use href="#rib" transform="translate(172 401) rotate(132) scale(.95)"/>
+<use href="#rib" transform="translate(340 374) rotate(-48)"/>
+<use href="#rib" transform="translate(340 374)"/>
+<use href="#rib" transform="translate(340 374) rotate(48) scale(.95)"/>
+</g>
+<g id="side-heads-hairs" fill="url(#hair)" stroke="#B8919F">
+<use href="#fringe" transform="translate(113 191) rotate(-12) scale(.67)"/>
+<use href="#fringe" transform="translate(405 178) rotate(13) scale(.67)"/>
+</g>
+<g id="side-heads-core" fill="url(#core)">
+<g transform="translate(113 191) rotate(-12) scale(.67)"><use href="#coreshape"/><use href="#tufts" stroke="#B4718C"/><use href="#shine"/></g>
+<g transform="translate(405 178) rotate(13) scale(.67)"><use href="#coreshape"/><use href="#tufts" stroke="#B4718C"/><use href="#shine"/></g>
+</g>
+<g id="main-head-hairs" fill="url(#hair)" stroke="#B8919F">
+<use href="#fringe" transform="translate(256 129)"/>
+</g>
+<g id="main-head-core" fill="url(#core)">
+<use href="#coreshape" transform="translate(256 129)"/>
+</g>
+<g id="main-head-florets">
+<use href="#tufts" transform="translate(256 129)" stroke="#B4718C"/>
+</g>
+<g id="hair-highlights">
+<use href="#shine" transform="translate(256 129)"/>
+</g>
+</svg>

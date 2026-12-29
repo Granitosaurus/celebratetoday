@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF06A"/><stop offset=".55" stop-color="#FFD91F"/><stop offset="1" stop-color="#F7C512"/></linearGradient>
+<linearGradient id="keel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0B514"/><stop offset="1" stop-color="#CF9206"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E67C"/><stop offset="1" stop-color="#72BC48"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6DB34C"/><stop offset="1" stop-color="#4F9A3A"/></linearGradient>
+<linearGradient id="bud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF27E"/><stop offset="1" stop-color="#C9CF45"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8D8272"/><stop offset="1" stop-color="#5B5348"/></linearGradient>
+<path id="lf" d="M0 0C22-32 84-33 118 0C84 33 22 32 0 0Z"/>
+<!-- pea flower: broad upright back petal over a small folded keel -->
+<g id="fl">
+<path fill="url(#keel)" d="M-15 3C-17 19-6 30 3 33C12 26 18 16 15 3Z"/>
+<path fill="url(#pet)" d="M0-21C6-27 27-22 28-6C29 8 14 14 0 9C-14 14-29 8-28-6C-27-22-6-27 0-21Z"/>
+<path fill="#E9AE0C" d="M-9 7C-6-1 6-1 9 7C7 16 3 21 0 23C-3 21-7 16-9 7Z"/>
+</g>
+<path id="bd" d="M0-13C9-11 11 3 2 15C-9 9-10-8 0-13Z" fill="url(#bud)"/>
+</defs>
+
+<g id="back-leaves">
+<path d="M256 140V112" stroke="#5C9F43" stroke-width="12" fill="none"/>
+<g fill="url(#back)">
+<use href="#lf" transform="translate(256 115) rotate(-152) scale(.82)"/>
+<use href="#lf" transform="translate(256 115) rotate(-90) scale(.82)"/>
+<use href="#lf" transform="translate(256 115) rotate(-28) scale(.82)"/>
+</g>
+</g>
+
+<g id="twig">
+<path d="M32 148C100 126 170 134 256 137C340 140 420 126 482 138" fill="none" stroke="url(#wood)" stroke-width="19" stroke-linecap="round"/>
+</g>
+
+<g id="side-chain-left-stem" fill="none" stroke="#8DB255" stroke-linecap="round">
+<path d="M108 136C102 190 108 270 102 364" stroke-width="12"/>
+<path stroke-width="9" d="M106 158L80 180M106 166L130 184M105 196L79 214M106 205L130 222M106 240L86 257M106 252L124 270M105 282L98 298"/>
+</g>
+<g id="side-chain-left-flowers">
+<use href="#fl" transform="translate(81 178) rotate(12) scale(.88)"/>
+<use href="#fl" transform="translate(130 184) rotate(-14) scale(.86)"/>
+<use href="#fl" transform="translate(78 218) rotate(8) scale(.94)"/>
+<use href="#fl" transform="translate(130 225) rotate(-10) scale(.92)"/>
+<use href="#fl" transform="translate(98 250) rotate(5) scale(.88)"/>
+<use href="#fl" transform="translate(125 273) rotate(-12) scale(.72)"/>
+<use href="#fl" transform="translate(87 287) rotate(9) scale(.77)"/>
+<use href="#fl" transform="translate(108 316) rotate(-5) scale(.68)"/>
+<use href="#bd" transform="translate(92 334) rotate(22)"/>
+<use href="#bd" transform="translate(113 345) rotate(-22)"/>
+<use href="#bd" transform="translate(98 359) rotate(12) scale(.9)"/>
+<use href="#bd" transform="translate(103 376) scale(.8)"/>
+</g>
+
+<g id="side-chain-right-stem" fill="none" stroke="#8DB255" stroke-linecap="round">
+<path d="M404 136C410 190 402 270 410 370" stroke-width="12"/>
+<path stroke-width="9" d="M406 158L383 177M406 166L432 182M406 196L382 214M406 205L432 219M406 240L390 256M405 252L428 268M406 290L416 304"/>
+</g>
+<g id="side-chain-right-flowers">
+<use href="#fl" transform="translate(382 179) rotate(13) scale(.86)"/>
+<use href="#fl" transform="translate(431 176) rotate(-12) scale(.88)"/>
+<use href="#fl" transform="translate(381 221) rotate(10) scale(.92)"/>
+<use href="#fl" transform="translate(433 218) rotate(-9) scale(.94)"/>
+<use href="#fl" transform="translate(412 251) rotate(-4) scale(.9)"/>
+<use href="#fl" transform="translate(387 281) rotate(12) scale(.74)"/>
+<use href="#fl" transform="translate(428 288) rotate(-10) scale(.77)"/>
+<use href="#fl" transform="translate(403 320) rotate(6) scale(.68)"/>
+<use href="#bd" transform="translate(421 339) rotate(-22)"/>
+<use href="#bd" transform="translate(399 350) rotate(22)"/>
+<use href="#bd" transform="translate(415 364) rotate(-12) scale(.9)"/>
+<use href="#bd" transform="translate(409 382) scale(.8)"/>
+</g>
+
+<g id="center-chain-stem" fill="none" stroke="#8DB255" stroke-linecap="round">
+<path d="M256 138C262 220 250 340 258 468" stroke-width="13"/>
+<path stroke-width="9" d="M257 162L229 180M257 172L286 186M257 208L224 228M257 214L291 232M256 258L230 276M255 270L284 290M254 310L232 326M255 325L268 335M255 364L242 378M256 378L272 392"/>
+</g>
+<g id="center-chain-buds">
+<use href="#bd" transform="translate(242 418) rotate(24) scale(1.15)"/>
+<use href="#bd" transform="translate(271 428) rotate(-24) scale(1.15)"/>
+<use href="#bd" transform="translate(245 447) rotate(20)"/>
+<use href="#bd" transform="translate(267 460) rotate(-18) scale(.95)"/>
+<use href="#bd" transform="translate(258 480) scale(.9)"/>
+</g>
+<g id="center-chain-flowers">
+<use href="#fl" transform="translate(228 176) rotate(10) scale(.98)"/>
+<use href="#fl" transform="translate(286 181) rotate(-12) scale(1)"/>
+<use href="#fl" transform="translate(221 226) rotate(12) scale(1.07)"/>
+<use href="#fl" transform="translate(292 231) rotate(-10) scale(1.07)"/>
+<use href="#fl" transform="translate(254 259) rotate(3) scale(1.05)"/>
+<use href="#fl" transform="translate(226 297) rotate(10) scale(.93)"/>
+<use href="#fl" transform="translate(286 298) rotate(-12) scale(.95)"/>
+<use href="#fl" transform="translate(256 334) rotate(-3) scale(.9)"/>
+<use href="#fl" transform="translate(236 373) rotate(12) scale(.73)"/>
+<use href="#fl" transform="translate(277 374) rotate(-12) scale(.73)"/>
+<use href="#fl" transform="translate(258 399) scale(.6)"/>
+</g>
+
+<g id="front-leaves">
+<path d="M186 136Q172 120 151 115M326 137Q342 118 362 113" fill="none" stroke="#8DB255" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#leaf)">
+<use href="#lf" transform="translate(151 115) rotate(166)"/>
+<use href="#lf" transform="translate(151 115) rotate(-147)"/>
+<use href="#lf" transform="translate(151 115) rotate(-100) scale(.9)"/>
+<use href="#lf" transform="translate(362 113) rotate(14)"/>
+<use href="#lf" transform="translate(362 113) rotate(-33)"/>
+<use href="#lf" transform="translate(362 113) rotate(-80) scale(.9)"/>
+</g>
+</g>
+
+<g id="leaf-midribs" fill="none" stroke="#4F9A3A" stroke-width="6" stroke-linecap="round">
+<path transform="translate(151 115) rotate(166)" d="M5 0H94"/>
+<path transform="translate(151 115) rotate(-147)" d="M5 0H94"/>
+<path transform="translate(151 115) rotate(-100)" d="M5 0H84"/>
+<path transform="translate(362 113) rotate(14)" d="M5 0H94"/>
+<path transform="translate(362 113) rotate(-33)" d="M5 0H94"/>
+<path transform="translate(362 113) rotate(-80)" d="M5 0H84"/>
+</g>
+</svg>

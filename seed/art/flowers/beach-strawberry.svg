@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#58AA3E"/><stop offset=".5" stop-color="#337F2F"/><stop offset="1" stop-color="#225824"/></linearGradient>
+<radialGradient id="pg" gradientUnits="userSpaceOnUse" cx="-18" cy="-92" r="100"><stop offset="0" stop-color="#FFFFFC"/><stop offset=".55" stop-color="#FFFDF5"/><stop offset="1" stop-color="#DEDCCB"/></radialGradient>
+<radialGradient id="cg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F6CB45"/><stop offset=".5" stop-color="#D29A17"/><stop offset="1" stop-color="#95650A"/></radialGradient>
+<path id="lf" d="M0 0 L-42-52 Q-66-55-53-74 Q-74-82-54-96 Q-68-112-43-113 Q-48-135-26-126 Q-24-147-9-134 Q0-153 9-134 Q24-147 26-126 Q48-135 43-113 Q68-112 54-96 Q74-82 53-74 Q66-55 42-52 Z" stroke="#8CC465" stroke-width="4" stroke-linejoin="round"/>
+<g id="vn" fill="none" stroke="#ACD680" stroke-linecap="round">
+<path stroke-width="10" d="M0-8 V-124"/>
+<path stroke-width="7" d="M0-30 L-33-54 M0-52 L-45-78 M0-74 L-43-101 M0-96 L-27-118 M0-30 L33-54 M0-52 L45-78 M0-74 L43-101 M0-96 L27-118"/>
+</g>
+<path id="gl" d="M-12-24 L-39-55 Q-53-78-45-101 Q-33-120-13-125 Q-31-88-12-24Z" fill="#B5DB8C"/>
+<path id="pt" d="M0 0 C-28-18-62-52-61-83 C-61-113-35-129 0-129 C35-129 61-113 61-83 C62-52 28-18 0 0Z"/>
+</defs>
+<g id="leaf-stalks" fill="none" stroke="#A23B3A" stroke-width="18" stroke-linecap="round">
+<path d="M256 232 Q200 200 160 140"/>
+<path d="M256 232 Q312 200 352 140"/>
+<path d="M256 232 Q245 295 256 355"/>
+</g>
+<g id="leaf-left" fill="url(#lg)">
+<use href="#lf" transform="translate(160 140) rotate(-128)"/>
+<use href="#lf" transform="translate(160 140) rotate(28)"/>
+<use href="#lf" transform="translate(160 140) rotate(-50)"/>
+</g>
+<g id="leaf-right" fill="url(#lg)">
+<use href="#lf" transform="translate(352 140) rotate(128)"/>
+<use href="#lf" transform="translate(352 140) rotate(-28)"/>
+<use href="#lf" transform="translate(352 140) rotate(50)"/>
+</g>
+<g id="leaf-bottom" fill="url(#lg)">
+<use href="#lf" transform="translate(256 355) rotate(-104)"/>
+<use href="#lf" transform="translate(256 355) rotate(104)"/>
+<use href="#lf" transform="translate(256 355) rotate(180)"/>
+</g>
+<g id="leaf-veins">
+<use href="#vn" transform="translate(160 140) rotate(-128)"/>
+<use href="#vn" transform="translate(160 140) rotate(28)"/>
+<use href="#vn" transform="translate(160 140) rotate(-50)"/>
+<use href="#vn" transform="translate(352 140) rotate(128)"/>
+<use href="#vn" transform="translate(352 140) rotate(-28)"/>
+<use href="#vn" transform="translate(352 140) rotate(50)"/>
+<use href="#vn" transform="translate(256 355) rotate(-104)"/>
+<use href="#vn" transform="translate(256 355) rotate(104)"/>
+<use href="#vn" transform="translate(256 355) rotate(180)"/>
+<g fill="#A23B3A"><circle cx="160" cy="140" r="10"/><circle cx="352" cy="140" r="10"/><circle cx="256" cy="355" r="10"/></g>
+</g>
+<g id="leaf-highlights" opacity=".35">
+<use href="#gl" transform="translate(160 140) rotate(-128) scale(-1 1)"/>
+<use href="#gl" transform="translate(160 140) rotate(28)"/>
+<use href="#gl" transform="translate(160 140) rotate(-50)"/>
+<use href="#gl" transform="translate(352 140) rotate(128) scale(-1 1)"/>
+<use href="#gl" transform="translate(352 140) rotate(-28)"/>
+<use href="#gl" transform="translate(352 140) rotate(50)"/>
+<use href="#gl" transform="translate(256 355) rotate(-104)"/>
+<use href="#gl" transform="translate(256 355) rotate(104) scale(-1 1)"/>
+<use href="#gl" transform="translate(256 355) rotate(180) scale(-1 1)"/>
+</g>
+<g id="petals" fill="url(#pg)" transform="translate(20.5 18.6) scale(.92)">
+<use href="#pt" transform="translate(256 232) scale(1.07)" fill="#B7B69F"/><use href="#pt" transform="translate(256 232)"/>
+<use href="#pt" transform="translate(256 232) rotate(72) scale(1.07)" fill="#B7B69F"/><use href="#pt" transform="translate(256 232) rotate(72)"/>
+<use href="#pt" transform="translate(256 232) rotate(144) scale(1.07)" fill="#B7B69F"/><use href="#pt" transform="translate(256 232) rotate(144)"/>
+<use href="#pt" transform="translate(256 232) rotate(216) scale(1.07)" fill="#B7B69F"/><use href="#pt" transform="translate(256 232) rotate(216)"/>
+<use href="#pt" transform="translate(256 232) rotate(288) scale(1.07)" fill="#B7B69F"/><use href="#pt" transform="translate(256 232) rotate(288)"/>
+</g>
+<g id="petal-shading" transform="translate(20.5 18.6) scale(.92)">
+<g fill="#DEDCCB" transform="translate(256 232)">
+<path id="sh" d="M4-8 C30-30 52-55 55-92 C38-66 20-52 4-8Z"/>
+<use href="#sh" transform="rotate(72)"/>
+<use href="#sh" transform="rotate(144)"/>
+<use href="#sh" transform="rotate(216)"/>
+<use href="#sh" transform="rotate(288)"/>
+</g>
+<circle cx="256" cy="232" r="55" fill="#DEDCCB" opacity=".7"/>
+</g>
+<g id="stamens" transform="translate(20.5 18.6) scale(.92)">
+<path stroke="#D9A01A" stroke-width="6" stroke-linecap="round" fill="none" d="M256 232 L256 180 M256 232 L269 192 M256 232 L287 190 M256 232 L289 208 M256 232 L305 216 M256 232 L298 232 M256 232 L305 248 M256 232 L289 256 M256 232 L287 274 M256 232 L269 272 M256 232 L256 284 M256 232 L243 272 M256 232 L225 274 M256 232 L223 256 M256 232 L207 248 M256 232 L214 232 M256 232 L207 216 M256 232 L223 208 M256 232 L225 190 M256 232 L243 192"/>
+<g fill="#EFAE12">
+<circle cx="256" cy="179" r="8"/><circle cx="269" cy="191" r="7.500"/><circle cx="287" cy="189" r="8"/><circle cx="290" cy="207" r="7.500"/><circle cx="306" cy="216" r="8"/><circle cx="299" cy="232" r="7.500"/><circle cx="306" cy="248" r="8"/><circle cx="290" cy="257" r="7.500"/><circle cx="287" cy="275" r="8"/><circle cx="269" cy="273" r="7.500"/><circle cx="256" cy="285" r="8"/><circle cx="243" cy="273" r="7.500"/><circle cx="225" cy="275" r="8"/><circle cx="222" cy="257" r="7.500"/><circle cx="206" cy="248" r="8"/><circle cx="213" cy="232" r="7.500"/><circle cx="206" cy="216" r="8"/><circle cx="222" cy="207" r="7.500"/><circle cx="225" cy="189" r="8"/><circle cx="243" cy="191" r="7.500"/>
+</g>
+</g>
+<g id="central-cone" transform="translate(20.5 18.6) scale(.92)">
+<circle cx="256" cy="232" r="33" fill="#F7D978"/>
+<circle cx="256" cy="232" r="28" fill="url(#cg)"/>
+<g fill="#FBDD6E"><circle cx="247" cy="222" r="5"/><circle cx="261" cy="220" r="4"/><circle cx="252" cy="235" r="4"/></g>
+</g>
+</svg>

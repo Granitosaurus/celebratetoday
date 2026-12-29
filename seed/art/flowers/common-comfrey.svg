@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a2da76"/><stop offset="1" stop-color="#66ac46"/></linearGradient>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d0f0a4"/><stop offset="1" stop-color="#9ad470"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b4de84"/><stop offset="1" stop-color="#7fb052"/></linearGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0a8f8"/><stop offset=".55" stop-color="#d474e0"/><stop offset="1" stop-color="#b052c2"/></linearGradient>
+<linearGradient id="cx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8cc80"/><stop offset="1" stop-color="#849a50"/></linearGradient>
+<path id="bell" d="M-14,8 C-15,30 -16,40 -21,55 C-25,66 -23,76 -20,83 L-27,93 L-15,90 L-11,101 L-4,91 L0,102 L5,91 L12,101 L15,90 L27,93 L20,83 C23,76 25,66 21,55 C16,40 15,30 14,8 Z"/>
+<path id="shade" d="M14,26 C15,36 16,43 21,55 C25,66 23,76 20,83 L11,86 C15,72 16,60 11,46 C9,39 8,32 8,26 Z M-3,42 C-5,56 -6,68 -5,80 L3,80 C1,68 2,56 3,42 Z"/>
+<path id="rim" d="M-21,79 Q0,87 21,79 L27,93 L15,90 L12,101 L5,91 L0,102 L-4,91 L-11,101 L-15,90 L-27,93 Z"/>
+<path id="cal" d="M-6,-6 Q0,-10 6,-6 C15,0 18,10 18,19 L22,37 L9,24 L1,40 L-8,24 L-22,37 L-18,19 C-18,10 -15,0 -6,-6 Z"/>
+</defs>
+<g id="upper-leaves" fill="url(#up)">
+<path transform="translate(254 236) rotate(-99)" d="M0,0 C20,-24 45,-33 75,-31 C120,-27 160,-10 200,0 C160,12 120,29 75,31 C45,32 20,22 0,0Z"/>
+<path transform="translate(260 248) rotate(-76)" d="M0,0 C20,-24 45,-33 75,-31 C120,-27 160,-10 196,0 C160,12 120,29 75,31 C45,32 20,22 0,0Z"/>
+<g stroke="#6faa4c" stroke-width="10" stroke-linecap="round" fill="none"><path d="M253,225 Q238,140 225,62"/><path d="M263,235 Q284,150 303,80"/></g>
+</g>
+<g id="stem"><path fill="url(#st)" d="M253,494 C246,420 245,300 247,215 Q256,200 265,215 C265,300 266,420 274,494 Q264,499 253,494Z"/></g>
+<g id="lower-leaf-left"><path fill="url(#lf)" transform="translate(252 345) rotate(149.5) scale(1.02)" d="M0,0 C18,-30 45,-50 88,-49 C150,-46 215,-18 266,0 C215,18 150,46 88,49 C45,50 18,30 0,0Z"/></g>
+<g id="lower-leaf-right"><path fill="url(#lf)" transform="translate(261 358) rotate(28) scale(1.02)" d="M0,0 C18,-30 45,-50 88,-49 C150,-46 215,-18 266,0 C215,18 150,46 88,49 C45,50 18,30 0,0Z"/></g>
+<g id="leaf-veins" fill="none" stroke="#e8fac4" stroke-linecap="round">
+<g transform="translate(252 345) rotate(149.5)"><path stroke-width="13" d="M2,0 Q120,-6 232,0"/><path stroke-width="10" d="M45,-2 Q70,-10 90,-33 M98,-3 Q124,-10 144,-28 M150,-3 Q168,-8 184,-18 M55,0 Q85,8 102,33 M112,-2 Q137,7 156,26 M162,-2 Q180,4 194,15"/></g>
+<g transform="translate(261 358) rotate(28)"><path stroke-width="13" d="M2,0 Q120,-6 232,0"/><path stroke-width="10" d="M45,-2 Q70,-10 90,-33 M98,-3 Q124,-10 144,-28 M150,-3 Q168,-8 184,-18 M55,0 Q85,8 102,33 M112,-2 Q137,7 156,26 M162,-2 Q180,4 194,15"/></g>
+</g>
+<g id="flower-stalks" fill="none" stroke="#8fc262" stroke-linecap="round">
+<path stroke-width="15" d="M254,262 C250,160 215,90 155,88 C105,86 68,115 72,162"/>
+<path stroke-width="15" d="M258,274 C265,180 300,112 358,108 C410,104 446,135 442,180"/>
+<path stroke-width="12" d="M155,88 Q128,100 130,132 M215,112 Q188,118 189,151 M358,108 Q384,120 382,150 M298,133 Q325,138 324,169"/>
+</g>
+<g id="bells-left" fill="url(#bl)">
+<use href="#bell" transform="translate(72 162) rotate(5) scale(.93)"/><use href="#bell" transform="translate(130 132) rotate(1) scale(.93)"/><use href="#bell" transform="translate(189 151) rotate(-4) scale(.93)"/>
+</g>
+<g id="bells-right" fill="url(#bl)">
+<use href="#bell" transform="translate(324 169) rotate(4) scale(.93)"/><use href="#bell" transform="translate(382 150) rotate(-1) scale(.93)"/><use href="#bell" transform="translate(442 179) rotate(-5) scale(.93)"/>
+</g>
+<g id="bell-shading" fill="#8c3a9e">
+<use href="#shade" transform="translate(72 162) rotate(5) scale(.93)"/><use href="#shade" transform="translate(130 132) rotate(1) scale(.93)"/><use href="#shade" transform="translate(189 151) rotate(-4) scale(.93)"/><use href="#shade" transform="translate(324 169) rotate(4) scale(.93)"/><use href="#shade" transform="translate(382 150) rotate(-1) scale(.93)"/><use href="#shade" transform="translate(442 179) rotate(-5) scale(.93)"/>
+</g>
+<g id="bell-rims" fill="#e29ee8">
+<use href="#rim" transform="translate(72 162) rotate(5) scale(.93)"/><use href="#rim" transform="translate(130 132) rotate(1) scale(.93)"/><use href="#rim" transform="translate(189 151) rotate(-4) scale(.93)"/><use href="#rim" transform="translate(324 169) rotate(4) scale(.93)"/><use href="#rim" transform="translate(382 150) rotate(-1) scale(.93)"/><use href="#rim" transform="translate(442 179) rotate(-5) scale(.93)"/>
+</g>
+<g id="calyxes" fill="url(#cx)">
+<use href="#cal" transform="translate(72 162) rotate(5) scale(.93)"/><use href="#cal" transform="translate(130 132) rotate(1) scale(.93)"/><use href="#cal" transform="translate(189 151) rotate(-4) scale(.93)"/><use href="#cal" transform="translate(324 169) rotate(4) scale(.93)"/><use href="#cal" transform="translate(382 150) rotate(-1) scale(.93)"/><use href="#cal" transform="translate(442 179) rotate(-5) scale(.93)"/>
+</g>
+</svg>

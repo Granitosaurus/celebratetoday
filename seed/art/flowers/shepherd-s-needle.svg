@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="nf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C2E572"/><stop offset="1" stop-color="#9CC84C"/></linearGradient>
+<linearGradient id="nb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9CC84C"/><stop offset="1" stop-color="#83AE3C"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7FAE3A"/><stop offset="1" stop-color="#5F8A2F"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6D05E"/><stop offset="1" stop-color="#83AE44"/></linearGradient>
+<linearGradient id="lf" gradientUnits="userSpaceOnUse" x1="70" y1="340" x2="250" y2="480"><stop offset="0" stop-color="#6CB84A"/><stop offset="1" stop-color="#4C8A35"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="44"><stop offset="0" stop-color="#D9E0DA"/><stop offset=".45" stop-color="#FFFFFF"/></radialGradient>
+<path id="beak" d="M-7,-104 L7,-104 C7,-180 5,-255 0,-308 C-5,-255 -7,-180 -7,-104Z"/>
+<path id="seed" d="M0,-36 C8,-38 13,-52 13,-69 C13,-88 8,-100 7,-114 L-7,-114 C-8,-100 -13,-88 -13,-69 C-13,-52 -8,-38 0,-36Z"/>
+<path id="big" d="M0,0 C-6,-8 -17,-27 -15,-37 C-13,-47 -4,-46 0,-40 C4,-46 13,-47 15,-37 C17,-27 6,-8 0,0Z"/>
+<path id="small" d="M0,0 C-5,-4 -11,-13 -9,-19 C-7,-25 7,-25 9,-19 C11,-13 5,-4 0,0Z"/>
+</defs>
+
+<g id="leaf" fill="none" stroke="url(#lf)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<path d="M250,462 C205,455 150,430 82,380"/>
+<path d="M206,449 Q180,420 178,372 M183,412 L152,390 M181,398 L202,374"/>
+<path d="M206,449 Q170,468 122,474 M168,468 L142,491 M150,472 L120,455"/>
+<path d="M151,425 Q128,396 126,351 M129,390 L101,365 M127,378 L148,354"/>
+<path d="M151,425 Q112,440 68,438 M113,439 L87,462 M96,439 L68,418"/>
+<path d="M107,398 Q88,375 86,341 M90,370 L65,351"/>
+<path d="M107,398 Q76,402 38,391 M75,400 L50,417"/>
+<path d="M82,380 L44,352"/>
+</g>
+
+<g id="stem-main" fill="none" stroke="url(#st)" stroke-linecap="round">
+<path d="M258,486 C250,455 250,430 246,408" stroke-width="20"/>
+<path d="M246,412 C238,380 214,360 190,336" stroke-width="17"/>
+<g stroke-width="9">
+<path d="M190,338 L173,302 M190,338 L181,297 M190,338 L188,296 M190,338 L196,298 M190,338 L204,301"/>
+</g>
+</g>
+
+<g id="stem-flower-branch" fill="none" stroke="url(#st)" stroke-linecap="round">
+<path d="M247,418 C285,385 355,378 390,330" stroke-width="15"/>
+<path d="M390,330 L350,270 M390,330 L378,231 M390,330 L434,244 M390,330 L432,297 M390,330 L385,282" stroke-width="10"/>
+</g>
+
+<g id="needles-back" fill="url(#nb)">
+<g transform="translate(190 338) rotate(-14)"><use href="#beak"/></g>
+<g transform="translate(190 338) rotate(8)"><use href="#beak"/></g>
+</g>
+
+<g id="needles-front" fill="url(#nf)">
+<g transform="translate(190 338) rotate(-25)"><use href="#beak"/></g>
+<g transform="translate(190 338) rotate(-3)"><use href="#beak"/></g>
+<g transform="translate(190 338) rotate(19)"><use href="#beak"/></g>
+</g>
+
+<g id="fruit-bases">
+<g fill="#A3CC55">
+<g transform="translate(190 338) rotate(-14)"><use href="#seed"/></g>
+<g transform="translate(190 338) rotate(8)"><use href="#seed"/></g>
+</g>
+<g fill="url(#fb)">
+<g transform="translate(190 338) rotate(-25)"><use href="#seed"/></g>
+<g transform="translate(190 338) rotate(-3)"><use href="#seed"/></g>
+<g transform="translate(190 338) rotate(19)"><use href="#seed"/></g>
+</g>
+<circle cx="190" cy="337" r="12" fill="#8DB548"/>
+</g>
+
+<g id="bracts" fill="#6E9E34">
+<path d="M390,337 C371,331 351,320 342,297 C364,300 383,312 395,330Z"/>
+<path d="M388,337 C401,320 421,309 445,310 C434,329 413,340 393,341Z"/>
+</g>
+
+<g id="petals-back" fill="url(#pt)" stroke="#9FB3A0" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(378 231)">
+<use href="#big" transform="rotate(-28)"/><use href="#small" transform="rotate(44)"/><use href="#small" transform="rotate(116)"/><use href="#small" transform="rotate(188)"/><use href="#small" transform="rotate(260)"/>
+</g>
+<g transform="translate(434 244)">
+<use href="#big" transform="rotate(46)"/><use href="#small" transform="rotate(118)"/><use href="#small" transform="rotate(190)"/><use href="#small" transform="rotate(262)"/><use href="#small" transform="rotate(334)"/>
+</g>
+</g>
+
+<g id="petals-front" fill="url(#pt)" stroke="#9FB3A0" stroke-width="5" stroke-linejoin="round">
+<g transform="translate(350 270)">
+<use href="#big" transform="rotate(-100)"/><use href="#small" transform="rotate(-28)"/><use href="#small" transform="rotate(44)"/><use href="#small" transform="rotate(116)"/><use href="#small" transform="rotate(188)"/>
+</g>
+<g transform="translate(432 297)">
+<use href="#big" transform="rotate(112)"/><use href="#small" transform="rotate(184)"/><use href="#small" transform="rotate(256)"/><use href="#small" transform="rotate(328)"/><use href="#small" transform="rotate(40)"/>
+</g>
+<g transform="translate(390 278)">
+<use href="#small" transform="rotate(8)"/><use href="#small" transform="rotate(80)"/><use href="#small" transform="rotate(152)"/><use href="#small" transform="rotate(224)"/><use href="#small" transform="rotate(296)"/>
+</g>
+</g>
+
+<g id="flower-centres" fill="#B5A83E">
+<circle cx="378" cy="231" r="9"/><circle cx="434" cy="244" r="9"/><circle cx="350" cy="270" r="9"/><circle cx="432" cy="297" r="9"/><circle cx="390" cy="278" r="9"/>
+</g>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pf" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#FFF9FD"/><stop offset=".55" stop-color="#FBEAF5"/><stop offset="1" stop-color="#E6BFDA"/></linearGradient>
+<linearGradient id="pb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E9C2DE"/><stop offset="1" stop-color="#CF93C0"/></linearGradient>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C9470"/><stop offset="1" stop-color="#2D634A"/></linearGradient>
+<linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E446B6"/><stop offset="1" stop-color="#AC1C87"/></linearGradient>
+<path id="petal" d="M-14,0 C-20,-38 -40,-72 -39,-117 C-38,-163 -18,-190 6,-218 Q10,-221 13,-216 C28,-190 40,-158 38,-112 C36,-70 20,-38 16,0 Z"/>
+<path id="leaf" d="M0,0 C10,32 55,44 80,18 C104,-10 98,-58 76,-96 C54,-134 22,-154 0,-194 C-22,-154 -54,-134 -76,-96 C-98,-58 -104,-10 -80,18 C-55,44 -10,32 0,0Z"/>
+<g id="patch" fill="#A2D6A4">
+<ellipse cx="-50" cy="4" rx="18" ry="13" transform="rotate(30 -50 4)"/><ellipse cx="-57" cy="-44" rx="15" ry="24"/><ellipse cx="-34" cy="-92" rx="14" ry="22" transform="rotate(35 -34 -92)"/>
+<ellipse cx="50" cy="4" rx="18" ry="13" transform="rotate(-30 50 4)"/><ellipse cx="57" cy="-44" rx="15" ry="24"/><ellipse cx="34" cy="-92" rx="14" ry="22" transform="rotate(-35 34 -92)"/>
+<ellipse cx="0" cy="-138" rx="12" ry="17"/></g>
+<g id="vein" fill="none" stroke="#D6EFD0" stroke-linecap="round">
+<path d="M0,0 Q-3,-80 0,-170" stroke-width="13"/>
+<path d="M0,-4 Q-35,-18 -78,-30 M0,-55 Q-30,-70 -60,-94 M0,-105 Q-12,-116 -26,-134 M0,-4 Q35,-18 78,-30 M0,-55 Q30,-70 60,-94 M0,-105 Q12,-116 26,-134" stroke-width="9"/></g>
+</defs>
+<g id="leaf-back">
+<g transform="translate(378,386) rotate(52) scale(.72)"><use href="#leaf" fill="#56A077" stroke="#56A077" stroke-width="17" stroke-linecap="round" stroke-dasharray="0 27"/><use href="#leaf" fill="#56A077"/></g>
+</g>
+<g id="leaf-left">
+<path d="M302,434 Q275,412 244,399" fill="none" stroke="#6B2F3A" stroke-width="14" stroke-linecap="round"/>
+<g transform="translate(232,396) rotate(-88) scale(.91,.95)"><use href="#leaf" fill="#34704F" stroke="#34704F" stroke-width="15" stroke-linecap="round" stroke-dasharray="0 25"/><use href="#leaf" fill="url(#lg)"/></g>
+</g>
+<g id="leaf-right">
+<path d="M302,434 Q318,446 346,440" fill="none" stroke="#6B2F3A" stroke-width="14" stroke-linecap="round"/>
+<g transform="translate(354,440) rotate(95) scale(.7,.7)"><use href="#leaf" fill="#2D634A" stroke="#2D634A" stroke-width="18" stroke-linecap="round" stroke-dasharray="0 29"/><use href="#leaf" fill="url(#lg)"/></g>
+</g>
+<g id="leaf-patches">
+<use href="#patch" transform="translate(378,386) rotate(52) scale(.72)"/>
+<use href="#patch" transform="translate(232,396) rotate(-88) scale(.91,.95)"/>
+<use href="#patch" transform="translate(354,440) rotate(95) scale(.7,.7)"/>
+</g>
+<g id="leaf-veins">
+<use href="#vein" transform="translate(378,386) rotate(52) scale(.72)"/>
+<use href="#vein" transform="translate(232,396) rotate(-88) scale(.91,.95)"/>
+<use href="#vein" transform="translate(354,440) rotate(95) scale(.7,.7)"/>
+</g>
+<g id="stem">
+<path d="M302,436 C340,395 364,310 354,240 C346,190 310,180 283,200" fill="none" stroke="#7E3544" stroke-width="15" stroke-linecap="round"/>
+</g>
+<g id="petals-back" transform="translate(0,-10)" fill="url(#pb)" stroke="#B87AAA" stroke-width="5">
+<use href="#petal" transform="translate(218,262) rotate(-46) scale(1,1.02)"/>
+<use href="#petal" transform="translate(228,262) rotate(7) scale(1,1.01)"/>
+</g>
+<g id="petals-front" transform="translate(0,-10)" fill="url(#pf)" stroke="#C07FB0" stroke-width="5">
+<use href="#petal" transform="translate(212,268) rotate(-73) scale(.98,.96)"/>
+<use href="#petal" transform="translate(222,266) rotate(-19)"/>
+<use href="#petal" transform="translate(236,268) rotate(35) scale(.98,.95)"/>
+</g>
+<g id="petal-shading" transform="translate(0,-10)" fill="none" stroke="#DCA9CF" stroke-width="9" stroke-linecap="round">
+<path transform="translate(212,268) rotate(-73)" d="M0,-52 Q-10,-105 5,-170"/>
+<path transform="translate(222,266) rotate(-19)" d="M0,-55 Q-9,-110 6,-180"/>
+<path transform="translate(236,268) rotate(35)" d="M0,-52 Q11,-105 5,-170"/>
+</g>
+<g id="petal-flecks" transform="translate(0,-10)" fill="#B5208A">
+<ellipse cx="160" cy="195" rx="7" ry="12" transform="rotate(-25 160 195)"/>
+<ellipse cx="302" cy="185" rx="7" ry="11" transform="rotate(35 302 185)"/>
+</g>
+<g id="flower-mouth" transform="translate(0,-10)">
+<path d="M190,242 Q205,256 224,246 Q244,238 263,249 C269,266 265,283 249,292 Q227,302 206,293 C190,283 186,262 190,242Z" fill="url(#mg)"/>
+<ellipse cx="227" cy="290" rx="21" ry="7" fill="#6E1058"/>
+</g>
+<g id="sepals" transform="translate(0,-10)">
+<path d="M289,208 C272,221 255,232 235,244" fill="none" stroke="#7E3544" stroke-width="15" stroke-linecap="round"/>
+<path d="M243,233 C225,230 208,239 199,260 Q214,257 218,253 Q220,265 229,273 Q233,261 238,255 Q245,262 259,265 C260,250 254,238 243,233Z" fill="#7E3544"/>
+</g>
+</svg>

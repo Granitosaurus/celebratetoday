@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A3C95C"/><stop offset="1" stop-color="#6F9A3E"/></linearGradient>
+<radialGradient id="wb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="150"><stop offset=".6" stop-color="#E3DDBB"/><stop offset="1" stop-color="#B9B68C"/></radialGradient>
+<radialGradient id="wf" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="150"><stop offset=".74" stop-color="#FFFDF2"/><stop offset="1" stop-color="#D5CFA8"/></radialGradient>
+<radialGradient id="ye" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="104"><stop offset=".45" stop-color="#F7BE10"/><stop offset=".68" stop-color="#FFD91A"/><stop offset="1" stop-color="#FFE342"/></radialGradient>
+<radialGradient id="di" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB82A"/><stop offset=".55" stop-color="#EC9812"/><stop offset="1" stop-color="#BC6C08"/></radialGradient>
+<path id="r" d="M-10-35C-16-65-23-95-23-125C-23-141-18-149-12-148Q-8-147-6-139Q-3-149 1-149Q5-149 7-139Q9-148 13-147C20-146 23-138 23-125C23-95 16-65 10-35Z"/>
+<path id="y" d="M-10-35C-15-58-21-78-22-97Q0-108 22-97C21-78 15-58 10-35Z"/>
+<path id="c" d="M0-106Q-2-120 0-132" fill="none" stroke="#D9D2A8" stroke-width="5" stroke-linecap="round"/>
+<path id="leaf" d="M0-8L38-9C44-30 55-50 76-66L75-49L93-52C80-40 69-26 68-10L84-10C91-30 104-50 126-64L124-47L142-48C128-37 115-23 113-9L128-9C137-26 152-42 175-50L170-35L188-33C173-25 162-17 158-7C172-11 190-17 214-18L202-6L224 0L202 6L214 18C190 17 172 11 158 7C162 17 173 25 188 33L170 35L175 50C152 42 137 26 128 9L113 9C115 23 128 37 142 48L124 47L126 64C104 50 91 30 84 10L68 10C69 26 80 40 93 52L75 49L76 66C55 50 44 30 38 9L0 8Z"/>
+</defs>
+<g id="stem"><path d="M256 180C242 280 244 390 259 480" fill="none" stroke="url(#st)" stroke-width="24" stroke-linecap="round"/></g>
+<g id="leaf-left"><use href="#leaf" fill="#4C8A3A" transform="translate(253 462) rotate(-153) scale(1.1)"/><path d="M253 462Q170 420 80 373" fill="none" stroke="#8DBB4C" stroke-width="7" stroke-linecap="round"/></g>
+<g id="leaf-right"><use href="#leaf" fill="#5B9F40" transform="translate(253 434) rotate(-27) scale(1.1)"/><path d="M253 434Q340 385 430 344" fill="none" stroke="#9AC557" stroke-width="7" stroke-linecap="round"/></g>
+<g id="rays-back" transform="translate(256 170)" fill="url(#wb)">
+<use href="#r" transform="rotate(11.25)"/><use href="#r" transform="rotate(56.25)"/><use href="#r" transform="rotate(101.25)"/><use href="#r" transform="rotate(146.25)"/><use href="#r" transform="rotate(191.25)"/><use href="#r" transform="rotate(236.25)"/><use href="#r" transform="rotate(281.25)"/><use href="#r" transform="rotate(326.25)"/>
+</g>
+<g id="rays-front" transform="translate(256 170)" fill="url(#wf)">
+<use href="#r" transform="rotate(-11.25)"/><use href="#r" transform="rotate(33.75)"/><use href="#r" transform="rotate(78.75)"/><use href="#r" transform="rotate(123.75)"/><use href="#r" transform="rotate(168.75)"/><use href="#r" transform="rotate(213.75)"/><use href="#r" transform="rotate(258.75)"/><use href="#r" transform="rotate(303.75)"/>
+</g>
+<g id="ray-yellow-bases" transform="translate(256 170)" fill="url(#ye)">
+<use href="#y" transform="rotate(11.25)"/><use href="#y" transform="rotate(56.25)"/><use href="#y" transform="rotate(101.25)"/><use href="#y" transform="rotate(146.25)"/><use href="#y" transform="rotate(191.25)"/><use href="#y" transform="rotate(236.25)"/><use href="#y" transform="rotate(281.25)"/><use href="#y" transform="rotate(326.25)"/>
+<use href="#y" transform="rotate(-11.25)"/><use href="#y" transform="rotate(33.75)"/><use href="#y" transform="rotate(78.75)"/><use href="#y" transform="rotate(123.75)"/><use href="#y" transform="rotate(168.75)"/><use href="#y" transform="rotate(213.75)"/><use href="#y" transform="rotate(258.75)"/><use href="#y" transform="rotate(303.75)"/>
+</g>
+<g id="ray-creases" transform="translate(256 170)">
+<use href="#c" transform="rotate(-11.25)"/><use href="#c" transform="rotate(33.75)"/><use href="#c" transform="rotate(78.75)"/><use href="#c" transform="rotate(123.75)"/><use href="#c" transform="rotate(168.75)"/><use href="#c" transform="rotate(213.75)"/><use href="#c" transform="rotate(258.75)"/><use href="#c" transform="rotate(303.75)"/>
+</g>
+<g id="disc"><circle cx="256" cy="170" r="47" fill="url(#di)"/></g>
+<g id="disc-florets" transform="translate(256 170)" fill="#B96D08">
+<circle cx="0" cy="0" r="5"/>
+<circle cx="14" cy="0" r="5"/><circle cx="7" cy="12" r="5"/><circle cx="-7" cy="12" r="5"/><circle cx="-14" cy="0" r="5"/><circle cx="-7" cy="-12" r="5"/><circle cx="7" cy="-12" r="5"/>
+<circle cx="28" cy="7" r="5"/><circle cx="21" cy="21" r="5"/><circle cx="7" cy="28" r="5"/><circle cx="-7" cy="28" r="5"/><circle cx="-21" cy="21" r="5"/><circle cx="-28" cy="7" r="5"/><circle cx="-28" cy="-7" r="5"/><circle cx="-21" cy="-21" r="5"/><circle cx="-7" cy="-28" r="5"/><circle cx="7" cy="-28" r="5"/><circle cx="21" cy="-21" r="5"/><circle cx="28" cy="-7" r="5"/>
+<g fill="#FFC943"><circle cx="-12" cy="-22" r="4"/><circle cx="-24" cy="-10" r="4"/><circle cx="-3" cy="-17" r="4"/><circle cx="-16" cy="-9" r="4"/></g>
+</g>
+</svg>

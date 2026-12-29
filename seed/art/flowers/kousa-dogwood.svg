@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="-70" y1="-200" x2="70" y2="-120">
+<stop offset="0" stop-color="#7CCB5C"/><stop offset=".5" stop-color="#5BAE48"/><stop offset="1" stop-color="#3F8A3A"/></linearGradient>
+<linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="0" y2="-234">
+<stop offset="0" stop-color="#C3CD98"/><stop offset=".35" stop-color="#F3F3DC"/><stop offset=".65" stop-color="#FFFDF2"/><stop offset="1" stop-color="#E4E7C8"/></linearGradient>
+<radialGradient id="cg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#EAF58C"/><stop offset=".6" stop-color="#BFD152"/><stop offset="1" stop-color="#9DAF45"/></radialGradient>
+<path id="leaf" d="M0,-30C52,-48 82,-100 80,-162C78,-226 30,-256 0,-308C-30,-256 -78,-226 -80,-162C-82,-100 -52,-48 0,-30Z"/>
+<path id="br" d="M-14,-12C-34,-44 -77,-70 -77,-119C-77,-172 -24,-186 0,-234C24,-186 77,-172 77,-119C77,-70 34,-44 14,-12Z"/>
+<g id="lv" fill="none" stroke="#D4F0AC" stroke-linecap="round">
+<path d="M0,-50L0,-280" stroke-width="15"/>
+<path stroke-width="13" d="M0,-102Q42,-118 62,-154M0,-148Q40,-166 58,-204M0,-198Q24,-214 35,-240M0,-102Q-42,-118 -62,-154M0,-148Q-40,-166 -58,-204M0,-198Q-24,-214 -35,-240"/>
+</g>
+<g id="vn" fill="none" stroke="#C9D1A2" stroke-linecap="round">
+<path d="M0,-42Q-4,-120 0,-196" stroke-width="9"/>
+<path d="M-12,-46C-44,-84 -48,-132 -22,-174M12,-46C44,-84 48,-132 22,-174" stroke-width="8"/>
+</g>
+</defs>
+<g id="leaves-back" fill="url(#lg)" transform="translate(256 256)">
+<use href="#leaf" transform="rotate(50)"/><use href="#leaf" transform="rotate(140)"/><use href="#leaf" transform="rotate(230)"/><use href="#leaf" transform="rotate(320)"/>
+</g>
+<g id="leaf-veins" transform="translate(256 256)">
+<use href="#lv" transform="rotate(50)"/><use href="#lv" transform="rotate(140)"/><use href="#lv" transform="rotate(230)"/><use href="#lv" transform="rotate(320)"/>
+</g>
+<g id="bract-shadow" transform="translate(256 256)">
+<g fill="#174A22" opacity=".45" transform="translate(8 10)"><use href="#br" transform="rotate(12)"/><use href="#br" transform="rotate(102)"/><use href="#br" transform="rotate(192)"/><use href="#br" transform="rotate(282)"/></g>
+<g fill="#A6B27C" stroke="#A6B27C" stroke-width="10" stroke-miterlimit="8"><use href="#br" transform="rotate(12)"/><use href="#br" transform="rotate(102)"/><use href="#br" transform="rotate(192)"/><use href="#br" transform="rotate(282)"/></g>
+</g>
+<g id="bracts" fill="url(#bg)" transform="translate(256 256)">
+<use href="#br" transform="rotate(12)"/><use href="#br" transform="rotate(102)"/><use href="#br" transform="rotate(192)"/><use href="#br" transform="rotate(282)"/>
+</g>
+<g id="bract-veins" transform="translate(256 256)">
+<use href="#vn" transform="rotate(12)"/><use href="#vn" transform="rotate(102)"/><use href="#vn" transform="rotate(192)"/><use href="#vn" transform="rotate(282)"/>
+</g>
+<g id="centre-button" transform="translate(256 256) scale(.78) translate(-256 -256)">
+<circle cx="259" cy="261" r="43" fill="#5F7A2B" opacity=".5"/>
+<g fill="url(#cg)"><circle cx="256" cy="256" r="35"/>
+<circle cx="256" cy="223" r="12"/><circle cx="279" cy="233" r="12"/><circle cx="289" cy="256" r="12"/><circle cx="279" cy="279" r="12"/><circle cx="256" cy="289" r="12"/><circle cx="233" cy="279" r="12"/><circle cx="223" cy="256" r="12"/><circle cx="233" cy="233" r="12"/></g>
+</g>
+<g id="centre-dots" fill="#4F6A20">
+<circle cx="256" cy="256" r="6.5"/>
+<circle cx="256" cy="238" r="6"/><circle cx="273" cy="250" r="6"/><circle cx="267" cy="271" r="6"/><circle cx="245" cy="271" r="6"/><circle cx="239" cy="250" r="6"/>
+</g>
+</svg>

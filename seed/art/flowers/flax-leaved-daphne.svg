@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E070"/><stop offset="1" stop-color="#83C04C"/></linearGradient>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CA84C"/><stop offset="1" stop-color="#528E3C"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="240" y1="0" x2="280" y2="0"><stop offset="0" stop-color="#C4705A"/><stop offset="1" stop-color="#964A3E"/></linearGradient>
+<radialGradient id="rd" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FF9068"/><stop offset="0.55" stop-color="#FF4028"/><stop offset="1" stop-color="#D82618"/></radialGradient>
+<radialGradient id="or" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFDC60"/><stop offset="0.6" stop-color="#FFA62A"/><stop offset="1" stop-color="#F07A18"/></radialGradient>
+<radialGradient id="fl" gradientUnits="userSpaceOnUse" cx="-8" cy="-10" r="46"><stop offset="0" stop-color="#FFFEF6"/><stop offset="0.6" stop-color="#F6F1D8"/><stop offset="1" stop-color="#DDD6AC"/></radialGradient>
+<path id="leaf" d="M0,-4 C35,-10 70,-15 105,-13 C130,-11 150,-5 168,0 C150,5 130,11 105,13 C70,15 35,10 0,4Z"/>
+<path id="rib" d="M8,0 Q75,-3 135,0 Q75,4 8,0Z"/>
+<path id="lobe" d="M0,0 C-13,-5 -19,-18 0,-38 C19,-18 13,-5 0,0Z"/>
+<g id="flower" fill="url(#fl)"><use href="#lobe"/><use href="#lobe" transform="rotate(90)"/><use href="#lobe" transform="rotate(180)"/><use href="#lobe" transform="rotate(270)"/></g>
+</defs>
+<g id="leaves-back" fill="url(#lb)">
+<use href="#leaf" transform="translate(262,150) rotate(-150) scale(.82,1.5)"/>
+<use href="#leaf" transform="translate(262,150) rotate(-30) scale(.82,1.5)"/>
+<use href="#leaf" transform="translate(262,140) rotate(-118) scale(.82,1.4)"/>
+<use href="#leaf" transform="translate(262,140) rotate(-63) scale(.82,1.4)"/>
+<use href="#leaf" transform="translate(260,190) rotate(-160) scale(.92)"/>
+<use href="#leaf" transform="translate(264,188) rotate(-22) scale(.94)"/>
+<use href="#leaf" transform="translate(260,170) rotate(-130) scale(.95)"/>
+<use href="#leaf" transform="translate(264,170) rotate(-52) scale(.95)"/>
+<use href="#leaf" transform="translate(262,160) rotate(-96) scale(.88)"/>
+<use href="#leaf" transform="translate(262,268) rotate(-154) scale(.95)"/>
+<use href="#leaf" transform="translate(264,320) rotate(-20) scale(.95)"/>
+<use href="#leaf" transform="translate(262,378) rotate(-156) scale(.9)"/>
+<use href="#leaf" transform="translate(256,436) rotate(-18) scale(.9)"/>
+</g>
+<g id="stem"><path fill="url(#st)" d="M229,492 C254,420 254,300 254,170 L270,170 C274,300 280,420 251,498 C244,506 227,501 229,492Z"/></g>
+<g id="leaves-front" fill="url(#lf)">
+<use href="#leaf" transform="translate(242,466) rotate(-157)"/>
+<use href="#leaf" transform="translate(252,452) rotate(-32)"/>
+<use href="#leaf" transform="translate(254,412) rotate(-145)"/>
+<use href="#leaf" transform="translate(264,392) rotate(-36)"/>
+<use href="#leaf" transform="translate(260,350) rotate(-142)"/>
+<use href="#leaf" transform="translate(268,330) rotate(-42)"/>
+<use href="#leaf" transform="translate(262,292) rotate(-138)"/>
+<use href="#leaf" transform="translate(266,270) rotate(-37)"/>
+<use href="#leaf" transform="translate(260,236) rotate(-141) scale(.97)"/>
+<use href="#leaf" transform="translate(264,220) rotate(-46) scale(.97)"/>
+<use href="#leaf" transform="translate(260,204) rotate(-175) scale(.75)"/>
+<use href="#leaf" transform="translate(264,194) rotate(-6) scale(.75)"/>
+</g>
+<g id="leaf-midribs" fill="#E4F4B8">
+<use href="#rib" transform="translate(242,466) rotate(-157)"/>
+<use href="#rib" transform="translate(252,452) rotate(-32)"/>
+<use href="#rib" transform="translate(254,412) rotate(-145)"/>
+<use href="#rib" transform="translate(264,392) rotate(-36)"/>
+<use href="#rib" transform="translate(260,350) rotate(-142)"/>
+<use href="#rib" transform="translate(268,330) rotate(-42)"/>
+<use href="#rib" transform="translate(262,292) rotate(-138)"/>
+<use href="#rib" transform="translate(266,270) rotate(-37)"/>
+<use href="#rib" transform="translate(260,236) rotate(-141) scale(.97)"/>
+<use href="#rib" transform="translate(264,220) rotate(-46) scale(.97)"/>
+</g>
+<g id="cluster-stalks" fill="none" stroke="#6F8F3C" stroke-width="12" stroke-linecap="round">
+<path d="M262,190 C262,150 262,100 262,62"/>
+<path d="M262,180 C240,150 215,120 196,92"/>
+<path d="M262,180 C285,150 310,120 330,90"/>
+<path d="M262,185 Q235,160 212,150 M262,185 Q290,160 314,150 M262,130 Q235,80 225,48 M262,130 Q290,80 305,50"/>
+</g>
+<g id="berries-back">
+<circle cx="262" cy="106" r="24" fill="url(#rd)"/>
+</g>
+<g id="flowers-back">
+<use href="#flower" transform="translate(217,49) rotate(18) scale(.88)"/>
+<use href="#flower" transform="translate(311,47) rotate(-22) scale(.88)"/>
+<circle cx="217" cy="49" r="8" fill="#D9C56A"/><circle cx="311" cy="47" r="8" fill="#D9C56A"/>
+</g>
+<g id="berries-front">
+<circle cx="214" cy="146" r="26" fill="url(#rd)"/>
+<circle cx="312" cy="146" r="26" fill="url(#rd)"/>
+<circle cx="263" cy="180" r="25" fill="url(#or)"/>
+</g>
+<g id="berry-highlights" fill="#FFD9C4">
+<ellipse cx="205" cy="137" rx="11" ry="8" transform="rotate(-35 205 137)"/>
+<ellipse cx="303" cy="137" rx="11" ry="8" transform="rotate(-35 303 137)"/>
+<ellipse cx="254" cy="172" rx="10" ry="7" transform="rotate(-35 254 172)" fill="#FFF0B8"/>
+<ellipse cx="253" cy="97" rx="7" ry="5" transform="rotate(-35 253 97)"/>
+</g>
+<g id="flowers-front">
+<g stroke="#C9C58A" stroke-width="17" stroke-linecap="round">
+<path d="M186,89 L201,106"/><path d="M339,84 L324,104"/><path d="M262,57 L262,82"/><path d="M264,135 L263,153"/>
+</g>
+<use href="#flower" transform="translate(262,54) rotate(4)"/>
+<use href="#flower" transform="translate(184,86) rotate(-20)"/>
+<use href="#flower" transform="translate(342,82) rotate(24)"/>
+<use href="#flower" transform="translate(264,133) rotate(40) scale(.95)"/>
+</g>
+<g id="flower-centres" fill="#D9BC50">
+<circle cx="262" cy="54" r="9"/><circle cx="184" cy="86" r="9"/><circle cx="342" cy="82" r="9"/><circle cx="264" cy="133" r="9"/>
+</g>
+</svg>

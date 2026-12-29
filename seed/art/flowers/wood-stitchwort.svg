@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C4EE72"/><stop offset="1" stop-color="#8CCB45"/></linearGradient>
+<radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C3D66B"/><stop offset="1" stop-color="#8DAE38"/></radialGradient>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E6EAF5"/></linearGradient>
+<path id="lobe" d="M-6 -18 C-9 -60 -23 -103 -23 -143 C-23 -169 -13 -183 0 -183 C13 -183 23 -169 23 -143 C23 -103 9 -60 6 -18 Z"/>
+<g id="shade"><path d="M2 -34 C8 -70 21 -108 20 -145 C20 -163 14 -176 5 -179 C10 -150 8 -90 2 -34 Z" fill="#D9DEEA"/><path d="M0 -50 L0 -112" stroke="#CDD4E6" stroke-width="5" stroke-linecap="round"/></g>
+<path id="sepal" d="M-13 -20 C-16 -48 -8 -70 0 -88 C8 -70 16 -48 13 -20 Z"/>
+<g id="stamen"><path d="M0 -30 Q5 -44 0 -58" fill="none" stroke="#C3D66B" stroke-width="6" stroke-linecap="round"/><ellipse cx="0" cy="-62" rx="8" ry="9" fill="#F1E67A"/></g>
+<path id="style1" d="M1 -10 C0 -19 3 -26 12 -30" fill="none" stroke="#F8F7D4" stroke-width="10" stroke-linecap="round"/>
+<path id="leaf" d="M232 428 C246 402 236 368 194 365 C140 362 90 396 26 418 C78 446 126 494 188 489 C236 485 252 450 232 428 Z"/>
+<path id="veins" d="M228 428 C180 433 110 428 58 420 M180 430 C166 412 148 402 126 399 M166 431 C154 448 138 458 116 459" fill="none" stroke="#5C9A35" stroke-width="9" stroke-linecap="round"/>
+</defs>
+<g id="stem"><path d="M256 201 C264 290 244 390 254 488" fill="none" stroke="#8FBC52" stroke-width="22" stroke-linecap="round"/><path d="M230 428 L252 424 L278 428" fill="none" stroke="#8FBC52" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="leaf-left"><use xlink:href="#leaf" fill="url(#lg)"/></g>
+<g id="leaf-right"><use xlink:href="#leaf" transform="matrix(-1 0 0 1 508 0)" fill="url(#lg)"/></g>
+<g id="leaf-veins"><use xlink:href="#veins"/><use xlink:href="#veins" transform="matrix(-1 0 0 1 508 0)"/></g>
+<g id="sepals" transform="translate(256 201)" fill="#9CC75C">
+<use xlink:href="#sepal" transform="rotate(36)"/><use xlink:href="#sepal" transform="rotate(108)"/><use xlink:href="#sepal" transform="rotate(180)"/><use xlink:href="#sepal" transform="rotate(252)"/><use xlink:href="#sepal" transform="rotate(324)"/>
+</g>
+<g id="petals" transform="translate(256 201)" fill="url(#pg)" stroke="#A9B4D0" stroke-width="5">
+<use xlink:href="#lobe" transform="rotate(-12.5)"/><use xlink:href="#lobe" transform="rotate(12.5)"/>
+<use xlink:href="#lobe" transform="rotate(59.5)"/><use xlink:href="#lobe" transform="rotate(84.5)"/>
+<use xlink:href="#lobe" transform="rotate(131.5)"/><use xlink:href="#lobe" transform="rotate(156.5)"/>
+<use xlink:href="#lobe" transform="rotate(203.5)"/><use xlink:href="#lobe" transform="rotate(228.5)"/>
+<use xlink:href="#lobe" transform="rotate(275.5)"/><use xlink:href="#lobe" transform="rotate(300.5)"/>
+</g>
+<g id="petal-shading" transform="translate(256 201)">
+<use xlink:href="#shade" transform="rotate(-12.5)"/><use xlink:href="#shade" transform="rotate(12.5)"/>
+<use xlink:href="#shade" transform="rotate(59.5)"/><use xlink:href="#shade" transform="rotate(84.5)"/>
+<use xlink:href="#shade" transform="rotate(131.5)"/><use xlink:href="#shade" transform="rotate(156.5)"/>
+<use xlink:href="#shade" transform="rotate(203.5)"/><use xlink:href="#shade" transform="rotate(228.5)"/>
+<use xlink:href="#shade" transform="rotate(275.5)"/><use xlink:href="#shade" transform="rotate(300.5)"/>
+</g>
+<g id="centre"><circle cx="256" cy="201" r="36" fill="url(#cg)"/></g>
+<g id="stamens" transform="translate(256 201)">
+<use xlink:href="#stamen" transform="rotate(18)"/><use xlink:href="#stamen" transform="rotate(54)"/><use xlink:href="#stamen" transform="rotate(90)"/><use xlink:href="#stamen" transform="rotate(126)"/><use xlink:href="#stamen" transform="rotate(162)"/><use xlink:href="#stamen" transform="rotate(198)"/><use xlink:href="#stamen" transform="rotate(234)"/><use xlink:href="#stamen" transform="rotate(270)"/><use xlink:href="#stamen" transform="rotate(306)"/><use xlink:href="#stamen" transform="rotate(342)"/>
+</g>
+<g id="styles" transform="translate(256 201)">
+<use xlink:href="#style1" transform="rotate(-25)"/><use xlink:href="#style1" transform="rotate(95)"/><use xlink:href="#style1" transform="rotate(215)"/>
+</g>
+</svg>

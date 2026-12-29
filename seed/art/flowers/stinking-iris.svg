@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#55A652"/><stop offset="1" stop-color="#2F6B35"/></linearGradient>
+<linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B5DE72"/><stop offset="1" stop-color="#85B84F"/></linearGradient>
+<linearGradient id="fall" gradientUnits="userSpaceOnUse" x1="224" y1="195" x2="45" y2="255"><stop offset="0" stop-color="#D5AE74"/><stop offset=".28" stop-color="#F0D49C"/><stop offset=".5" stop-color="#E4D8FC"/><stop offset="1" stop-color="#C5B2F0"/></linearGradient>
+<linearGradient id="front" gradientUnits="userSpaceOnUse" x1="230" y1="205" x2="230" y2="290"><stop offset="0" stop-color="#D5AE74"/><stop offset=".35" stop-color="#F0D49C"/><stop offset=".65" stop-color="#E4D8FC"/><stop offset="1" stop-color="#C5B2F0"/></linearGradient>
+<linearGradient id="std" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2D6FA"/><stop offset="1" stop-color="#AC96E0"/></linearGradient>
+<linearGradient id="arm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCEABB"/><stop offset="1" stop-color="#DDB470"/></linearGradient>
+<linearGradient id="valve" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF4C2"/><stop offset="1" stop-color="#E3D08C"/></linearGradient>
+<radialGradient id="seed" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FF8A5C"/><stop offset=".5" stop-color="#F23D20"/><stop offset="1" stop-color="#C32412"/></radialGradient>
+</defs>
+<g id="leaves-back" fill="url(#leaf)">
+<path d="M212 494C180 420 112 350 28 312C114 318 202 386 240 488Z"/>
+<path d="M212 492C208 420 184 340 118 256C190 300 242 398 248 492Z"/>
+<path d="M220 492C236 418 260 346 322 280C298 360 272 420 258 492Z"/>
+</g>
+<g id="stem"><path d="M222 494C224 420 222 340 221 262H241C242 340 244 420 243 494Q232 498 222 494Z" fill="url(#stm)"/></g>
+<g id="capsule-stalk"><path d="M236 400C272 444 322 458 378 442L386 462C320 486 263 470 233 434Z" fill="#85B84F"/></g>
+<g id="capsule-valves">
+<g transform="translate(384 450)">
+<g fill="url(#valve)" stroke="#A39440" stroke-width="5" stroke-linejoin="round">
+<path transform="rotate(-62)" d="M0 4C-33-12-33-74 0-124C33-74 33-12 0 4Z"/>
+<path transform="rotate(62)" d="M0 4C-33-12-33-74 0-124C33-74 33-12 0 4Z"/>
+<path d="M0 4C-33-12-33-74 0-124C33-74 33-12 0 4Z"/>
+</g>
+<circle r="14" fill="#A8A84A"/>
+</g>
+</g>
+<g id="capsule-seeds" fill="url(#seed)">
+<g transform="translate(384 450)">
+<g transform="rotate(-62)"><circle cy="-31" r="11"/><circle cy="-54" r="11.5"/><circle cy="-77" r="11"/><circle cy="-98" r="9.5"/></g>
+<g transform="rotate(62)"><circle cy="-31" r="11"/><circle cy="-54" r="11.5"/><circle cy="-77" r="11"/><circle cy="-98" r="9.5"/></g>
+<g><circle cy="-31" r="11"/><circle cy="-54" r="11.5"/><circle cy="-77" r="11"/><circle cy="-98" r="9.5"/></g>
+</g>
+</g>
+<g id="standards" fill="url(#std)">
+<path transform="translate(212 190) rotate(-39)" d="M-7 0C-9-50-23-90-20-120C-17-142-7-153 0-155C7-153 17-142 20-120C23-90 9-50 7 0Z"/>
+<path transform="translate(248 190) rotate(39)" d="M-7 0C-9-50-23-90-20-120C-17-142-7-153 0-155C7-153 17-142 20-120C23-90 9-50 7 0Z"/>
+<path transform="translate(230 182)" d="M-7 0C-9-50-23-90-20-122C-17-144-7-155 0-157C7-155 17-144 20-122C23-90 9-50 7 0Z"/>
+</g>
+<g id="falls">
+<path d="M228 190C185 170 154 156 114 164C66 176 32 224 34 270C35 290 52 290 68 278C94 264 106 244 134 229C163 214 192 214 228 220Z" fill="url(#fall)"/>
+<path transform="matrix(-1 0 0 1 460 0)" d="M228 190C185 170 154 156 114 164C66 176 32 224 34 270C35 290 52 290 68 278C94 264 106 244 134 229C163 214 192 214 228 220Z" fill="url(#fall)"/>
+<path d="M217 204C216 225 194 246 196 269C200 298 260 298 264 269C266 246 244 225 243 204Z" fill="url(#front)"/>
+</g>
+<g id="fall-veins" fill="none" stroke="#76609F" stroke-width="5.5" stroke-linecap="round">
+<path d="M164 193C125 184 82 208 48 263M158 201C128 201 100 224 70 262M163 184C137 170 104 170 78 190M160 208C142 212 124 221 108 236M126 184C98 184 68 204 49 234"/>
+<path transform="matrix(-1 0 0 1 460 0)" d="M164 193C125 184 82 208 48 263M158 201C128 201 100 224 70 262M163 184C137 170 104 170 78 190M160 208C142 212 124 221 108 236M126 184C98 184 68 204 49 234"/>
+<path d="M230 248V282M222 248C218 258 214 266 209 275M238 248C242 258 246 266 251 275M216 246C212 251 208 255 204 261M244 246C248 251 252 255 256 261"/>
+</g>
+<g id="style-arms" fill="url(#arm)" stroke="#BC9252" stroke-width="3" stroke-linejoin="round">
+<path d="M222 210C198 204 172 188 162 166L150 138L170 150L182 134C190 164 208 184 232 192Z"/>
+<path d="M238 210C262 204 288 188 298 166L310 138L290 150L278 134C270 164 252 184 228 192Z"/>
+<path d="M218 214C218 186 206 170 213 138L230 154L247 138C254 170 242 186 242 214Q230 222 218 214Z"/>
+</g>
+<g id="ovary-spathe">
+<path d="M222 283Q230 292 240 283C250 302 249 328 238 348H223C213 326 213 303 222 283Z" fill="url(#stm)"/>
+<path d="M230 386C206 368 204 332 207 298C218 324 236 342 240 368Z" fill="#9ACB5C"/>
+</g>
+<g id="leaf-front"><path d="M216 494C190 430 148 368 78 322C162 340 224 408 246 492Q230 500 216 494Z" fill="url(#leaf)"/></g>
+</svg>

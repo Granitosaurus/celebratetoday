@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="gLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ACE46A"/><stop offset="1" stop-color="#78BC42"/></linearGradient>
+  <linearGradient id="gFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2B5FA"/><stop offset="1" stop-color="#A27DD8"/></linearGradient>
+  <linearGradient id="gBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BE9CEC"/><stop offset="1" stop-color="#946FCB"/></linearGradient>
+  <radialGradient id="gLobe" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#EEE0FF"/><stop offset="1" stop-color="#C2A0EE"/></radialGradient>
+  <radialGradient id="gCup" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#DDAF66"/><stop offset="1" stop-color="#AB783C"/></radialGradient>
+  <path id="leaf" d="M0 0C8-48 76-64 104-18Q116 6 112 34C112 108 40 112 0 180C-40 112-112 108-112 34Q-116 6-104-18C-76-64-8-48 0 0Z"/>
+  <path id="veins" fill="none" stroke="#E0F5B4" stroke-width="12" stroke-linecap="round" d="M0 2V148M0 4Q35 42 80 60M0 4Q-35 42-80 60M0 3Q34-14 80-6M0 3Q-34-14-80-6"/>
+  <path id="tube" d="M-15 16C-16 46-20 72-33 98Q0 120 31 98C21 72 16 46 15 16Z"/>
+  <g id="lobes" fill="url(#gLobe)">
+    <circle cx="-9" cy="85" r="14"/>
+    <circle cx="21" cy="91" r="15"/>
+    <circle cx="-26" cy="106" r="16"/>
+    <circle cx="21" cy="117" r="15"/>
+    <circle cx="-8" cy="123" r="16"/>
+    <ellipse cx="-1" cy="104" rx="24" ry="19"/>
+  </g>
+  <g id="throat">
+    <ellipse cx="-2" cy="105" rx="17" ry="13" fill="#9B77CF"/>
+    <ellipse cx="-3" cy="107" rx="13" ry="10" fill="#FBF0C6"/>
+  </g>
+  <path id="cup" fill="url(#gCup)" d="M-7-4C-18-2-22 12-21 24Q-22 30-19 34L-10 28Q-6 38-1 37L5 28Q10 37 15 35L18 27L22 29Q23 10 16 3Q10-5-7-4Z"/>
+</defs>
+
+<g id="leaf-back">
+  <path d="M256 440Q270 396 296 397" fill="none" stroke="#649C38" stroke-width="14" stroke-linecap="round"/>
+  <use href="#leaf" fill="url(#gLeaf)" transform="translate(296 397) rotate(-50) scale(.82)"/>
+</g>
+<g id="leaf-front">
+  <path d="M256 450Q242 396 216 397" fill="none" stroke="#649C38" stroke-width="14" stroke-linecap="round"/>
+  <use href="#leaf" fill="url(#gLeaf)" transform="translate(216 397) rotate(50) scale(.82)"/>
+</g>
+<g id="leaf-veins">
+  <use href="#veins" transform="translate(296 397) rotate(-50) scale(.82)"/>
+  <use href="#veins" transform="translate(216 397) rotate(50) scale(.82)"/>
+</g>
+<g id="stem" fill="none" stroke-linecap="round">
+  <path d="M256 470C252 390 260 250 256 48" stroke="#8A6844" stroke-width="18"/>
+  <path d="M253 455C249 390 256 250 253 80" stroke="#AD895F" stroke-width="5"/>
+</g>
+<g id="side-branches" transform="translate(256 22) scale(.92) translate(-256 -22)" fill="none" stroke="#8A6844" stroke-width="14" stroke-linecap="round">
+  <path d="M256 128Q260 100 280 100M256 128Q252 100 232 100"/>
+  <path d="M256 224Q262 192 286 192M256 224Q250 192 226 192"/>
+  <path d="M256 326Q264 292 294 292M256 326Q248 292 218 292"/>
+  <path d="M256 66L235 56M256 68L279 57M256 90L270 80"/>
+</g>
+<g id="bells-back" transform="translate(256 22) scale(.92) translate(-256 -22)" fill="url(#gBack)">
+  <use href="#tube" transform="translate(286 192) rotate(-42)"/>
+  <use href="#tube" transform="translate(226 192) rotate(42) scale(-1 1)"/>
+</g>
+<g id="bells-front" transform="translate(256 22) scale(.92) translate(-256 -22)" fill="url(#gFront)">
+  <use href="#tube" transform="translate(280 100) rotate(-42) scale(.88)"/>
+  <use href="#tube" transform="translate(232 100) rotate(42) scale(-.88 .88)"/>
+  <use href="#tube" transform="translate(294 292) rotate(-37) scale(1.04)"/>
+  <use href="#tube" transform="translate(218 292) rotate(37) scale(-1.04 1.04)"/>
+</g>
+<g id="bell-lobes" transform="translate(256 22) scale(.92) translate(-256 -22)">
+  <use href="#lobes" transform="translate(280 100) rotate(-42) scale(.88)"/>
+  <use href="#lobes" transform="translate(232 100) rotate(42) scale(-.88 .88)"/>
+  <use href="#lobes" transform="translate(286 192) rotate(-42)"/>
+  <use href="#lobes" transform="translate(226 192) rotate(42) scale(-1 1)"/>
+  <use href="#lobes" transform="translate(294 292) rotate(-37) scale(1.04)"/>
+  <use href="#lobes" transform="translate(218 292) rotate(37) scale(-1.04 1.04)"/>
+</g>
+<g id="throats" transform="translate(256 22) scale(.92) translate(-256 -22)">
+  <use href="#throat" transform="translate(280 100) rotate(-42) scale(.88)"/>
+  <use href="#throat" transform="translate(232 100) rotate(42) scale(-.88 .88)"/>
+  <use href="#throat" transform="translate(286 192) rotate(-42)"/>
+  <use href="#throat" transform="translate(226 192) rotate(42) scale(-1 1)"/>
+  <use href="#throat" transform="translate(294 292) rotate(-37) scale(1.04)"/>
+  <use href="#throat" transform="translate(218 292) rotate(37) scale(-1.04 1.04)"/>
+</g>
+<g id="calyces" transform="translate(256 22) scale(.92) translate(-256 -22)">
+  <use href="#cup" transform="translate(280 100) rotate(-42) scale(.88)"/>
+  <use href="#cup" transform="translate(232 100) rotate(42) scale(-.88 .88)"/>
+  <use href="#cup" transform="translate(286 192) rotate(-42)"/>
+  <use href="#cup" transform="translate(226 192) rotate(42) scale(-1 1)"/>
+  <use href="#cup" transform="translate(294 292) rotate(-37) scale(1.04)"/>
+  <use href="#cup" transform="translate(218 292) rotate(37) scale(-1.04 1.04)"/>
+</g>
+<g id="buds" fill="url(#gCup)">
+  <circle cx="256" cy="39" r="18"/>
+  <circle cx="229" cy="55" r="15"/>
+  <circle cx="284" cy="56" r="15"/>
+  <circle cx="270" cy="80" r="13"/>
+</g>
+</svg>

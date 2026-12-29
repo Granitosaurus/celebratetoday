@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="104" y2="0">
+    <stop offset="0" stop-color="#C095E8"/><stop offset=".5" stop-color="#DABBF5"/><stop offset="1" stop-color="#E8D2FA"/>
+  </linearGradient>
+  <radialGradient id="dome" cx=".35" cy=".25" r=".85">
+    <stop offset="0" stop-color="#9C5FD0"/><stop offset="1" stop-color="#7B45B0"/>
+  </radialGradient>
+  <radialGradient id="fl" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#D9B2F5"/><stop offset="1" stop-color="#B27EE2"/>
+  </radialGradient>
+  <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#85BC62"/><stop offset="1" stop-color="#589048"/>
+  </linearGradient>
+  <linearGradient id="stm" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#D0E890"/><stop offset="1" stop-color="#A2C46A"/>
+  </linearGradient>
+  <path id="ray" d="M0,-11 C22,-15 42,-33 70,-32 Q90,-32 87,-22 Q83,-15 67,-13 Q92,-17 103,-7 Q110,3 100,6 Q88,9 70,5 Q92,11 91,21 Q87,31 72,26 L59,19 Q68,32 55,33 C36,32 20,15 0,11 Z" fill="url(#rim)" stroke="#A873D6" stroke-width="3" stroke-linejoin="round"/>
+  <path id="f4" d="M-4,-7 C-14,-24 14,-24 4,-7 C18,-20 30,4 8,3 C24,14 6,30 0,9 C-6,30 -24,14 -8,3 C-30,4 -18,-20 -4,-7Z" fill="url(#fl)"/>
+  <path id="br" d="M0,-21 C35,-27 70,-13 108,0 C70,13 35,27 0,21 Z"/>
+</defs>
+
+<g id="stem">
+  <path d="M238,225 C240,300 252,380 236,488 Q250,500 270,491 C288,390 274,300 274,225 Z" fill="url(#stm)"/>
+</g>
+<g id="stem-hairs" stroke="#8FA865" stroke-width="5" stroke-linecap="round" fill="none">
+  <path d="M240,290l-11,-8 M242,308l-12,-7 M243,326l-12,-8 M245,344l-12,-7 M246,362l-12,-8 M247,380l-12,-7 M247,398l-12,-8 M246,416l-12,-7 M244,434l-12,-8 M275,286l11,-8 M276,304l12,-7 M278,322l12,-8 M279,340l12,-7 M280,358l12,-8 M280,376l12,-7 M279,394l12,-8 M278,412l12,-7 M276,430l12,-8"/>
+</g>
+<g id="leaves">
+  <path fill="url(#green)" d="M248,470 C232,452 218,448 204,450 Q205,424 190,408 Q180,426 180,441 Q162,421 136,418 Q142,440 154,450 Q120,440 82,456 Q110,478 142,474 Q132,484 130,496 Q158,498 176,484 Q212,496 248,483 Z"/>
+  <path fill="url(#green)" d="M262,458 C278,438 294,434 308,436 Q306,408 324,390 Q334,410 332,426 Q350,402 380,398 Q375,424 360,436 Q392,424 434,436 Q406,462 372,460 Q384,470 386,484 Q356,488 338,472 Q300,486 262,473 Z"/>
+  <path d="M248,478 Q190,468 120,458 M262,466 Q326,450 398,437" stroke="#91B66B" stroke-width="6" fill="none" stroke-linecap="round"/>
+</g>
+<g id="bracts" fill="url(#green)">
+  <use href="#br" transform="translate(152,208) rotate(156)"/>
+  <use href="#br" transform="translate(360,208) rotate(24)"/>
+  <use href="#br" transform="translate(178,226) rotate(132) scale(1.04)"/>
+  <use href="#br" transform="translate(334,226) rotate(48) scale(1.04)"/>
+  <use href="#br" transform="translate(224,232) rotate(108) scale(1.03)"/>
+  <use href="#br" transform="translate(288,232) rotate(72) scale(1.03)"/>
+  <path d="M150,205 Q256,190 362,205 Q330,255 274,266 Q256,274 238,266 Q182,255 150,205Z"/>
+</g>
+<g id="rim-florets">
+  <use href="#ray" transform="translate(256,126) rotate(-90) scale(.7,1)"/>
+  <use href="#ray" transform="translate(199,132) rotate(-132) scale(.82,1)"/>
+  <use href="#ray" transform="translate(313,132) rotate(-48) scale(.82,1)"/>
+  <use href="#ray" transform="translate(157,148) rotate(-160) scale(.98,1)"/>
+  <use href="#ray" transform="translate(355,148) rotate(-20) scale(.98,1)"/>
+  <use href="#ray" transform="translate(144,173) rotate(180) scale(1,-1)"/>
+  <use href="#ray" transform="translate(368,173)"/>
+  <use href="#ray" transform="translate(157,194) rotate(160) scale(.96,-1)"/>
+  <use href="#ray" transform="translate(355,194) rotate(20) scale(.96,1)"/>
+  <use href="#ray" transform="translate(199,208) rotate(128) scale(.8,-.95)"/>
+  <use href="#ray" transform="translate(313,208) rotate(52) scale(.8,.95)"/>
+  <use href="#ray" transform="translate(256,213) rotate(90) scale(.7,.95)"/>
+</g>
+<g id="inner-florets">
+  <path d="M132,178 C134,112 190,72 256,72 C322,72 378,112 380,178 C380,212 320,232 256,232 C192,232 132,212 132,178Z" fill="url(#dome)"/>
+  <use href="#f4" transform="translate(220,93) rotate(-12)"/>
+  <use href="#f4" transform="translate(258,88) rotate(30)"/>
+  <use href="#f4" transform="translate(295,95) rotate(12)"/>
+  <use href="#f4" transform="translate(185,113) rotate(-28)"/>
+  <use href="#f4" transform="translate(328,117) rotate(28)"/>
+  <use href="#f4" transform="translate(216,126) rotate(20)"/>
+  <use href="#f4" transform="translate(297,127) rotate(-18)"/>
+  <use href="#f4" transform="translate(161,143) rotate(-35)"/>
+  <use href="#f4" transform="translate(194,153) rotate(8)"/>
+  <use href="#f4" transform="translate(318,154) rotate(-8)"/>
+  <use href="#f4" transform="translate(351,146) rotate(35)"/>
+  <use href="#f4" transform="translate(229,165) rotate(-25)"/>
+  <use href="#f4" transform="translate(268,171) rotate(18)"/>
+  <use href="#f4" transform="translate(156,179) rotate(20)"/>
+  <use href="#f4" transform="translate(356,181) rotate(-22)"/>
+  <use href="#f4" transform="translate(186,192) rotate(-15) scale(1.05)"/>
+  <use href="#f4" transform="translate(302,188) rotate(30) scale(1.05)"/>
+  <use href="#f4" transform="translate(329,203) rotate(5)"/>
+  <use href="#f4" transform="translate(218,201) rotate(28) scale(1.08)"/>
+  <use href="#f4" transform="translate(256,208) rotate(-8) scale(1.08)"/>
+  <use href="#f4" transform="translate(289,213)"/>
+</g>
+<g id="centre-buds" fill="#BBD377">
+  <circle cx="245" cy="119" r="13"/><circle cx="269" cy="124" r="14"/><circle cx="252" cy="142" r="14"/><circle cx="276" cy="147" r="11"/><circle cx="231" cy="137" r="10"/>
+  <g fill="#E2EFAE"><circle cx="241" cy="115" r="5"/><circle cx="264" cy="119" r="6"/><circle cx="247" cy="137" r="6"/></g>
+</g>
+<g id="floret-highlights" fill="#EAD6F7">
+  <circle cx="213" cy="85" r="6"/><circle cx="179" cy="106" r="6"/><circle cx="154" cy="136" r="6"/><circle cx="188" cy="146" r="6"/><circle cx="150" cy="172" r="6"/><circle cx="180" cy="185" r="6"/><circle cx="223" cy="158" r="6"/><circle cx="212" cy="194" r="6"/>
+  <path d="M64,166 Q92,157 122,167 Q94,171 64,166Z M90,121 Q115,120 142,140 Q112,136 90,121Z M385,167 Q415,157 448,166 Q415,173 385,167Z"/>
+</g>
+<g id="stamens">
+  <path d="M170,121 L142,80 M205,99 L190,52 M249,88 L246,37 M299,100 L314,50 M335,122 L370,83 M194,164 L167,125 M323,166 L348,128 M218,190 L204,154 M292,188 L308,150 M359,184 L397,151" stroke="#F1DDF5" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <g fill="#F08FC4" stroke="#C25695" stroke-width="3">
+    <circle cx="142" cy="80" r="12"/><circle cx="190" cy="52" r="12"/><circle cx="246" cy="37" r="12"/><circle cx="314" cy="50" r="12"/><circle cx="370" cy="83" r="12"/><circle cx="167" cy="125" r="11"/><circle cx="348" cy="128" r="11"/><circle cx="204" cy="154" r="11"/><circle cx="308" cy="150" r="11"/><circle cx="397" cy="151" r="11"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#72BC4A"/><stop offset="1" stop-color="#438C35"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96D45C"/><stop offset="1" stop-color="#57A23E"/></linearGradient>
+<linearGradient id="base" gradientUnits="userSpaceOnUse" x1="100" y1="80" x2="420" y2="280"><stop offset="0" stop-color="#6079CA"/><stop offset=".55" stop-color="#4A62B3"/><stop offset="1" stop-color="#8E55A4"/></linearGradient>
+<radialGradient id="hi" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48"><stop offset="0" stop-color="#F3F6FF"/><stop offset="1" stop-color="#B9CBF7"/></radialGradient>
+<radialGradient id="mid" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48"><stop offset="0" stop-color="#D3DFFD"/><stop offset="1" stop-color="#89A8F0"/></radialGradient>
+<radialGradient id="low" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48"><stop offset="0" stop-color="#BCCDF9"/><stop offset="1" stop-color="#7593E3"/></radialGradient>
+<radialGradient id="pk" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48"><stop offset="0" stop-color="#FCE6F8"/><stop offset="1" stop-color="#E398DA"/></radialGradient>
+<radialGradient id="pk2" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="48"><stop offset="0" stop-color="#F4CBF0"/><stop offset="1" stop-color="#CC80CC"/></radialGradient>
+<path id="p" d="M0,0C-7,-5 -26,-18 -24,-33C-23,-45 -9,-47 0,-52C9,-47 23,-45 24,-33C26,-18 7,-5 0,0Z"/>
+<g id="f">
+<g fill="#35499A" opacity=".75"><use href="#p" transform="translate(2 4) scale(1.12)"/><use href="#p" transform="translate(2 4) rotate(90) scale(1.12)"/><use href="#p" transform="translate(2 4) rotate(180) scale(1.12)"/><use href="#p" transform="translate(2 4) rotate(270) scale(1.12)"/></g>
+<use href="#p"/>
+<g fill="#35499A" opacity=".72"><use href="#p" transform="rotate(90) scale(1.13)"/></g><use href="#p" transform="rotate(90)"/>
+<g fill="#35499A" opacity=".72"><use href="#p" transform="rotate(180) scale(1.13)"/></g><use href="#p" transform="rotate(180)"/>
+<g fill="#35499A" opacity=".72"><use href="#p" transform="rotate(270) scale(1.13)"/></g><use href="#p" transform="rotate(270)"/>
+</g>
+<path id="leaf" d="M0,-7Q10,-30 34,-48L31,-61Q47,-62 64,-72L64,-86Q80,-81 98,-81L104,-94Q118,-82 134,-77L144,-87Q153,-72 168,-63L181,-69Q184,-54 196,-42L212,-44Q212,-30 222,-19Q234,-8 252,0Q234,8 222,19Q212,30 212,44L196,42Q184,54 181,69L168,63Q153,72 144,87L134,77Q118,82 104,94L98,81Q80,81 64,86L64,72Q47,62 31,61L34,48Q10,30 0,7Z"/>
+<g id="v" fill="none" stroke="#CDEB98" stroke-linecap="round"><path stroke-width="13" d="M8,0Q110,-6 226,0"/><path stroke-width="12" d="M58,-3Q88,-24 96,-58M112,-4Q142,-22 154,-52M166,-3Q188,-14 198,-30M58,-2Q88,22 96,58M112,-4Q142,16 154,52M166,-3Q188,10 198,30"/></g>
+</defs>
+<g id="stem"><path d="M236,300L276,300Q270,370 276,434Q258,446 238,436Q242,370 236,300Z" fill="#A9DC74"/><path d="M259,300L276,300Q270,370 276,434Q269,440 261,441Q256,370 259,300Z" fill="#6CA848"/></g>
+<g id="leaf-back-left"><use href="#leaf" fill="url(#lb)" transform="translate(243 354) rotate(173) scale(.92)"/></g>
+<g id="leaf-back-right"><use href="#leaf" fill="url(#lb)" transform="translate(268 352) rotate(-5) scale(.92)"/></g>
+<g id="leaf-front"><use href="#leaf" fill="url(#lf)" transform="translate(271 363) rotate(30) scale(.92)"/></g>
+<g id="leaf-veins">
+<use href="#v" transform="translate(243 354) rotate(173) scale(.92)"/>
+<use href="#v" transform="translate(268 352) rotate(-5) scale(.92)"/>
+<use href="#v" transform="translate(271 363) rotate(30) scale(.92)"/>
+</g>
+<g id="head-base-shadow"><ellipse cx="256" cy="180" rx="162" ry="130" fill="url(#base)"/></g>
+<g id="florets-rim">
+<use href="#f" fill="url(#hi)" transform="translate(256 65) scale(1 .86) rotate(40)"/>
+<use href="#f" fill="url(#hi)" transform="translate(181 80) rotate(-30) scale(1 .86) rotate(45)"/>
+<use href="#f" fill="url(#mid)" transform="translate(331 80) rotate(30) scale(1 .86) rotate(-12)"/>
+<use href="#f" fill="url(#hi)" transform="translate(126 121) rotate(-60) scale(1 .86) rotate(72)"/>
+<use href="#f" fill="url(#mid)" transform="translate(108 180) rotate(-90) scale(1 .86) rotate(110)"/>
+<use href="#f" fill="url(#low)" transform="translate(126 239) rotate(60) scale(1 .86) rotate(-45)"/>
+<use href="#f" fill="url(#mid)" transform="translate(181 280) rotate(30) scale(1 .86) rotate(10)"/>
+<use href="#f" fill="url(#low)" transform="translate(256 295) scale(1 .86) rotate(40)"/>
+</g>
+<g id="florets-middle">
+<use href="#f" fill="url(#mid)" transform="translate(297 123) rotate(8)"/>
+<use href="#f" fill="url(#mid)" transform="translate(174 180) rotate(38)"/>
+</g>
+<g id="florets-pink">
+<use href="#f" fill="url(#pk)" transform="translate(386 121) rotate(60) scale(1 .86) rotate(-25)"/>
+<use href="#f" fill="url(#pk2)" transform="translate(404 180) rotate(90) scale(1 .86) rotate(-50)"/>
+<use href="#f" fill="url(#pk2)" transform="translate(331 280) rotate(-30) scale(1 .86) rotate(58)"/>
+<use href="#f" fill="url(#pk2)" transform="translate(386 239) rotate(-60) scale(1 .86) rotate(75)"/>
+<use href="#f" fill="url(#pk)" transform="translate(338 180) rotate(30)"/>
+<use href="#f" fill="url(#pk)" transform="translate(299 238) rotate(-10)"/>
+</g>
+<g id="florets-front">
+<use href="#f" fill="url(#hi)" transform="translate(215 122) rotate(20)"/>
+<use href="#f" fill="url(#low)" transform="translate(214 236) rotate(12)"/>
+<use href="#f" fill="url(#hi)" transform="translate(256 178) rotate(44)"/>
+</g>
+<g id="floret-centres" fill="#3F63B8">
+<circle cx="256" cy="65" r="9"/><circle cx="181" cy="80" r="9"/><circle cx="331" cy="80" r="9"/><circle cx="126" cy="121" r="9"/><circle cx="108" cy="180" r="9"/><circle cx="126" cy="239" r="9"/><circle cx="181" cy="280" r="9"/><circle cx="256" cy="295" r="9"/>
+<circle cx="297" cy="123" r="10"/><circle cx="174" cy="180" r="10"/><circle cx="215" cy="122" r="10"/><circle cx="214" cy="236" r="10"/><circle cx="256" cy="178" r="10"/>
+<g fill="#7A449C"><circle cx="386" cy="121" r="9"/><circle cx="404" cy="180" r="9"/><circle cx="331" cy="280" r="9"/><circle cx="386" cy="239" r="9"/><circle cx="338" cy="180" r="10"/><circle cx="299" cy="238" r="10"/></g>
+</g>
+</svg>

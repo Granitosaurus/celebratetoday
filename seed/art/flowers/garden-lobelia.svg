@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="-120" y1="-20" x2="100" y2="190"><stop offset="0" stop-color="#C4BFFF"/><stop offset=".5" stop-color="#A69BF8"/><stop offset="1" stop-color="#8B7DEC"/></linearGradient>
+<linearGradient id="up" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8673E2"/><stop offset="1" stop-color="#6450C4"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E9E7FA"/></linearGradient>
+<path id="lobe" d="M-18 0C-22 55-58 105-58 146C-58 182-30 197-12 193Q0 188 12 193C30 197 58 182 58 146C58 105 22 55 18 0Z"/>
+<path id="upper" d="M-10 0C-26-32-23-66-3-94C17-72 22-36 11 0Z"/>
+<path id="sep" d="M-14 0Q-10-60 0-128Q10-60 14 0Z"/>
+<g id="seps" fill="#4C7D3C">
+<use href="#sep" transform="scale(1 .9)"/><use href="#sep" transform="rotate(72)"/><use href="#sep" transform="rotate(-72)"/><use href="#sep" transform="rotate(144) scale(1 1.12)"/><use href="#sep" transform="rotate(-144) scale(1 1.12)"/>
+</g>
+<g id="ups" fill="url(#up)"><use href="#upper" transform="rotate(-27)"/><use href="#upper" transform="rotate(27)"/></g>
+<g id="low" fill="url(#lip)" transform="scale(.95 1)"><use href="#lobe" transform="rotate(69) scale(1 .84)"/><use href="#lobe" transform="rotate(-69) scale(1 .84)"/><use href="#lobe"/><ellipse cy="4" rx="30" ry="24"/></g>
+<g id="shade">
+<g fill="#7360D4" opacity=".75"><path d="M-30 10Q-55 40-48 70Q-30 45-12 30Z"/><path d="M30 10Q55 40 48 70Q30 45 12 30Z"/></g>
+<g fill="none" stroke="#DCD8FF" stroke-width="10" stroke-linecap="round" opacity=".8"><path d="M0 112V160"/><path d="M-76 29L-116 44"/><path d="M76 29L116 44"/></g>
+<ellipse cy="-8" rx="24" ry="17" fill="#6450C4"/>
+</g>
+<path id="white" fill="url(#w)" d="M-24-4Q0-16 24-4Q35 12 66 20Q75 34 61 40Q36 38 24 42Q22 70 12 91Q0 101-12 91Q-22 70-24 42Q-36 38-61 40Q-75 34-66 20Q-35 12-24-4Z"/>
+<g id="marks" fill="#CDD634"><ellipse cx="-13" cy="8" rx="9" ry="16" transform="rotate(-22 -13 8)"/><ellipse cx="13" cy="8" rx="9" ry="16" transform="rotate(22 13 8)"/></g>
+</defs>
+<g id="stems" fill="none" stroke="#72AC4C" stroke-linecap="round">
+<path stroke-width="20" d="M400 488C390 420 350 350 300 300C270 265 255 215 258 170"/>
+<path stroke-width="14" d="M300 300Q270 270 232 270M270 240Q200 150 121 142M320 320Q390 250 392 145M258 180Q250 110 263 70"/>
+</g>
+<g id="leaves">
+<path fill="#94CC64" d="M382 428C405 380 445 355 494 348C476 400 438 428 382 428Z"/>
+<path fill="#80BC56" d="M398 468C350 462 310 455 268 484C316 502 370 496 398 468Z"/>
+</g>
+<g id="bud">
+<path fill="url(#up)" d="M263 78C236 66 243 35 268 20C291 40 290 68 263 78Z"/>
+<path fill="#4C7D3C" d="M261 95Q230 75 233 42Q250 70 263 72Q276 66 290 44Q292 78 261 95Z"/>
+</g>
+<g id="back-flower-left" transform="translate(119 135) rotate(-10) scale(.6)">
+<use href="#seps"/><use href="#ups"/><use href="#low"/><use href="#shade"/><use href="#white"/><use href="#marks" transform="scale(1.15)"/>
+</g>
+<g id="back-flower-right" transform="translate(392 140) rotate(12) scale(.6)">
+<use href="#seps"/><use href="#ups"/><use href="#low"/><use href="#shade"/><use href="#white"/><use href="#marks" transform="scale(1.15)"/>
+</g>
+<g id="front-sepals" transform="translate(232 270)"><use href="#seps"/></g>
+<g id="front-upper-lobes" transform="translate(232 270)"><use href="#ups"/></g>
+<g id="front-lower-lip" transform="translate(232 270)"><use href="#low"/></g>
+<g id="front-petal-shading" transform="translate(232 270)"><use href="#shade"/></g>
+<g id="front-throat-white" transform="translate(232 270)"><use href="#white"/></g>
+<g id="front-throat-marks" transform="translate(232 270)"><use href="#marks"/></g>
+</svg>

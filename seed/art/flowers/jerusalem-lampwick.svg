@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="hood" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFEA66"/><stop offset="0.5" stop-color="#FFD21C"/><stop offset="1" stop-color="#E8A806"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F5C211"/><stop offset="1" stop-color="#CC8E04"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#D6EFBC"/><stop offset="1" stop-color="#ADD092"/></linearGradient>
+<linearGradient id="leaf2" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#BCDCA0"/><stop offset="1" stop-color="#94BA7C"/></linearGradient>
+<linearGradient id="stm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CDDBAE"/><stop offset="1" stop-color="#9CAE7C"/></linearGradient>
+<path id="L" d="M0 0C12 -20 55 -37 100 -34C135 -31 163 -14 170 0C163 16 135 32 100 34C55 36 14 20 0 0Z"/>
+<g id="V" fill="none" stroke="#F1F6E6" stroke-linecap="round">
+<path d="M6 0Q75 -5 148 0" stroke-width="11"/>
+<path stroke-width="7" d="M35 -3Q50 -9 61 -22M70 -4Q86 -10 98 -23M106 -3Q119 -8 129 -18M35 -2Q50 6 61 21M70 -3Q86 5 98 22M106 -2Q119 5 129 17"/>
+</g>
+<!-- hooded flower pointing right, hood curving over -->
+<g id="F">
+<path d="M46 2C66 2 80 14 78 30C77 39 68 38 64 33C58 39 48 32 46 22C40 16 38 8 46 2Z" fill="#D99A06"/>
+<path d="M0 -9C14 -16 24 -30 50 -32C75 -34 91 -16 89 5C88 17 82 24 76 21C74 8 63 2 50 5C32 12 14 12 0 9Z" fill="url(#hood)"/>
+</g>
+<g id="B">
+<path d="M46 2C66 2 80 14 78 30C77 39 68 38 64 33C58 39 48 32 46 22C40 16 38 8 46 2Z" fill="#BC8004"/>
+<path d="M0 -9C14 -16 24 -30 50 -32C75 -34 91 -16 89 5C88 17 82 24 76 21C74 8 63 2 50 5C32 12 14 12 0 9Z" fill="url(#back)"/>
+</g>
+<!-- upward flower seen from the front: hood over a small lip -->
+<g id="U">
+<path d="M242 118C236 92 226 64 232 44C237 27 246 22 256 22C268 22 280 30 282 48C284 68 275 94 270 118Z" fill="url(#hood)"/>
+<path d="M256 48C266 48 272 62 270 76C268 90 262 90 256 85C250 90 244 90 242 76C240 62 246 48 256 48Z" fill="#D99A06"/>
+</g>
+<path id="H" d="M32 -21C45 -29 66 -29 76 -16" fill="none" stroke="#FFF08F" stroke-width="9" stroke-linecap="round"/>
+<path id="HU" d="M240 49C241 37 248 32 260 33" fill="none" stroke="#FFF08F" stroke-width="9" stroke-linecap="round"/>
+<g id="C">
+<circle r="17" fill="#DDE88C"/>
+<path d="M0 -10L4 -3L11 -2L5 3L7 10L0 6L-7 10L-5 3L-11 -2L-4 -3Z" fill="#A9B952"/>
+</g>
+</defs>
+<g id="stem"><path d="M243 494C247 380 246 250 247 130L269 130C268 250 267 380 271 494Q257 500 243 494Z" fill="url(#stm)"/></g>
+<g id="leaves-base" fill="url(#leaf)">
+<use href="#L" transform="translate(253 460) scale(-1.18 1.1) rotate(-9)"/>
+<use href="#L" transform="translate(261 460) scale(1.18 1.1) rotate(-9)"/>
+</g>
+<g id="leaves-lower" fill="url(#leaf2)">
+<use href="#L" transform="translate(252 395) scale(-0.95 0.9) rotate(-12)"/>
+<use href="#L" transform="translate(262 395) scale(0.95 0.9) rotate(-12)"/>
+</g>
+<g id="whorl-lower-back" transform="translate(257 332) scale(0.8 0.73) translate(-256 -130)">
+<use href="#B" transform="translate(236 118) scale(-1 1) rotate(-62)"/>
+<use href="#B" transform="translate(276 118) rotate(-62)"/>
+<use href="#B" transform="translate(220 122) scale(-1 1) rotate(-34)"/>
+<use href="#B" transform="translate(292 122) rotate(-34)"/>
+<use href="#U"/>
+</g>
+<g id="whorl-lower-calyx" transform="translate(257 332) scale(0.8 0.73) translate(-256 -130)">
+<ellipse cx="256" cy="134" rx="56" ry="34" fill="#DDE88C"/>
+<use href="#C" transform="translate(228 122)"/><use href="#C" transform="translate(262 113)"/><use href="#C" transform="translate(287 132)"/><use href="#C" transform="translate(249 143)"/><use href="#C" transform="translate(220 147)"/>
+</g>
+<g id="whorl-lower-front" transform="translate(257 332) scale(0.8 0.73) translate(-256 -130)">
+<use href="#F" transform="translate(215 137) scale(-1 1) rotate(-1)"/>
+<use href="#F" transform="translate(297 137) rotate(-1)"/>
+<use href="#F" transform="translate(238 155) scale(-1 1) rotate(27)"/>
+<use href="#F" transform="translate(274 155) rotate(27)"/>
+</g>
+<g id="leaves-upper" fill="url(#leaf)">
+<use href="#L" transform="translate(252 192) scale(-1 0.92) rotate(13)"/>
+<use href="#L" transform="translate(262 192) scale(1 0.92) rotate(13)"/>
+</g>
+<g id="whorl-top-back" transform="translate(256 117) scale(1 0.9) translate(-256 -130)">
+<use href="#B" transform="translate(236 118) scale(-1 1) rotate(-62)"/>
+<use href="#B" transform="translate(276 118) rotate(-62)"/>
+<use href="#B" transform="translate(220 122) scale(-1 1) rotate(-34)"/>
+<use href="#B" transform="translate(292 122) rotate(-34)"/>
+<use href="#U"/>
+</g>
+<g id="whorl-top-calyx" transform="translate(256 117) scale(1 0.9) translate(-256 -130)">
+<ellipse cx="256" cy="134" rx="56" ry="34" fill="#DDE88C"/>
+<use href="#C" transform="translate(228 122)"/><use href="#C" transform="translate(262 113)"/><use href="#C" transform="translate(287 132)"/><use href="#C" transform="translate(249 143)"/><use href="#C" transform="translate(220 147)"/>
+</g>
+<g id="whorl-top-front" transform="translate(256 117) scale(1 0.9) translate(-256 -130)">
+<use href="#F" transform="translate(215 137) scale(-1 1) rotate(-1)"/>
+<use href="#F" transform="translate(297 137) rotate(-1)"/>
+<use href="#F" transform="translate(238 155) scale(-1 1) rotate(27)"/>
+<use href="#F" transform="translate(274 155) rotate(27)"/>
+</g>
+<g id="leaf-veins">
+<use href="#V" transform="translate(253 460) scale(-1.18 1.1) rotate(-9)"/>
+<use href="#V" transform="translate(261 460) scale(1.18 1.1) rotate(-9)"/>
+<use href="#V" transform="translate(252 395) scale(-0.95 0.9) rotate(-12)"/>
+<use href="#V" transform="translate(262 395) scale(0.95 0.9) rotate(-12)"/>
+<use href="#V" transform="translate(252 192) scale(-1 0.92) rotate(13)"/>
+<use href="#V" transform="translate(262 192) scale(1 0.92) rotate(13)"/>
+</g>
+<g id="flower-highlights">
+<g transform="translate(256 117) scale(1 0.9) translate(-256 -130)">
+<use href="#H" transform="translate(215 137) scale(-1 1) rotate(-1)"/>
+<use href="#H" transform="translate(297 137) rotate(-1)"/>
+<use href="#H" transform="translate(220 122) scale(-1 1) rotate(-34)"/>
+<use href="#HU"/>
+</g>
+<g transform="translate(257 332) scale(0.8 0.73) translate(-256 -130)">
+<use href="#H" transform="translate(215 137) scale(-1 1) rotate(-1)"/>
+<use href="#H" transform="translate(297 137) rotate(-1)"/>
+<use href="#H" transform="translate(220 122) scale(-1 1) rotate(-34)"/>
+<use href="#HU"/>
+</g>
+</g>
+</svg>

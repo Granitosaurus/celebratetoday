@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pf" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="440" y2="450">
+    <stop offset="0" stop-color="#F7F1F1"/><stop offset="0.5" stop-color="#EDE2E5"/><stop offset="1" stop-color="#D8C9CF"/>
+  </linearGradient>
+  <linearGradient id="pb" gradientUnits="userSpaceOnUse" x1="70" y1="60" x2="440" y2="450">
+    <stop offset="0" stop-color="#EEE6E8"/><stop offset="1" stop-color="#CDBCC3"/>
+  </linearGradient>
+  <linearGradient id="st" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#9AB55A"/><stop offset="1" stop-color="#66803A"/>
+  </linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#EBD5D3"/><stop offset="1" stop-color="#BC9296"/>
+  </linearGradient>
+  <radialGradient id="kn" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#FFF8E8"/><stop offset="0.55" stop-color="#F3E6D0"/><stop offset="1" stop-color="#C7A978"/>
+  </radialGradient>
+  <radialGradient id="glow" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="90">
+    <stop offset="0.3" stop-color="#B9A0A0" stop-opacity="0.75"/><stop offset="1" stop-color="#B9A0A0" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<g id="stem" fill="none" stroke-linecap="round">
+  <path d="M256 256 C236 340 214 420 196 490" stroke="url(#st)" stroke-width="30"/>
+  <path d="M258 252 C272 190 286 140 308 98" stroke="#7F9A4A" stroke-width="18"/>
+  <path d="M298 118 Q322 108 344 80 M300 110 Q292 90 284 76" stroke="#7F9A4A" stroke-width="13"/>
+</g>
+
+<g id="buds" fill="url(#bd)">
+  <path transform="translate(308 100) rotate(8)" d="M0 0 C-28 -8 -30 -45 0 -82 C30 -45 28 -8 0 0Z"/>
+  <path transform="translate(342 84) rotate(48)" d="M0 0 C-25 -8 -27 -40 0 -72 C27 -40 25 -8 0 0Z"/>
+  <path transform="translate(286 80) rotate(-30)" d="M0 0 C-21 -6 -23 -34 0 -60 C23 -34 21 -6 0 0Z"/>
+</g>
+
+<g id="bud-stripes" fill="none" stroke="#9A4A35" stroke-width="10" stroke-linecap="round">
+  <path transform="translate(308 100) rotate(8)" d="M0 -8 L0 -70"/>
+  <path transform="translate(342 84) rotate(48)" d="M0 -8 L0 -60"/>
+  <path transform="translate(286 80) rotate(-30)" d="M0 -8 L0 -49"/>
+</g>
+
+<g id="back-petals" fill="url(#pb)">
+  <path transform="translate(256 256) rotate(45)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+  <path transform="translate(256 256) rotate(165)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+  <path transform="translate(256 256) rotate(285)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+</g>
+
+<g id="front-petals" fill="url(#pf)">
+  <path transform="translate(256 256) rotate(-15)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+  <path transform="translate(256 256) rotate(105)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+  <path transform="translate(256 256) rotate(225)" d="M0 0 C-18 -18 -57 -78 -57 -142 C-57 -200 -32 -232 0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0Z"/>
+</g>
+
+<g id="petal-shading">
+  <!-- tinted rim on the side away from the light, so white edges hold in print -->
+  <g fill="#BFA9B1">
+    <path transform="translate(256 256) rotate(-15)" d="M0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0 C14 -24 44 -82 44 -142 C44 -196 28 -226 0 -232Z"/>
+    <path transform="translate(256 256) rotate(45)" d="M0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0 C14 -24 44 -82 44 -142 C44 -196 28 -226 0 -232Z"/>
+    <path transform="translate(256 256) rotate(105)" d="M0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0 C14 -24 44 -82 44 -142 C44 -196 28 -226 0 -232Z"/>
+    <path transform="translate(256 256) rotate(165)" d="M0 -232 C32 -232 57 -200 57 -142 C57 -78 18 -18 0 0 C14 -24 44 -82 44 -142 C44 -196 28 -226 0 -232Z"/>
+    <path transform="translate(256 256) rotate(225)" d="M0 -232 C-32 -232 -57 -200 -57 -142 C-57 -78 -18 -18 0 0 C-14 -24 -44 -82 -44 -142 C-44 -196 -28 -226 0 -232Z"/>
+    <path transform="translate(256 256) rotate(285)" d="M0 -232 C-32 -232 -57 -200 -57 -142 C-57 -78 -18 -18 0 0 C-14 -24 -44 -82 -44 -142 C-44 -196 -28 -226 0 -232Z"/>
+  </g>
+  <circle cx="256" cy="256" r="90" fill="url(#glow)"/>
+</g>
+
+<g id="petal-stripes" fill="#9A4A35">
+  <path transform="translate(256 256) rotate(-15)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+  <path transform="translate(256 256) rotate(45)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+  <path transform="translate(256 256) rotate(105)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+  <path transform="translate(256 256) rotate(165)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+  <path transform="translate(256 256) rotate(225)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+  <path transform="translate(256 256) rotate(285)" d="M-7 -20 L-6 -150 Q-5 -200 0 -219 Q5 -200 6 -150 L7 -20Z"/>
+</g>
+
+<g id="centre-knob">
+  <circle cx="256" cy="256" r="31" fill="url(#kn)" stroke="#BC9E72" stroke-width="6"/>
+</g>
+
+<g id="filaments" fill="none" stroke-linecap="round">
+  <!-- darker underside, then cream-white filament -->
+  <g stroke="#B59A7C" stroke-width="17">
+    <path d="M262 224 Q276 176 270 120"/>
+    <path d="M283 241 Q325 208 381 198"/>
+    <path d="M279 276 Q314 310 357 334"/>
+    <path d="M248 288 Q236 335 243 391"/>
+    <path d="M225 267 Q184 298 134 312"/>
+    <path d="M231 233 Q198 202 157 180"/>
+  </g>
+  <g stroke="#FFF6E6" stroke-width="10">
+    <path d="M262 224 Q276 176 270 120"/>
+    <path d="M283 241 Q325 208 381 198"/>
+    <path d="M279 276 Q314 310 357 334"/>
+    <path d="M248 288 Q236 335 243 391"/>
+    <path d="M225 267 Q184 298 134 312"/>
+    <path d="M231 233 Q198 202 157 180"/>
+  </g>
+</g>
+
+<g id="anthers" fill="#8A4316">
+  <ellipse cx="270" cy="119" rx="21" ry="12" transform="rotate(-4 270 119)"/>
+  <ellipse cx="382" cy="198" rx="21" ry="12" transform="rotate(76 382 198)"/>
+  <ellipse cx="358" cy="335" rx="21" ry="12" transform="rotate(-55 358 335)"/>
+  <ellipse cx="243" cy="391" rx="21" ry="12" transform="rotate(6 243 391)"/>
+  <ellipse cx="133" cy="313" rx="21" ry="12" transform="rotate(72 133 313)"/>
+  <ellipse cx="156" cy="179" rx="21" ry="12" transform="rotate(-58 156 179)"/>
+</g>
+
+<g id="style" fill="none" stroke-linecap="round">
+  <path d="M238 278 Q212 305 198 344" stroke="#B59A7C" stroke-width="15"/>
+  <path d="M238 278 Q212 305 198 344" stroke="#FFF6E6" stroke-width="8"/>
+</g>
+
+<g id="stigma" fill="#F28A1E">
+  <circle cx="183" cy="349" r="14"/>
+  <circle cx="207" cy="353" r="14"/>
+  <circle cx="191" cy="370" r="14"/>
+  <circle cx="194" cy="357" r="12"/>
+</g>
+</svg>

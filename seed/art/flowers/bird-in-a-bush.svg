@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="p" gradientUnits="userSpaceOnUse" x1="0" y1="-24" x2="0" y2="22"><stop offset="0" stop-color="#E080C6"/><stop offset=".55" stop-color="#C85AAA"/><stop offset="1" stop-color="#9C3E8A"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F4C4E8"/><stop offset="1" stop-color="#DC8CCA"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCF29C"/><stop offset="1" stop-color="#A2D068"/></linearGradient>
+<path id="tube" d="M-8-17C14-22 34-20 54-13L56 13C34 20 10 20-6 16C-18 10-20-12-8-17Z"/>
+<path id="spur" d="M4-17C-18-19-34-27-47-37C-60-46-72-34-65-23C-50-3-25 14 4 16Z"/>
+<g id="lip"><path d="M40-10C44-26 54-40 70-38C84-36 78-24 76-18C74-10 66-6 56-3Z"/><path d="M38 9C48 8 62 4 68 10C76 16 82 30 70 36C56 43 44 30 40 18Z"/></g>
+<path id="throat" d="M45-11C62-16 74-6 71 4C68 14 55 16 46 12C40 4 40-5 45-11Z"/>
+<path id="bract" d="M-5-4C4 0 14 2 24-4C34-9 40 0 32 5L24 10C34 9 48 12 45 19C42 26 32 21 23 19C30 24 38 34 30 38C23 42 18 30 12 24C13 32 14 44 5 43C-4 42 0 28-1 18C-3 10-6 4-5-4Z"/>
+<g id="leaflet">
+<path d="M-6 2C-12-24-20-50-13-68C-8-80 9-80 13-68C19-50 10-24 6 2Z"/>
+<path d="M-4 2C-18-10-44-24-49-43C-52-58-36-64-26-52C-15-39-6-20 4-4Z"/>
+<path d="M4 2C18-10 44-24 49-43C52-58 36-64 26-52C15-39 6-20-4-4Z"/>
+</g>
+<path id="vein" d="M0-2V-52M-3-7L-31-42M3-7L31-42"/>
+</defs>
+<g id="stem" fill="none" stroke="#9A6450" stroke-linecap="round">
+<path d="M254 490C262 420 246 340 254 250S262 120 255 66" stroke-width="15"/>
+</g>
+<g id="leaf-left">
+<path d="M254 448C214 436 180 410 140 376M172 401C142 408 122 406 102 404M175 403C180 377 187 362 196 348" fill="none" stroke="#6E9E54" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#l)">
+<use href="#leaflet" transform="translate(140 376) rotate(-42) scale(1.12)"/>
+<use href="#leaflet" transform="translate(104 405) rotate(-92) scale(1.05)"/>
+<use href="#leaflet" transform="translate(196 349) rotate(6)"/>
+</g></g>
+<g id="leaf-right">
+<path d="M254 468C300 456 334 430 372 396M338 423C368 432 388 432 408 428M340 421C332 396 325 381 316 368" fill="none" stroke="#6E9E54" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#l)">
+<use href="#leaflet" transform="translate(372 396) rotate(42) scale(1.12)"/>
+<use href="#leaflet" transform="translate(408 428) rotate(92) scale(1.05)"/>
+<use href="#leaflet" transform="translate(316 369) rotate(-6)"/>
+</g></g>
+<g id="leaf-veins" fill="none" stroke="#86B45C" stroke-width="4" stroke-linecap="round">
+<use href="#vein" transform="translate(140 376) rotate(-42) scale(1.12)"/>
+<use href="#vein" transform="translate(104 405) rotate(-92) scale(1.05)"/>
+<use href="#vein" transform="translate(196 349) rotate(6)"/>
+<use href="#vein" transform="translate(372 396) rotate(42) scale(1.12)"/>
+<use href="#vein" transform="translate(408 428) rotate(92) scale(1.05)"/>
+<use href="#vein" transform="translate(316 369) rotate(-6)"/>
+</g>
+<g id="flowers-back" fill="url(#p)">
+<use href="#tube" transform="translate(317 68) scale(.98 1.08) rotate(18)"/>
+<use href="#tube" transform="translate(195 100) scale(-.98 1.08) rotate(20)"/>
+</g>
+<g id="bracts" fill="#578C43">
+<use href="#bract" transform="translate(290 92) scale(1.15)"/>
+<use href="#bract" transform="translate(222 124) scale(-1.15 1.15)"/>
+<use href="#bract" transform="translate(290 158) scale(1.15)"/>
+<use href="#bract" transform="translate(222 195) scale(-1.15 1.15)"/>
+<use href="#bract" transform="translate(290 224) scale(1.15)"/>
+</g>
+<g id="flower-stalks" fill="none" stroke="#9A6450" stroke-width="10" stroke-linecap="round">
+<path d="M257 98Q286 96 315 72M251 130Q224 128 197 104M256 164Q286 162 315 138M253 201Q224 199 197 175M254 230Q286 228 315 204"/>
+</g>
+<g id="flowers-front" fill="url(#p)">
+<use href="#tube" transform="translate(317 134) scale(.98 1.08) rotate(20)"/>
+<use href="#tube" transform="translate(195 171) scale(-.98 1.08) rotate(22)"/>
+<use href="#tube" transform="translate(317 200) scale(.98 1.08) rotate(22)"/>
+</g>
+<g id="spurs" fill="url(#p)">
+<use href="#spur" transform="translate(317 68) scale(.98 1.08) rotate(18)"/>
+<use href="#spur" transform="translate(195 100) scale(-.98 1.08) rotate(20)"/>
+<use href="#spur" transform="translate(317 134) scale(.98 1.08) rotate(20)"/>
+<use href="#spur" transform="translate(195 171) scale(-.98 1.08) rotate(22)"/>
+<use href="#spur" transform="translate(317 200) scale(.98 1.08) rotate(22)"/>
+</g>
+<g id="lips" fill="url(#h)">
+<use href="#lip" transform="translate(317 68) scale(.98 1.02) rotate(18)"/>
+<use href="#lip" transform="translate(195 100) scale(-.98 1.02) rotate(20)"/>
+<use href="#lip" transform="translate(317 134) scale(.98 1.02) rotate(20)"/>
+<use href="#lip" transform="translate(195 171) scale(-.98 1.02) rotate(22)"/>
+<use href="#lip" transform="translate(317 200) scale(.98 1.02) rotate(22)"/>
+</g>
+<g id="throats" fill="#F7E8F2">
+<use href="#throat" transform="translate(317 68) scale(.98 1.02) rotate(18)"/>
+<use href="#throat" transform="translate(195 100) scale(-.98 1.02) rotate(20)"/>
+<use href="#throat" transform="translate(317 134) scale(.98 1.02) rotate(20)"/>
+<use href="#throat" transform="translate(195 171) scale(-.98 1.02) rotate(22)"/>
+<use href="#throat" transform="translate(317 200) scale(.98 1.02) rotate(22)"/>
+</g>
+</svg>

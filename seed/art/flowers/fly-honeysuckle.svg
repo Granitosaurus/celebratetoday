@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C2EA88"/><stop offset="1" stop-color="#86C45C"/>
+  </linearGradient>
+  <linearGradient id="lb" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ADDC78"/><stop offset="1" stop-color="#72B04E"/>
+  </linearGradient>
+  <radialGradient id="be" cx="0.36" cy="0.32" r="0.72">
+    <stop offset="0" stop-color="#FF3A50"/><stop offset="0.6" stop-color="#DA1232"/><stop offset="1" stop-color="#9C0C24"/>
+  </radialGradient>
+  <path id="blade" d="M20,0 C30,-34 66,-59 112,-59 C154,-59 184,-32 196,-12 Q203,-3 216,0 Q203,3 196,12 C184,32 154,59 112,59 C66,59 30,34 20,0 Z"/>
+  <g id="veins" fill="none" stroke="#F1FAD0" stroke-linecap="round">
+    <path d="M34,0 L112,0" stroke-width="12"/>
+    <path d="M108,0 L190,0" stroke-width="8"/>
+    <path stroke-width="8" d="M52,0 Q72,-9 84,-40 M94,0 Q116,-10 130,-43 M136,0 Q154,-8 169,-31 M52,0 Q72,9 84,40 M94,0 Q116,10 130,43 M136,0 Q154,8 169,31"/>
+  </g>
+</defs>
+<g id="twig" fill="none" stroke-linecap="round">
+  <path d="M55,474 Q128,400 190,338 Q260,266 334,200 Q382,156 430,106" stroke="#8A6A50" stroke-width="14"/>
+  <path d="M424,110 Q432,96 444,90 M425,109 Q441,108 450,100" stroke="#8A6A50" stroke-width="10"/>
+</g>
+<g id="leaf-back-left" transform="translate(334,200) rotate(-128)">
+  <path d="M0,0 L28,0" stroke="#8A6A50" stroke-width="11" stroke-linecap="round"/>
+  <use href="#blade" fill="url(#lb)"/>
+</g>
+<g id="leaf-back-right" transform="translate(334,200) rotate(40)">
+  <path d="M0,0 L28,0" stroke="#8A6A50" stroke-width="11" stroke-linecap="round"/>
+  <use href="#blade" fill="url(#lb)"/>
+</g>
+<g id="leaf-front-left" transform="translate(186,342) rotate(-132)">
+  <path d="M0,0 L28,0" stroke="#8A6A50" stroke-width="11" stroke-linecap="round"/>
+  <use href="#blade" fill="url(#lf)"/>
+</g>
+<g id="leaf-front-right" transform="translate(186,342) rotate(43)">
+  <path d="M0,0 L28,0" stroke="#8A6A50" stroke-width="11" stroke-linecap="round"/>
+  <use href="#blade" fill="url(#lf)"/>
+</g>
+<g id="leaf-veins">
+  <use href="#veins" transform="translate(334,200) rotate(-128)"/>
+  <use href="#veins" transform="translate(334,200) rotate(40)"/>
+  <use href="#veins" transform="translate(186,342) rotate(-132)"/>
+  <use href="#veins" transform="translate(186,342) rotate(43)"/>
+</g>
+<g id="berry-stalks" fill="none" stroke="#8A6A50" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M334,200 L332,162 L310,146 M332,162 L356,148"/>
+  <path d="M186,342 L184,304 L162,288 M184,304 L208,290"/>
+</g>
+<g id="berry-pair-upper" fill="url(#be)">
+  <circle cx="302" cy="134" r="29"/>
+  <circle cx="362" cy="138" r="29"/>
+</g>
+<g id="berry-pair-lower" fill="url(#be)">
+  <circle cx="154" cy="276" r="29"/>
+  <circle cx="214" cy="280" r="29"/>
+</g>
+<g id="berry-highlights" fill="#FFD9D9">
+  <ellipse cx="292" cy="123" rx="10" ry="8" transform="rotate(-35 292 123)"/>
+  <ellipse cx="352" cy="127" rx="10" ry="8" transform="rotate(-35 352 127)"/>
+  <ellipse cx="144" cy="265" rx="10" ry="8" transform="rotate(-35 144 265)"/>
+  <ellipse cx="204" cy="269" rx="10" ry="8" transform="rotate(-35 204 269)"/>
+</g>
+</svg>

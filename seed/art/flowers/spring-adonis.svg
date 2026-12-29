@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="gFrontLit" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="186">
+      <stop offset="0.28" stop-color="#EDB914"/>
+      <stop offset="0.5" stop-color="#FBE122"/>
+      <stop offset="1" stop-color="#FFF26E"/>
+    </radialGradient>
+    <radialGradient id="gFrontShade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="186">
+      <stop offset="0.28" stop-color="#E8B212"/>
+      <stop offset="0.55" stop-color="#FBDD20"/>
+      <stop offset="1" stop-color="#FDE63A"/>
+    </radialGradient>
+    <radialGradient id="gBack" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="186">
+      <stop offset="0.35" stop-color="#C08E08"/>
+      <stop offset="0.65" stop-color="#DDB011"/>
+      <stop offset="1" stop-color="#E9C414"/>
+    </radialGradient>
+    <linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#6FA64A"/>
+      <stop offset="0.45" stop-color="#47803A"/>
+      <stop offset="1" stop-color="#2F6130"/>
+    </linearGradient>
+    <linearGradient id="gLeaf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-190">
+      <stop offset="0" stop-color="#4C8A3A"/>
+      <stop offset="1" stop-color="#74B24C"/>
+    </linearGradient>
+    <linearGradient id="gLeafBack" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-190">
+      <stop offset="0" stop-color="#2F6130"/>
+      <stop offset="1" stop-color="#3D7636"/>
+    </linearGradient>
+    <radialGradient id="gTuft" cx="0.4" cy="0.35" r="0.65">
+      <stop offset="0" stop-color="#E8960E"/>
+      <stop offset="1" stop-color="#C87408"/>
+    </radialGradient>
+    <radialGradient id="gCentre" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#D2C24A"/>
+      <stop offset="0.6" stop-color="#B9A32A"/>
+      <stop offset="1" stop-color="#8A8420"/>
+    </radialGradient>
+    <path id="petal" d="M0,-35 C-8,-35 -12,-45 -15,-60 C-20,-80 -26,-98 -26,-120 C-26,-145 -14,-170 -5,-181 Q0,-187 5,-181 C14,-170 26,-145 26,-120 C26,-98 20,-80 15,-60 C12,-45 8,-35 0,-35 Z"/>
+    <path id="vein" d="M-3.500,-54 Q-4,-100 0,-150 Q4,-100 3.500,-54 Z M-10,-62 Q-15,-95 -13,-126 Q-9,-95 -6,-62 Z M10,-62 Q15,-95 13,-126 Q9,-95 6,-62 Z"/>
+    <path id="frond" fill="none" stroke-width="4.500" stroke-linecap="round" d="M0,0 C4,-60 -4,-120 0,-188
+      M1,-34 q-16,-10 -28,-38 m13,23 q-12,-3 -25,-12 M1,-34 q16,-10 28,-38 m-13,23 q12,-3 25,-12
+      M1,-62 q-16,-10 -28,-38 m13,23 q-12,-3 -25,-12 M1,-62 q16,-10 28,-38 m-13,23 q12,-3 25,-12
+      M0,-90 q-16,-10 -26,-38 m12,23 q-12,-3 -24,-12 M0,-90 q16,-10 26,-38 m-12,23 q12,-3 24,-12
+      M0,-118 q-14,-10 -22,-36 m10,22 q-11,-3 -21,-12 M0,-118 q14,-10 22,-36 m-10,22 q11,-3 21,-12
+      M0,-146 q-10,-9 -15,-30 M0,-146 q10,-9 15,-30"/>
+    <g id="stamen">
+      <path d="M-2.500,-14 L2.500,-14 L3,-46 L-3,-46 Z"/>
+      <ellipse cx="0" cy="-46" rx="5" ry="7"/>
+    </g>
+  </defs>
+
+  <g id="leaves-back" stroke="url(#gLeafBack)">
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(-103) scale(0.780)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(103) scale(0.780)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(-78) scale(1.040)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(78) scale(1.040)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(-54) scale(1.080)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(54) scale(1.080)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(-28)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(256 425) rotate(28)"/>
+  </g>
+
+  <g id="stem">
+    <path d="M246,300 L266,300 C266,370 268,430 267,484 Q256,494 245,484 C244,430 246,370 246,300 Z" fill="url(#gStem)"/>
+  </g>
+
+  <g id="leaves-front" stroke="url(#gLeaf)">
+    <use xlink:href="#frond" href="#frond" transform="translate(254 428) rotate(-90) scale(0.960)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(258 428) rotate(91) scale(0.940)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(254 428) rotate(-65) scale(1.060)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(258 428) rotate(66) scale(1.060)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(254 428) rotate(-41) scale(1.040)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(258 428) rotate(42) scale(1.040)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(252 424) rotate(-122) scale(0.480)"/>
+    <use xlink:href="#frond" href="#frond" transform="translate(260 424) rotate(122) scale(0.480)"/>
+  </g>
+
+  <g id="petals-back" transform="translate(256 203) scale(1.040 0.990)" fill="url(#gBack)">
+    <use xlink:href="#petal" href="#petal" transform="rotate(28)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(79)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(131)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(182)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(233)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(284)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(336)"/>
+  </g>
+
+  <g id="petals-front" transform="translate(256 203) scale(1.040 0.990)">
+    <use xlink:href="#petal" href="#petal" transform="rotate(2)" fill="url(#gFrontLit)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(54)" fill="url(#gFrontLit)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(105)" fill="url(#gFrontShade)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(156)" fill="url(#gFrontShade)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(208)" fill="url(#gFrontShade)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(259)" fill="url(#gFrontLit)"/>
+    <use xlink:href="#petal" href="#petal" transform="rotate(310)" fill="url(#gFrontLit)"/>
+  </g>
+
+  <g id="petal-veins" transform="translate(256 203) scale(1.040 0.990)" fill="#D3A90F" fill-opacity="0.700">
+    <use xlink:href="#vein" href="#vein" transform="rotate(2)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(54)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(105)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(156)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(208)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(259)"/>
+    <use xlink:href="#vein" href="#vein" transform="rotate(310)"/>
+  </g>
+
+  <g id="stamens" transform="translate(256 203) scale(1.040 0.990)">
+    <circle r="41" fill="url(#gTuft)"/>
+    <g fill="#E08A0A">
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(9)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(38) scale(0.920)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(66)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(97) scale(0.940)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(125) scale(1.020)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(153) scale(0.930)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(181)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(212) scale(0.950)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(240) scale(1.020)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(269) scale(0.930)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(298)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(329) scale(0.940)"/>
+    </g>
+    <g fill="#F5AE12">
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(-6) scale(0.970)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(23) scale(1.030)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(52) scale(0.960)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(81) scale(1.030)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(111) scale(0.940)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(139) scale(1.010)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(167) scale(1.030)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(197) scale(0.960)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(226) scale(1.020)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(254) scale(0.950)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(283) scale(1.030)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(314) scale(0.980)"/>
+    </g>
+    <g fill="#FFC93C">
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(14) scale(0.660)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(50) scale(0.720)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(88) scale(0.660)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(124) scale(0.700)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(160) scale(0.660)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(195) scale(0.720)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(232) scale(0.670)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(268) scale(0.720)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(304) scale(0.680)"/>
+      <use xlink:href="#stamen" href="#stamen" transform="rotate(340) scale(0.720)"/>
+    </g>
+  </g>
+
+  <g id="centre" transform="translate(256 202)">
+    <path d="M0,-17 Q8,-18 11,-11 Q18,-7 16,1 Q18,9 10,12 Q5,18 -2,16 Q-10,17 -12,10 Q-19,5 -16,-3 Q-16,-12 -8,-13 Q-5,-18 0,-17 Z" fill="url(#gCentre)"/>
+  </g>
+</svg>

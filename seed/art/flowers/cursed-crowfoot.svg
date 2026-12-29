@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="228" y1="0" x2="286" y2="0"><stop offset="0" stop-color="#cdee92"/><stop offset="1" stop-color="#93c757"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fda68"/><stop offset="1" stop-color="#70b444"/></linearGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="84"><stop offset="0.25" stop-color="#f2ba00"/><stop offset="0.6" stop-color="#ffe02a"/><stop offset="1" stop-color="#ffee6a"/></radialGradient>
+<radialGradient id="dm" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#eefc9e"/><stop offset="0.5" stop-color="#aad23f"/><stop offset="1" stop-color="#6b9a2a"/></radialGradient>
+<radialGradient id="sd" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#f0fda6"/><stop offset="0.55" stop-color="#bbe04e"/><stop offset="1" stop-color="#86b535"/></radialGradient>
+<path id="petal" d="M-8,-14 C-20,-28 -37,-46 -35,-62 C-33,-77 -18,-82 0,-81 C18,-82 33,-77 35,-62 C37,-46 20,-28 8,-14 Z"/>
+<g id="petals">
+<use xlink:href="#petal" fill="url(#pt)"/>
+<use xlink:href="#petal" fill="url(#pt)" transform="rotate(72)"/>
+<use xlink:href="#petal" fill="url(#pt)" transform="rotate(144)"/>
+<use xlink:href="#petal" fill="url(#pt)" transform="rotate(216)"/>
+<use xlink:href="#petal" fill="url(#pt)" transform="rotate(288)"/>
+</g>
+<g id="stamens">
+<circle r="39" fill="#d29800"/>
+<g fill="none" stroke="#f8c400" stroke-width="12" stroke-linecap="round">
+<path d="M0,-30V-43M0,30V43M-30,0H-43M30,0H43M-15,-26L-21.500,-37.200M15,-26L21.500,-37.200M-15,26L-21.500,37.200M15,26L21.500,37.200M-26,-15L-37.200,-21.500M26,-15L37.200,-21.500M-26,15L-37.200,21.500M26,15L37.200,21.500"/>
+</g>
+</g>
+<g id="seed">
+<ellipse rx="30" ry="45" fill="url(#sd)"/>
+<g fill="#7aa832">
+<circle cx="-3" cy="-28" r="4.500"/><circle cx="15" cy="-18" r="4.500"/><circle cx="-16" cy="-12" r="4.500"/><circle cx="1" cy="-4" r="4.500"/><circle cx="18" cy="6" r="4.500"/><circle cx="-15" cy="12" r="4.500"/><circle cx="3" cy="21" r="4.500"/><circle cx="-9" cy="33" r="4.500"/><circle cx="16" cy="29" r="4.500"/>
+</g>
+</g>
+<g id="leaf">
+<path d="M194,428 C190,402 184,378 168,374 Q158,361 147,374 Q129,366 127,384 Q114,394 128,403 L164,426 L116,407 Q100,401 96,417 Q81,427 95,438 Q85,455 103,458 Q116,468 126,452 L166,440 L134,461 Q120,475 137,481 Q144,495 159,483 Q177,489 179,472 Q194,462 194,444 Z" fill="url(#lf)"/>
+<path d="M190,437 Q167,414 146,390 M190,437 Q150,431 112,432 M190,437 Q170,452 150,469" fill="none" stroke="#619f3d" stroke-width="7" stroke-linecap="round"/>
+</g>
+</defs>
+
+<g id="back-stalks" fill="none" stroke="#9fd062" stroke-width="24" stroke-linecap="round">
+<path d="M250,375 C235,290 150,240 147,100"/>
+<path d="M262,375 C280,280 355,230 358,90"/>
+<path d="M250,410 C215,350 140,340 123,269"/>
+<path d="M262,400 C300,350 355,345 371,278"/>
+<path d="M255,385 C252,310 250,250 250,175"/>
+</g>
+
+<g id="main-stem">
+<path d="M228,492 C233,450 230,400 236,360 C239,342 245,330 250,320 L262,322 C270,345 282,362 282,385 C280,420 281,455 286,492 Q257,498 228,492 Z" fill="url(#st)"/>
+</g>
+
+<g id="lower-leaves">
+<path d="M240,455 Q210,452 184,436" fill="none" stroke="#98cf60" stroke-width="18" stroke-linecap="round"/>
+<path d="M275,440 Q305,440 328,422" fill="none" stroke="#98cf60" stroke-width="18" stroke-linecap="round"/>
+<use xlink:href="#leaf"/>
+<use xlink:href="#leaf" transform="translate(512,-14) scale(-1,1)"/>
+</g>
+
+<g id="upper-leaves" fill="url(#lf)">
+<path d="M249,372 C222,358 200,334 190,295 C188,282 203,279 208,291 C214,310 222,322 232,329 C229,312 228,297 229,284 C231,271 246,272 247,285 C247,310 252,335 261,358 Z"/>
+<path d="M260,366 C266,335 276,315 289,297 C297,287 310,296 303,307 C295,320 290,328 288,337 C299,327 312,320 324,318 C337,316 340,332 327,335 C302,343 286,355 270,376 Z"/>
+<path d="M168,246 C160,224 147,208 127,194 C118,186 127,174 138,181 C161,196 176,217 181,242 Z"/>
+<path d="M337,224 C341,200 355,178 379,163 C390,157 399,170 388,178 C369,191 359,206 352,230 Z"/>
+</g>
+
+<g id="seed-heads">
+<use xlink:href="#seed" transform="translate(147,83) rotate(-12)"/>
+<use xlink:href="#seed" transform="translate(360,72) rotate(12)"/>
+</g>
+
+<g id="bud" transform="translate(120,260) rotate(-20)">
+<ellipse rx="25" ry="29" fill="#ffdc25"/>
+<path d="M-27,-2 C-18,8 -8,4 0,-10 C8,4 18,8 27,-2 C28,22 14,34 0,34 C-14,34 -28,22 -27,-2 Z" fill="url(#sd)"/>
+</g>
+
+<g id="side-flower" transform="translate(374,271) rotate(20) scale(0.71,0.66)">
+<use xlink:href="#petals"/>
+<use xlink:href="#stamens"/>
+<ellipse cy="-3" rx="31" ry="31" fill="url(#dm)"/>
+</g>
+
+<g id="main-flower-petals" transform="translate(249,174)">
+<use xlink:href="#petals"/>
+</g>
+<g id="main-flower-stamens" transform="translate(249,174)">
+<use xlink:href="#stamens"/>
+</g>
+<g id="main-flower-dome" transform="translate(249,174)">
+<ellipse cy="-2" rx="31" ry="31" fill="url(#dm)"/>
+<g fill="#80ac30"><circle cx="1" cy="-17" r="3.500"/><circle cx="-13" cy="-7" r="3.500"/><circle cx="14" cy="-6" r="3.500"/><circle cx="0" cy="1" r="3.500"/><circle cx="-10" cy="13" r="3.500"/><circle cx="11" cy="14" r="3.500"/></g>
+</g>
+</svg>

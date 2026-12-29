@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5E076"/><stop offset="1" stop-color="#80BD55"/></linearGradient>
+<linearGradient id="st" gradientUnits="userSpaceOnUse" x1="248" y1="0" x2="265" y2="0"><stop offset="0" stop-color="#C3D97C"/><stop offset="1" stop-color="#98B350"/></linearGradient>
+<linearGradient id="pt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC9D8"/><stop offset="1" stop-color="#F494B1"/></linearGradient>
+<linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4749A"/><stop offset="1" stop-color="#D4557F"/></linearGradient>
+<path id="l" d="M0,0C10,-13 40,-12 58,0C40,12 10,13 0,0Z"/>
+<path id="p" d="M10,-7C26,-11 41,-23 61,-22C77,-19 76,-3 70,7C63,20 43,21 29,14C21,10 15,9 10,7Z"/>
+<path id="b" d="M8,-9C24,-17 40,-9 50,0C40,9 24,16 8,9Z"/>
+<path id="c" d="M-1,-6C4,-8 9,-8 19,-9L13,-2L21,2L12,3L16,9C9,8 4,8 -1,6Z"/>
+<path id="v" d="M27,-3C40,-7 50,-16 68,-13C53,-11 42,-2 27,-3ZM28,1C42,-3 55,-3 71,-1C55,3 42,3 28,1ZM27,5C40,4 50,13 65,11C50,17 39,9 27,5Z"/>
+<g id="leaf">
+<path d="M254,450C205,385 145,350 80,361" fill="none" stroke="#93B650" stroke-width="12" stroke-linecap="round"/>
+<g fill="url(#lf)">
+<use xlink:href="#l" transform="translate(223,415) rotate(283)"/><use xlink:href="#l" transform="translate(223,415) rotate(170)"/>
+<use xlink:href="#l" transform="translate(194,390) rotate(272)"/><use xlink:href="#l" transform="translate(194,390) rotate(161)"/>
+<use xlink:href="#l" transform="translate(163,372) rotate(260)"/><use xlink:href="#l" transform="translate(163,372) rotate(148)"/>
+<use xlink:href="#l" transform="translate(130,362) rotate(248)"/><use xlink:href="#l" transform="translate(130,362) rotate(137)"/>
+<use xlink:href="#l" transform="translate(98,359) rotate(236)"/><use xlink:href="#l" transform="translate(98,359) rotate(127)"/>
+<use xlink:href="#l" transform="translate(82,361) rotate(179)"/>
+</g></g>
+</defs>
+<g id="leaf-left"><use xlink:href="#leaf"/></g>
+<g id="leaf-right"><use xlink:href="#leaf" transform="matrix(-1 0 0 1 512 -30)"/></g>
+<g id="stem"><path d="M256,485C251,420 259,330 256,240L256,66" fill="none" stroke="url(#st)" stroke-width="14" stroke-linecap="round"/></g>
+<g id="flowers-back" fill="url(#bk)">
+<use xlink:href="#p" transform="translate(259,200) rotate(80) scale(.82)"/>
+<use xlink:href="#p" transform="translate(252,150) rotate(180) scale(.82,-.82)"/>
+<use xlink:href="#p" transform="translate(260,106) rotate(-37) scale(.7)"/>
+</g>
+<g id="buds-top" fill="#E4688F">
+<use xlink:href="#b" transform="translate(256,62) rotate(-90) scale(.88)"/>
+<use xlink:href="#b" transform="translate(252,84) rotate(-120) scale(.86)"/>
+<use xlink:href="#b" transform="translate(260,77) rotate(-62) scale(.82)"/>
+<use xlink:href="#b" transform="translate(252,106) rotate(-138) scale(.8)"/>
+</g>
+<g id="flowers-middle" fill="url(#pt)">
+<use xlink:href="#p" transform="translate(250,122) rotate(196) scale(.72,-.72)"/>
+<use xlink:href="#p" transform="translate(262,137) rotate(-10) scale(.8)"/>
+<use xlink:href="#p" transform="translate(249,175) rotate(163) scale(.84,-.84)"/>
+<use xlink:href="#p" transform="translate(263,176) rotate(12) scale(.86)"/>
+</g>
+<g id="flowers-lower" fill="url(#pt)">
+<use xlink:href="#p" transform="translate(250,208) rotate(137) scale(.86,-.86)"/>
+<use xlink:href="#p" transform="translate(262,215) rotate(45) scale(.86)"/>
+</g>
+<g id="calyces" fill="#8A3B3A">
+<use xlink:href="#c" transform="translate(256,66) rotate(-90) scale(.8)"/>
+<use xlink:href="#c" transform="translate(253,86) rotate(-120) scale(.8)"/>
+<use xlink:href="#c" transform="translate(259,79) rotate(-62) scale(.8)"/>
+<use xlink:href="#c" transform="translate(253,107) rotate(-138) scale(.8)"/>
+<use xlink:href="#c" transform="translate(259,200) rotate(80) scale(.9)"/>
+<use xlink:href="#c" transform="translate(251,150) rotate(180) scale(.9,-.9)"/>
+<use xlink:href="#c" transform="translate(259,106) rotate(-37) scale(.8)"/>
+<use xlink:href="#c" transform="translate(251,122) rotate(196) scale(.85,-.85)"/>
+<use xlink:href="#c" transform="translate(261,137) rotate(-10) scale(.9)"/>
+<use xlink:href="#c" transform="translate(251,175) rotate(163) scale(.95,-.95)"/>
+<use xlink:href="#c" transform="translate(261,176) rotate(12) scale(.95)"/>
+<use xlink:href="#c" transform="translate(252,206) rotate(137) scale(.95,-.95)"/>
+<use xlink:href="#c" transform="translate(261,214) rotate(45) scale(.95)"/>
+</g>
+<g id="petal-veins" fill="#B8325F" stroke="#B8325F" stroke-width="1.5" stroke-linejoin="round">
+<use xlink:href="#v" transform="translate(259,200) rotate(80) scale(.82)"/>
+<use xlink:href="#v" transform="translate(252,150) rotate(180) scale(.82,-.82)"/>
+<use xlink:href="#v" transform="translate(260,106) rotate(-37) scale(.7)"/>
+<use xlink:href="#v" transform="translate(250,122) rotate(196) scale(.72,-.72)"/>
+<use xlink:href="#v" transform="translate(262,137) rotate(-10) scale(.8)"/>
+<use xlink:href="#v" transform="translate(249,175) rotate(163) scale(.84,-.84)"/>
+<use xlink:href="#v" transform="translate(263,176) rotate(12) scale(.86)"/>
+<use xlink:href="#v" transform="translate(250,208) rotate(137) scale(.86,-.86)"/>
+<use xlink:href="#v" transform="translate(262,215) rotate(45) scale(.86)"/>
+</g>
+<g id="petal-highlights" fill="none" stroke="#FFE3EA" stroke-width="6" stroke-linecap="round">
+<path d="M217,106Q207,99 199,104M298,113Q311,108 319,116M213,170Q197,168 191,178M309,166Q324,165 331,174M214,232Q204,239 203,251M301,234Q313,240 317,251"/>
+</g>
+</svg>

@@ -161,7 +161,8 @@ def build(key: str) -> None:
         }
         for i, r in enumerate(arrange(key, rows, days))
     ]
-    spec = {k: conf[k] for k in ("title", "blurb", "emoji")} | {"events": events}
+    spec = {k: conf[k] for k in ("title", "blurb", "emoji")}
+    spec |= {"tag": "oftheday", "events": events}
     out = ROOT / "seed" / "calendars" / f"{key}.json"
     out.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
     print(f"{len(events)} {key} -> {out.relative_to(ROOT)}")
