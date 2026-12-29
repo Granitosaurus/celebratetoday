@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="base" cx="0.36" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#A6EDBE"/><stop offset="0.55" stop-color="#74D69A"/><stop offset="1" stop-color="#55BC82"/>
+</radialGradient>
+<radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="290" gradientTransform="translate(220 148) scale(1.35 1)">
+<stop offset="0.68" stop-color="#358F61" stop-opacity="0"/><stop offset="0.82" stop-color="#358F61" stop-opacity="0.75"/><stop offset="1" stop-color="#2A7450"/>
+</radialGradient>
+<radialGradient id="lit">
+<stop offset="0" stop-color="#CDF6D9"/><stop offset="0.6" stop-color="#B5EDC6" stop-opacity="0.7"/><stop offset="1" stop-color="#A0E2B8" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="cloud">
+<stop offset="0" stop-color="#C0F0CE"/><stop offset="0.55" stop-color="#A8E6BC" stop-opacity="0.8"/><stop offset="1" stop-color="#8FD8A9" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="c"><use href="#o"/></clipPath>
+<path id="o" d="M22 232C24 135 100 78 202 82C292 86 372 130 436 188C480 228 497 272 488 320C475 390 408 426 320 430C246 434 168 424 106 386C50 352 21 298 22 232Z"/>
+</defs>
+<g id="stone-base"><use href="#o" fill="url(#base)"/></g>
+<g id="stone-shade" clip-path="url(#c)">
+<rect width="512" height="512" fill="url(#shade)"/>
+</g>
+<g id="stone-light" clip-path="url(#c)">
+<ellipse cx="180" cy="165" rx="190" ry="115" transform="rotate(-8 180 165)" fill="url(#lit)"/>
+</g>
+<g id="cloudy-patches" clip-path="url(#c)">
+<ellipse cx="355" cy="235" rx="95" ry="62" transform="rotate(30 355 235)" fill="url(#cloud)"/>
+<ellipse cx="160" cy="300" rx="100" ry="60" transform="rotate(12 160 300)" fill="url(#cloud)"/>
+<ellipse cx="290" cy="135" rx="70" ry="42" transform="rotate(20 290 135)" fill="url(#cloud)"/>
+</g>
+<g id="dark-flecks" fill="#1F5C40">
+<path d="M92 236l24-13 9 22-20 12z"/>
+<path d="M205 244l18 5-7 20-17-9z"/>
+<path d="M283 180l29-6-11 27z"/>
+<path d="M255 333l26-9 6 22-22 10z"/>
+<path d="M411 261l20 8-10 22-16-12z"/>
+<path d="M141 345l20-6-3 21z"/>
+<path d="M352 139l17 11-17 10z"/>
+</g>
+<g id="glitter-flecks" fill="#F1FDE4">
+<path d="M135 275l26-8 6 23-24 9z"/>
+<path d="M245 128l19 9-14 16-11-11z"/>
+<path d="M326 291l30 3-18 24z"/>
+<path d="M194 362l21-7 4 19-17 5z"/>
+<path d="M393 345l23-12 7 21-19 10z"/>
+<path d="M235 209l16-6 3 17-15 3z"/>
+<path d="M430 223l17 7-12 14z"/>
+</g>
+<g id="glints" fill="#F1FDE4">
+<path d="M283 232Q291 266 322 274Q291 282 283 316Q275 282 244 274Q275 266 283 232Z"/>
+<path d="M389 172Q395 200 421 206Q395 212 389 240Q383 212 357 206Q383 200 389 172Z"/>
+<path d="M98 276Q104 302 127 308Q104 314 98 340Q92 314 69 308Q92 302 98 276Z"/>
+</g>
+<g id="gloss-highlight">
+<path fill="#FFFFFF" d="M66 214C70 157 128 116 206 114C237 115 239 151 209 157C160 164 126 186 106 224C91 250 64 242 66 214Z"/>
+</g>
+</svg>

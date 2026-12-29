@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CE8CC"/><stop offset="1" stop-color="#6CCFAE"/></linearGradient>
+<linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#35B592"/><stop offset="1" stop-color="#249E80"/></linearGradient>
+<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#17766A"/><stop offset="1" stop-color="#0F6356"/></linearGradient>
+<linearGradient id="rl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6A2C0"/><stop offset="1" stop-color="#E77AA3"/></linearGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CC3A78"/><stop offset="1" stop-color="#B42868"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#851D50"/><stop offset="1" stop-color="#6E1744"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5DCEAC"/><stop offset="1" stop-color="#2CA688"/></linearGradient>
+<linearGradient id="tr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC4C8C"/><stop offset="1" stop-color="#BA2C6C"/></linearGradient>
+<clipPath id="o"><path d="M138,60 Q256,44 374,60 C440,66 484,108 486,172 Q498,256 486,340 C484,404 440,446 374,452 Q256,468 138,452 C72,446 28,404 26,340 Q14,256 26,172 C28,108 72,66 138,60Z"/></clipPath>
+<clipPath id="g"><polygon points="0,0 512,0 512,32 0,480"/></clipPath>
+<clipPath id="r"><polygon points="512,32 512,512 0,512 0,480"/></clipPath>
+</defs>
+<g id="stone-base"><path d="M138,60 Q256,44 374,60 C440,66 484,108 486,172 Q498,256 486,340 C484,404 440,446 374,452 Q256,468 138,452 C72,446 28,404 26,340 Q14,256 26,172 C28,108 72,66 138,60Z" fill="#249E80"/></g>
+<g id="green-crown-facets" clip-path="url(#o)"><g clip-path="url(#g)">
+<polygon points="126,200 -142,108 106,-90 182,150" fill="url(#gl)"/>
+<polygon points="182,150 106,-90 406,-90 330,150" fill="url(#gd)"/>
+<polygon points="330,150 406,-90 654,108 386,200" fill="url(#gl)"/>
+<polygon points="126,312 -142,404 -142,108 126,200" fill="url(#gm)"/>
+<polygon points="182,362 106,602 -142,404 126,312" fill="url(#gd)"/>
+</g></g>
+<g id="red-crown-facets" clip-path="url(#o)"><g clip-path="url(#r)">
+<polygon points="330,150 406,-90 654,108 386,200" fill="url(#rm)"/>
+<polygon points="386,200 654,108 654,404 386,312" fill="url(#rl)"/>
+<polygon points="386,312 654,404 406,602 330,362" fill="url(#rd)"/>
+<polygon points="330,362 406,602 106,602 182,362" fill="url(#rm)"/>
+<polygon points="182,362 106,602 -142,404 126,312" fill="url(#rl)"/>
+</g></g>
+<g id="table-green" clip-path="url(#g)"><polygon points="182,150 330,150 386,200 386,312 330,362 182,362 126,312 126,200" fill="url(#tg)"/></g>
+<g id="table-red" clip-path="url(#r)"><polygon points="182,150 330,150 386,200 386,312 330,362 182,362 126,312 126,200" fill="url(#tr)"/></g>
+<g id="facet-lines" clip-path="url(#o)" fill="none" stroke="#F6F3EE" stroke-linejoin="round" stroke-linecap="round">
+<polygon points="182,150 330,150 386,200 386,312 330,362 182,362 126,312 126,200" stroke-width="12" stroke-opacity="0.8"/>
+<path d="M182,150 L106,-90 M330,150 L406,-90 M386,200 L654,108 M386,312 L654,404 M330,362 L406,602 M182,362 L106,602 M126,312 L-142,404 M126,200 L-142,108" stroke-width="8" stroke-opacity="0.55"/>
+</g>
+<g id="highlights" fill="#F6F3EE"><path d="M150,212 L189,174 Q194,170 201,170 L240,170 Q251,173 242,181 L164,254 Q150,264 150,248Z"/><circle cx="160" cy="291" r="11"/></g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD84A"/><stop offset="1" stop-color="#F2B211"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7B916"/><stop offset="1" stop-color="#D98D0A"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE266"/><stop offset="1" stop-color="#F2B211"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6CCC4"/><stop offset="1" stop-color="#B4A8A0"/></linearGradient>
+<clipPath id="junction"><path d="M0 0H512V360C440 350 400 374 340 372C300 386 220 386 180 374C120 368 60 350 0 360Z"/></clipPath>
+</defs>
+<g id="rock-base-shadow">
+<path d="M67 420L92 372L150 348L250 354L350 344L420 366L445 414L420 442Q340 456 250 453Q150 456 94 444Z" fill="#8A7F78"/>
+</g>
+<g id="rock-base">
+<path d="M67 420L92 372L150 348L250 354L350 344L420 366L432 394L372 420L300 410L226 430L150 412Z" fill="url(#rock)"/>
+<path d="M67 420L150 412L226 430L212 453Q140 454 94 444Z" fill="#AA9E96"/>
+</g>
+<g id="blades-back" clip-path="url(#junction)">
+<g transform="translate(222 390) rotate(-21)">
+<path d="M-22 10C-36-60-45-130-45-200L-43-254Q-42-264-32-265L30-275Q43-276 44-264L45-190C45-120 34-50 22 10Z" fill="url(#back)"/>
+<path d="M-45-200L-43-254Q-42-264-32-265L-22-267L-25-100L-35-60C-42-110-45-150-45-200Z" fill="#FFD84A"/>
+</g>
+<g transform="translate(290 390) rotate(21)">
+<path d="M-22 10C-34-50-45-120-45-190L-44-264Q-43-276-30-275L32-265Q42-264 43-254L45-200C45-130 36-60 22 10Z" fill="url(#back)"/>
+<path d="M24-267L32-265Q42-264 43-254L45-200C45-130 36-60 22 10L18 0C26-90 26-180 24-267Z" fill="#C97F0A"/>
+</g>
+</g>
+<g id="blades-side" clip-path="url(#junction)">
+<g transform="translate(182 388) rotate(-40)">
+<path d="M-20 10C-32-40-40-90-40-140L-38-192Q-37-201-28-202L27-210Q38-211 39-200L40-140C40-90 32-40 20 10Z" fill="url(#side)"/>
+<path d="M22-209L27-210Q38-211 39-200L40-140C40-90 32-40 20 10L12 8C24-60 24-140 22-209Z" fill="#C97F0A"/>
+</g>
+<g transform="translate(330 388) rotate(40)">
+<path d="M-20 10C-32-40-40-90-40-140L-39-200Q-38-211-27-210L28-202Q37-201 38-192L40-140C40-90 32-40 20 10Z" fill="url(#side)"/>
+<path d="M19-203L28-202Q37-201 38-192L40-140C40-90 32-40 20 10L12 8C22-60 22-140 19-203Z" fill="#C97F0A"/>
+</g>
+</g>
+<g id="blade-center" clip-path="url(#junction)">
+<g transform="translate(256 385)">
+<path d="M-28 12C-42-60-53-140-53-220L-51-294Q-50-307-37-309L34-323Q48-325 49-311L53-220C53-140 42-60 28 12Z" fill="url(#main)"/>
+<path d="M-53-220L-51-294Q-50-307-37-309L-26-311L-30-70L-37-50C-47-110-53-160-53-220Z" fill="#FFE266"/>
+</g>
+</g>
+<g id="blade-shadows" clip-path="url(#junction)">
+<g transform="translate(256 385)">
+<path d="M28-322L34-323Q48-325 49-311L53-220C53-140 42-60 28 12L18 12C30-80 32-200 28-322Z" fill="#C97F0A"/>
+</g>
+<path d="M140 356Q200 366 256 362Q310 366 372 354L360 372Q300 390 256 386Q200 390 156 372Z" fill="#C97F0A" opacity=".55"/>
+</g>
+<g id="layer-lines" fill="none" stroke="#DE960C" stroke-width="12" stroke-linecap="round">
+<path transform="translate(256 385)" d="M-22-266L-20-66M7-285L7-52"/>
+<path transform="translate(222 390) rotate(-21)" d="M-18-222L-18-128M8-244L8-134" stroke="#BC7607"/>
+<path transform="translate(290 390) rotate(21)" d="M-8-244L-8-134M17-222L17-128" stroke="#BC7607"/>
+<path transform="translate(182 388) rotate(-40)" d="M-15-175L-15-75M11-185L11-70"/>
+<path transform="translate(330 388) rotate(40)" d="M-13-185L-13-70M10-175L10-75"/>
+</g>
+<g id="realgar-patches" fill="#E2571E">
+<path d="M158 372Q162 347 190 353Q219 350 220 372Q222 395 193 395Q161 397 158 372Z"/>
+<path d="M262 385Q264 364 287 367Q302 355 315 371Q326 391 303 397Q266 404 262 385Z"/>
+<path d="M335 366Q345 348 364 355Q382 367 366 381Q340 390 335 366Z"/>
+</g>
+<g id="pearly-highlights" fill="#FFF1A8">
+<path transform="translate(256 385)" d="M-43-290Q-30-306-10-302Q-4-280-13-245Q-24-205-39-200Q-48-245-43-290Z"/>
+<ellipse transform="translate(222 390) rotate(-21)" cx="-25" cy="-234" rx="13" ry="28"/>
+<ellipse transform="translate(290 390) rotate(21)" cx="-27" cy="-236" rx="12" ry="28"/>
+</g>
+</svg>

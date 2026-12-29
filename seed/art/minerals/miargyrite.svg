@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="q" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEEAE0"/><stop offset="1" stop-color="#B9B1A2"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#555A68"/><stop offset=".5" stop-color="#343740"/><stop offset="1" stop-color="#2B2D34"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1C22"/><stop offset="1" stop-color="#101115"/></linearGradient>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9B0BC"/><stop offset="1" stop-color="#6A717D"/></linearGradient>
+<radialGradient id="r"><stop offset="0" stop-color="#A3172C"/><stop offset=".6" stop-color="#7A0F1C"/><stop offset="1" stop-color="#7A0F1C" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="quartz-base">
+<path fill="url(#q)" d="M54 434 L104 392 L200 406 L340 386 L432 392 L478 434 L448 484 L306 496 L160 490 L82 476 Z"/>
+<path fill="#F2EFE7" d="M54 434 L104 392 L200 406 L340 386 L432 392 L478 434 L382 424 L270 450 L140 428 Z"/>
+<path fill="#A49C8E" d="M382 424 L478 434 L448 484 L372 492 Z"/>
+</g>
+<g id="small-crystal">
+<path fill="#373A44" d="M378 319 L444 307 L453 419 L391 432 Z"/>
+<path fill="#15161B" d="M444 307 L473 318 L480 406 L453 419 Z"/>
+<path fill="#8A919E" d="M378 319 L399 291 L453 285 L473 318 L444 307 Z"/>
+<path fill="#D5DAE2" d="M378 312 L444 300 L446 314 L379 326 Z"/>
+</g>
+<!-- main crystal: upright coordinates, tilted 15 degrees -->
+<g id="main-side-face">
+<path fill="url(#s)" transform="rotate(15 230 260)" d="M323 171 L392 122 L392 376 L323 437 Z"/>
+</g>
+<g id="main-front-face">
+<path fill="url(#f)" transform="rotate(15 230 260)" d="M103 171 L323 171 L323 437 L130 437 L103 410 Z"/>
+</g>
+<g id="main-top-bevel">
+<path fill="url(#t)" transform="rotate(15 230 260)" d="M103 171 L163 80 L353 80 L392 122 L323 171 Z"/>
+</g>
+<g id="red-glow">
+<ellipse fill="url(#r)" transform="rotate(15 230 260)" cx="174" cy="348" rx="68" ry="76"/>
+</g>
+<g id="red-glint">
+<path fill="#C4213A" transform="rotate(15 230 260)" d="M136 386 L176 304 L212 326 L180 382 Z"/>
+</g>
+<g id="striations" transform="rotate(15 230 260)" stroke="#A7AEBA" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M218 203 L218 380"/>
+<path d="M251 203 L251 405"/>
+<path d="M284 203 L284 360"/>
+</g>
+<g id="edge-highlights" transform="rotate(15 230 260)">
+<path fill="#E1E5EB" d="M100 164 L323 162 L329 171 L323 182 L103 180 Z"/>
+<path fill="#C3C9D2" d="M318 172 L389 120 L395 132 L329 182 Z"/>
+</g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8B880"/><stop offset="1" stop-color="#C48E5C"/></linearGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBFCFA"/><stop offset="1" stop-color="#E2EEF3"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE0EA"/><stop offset="1" stop-color="#A6BECD"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FBFAF4"/><stop offset="1" stop-color="#DEDBCB"/></linearGradient>
+</defs>
+<g id="rock-base">
+<path d="M38 340 L474 338 L492 412 L442 478 L318 492 L150 488 L60 456 L22 400 Z" fill="url(#rk)" stroke="url(#rk)" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="rock-facets">
+<path d="M38 340 L150 355 L112 430 L22 400 Z" fill="#E6B47C"/>
+<path d="M112 430 L150 355 L290 370 L262 448 L150 488 L60 456 Z" fill="#D09A62"/>
+<path d="M262 448 L290 370 L405 362 L442 478 L318 492 Z" fill="#B48050"/>
+<path d="M405 362 L474 338 L492 412 L442 478 Z" fill="#8C5E3C"/>
+</g>
+<g id="needles-back" stroke="#8FA3B0" stroke-width="4" stroke-linejoin="round">
+<g transform="translate(224 328) rotate(-37)"><path fill="url(#lt)" d="M-16 0V-176L0 -205 16 -176V0Z"/><path fill="url(#sh)" stroke="none" d="M0 0V-203L14 -176V0Z"/></g>
+<g transform="translate(245 325) rotate(-13)"><path fill="url(#lt)" d="M-17 0V-239L0 -270 17 -239V0Z"/><path fill="url(#sh)" stroke="none" d="M0 0V-268L15 -239V0Z"/></g>
+<g transform="translate(268 325) rotate(12.5)"><path fill="url(#lt)" d="M-17 0V-233L0 -264 17 -233V0Z"/><path fill="url(#sh)" stroke="none" d="M0 0V-262L15 -233V0Z"/></g>
+<g transform="translate(288 328) rotate(37)"><path fill="url(#lt)" d="M-16 0V-179L0 -208 16 -179V0Z"/><path fill="url(#sh)" stroke="none" d="M0 0V-206L14 -179V0Z"/></g>
+</g>
+<g id="needles-front" fill="url(#lt)" stroke="#8FA3B0" stroke-width="4" stroke-linejoin="round">
+<path transform="translate(212 332) rotate(-52)" d="M-16 0V-148L0 -176 16 -148V0Z"/>
+<path transform="translate(300 332) rotate(52)" d="M-16 0V-148L0 -176 16 -148V0Z"/>
+<path transform="translate(234 332) rotate(-25)" d="M-17 0V-213L0 -244 17 -213V0Z"/>
+<path transform="translate(278 332) rotate(25)" d="M-17 0V-207L0 -238 17 -207V0Z"/>
+<path transform="translate(256 328)" d="M-19 0V-273L0 -307 19 -273V0Z"/>
+</g>
+<g id="needle-shading" fill="url(#sh)">
+<path transform="translate(212 332) rotate(-52)" d="M0 0V-174L14 -148V0Z"/>
+<path transform="translate(300 332) rotate(52)" d="M0 0V-174L14 -148V0Z"/>
+<path transform="translate(234 332) rotate(-25)" d="M0 0V-242L15 -213V0Z"/>
+<path transform="translate(278 332) rotate(25)" d="M0 0V-236L15 -207V0Z"/>
+<path transform="translate(256 328)" d="M0 0V-305L17 -273V0Z"/>
+</g>
+<g id="crust" transform="translate(0 80) scale(1 .74)">
+<path fill="url(#cr)" d="M30 340 C30 318 56 310 80 316 C94 298 130 296 150 308 C168 288 206 286 226 300 C244 284 278 284 294 300 C314 286 348 290 362 308 C386 296 420 300 434 316 C460 308 484 322 482 342 C488 362 464 376 444 366 C436 388 402 390 390 372 C378 384 352 386 340 372 C330 400 292 402 280 378 C266 390 238 390 228 374 C214 394 180 394 170 372 C156 386 128 384 120 368 C106 388 72 386 66 366 C46 372 30 360 30 340 Z"/>
+</g>
+<g id="crust-shading" fill="#D0D0C4" transform="translate(0 80) scale(1 .74)">
+<path d="M482 342 C488 362 464 376 444 366 C436 388 402 390 390 372 C378 384 352 386 340 372 C330 400 292 402 280 378 C266 390 238 390 228 374 C214 394 180 394 170 372 C156 386 128 384 120 368 C106 388 72 386 66 366 C46 372 30 360 30 340 C38 356 54 356 68 350 C76 370 108 370 120 350 C132 368 160 368 172 354 C184 376 216 376 228 356 C244 372 268 372 282 358 C294 384 328 384 340 354 C356 368 378 368 392 354 C406 372 434 370 444 348 C462 358 478 354 482 342Z"/>
+</g>
+<g id="powder-patches" fill="#EFEDE4">
+<path d="M68 408 C70 392 96 388 112 396 C128 396 148 404 142 416 C136 428 116 422 104 430 C88 438 66 426 68 408Z"/>
+<path d="M192 448 C200 436 220 440 232 436 C250 434 268 448 254 458 C240 464 232 456 218 464 C202 470 184 460 192 448Z"/>
+<path d="M336 398 C342 386 362 384 370 394 C386 398 390 414 378 420 C370 424 372 438 358 436 C344 434 350 418 340 414 C332 410 332 406 336 398Z"/>
+</g>
+</svg>

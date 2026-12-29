@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FF8436"/><stop offset="0.55" stop-color="#F8662A"/><stop offset="1" stop-color="#D9481C"/></radialGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFD478"/><stop offset="0.5" stop-color="#FFB050" stop-opacity="0.9"/><stop offset="1" stop-color="#F58A3C" stop-opacity="0"/></radialGradient>
+<radialGradient id="bead" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FF8A4C"/><stop offset="0.6" stop-color="#E8521F"/><stop offset="1" stop-color="#B83214"/></radialGradient>
+</defs>
+<g id="pebble-body"><path fill="url(#body)" d="M30 250C28 150 92 75 190 70C270 62 330 100 390 130C450 160 474 205 468 265C462 340 400 385 310 402C220 425 130 420 80 375C45 345 31 300 30 250Z"/></g>
+<g id="pebble-shadow-edge"><path fill="#8F2410" d="M468 265C462 340 400 385 310 402C220 425 130 420 80 375C55 353 40 325 34 292C60 345 120 385 215 387C340 390 445 335 468 240Z"/></g>
+<g id="inner-glow"><ellipse cx="200" cy="300" rx="155" ry="96" fill="url(#glow)" transform="rotate(8 200 300)"/></g>
+<g id="bands" fill="none" stroke="#FFC88C" stroke-linecap="round">
+<path stroke-width="22" d="M139 124C230 92 300 140 364 169C408 190 430 215 430 248"/>
+<path stroke-width="20" opacity="0.95" d="M82 252C90 190 135 164 200 164C270 166 320 212 376 243"/>
+<path stroke-width="17" opacity="0.85" d="M83 310C110 355 165 372 230 366"/>
+</g>
+<g id="pebble-highlight"><path fill="#FFF0E0" d="M70 208C76 150 122 105 181 99C204 98 205 122 183 128C140 140 112 167 98 209C90 232 68 232 70 208Z"/></g>
+<g id="bead-back"><circle cx="426" cy="350" r="58" fill="#FFD3A0"/><circle cx="426" cy="350" r="50" fill="url(#bead)"/></g>
+<g id="bead-back-hole"><ellipse cx="443" cy="335" rx="11" ry="17" fill="#4F140B" transform="rotate(48 443 335)"/></g>
+<g id="bead-front"><circle cx="349" cy="404" r="62" fill="#FFD3A0"/><circle cx="349" cy="404" r="53" fill="url(#bead)"/></g>
+<g id="bead-front-hole"><ellipse cx="368" cy="389" rx="12" ry="18" fill="#4F140B" transform="rotate(50 368 389)"/></g>
+<g id="bead-highlights" fill="#FFF0E0"><ellipse cx="404" cy="326" rx="15" ry="9" transform="rotate(-42 404 326)"/><ellipse cx="325" cy="379" rx="17" ry="10" transform="rotate(-42 325 379)"/></g>
+</svg>

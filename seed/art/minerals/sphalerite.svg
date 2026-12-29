@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4B05A"/><stop offset="1" stop-color="#DA8A32"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B06428"/><stop offset="1" stop-color="#84441C"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#673619"/><stop offset="1" stop-color="#4A2714"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A2814"/><stop offset="1" stop-color="#2A1810"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EFEBE3"/><stop offset="1" stop-color="#D6D0C5"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFDC80"/><stop offset=".6" stop-color="#FAB444"/><stop offset="1" stop-color="#E0922F" stop-opacity=".35"/></radialGradient>
+</defs>
+<g id="matrix-shadow">
+<path fill="#B3ABA0" d="M24 390 L58 352 L130 340 L240 356 L370 342 L452 354 L488 392 L470 434 L410 453 L300 444 L190 454 L80 444 L32 424 Z"/>
+</g>
+<g id="matrix-base">
+<path fill="url(#rock)" d="M24 390 L58 352 L130 340 L240 356 L370 342 L452 354 L488 392 L436 406 L378 397 L300 415 L216 404 L140 417 L80 400 Z"/>
+<path fill="#CBC4B9" d="M140 417 L216 404 L190 454 L80 444 Z M378 397 L436 406 L410 453 L300 444 Z"/>
+</g>
+<g id="crystal-left">
+<path fill="url(#dark)" d="M84 224 L108 224 L172 322 L174 358 L142 390 L62 386 L28 348 L32 318 Z"/>
+<path fill="url(#lit)" d="M84 224 L90 246 L48 328 L32 318 Z"/>
+<path fill="#F2BC6C" d="M84 224 L108 224 L102 246 L90 246 Z"/>
+<path fill="url(#face)" d="M90 246 L102 246 L156 334 L142 358 L62 356 L48 328 Z"/>
+<path fill="#6A3819" d="M32 318 L48 328 L62 356 L62 386 L28 348 Z"/>
+</g>
+<g id="crystal-right">
+<path fill="url(#dark)" d="M402 230 L428 230 L482 320 L486 350 L454 388 L374 392 L338 358 L340 324 Z"/>
+<path fill="#E49844" d="M402 230 L408 252 L358 334 L340 324 Z"/>
+<path fill="#F2BC6C" d="M402 230 L428 230 L420 252 L408 252 Z"/>
+<path fill="url(#face)" d="M408 252 L420 252 L466 332 L452 360 L372 362 L358 334 Z"/>
+<path fill="#6A3819" d="M340 324 L358 334 L372 362 L374 392 L338 358 Z"/>
+</g>
+<g id="crystal-main-body">
+<path fill="url(#mid)" stroke="url(#mid)" stroke-width="6" stroke-linejoin="round" d="M224 60 L288 60 L394 238 L400 298 L348 378 L166 380 L112 298 L118 238 Z"/>
+</g>
+<g id="crystal-main-side-facets">
+<path fill="url(#lit)" d="M224 60 L236 114 L156 278 L118 238 Z"/>
+<path fill="#F8CA7C" d="M224 60 L288 60 L278 114 L236 114 Z"/>
+<path fill="url(#dark)" d="M288 60 L394 238 L356 278 L278 114 Z"/>
+<path fill="#DC9040" d="M118 238 L156 278 L180 320 L166 380 L112 298 Z"/>
+<path fill="#3A2012" d="M394 238 L400 298 L348 378 L332 320 L356 278 Z"/>
+<path fill="url(#mid)" d="M180 320 L332 320 L348 378 L166 380 Z"/>
+</g>
+<g id="crystal-main-front-face">
+<path fill="url(#face)" d="M236 114 L278 114 L356 278 L332 320 L180 320 L156 278 Z"/>
+</g>
+<g id="amber-glow">
+<path fill="url(#glow)" d="M352 278 L332 320 L228 320 Q298 290 352 278 Z"/>
+<path fill="url(#glow)" d="M118 292 L122 250 L156 281 L178 320 L170 362 Q140 334 118 292 Z"/>
+</g>
+<g id="highlights" fill="#FFE3B0">
+<path d="M232 128 L258 128 L200 248 L180 232 Z"/>
+<path d="M229 67 L272 67 L244 98 L234 98 Z"/>
+<path d="M408 258 L424 258 L450 302 L428 310 Z"/>
+</g>
+</svg>

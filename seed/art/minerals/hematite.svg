@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="edge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBC4B8"/><stop offset="1" stop-color="#ADA598"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F0E8"/><stop offset="1" stop-color="#E4DFD5"/></linearGradient>
+<linearGradient id="red" gradientUnits="userSpaceOnUse" x1="260" y1="270" x2="480" y2="420"><stop offset="0" stop-color="#9E2B1C"/><stop offset=".4" stop-color="#B83A23"/><stop offset="1" stop-color="#CC5030"/></linearGradient>
+<radialGradient id="dome" cx=".36" cy=".3" r=".72"><stop offset="0" stop-color="#C2C9D4"/><stop offset=".35" stop-color="#8E96A3"/><stop offset=".72" stop-color="#5B626F"/><stop offset="1" stop-color="#2B2F37"/></radialGradient>
+<radialGradient id="shad"><stop offset=".55" stop-color="#4a433b" stop-opacity=".45"/><stop offset="1" stop-color="#4a433b" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="plate-edge"><path d="M20 432H492V474Q492 486 480 486H32Q20 486 20 474Z" fill="url(#edge)"/></g>
+<g id="plate-top"><path d="M54 188Q56 180 66 180H446Q456 180 458 188L492 432Q493 440 483 440H29Q19 440 20 432Z" fill="url(#top)"/></g>
+<g id="streak">
+<path d="M270 253C319 289 379 330 438 372C462 388 486 405 477 420C468 436 446 428 422 416C364 384 291 348 226 310Z" fill="url(#red)"/>
+</g>
+<g id="lump-shadow"><ellipse cx="180" cy="290" rx="155" ry="36" fill="url(#shad)"/></g>
+<g id="lump-base"><path d="M60 180C80 130 130 100 190 95C260 95 320 140 340 220C345 260 320 280 290 284C250 310 180 310 140 290C90 300 55 270 55 230C45 210 45 195 60 180Z" fill="#25282E"/></g>
+<g id="domes-back" fill="url(#dome)">
+<circle cx="100" cy="177" r="57"/>
+<circle cx="264" cy="112" r="32"/>
+<circle cx="190" cy="137" r="70"/>
+<circle cx="278" cy="173" r="57"/>
+</g>
+<g id="domes-front" fill="url(#dome)">
+<ellipse cx="107" cy="246" rx="55" ry="52"/>
+<ellipse cx="300" cy="240" rx="48" ry="46"/>
+<ellipse cx="200" cy="237" rx="70" ry="69"/>
+</g>
+<g id="dome-shading" fill="none" stroke="#C3CAD5" stroke-linecap="round" stroke-width="11" opacity=".75">
+<path d="M255 265Q237 293 204 295"/>
+<path d="M337 250Q330 270 312 276"/>
+<path d="M147 265Q134 286 110 288"/>
+</g>
+<g id="highlights" fill="#E3E8EE">
+<ellipse cx="164" cy="105" rx="30" ry="19" transform="rotate(-30 164 105)"/>
+<ellipse cx="173" cy="207" rx="29" ry="18" transform="rotate(-32 173 207)"/>
+<ellipse cx="78" cy="153" rx="21" ry="13" transform="rotate(-40 78 153)"/>
+<ellipse cx="272" cy="144" rx="23" ry="13" transform="rotate(-25 272 144)"/>
+<ellipse cx="86" cy="225" rx="17" ry="11" transform="rotate(-35 86 225)"/>
+</g>
+</svg>
