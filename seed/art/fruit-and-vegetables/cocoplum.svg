@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66b84a"/><stop offset="1" stop-color="#3f8f3c"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bce86a"/><stop offset="1" stop-color="#74bd48"/></linearGradient>
+<clipPath id="c"><ellipse cx="153" cy="354" rx="78" ry="82"/><ellipse cx="320" cy="298" rx="78" ry="82"/></clipPath>
+<radialGradient id="skin" cx=".36" cy=".3" r=".75"><stop offset="0" stop-color="#fbc3c9"/><stop offset=".5" stop-color="#ee8ea2"/><stop offset="1" stop-color="#c95876"/></radialGradient>
+<radialGradient id="blush" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ac3458" stop-opacity=".95"/><stop offset=".55" stop-color="#b94a68" stop-opacity=".75"/><stop offset="1" stop-color="#b94a68" stop-opacity="0"/></radialGradient>
+<radialGradient id="flesh" cx=".38" cy=".33" r=".72"><stop offset="0" stop-color="#fffaf3"/><stop offset=".7" stop-color="#fdf0e2"/><stop offset="1" stop-color="#ead0c0"/></radialGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebc686"/><stop offset="1" stop-color="#c29256"/></linearGradient>
+<mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<rect width="512" height="512" fill="#fff"/>
+<path transform="translate(245,200) rotate(166)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z" fill="#000"/>
+<path transform="translate(260,194) rotate(16)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z" fill="#000"/>
+</mask>
+</defs>
+<g id="twig"><path d="M258,28 C248,80 268,130 254,185 C248,210 244,230 240,250" fill="none" stroke="#7A5236" stroke-width="17" stroke-linecap="round"/></g>
+<g id="leaves-back" fill="url(#lb)">
+<path transform="translate(249,156) rotate(209)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z"/>
+<path transform="translate(266,148) rotate(-33)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z"/>
+</g>
+<g id="leaves-front" fill="url(#lf)">
+<path transform="translate(245,200) rotate(166)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z"/>
+<path transform="translate(260,194) rotate(16)" d="M0,0 C18,-30 58,-75 115,-75 C166,-75 197,-46 196,-13 Q195,-5 184,0 Q195,5 196,13 C197,46 166,75 115,75 C58,75 18,30 0,0Z"/>
+</g>
+<g id="leaf-midribs">
+<g mask="url(#m)" fill="#bcdc8a">
+<path transform="translate(249,156) rotate(209)" d="M4,-7 C60,-8 120,-5 166,-4 Q173,0 166,4 C120,5 60,8 4,7Z"/>
+<path transform="translate(266,148) rotate(-33)" d="M4,-7 C60,-8 120,-5 166,-4 Q173,0 166,4 C120,5 60,8 4,7Z"/>
+</g>
+<g fill="#e0f0a8">
+<path transform="translate(245,200) rotate(166)" d="M4,-7 C60,-8 120,-5 166,-4 Q173,0 166,4 C120,5 60,8 4,7Z"/>
+<path transform="translate(260,194) rotate(16)" d="M4,-7 C60,-8 120,-5 166,-4 Q173,0 166,4 C120,5 60,8 4,7Z"/>
+</g>
+</g>
+<g id="fruit-stalks" fill="none" stroke="#7A5236" stroke-linecap="round">
+<path d="M258,28 C248,80 268,130 254,185 C248,210 244,230 240,248" stroke-width="15"/>
+<path d="M242,240 Q190,245 166,285" stroke-width="16"/>
+<path d="M250,205 Q298,198 316,232" stroke-width="16"/>
+</g>
+<g id="fruit-left"><ellipse cx="153" cy="354" rx="78" ry="82" fill="url(#skin)"/></g>
+<g id="fruit-right"><ellipse cx="320" cy="298" rx="78" ry="82" fill="url(#skin)"/></g>
+<g id="fruit-blush" clip-path="url(#c)">
+<ellipse cx="185" cy="375" rx="46" ry="60" fill="url(#blush)"/>
+<ellipse cx="358" cy="292" rx="40" ry="62" fill="url(#blush)"/>
+</g>
+<g id="fruit-highlights" fill="#fde4e2">
+<ellipse cx="124" cy="320" rx="24" ry="15" transform="rotate(-40 124 320)"/>
+<ellipse cx="290" cy="265" rx="23" ry="14" transform="rotate(-40 290 265)"/>
+</g>
+<g id="cut-fruit-skin"><ellipse cx="364" cy="406" rx="85" ry="87" fill="#b94a68"/></g>
+<g id="cut-fruit-flesh"><ellipse cx="362" cy="404" rx="74" ry="76" fill="url(#flesh)"/></g>
+<g id="cut-fruit-stone"><path d="M362,354 C387,356 405,379 405,406 C405,435 386,455 362,457 C338,455 319,435 319,406 C319,379 337,356 362,354Z" fill="url(#stone)"/></g>
+<g id="stone-ridges" fill="none" stroke="#7A5236" stroke-width="9" stroke-linecap="round">
+<path d="M361,366 Q356,406 362,445"/>
+<path d="M343,375 Q327,406 342,437"/>
+<path d="M381,375 Q396,404 382,437"/>
+</g>
+</svg>

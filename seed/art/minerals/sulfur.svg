@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF26A"/><stop offset="1" stop-color="#FFE93B"/></linearGradient>
+<linearGradient id="hi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCC8"/><stop offset="1" stop-color="#FFF9A8"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBDB22"/><stop offset="1" stop-color="#F7CF14"/></linearGradient>
+<linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E5B210"/><stop offset="1" stop-color="#D9A40C"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E0D4"/><stop offset=".55" stop-color="#C9C1B1"/><stop offset="1" stop-color="#B9B0A0"/></linearGradient>
+</defs>
+<g id="rock-shadow">
+<path fill="#857C6E" d="M40 420 L80 372 L170 362 L350 358 L440 378 L478 428 L446 472 L360 492 L240 484 L140 492 L68 468 Z" stroke="#857C6E" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="rock-base">
+<path fill="url(#rock)" d="M42 418 L82 374 L128 380 L170 358 L256 372 L346 354 L386 378 L438 378 L474 426 L420 446 L350 466 L250 454 L160 468 L90 446 Z" stroke="url(#rock)" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="crystal-left">
+<g transform="translate(172 404) rotate(-34)"><path fill="url(#mid)" stroke="#C99409" stroke-width="12" stroke-linejoin="round" d="M-21 -228 L21 -228 L55 -92 L36 30 L-36 30 L-55 -92 Z"/></g>
+</g>
+<g id="crystal-left-facets">
+<g transform="translate(172 404) rotate(-34)">
+<path fill="url(#mid)" d="M-21 -228 L21 -228 L55 -92 L36 30 L-36 30 L-55 -92 Z"/>
+<path fill="url(#lit)" d="M-21 -228 L2 -228 L-6 -92 L-55 -92 Z"/>
+<path fill="url(#sh)" d="M21 -228 L55 -92 L36 30 L8 30 L22 -92 L2 -228 Z"/>
+<path fill="url(#hi)" d="M-21 -228 L21 -228 L10 -213 L-15 -213 Z"/>
+</g>
+</g>
+<g id="crystal-right">
+<g transform="translate(348 406) rotate(34)"><path fill="url(#mid)" stroke="#C99409" stroke-width="12" stroke-linejoin="round" d="M-18 -180 L18 -180 L45 -76 L30 30 L-30 30 L-45 -76 Z"/></g>
+</g>
+<g id="crystal-right-facets">
+<g transform="translate(348 406) rotate(34)">
+<path fill="url(#mid)" d="M-18 -180 L18 -180 L45 -76 L30 30 L-30 30 L-45 -76 Z"/>
+<path fill="url(#lit)" d="M-18 -180 L2 -180 L-6 -76 L-45 -76 Z"/>
+<path fill="url(#sh)" d="M18 -180 L45 -76 L30 30 L8 30 L18 -76 L2 -180 Z"/>
+<path fill="url(#hi)" d="M-18 -180 L18 -180 L9 -165 L-13 -165 Z"/>
+</g>
+</g>
+<g id="crystal-main">
+<path fill="url(#mid)" stroke="#D9A40C" stroke-width="10" stroke-linejoin="round" d="M218 32 L298 32 L380 244 L326 420 L190 420 L136 244 Z"/>
+</g>
+<g id="crystal-main-facets">
+<path fill="url(#lit)" d="M218 32 L264 54 L236 250 L136 244 Z"/>
+<path fill="url(#sh)" d="M298 32 L380 244 L326 420 L292 420 L320 250 L264 54 Z"/>
+<path fill="url(#lit)" d="M264 54 L320 250 L236 250 Z"/>
+<path fill="url(#mid)" d="M136 244 L236 250 L232 420 L190 420 Z"/>
+<path fill="url(#mid)" d="M236 250 L320 250 L292 420 L232 420 Z"/>
+<path fill="url(#hi)" d="M218 32 L298 32 L264 56 Z"/>
+</g>
+<g id="highlights">
+<path fill="url(#hi)" d="M218 44 L246 60 L206 222 L154 234 Z"/>
+</g>
+<g id="rock-front">
+<path fill="url(#rock)" stroke="url(#rock)" stroke-width="8" stroke-linejoin="round" d="M42 420 L86 398 L126 404 L158 372 L200 392 L240 378 L286 398 L330 374 L364 390 L398 376 L434 404 L474 428 L444 468 L360 488 L240 480 L140 488 L70 466 Z"/>
+<path fill="#ECE7DD" d="M86 398 L126 404 L158 372 L200 392 L172 426 L104 434 L52 422 Z"/>
+<path fill="#857C6E" d="M364 390 L398 376 L434 404 L474 428 L444 468 L360 488 L384 434 Z"/>
+<path fill="#A0977F" d="M200 392 L240 378 L286 398 L270 440 L172 426 Z" opacity=".45"/>
+</g>
+</svg>

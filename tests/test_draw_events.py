@@ -19,6 +19,7 @@ TODAY = date(2026, 12, 23)
 def folders(tmp_path, monkeypatch):
     monkeypatch.setattr(draw_events, "OUT", tmp_path / "work")
     monkeypatch.setattr(draw_events, "PUBLISHED", tmp_path / "art")
+    monkeypatch.setattr(draw_events, "DRAWN", ("animals",))
     rows = [
         {"name": name, "month": month, "day": day}
         for name, month, day in [
@@ -51,3 +52,10 @@ def test_dry_run_draws_nothing(folders, monkeypatch, capsys):
     out = capsys.readouterr().out
     assert "4 events still to draw, taking 2" in out
     assert "animals/today" in out and "new-year" not in out
+
+
+def test_backfill_takes_a_calendar_with_nothing_drawn_yet(folders, monkeypatch, capsys):
+    monkeypatch.setattr(draw_events, "DRAWN", ("animals", "dishes"))
+    monkeypatch.setattr(sys, "argv", ["draw_events.py", "--backfill", "--dry-run", "--limit", "99"])
+    assert draw_events.main() == 0
+    assert "dishes/today" in capsys.readouterr().out

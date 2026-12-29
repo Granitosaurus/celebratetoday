@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8CCB6C"/><stop offset="1" stop-color="#549A4A"/>
+  </linearGradient>
+  <linearGradient id="barkG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#F2DFB2"/><stop offset="0.55" stop-color="#DCC08A"/><stop offset="1" stop-color="#B3955F"/>
+  </linearGradient>
+  <radialGradient id="figG" cx="0.36" cy="0.32" r="0.74">
+    <stop offset="0" stop-color="#FFC98F"/><stop offset="0.5" stop-color="#F58F58"/><stop offset="1" stop-color="#CF4E3A"/>
+  </radialGradient>
+  <radialGradient id="sideG" cx="0.36" cy="0.32" r="0.74">
+    <stop offset="0" stop-color="#F4A06A"/><stop offset="0.5" stop-color="#D96844"/><stop offset="1" stop-color="#A23529"/>
+  </radialGradient>
+  <radialGradient id="blushG" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#D23C38" stop-opacity="0.85"/><stop offset="1" stop-color="#D23C38" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="hiG" cx="0.5" cy="0.5" r="0.5">
+    <stop offset="0" stop-color="#FFEBCB"/><stop offset="1" stop-color="#F6BE8A" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+<g id="leaf-left" transform="translate(0 56)">
+  <path fill="url(#leafG)" d="M234 126 C136 28 -34 194 34 328 C150 408 332 224 234 126Z"/>
+</g>
+<g id="leaf-right" transform="translate(0 56)">
+  <path fill="url(#leafG)" d="M278 126 C376 28 546 194 478 328 C362 408 180 224 278 126Z"/>
+</g>
+<g id="leaf-veins" transform="translate(0 56)" fill="none" stroke="#DCEBA8" stroke-linecap="round">
+  <path stroke-width="14" d="M226 134 C164 196 108 252 50 312"/>
+  <path stroke-width="12" d="M190 170 Q166 126 124 114 M154 206 Q116 166 72 170 M114 246 Q84 222 54 230 M190 170 Q226 200 226 248 M154 206 Q190 240 184 292 M114 246 Q142 278 134 322"/>
+  <path stroke-width="14" d="M286 134 C348 196 404 252 462 312"/>
+  <path stroke-width="12" d="M322 170 Q346 126 388 114 M358 206 Q396 166 440 170 M398 246 Q428 222 458 230 M322 170 Q286 200 286 248 M358 206 Q322 240 328 292 M398 246 Q370 278 378 322"/>
+</g>
+<g id="branch" transform="translate(0 36)">
+  <path fill="url(#barkG)" d="M44 100 C120 84 180 108 256 102 C340 96 390 74 466 82 C486 90 488 142 468 152 C400 148 350 172 260 176 C180 180 118 154 48 170 C30 160 26 110 44 100Z"/>
+</g>
+<g id="branch-shading" transform="translate(0 36)">
+  <ellipse cx="466" cy="117" rx="15" ry="35" fill="#FBEBC2" transform="rotate(-6 466 117)"/>
+  <ellipse cx="466" cy="117" rx="6" ry="18" fill="#B3955F" transform="rotate(-6 466 117)"/>
+  <path fill="none" stroke="#A98C58" stroke-width="8" stroke-linecap="round" d="M76 128 Q100 122 126 128 M340 118 Q368 108 398 110 M196 132 Q216 136 236 134"/>
+</g>
+<g id="stalks" transform="translate(0 36)" fill="none" stroke="#9DAA55" stroke-linecap="round">
+  <path stroke-width="24" d="M192 158 Q166 180 165 224"/>
+  <path stroke-width="24" d="M320 158 Q346 180 347 224"/>
+  <path stroke-width="27" d="M256 164 Q261 190 256 236"/>
+</g>
+<g id="fig-left" transform="translate(0 36)">
+  <path fill="url(#sideG)" d="M165 210 C178 210 183 219 199 225 C228 237 244 261 242 290 C240 335 208 362 165 362 C122 362 90 335 88 290 C86 261 102 237 131 225 C147 219 152 210 165 210Z"/>
+</g>
+<g id="fig-right" transform="translate(0 36)">
+  <path fill="url(#sideG)" d="M347 210 C360 210 365 219 381 225 C410 237 426 261 424 290 C422 335 390 362 347 362 C304 362 272 335 270 290 C268 261 284 237 313 225 C329 219 334 210 347 210Z"/>
+</g>
+<g id="fig-front" transform="translate(0 36)">
+  <path fill="url(#figG)" d="M256 222 C272 222 278 234 300 242 C335 255 356 288 354 329 C352 392 310 428 256 428 C202 428 160 392 158 329 C156 288 177 255 212 242 C234 234 240 222 256 222Z"/>
+</g>
+<g id="fig-blush" transform="translate(0 36)" fill="url(#blushG)">
+  <ellipse cx="304" cy="358" rx="48" ry="58"/>
+  <ellipse cx="122" cy="310" rx="32" ry="40"/>
+  <ellipse cx="392" cy="300" rx="32" ry="44"/>
+</g>
+<g id="fig-highlights" transform="translate(0 36)" fill="url(#hiG)">
+  <ellipse cx="213" cy="293" rx="36" ry="28" transform="rotate(-35 213 293)"/>
+  <ellipse cx="128" cy="258" rx="27" ry="20" transform="rotate(-35 128 258)"/>
+  <ellipse cx="375" cy="254" rx="24" ry="18" transform="rotate(-35 375 254)"/>
+</g>
+<g id="fig-ostioles" transform="translate(0 36)">
+  <ellipse cx="134" cy="340" rx="24" ry="17" fill="#FFCB96" transform="rotate(25 134 340)"/>
+  <ellipse cx="133" cy="341" rx="13" ry="9" fill="#4A1D18" transform="rotate(25 133 341)"/>
+  <ellipse cx="378" cy="340" rx="24" ry="17" fill="#FFCB96" transform="rotate(-25 378 340)"/>
+  <ellipse cx="379" cy="341" rx="13" ry="9" fill="#4A1D18" transform="rotate(-25 379 341)"/>
+  <ellipse cx="256" cy="405" rx="30" ry="20" fill="#FFCB96"/>
+  <ellipse cx="256" cy="406" rx="17" ry="11" fill="#4A1D18"/>
+</g>
+</svg>

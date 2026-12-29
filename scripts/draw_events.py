@@ -28,7 +28,8 @@ Finished steps are skipped, so a run can be stopped and started again.
 With --photos DIR the spec and the drawing also get reference photos (DIR/<slug>-1.jpg, -2 ...), for
 species a model knows too little about. Events without photos there are drawn as usual.
 
---backfill is the everyday one: run it whenever there are credits to spare. It takes events that
+--backfill is the everyday one: run it whenever there are credits to spare. It covers the calendars
+in DRAWN (add a new one there), or just the one given with --calendar. It takes events that
 have no drawing yet, half-done ones first, then the days coming up soonest, so what it makes is
 soon seen. A drawing costs roughly $0.30 at API prices.
 
@@ -68,6 +69,11 @@ from celebratetoday.slugs import slugify  # noqa: E402
 
 OUT = ROOT / "data" / "event-art"
 PUBLISHED = ROOT / "seed" / "art"
+# What --backfill draws. A list, not the folders in seed/art: a new calendar has none yet.
+DRAWN = (
+    *("animals", "dishes", "events", "flowers"),
+    *("fruit-and-vegetables", "holidays-au", "minerals", "mushrooms"),
+)
 CHOICES = "choices.json"  # in OUT: what review_art.py was told, {"animals/capybara": {"redo": why}}
 MODELS = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6"}
 SPEC_CAP, DRAW_CAP, CHECK_CAP = "0.30", "1.50", "0.40"  # safety stop per call, in API-price dollars
@@ -636,7 +642,7 @@ def backfill(calendars: list[str], today: date) -> list[dict]:
 
 def choose(args: argparse.Namespace) -> list[dict]:
     if args.backfill:
-        names = [args.calendar] if args.calendar else [c.name for c in drawn_calendars(PUBLISHED)]
+        names = [args.calendar] if args.calendar else list(DRAWN)
         rows = backfill(names, date.today())
     elif args.pilot:
         rows = []

@@ -143,23 +143,14 @@
 
   {% if features %}
   {% set dq = ('date=' ~ scoped_key ~ '&amp;') | safe if scoped_key %}
-  <section class="features" id="feats" aria-labelledby="feat-h" data-feats>
+  <section class="features" id="feats" aria-labelledby="feat-h">
     <header class="section-head">
       <h2 class="section-title" id="feat-h"><a href="/calendars?tag=oftheday">{{ t('Of the day') }}</a></h2>
-      {# Four cards fit; the arrows move the row on by one, round and round (links without JS). #}
-      {% if features | length > feats_max %}
-      <nav class="names-nav" aria-label="{{ t('Of the day') }}">
-        <a class="names-arrow" rel="nofollow" href="?{{ dq }}feats={{ features[-1].calendar.slug }}#feats" data-feats-step="-1" aria-label="{{ t('Previous') }}" title="{{ t('Previous') }}">‹</a>
-        <span class="lbl kicker">{{ feats_max }} / {{ features | length }}</span>
-        <a class="names-arrow" rel="nofollow" href="?{{ dq }}feats={{ features[1].calendar.slug }}#feats" data-feats-step="1" aria-label="{{ t('Next') }}" title="{{ t('Next') }}">›</a>
-      </nav>
-      {% endif %}
     </header>
     <div class="features-grid">
       {% for f in features %}
       {% set slug = f.calendar.slug %}{% set n = f.events | length %}
       {% set shown = feat_shown.get(slug, 0) if feat_shown.get(slug, 0) < n else 0 %}
-      {% set dq = (('date=' ~ scoped_key ~ '&amp;' if scoped_key else '') ~ ('feats=' ~ feats_from ~ '&amp;' if feats_from else '')) | safe %}
       {# One card per calendar; its arrows step through the day's events (links without JS). #}
       <div class="feature" id="feat-{{ slug }}" data-cycle>
         <div class="feature-head">

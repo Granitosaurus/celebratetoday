@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pod" gradientUnits="userSpaceOnUse" x1="223" y1="246" x2="289" y2="304"><stop offset="0" stop-color="#9A5A36"/><stop offset=".5" stop-color="#753F24"/><stop offset="1" stop-color="#4A2A1A"/></linearGradient>
+<linearGradient id="seg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="-126"><stop offset="0" stop-color="#D5DA78"/><stop offset=".45" stop-color="#FAF4A8"/><stop offset="1" stop-color="#E4E27C"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBE0"/><stop offset="1" stop-color="#F7E9A8"/></linearGradient>
+<path id="p" d="M65 462C153 361 291 201 379 99C392 84 401 69 412 54C431 28 466 27 484 47C499 65 498 86 483 96C473 102 463 92 470 83C477 74 476 65 468 59C458 52 445 57 436 72C427 88 424 114 413 127C325 228 187 389 99 490C89 501 75 499 66 491C58 482 57 472 65 462Z"/>
+<path id="s" d="M0 0C-16-20-27-55-22-88C-18-112-7-132 0-138C7-132 18-112 22-88C27-55 16-20 0 0Z"/>
+</defs>
+<g id="pod-back"><use href="#p" fill="url(#pod)" transform="matrix(-1 0 0 1 512 0)"/></g>
+<g id="pod-back-wrinkles" transform="matrix(-1 0 0 1 512 0)" fill="none" stroke="#2B160D" stroke-width="6" stroke-linecap="round">
+<path d="M90 468Q128 428 162 385T232 307M306 222Q345 180 394 119T436 62M112 464Q140 434 170 397"/>
+</g>
+<g id="pod-back-highlight" transform="matrix(-1 0 0 1 512 0)" fill="none" stroke="#B57C55" stroke-width="8" stroke-linecap="round">
+<path d="M78 462L204 317M310 195L385 109C408 80 420 45 448 42"/>
+</g>
+<g id="pod-front"><use href="#p" fill="url(#pod)"/></g>
+<g id="pod-front-wrinkles" fill="none" stroke="#2B160D" stroke-width="6" stroke-linecap="round">
+<path d="M90 468Q128 428 162 385T232 307M306 222Q345 180 394 119T436 62M112 464Q140 434 170 397"/>
+</g>
+<g id="pod-front-highlight" fill="none" stroke="#B57C55" stroke-width="8" stroke-linecap="round">
+<path d="M78 462L204 317M310 195L385 109C408 80 420 45 448 42"/>
+</g>
+<g id="flower-sepals" fill="url(#seg)">
+<use href="#s" transform="translate(256 278)"/>
+<use href="#s" transform="translate(256 278) rotate(142)"/>
+<use href="#s" transform="translate(256 278) rotate(-142)"/>
+</g>
+<g id="flower-petals" fill="url(#seg)">
+<use href="#s" transform="translate(256 278) rotate(73)"/>
+<use href="#s" transform="translate(256 278) rotate(-73)"/>
+</g>
+<g id="petal-shading" fill="#B4BA50" transform="translate(256 278) scale(1.09) translate(-256 -278)">
+<path d="M253 264Q249 220 256 176Q263 220 259 264ZM267 273Q310 254 354 248Q314 268 268 281ZM245 273Q202 254 158 248Q198 268 244 281Z" opacity=".8"/>
+<path d="M242 266C238 298 226 312 211 332Q202 352 222 356Q228 374 243 365Q256 380 269 365Q284 374 290 356Q310 352 301 332C286 312 274 298 270 266Q256 254 242 266Z"/>
+</g>
+<g id="flower-lip" transform="translate(256 278) scale(1.1) translate(-256 -278)"><path fill="url(#lip)" d="M244 268C241 296 232 311 218 329Q208 346 225 348Q229 364 243 356Q256 372 269 356Q283 364 287 348Q304 346 294 329C280 311 271 296 268 268Q256 258 244 268Z"/></g>
+<g id="lip-throat" transform="translate(256 278) scale(1.1) translate(-256 -278)"><ellipse cx="256" cy="333" rx="24" ry="19" fill="#E89A16"/><ellipse cx="256" cy="329" rx="14" ry="10" fill="#C87408"/></g>
+</svg>

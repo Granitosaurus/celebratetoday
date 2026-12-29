@@ -113,8 +113,7 @@ Use these words in UI, code and docs. ("entry", "dataset", "set" were the protot
   fetched until shown. The classifieds show the country calendars as one "Countries" ad.
 - **Front page widgets** (2026-12-22): "of the day" cards carry up to `FRONT_FEATURE_MAX`
   events and step through them with ↑/↓ (`data-cycle` in app.js; `?feat=<slug>.<n>` without
-  JS). Six cards, four on show: the arrows in the heading move the end card to the other end
-  (`data-feats`; `?feats=<slug>` names the first card without JS). Today's stories (the lead) step the same way with ‹/› (`?story=<n>`), and the list under
+  JS). Eight cards, all on show: two rows of four, two columns on narrow screens. Today's stories (the lead) step the same way with ‹/› (`?story=<n>`), and the list under
   them picks one directly (`data-cycle-pick`). The country row pads a short day with `cta_card` invitations; the first links to
   `/events/new?date=mm-dd&country=XX`, which preselects the scope.
 - **Calendar tags** (2026-12-29): `services.CALENDAR_TAGS`, read as `shown_tag` from
@@ -174,7 +173,7 @@ drawing of the event instead. The watch, exports and API keep the emoji.
   the cost and usually too strict. Its docstring has the commands. Working files are in `data/event-art/`, which is not in git.
 - **Backfilled** a few at a time, by hand, because drawing uses a lot of credits:
   `draw_events.py --backfill --limit 20` takes the next events without a drawing (soonest day
-  first; `--dry-run` lists them), then `review_art.py`, then `publish_art.py` and a commit.
+  first; `--dry-run` lists them) in the calendars its `DRAWN` lists (add a new one there), then `review_art.py`, then `publish_art.py` and a commit.
 - **Reviewed** with `scripts/review_art.py`, a local page to mark drawings for redo,
   before publishing.
 - **Published** by `scripts/publish_art.py` to `seed/art/<calendar>/<slug>.svg` (committed: a

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B4E477"/><stop offset="1" stop-color="#66B043"/></linearGradient>
+<radialGradient id="bry" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF625C"/><stop offset=".6" stop-color="#E12A37"/><stop offset="1" stop-color="#AE1828"/></radialGradient>
+<radialGradient id="pt" gradientUnits="userSpaceOnUse" cx="240" cy="300" r="100"><stop offset="0" stop-color="#FFFDF5"/><stop offset=".55" stop-color="#FFFDF5"/><stop offset="1" stop-color="#C5CADB"/></radialGradient>
+<path id="leaflet" d="M0 0 C10 -6 24 -18 34 -34 L54 -48 Q50 -56 48 -62 L64 -82 Q58 -88 54 -92 L62 -118 Q55 -119 49 -120 L49 -146 Q42 -144 36 -143 L28 -167 Q23 -164 17 -162 Q10 -176 0 -184 Q-10 -176 -17 -162 Q-23 -164 -28 -167 L-36 -143 Q-42 -144 -49 -146 L-49 -120 Q-55 -119 -62 -118 L-54 -92 Q-58 -88 -64 -82 L-48 -62 Q-50 -56 -54 -48 L-34 -34 C-24 -18 -10 -6 0 0Z"/>
+<path id="vein" fill="none" stroke="#DDF0A8" stroke-linecap="round" d="M0 -4 L0 -150 M0 -54 L30 -80 M0 -54 L-30 -80 M0 -100 L26 -124 M0 -100 L-26 -124"/>
+<path id="berry" d="M0 0 C36 -4 63 16 63 50 C63 90 30 150 0 150 C-30 150 -63 90 -63 50 C-63 16 -36 -4 0 0Z"/>
+<g id="sep" fill="#4F9A3A"><path d="M-10 -8 Q-42 -18 -72 14 Q-38 24 -6 8Z M10 -8 Q42 -18 72 14 Q38 24 6 8Z M-12 0 Q-30 18 -32 48 Q-4 34 8 6Z M12 0 Q30 18 32 48 Q4 34 -8 6Z M-13 2 Q-24 -22 -46 -30 Q-12 -36 6 -8Z M13 2 Q24 -22 46 -30 Q12 -36 -6 -8Z"/><ellipse cy="0" rx="20" ry="12"/></g>
+<g id="s"><circle r="8.5" fill="#9E1424" cx="1.5" cy="2.5"/><circle r="7" fill="#F2C14E"/></g>
+<g id="seedset"><use href="#s" x="-31" y="39"/><use href="#s" x="2" y="47"/><use href="#s" x="35" y="37"/><use href="#s" x="-60" y="58"/><use href="#s" x="-20" y="72"/><use href="#s" x="21" y="73"/><use href="#s" x="59" y="65"/><use href="#s" x="-40" y="98"/><use href="#s" x="0" y="100"/><use href="#s" x="39" y="99"/><use href="#s" x="-17" y="126"/><use href="#s" x="19" y="125"/></g>
+</defs>
+<g id="stalks" fill="none" stroke="#98C060" stroke-width="12" stroke-linecap="round">
+<path d="M256 488 L256 204"/>
+</g>
+<g id="leaf-left"><use href="#leaflet" fill="url(#lf)" transform="translate(250 204) rotate(-73)"/></g>
+<g id="leaf-right"><use href="#leaflet" fill="url(#lf)" transform="translate(262 204) rotate(73)"/></g>
+<g id="leaf-centre"><use href="#leaflet" fill="url(#lf)" transform="translate(256 204)"/></g>
+<g id="leaf-veins" stroke-width="10">
+<use href="#vein" transform="translate(250 204) rotate(-73)"/><use href="#vein" transform="translate(262 204) rotate(73)"/><use href="#vein" transform="translate(256 204)"/>
+<circle cx="256" cy="204" r="10" fill="#DDF0A8"/>
+<path fill="none" stroke="#A3C76D" stroke-width="12" stroke-linecap="round" d="M256 360 C240 236 214 190 170 192 C126 196 106 250 108 318 M256 360 C272 220 300 172 342 174 C386 178 404 230 404 298"/>
+</g>
+<g id="flower-petals" fill="url(#pt)" stroke="#AEB4C8" stroke-width="4">
+<path d="M256 320 C206 292 214 240 256 240 C298 240 306 292 256 320Z"/>
+<path d="M256 320 C206 292 214 240 256 240 C298 240 306 292 256 320Z" transform="rotate(72 256 320)"/>
+<path d="M256 320 C206 292 214 240 256 240 C298 240 306 292 256 320Z" transform="rotate(144 256 320)"/>
+<path d="M256 320 C206 292 214 240 256 240 C298 240 306 292 256 320Z" transform="rotate(216 256 320)"/>
+<path d="M256 320 C206 292 214 240 256 240 C298 240 306 292 256 320Z" transform="rotate(288 256 320)"/>
+</g>
+<g id="flower-centre"><circle cx="256" cy="320" r="29" fill="#D99A14"/><circle cx="254" cy="317" r="24" fill="#F0C62E"/></g>
+<g id="berry-back"><use href="#berry" fill="url(#bry)" transform="translate(404 298)"/></g>
+<g id="berry-back-seeds"><use href="#seedset" transform="translate(404 298)"/></g>
+<g id="berry-back-sepals"><use href="#sep" transform="translate(404 298)"/></g>
+<g id="berry-front"><use href="#berry" fill="url(#bry)" transform="translate(108 318)"/></g>
+<g id="berry-front-seeds"><use href="#seedset" transform="translate(108 318)"/></g>
+<g id="berry-front-sepals"><use href="#sep" transform="translate(108 318)"/></g>
+<g id="highlights" fill="#FF9A92" opacity=".75"><ellipse cx="73" cy="361" rx="9" ry="16" transform="rotate(30 73 361)"/><ellipse cx="369" cy="341" rx="9" ry="16" transform="rotate(30 369 341)"/></g>
+</svg>

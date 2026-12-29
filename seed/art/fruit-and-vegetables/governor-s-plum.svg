@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6dc66"/><stop offset="1" stop-color="#6aae48"/></linearGradient>
+<radialGradient id="ripe" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b23a68"/><stop offset=".6" stop-color="#852248"/><stop offset="1" stop-color="#5e1531"/></radialGradient>
+<radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f26a68"/><stop offset=".6" stop-color="#d83f4a"/><stop offset="1" stop-color="#ac2a3c"/></radialGradient>
+<path id="leaf" d="M0,0 Q2,-30 28,-34 Q28,-64 61,-54 Q70,-80 98,-64 Q118,-83 137,-60 Q165,-70 166,-43 Q194,-42 183,-21 Q198,-15 196,0 Q198,15 183,21 Q194,42 166,43 Q165,70 137,60 Q118,83 98,64 Q70,80 61,54 Q28,64 28,34 Q2,30 0,0Z"/>
+<path id="veins" fill="none" stroke="#e4f4b4" stroke-linecap="round" d="M4,0 H166 M45,0 Q65,-12 82,-37 M45,0 Q65,12 82,37 M100,0 Q120,-12 137,-33 M100,0 Q120,12 137,33"/>
+<g id="tip" fill="#22070f"><circle r="9"/><path d="M-12,7 L-3,-5 L0,13 L4,-5 L13,6 L5,-7 L-5,-7Z" stroke="#22070f" stroke-width="5" stroke-linejoin="round"/></g>
+</defs>
+<g id="leaves-back" fill="url(#lf)">
+<use href="#leaf" transform="translate(105 214) rotate(-65)"/>
+<use href="#leaf" transform="translate(230 269) rotate(-68)"/>
+</g>
+<g id="twig" fill="none" stroke-linecap="round">
+<path d="M32,186 Q120,217 230,271 Q330,313 392,344 Q430,362 478,381" stroke="#8A6B4F" stroke-width="26"/>
+<path d="M32,180 Q120,211 230,265 Q330,307 392,338 Q430,356 476,375" stroke="#ac8b69" stroke-width="8"/>
+</g>
+<g id="thorns" fill="#a97f4f">
+<path d="M57,196 L26,291 L79,206Z"/>
+<path d="M298,303 L329,207 L321,311Z"/>
+<path d="M452,372 L450,475 L475,378Z"/>
+</g>
+<g id="berry-stalks" fill="none" stroke="#765238" stroke-width="17" stroke-linecap="round">
+<path d="M143,237 Q151,256 150,284"/>
+<path d="M264,289 Q272,308 270,336"/>
+<path d="M354,328 Q364,346 362,370"/>
+</g>
+<g id="berry-back"><ellipse cx="362" cy="424" rx="62" ry="60" fill="url(#red)"/></g>
+<g id="berries-front" fill="url(#ripe)">
+<ellipse cx="150" cy="337" rx="62" ry="60"/>
+<ellipse cx="270" cy="389" rx="62" ry="60"/>
+</g>
+<g id="berry-tips">
+<use href="#tip" transform="translate(150 390)"/>
+<use href="#tip" transform="translate(270 442)"/>
+<use href="#tip" transform="translate(362 477)"/>
+</g>
+<g id="berry-highlights" fill="#C9687F">
+<ellipse cx="126" cy="312" rx="23" ry="16" transform="rotate(-40 126 312)"/>
+<ellipse cx="246" cy="364" rx="23" ry="16" transform="rotate(-40 246 364)"/>
+<ellipse cx="348" cy="398" rx="20" ry="14" transform="rotate(-30 348 398)" fill="#ffb0ac"/>
+</g>
+<g id="leaf-front" fill="url(#lf)"><use href="#leaf" transform="translate(374 335) rotate(-63)"/></g>
+<g id="leaf-veins" stroke-width="13">
+<use href="#veins" transform="translate(105 214) rotate(-65)"/>
+<use href="#veins" transform="translate(230 269) rotate(-68)"/>
+<use href="#veins" transform="translate(374 335) rotate(-63)"/>
+</g>
+</svg>

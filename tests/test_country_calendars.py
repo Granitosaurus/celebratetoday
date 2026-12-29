@@ -264,41 +264,24 @@ def test_country_and_name_day_ads_lead_to_their_tag(client):
     assert 'class="ad" href="/calendars?tag=namedays"' in ads
 
 
-def test_of_the_day_row_goes_round(client):
+def test_of_the_day_shows_all_eight(client):
     from celebratetoday import db, services
 
-    titles = ["Animals", "Fruit", "Mushrooms", "Flowers", "Emoji", "Cities"]
-
-    def order(query):
-        page = client.get("/?date=10-01" + query).text
-        return re.findall(r'class="feature" id="feat-([a-z]+)"', page), page
-
+    titles = ["Cities", "Emoji", "Minerals", "Dishes", "Flowers", "Mushrooms", "Fruit", "Animals"]
     with db.connect() as conn:
-        for t in titles[:4]:
+        for t in titles:
             events = [_ev(f"{t} {n}", 10, 1, "WW", "🦊", "animals") for n in (1, 2)]
             services.import_calendar_spec(
                 conn, {"title": t, "blurb": "", "emoji": "🐾", "events": events}
             )
-    assert "data-feats-step" not in order("")[1]  # all four fit
-    with db.connect() as conn:
-        for t in titles[4:]:
-            services.import_calendar_spec(
-                conn,
-                {"title": t, "blurb": "", "emoji": "🐾",
-                 "events": [_ev(f"{t} 1", 10, 1, "WW", "🦊", "animals")]},
-            )  # fmt: skip
-    slugs = [t.lower() for t in titles]
-    shown, page = order("")
-    assert shown == slugs
-    assert "4 / 6" in page and 'href="/calendars?tag=oftheday"' in page
-    assert "?date=10-01&amp;feats=cities#feats" in page  # back from the first: the last
-    assert "?date=10-01&amp;feats=fruit#feats" in page
-    shown, page = order("&feats=cities")
-    assert shown == ["cities", *slugs[:5]]
-    assert "?date=10-01&amp;feats=animals#feats" in page
-    # a card's own arrows keep the row where it is
-    assert "?date=10-01&amp;feats=cities&amp;feat=animals.1#feat-animals" in page
-    assert order("&feats=nonsense")[0] == slugs
+    page = client.get("/?date=10-01").text
+    shown = re.findall(r'class="feature" id="feat-([a-z]+)"', page)
+    assert shown == [
+        *("animals", "fruit", "mushrooms", "flowers"),
+        *("dishes", "minerals", "emoji", "cities"),
+    ]
+    assert 'href="/calendars?tag=oftheday"' in page
+    assert "?date=10-01&amp;feat=animals.1#feat-animals" in page
 
 
 def test_todays_stories_step_in_place(client):

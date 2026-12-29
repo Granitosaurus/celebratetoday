@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="130" cy="170" r="240"><stop offset="0" stop-color="#FFB74D"/><stop offset=".55" stop-color="#F9951F"/><stop offset="1" stop-color="#D06A10"/></radialGradient>
+<linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4E9642"/><stop offset="1" stop-color="#2F6829"/></linearGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0D2"/><stop offset="1" stop-color="#F8DDAE"/></linearGradient>
+<radialGradient id="seg" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#F58512"/></radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="whole-fruit-body">
+<path fill="url(#body)" d="M180 100 C268 98 340 148 340 242 C340 340 270 386 180 386 C90 386 20 340 20 242 C20 148 94 100 180 100Z"/>
+</g>
+<g id="whole-fruit-shading">
+<path fill="#D06A10" opacity=".4" d="M28 278 C52 352 118 386 185 386 C225 386 255 378 280 365 C195 385 75 368 28 278Z"/>
+</g>
+<g id="whole-fruit-neck">
+<path fill="url(#body)" d="M116 110 C136 104 134 72 152 65 C170 58 192 58 210 65 C228 72 226 102 246 110 C218 132 144 132 116 110Z"/>
+<ellipse cx="181" cy="73" rx="34" ry="11" fill="#FFB74D"/>
+</g>
+<g id="neck-furrows" fill="none" stroke="#CC650C" stroke-width="13" stroke-linecap="round">
+<path d="M154 80 Q146 108 124 132"/>
+<path d="M175 90 Q174 115 166 142"/>
+<path d="M198 89 Q203 113 217 137"/>
+<path d="M213 79 Q224 100 244 115"/>
+</g>
+<g id="stem">
+<path fill="none" stroke="#3F7D35" stroke-width="19" stroke-linecap="round" d="M180 73 Q177 48 192 36"/>
+<ellipse cx="180" cy="74" rx="18" ry="9" fill="#3F7D35"/>
+</g>
+<g id="leaf">
+<path fill="url(#leafg)" d="M188 43 C222 8 292 12 346 70 C290 98 222 92 188 43Z"/>
+<path fill="none" stroke="#9BD083" stroke-width="8" stroke-linecap="round" d="M200 45 Q258 44 318 66"/>
+</g>
+<g id="peel-flaps-back">
+<path fill="#D06A10" d="M262 310 C215 290 165 315 135 372 C126 397 144 412 164 405 C192 438 245 445 290 425Z"/>
+<path fill="url(#flap)" d="M262 325 C220 310 176 332 150 378 C150 389 160 390 172 385 C202 415 242 422 280 410Z"/>
+<path fill="#D06A10" d="M408 310 C445 290 485 305 500 355 C505 378 492 392 474 386 C460 422 425 442 380 430Z"/>
+<path fill="url(#flap)" d="M408 324 C440 308 470 320 485 358 C485 368 478 372 467 368 C450 402 422 418 390 415Z"/>
+</g>
+<g id="peel-inside">
+<ellipse cx="335" cy="372" rx="125" ry="102" fill="#FBE6C2"/>
+<ellipse cx="335" cy="376" rx="112" ry="91" fill="#E3AD62"/>
+</g>
+<g id="segment-ball">
+<path fill="url(#seg)" d="M335 283Q369 270 392 296Q434 301 432 340Q455 373 428 397Q425 437 384 439Q361 464 328 449Q291 462 273 431Q233 423 241 387Q219 356 248 334Q251 297 292 294Q309 272 335 283Z"/>
+</g>
+<g id="segment-lines" fill="none" stroke="#FFE0AE" stroke-width="12" stroke-linecap="round">
+<path d="M335 363L335 288M335 363L390 302M335 363L427 339M335 363L425 394M335 363L383 434M335 363L329 446M335 363L276 427M335 363L243 386M335 363L250 335M335 363L293 298"/>
+</g>
+<g id="open-centre">
+<ellipse cx="335" cy="363" rx="20" ry="17" fill="#8F4206" stroke="#FFE0AE" stroke-width="9"/>
+</g>
+<g id="peel-flaps-front">
+<path fill="#D06A10" d="M225 405 C195 420 178 452 181 482 C183 497 196 500 210 493 C255 501 312 488 336 458 C290 466 245 448 225 405Z"/>
+<path fill="url(#flap)" d="M228 420 C208 434 195 456 196 481 C238 486 283 478 312 463 C276 464 246 448 228 420Z"/>
+<path fill="#D06A10" d="M445 405 C475 422 492 452 489 480 C487 495 474 499 460 492 C415 499 360 488 336 458 C382 466 425 448 445 405Z"/>
+<path fill="url(#flap)" d="M442 420 C462 434 475 456 474 479 C434 485 389 478 360 463 C396 464 424 448 442 420Z"/>
+</g>
+<g id="highlights">
+<ellipse cx="88" cy="180" rx="40" ry="23" transform="rotate(-40 88 180)" fill="#FFD08A" opacity=".85"/>
+<ellipse cx="281" cy="322" rx="21" ry="10" transform="rotate(-35 281 322)" fill="#FFD08A" opacity=".8"/>
+</g>
+</svg>

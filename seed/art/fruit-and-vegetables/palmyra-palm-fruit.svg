@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="skin" gradientUnits="userSpaceOnUse" cx="115" cy="180" r="230"><stop offset="0" stop-color="#85546A"/><stop offset=".5" stop-color="#543044"/><stop offset="1" stop-color="#341B29"/></radialGradient>
+<radialGradient id="gloss" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#D3A9BA"/><stop offset=".55" stop-color="#AC7A8E" stop-opacity=".85"/><stop offset="1" stop-color="#74495A" stop-opacity="0"/></radialGradient>
+<linearGradient id="lobe" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#DDEB84"/><stop offset="1" stop-color="#A3B852"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="250" y1="250" x2="450" y2="460"><stop offset="0" stop-color="#A06B7F"/><stop offset=".5" stop-color="#583246"/><stop offset="1" stop-color="#3B2230"/></linearGradient>
+<radialGradient id="husk" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FAF0CF"/><stop offset="1" stop-color="#EBD79F"/></radialGradient>
+<radialGradient id="jelly" cx=".4" cy=".35" r=".68"><stop offset="0" stop-color="#EEF6F5"/><stop offset=".55" stop-color="#C9E0E5"/><stop offset="1" stop-color="#8FB8C6"/></radialGradient>
+</defs>
+<g id="whole-fruit-body">
+<path d="M170 72C262 70 322 130 321 218C322 310 260 371 170 371C80 372 19 311 20 220C19 130 80 73 170 72Z" fill="url(#skin)"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="85" cy="200" rx="37" ry="62" transform="rotate(27 85 200)" fill="url(#gloss)"/>
+</g>
+<g id="stem">
+<path d="M148 92L153 38Q154 25 170 24L187 27Q199 30 195 43L188 96Z" fill="#5F6B2E"/>
+<ellipse cx="175" cy="35" rx="21" ry="10" transform="rotate(8 175 35)" fill="#A3AD62"/>
+</g>
+<g id="cap-lobes" transform="translate(170 66) scale(.97 .8) translate(-170 -66)">
+<path d="M170 66C130 60 82 73 66 105C55 130 67 150 88 146C112 143 135 120 170 100C205 120 232 143 254 145C276 147 287 128 275 105C258 73 212 60 170 66Z" fill="#5F6B2E"/>
+<path d="M168 68C130 68 90 80 73 108C64 126 72 140 88 136C118 130 148 104 168 68Z" fill="url(#lobe)"/>
+<path d="M174 68C212 68 250 80 268 108C277 126 270 140 254 135C222 127 192 104 174 68Z" fill="#9DB24E"/>
+<path d="M170 64C205 70 236 108 226 141C217 170 190 174 170 171C142 174 115 163 111 137C108 104 137 70 170 64Z" fill="#5F6B2E"/>
+<path d="M170 65C201 72 225 105 217 132C209 156 188 160 170 157C148 160 124 151 121 130C119 102 143 72 170 65Z" fill="url(#lobe)"/>
+</g>
+<g id="cut-fruit-rim">
+<circle cx="352" cy="352" r="140" fill="url(#rim)"/>
+</g>
+<g id="cut-fruit-husk">
+<circle cx="352" cy="352" r="126" fill="url(#husk)"/>
+</g>
+<g id="kernel-sockets" fill="#C6A260">
+<circle cx="370" cy="285" r="47"/>
+<circle cx="401" cy="401" r="47"/>
+<circle cx="285" cy="370" r="47"/>
+</g>
+<g id="jelly-kernels" fill="url(#jelly)">
+<path d="M371 248C392 248 408 264 407 285C408 308 391 321 369 321C347 322 333 306 334 285C333 263 349 247 371 248Z"/>
+<path d="M402 364C424 364 439 381 438 402C438 424 421 438 400 437C378 438 363 422 364 400C364 379 380 363 402 364Z"/>
+<path d="M285 333C308 333 322 349 322 370C323 392 306 407 284 406C263 407 247 391 248 369C248 348 264 332 285 333Z"/>
+</g>
+<g id="kernel-highlights" fill="#FFFFFF">
+<ellipse cx="356" cy="270" rx="14" ry="9" transform="rotate(-35 356 270)"/>
+<ellipse cx="387" cy="386" rx="14" ry="9" transform="rotate(-35 387 386)"/>
+<ellipse cx="271" cy="355" rx="14" ry="9" transform="rotate(-35 271 355)"/>
+</g>
+</svg>

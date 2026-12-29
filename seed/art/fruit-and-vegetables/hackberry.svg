@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A2D35E"/><stop offset="1" stop-color="#649A35"/></linearGradient>
+  <linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C846C"/><stop offset="1" stop-color="#6A5443"/></linearGradient>
+  <radialGradient id="ripe" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#5A3756"/><stop offset="0.6" stop-color="#3B2338"/><stop offset="1" stop-color="#281526"/></radialGradient>
+  <radialGradient id="un" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#F0A453"/><stop offset="0.65" stop-color="#D47C2E"/><stop offset="1" stop-color="#A95A20"/></radialGradient>
+  <path id="blade" d="M26 0 C23 -15 27 -27 33 -31 L47 -44 L46 -36 L69 -52 L66 -42 L92 -50 L88 -40 L114 -45 L109 -35 L136 -37 L130 -27 L157 -29 L150 -20 L176 -20 L169 -12 C190 -8 208 -6 234 3 C214 6 198 7 185 10 L175 21 L150 19 L157 30 L130 27 L136 39 L109 35 L114 47 L88 40 L92 52 L66 42 L69 53 L43 37 L45 47 C22 45 6 28 3 4 Z"/>
+  <g id="veins" fill="none" stroke-linecap="round">
+    <path d="M10 1 Q100 -2 196 3" stroke-width="10"/>
+    <path d="M12 0 C40 -20 80 -31 132 -28 M12 2 C40 22 80 33 132 30" stroke-width="9"/>
+  </g>
+</defs>
+<g id="twig" transform="translate(0 32)">
+  <path d="M30 270 C130 253 210 245 290 236 C350 229 405 222 455 206 C467 203 474 217 463 222 C415 240 355 247 292 254 C210 263 130 271 35 289 C21 291 17 273 30 270 Z" fill="url(#tw)"/>
+  <path d="M190 252 L190 245 M245 247 L245 238 M310 240 L310 231" stroke="#7A6552" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="leaf-left" transform="translate(0 32)">
+  <use href="#blade" fill="url(#lg)" transform="translate(190 247) rotate(-141) scale(0.95 -0.9)"/>
+  <path d="M190 252 L178 237" stroke="#8C9A4A" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="leaf-right" transform="translate(0 32)">
+  <use href="#blade" fill="url(#lg)" transform="translate(312 234) rotate(-31) scale(0.94 0.89)"/>
+  <path d="M308 240 L322 228" stroke="#8C9A4A" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="leaf-top" transform="translate(0 32)">
+  <use href="#blade" fill="url(#lg)" transform="translate(243 236) rotate(-80) scale(0.96 0.91)"/>
+  <path d="M243 245 L246 222" stroke="#8C9A4A" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="leaf-veins" transform="translate(0 32)" stroke="#D3E9A4">
+  <use href="#veins" transform="translate(190 247) rotate(-141) scale(0.95 -0.9)"/>
+  <use href="#veins" transform="translate(312 234) rotate(-31) scale(0.94 0.89)"/>
+  <use href="#veins" transform="translate(243 236) rotate(-80) scale(0.96 0.91)"/>
+</g>
+<g id="fruit-stalks" transform="translate(0 32)" fill="none" stroke="#7F8E3C" stroke-width="9" stroke-linecap="round">
+  <path d="M110 265 C94 295 86 335 88 374"/>
+  <path d="M258 250 C272 285 271 335 263 378"/>
+  <path d="M398 232 C416 260 424 300 423 344"/>
+</g>
+<g id="fruit-unripe" transform="translate(0 32)"><circle cx="262" cy="402" r="29" fill="url(#un)"/></g>
+<g id="fruit-ripe-left" transform="translate(0 32)"><circle cx="88" cy="398" r="29" fill="url(#ripe)"/></g>
+<g id="fruit-ripe-right" transform="translate(0 32)"><circle cx="423" cy="368" r="29" fill="url(#ripe)"/></g>
+<g id="fruit-highlights" transform="translate(0 32)">
+  <ellipse cx="78" cy="388" rx="9" ry="7" fill="#8A6A88" transform="rotate(-40 78 388)"/>
+  <ellipse cx="413" cy="358" rx="9" ry="7" fill="#8A6A88" transform="rotate(-40 413 358)"/>
+  <ellipse cx="252" cy="392" rx="9" ry="7" fill="#FFD094" transform="rotate(-40 252 392)"/>
+</g>
+</svg>

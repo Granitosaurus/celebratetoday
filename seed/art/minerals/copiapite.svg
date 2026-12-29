@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DA9A62"/><stop offset="1" stop-color="#B4713F"/></linearGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE03A"/><stop offset="1" stop-color="#E9BC14"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBC4"/><stop offset=".55" stop-color="#FFF08A"/><stop offset="1" stop-color="#F8D92C"/></linearGradient>
+<!-- tablet: thick dark edge under a pale top face -->
+<g id="tab">
+<path d="M-50,-4 L-28,-27 Q-25,-30 -19,-30 L33,-26 Q38,-25 41,-21 L51,-3 L51,17 L30,40 Q27,43 21,43 L-30,39 Q-36,38 -39,34 L-50,16 Z" fill="#DCA712"/>
+<path d="M-50,-4 L-28,-27 Q-25,-30 -19,-30 L33,-26 Q38,-25 41,-21 L51,-3 L30,20 Q27,23 21,23 L-30,19 Q-36,18 -39,14 Z" fill="url(#face)"/>
+</g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="matrix-rock">
+<path d="M24,338 Q20,318 42,300 L90,268 L256,250 L420,262 L474,298 Q494,314 490,342 L478,392 Q472,408 450,414 L400,425 L110,425 Q80,424 60,412 L36,386 Z" fill="url(#rock)"/>
+<path d="M24,338 L66,348 L92,425 Q70,420 60,412 L36,386 Z" fill="#E8B27C" opacity=".6"/>
+<path d="M490,342 L478,392 Q472,408 450,414 L400,425 L430,366 Z" fill="#9C5F34" opacity=".7"/>
+</g>
+<g id="rust-stains" fill="#F59A3C">
+<path d="M40,330 Q76,306 122,330 Q134,354 104,360 Q84,348 62,358 Q38,352 40,330 Z"/>
+<path d="M200,366 Q232,348 268,364 Q300,362 298,386 Q272,406 242,394 Q204,400 200,366 Z"/>
+<path d="M408,332 Q444,316 478,340 Q474,370 446,364 Q412,370 408,332 Z"/>
+</g>
+<g id="pyrite-cubes" stroke-linejoin="round" stroke-width="4">
+<g transform="translate(150,377) scale(.95)">
+<path d="M-31,-17 L-6,-33 L33,-23 L8,-6 Z" fill="#FBEFC0" stroke="#FBEFC0"/>
+<path d="M-31,-17 L8,-6 L8,34 L-31,23 Z" fill="#D8C48A" stroke="#D8C48A"/>
+<path d="M8,-6 L33,-23 L33,16 L8,34 Z" fill="#8C7A45" stroke="#8C7A45"/>
+</g>
+<g transform="translate(346,380) rotate(7)">
+<path d="M-27,-15 L-4,-29 L29,-20 L7,-5 Z" fill="#FBEFC0" stroke="#FBEFC0"/>
+<path d="M-27,-15 L7,-5 L7,30 L-27,20 Z" fill="#D8C48A" stroke="#D8C48A"/>
+<path d="M7,-5 L29,-20 L29,14 L7,30 Z" fill="#8C7A45" stroke="#8C7A45"/>
+</g>
+<g transform="translate(405,387) rotate(-9)">
+<path d="M-20,-11 L-3,-22 L22,-15 L5,-4 Z" fill="#FBEFC0" stroke="#FBEFC0"/>
+<path d="M-20,-11 L5,-4 L5,22 L-20,15 Z" fill="#D8C48A" stroke="#D8C48A"/>
+<path d="M5,-4 L22,-15 L22,10 L5,22 Z" fill="#8C7A45" stroke="#8C7A45"/>
+</g>
+</g>
+<g id="crust-base">
+<path d="M32,310 Q30,280 58,260 Q60,220 96,206 Q98,156 138,138 Q150,106 184,110 Q220,108 244,134 Q274,128 300,160 Q330,152 356,190 Q392,170 424,200 Q452,210 454,248 Q490,266 482,314 Q472,338 444,322 Q420,346 388,326 Q360,348 330,328 Q300,344 270,326 Q238,350 208,330 Q180,344 152,322 Q120,342 98,316 Q66,336 32,310 Z" fill="url(#crust)"/>
+</g>
+<g id="plates-back">
+<use href="#tab" transform="translate(178,121) rotate(-8)"/>
+<use href="#tab" transform="translate(268,156) rotate(34) scale(.96)"/>
+<use href="#tab" transform="translate(108,181) rotate(-32)"/>
+<use href="#tab" transform="translate(389,197) rotate(14)"/>
+</g>
+<g id="plates-middle">
+<use href="#tab" transform="translate(200,189) rotate(26)"/>
+<use href="#tab" transform="translate(311,221) rotate(-34)"/>
+<use href="#tab" transform="translate(84,268) rotate(-16) scale(.98)"/>
+<use href="#tab" transform="translate(435,275) rotate(31)"/>
+</g>
+<g id="plates-front">
+<use href="#tab" transform="translate(172,277) rotate(-23) scale(1.02)"/>
+<use href="#tab" transform="translate(270,291) rotate(13) scale(1.02)"/>
+<use href="#tab" transform="translate(371,292) rotate(-9)"/>
+</g>
+<g id="plate-highlights" fill="none" stroke="#FFFDE0" stroke-width="7" stroke-linecap="round">
+<path d="M136,118 L154,100" />
+<path d="M70,192 L79,166"/>
+<path d="M156,183 L175,166 L204,173"/>
+<path d="M132,285 L143,258"/>
+<path d="M228,274 L249,259 L282,267"/>
+<path d="M326,281 L346,263"/>
+</g>
+</svg>

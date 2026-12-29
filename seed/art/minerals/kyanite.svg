@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8AC4F6"/><stop offset="0.55" stop-color="#66A8EE"/><stop offset="1" stop-color="#4E90DE"/>
+  </linearGradient>
+  <linearGradient id="back" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CB6EF"/><stop offset="1" stop-color="#4C8AD6"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3874C4"/><stop offset="1" stop-color="#2A5AA6"/>
+  </linearGradient>
+  <linearGradient id="quartz" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F3F1EC"/><stop offset="1" stop-color="#CBC9CC"/>
+  </linearGradient>
+  <!-- hide marks of farther blades behind nearer ones -->
+  <mask id="behindMain" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <path transform="translate(256 448) rotate(5)" d="M-32 0L-29-412L-7-420L1-407L29-438L46-420L48 0Z" fill="#000"/>
+  </mask>
+  <mask id="behindFront" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <rect width="512" height="512" fill="#fff"/>
+    <path transform="translate(256 448) rotate(5)" d="M-32 0L-29-412L-7-420L1-407L29-438L46-420L48 0Z" fill="#000"/>
+    <path transform="translate(236 448) rotate(-18)" d="M-42 0L-39-314L-27-332L27-300L29 0Z" fill="#000"/>
+    <path transform="translate(280 448) rotate(22)" d="M-29 0L-26-297L-8-286L4-312L27-304L43-288L42 0Z" fill="#000"/>
+  </mask>
+</defs>
+
+<g id="blades-back">
+  <path transform="translate(220 450) rotate(-37)" d="M-25 0L-22-232L-9-226L-2-245L22-221L25 0Z" fill="url(#back)"/>
+  <path transform="translate(292 450) rotate(40)" d="M-25 0L-22-214L22-238L25 0Z" fill="url(#back)"/>
+</g>
+
+<g id="blade-left">
+  <path transform="translate(236 448) rotate(-18)" d="M-30 0L-27-332L27-300L30 0Z" fill="url(#face)"/>
+</g>
+
+<g id="blade-right">
+  <path transform="translate(280 448) rotate(22)" d="M-30 0L-27-297L-8-286L4-312L27-304L30 0Z" fill="url(#face)"/>
+</g>
+
+<g id="blade-main">
+  <path transform="translate(256 448) rotate(5)" d="M-33 0L-30-412L-7-420L1-407L30-438L33 0Z" fill="url(#face)"/>
+</g>
+
+<g id="side-faces" fill="url(#side)">
+  <path transform="translate(220 450) rotate(-37)" d="M-25 0L-22-232L-34-217L-37 0Z"/>
+  <path transform="translate(292 450) rotate(40)" d="M25 0L22-238L34-224L37 0Z"/>
+  <path transform="translate(236 448) rotate(-18)" d="M-30 0L-27-332L-42-314L-45 0Z"/>
+  <path transform="translate(280 448) rotate(22)" d="M30 0L27-304L42-288L45 0Z"/>
+  <path transform="translate(256 448) rotate(5)" d="M33 0L30-438L47-420L50 0Z"/>
+</g>
+
+<g id="color-streaks">
+  <g mask="url(#behindFront)">
+    <path transform="translate(220 450) rotate(-37)" d="M-7-40L-5-205Q0-222 6-205L8-40Z" fill="#2C60B0"/>
+    <path transform="translate(292 450) rotate(40)" d="M-8-40L-5-200Q1-218 6-200L7-40Z" fill="#2C60B0"/>
+  </g>
+  <g mask="url(#behindMain)">
+    <g transform="translate(236 448) rotate(-18)">
+      <path d="M-27-328L-15-321L-16-40L-29-40Z" fill="#CDE7FC"/>
+      <path d="M16-306L27-300L29-40L18-40Z" fill="#BEE0FA"/>
+      <path d="M-7-40Q-11-160-5-240L0-295Q9-250 7-190Q12-120 8-40Z" fill="#1F4A99"/>
+    </g>
+    <g transform="translate(280 448) rotate(22)">
+      <path d="M-27-295L-15-289L-16-40L-29-40Z" fill="#CDE7FC"/>
+      <path d="M16-308L27-304L29-40L18-40Z" fill="#BEE0FA"/>
+      <path d="M-7-40Q-11-150-4-220L1-282Q10-240 7-180Q12-110 8-40Z" fill="#1F4A99"/>
+    </g>
+  </g>
+  <g transform="translate(256 448) rotate(5)">
+    <path d="M-30-410L-16-415L-18-40L-33-40Z" fill="#D4ECFD"/>
+    <path d="M19-425L30-437L33-40L21-40Z" fill="#BEE0FA"/>
+    <path d="M-9-40Q-13-200-6-300L1-392Q11-340 8-260Q14-160 10-40Z" fill="#1F4A99"/>
+  </g>
+</g>
+
+<g id="cleavage-lines" fill="none" stroke-linejoin="round">
+  <g mask="url(#behindMain)">
+    <g transform="translate(236 448) rotate(-18)">
+      <path d="M-12-286L-13-110M12-260L13-90" stroke="#2F68B8" stroke-width="5"/>
+      <path d="M-29-244L-10-234L-5-237L28-217" stroke="#E8F5FF" stroke-width="9"/>
+    </g>
+    <g transform="translate(280 448) rotate(22)">
+      <path d="M-12-262L-13-100M13-280L14-130" stroke="#2F68B8" stroke-width="5"/>
+      <path d="M-28-198L-6-210L-1-207L29-226" stroke="#E8F5FF" stroke-width="9"/>
+    </g>
+  </g>
+  <g transform="translate(256 448) rotate(5)">
+    <path d="M-13-385L-14-100M14-372L15-200M15-165L16-95" stroke="#2F68B8" stroke-width="5"/>
+    <path d="M-31-320L-12-307L-7-309L22-291" stroke="#EEF8FF" stroke-width="10"/>
+    <path d="M33-197L12-183L7-186L-18-171" stroke="#EEF8FF" stroke-width="9"/>
+  </g>
+</g>
+
+<g id="quartz-base">
+  <path d="M135 434L167 390L203 401L231 376L271 394L307 378L335 402L364 396L378 448L349 485L255 493L166 483Z" fill="url(#quartz)" stroke="#A5A1AE" stroke-width="5" stroke-linejoin="round"/>
+</g>
+
+<g id="quartz-facets">
+  <path d="M135 434L167 390L196 436L166 483Z" fill="#DEDCDD"/>
+  <path d="M167 390L203 401L231 376L235 427L196 436Z" fill="#F8F6F1"/>
+  <path d="M231 376L271 394L235 427Z" fill="#BDBAC3"/>
+  <path d="M271 394L307 378L313 430L235 427Z" fill="#EDEBE8"/>
+  <path d="M307 378L335 402L364 396L313 430Z" fill="#C4C1C9"/>
+  <path d="M364 396L378 448L349 485L313 430Z" fill="#ABA7B5"/>
+  <path d="M196 436L235 427L255 493L166 483Z" fill="#CBC9CC"/>
+  <path d="M313 430L349 485L255 493Z" fill="#C0BDC6"/>
+</g>
+</svg>

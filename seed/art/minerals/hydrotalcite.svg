@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9E2"/></linearGradient>
+<linearGradient id="hex" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EEEFE6"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE5DF"/><stop offset="1" stop-color="#B4C2BC"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9CC585"/><stop offset="1" stop-color="#6F9A5E"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="serpentine-base">
+<path fill="url(#rock)" d="M22 336 L62 296 L132 282 L256 262 L388 276 L460 298 L492 338 L474 404 L418 436 L312 446 L228 438 L120 434 L44 398 Z"/>
+</g>
+<g id="base-facets">
+<path fill="#B5D89C" d="M22 336 L62 296 L132 282 L152 326 L94 362 Z"/>
+<path fill="#B5D89C" d="M388 276 L460 298 L492 338 L418 354 Z"/>
+<path fill="#5C8350" d="M22 336 L94 362 L120 434 L44 398 Z"/>
+<path fill="#5C8350" d="M492 338 L474 404 L418 436 L418 354 Z"/>
+<path fill="#5C8350" opacity=".5" d="M120 434 L152 394 L228 438 Z M312 446 L372 398 L418 436 Z"/>
+</g>
+<g id="lower-plates" transform="matrix(1 0 0 .81 0 4)">
+<!-- plate 1 -->
+<path fill="url(#edge)" d="M62 326 L150 364 L338 372 L450 332 L450 360 L340 404 L148 396 L62 354 Z"/>
+<path fill="url(#top)" d="M62 326 L144 284 L356 280 L450 332 L338 372 L150 364 Z"/>
+<!-- plate 2, bent left corner -->
+<path fill="url(#edge)" d="M46 272 Q70 306 144 322 L344 334 L438 296 L438 323 L346 366 L142 354 Q70 340 46 298 Z"/>
+<path fill="url(#top)" d="M46 272 Q84 280 116 262 L170 244 L360 248 L438 296 L344 334 L144 322 Q70 306 46 272 Z"/>
+</g>
+<g id="layer-shadows" transform="matrix(1 0 0 .81 0 4)">
+<path fill="none" stroke="#8A9D97" stroke-width="13" stroke-linejoin="round" d="M64 353 L149 394 L340 401 L448 359"/>
+<path fill="none" stroke="#8A9D97" stroke-width="13" stroke-linejoin="round" d="M54 303 Q80 340 144 352 L345 363 L436 323"/>
+</g>
+<g id="middle-plates" transform="matrix(1 0 0 .81 0 4)">
+<!-- plate 3 -->
+<path fill="url(#edge)" d="M76 241 L168 283 L350 288 Q430 280 472 244 L472 270 Q434 314 350 320 L166 315 L76 270 Z"/>
+<path fill="url(#top)" d="M76 241 L158 205 L370 202 L472 244 Q430 280 350 288 L168 283 Z"/>
+<path fill="none" stroke="#8A9D97" stroke-width="13" stroke-linejoin="round" d="M78 269 L167 313 L350 318 Q430 312 470 271"/>
+</g>
+<g id="curled-edges" transform="matrix(1 0 0 .81 0 4)">
+<!-- curled lip on plate 3 (right) and plate 2 (left) -->
+<path fill="#FFFFFF" d="M350 288 Q426 280 460 232 Q470 222 482 232 L472 244 Q434 290 350 288 Z"/>
+<path fill="#B4C2BC" d="M482 232 Q492 256 472 270 L472 244 Z"/>
+<path fill="#FFFFFF" d="M46 272 Q36 252 52 240 Q60 268 116 278 L144 322 Q70 306 46 272 Z"/>
+</g>
+<g id="upper-plates" transform="matrix(1 0 0 .81 0 4)">
+<!-- plate 4 -->
+<path fill="url(#edge)" d="M94 205 Q126 240 190 244 L332 250 L426 210 L426 236 L334 281 L188 274 Q120 268 94 231 Z"/>
+<path fill="url(#top)" d="M94 205 L178 168 L346 166 L426 210 L332 250 L190 244 Q126 240 94 205 Z"/>
+<path fill="none" stroke="#8A9D97" stroke-width="13" stroke-linejoin="round" d="M97 230 Q122 266 189 272 L333 279 L424 236"/>
+<!-- plate 5 -->
+<path fill="url(#edge)" d="M118 180 L188 214 L326 218 Q390 210 418 174 L418 198 Q392 242 326 246 L186 241 L118 205 Z"/>
+<path fill="#CBD8D5" d="M118 180 L190 142 L342 138 L418 174 Q390 210 326 218 L188 214 Z"/>
+<path fill="none" stroke="#8A9D97" stroke-width="12" stroke-linejoin="round" d="M120 204 L187 240 L326 244 Q390 240 416 199"/>
+</g>
+<g id="hexagonal-plates" transform="matrix(1 0 0 .81 0 4)">
+<!-- small back-right hexagon -->
+<path fill="#7D918B" d="M276 128 L314 104 L378 105 L414 132 L414 154 L376 180 L310 179 L276 152 Z"/>
+<path fill="url(#hex)" d="M276 128 L314 104 L378 105 L414 132 L376 156 L310 155 Z"/>
+<path fill="#AFC0BC" d="M276 128 L314 104 L378 105 L414 132 L397 134 L373 117 L319 116 L292 132 Z"/>
+<!-- large hexagon -->
+<path fill="#7D918B" d="M128 148 L182 110 L282 109 L338 146 L338 170 L284 208 L182 209 L128 172 Z"/>
+<path fill="#CFD6D0" d="M128 148 L182 185 L182 209 L128 172 Z"/>
+<path fill="url(#hex)" d="M128 148 L182 110 L282 109 L338 146 L284 184 L182 185 Z"/>
+<path fill="#AFC0BC" d="M128 148 L182 110 L282 109 L338 146 L320 148 L277 121 L187 122 L146 150 Z"/>
+</g>
+<g id="pearly-sheen" transform="matrix(1 0 0 .81 0 4)">
+<path fill="#C5DCE2" opacity=".8" d="M168 174 L272 111 L282 110 L303 123 L206 185 L182 185 Z"/>
+<path fill="#C5DCE2" opacity=".7" d="M322 249 L392 195 Q404 188 416 180 Q406 200 388 209 L346 244 Z"/>
+<path fill="#FFFFFF" d="M152 157 L214 112 L244 111 L166 166 Z"/>
+</g>
+</svg>

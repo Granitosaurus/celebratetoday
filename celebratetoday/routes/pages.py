@@ -84,7 +84,6 @@ def index(
     names: FromQuery[str] = "",
     row: FromQuery[str] = "",
     feat: FromQuery[str] = "",
-    feats: FromQuery[str] = "",
     story: FromQuery[str] = "",
     date_: Annotated[str, QueryParameter(name="date")] = "",
 ) -> Template:
@@ -92,8 +91,7 @@ def index(
     calendar (`services.FRONT_*`), the month as a crossword, calendars as classifieds.
     `d` (mm-dd) is the browser's own day, set by app.js when it differs from UTC's; `names` is
     the country whose name days to show, `row` the calendar slug of the three-up row,
-    `feat` (`slug.n`) the event an "of the day" card shows, `feats` the calendar slug of the
-    first of those cards (the rest follow, wrapping around) and `story` (a number, the lead is 0)
+    `feat` (`slug.n`) the event an "of the day" card shows and `story` (a number, the lead is 0)
     which of today's stories leads (the arrows' links without JavaScript); `date` (mm-dd)
     shows the front page of another day, a link anyone can share (it wins over `d`)."""
     today = dates.today()
@@ -147,11 +145,6 @@ def index(
     # `feat=animals.2`: which event an "of the day" card shows (its arrows without JS)
     feat_slug, _, feat_n = feat.partition(".")
     feat_shown = {feat_slug: int(feat_n)} if feat_n.isdigit() else {}
-    feat_slugs = [f["calendar"]["slug"] for f in front["features"]]
-    feats_from = feats if feats in feat_slugs else ""
-    if feats_from:
-        at = feat_slugs.index(feats_from)
-        front["features"] = front["features"][at:] + front["features"][:at]
     row_slugs = [r["calendar"]["slug"] for r in front["row"]]
     row_shown = row if row in row_slugs else (row_slugs[0] if row_slugs else "")
     days_in_year = 366 if dates.is_leap(today.year) else 365
@@ -172,8 +165,6 @@ def index(
         names_shown=names_shown,
         row_shown=row_shown,
         feat_shown=feat_shown,
-        feats_from=feats_from,
-        feats_max=services.FRONT_FEATURES_SHOWN,
         story_shown=_story(story),
         month=month,
         day=day,

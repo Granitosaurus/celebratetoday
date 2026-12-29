@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C4D5FA"/><stop offset="1" stop-color="#9DB6F0"/></linearGradient>
+<linearGradient id="main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80A0EA"/><stop offset="1" stop-color="#6A88D6"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B4A8F0"/><stop offset="1" stop-color="#9086D4"/></linearGradient>
+<linearGradient id="rock" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4DFD0"/><stop offset="1" stop-color="#BDB7A8"/></linearGradient>
+</defs>
+<g id="matrix-shadow"><g transform="translate(258 0) scale(1.18 1) translate(-258 0)"><path d="M92 430 L130 388 L386 386 L428 432 L400 484 L300 494 L130 486 Z" fill="#98938A" stroke="#98938A" stroke-width="12" stroke-linejoin="round"/></g></g>
+<!-- each prism drawn upright from base (0,0), then rotated -->
+<g id="back-prisms">
+ <g transform="translate(214 420) rotate(-20)"><path d="M-27 0 V-312 L-8 -332 L27 -320 V0 Z" fill="url(#main)"/><path d="M-27 0 V-312 L-8 -332 L-4 -310 V0 Z" fill="url(#lit)"/></g>
+ <g transform="translate(300 420) rotate(20)"><path d="M-27 0 V-322 L12 -342 L27 -326 V0 Z" fill="url(#main)"/><path d="M-27 0 V-322 L12 -342 L-2 -314 V0 Z" fill="url(#lit)"/></g>
+</g>
+<g id="side-prisms">
+ <g transform="translate(154 432) rotate(-33)"><path d="M-27 0 V-188 L-10 -208 L27 -198 V0 Z" fill="url(#lav)"/><path d="M-27 0 V-188 L-10 -208 L-4 -186 V0 Z" fill="#CFC6FA"/></g>
+ <g transform="translate(360 432) rotate(33)"><path d="M-27 0 V-186 L10 -208 L27 -192 V0 Z" fill="url(#lav)"/><path d="M-27 0 V-186 L10 -208 L-3 -180 V0 Z" fill="#CFC6FA"/></g>
+</g>
+<g id="central-prism">
+ <g transform="translate(258 430) rotate(2)"><path d="M-33 0 V-386 L-12 -408 L33 -394 V0 Z" fill="url(#main)"/><path d="M-33 0 V-386 L-12 -408 L-7 -382 V0 Z" fill="url(#lit)"/></g>
+</g>
+<g id="prism-shadow-faces">
+ <path transform="translate(214 420) rotate(-20)" d="M11 0 V-314 L27 -320 V0 Z" fill="#4A60A8"/>
+ <path transform="translate(300 420) rotate(20)" d="M11 0 V-320 L27 -326 V0 Z" fill="#4A60A8"/>
+ <path transform="translate(154 432) rotate(-33)" d="M11 0 V-194 L27 -198 V0 Z" fill="#605CAC"/>
+ <path transform="translate(360 432) rotate(33)" d="M11 0 V-190 L27 -192 V0 Z" fill="#605CAC"/>
+ <path transform="translate(258 430) rotate(2)" d="M14 0 V-388 L33 -394 V0 Z" fill="#4A60A8"/>
+</g>
+<g id="prism-striations" stroke="#4A60A8" stroke-width="6" stroke-linecap="round" fill="none">
+ <path transform="translate(258 430) rotate(2)" d="M3 -360 V-90"/>
+ <path transform="translate(214 420) rotate(-20)" d="M3 -290 V-110"/>
+ <path transform="translate(300 420) rotate(20)" d="M4 -296 V-110"/>
+ <path transform="translate(154 432) rotate(-33)" d="M3 -168 V-70"/>
+ <path transform="translate(360 432) rotate(33)" d="M4 -164 V-70"/>
+</g>
+<g id="edge-highlights" stroke="#D3DDF2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+ <path transform="translate(258 430) rotate(2)" d="M-7 -378 V-80 M-28 -385 L-12 -402 L27 -391"/>
+ <path transform="translate(214 420) rotate(-20)" d="M-22 -310 L-8 -326 L22 -317 M-4 -306 V-120"/>
+ <path transform="translate(300 420) rotate(20)" d="M-22 -320 L11 -336 L22 -325 M-2 -308 V-120"/>
+ <path transform="translate(154 432) rotate(-33)" d="M-22 -186 L-10 -202 L22 -194 M-4 -180 V-80"/>
+ <path transform="translate(360 432) rotate(33)" d="M-22 -185 L9 -202 L22 -191 M-3 -176 V-80"/>
+</g>
+<g id="matrix-rock"><g transform="translate(258 0) scale(1.18 1) translate(-258 0)"><path d="M94 432 L124 396 L170 380 L212 397 L256 383 L304 398 L350 378 L396 398 L424 434 L398 478 L320 490 L214 484 L130 482 Z" fill="url(#rock)" stroke="#CFCABD" stroke-width="10" stroke-linejoin="round"/></g></g>
+<g id="matrix-facets"><g transform="translate(258 0) scale(1.18 1) translate(-258 0)">
+ <path d="M212 397 L256 383 L304 398 L276 436 Z" fill="#EBE7DA"/>
+ <path d="M350 378 L396 398 L424 434 L398 478 L320 490 L344 436 Z" fill="#ABA598"/>
+ <path d="M94 432 L170 444 L214 484 L130 482 Z" fill="#B5AFA2"/>
+ <path d="M124 396 L170 380 L212 397 L170 444 L94 432 Z" fill="#DDD8CA"/>
+</g></g>
+</svg>

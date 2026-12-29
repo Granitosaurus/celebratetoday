@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lit" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6A6C"/><stop offset="1" stop-color="#EC333F"/></linearGradient>
+<linearGradient id="mid" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E01C34"/><stop offset="1" stop-color="#B80E24"/></linearGradient>
+<linearGradient id="dk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#981024"/><stop offset="1" stop-color="#6E0717"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFC070"/><stop offset=".4" stop-color="#FF7440"/><stop offset=".7" stop-color="#FF5A3C" stop-opacity=".8"/><stop offset="1" stop-color="#FF3A2C" stop-opacity="0"/></radialGradient>
+<linearGradient id="rk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D6DFCE"/><stop offset="1" stop-color="#A5B19D"/></linearGradient>
+</defs>
+<g id="rock-back"><path fill="#6F7A68" d="M36 400 L62 332 Q68 320 82 322 L130 338 L256 360 L385 330 L428 300 Q438 296 445 306 L478 390 Z"/></g>
+<g id="crystal-silhouette"><path fill="#B80E24" stroke="#B80E24" stroke-width="10" stroke-linejoin="round" d="M256 28 L428 120 L428 308 L256 408 L84 308 L84 120 Z"/></g>
+<g id="crystal-shadow-faces" fill="url(#dk)"><path d="M344 200 L428 120 L428 308 Z"/><path d="M344 200 L428 308 L256 408 L256 320 Z"/></g>
+<g id="crystal-mid-faces" fill="url(#mid)"><path d="M256 80 L344 200 L256 320 L168 200 Z"/><path fill="#C4152A" d="M168 200 L256 320 L256 408 L84 308 Z"/><path fill="#A40E24" d="M84 120 L168 200 L84 308 Z"/></g>
+<g id="crystal-lit-faces"><path fill="url(#lit)" d="M256 28 L256 80 L168 200 L84 120 Z"/><path fill="#EA3C46" d="M256 28 L428 120 L344 200 L256 80 Z"/></g>
+<g id="inner-glow"><circle cx="258" cy="220" r="86" fill="url(#glow)"/></g>
+<g id="facet-edges" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="11">
+<path stroke="#FFA49A" d="M256 36 L256 80 L168 200 L93 128 M256 80 L344 200"/>
+<path stroke="#FF7A7E" d="M168 200 L256 320 L344 200 L420 126"/>
+<path stroke="#E64A56" d="M168 200 L90 302 M256 320 L256 400 M344 200 L420 302"/>
+</g>
+<g id="highlight" fill="#FFD2C7"><path d="M113 119 L218 62 Q230 59 224 72 L173 143 Q166 152 157 146 L114 130 Q105 124 113 119 Z"/><circle cx="197" cy="174" r="9"/></g>
+<g id="rock-front">
+<path fill="url(#rk)" d="M28 432 L48 376 Q52 366 64 364 L108 354 L144 324 Q152 318 163 323 L212 340 L268 330 L312 346 L364 318 Q374 313 384 320 L420 350 L458 358 Q468 361 472 372 L485 432 Q488 444 476 452 L420 481 Q412 486 398 486 L112 484 Q100 484 90 478 L36 450 Q26 443 28 432 Z"/>
+<path fill="#86927D" d="M268 330 L312 346 L364 318 L384 320 L420 350 L458 358 Q468 361 472 372 L485 432 Q488 444 476 452 L420 481 Q412 486 398 486 L330 486 L352 420 Z"/>
+<path fill="#9AA692" d="M28 432 L108 418 L170 484 L112 484 Q100 484 90 478 L36 450 Q26 443 28 432 Z"/>
+</g>
+</svg>

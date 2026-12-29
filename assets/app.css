@@ -368,12 +368,6 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
 .features { grid-column: 1 / -1; }
 .features-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8rem; }
 .features-grid p { font-size: 0.93rem; }
-.features .section-head { align-items: center; }
-/* One row of four (services.FRONT_FEATURES_SHOWN): the arrows bring in the rest. In two columns
-   there is room for all of them. */
-@media (min-width: 901px) { .features-grid > :nth-child(n+5) { display: none; } }
-@media (max-width: 900px) { .features .names-nav { display: none; } }
-.features .names-nav .kicker { min-width: 3rem; }
 .feature { min-width: 0; }
 .feature-head { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; margin-bottom: 0.35rem; min-height: 1.6rem; }
 .feature-head .story-kicker { margin-bottom: 0; }
@@ -390,8 +384,8 @@ a.ad:hover .go, a.ad:focus-visible .go { opacity: 1; }
   .cycle-down { animation: cycle-from-below 0.32s cubic-bezier(.2,.8,.2,1); }
   .cycle-up { animation: cycle-from-above 0.32s cubic-bezier(.2,.8,.2,1); }
 }
-.lead-cycle .cycle-down, .features-grid > .cycle-down { animation-name: cycle-from-right; }
-.lead-cycle .cycle-up, .features-grid > .cycle-up { animation-name: cycle-from-left; }
+.lead-cycle .cycle-down { animation-name: cycle-from-right; }
+.lead-cycle .cycle-up { animation-name: cycle-from-left; }
 @keyframes cycle-from-below { from { opacity: 0; transform: translateY(1.2rem); } }
 @keyframes cycle-from-above { from { opacity: 0; transform: translateY(-1.2rem); } }
 /* Placeholders in a short row of stories: shaped like a story, muted, an invitation. */
@@ -707,6 +701,7 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
 /* The menu button of the dateline (base.html.jinja): hidden until the phone layout. */
 .burger-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 .burger { display: none; }
+.dateline .tools .tools-admin { display: none; }
 
 @media (max-width: 900px) {
   /* The almanac's first box has its own rule on top: no second one above it. */
@@ -731,6 +726,9 @@ dialog::backdrop { background: rgb(31 27 24 / 0.35); }
   .dateline .date:empty { display: none; }
   .dateline .tools { display: none; flex-basis: 100%; justify-content: center; }
   .burger-toggle:checked ~ .tools { display: flex; padding-bottom: 0.3rem; }
+  /* Admin goes behind the button too: with it the sections don't fit on one line. */
+  .dateline nav .nav-admin { display: none; }
+  .dateline .tools .tools-admin { display: inline-flex; }
 
   /* Fewer rules: one strong line per section instead of double lines stacked on boxes. */
   .section-head { border-top-width: 2px; border-top-style: solid; margin-top: 0.4rem; }

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="165" cy="165" r="240">
+<stop offset="0" stop-color="#B0F090"/><stop offset=".55" stop-color="#94E57A"/><stop offset="1" stop-color="#70CC6A"/>
+</radialGradient>
+<radialGradient id="glow" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#F0FFDC"/><stop offset=".5" stop-color="#D6FABC" stop-opacity=".9"/><stop offset="1" stop-color="#C4F4A8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="rough-body" transform="translate(-44 -12)">
+<path d="M200 345 L300 312 L406 300 L484 360 L494 432 L434 488 L310 494 L215 450 Z" fill="#6CCB70" stroke="#6CCB70" stroke-width="8" stroke-linejoin="round"/>
+</g>
+<g id="rough-facets" transform="translate(-44 -12)">
+<path d="M300 312 L406 300 L390 374 L322 368 Z" fill="#B4EE98"/>
+<path d="M406 300 L484 360 L390 374 Z" fill="#7FD878"/>
+<path d="M390 374 L484 360 L494 432 L430 428 Z" fill="#98E486"/>
+<path d="M390 374 L430 428 L434 488 L342 438 Z" fill="#4AA862"/>
+<path d="M322 368 L390 374 L342 438 L270 420 Z" fill="#74CE74"/>
+<path d="M342 438 L434 488 L310 494 L270 420 Z" fill="#82D47A"/>
+</g>
+<g id="matrix-crust" transform="translate(-44 -12)">
+<path d="M408 297 L488 358 L499 434 L437 493 L309 499 L314 468 L360 471 L386 460 L423 464 L465 424 L456 394 L460 372 L420 340 L398 326 Z" fill="#B87C48" stroke="#B87C48" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="cabochon-body" transform="translate(12 0)">
+<ellipse cx="200" cy="211" rx="141" ry="183" transform="rotate(-15 200 211)" fill="url(#body)"/>
+</g>
+<g id="cabochon-shade" transform="translate(12 0)">
+<g transform="rotate(-15 200 211)">
+<path d="M341 211 C341 312 278 394 200 394 C140 394 89 346 69 278 C99 331 146 366 200 366 C272 366 325 289 325 196 C325 148 312 102 290 78 C321 111 341 157 341 211 Z" fill="#4FA85C"/>
+</g>
+</g>
+<g id="cabochon-glow" transform="translate(12 0)">
+<ellipse cx="250" cy="288" rx="86" ry="66" transform="rotate(-42 250 288)" fill="url(#glow)"/>
+</g>
+<g id="cabochon-highlight" transform="translate(12 0)">
+<path d="M101 196 C97 138 126 86 177 66 C199 58 211 81 191 91 C156 110 134 145 131 196 C129 222 103 222 101 196 Z" fill="#F4FFF0"/>
+</g>
+</svg>

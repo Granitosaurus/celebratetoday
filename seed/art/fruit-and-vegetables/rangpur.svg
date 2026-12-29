@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="r" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB24C"/><stop offset=".6" stop-color="#FF8C24"/><stop offset="1" stop-color="#E96812"/></radialGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AD65A"/><stop offset="1" stop-color="#5FAA3A"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8E26"/><stop offset="1" stop-color="#DC5E10"/></linearGradient>
+<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="344" cy="344" r="130"><stop offset="0" stop-color="#FFB844"/><stop offset="1" stop-color="#FF8A22"/></radialGradient>
+<path id="w" d="M340.5 312.2L317.2 240.4Q313.4 229 323.5 226.8A119 119 0 0 1 364.5 226.8Q374.6 229 370.8 240.4L347.5 312.2Z"/>
+</defs>
+<g id="leaf">
+<path d="M199 74C232 20 322 8 408 46C356 112 262 128 199 74Z" fill="url(#l)"/>
+</g>
+<g id="leaf-vein">
+<path d="M205 72Q284 48 372 51Q286 68 206 78Z" fill="#E3F5B4" stroke="#E3F5B4" stroke-width="7" stroke-linejoin="round"/>
+</g>
+<g id="stem">
+<path d="M177 100L179 48Q180 38 193 38Q207 39 207 49L208 100Z" fill="#559A34"/>
+</g>
+<g id="whole-fruit">
+<path d="M150 118C151 96 164 84 192 84C220 84 233 96 235 118C309 128 364 188 364 260C364 349 287 411 192 411C97 411 20 349 20 260C20 184 75 127 150 118Z" fill="url(#r)"/>
+</g>
+<g id="whole-fruit-shadow">
+<path d="M30 297C55 369 118 411 192 411C230 411 265 401 293 383C190 405 85 379 30 297Z" fill="#C9540F" opacity=".75"/>
+<path d="M153 118Q192 134 232 118Q193 126 153 118Z" fill="#C9540F" stroke="#C9540F" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="whole-fruit-highlight">
+<ellipse cx="104" cy="188" rx="50" ry="30" transform="rotate(-40 104 188)" fill="#FFC173" opacity=".85"/>
+</g>
+<g id="rind-pores" fill="#C9540F" opacity=".55">
+<circle cx="72" cy="262" r="7"/><circle cx="108" cy="308" r="7"/><circle cx="92" cy="352" r="6"/><circle cx="165" cy="170" r="6"/><circle cx="55" cy="312" r="5"/><circle cx="150" cy="370" r="6"/>
+</g>
+<g id="half-rind">
+<circle cx="346" cy="346" r="151" fill="#C9540F"/>
+<circle cx="346" cy="346" r="146" fill="url(#h)"/>
+</g>
+<g id="half-pith">
+<circle cx="346" cy="346" r="132" fill="#FFE3B0"/>
+</g>
+<g id="half-segments" fill="url(#f)">
+<g transform="translate(346 346) scale(1.04) translate(-344 -344)">
+<use href="#w"/>
+<use href="#w" transform="rotate(36 344 344)"/>
+<use href="#w" transform="rotate(72 344 344)"/>
+<use href="#w" transform="rotate(108 344 344)"/>
+<use href="#w" transform="rotate(144 344 344)"/>
+<use href="#w" transform="rotate(180 344 344)"/>
+<use href="#w" transform="rotate(216 344 344)"/>
+<use href="#w" transform="rotate(252 344 344)"/>
+<use href="#w" transform="rotate(288 344 344)"/>
+<use href="#w" transform="rotate(324 344 344)"/>
+</g>
+</g>
+<g id="half-centre">
+<circle cx="346" cy="346" r="22" fill="#FFE3B0"/>
+</g>
+<g id="seeds" fill="#FFF0C8" stroke="#C9540F" stroke-width="4">
+<path transform="translate(346 346) rotate(-72) translate(56 0)" d="M-25 0C-12 -5 -4 -15 9 -15C20 -15 25 -8 25 0C25 8 20 15 9 15C-4 15 -12 5 -25 0Z"/>
+<path transform="translate(346 346) rotate(36) translate(56 0)" d="M-25 0C-12 -5 -4 -15 9 -15C20 -15 25 -8 25 0C25 8 20 15 9 15C-4 15 -12 5 -25 0Z"/>
+<path transform="translate(346 346) rotate(108) translate(56 0)" d="M-25 0C-12 -5 -4 -15 9 -15C20 -15 25 -8 25 0C25 8 20 15 9 15C-4 15 -12 5 -25 0Z"/>
+<path transform="translate(346 346) rotate(180) translate(56 0)" d="M-25 0C-12 -5 -4 -15 9 -15C20 -15 25 -8 25 0C25 8 20 15 9 15C-4 15 -12 5 -25 0Z"/>
+</g>
+</svg>

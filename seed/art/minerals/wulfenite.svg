@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF8C24"/><stop offset="1" stop-color="#E65A0C"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB032"/><stop offset="1" stop-color="#FF8A18"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF08C"/><stop offset=".55" stop-color="#FFD448" stop-opacity=".95"/><stop offset="1" stop-color="#FFC23A" stop-opacity="0"/></radialGradient>
+<linearGradient id="rock" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#E6D3BA"/><stop offset="1" stop-color="#BFA488"/></linearGradient>
+</defs>
+<g id="matrix-back" transform="translate(0,-32)">
+<path d="M62 420L82 372L120 362L170 385L230 365L300 378L370 350L420 355L440 385L462 425Z" fill="#A58B73"/>
+</g>
+<g id="plate-left" transform="translate(0,-32)">
+<path transform="translate(154,253) rotate(-22) scale(.94)" d="M-78-95H78L95-78V78L78 95H-78L-95 78V-78Z" fill="url(#rear)"/>
+</g>
+<g id="plate-left-edge" transform="translate(0,-32)" fill="#B23C08">
+<path transform="translate(154,253) rotate(-22) scale(.94)" d="M-78-95L-95-78V78L-78 95L-92 100L-112 80V-81L-92-103H62L78-95Z"/>
+</g>
+<g id="plate-right" transform="translate(0,-32)">
+<path transform="translate(358,251) rotate(24) scale(.94)" d="M-78-95H78L95-78V78L78 95H-78L-95 78V-78Z" fill="url(#rear)"/>
+</g>
+<g id="plate-right-edge" transform="translate(0,-32)" fill="#B23C08">
+<path transform="translate(358,251) rotate(24) scale(.94)" d="M78-95L95-78V78L78 95L92 95L112 74V-87L92-108H-60L-78-95Z"/>
+</g>
+<g id="plate-main-edge" transform="translate(0,-32)" fill="#A93608">
+<g transform="translate(258,280) scale(1.03) translate(-258,-280)">
+<path transform="translate(271,274) rotate(-12)" d="M-115-135H115L135-115V115L115 135H-115L-135 115V-115Z"/>
+<path transform="translate(264,277) rotate(-12)" d="M-115-135H115L135-115V115L115 135H-115L-135 115V-115Z"/>
+<path transform="translate(258,280) rotate(-12)" d="M115-135L135-115L148-121L128-141ZM135 115L115 135L128 129L148 109Z"/>
+</g>
+</g>
+<g id="plate-main-bevel" transform="translate(0,-32)">
+<g transform="translate(258,280) scale(1.03) rotate(-12)">
+<path d="M-115-135H115L135-115V115L115 135H-115L-135 115V-115Z" fill="#E2560C"/>
+<path d="M-115-135H115L135-115L106-92L92-106H-92Z" fill="#FFD36A"/>
+<path d="M-115-135L-92-106L-106-92V92L-135 115V-115Z" fill="#FFC24E"/>
+<path d="M135-115V115L106 92V-92Z" fill="#DE520C"/>
+<path d="M-135 115L-106 92L-92 106H92L106 92L135 115L115 135H-115Z" fill="#CC460A"/>
+</g>
+</g>
+<g id="plate-main-face" transform="translate(0,-32)">
+<path transform="translate(258,280) scale(1.03) rotate(-12)" d="M-92-106H92L106-92V92L92 106H-92L-106 92V-92Z" fill="url(#face)"/>
+</g>
+<g id="plate-main-glow" transform="translate(0,-32)">
+<ellipse cx="262" cy="283" rx="94" ry="90" fill="url(#glow)"/>
+</g>
+<g id="highlights" transform="translate(0,-32)" fill="#FFE3A3">
+<g transform="translate(258,280) scale(1.03) rotate(-12)">
+<path d="M-86-30V-78Q-86-88-76-88H-24Q-14-86-22-78L-74-28Q-86-18-86-30Z" fill="#FFF3C8"/>
+<path d="M-112-128H80Q92-122 80-116H-106Q-124-122-112-128Z" fill="#FFF3C8"/>
+</g>
+<path transform="translate(154,253) rotate(-22) scale(.94)" d="M-82-82H20Q30-75 20-69H-69V-10Q-76 2-82-10Z"/>
+<path transform="translate(358,251) rotate(24) scale(.94)" d="M-10-84H78L84-78V-20Q77-10 71-20V-71H-10Q-22-77-10-84Z"/>
+</g>
+<g id="matrix-front" transform="translate(0,-32)">
+<path d="M52 455L60 408L88 366L122 355L146 378L176 399L215 405L246 392L285 411L330 388L362 378L390 345L424 352L436 390L456 410L462 446L437 481L378 496L300 488L226 500L140 489L80 484Z" fill="url(#rock)" stroke="url(#rock)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M90 369L121 359L142 379L120 408L68 420ZM246 395L285 414L330 392L318 418L268 430ZM390 349L421 355L430 386L404 384L370 396Z" fill="#F3E6D2"/>
+</g>
+<g id="matrix-shadow" transform="translate(0,-32)" fill="#8C735F">
+<path d="M54 458L100 460L142 444L196 472L272 459L330 474L386 452L461 444L437 481L378 496L300 488L226 500L140 489L80 484Z"/>
+<path d="M176 399L215 405L246 392L232 428L196 420ZM436 390L456 410L461 440L414 424Z" opacity=".55"/>
+</g>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0.15" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F3E7C2"/><stop offset="0.55" stop-color="#E3D3A6"/><stop offset="1" stop-color="#BFAE7E"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B5A575" stop-opacity="0"/><stop offset="1" stop-color="#A89A6E"/></linearGradient>
+<linearGradient id="cut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAE6"/><stop offset="1" stop-color="#F5EBCB"/></linearGradient>
+<linearGradient id="dent" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#857649"/><stop offset="0.55" stop-color="#A89869"/><stop offset="1" stop-color="#E0D1A4"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFFDF4"/><stop offset="0.55" stop-color="#FFFCEF" stop-opacity="0.85"/><stop offset="1" stop-color="#FFFCEF" stop-opacity="0"/></radialGradient>
+<linearGradient id="shv" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FFF8E0"/><stop offset="1" stop-color="#D5C393"/></linearGradient>
+<clipPath id="lc"><path id="lp" d="M24 320C22 250 56 175 120 137C170 108 230 100 291 106C362 112 420 136 450 189C478 237 493 301 482 349C472 395 437 420 379 426C300 436 190 434 112 422C55 413 26 381 24 320Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="lump-body"><use href="#lp" fill="url(#body)"/></g>
+<g id="lump-shade" clip-path="url(#lc)">
+<path d="M0 300C70 370 190 388 290 378C380 370 450 330 500 250L500 450L0 450Z" fill="url(#shade)"/>
+<path d="M398 130C460 180 500 290 482 370C470 420 430 430 390 432L425 385C460 320 445 210 398 130Z" fill="#A89868" opacity="0.75"/>
+</g>
+<g id="veins" fill="none" stroke="#8A9C72" stroke-linecap="round" clip-path="url(#lc)">
+<path d="M30 281C75 270 91 304 132 308S193 340 204 376S231 407 234 433" stroke-width="15"/>
+<path d="M132 308C145 291 164 289 177 270" stroke-width="12"/>
+<path d="M346 112C350 138 381 143 388 166S420 193 468 204" stroke-width="14"/>
+</g>
+<g id="cut-face" clip-path="url(#lc)">
+<path d="M272 278C272 260 282 251 300 247L438 222C462 219 478 236 484 266C494 310 492 345 478 372C466 397 448 409 420 412L312 418C286 419 271 408 270 386Z" fill="url(#cut)"/>
+<path d="M272 374L272 278C272 260 282 251 300 247L438 222" fill="none" stroke="#C3B180" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M438 222C462 219 478 236 484 266C494 310 492 345 478 372C466 397 448 409 420 412L330 418" fill="none" stroke="#B4A16D" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="thumb-dent"><ellipse cx="240" cy="171" rx="79" ry="43" transform="rotate(-4 240 171)" fill="url(#dent)"/></g>
+<g id="dent-rim" fill="none" stroke-linecap="round" transform="rotate(-4 240 171)">
+<path d="M155 171C155 142 193 121 240 121S325 142 325 171" stroke="#F6EBC8" stroke-width="12"/>
+<path d="M155 171C155 201 193 221 240 221S325 201 325 171" stroke="#FFF9E3" stroke-width="17"/>
+<path d="M170 208C210 235 275 234 310 207" stroke="#BCAA79" stroke-width="9" opacity="0.7"/>
+</g>
+<g id="highlights" fill="url(#hl)">
+<ellipse cx="105" cy="205" rx="68" ry="33" transform="rotate(-42 105 205)"/>
+<ellipse cx="62" cy="275" rx="17" ry="28" transform="rotate(8 62 275)"/>
+</g>
+<g id="shaving" transform="translate(362 486) scale(0.92) translate(-362 -486)">
+<path d="M300 388C330 385 385 392 418 397L418 489C385 488 335 480 299 473C272 469 261 450 264 429C267 405 280 390 300 388Z" fill="url(#shv)" stroke="#A5925F" stroke-width="6" stroke-linejoin="round"/>
+<path d="M298 407C326 406 356 409 384 413" fill="none" stroke="#FFFCEB" stroke-width="15" stroke-linecap="round"/>
+<path d="M283 455C310 463 345 468 376 471" fill="none" stroke="#B7A473" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="418" cy="443" rx="40" ry="46" fill="#F4E9C6" stroke="#A5925F" stroke-width="6"/>
+</g>
+<g id="shaving-spiral" transform="translate(362 486) scale(0.92) translate(-362 -486)" fill="none" stroke-linecap="round">
+<path d="M418 489C394 487 383 465 386 443C389 420 403 410 419 410C437 410 447 425 446 442C445 459 433 468 420 467C407 466 401 455 402 443C403 432 411 427 419 428C429 429 432 437 430 445" stroke="#95834F" stroke-width="11"/>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="rg" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#F0FA9C"/><stop offset="0.5" stop-color="#CBEA55"/><stop offset="1" stop-color="#A6CF42"/></radialGradient>
+<radialGradient id="hr" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#BEE04C"/><stop offset="1" stop-color="#8DB836"/></radialGradient>
+<radialGradient id="pg" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFDF0"/><stop offset="1" stop-color="#F6F1D8"/></radialGradient>
+<radialGradient id="fg" gradientUnits="userSpaceOnUse" cx="300" cy="290" r="230"><stop offset="0" stop-color="#FBE962"/><stop offset="1" stop-color="#EDCD36"/></radialGradient>
+</defs>
+<g id="shadow"/>
+<g id="whole-fruit">
+<path d="M180 52C280 52 342 118 342 201C342 288 274 344 180 344C86 344 20 288 20 201C20 118 80 52 180 52Z" fill="url(#rg)"/>
+</g>
+<g id="whole-shade">
+<path d="M22 220C34 296 96 344 180 344C228 344 270 329 300 303C200 340 70 312 22 220Z" fill="#86B432" opacity="0.7"/>
+</g>
+<g id="whole-highlight">
+<ellipse cx="106" cy="126" rx="56" ry="36" transform="rotate(-35 106 126)" fill="#F2F8B8" opacity="0.8"/>
+</g>
+<g id="rind-pores" fill="#5F8A2A">
+<circle cx="80" cy="180" r="5"/><circle cx="116" cy="166" r="4.5"/><circle cx="58" cy="220" r="5"/><circle cx="100" cy="222" r="5"/><circle cx="140" cy="198" r="4.5"/><circle cx="76" cy="266" r="5"/><circle cx="130" cy="256" r="4.5"/><circle cx="164" cy="140" r="4.5"/><circle cx="212" cy="112" r="5"/><circle cx="256" cy="134" r="4.5"/><circle cx="114" cy="300" r="4.5"/><circle cx="150" cy="96" r="4"/><circle cx="292" cy="162" r="4.5"/>
+</g>
+<g id="stem-button">
+<ellipse cx="180" cy="60" rx="23" ry="14" fill="#6B6A35"/>
+<path d="M174 60L177 40Q184 36 189 41L186 61Z" fill="#6B6A35"/>
+</g>
+<g id="half-rind">
+<circle cx="353" cy="353" r="139" fill="url(#hr)"/>
+</g>
+<g id="half-pith">
+<circle cx="353" cy="353" r="128" fill="url(#pg)"/>
+</g>
+<g id="segments" fill="url(#fg)" stroke="#FBF8E6" stroke-width="0">
+<circle cx="353" cy="353" r="98" fill="#FBF8E6"/>
+<!-- 11 wedges -->
+<path id="w" d="M351 323L332 258.3Q353 250 374 258.3L355 323Q353 326 351 323Z" transform="translate(0 0)"/>
+<use href="#w" transform="rotate(32.727 353 353)"/>
+<use href="#w" transform="rotate(65.455 353 353)"/>
+<use href="#w" transform="rotate(98.182 353 353)"/>
+<use href="#w" transform="rotate(130.909 353 353)"/>
+<use href="#w" transform="rotate(163.636 353 353)"/>
+<use href="#w" transform="rotate(196.364 353 353)"/>
+<use href="#w" transform="rotate(229.091 353 353)"/>
+<use href="#w" transform="rotate(261.818 353 353)"/>
+<use href="#w" transform="rotate(294.545 353 353)"/>
+<use href="#w" transform="rotate(327.273 353 353)"/>
+</g>
+<g id="segment-shade" fill="#DCC860">
+<path id="s" d="M336.5 272L332 258.3Q353 250 374 258.3L369.5 272Q353 264 336.5 272Z" transform="rotate(130.909 353 353)"/>
+<use href="#s" transform="rotate(32.727 353 353)"/>
+<use href="#s" transform="rotate(65.455 353 353)"/>
+</g>
+<g id="core">
+<circle cx="353" cy="353" r="24" fill="#FBF8E6"/>
+</g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B455D8"/><stop offset="1" stop-color="#8A32B0"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#732A99"/><stop offset="1" stop-color="#571C75"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E7B0F6"/><stop offset="1" stop-color="#CC7FE8"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C263E6"/><stop offset="1" stop-color="#9B3CC4"/></linearGradient>
+<radialGradient id="pink"><stop offset="0" stop-color="#FF85CE"/><stop offset=".7" stop-color="#FA74C6"/><stop offset="1" stop-color="#E866BC" stop-opacity="0"/></radialGradient>
+<radialGradient id="hi"><stop offset="0" stop-color="#FFF6FF"/><stop offset=".55" stop-color="#F3D6FA"/><stop offset="1" stop-color="#E3B8EE" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="stone-body">
+<path fill="url(#body)" stroke="url(#body)" stroke-width="12" stroke-linejoin="round" d="M26 280 L62 162 L176 76 L286 112 L390 164 L464 202 L486 322 L434 410 L300 436 L112 420 L42 372 Z"/>
+</g>
+<g id="shadow-planes">
+<path fill="url(#shade)" d="M390 164 L464 202 L486 322 L434 410 L300 436 L366 386 L412 244 Z"/>
+<path fill="#732A99" d="M26 280 L78 236 L100 380 L112 420 L42 372 Z"/>
+</g>
+<g id="top-planes">
+<path fill="url(#top)" d="M62 162 L176 76 L286 112 L390 164 L412 244 L298 174 L166 160 L78 236 Z"/>
+<path fill="#D58FEE" d="M176 76 L286 112 L298 174 L166 160 Z"/>
+</g>
+<g id="matrix-crust">
+<path fill="#241A2B" stroke="#241A2B" stroke-width="8" stroke-linejoin="round" d="M486 316 L434 410 L300 436 L218 429 L262 410 L312 408 L336 380 L374 382 L394 342 L426 344 L440 300 L466 296 Z"/>
+</g>
+<g id="polished-face">
+<path fill="url(#face)" stroke="#DC9CF0" stroke-width="7" stroke-linejoin="round" d="M78 236 L166 160 L298 174 L412 244 L400 332 L348 398 L224 416 L100 380 Z"/>
+</g>
+<g id="pink-patches" fill="url(#pink)" stroke="#FA74C6" stroke-opacity=".35" stroke-width="12" stroke-linejoin="round">
+<path d="M90 318 L112 310 L122 296 L142 304 L164 300 L170 320 L200 326 L206 346 L186 354 L196 376 L168 380 L156 398 L134 386 L108 388 L112 366 L90 354 L100 338Z"/>
+<path d="M296 180 L318 190 L342 184 L348 204 L382 212 L398 236 L374 244 L380 268 L350 260 L330 272 L320 250 L292 244 L304 224 L284 206 L300 200Z"/>
+<path d="M192 100 L214 102 L228 90 L242 108 L272 108 L264 124 L278 138 L248 136 L232 150 L218 134 L190 140 L200 122Z"/>
+</g>
+<g id="black-veins" fill="#241A2B">
+<path d="M81 262 L116 272 L144 266 L178 292 L214 290 L244 318 L252 348 L286 362 L298 392 L314 404 L290 408 L268 376 L234 362 L226 330 L204 312 L172 314 L140 288 L114 294 L84 284 Z"/>
+<path d="M236 310 L268 312 L290 294 L322 302 L350 284 L382 292 L408 280 L405 302 L384 312 L354 304 L328 322 L296 316 L272 334 L248 334 Z"/>
+<path d="M196 163 L214 163 L222 186 L250 198 L256 220 L286 232 L312 228 L338 248 L332 260 L308 242 L280 248 L242 230 L236 210 L208 198 Z"/>
+</g>
+<g id="highlight">
+<ellipse cx="164" cy="206" rx="54" ry="27" transform="rotate(-28 164 206)" fill="url(#hi)"/>
+</g>
+</svg>

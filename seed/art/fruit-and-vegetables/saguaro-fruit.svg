@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stop-color="#D2F2A8"/><stop offset="0.5" stop-color="#A6DC7E"/><stop offset="1" stop-color="#80BC62"/></linearGradient>
+<radialGradient id="gf" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFC0C0"/><stop offset="0.55" stop-color="#EE7486"/><stop offset="1" stop-color="#C24A60"/></radialGradient>
+<radialGradient id="gb" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#DC687C"/><stop offset="1" stop-color="#A8344E"/></radialGradient>
+<linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2C4"/><stop offset="1" stop-color="#F27A8C"/></linearGradient>
+<radialGradient id="gp" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#FF5A68"/><stop offset="0.6" stop-color="#E81C3C"/><stop offset="1" stop-color="#BC0E2C"/></radialGradient>
+<path id="egg" d="M0 -68 C29 -68 46 -23 46 12 C46 48 26 68 0 68 C-26 68 -46 48 -46 12 C-46 -23 -29 -68 0 -68Z"/>
+<path id="tip" d="M-17 -64 Q-12 -82 -4 -74 Q2 -86 8 -74 Q17 -79 17 -64 Q0 -57 -17 -64Z"/>
+<g id="sp"><path d="M0 0L-18 -9M0 0L18 -9M0 0L-13 12M0 0L13 12M0 0L0 -18" stroke="#EFE3C2" stroke-width="6" stroke-linecap="round" fill="none"/><circle r="7.5" fill="#FFF3D2"/></g>
+</defs>
+<g id="stem-body"><path d="M128 512V352C128 285 180 244 256 244S384 285 384 352V512Z" fill="url(#gs)"/></g>
+<g id="stem-grooves" fill="none" stroke="#47793D" stroke-width="12" stroke-linecap="round">
+<path d="M171 512V360C171 310 195 270 228 250"/><path d="M213.5 512V350C213.5 305 225 265 242 248"/><path d="M256 512V248"/><path d="M298.5 512V350C298.5 305 287 265 270 248"/><path d="M341 512V360C341 310 317 270 284 250"/>
+</g>
+<g id="stem-spines">
+<use xlink:href="#sp" transform="translate(149 369) scale(.85)"/><use xlink:href="#sp" transform="translate(149 431) scale(.85)"/><use xlink:href="#sp" transform="translate(149 491) scale(.85)"/>
+<use xlink:href="#sp" transform="translate(192 335)"/><use xlink:href="#sp" transform="translate(192 397)"/><use xlink:href="#sp" transform="translate(192 461)"/>
+<use xlink:href="#sp" transform="translate(235 310)"/><use xlink:href="#sp" transform="translate(235 372)"/><use xlink:href="#sp" transform="translate(235 434)"/><use xlink:href="#sp" transform="translate(235 494)"/>
+<use xlink:href="#sp" transform="translate(277 335)"/><use xlink:href="#sp" transform="translate(277 397)"/><use xlink:href="#sp" transform="translate(277 461)"/>
+<use xlink:href="#sp" transform="translate(320 310)"/><use xlink:href="#sp" transform="translate(320 372)"/><use xlink:href="#sp" transform="translate(320 434)"/><use xlink:href="#sp" transform="translate(320 494)"/>
+<use xlink:href="#sp" transform="translate(363 369) scale(.85)"/><use xlink:href="#sp" transform="translate(363 431) scale(.85)"/><use xlink:href="#sp" transform="translate(363 491) scale(.85)"/>
+</g>
+<g id="fruits-back" fill="url(#gb)" transform="translate(0 -6)">
+<use xlink:href="#egg" transform="translate(160 188) rotate(-19) scale(1.08)"/>
+<use xlink:href="#egg" transform="translate(352 188) rotate(19) scale(1.08)"/>
+</g>
+<g id="fruits-closed" fill="url(#gf)">
+<use xlink:href="#egg" transform="translate(112 260) rotate(-38) scale(1.08)"/>
+<use xlink:href="#egg" transform="translate(400 260) rotate(38) scale(1.08)"/>
+</g>
+<g id="fruit-tips" fill="#6B3A2A">
+<use xlink:href="#tip" transform="translate(160 188) rotate(-19) scale(1.08)"/><use xlink:href="#tip" transform="translate(352 188) rotate(19) scale(1.08)"/>
+<use xlink:href="#tip" transform="translate(112 260) rotate(-38) scale(1.08)"/><use xlink:href="#tip" transform="translate(400 260) rotate(38) scale(1.08)"/>
+</g>
+<g id="open-husk" transform="translate(0 -10)">
+<!-- two rear lobes -->
+<path d="M214 208C170 172 152 112 150 50C204 62 244 102 262 170Z" fill="url(#gh)"/>
+<path d="M298 208C342 172 360 112 362 50C308 62 268 102 250 170Z" fill="#EE6A7F"/>
+<!-- outer skin of cup -->
+<path d="M256 286C206 282 181 240 184 190C210 210 302 210 328 190C331 240 306 282 256 286Z" fill="url(#gf)"/>
+</g>
+<g id="open-pulp" transform="translate(0 -10)"><path d="M256 62C301 62 326 112 326 164C326 214 296 240 256 240S186 214 186 164C186 112 211 62 256 62Z" fill="url(#gp)"/>
+<!-- side lobes peeled outward, in front of the pulp edge -->
+<path d="M222 254C184 236 174 204 140 138C178 146 198 164 207 192C213 214 230 228 256 236Z" fill="url(#gh)"/>
+<path d="M290 254C328 236 338 204 372 138C334 146 314 164 305 192C299 214 282 228 256 236Z" fill="#F5899A"/>
+<path d="M256 286C224 284 200 264 190 232C212 224 232 236 256 236S300 224 322 232C312 264 288 284 256 286Z" fill="url(#gf)"/>
+</g>
+<g id="open-seeds" fill="#1E1416" transform="translate(0 -10)">
+<g transform="translate(236 92) rotate(-30)"><ellipse rx="6" ry="8"/></g>
+<ellipse cx="272" cy="90" rx="7" ry="7"/>
+<ellipse cx="254" cy="117" rx="6" ry="8"/>
+<ellipse cx="219" cy="124" rx="7" ry="7"/>
+<ellipse cx="291" cy="119" rx="6" ry="8"/>
+<ellipse cx="235" cy="147" rx="7" ry="7"/>
+<ellipse cx="275" cy="146" rx="7" ry="8"/>
+<ellipse cx="208" cy="159" rx="6" ry="8"/>
+<ellipse cx="305" cy="156" rx="7" ry="7"/>
+<ellipse cx="254" cy="175" rx="7" ry="7"/>
+<ellipse cx="226" cy="190" rx="6" ry="8"/>
+<ellipse cx="288" cy="183" rx="7" ry="7"/>
+<ellipse cx="247" cy="211" rx="7" ry="7"/>
+<ellipse cx="276" cy="215" rx="6" ry="7"/>
+</g>
+<g id="highlights" fill="#FFD9D6" opacity="0.75">
+<ellipse cx="78" cy="254" rx="8" ry="19" transform="rotate(8 78 254)"/>
+<ellipse cx="145" cy="170" rx="7" ry="16" transform="rotate(10 145 170)"/>
+<ellipse cx="380" cy="246" rx="8" ry="17" transform="rotate(55 380 246)"/>
+<ellipse cx="218" cy="92" rx="6" ry="13" transform="rotate(35 218 92)"/>
+</g>
+</svg>

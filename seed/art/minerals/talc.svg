@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" gradientUnits="userSpaceOnUse" x1="40" y1="140" x2="380" y2="400"><stop offset="0" stop-color="#daf2df"/><stop offset=".55" stop-color="#c0e4c9"/><stop offset="1" stop-color="#a5d2b3"/></linearGradient>
+<linearGradient id="top" gradientUnits="userSpaceOnUse" x1="80" y1="130" x2="400" y2="200"><stop offset="0" stop-color="#d8f0dd"/><stop offset="1" stop-color="#b5dcc0"/></linearGradient>
+<radialGradient id="sheen"><stop offset="0" stop-color="#fbfffb"/><stop offset=".55" stop-color="#effaf1" stop-opacity=".95"/><stop offset="1" stop-color="#e6f3e8" stop-opacity="0"/></radialGradient>
+<linearGradient id="pow" x1="0.2" y1="0" x2="0.75" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#faf8f3"/><stop offset="1" stop-color="#dde0da"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="chunk-base">
+<path fill="#628a73" d="M40 204 Q70 170 100 158 L330 128 L374 336 Q350 398 285 414 Q210 426 130 405 L52 392 Q34 380 40 360 L30 300 L44 270 Z"/>
+</g>
+<g id="chunk-layers" fill="url(#face)">
+<path d="M42 360 L130 338 Q175 340 220 332 L310 308 L386 298 L370 318 L380 326 Q356 395 285 408 Q210 418 130 396 L50 384 Q36 374 42 360Z"/>
+<path d="M36 320 L130 298 Q175 300 220 292 L310 268 L352 263 L338 280 L354 290 L343 310 L310 308 L220 332 Q175 340 130 338 L42 360 Q28 342 36 320Z"/>
+<path d="M44 280 L130 258 Q175 260 220 252 L310 228 L414 213 L394 232 L412 240 L396 254 L310 268 L220 292 Q175 300 130 298 L36 320 Q32 298 44 280Z"/>
+<path d="M36 240 L130 218 Q175 220 220 212 L310 188 L374 180 L358 196 L376 206 L362 221 L310 228 L220 252 Q175 260 130 258 L44 280 Q28 260 36 240Z"/>
+<path d="M40 200 L130 178 Q175 180 220 172 L310 148 L425 133 L405 150 L432 159 L410 174 L310 188 L220 212 Q175 220 130 218 L36 240 Q30 218 40 200Z"/>
+<path fill="url(#top)" d="M40 200 Q60 172 96 156 Q150 148 200 136 Q250 136 300 122 L378 112 L396 124 L425 133 L310 148 L220 172 Q175 180 130 178Z"/>
+</g>
+<g id="layer-shadows" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#7fa68c" stroke-width="12">
+<path d="M42 240 L130 218 Q175 220 220 212 L310 188 L364 181"/>
+<path d="M46 280 L130 258 Q175 260 220 252 L310 228 L361 221"/>
+<path d="M42 320 L130 298 Q175 300 220 292 L310 268 L344 264"/>
+<path d="M46 359 L130 338 Q175 340 220 332 L310 308 L342 309"/>
+</g>
+<g stroke="#eefaf0" stroke-width="7">
+<path d="M46 207 L130 187 Q175 189 220 181 L310 157 L395 145"/>
+<path d="M48 249 L130 228 Q175 230 220 222 L310 198 L352 193"/>
+<path d="M50 289 L130 268 Q175 270 220 262 L310 238 L386 227"/>
+<path d="M48 328 L130 308 Q175 310 220 302 L310 278 L332 275"/>
+<path d="M54 366 L130 348 Q175 350 220 342 L310 318 L360 312"/>
+</g>
+</g>
+<g id="stepped-edge" fill="#6f9c80">
+<path d="M425 133 L405 150 L432 159 L410 174 L404 184 L434 164 Q440 157 428 154 L438 140Z"/>
+<path d="M374 180 L358 196 L376 206 L362 221 L360 232 L386 210 Q388 204 374 199 L386 185Z"/>
+<path d="M414 213 L394 232 L412 240 L396 254 L392 266 L422 244 Q425 237 410 232 L424 218Z"/>
+<path d="M352 263 L338 280 L354 290 L343 310 L342 320 L364 294 Q366 288 352 283 L364 268Z"/>
+<path d="M386 298 L370 318 L380 326 L372 340 L396 318 Q398 310 385 312 L396 302Z"/>
+</g>
+<g id="peeling-flake">
+<path fill="#628a73" d="M62 112 L96 126 Q136 154 232 148 L214 168 Q130 184 92 146Z"/>
+<path fill="#e6f3e8" d="M62 112 L96 106 L92 95 L130 101 Q164 134 232 148 L208 160 Q134 166 96 126Z"/>
+</g>
+<g id="pearly-sheen">
+<ellipse cx="290" cy="147" rx="105" ry="27" transform="rotate(-11 290 147)" fill="url(#sheen)"/>
+</g>
+<g id="powder-heap">
+<path fill="url(#pow)" stroke="#bfc6c0" stroke-width="7" stroke-linejoin="round" d="M262 424 Q286 413 307 385 Q335 339 372 337 Q410 337 438 375 Q464 410 490 423 Q496 434 470 438 Q428 447 372 444 Q312 445 275 439 Q252 432 262 424Z"/>
+</g>
+<g id="powder-shadow">
+<path fill="#cfd3ce" d="M262 427 Q300 434 366 428 Q432 424 434 371 Q462 410 490 423 Q496 434 470 438 Q428 447 372 444 Q312 445 275 439 Q256 434 262 427Z"/>
+</g>
+<g id="powder-specks" fill="#cfd3ce">
+<circle cx="241" cy="436" r="10"/><circle cx="216" cy="427" r="7"/><circle cx="478" cy="457" r="8"/>
+</g>
+</svg>
