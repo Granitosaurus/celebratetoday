@@ -1,5 +1,5 @@
 {% extends "base.html.jinja" %}
-{% from "_macros.html.jinja" import status_badge, follow_button with context %}
+{% from "_macros.html.jinja" import browse_cycle, event_card, status_badge, follow_button with context %}
 {% block title %}{{ t('Mine') }} · {{ site_name }}{% endblock %}
 {% block ears %}
 <span>{{ tn('{n} event', '{n} events', events | length, n=num(events | length)) }} · {{ tn('{n} calendar', '{n} calendars', calendars | length, n=num(calendars | length)) }}</span>
@@ -12,24 +12,19 @@
    follow, the two ways to add more, then what you made and where each piece stands. #}
 <section aria-labelledby="today">
   <header class="section-head">
-    <h2 class="section-title" id="today">{{ t('My today') }} <span class="lbl muted">{{ today.label }}</span></h2>
-    <a class="more lbl mt-0" href="/{{ key }}">{{ t('everything on {label}', label=today.label) }} →</a>
+    <h2 class="section-title" id="today">{{ t('My today') }} <span class="lbl muted">{{ today_label }}</span></h2>
+    <a class="more lbl mt-0" href="/{{ key }}">{{ t('everything on {label}', label=today_label) }} →</a>
   </header>
-  {% if today.events %}
-  <ul class="my-today">
-    {% for e in today.events %}
-    <li>
-      {{ emoji_img(e.emoji, 'flat', 'emoji-mark') }}
-      <div class="min-w-0">
-        <a class="hl font-display text-lg" href="{{ e.url }}">{{ e.name }}</a>
-        <p class="meta lbl mt-0.5">{% for cid in e.calendars %}<a class="kicker" href="{{ calendar_url(by_id[cid]) }}">{{ by_id[cid].title }}</a>{% endfor %}</p>
-        {% if e.description %}<p class="text-sm mt-1">{{ e.description }}</p>{% endif %}
-      </div>
-    </li>
-    {% endfor %}
-  </ul>
+  {% if today_events %}
+  {# As on /events: one at a time, then all of them. #}
+  {% set n = today_events | length %}{% set shown = story_shown if story_shown < n else 0 %}
+  {% set story_url = '/my?' ~ day_query ~ 'story=' %}
+  {{ browse_cycle(today_events, shown, 0, n, story_url ~ (shown - 1) % n, story_url ~ (shown + 1) % n, liked, clipped, user, show_date=false) }}
+  <div class="grid xl:grid-cols-2 gap-3">
+    {% for e in today_events %}{{ event_card(e, e.id in liked, clipped, user) }}{% endfor %}
+  </div>
   {% else %}
-  <p class="hint">{% if followed_calendars %}{{ t('Nothing in your calendars today.') }} <a class="link" href="/{{ key }}">{{ t('See everything on {label}.', label=today.label) }}</a>{% else %}{{ t('Follow a calendar below and its events show up here every day.') }}{% endif %}</p>
+  <p class="hint">{% if followed_calendars %}{{ t('Nothing in your calendars today.') }} <a class="link" href="/{{ key }}">{{ t('See everything on {label}.', label=today_label) }}</a>{% else %}{{ t('Follow a calendar below and its events show up here every day.') }}{% endif %}</p>
   {% endif %}
 </section>
 

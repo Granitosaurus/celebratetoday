@@ -502,23 +502,99 @@
     fresh.elements.day.value = d.getDate();
   }
 
-  // Mass actions on /events: tick events (or "select all"), then add them to a calendar.
+  // Mass actions on /events: select events (or all of them), then add them to a calendar. A click
+  // anywhere on a card but its links and buttons selects it. A mouse drag selects every card the
+  // box between its start and the pointer touches, or deselects them if it began on a selected
+  // one. Touch is left alone: there a drag scrolls.
   const bulk = document.getElementById("bulk");
-  if (bulk) {
-    const boxes = () => [...document.querySelectorAll("input[data-sel]")];
+  const list = document.querySelector("[data-pick-list]");
+  if (bulk && list) {
+    const boxes = [...list.querySelectorAll("input[data-sel]")];
     const all = bulk.querySelector("[data-select-all]");
     const count = bulk.querySelector("[data-selected-count]");
+    const hint = bulk.querySelector("[data-select-hint]");
     const need = bulk.querySelector("[data-needs-selection]");
+    const zero = count.textContent;  // "0 selected" in the page's language
     const sync = () => {
-      const n = boxes().filter(b => b.checked).length;
-      count.textContent = n + " selected";
+      const n = boxes.filter(b => b.checked).length;
+      count.textContent = zero.replace("0", n);
+      count.hidden = n === 0;
+      hint.hidden = n > 0;
       need.disabled = n === 0;
-      all.checked = n > 0 && n === boxes().length;
-      all.indeterminate = n > 0 && n < boxes().length;
+      all.checked = n > 0 && n === boxes.length;
+      all.indeterminate = n > 0 && n < boxes.length;
     };
-    all.addEventListener("change", () => { for (const b of boxes()) b.checked = all.checked; sync(); });
-    for (const b of boxes()) b.addEventListener("change", sync);
+    all.addEventListener("change", () => { for (const b of boxes) b.checked = all.checked; sync(); });
+    for (const b of boxes) b.addEventListener("change", sync);
+    list.classList.add("picking");
     sync();
+
+    const own = "a, button, input, select, label, form";  // these keep their own click
+    let drag = null, dragged = false;
+    list.addEventListener("click", e => {
+      const box = e.target.closest(".event-card")?.querySelector("[data-sel]");
+      // not the end of a drag, nor of marking some text to copy
+      if (!box || dragged || e.target.closest(own) || !getSelection().isCollapsed) return;
+      box.checked = !box.checked;
+      sync();
+    });
+
+    // Places are on the page, not the screen, so scrolling during a drag extends the box.
+    const move = () => {
+      const x = drag.x + scrollX, y = drag.y + scrollY;
+      if (!drag.on) {
+        // still within the card it began on: that marks text, or is just a click
+        const c = drag.from;
+        if (c ? x >= c.left && x <= c.right && y >= c.top && y <= c.bottom
+              : Math.hypot(x - drag.x0, y - drag.y0) < 6) return;
+        drag.on = dragged = true;
+        list.classList.add("dragging");
+        getSelection().removeAllRanges();
+      }
+      const left = Math.min(x, drag.x0), right = Math.max(x, drag.x0);
+      const top = Math.min(y, drag.y0), bottom = Math.max(y, drag.y0);
+      for (const c of drag.cards) {
+        const hit = c.left <= right && c.right >= left && c.top <= bottom && c.bottom >= top;
+        c.box.checked = hit ? drag.to : c.was;
+      }
+      sync();
+    };
+    const scroll = () => {  // near the top or bottom of the window
+      if (!drag) return;
+      const edge = 70, low = innerHeight - bulk.offsetHeight - edge;
+      const by = drag.y < edge ? drag.y - edge : drag.y > low ? drag.y - low : 0;
+      if (drag.on && by) scrollBy(0, Math.max(-18, Math.min(18, by / 4)));
+      requestAnimationFrame(scroll);
+    };
+    const end = () => {
+      drag = null;
+      list.classList.remove("dragging");
+    };
+    list.addEventListener("pointerdown", e => {
+      dragged = false;
+      if (e.pointerType !== "mouse" || e.button !== 0 || e.target.closest(own)) return;
+      const cards = boxes.map(box => {
+        const r = box.closest(".event-card").getBoundingClientRect();
+        return { box, was: box.checked, left: r.left + scrollX, right: r.right + scrollX, top: r.top + scrollY, bottom: r.bottom + scrollY };
+      });
+      const start = e.target.closest(".event-card")?.querySelector("[data-sel]");
+      drag = {
+        x: e.clientX, y: e.clientY, x0: e.clientX + scrollX, y0: e.clientY + scrollY,
+        cards, from: cards.find(c => c.box === start), to: !start?.checked, on: false,
+      };
+      requestAnimationFrame(scroll);
+    });
+    addEventListener("pointermove", e => {
+      if (!drag) return;
+      if (!(e.buttons & 1)) { end(); return; }  // let go outside the window
+      drag.x = e.clientX; drag.y = e.clientY;
+      move();
+    });
+    addEventListener("scroll", () => { if (drag?.on) move(); }, { passive: true });
+    addEventListener("pointerup", end);
+    addEventListener("pointercancel", end);
+    // pictures would start a drag of their own
+    list.addEventListener("dragstart", e => { if (drag) e.preventDefault(); });
   }
 
   // Tag picker: type to find a tag from the fixed vocabulary, Enter/click adds it as a chip.

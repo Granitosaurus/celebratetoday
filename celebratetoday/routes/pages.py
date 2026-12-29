@@ -771,12 +771,16 @@ def my_calendars_moved() -> Redirect:
 
 @get("/my", guards=[require_login], sync_to_thread=True)
 def mine(
-    request: Request, user: NamedDependency[dict | None], day: FromQuery[str] = ""
+    request: Request,
+    user: NamedDependency[dict | None],
+    day: FromQuery[str] = "",
+    story: FromQuery[str] = "",
 ) -> Template:
     """Everything that's yours, top to bottom: today in the calendars you follow (like /today,
     the server renders UTC's day and app.js swaps in the browser's own with `?day=mm-dd`), the
     calendars you follow, the two ways to add more, then every event you made with where it
-    stands. The calendars you made are on /calendars?tab=mine."""
+    stands. The calendars you made are on /calendars?tab=mine. `story` (a number, the first is
+    0) is which of today's events the carousel shows (its arrows without JavaScript)."""
     now = dates.today()
     md = dates.parse_key(day)
     if md == (2, 29) and not dates.is_leap(now.year):
@@ -785,8 +789,12 @@ def mine(
     lang = i18n.request_lang(request, user)
     with db.read() as conn:
         followed = services.subscribed_calendars(conn, user)
-        payload = services.today_payload(conn, followed, date(now.year, month, dom), lang)
+        todays = services.today_events(conn, followed, date(now.year, month, dom), lang)
         services.translate_calendars(conn, followed, lang)
+        ctx = _decorate(conn, user, todays, lang)
+        # a card names the calendar that brought it here, not the event's usual one
+        by_id = {c["id"]: c for c in followed}
+        ctx["event_cal"] = {e["id"]: by_id[e["calendars"][0]] for e in todays}
         taken = {c["id"] for c in followed}
         intl = services.international_calendar(conn)
         rows = services.user_calendars(conn, user["id"])
@@ -805,11 +813,12 @@ def mine(
     )
     return render(
         request, "my_calendars.html.jinja", user=user, noindex=True,
-        today=payload, followed_calendars=followed, by_id={c["id"]: c for c in followed},
+        today_events=todays, today_label=dates.label(month, dom), story_shown=_story(story),
+        day_query=f"day={dates.key(month, dom)}&" if md else "", followed_calendars=followed,
         choices=list({c["id"]: c for c in choices}.values()),
         key=dates.key(month, dom), nudge=md is None, now_key=dates.key(now.month, now.day),
         calendars=rows, events=events, in_review=in_review,
-        new_event_key=dates.key(month, dom), content_lang=lang,
+        new_event_key=dates.key(month, dom), content_lang=lang, **ctx,
     )  # fmt: skip
 
 

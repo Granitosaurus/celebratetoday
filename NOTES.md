@@ -634,7 +634,11 @@ lighting effect.
   description. Each other section is a named site calendar, themed, never picked dynamically:
   `FRONT_FEATURES` ("Of the day"), `FRONT_SKY` (sky box, plus the moon from `dates.moon`),
   `FRONT_NAME_DAYS` by interface language. A missing calendar leaves its section out.
-- **Carousel on /events and calendar pages** (2026-12-23): the front page's `.lead-cycle` over the events listed below
+- **Selecting on /events** (2026-12-29): a click anywhere on a card, or a mouse drag (a box, worked
+  out from pointer events in app.js, scrolling at the window's edges). A drag within one card
+  still marks text; touch only taps. The checkboxes stay, out of sight, for the form, the keyboard
+  and screen readers, and show when there is no JavaScript.
+- **Carousel on /events, /my and calendar pages** (2026-12-23): the front page's `.lead-cycle` over the events listed below
   it (a day's, or the current page of "All"), in the same order; hidden when there are fewer than
   two. `?story=<n>` picks one without JavaScript. Pictures are lazy, so hidden stories cost only
   HTML. Its stories have no `id` (`anchor=false`): the cards own `#event-<id>`.

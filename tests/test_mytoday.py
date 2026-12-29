@@ -158,3 +158,19 @@ def test_follow_and_unfollow_through_the_api(client):
     # someone else's private calendar can't be followed
     secret = make_calendar(alice, "Secret", "private", [make_event(name="Hidden Day")])
     assert client.post(f"/api/calendars/{secret['id']}/follow", headers=token).status_code == 404
+
+
+def test_my_today_is_a_carousel_and_a_list(client):
+    alice = make_user()
+    chess, go = make_event(), make_event(name="Go Day", emoji="⚫")
+    c = make_calendar(alice, "Games", "private", [chess, go])
+    with db.connect() as conn:
+        services.set_subscription(conn, alice, c["id"], True)
+    login_as(client, alice)
+    page = client.get("/my?day=07-20").text
+    assert page.count("data-cycle-item") == 2 and page.count('class="event-card') == 2
+    assert "1 / 2" in page and "/my?day=07-20&amp;story=1#browse" in page
+    card = page.split(f'id="event-{go["id"]}"')[1].split("</article>")[0]
+    assert ">Games</a>" in card  # the calendar followed, though it is private
+    assert "2 / 2" in client.get("/my?day=07-20&story=1").text
+    assert "data-cycle-item" not in client.get("/my?day=07-21").text
