@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6D3DD"/><stop offset="1" stop-color="#ADBDCA"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3EAEF"/><stop offset="1" stop-color="#BCCAD5"/></linearGradient>
+ <radialGradient id="body" gradientUnits="userSpaceOnUse" cx="200" cy="200" r="190"><stop offset="0" stop-color="#E4F6FD" stop-opacity=".9"/><stop offset=".55" stop-color="#C2E6F5" stop-opacity=".82"/><stop offset="1" stop-color="#7FBBD6" stop-opacity=".9"/></radialGradient>
+ <radialGradient id="edge" gradientUnits="userSpaceOnUse" cx="218" cy="222" r="170"><stop offset=".6" stop-color="#5A9FC0" stop-opacity="0"/><stop offset="1" stop-color="#4E94B8" stop-opacity=".85"/></radialGradient>
+ <linearGradient id="kin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0CB8C"/><stop offset=".55" stop-color="#D9A75F"/><stop offset="1" stop-color="#B98743"/></linearGradient>
+ <linearGradient id="syr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A2415"/><stop offset="1" stop-color="#2C140B"/></linearGradient>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="333" rx="230" ry="58" fill="#718494"/></g>
+<g id="plate"><ellipse cx="256" cy="317" rx="232" ry="59" fill="url(#pl)"/></g>
+<g id="plate-rim"><path fill="url(#rim)" fill-rule="evenodd" d="M24,317a232,59 0 1 0 464,0a232,59 0 1 0-464,0ZM43,316a213,46 0 1 0 426,0a213,46 0 1 0-426,0Z"/></g>
+<g id="syrup">
+ <path fill="url(#syr)" d="M208,355C208,341 244,337 280,338C316,335 362,339 364,350C368,365 332,370 296,369C256,374 208,371 208,355Z"/>
+ <ellipse cx="245" cy="348" rx="19" ry="5.5" fill="#FFFFFF" opacity=".85"/>
+</g>
+<g id="dome-shadow"><ellipse cx="236" cy="316" rx="142" ry="21" fill="#7B93A5" opacity=".4"/></g>
+<g id="dome-body"><path id="d" fill="url(#body)" d="M230,108C313,108 382,188 382,254C382,286 370,305 350,315C322,329 278,332 230,332C182,332 138,329 110,315C90,305 78,286 78,254C78,188 147,108 230,108Z"/></g>
+<g id="plate-rim-through-dome"><path d="M87,283C125,267 176,263 236,263C292,263 339,268 373,279" fill="none" stroke="#7494A8" stroke-width="12" stroke-linecap="round" opacity=".7"/></g>
+<g id="dome-inner-shade"><path fill="url(#edge)" d="M230,108C313,108 382,188 382,254C382,286 370,305 350,315C322,329 278,332 230,332C182,332 138,329 110,315C90,305 78,286 78,254C78,188 147,108 230,108Z"/></g>
+<g id="dome-crescent"><path fill="#F4FCFF" d="M361,246C366,292 320,320 236,318C290,306 339,291 361,246Z"/></g>
+<g id="dome-highlight">
+ <ellipse cx="160" cy="177" rx="44" ry="24" transform="rotate(-40 160 177)" fill="#FFFFFF"/>
+ <circle cx="119" cy="227" r="10" fill="#FFFFFF"/>
+</g>
+<g id="kinako-mound"><path fill="url(#kin)" d="M351,333C365,323 377,294 394,281C404,272 416,276 426,289C440,306 448,323 465,332C468,343 439,348 408,348C378,348 349,344 351,333Z"/></g>
+<g id="kinako-grains">
+ <g fill="#A97836"><circle cx="397" cy="307" r="5"/><circle cx="423" cy="321" r="6"/><circle cx="385" cy="329" r="5"/><circle cx="411" cy="335" r="4"/></g>
+ <g fill="#F6DAA6"><circle cx="405" cy="290" r="5"/><circle cx="390" cy="316" r="4"/></g>
+ <g fill="#D2A565"><circle cx="378" cy="355" r="5"/><circle cx="465" cy="319" r="5"/></g>
+</g>
+</svg>

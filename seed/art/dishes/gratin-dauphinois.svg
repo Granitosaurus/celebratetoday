@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#E47A4A"/><stop offset="0.5" stop-color="#CF6238"/><stop offset="1" stop-color="#AE4A28"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC08C"/><stop offset="0.5" stop-color="#F29A66"/><stop offset="1" stop-color="#DE7C4E"/></linearGradient>
+<linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8E2"/><stop offset="1" stop-color="#FFEFC2"/></linearGradient>
+<radialGradient id="slice" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFF1AE"/><stop offset="1" stop-color="#FFDF6E"/></radialGradient>
+<radialGradient id="brown"><stop offset="0" stop-color="#AD5A1E"/><stop offset="0.55" stop-color="#B9661F"/><stop offset="1" stop-color="#D98A28" stop-opacity="0.85"/></radialGradient>
+<g id="s"><ellipse rx="49" ry="33" fill="#E59A28"/><ellipse cy="-3" rx="38" ry="22" fill="url(#slice)"/></g>
+</defs>
+<g id="shadow"></g>
+<g id="handles">
+<path d="M84 194 C50 190 21 202 21 232 C21 262 50 276 84 270 Z" fill="url(#rim)"/>
+<ellipse cx="42" cy="232" rx="8" ry="18" fill="#B5532F"/>
+<path d="M428 194 C462 190 491 202 491 232 C491 262 462 276 428 270 Z" fill="#E4855A"/>
+<ellipse cx="470" cy="232" rx="8" ry="18" fill="#A34526"/>
+</g>
+<g id="dish-wall">
+<path d="M60 228 C61 260 63 282 76 303 C104 360 178 390 256 390 C334 390 408 360 436 303 C449 282 451 260 452 228 Z" fill="url(#wall)"/>
+</g>
+<g id="dish-rim">
+<ellipse cx="256" cy="228" rx="196" ry="109" fill="url(#rim)"/>
+<ellipse cx="256" cy="229" rx="178" ry="94" fill="#B5532F"/>
+</g>
+<g id="cream">
+<ellipse cx="256" cy="232" rx="176" ry="91" fill="url(#cream)"/>
+</g>
+<g id="slices-back">
+<use xlink:href="#s" x="173" y="191"/>
+<use xlink:href="#s" x="228" y="188"/>
+<use xlink:href="#s" x="283" y="188"/>
+<use xlink:href="#s" x="338" y="191"/>
+</g>
+<g id="slices-middle">
+<use xlink:href="#s" x="146" y="231"/>
+<use xlink:href="#s" x="201" y="229"/>
+<use xlink:href="#s" x="256" y="228"/>
+<use xlink:href="#s" x="311" y="229"/>
+<use xlink:href="#s" x="366" y="231"/>
+</g>
+<g id="slices-front">
+<use xlink:href="#s" x="173" y="268"/>
+<use xlink:href="#s" x="228" y="271"/>
+<use xlink:href="#s" x="283" y="271"/>
+<use xlink:href="#s" x="338" y="268"/>
+</g>
+<g id="browned-patches" fill="url(#brown)">
+<path d="M152 186 C156 171 181 175 196 168 C214 165 229 175 220 184 C212 191 200 186 191 196 C180 208 148 200 152 186 Z"/>
+<path d="M305 175 C314 166 337 171 339 182 C349 191 335 200 325 195 C314 196 300 186 305 175 Z"/>
+<path d="M118 240 C118 228 130 218 141 223 C150 228 141 236 149 244 C152 256 122 254 118 240 Z"/>
+<path d="M224 225 C229 211 248 217 260 209 C278 205 287 217 279 224 C292 232 280 243 266 238 C252 236 246 248 235 243 C224 240 232 232 224 225 Z"/>
+<path d="M358 220 C368 210 391 219 392 232 C395 245 378 248 372 240 C360 240 350 229 358 220 Z"/>
+<path d="M160 275 C160 263 178 262 186 268 C196 275 213 268 214 279 C213 291 192 285 184 290 C170 294 160 286 160 275 Z"/>
+<path d="M291 263 C297 251 318 252 325 260 C336 263 339 275 327 278 C318 279 317 289 304 287 C290 285 299 274 291 263 Z"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path d="M76 212 C92 169 156 135 232 128" stroke="#FFE0C0" stroke-width="10" opacity="0.85"/>
+<path d="M90 307 C108 332 134 349 168 363" stroke="#F59E70" stroke-width="14" opacity="0.8"/>
+</g>
+</svg>

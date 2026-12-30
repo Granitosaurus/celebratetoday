@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="disc" d="M214,94 C268,92 309,115 348,149 C386,185 408,232 406,286 C409,341 385,386 349,422 C313,460 266,480 212,478 C159,481 114,459 78,423 C41,388 20,338 22,284 C20,232 43,186 79,150 C114,115 161,95 214,94Z"/>
+<clipPath id="rc"><use href="#disc" transform="translate(84 -68)"/></clipPath>
+<linearGradient id="rear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDA856"/><stop offset="1" stop-color="#D4883A"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C6742E"/><stop offset="1" stop-color="#A55A1F"/></linearGradient>
+<radialGradient id="top" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFCA6E"/><stop offset="0.6" stop-color="#F6AE50"/><stop offset="1" stop-color="#E29442"/></radialGradient>
+</defs>
+<g id="rear-biscuit">
+<use href="#disc" transform="translate(84 -68)" fill="url(#rear)"/>
+</g>
+<g id="rear-cracks" fill="none" stroke="#6E3A17" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#rc)">
+<path d="M318,52 L342,63 L346,82 L371,90 L377,110 L399,129 M371,90 L392,80"/>
+<path d="M474,208 L451,217 L453,240 L432,252 L434,275 L420,294 M432,252 L452,269"/>
+</g>
+<g id="contact-shadow" clip-path="url(#rc)">
+<use href="#disc" transform="translate(13 -12)" fill="#5C2C0C" opacity="0.65"/>
+</g>
+<g id="front-rim">
+<use href="#disc" fill="url(#rim)"/>
+</g>
+<g id="front-top">
+<path d="M213,124 C304,121 376,194 375,283 C378,376 304,448 214,447 C124,450 52,376 53,285 C50,196 122,126 213,124Z" fill="url(#top)"/>
+</g>
+<g id="highlights" fill="#FFD98A" opacity="0.85">
+<path d="M82,252 C90,200 130,160 184,147 C200,146 200,160 186,167 C144,181 116,212 102,256 C94,272 80,268 82,252Z"/>
+<ellipse cx="270" cy="220" rx="30" ry="18" transform="rotate(-30 270 220)"/>
+<ellipse cx="156" cy="370" rx="32" ry="20" transform="rotate(25 156 370)"/>
+</g>
+<g id="cracks" fill="none" stroke="#6E3A17" stroke-linecap="round" stroke-linejoin="round">
+<g stroke-width="14">
+<path d="M226,130 L212,156 L225,170 L205,196 L215,214 L204,244"/>
+<path d="M368,248 L338,243 L321,262 L298,255 L280,276 L250,277"/>
+<path d="M60,300 L89,310 L106,298 L130,319 L152,313 L172,336"/>
+<path d="M234,442 L224,418 L241,400 L225,378 L236,360 L222,332"/>
+<path d="M344,390 L330,362 L307,359 L308,333 L285,318"/>
+<path d="M102,182 L127,195 L128,219 L154,225 L162,251 L185,263"/>
+</g>
+<g stroke-width="12">
+<path d="M212,187 L238,189 L251,171 L271,170"/>
+<path d="M321,262 L330,285 L319,302"/>
+<path d="M130,319 L120,340 L129,357"/>
+<path d="M225,378 L204,384 L190,405"/>
+<path d="M307,359 L288,373"/>
+<path d="M128,219 L105,231"/>
+</g>
+</g>
+<g id="sugar-grains" fill="#FFF3D4">
+<path d="M160,149 l14,5 -5,13 -14,-4z"/>
+<path d="M293,171 l14,1 1,14 -13,3 -6,-10z"/>
+<path d="M253,128 l12,7 -8,11 -11,-8z"/>
+<path d="M330,205 l12,-4 7,12 -12,8z"/>
+<path d="M248,306 l14,3 -3,14 -13,-4z"/>
+<path d="M76,263 l12,-6 8,12 -12,8z"/>
+<path d="M150,276 l14,1 -1,14 -13,-1z"/>
+<path d="M351,322 l12,4 -5,14 -12,-8z"/>
+<path d="M270,384 l13,-4 5,13 -13,6z"/>
+<path d="M141,398 l14,3 -4,14 -13,-5z"/>
+</g>
+</svg>

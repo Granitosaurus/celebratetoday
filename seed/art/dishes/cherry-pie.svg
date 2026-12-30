@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="dg" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#f2f8fa"/><stop offset="0.5" stop-color="#d5e8ef"/><stop offset="1" stop-color="#a9c8d6"/></linearGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#ffdc93"/><stop offset="0.55" stop-color="#eeb058"/><stop offset="1" stop-color="#cc8532"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffeab8"/><stop offset="0.65" stop-color="#ffd180"/><stop offset="1" stop-color="#e3a048"/></linearGradient>
+<linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeab8"/><stop offset="0.65" stop-color="#ffd180"/><stop offset="1" stop-color="#e3a048"/></linearGradient>
+<radialGradient id="fg" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#d4142e"/><stop offset="1" stop-color="#990c24"/></radialGradient>
+<radialGradient id="bg" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ff5a62"/><stop offset="0.6" stop-color="#e0182f"/><stop offset="1" stop-color="#a80c25"/></radialGradient>
+<radialGradient id="cg" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ff6a6c"/><stop offset="0.6" stop-color="#ee1c34"/><stop offset="1" stop-color="#b50c26"/></radialGradient>
+<clipPath id="in"><circle r="186"/></clipPath>
+</defs>
+<g id="shadow"></g>
+<g id="dish">
+<path d="M20 216 L62 336 C100 390 175 414 256 414 C337 414 412 390 450 336 L492 216 Z" fill="url(#dg)"/>
+<ellipse cx="256" cy="216" rx="236" ry="139" fill="#dce6ea"/>
+<path d="M62 336 C100 390 175 414 256 414 C337 414 412 390 450 336 C405 372 335 390 256 390 C177 390 107 372 62 336Z" fill="#a3c1cf"/>
+</g>
+<g id="crust-base"><ellipse cx="256" cy="212" rx="214" ry="124" fill="#b8742c"/></g>
+<g id="filling"><ellipse cx="256" cy="210" rx="184" ry="107" fill="url(#fg)"/></g>
+<g id="filling-cherries" transform="translate(256 210) scale(1 .575) rotate(35)">
+<g clip-path="url(#in)" fill="url(#bg)">
+<circle cx="-84" cy="-84" r="27"/><circle cx="0" cy="-84" r="27"/><circle cx="84" cy="-84" r="27"/>
+<circle cx="-84" cy="0" r="27"/><circle cx="0" cy="0" r="27"/><circle cx="84" cy="0" r="27"/>
+<circle cx="-84" cy="84" r="27"/><circle cx="0" cy="84" r="27"/><circle cx="84" cy="84" r="27"/>
+<circle cx="-164" cy="-2" r="25"/><circle cx="164" cy="2" r="25"/><circle cx="2" cy="-164" r="25"/><circle cx="-2" cy="164" r="25"/>
+<circle cx="-155" cy="-80" r="23"/><circle cx="155" cy="80" r="23"/><circle cx="80" cy="-156" r="23"/><circle cx="-80" cy="156" r="23"/>
+<circle cx="-153" cy="82" r="23"/><circle cx="153" cy="-82" r="23"/><circle cx="-82" cy="-154" r="23"/><circle cx="82" cy="154" r="23"/>
+</g>
+</g>
+<g id="lattice-back" transform="translate(256 210) scale(1 .575) rotate(35)">
+<g clip-path="url(#in)">
+<g fill="#5c0414" opacity="0.55"><path d="M-141 -200h46v400h-46zM-57 -200h46v400h-46zM27 -200h46v400h-46zM111 -200h46v400h-46z"/></g>
+<g fill="url(#sa)"><rect x="-149" y="-200" width="46" height="400"/><rect x="-65" y="-200" width="46" height="400"/><rect x="19" y="-200" width="46" height="400"/><rect x="103" y="-200" width="46" height="400"/></g>
+</g>
+</g>
+<g id="lattice-front" transform="translate(256 210) scale(1 .575) rotate(35)">
+<g clip-path="url(#in)">
+<path d="M-200 -138h400v46h-400zM-200 -54h400v46h-400zM-200 30h400v46h-400zM-200 114h400v46h-400z" fill="#6b2a0c" opacity="0.5"/>
+<g fill="url(#sb)"><rect x="-200" y="-149" width="400" height="46"/><rect x="-200" y="-65" width="400" height="46"/><rect x="-200" y="19" width="400" height="46"/><rect x="-200" y="103" width="400" height="46"/></g>
+<!-- back strips woven over at alternate crossings -->
+<g fill="#9a561c" opacity="0.6">
+<path d="M-103 -152h10v52h-10zM65 -152h10v52h-10zM-19 -68h10v52h-10zM149 -68h10v52h-10zM-103 16h10v52h-10zM65 16h10v52h-10zM-19 100h10v52h-10zM149 100h10v52h-10z"/>
+</g>
+<g fill="url(#sa)">
+<rect x="-149" y="-156" width="46" height="60"/><rect x="19" y="-156" width="46" height="60"/>
+<rect x="-65" y="-72" width="46" height="60"/><rect x="103" y="-72" width="46" height="60"/>
+<rect x="-149" y="12" width="46" height="60"/><rect x="19" y="12" width="46" height="60"/>
+<rect x="-65" y="96" width="46" height="60"/><rect x="103" y="96" width="46" height="60"/>
+</g>
+</g>
+</g>
+<g id="crust-rim">
+<path fill="url(#rg)" fill-rule="evenodd" d="M476 210
+Q495 232 465 250 Q472 274 434 285 Q427 310 385 314 Q366 336 324 332 Q294 349 256 338
+Q218 349 188 332 Q146 336 127 314 Q85 310 78 285 Q40 274 47 250 Q17 232 36 210
+Q17 188 47 170 Q40 146 78 135 Q85 110 127 106 Q146 84 188 88 Q218 71 256 82
+Q294 71 324 88 Q366 84 385 106 Q427 110 434 135 Q472 146 465 170 Q495 188 476 210Z
+M74 210 A182 105 0 1 0 438 210 A182 105 0 1 0 74 210Z"/>
+</g>
+<g id="rim-crimps" stroke="#a9621f" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M471 210L443 210 M461 249L434 242 M430 284L407 269 M383 312L365 292 M323 330L313 307 M256 336L256 312 M189 330L199 307 M129 312L147 292 M82 284L105 269 M51 249L78 242 M41 210L69 210 M51 171L78 178 M82 136L105 151 M129 108L147 128 M189 90L199 113 M256 84L256 108 M323 90L313 113 M383 108L365 128 M430 136L407 151 M461 171L434 178"/>
+</g>
+<g id="crust-highlights" stroke="#ffe6ae" stroke-width="10" stroke-linecap="round" fill="none">
+<!-- inner edge of the rim, then a soft crest on each upper-left scallop -->
+<ellipse cx="256" cy="210" rx="187" ry="110" stroke="#a9621f" stroke-width="9"/>
+<path d="M38 201Q37 193 43 186 M51 164Q55 156 64 151 M87 128Q95 121 107 118 M141 101Q152 96 164 96 M206 86Q218 82 231 84 M282 84Q294 82 305 86"/>
+</g>
+<g id="cherry-stems" fill="none" stroke="#4d7027" stroke-width="14" stroke-linecap="round">
+<path d="M392 280 C365 305 342 345 338 394"/>
+<path d="M392 280 C420 300 438 335 438 380"/>
+<path d="M382 279L402 275" stroke-width="18"/>
+</g>
+<g id="fresh-cherries">
+<path d="M336 392C349 378 379 386 379 426C379 454 359 470 336 470C313 470 293 454 293 426C293 386 323 378 336 392Z" fill="url(#cg)" transform="translate(336 428) scale(.9) translate(-336 -428)"/>
+<path transform="translate(438 412) scale(.9) translate(-438 -412)" d="M438 376C451 362 481 370 481 410C481 438 461 454 438 454C415 454 395 438 395 410C395 370 425 362 438 376Z" fill="url(#cg)"/>
+</g>
+<g id="cherry-highlights" fill="#fff0f0">
+<ellipse cx="317" cy="411" rx="12" ry="9" transform="rotate(-35 317 411)"/>
+<ellipse cx="419" cy="395" rx="12" ry="9" transform="rotate(-35 419 395)"/>
+</g>
+</svg>

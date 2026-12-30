@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#E4694C"/><stop offset=".55" stop-color="#C94C35"/><stop offset="1" stop-color="#AC3C29"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset=".6" stop-color="#8A2E20" stop-opacity="0"/><stop offset="1" stop-color="#8A2E20" stop-opacity=".85"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF2E0"/><stop offset="1" stop-color="#DFCBA8"/></linearGradient>
+<linearGradient id="slice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEBA6"/><stop offset="1" stop-color="#F5CB62"/></linearGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6BD48"/><stop offset="1" stop-color="#D98A24"/></linearGradient>
+<clipPath id="open"><ellipse cx="256" cy="228" rx="176" ry="68"/></clipPath>
+<clipPath id="gap"><path d="M444 218 C404 208 355 213 346 238 C310 232 264 254 268 312 L450 320 Z"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="handles">
+<path d="M82 198 C42 194 22 208 22 231 C22 256 45 269 86 262 Z" fill="#C94E37"/>
+<path d="M68 216 C50 214 42 221 42 231 C42 242 52 247 70 244 Z" fill="#8A2E20"/>
+<path d="M430 198 C470 194 490 208 490 231 C490 256 467 269 426 262 Z" fill="#A23826"/>
+<path d="M444 216 C462 214 470 221 470 231 C470 242 460 247 442 244 Z" fill="#6E2219"/>
+</g>
+<g id="dish-body">
+<path d="M61 228 C61 284 82 326 122 343 C158 360 205 366 256 366 C307 366 354 360 390 343 C430 326 451 284 451 228 Z" fill="url(#body)"/>
+</g>
+<g id="dish-shade">
+<path d="M61 228 C61 284 82 326 122 343 C158 360 205 366 256 366 C307 366 354 360 390 343 C430 326 451 284 451 228 Z" fill="url(#shade)"/>
+</g>
+<g id="dish-rim">
+<ellipse cx="256" cy="228" rx="195" ry="82" fill="url(#rim)"/>
+</g>
+<g id="cream-sauce">
+<ellipse cx="256" cy="228" rx="176" ry="68" fill="#E7A43A"/>
+</g>
+<g id="potato-slices" clip-path="url(#open)">
+<g fill="url(#slice)" stroke="#BE6F1E" stroke-width="10">
+<!-- back row, each tile laps the one to its right -->
+<ellipse cx="392" cy="208" rx="47" ry="31"/>
+<ellipse cx="327" cy="194" rx="47" ry="31"/>
+<ellipse cx="256" cy="189" rx="47" ry="31"/>
+<ellipse cx="185" cy="194" rx="47" ry="31"/>
+<ellipse cx="119" cy="210" rx="47" ry="31"/>
+<!-- front row -->
+<ellipse cx="338" cy="249" rx="47" ry="32"/>
+<ellipse cx="272" cy="260" rx="47" ry="32"/>
+<ellipse cx="204" cy="258" rx="47" ry="32"/>
+<ellipse cx="136" cy="248" rx="47" ry="32"/>
+</g>
+</g>
+<g id="crust">
+<path fill="url(#crust)" fill-rule="evenodd" d="M75 228 C75 188 156 155 256 155 C356 155 437 188 437 228 C437 270 356 302 256 302 C156 302 75 270 75 228 Z
+M96 228 Q94 214 112 209 Q116 194 138 196 Q150 180 174 185 Q192 170 216 177 Q236 164 258 174 Q284 164 300 176 Q326 170 340 185 Q366 180 376 196 Q398 194 402 209 Q420 216 414 230 Q420 246 398 250 Q392 266 368 262 Q356 278 332 273 Q314 288 290 280 Q268 292 248 281 Q224 290 206 278 Q180 284 168 269 Q142 272 134 257 Q108 256 108 242 Q94 238 96 228 Z"/>
+<g fill="#FFD66B">
+<circle cx="112" cy="196" r="8"/><circle cx="172" cy="170" r="9"/><circle cx="293" cy="164" r="8"/><circle cx="385" cy="185" r="9"/><circle cx="103" cy="254" r="9"/><circle cx="178" cy="287" r="8"/>
+</g>
+</g>
+<g id="scoop-gap">
+<g clip-path="url(#open)"><g clip-path="url(#gap)">
+<rect x="250" y="200" width="200" height="120" fill="#A85A1C"/>
+</g></g>
+</g>
+<g id="gap-layers">
+<g clip-path="url(#open)"><g clip-path="url(#gap)" fill="none" stroke-linejoin="round">
+<!-- three pale layers stepping down the cut face -->
+<path d="M444 227 C404 217 355 222 346 247 C310 241 264 263 268 321" stroke="#FFF3CF" stroke-width="15"/>
+<path d="M444 241 C404 231 355 236 346 261 C310 255 264 277 268 335" stroke="#EDAE3C" stroke-width="13"/>
+<path d="M444 255 C404 245 355 250 346 275 C310 269 264 291 268 349" stroke="#FFF3CF" stroke-width="15"/>
+<path d="M444 218 C404 208 355 213 346 238 C310 232 264 254 268 312" stroke="#A85A1C" stroke-width="10"/>
+</g></g>
+</g>
+<g id="browned-spots" fill="#A85A1C">
+<path d="M135 205 Q146 194 163 199 Q172 207 160 213 Q152 221 140 216 Q129 213 135 205 Z"/>
+<path d="M214 183 Q227 176 238 182 Q250 187 239 194 Q228 192 219 197 Q207 191 214 183 Z"/>
+<path d="M316 182 Q330 180 333 188 Q345 194 332 199 Q318 203 312 194 Q306 186 316 182 Z"/>
+<path d="M385 206 Q397 201 404 211 Q408 219 396 218 Q386 223 381 215 Q377 209 385 206 Z"/>
+<path d="M242 224 Q254 213 268 221 Q284 222 275 232 Q268 242 255 236 Q238 237 242 224 Z"/>
+<path d="M107 236 Q118 229 126 238 Q134 248 120 249 Q105 248 107 236 Z"/>
+<path d="M174 251 Q183 242 194 249 Q208 249 203 259 Q196 269 186 263 Q171 262 174 251 Z"/>
+<path d="M307 215 Q317 210 325 217 Q322 226 311 224 Q301 223 307 215 Z"/>
+</g>
+<g id="crust-drips" fill="#E89A27">
+<path d="M112 260 C128 267 148 272 162 279 C154 283 151 289 151 300 L151 313 C151 328 129 328 129 313 L129 290 C129 277 122 270 112 260 Z"/>
+<path d="M192 285 C212 292 240 295 262 295 C248 299 243 305 243 318 L243 334 C243 352 217 352 217 334 L217 316 C217 301 206 295 192 285 Z"/>
+<g fill="#FFD66B"><ellipse cx="136" cy="311" rx="4" ry="9"/><ellipse cx="225" cy="332" rx="5" ry="10"/></g>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path d="M82 265 C90 295 105 318 130 331" stroke="#F08A6E" stroke-width="13" opacity=".8"/>
+<path d="M76 213 C92 188 132 169 180 159" stroke="#FFFBF0" stroke-width="8"/>
+</g>
+</svg>

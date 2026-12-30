@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M54 400H236Q248 400 249 388L258 229C274 222 269 196 246 184C220 168 185 163 145 163C105 163 70 168 44 184C21 196 16 222 32 229L41 388Q42 400 54 400Z"/>
+<path id="i" d="M55 386L45 219C32 215 36 202 51 196C76 180 108 176 145 176C182 176 214 180 239 196C254 202 258 215 245 219L235 386Z"/>
+<clipPath id="c"><use href="#i"/></clipPath>
+<linearGradient id="side" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#F2BC70"/><stop offset="1" stop-color="#CC8743"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#E49C52"/><stop offset=".5" stop-color="#CC7C3A"/><stop offset="1" stop-color="#AC652C"/></linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEDB5"/><stop offset="1" stop-color="#F3D285"/></linearGradient>
+<g id="sw" stroke-linejoin="round">
+<path d="M35 330C60 322 66 296 72 262C82 214 128 191 170 204C214 218 220 282 180 302C148 317 112 302 114 276C116 255 138 241 156 250C170 259 164 278 148 276C150 270 156 264 148 262C136 261 130 275 140 283C154 293 180 282 180 255C178 228 138 220 122 248C104 280 118 352 76 372C62 378 48 376 35 374Z"/>
+<path d="M255 232C228 232 204 246 213 268C222 290 238 303 224 325C208 348 176 330 148 336C118 342 104 362 112 396L158 396C146 376 154 364 174 364C208 368 248 366 258 326C266 298 236 274 238 264C240 256 246 256 255 258Z"/>
+<path d="M40 170L112 170C118 188 102 196 86 196C70 198 62 214 40 206ZM200 396C198 376 214 368 226 372C240 374 236 354 255 352L255 396Z"/>
+</g>
+</defs>
+<g id="loaf-side">
+<path d="M236 395L246 226L472 126L464 288Q463 298 454 303L250 399Q236 405 236 395Z" fill="url(#side)"/>
+</g>
+<g id="loaf-top">
+<path d="M70 174L285 74C304 66 328 63 360 63C400 63 435 68 461 84C484 96 489 122 472 129L257 229C274 222 269 196 246 184C220 168 185 163 145 163C116 163 90 166 70 174Z" fill="url(#top)"/>
+<path d="M258 229L472 129" stroke="#8E4C22" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="top-crack">
+<path d="M158 167L198 139L220 141L258 115L281 117L320 93L378 75L340 101L323 115L296 127L277 140L250 146L226 164L201 165Z" fill="#FAD58A"/>
+<path d="M158 167L201 147L222 150L260 124L283 126L322 101L378 75L325 111L287 135L264 135L227 160L205 156Z" fill="#6B3516"/>
+</g>
+<g id="cut-face-crust">
+<use href="#o" fill="#9C5524"/>
+</g>
+<g id="cut-face-crumb">
+<use href="#i" fill="url(#crumb)"/>
+</g>
+<g id="cut-face-swirls" clip-path="url(#c)">
+<use href="#sw" fill="#5A2F1B" stroke="#8A5230" stroke-width="7"/>
+</g>
+<g id="slice-edge">
+<g fill="#F6C47C">
+<use href="#o" transform="translate(380 364) rotate(13) scale(.77) translate(-145 -282)"/>
+<use href="#o" transform="translate(373 367.5) rotate(13) scale(.77) translate(-145 -282)"/>
+<use href="#o" transform="translate(366 371) rotate(13) scale(.77) translate(-145 -282)"/>
+<use href="#o" transform="translate(359 374.5) rotate(13) scale(.77) translate(-145 -282)"/>
+</g>
+</g>
+<g id="slice-crust" transform="translate(352 378) rotate(13) scale(.77) translate(-145 -282)">
+<use href="#o" fill="#945020"/>
+</g>
+<g id="slice-crumb" transform="translate(352 378) rotate(13) scale(.77) translate(-145 -282)">
+<use href="#i" fill="url(#crumb)"/>
+</g>
+<g id="slice-swirls" transform="translate(352 378) rotate(13) scale(.77) translate(-145 -282)">
+<g clip-path="url(#c)">
+<use href="#sw" fill="#5A2F1B" stroke="#8A5230" stroke-width="7"/>
+</g>
+</g>
+</svg>

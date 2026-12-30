@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="26" y1="0" x2="486" y2="0"><stop offset="0" stop-color="#EAAA4C"/><stop offset=".22" stop-color="#FABD5E"/><stop offset=".65" stop-color="#E29D42"/><stop offset="1" stop-color="#BC7830"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="60" y1="90" x2="450" y2="320"><stop offset="0" stop-color="#FFD37A"/><stop offset="1" stop-color="#E3A043"/></linearGradient>
+<linearGradient id="sauce" gradientUnits="userSpaceOnUse" x1="90" y1="120" x2="410" y2="300"><stop offset="0" stop-color="#EC4A2E"/><stop offset="1" stop-color="#D43A24"/></linearGradient>
+<clipPath id="inner"><ellipse cx="256" cy="198" rx="193" ry="96.5"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="crust-back-rim">
+<path fill="url(#rim)" d="M26 198A230 115 0 0 1 486 198L449 198A193 96.5 0 0 0 63 198Z"/>
+<path fill="#A8662A" d="M63 198A193 96.5 0 0 1 449 198L256 210Z"/>
+</g>
+<g id="crust-outer-wall">
+<path fill="url(#wall)" d="M26 198A230 115 0 0 0 141 297.6V412.6A230 115 0 0 1 26 313Z"/>
+<path fill="url(#wall)" d="M486 198A230 115 0 0 1 371 297.6V412.6A230 115 0 0 0 486 313Z"/>
+</g>
+<g id="cut-bottom-crust">
+<path fill="#B9732D" d="M256 198L141 297.6V412.6L256 313Z"/>
+<path fill="#D9903A" d="M256 198L371 297.6V412.6L256 313Z"/>
+</g>
+<g id="cut-cheese-layer">
+<path fill="#F6C85C" d="M256 232L159.4 316Q156 345 159.4 374Q184 357 202 342Q229 322 256 294Z"/>
+<path fill="#FFE38C" d="M256 232L352.6 316Q357 345 352.6 374Q328 357 310 342Q283 322 256 294Z"/>
+</g>
+<g id="cut-sauce-layer">
+<path fill="#BC2E1D" d="M256 208L159.4 292V322Q176 312 186 300Q207 291 220 270Q239 259 256 238Z"/>
+<path fill="#DC3D27" d="M256 208L352.6 292V322Q336 312 326 300Q305 291 292 270Q273 259 256 238Z"/>
+</g>
+<g id="sauce-top">
+<g clip-path="url(#inner)">
+<path fill="url(#sauce)" d="M256 208L159.4 292A193 96.5 0 0 1 63 208A193 96.5 0 0 1 449 208A193 96.5 0 0 1 352.6 292Z"/>
+</g>
+</g>
+<g id="tomato-chunks">
+<g fill="#981F12" transform="translate(3 8)">
+<path d="M99 196Q101 180 120 177L144 182Q154 195 140 204L115 209Z M172 138Q184 126 205 132L218 147Q212 159 191 156L176 154Z M274 141L289 128Q313 126 322 138L316 154Q296 160 280 154Z M365 176L381 163L401 169Q414 184 401 192L374 190Z M207 181Q218 168 240 174L253 188Q245 201 224 197L212 195Z M135 232L158 222Q180 224 187 236L173 251Q149 255 140 245Z M306 201Q310 186 334 184L356 196L349 214Q326 221 314 213Z M350 241L364 226Q388 223 397 235L386 253Q365 259 354 251Z"/>
+</g>
+<path fill="#FF8A5C" d="M99 196Q101 180 120 177L144 182Q154 195 140 204L115 209Z M172 138Q184 126 205 132L218 147Q212 159 191 156L176 154Z M274 141L289 128Q313 126 322 138L316 154Q296 160 280 154Z M365 176L381 163L401 169Q414 184 401 192L374 190Z M207 181Q218 168 240 174L253 188Q245 201 224 197L212 195Z M135 232L158 222Q180 224 187 236L173 251Q149 255 140 245Z M306 201Q310 186 334 184L356 196L349 214Q326 221 314 213Z M350 241L364 226Q388 223 397 235L386 253Q365 259 354 251Z"/>
+</g>
+<g id="parmesan-flecks" fill="#FFF3D1">
+<circle cx="162" cy="182" r="5"/><circle cx="257" cy="144" r="5"/><circle cx="348" cy="162" r="5"/><circle cx="283" cy="188" r="5"/><circle cx="117" cy="225" r="5"/><circle cx="201" cy="233" r="5"/><circle cx="404" cy="214" r="5"/>
+</g>
+<g id="crust-front-rim">
+<path fill="url(#rim)" d="M26 198A230 115 0 0 0 141 297.6L159.4 281.6A193 96.5 0 0 1 63 198Z"/>
+<path fill="url(#rim)" d="M486 198A230 115 0 0 1 371 297.6L352.6 281.6A193 96.5 0 0 0 449 198Z"/>
+<path fill="#E9AA4C" d="M141 297.6L159.4 281.6V385L141 412.6Z"/>
+<path fill="#F6BD60" d="M371 297.6L352.6 281.6V385L371 412.6Z"/>
+</g>
+<g id="cheese-strands">
+<path fill="#F6C85C" d="M172 350Q188 354 186 375Q185 390 191 397C200 414 172 419 171 401Q178 386 170 368Z"/>
+<path fill="#FFDF85" d="M280 310Q304 326 321 338Q308 346 307 363C312 386 282 388 286 366Q293 346 280 310Z"/>
+<path fill="#FFDF85" d="M320 343L346 362Q337 368 338 384C344 405 316 408 318 388Q326 370 320 343Z"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path stroke="#FFE7A8" stroke-width="12" d="M54 180C72 140 135 108 210 98"/>
+<path stroke="#FFD27C" stroke-width="12" opacity=".7" d="M50 252V308"/>
+</g>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8D98F"/><stop offset=".55" stop-color="#EDC274"/><stop offset="1" stop-color="#DDA451"/></linearGradient>
+<linearGradient id="sugar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".5" stop-color="#FFF6E2"/><stop offset="1" stop-color="#E4D0A8"/></linearGradient>
+<linearGradient id="bodyL" href="#body" gradientTransform="rotate(-127 .5 .5)"/><linearGradient id="bodyR" href="#body" gradientTransform="rotate(136 .5 .5)"/>
+<linearGradient id="sugarL" href="#sugar" gradientTransform="rotate(-127 .5 .5)"/><linearGradient id="sugarR" href="#sugar" gradientTransform="rotate(136 .5 .5)"/>
+<path id="o" d="M-100,222C-132,208 -150,175 -150,130C-150,52 -85,0 0,0C85,0 150,52 150,130C150,175 132,208 100,222C80,232 57,227 50,210C45,196 53,187 60,178C67,168 70,157 70,143C70,117 40,100 0,100C-40,100 -70,117 -70,143C-70,157 -67,168 -60,178C-53,187 -45,196 -50,210C-57,227 -80,232 -100,222Z"/>
+<path id="s" d="M-84,206Q-99,210 -103,193Q-121,190 -116,171Q-135,160 -126,141Q-138,118 -120,106Q-124,80 -99,73Q-95,47 -70,48Q-58,24 -32,31Q-12,11 8,24Q33,13 48,33Q75,30 83,55Q109,58 108,83Q132,95 122,119Q139,136 125,152Q134,173 115,180Q116,200 100,200Q95,214 80,208Q66,212 66,198Q68,188 80,181Q93,166 85,152Q97,135 82,123Q82,99 57,100Q43,78 20,86Q0,71 -20,85Q-45,76 -58,97Q-83,99 -82,123Q-98,137 -85,153Q-93,170 -77,182Q-63,190 -67,200Q-72,214 -84,206Z"/>
+<clipPath id="backs">
+<use href="#o" transform="translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+<use href="#o" transform="translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+</clipPath>
+</defs>
+<g id="ground-shadow" fill="#9A6532" opacity=".2">
+<use href="#o" transform="translate(0,20) translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+<use href="#o" transform="translate(0,20) translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+<use href="#o" transform="translate(0,24) translate(256,333) rotate(-3) translate(0,-118)"/>
+</g>
+<g id="back-left-biscuit">
+<use href="#o" fill="#B97D36" transform="translate(0,13) translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+<use href="#o" fill="url(#bodyL)" transform="translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+</g>
+<g id="back-left-sugar">
+<use href="#s" fill="#D7B574" transform="translate(0,5) translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+<use href="#s" fill="url(#sugarL)" transform="translate(143,164) rotate(127) scale(.83) translate(0,-118)"/>
+</g>
+<g id="back-right-biscuit">
+<use href="#o" fill="#B97D36" transform="translate(0,13) translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+<use href="#o" fill="url(#bodyR)" transform="translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+</g>
+<g id="back-right-sugar">
+<use href="#s" fill="#D7B574" transform="translate(0,5) translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+<use href="#s" fill="url(#sugarR)" transform="translate(372,166) rotate(-136) scale(.83) translate(0,-118)"/>
+</g>
+<g id="front-shadow"><g clip-path="url(#backs)" fill="#9A6532" opacity=".75">
+<use href="#o" transform="translate(0,-15) translate(256,333) rotate(-3) translate(0,-118)"/>
+</g></g>
+<g id="front-biscuit">
+<use href="#o" fill="#9A6532" transform="translate(0,20) translate(256,333) rotate(-3) translate(0,-118)"/>
+<use href="#o" fill="#C98F4B" transform="translate(0,13) translate(256,333) rotate(-3) translate(0,-118)"/>
+<use href="#o" fill="url(#body)" transform="translate(256,333) rotate(-3) translate(0,-118)"/>
+</g>
+<g id="front-edge" transform="translate(256,333) rotate(-3) translate(0,-118)">
+<path fill="#CF9446" opacity=".85" d="M-70,143C-70,117 -40,100 0,100C40,100 70,117 70,143C70,157 67,168 60,178C53,187 45,196 50,210C57,227 80,232 100,222C90,219 70,217 66,204C64,193 85,180 86,146C86,110 48,88 0,88C-48,88 -86,110 -86,146C-85,180 -64,193 -66,204C-70,217 -90,219 -100,222C-80,232 -57,227 -50,210C-45,196 -53,187 -60,178C-67,168 -70,157 -70,143Z"/>
+</g>
+<g id="nut-flecks" fill="#B57F45" transform="translate(256,333) rotate(-3) translate(0,-118)">
+<ellipse cx="-138" cy="126" rx="6" ry="9"/><ellipse cx="-103" cy="48" rx="8" ry="6"/><ellipse cx="-38" cy="14" rx="9" ry="6"/><ellipse cx="65" cy="20" rx="7" ry="5"/><ellipse cx="128" cy="76" rx="6" ry="8"/><ellipse cx="135" cy="161" rx="5" ry="8"/><ellipse cx="-118" cy="195" rx="6" ry="6"/><ellipse cx="34" cy="89" rx="5" ry="4"/><ellipse cx="-50" cy="69" rx="4" ry="4"/><ellipse cx="88" cy="119" rx="4" ry="5"/>
+</g>
+<g id="front-sugar" transform="translate(256,333) rotate(-3) translate(0,-118)">
+<use href="#s" fill="#D7B574" transform="translate(0,6)"/>
+<use href="#s" fill="url(#sugar)"/>
+<g fill="#E9DCC3"><circle cx="-108" cy="130" r="5"/><circle cx="-62" cy="66" r="4"/><circle cx="12" cy="52" r="5"/><circle cx="72" cy="72" r="4"/><circle cx="110" cy="140" r="5"/><circle cx="96" cy="182" r="4"/></g>
+</g>
+<g id="sugar-grains" fill="#D9AD66" transform="translate(0,-8)">
+<circle cx="62" cy="318" r="11"/><circle cx="87" cy="382" r="8"/><circle cx="98" cy="450" r="11"/><circle cx="254" cy="431" r="9"/><circle cx="416" cy="438" r="11"/><circle cx="448" cy="372" r="8"/><circle cx="468" cy="307" r="9"/><circle cx="262" cy="58" r="9"/>
+</g>
+</svg>

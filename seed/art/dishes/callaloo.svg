@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BEF094"/><stop offset="1" stop-color="#6FCB5E"/></linearGradient>
+<radialGradient id="stewg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#5C9438"/><stop offset="1" stop-color="#386427"/></radialGradient>
+<linearGradient id="bowlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".55" stop-color="#F3E3C3"/><stop offset="1" stop-color="#CDAF7C"/></linearGradient>
+<linearGradient id="claw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7D4C"/><stop offset="1" stop-color="#DC4828"/></linearGradient>
+<linearGradient id="pump" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBE4D"/><stop offset="1" stop-color="#EC861C"/></linearGradient>
+</defs>
+<g id="taro-leaf" transform="translate(0 14)">
+<path fill="url(#leaf)" d="M55 21C117 23 203 26 248 81C275 116 295 165 269 188C246 207 219 199 195 180C211 206 216 234 194 254C168 277 121 252 90 219C41 169 49 82 55 21Z"/>
+</g>
+<g id="leaf-veins" transform="translate(0 14)" fill="none" stroke="#F1FCE2" stroke-linecap="round">
+<path stroke-width="17" d="M195 180L76 45"/>
+<path stroke-width="13" d="M169 150Q200 122 210 82M136 113Q160 90 165 55M103 75Q116 62 116 42M169 150Q132 172 92 170M136 113Q102 132 70 126M103 75Q86 86 67 84"/>
+</g>
+<g id="bowl-back-rim">
+<ellipse cx="260" cy="320" rx="232" ry="80" fill="#D9BD8A"/>
+</g>
+<g id="stew">
+<ellipse cx="260" cy="321" rx="210" ry="68" fill="url(#stewg)"/>
+</g>
+<g transform="translate(0 32)" id="stew-texture" fill="#AEDA62">
+<path d="M90 284q22-22 52-14q-18 24-52 14zM140 324q28-14 52 4q-30 16-52-4zM230 250q24-16 48-2q-24 18-48 2zM356 328q18-24 50-20q-14 26-50 20zM410 278q24-6 40 12q-28 8-40-12zM246 342q22-12 44 0q-22 14-44 0z"/>
+<path fill="none" stroke="#5E8A35" stroke-width="10" stroke-linecap="round" d="M112 306q30 14 58-2M290 326q24-10 44 2M160 256q22-12 46-6"/>
+</g>
+<g transform="translate(0 32)" id="crab-claw">
+<!-- arm -->
+<path fill="url(#claw)" d="M284 312C276 280 290 250 312 232C290 204 290 160 312 132C326 114 346 104 366 100C350 124 342 150 356 176L380 164C396 142 398 118 390 96C430 112 452 158 438 200C426 236 392 252 362 254C352 270 350 292 352 312C332 326 302 326 284 312Z"/>
+<path fill="#FF9670" d="M314 164C318 142 330 126 346 116C334 136 328 156 332 180C326 194 318 190 314 164Z"/>
+<ellipse cx="318" cy="315" rx="52" ry="13" fill="#254519"/>
+<path fill="none" stroke="#8DC04C" stroke-width="10" stroke-linecap="round" d="M270 318Q316 340 368 316"/>
+</g>
+<g transform="translate(0 32)" id="pumpkin-cubes">
+<g transform="translate(116 290)"><path fill="url(#pump)" d="M0 8Q0 2 8 0L38-4Q46-4 46 4L48 32Q48 40 40 41L12 44Q4 44 3 36Z"/><path fill="#FFD27A" d="M2 7L10 0L42-3L34 9L8 12Z"/></g>
+<g transform="translate(202 278) rotate(8)"><path fill="url(#pump)" d="M0 8Q0 2 8 0L38-4Q46-4 46 4L48 32Q48 40 40 41L12 44Q4 44 3 36Z"/><path fill="#FFD27A" d="M2 7L10 0L42-3L34 9L8 12Z"/></g>
+<g transform="translate(379 282) rotate(-7)"><path fill="url(#pump)" d="M0 8Q0 2 8 0L38-4Q46-4 46 4L48 32Q48 40 40 41L12 44Q4 44 3 36Z"/><path fill="#FFD27A" d="M2 7L10 0L42-3L34 9L8 12Z"/></g>
+</g>
+<g id="bowl-front">
+<path fill="url(#bowlg)" d="M28 320C28 364 132 400 260 400S492 364 492 320C492 394 430 456 352 480Q312 494 260 494T168 480C90 456 28 394 28 320Z"/>
+<path fill="none" stroke="#FFF6E0" stroke-width="14" d="M35 320C35 364 136 394 260 394S485 364 485 320"/>
+</g>
+<g id="bowl-shading">
+<path fill="#B8965F" opacity=".45" d="M490 342C475 408 420 460 352 480Q312 494 260 494T168 480Q150 474 136 466Q260 486 346 456C420 430 470 390 490 342Z"/>
+<path fill="none" stroke="#FFFBEF" stroke-width="18" stroke-linecap="round" d="M68 394Q88 430 134 454"/>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#F1E9DA"/><stop offset="0.5" stop-color="#E9DFCB"/><stop offset="1" stop-color="#CBBC9F"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAF4E8"/><stop offset="1" stop-color="#D5C6A9"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FABD60"/><stop offset="1" stop-color="#EB9A40"/></linearGradient>
+<radialGradient id="rice" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFFDF7"/><stop offset="0.65" stop-color="#FFF8E8"/><stop offset="1" stop-color="#D6C7A4"/></radialGradient>
+<linearGradient id="tail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4694C"/><stop offset="1" stop-color="#D53A27"/></linearGradient>
+<g id="t"><path fill="url(#tail)" d="M33-33C25-42 13-47 0-47C-25-47-43-26-43 0C-43 24-24 41 0 41C8 41 15 39 21 34Q30 45 37 34Q49 33 45 22Q51 10 36 9Q29 2 12 12C8 15 4 15 0 15C-7 15-12 8-12 0C-12-6-7-9 0-8C2-8 4-7 5-5C17-3 40-19 33-33Z"/></g>
+<path id="b" fill="none" stroke="#FFD0AC" stroke-width="11.5" stroke-linecap="round" d="M-2-13L-7-41M-16-4L-37-10M-11 13L-25 29"/>
+<circle id="o" r="11" fill="none" stroke="#6DB544" stroke-width="12"/>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-body"><path fill="url(#wall)" d="M20 218C26 340 125 446 256 446S486 340 492 218Z"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="218" rx="236" ry="118" fill="url(#rim)"/><ellipse cx="256" cy="218" rx="212" ry="96" fill="#B5A386"/></g>
+<g id="sauce"><ellipse cx="256" cy="222" rx="210" ry="92" fill="url(#sc)"/></g>
+<g id="sauce-highlight" fill="none" stroke="#FFD28A" stroke-width="13" stroke-linecap="round"><path d="M70 241Q84 265 112 279"/><path d="M95 171Q120 154 148 147"/><path d="M395 280Q420 268 436 251"/></g>
+<g id="rice-mound"><ellipse cx="260" cy="226" rx="108" ry="27" fill="#A9561F" opacity="0.55"/><path fill="url(#rice)" d="M161 215C161 140 200 70 256 70S351 140 351 215C351 239 310 249 256 249S161 239 161 215Z"/></g>
+<g id="rice-grains" stroke="#C9B991" stroke-width="12" stroke-linecap="round"><path d="M213 130l12-9M284 113l12 8M305 164l8 12M197 180l14 5M250 172l13-6M262 220l14 3"/></g>
+<g id="crawfish-tails">
+<use xlink:href="#t" transform="translate(108 209) rotate(-10) scale(1)"/>
+<use xlink:href="#t" transform="translate(156 265) rotate(-65) scale(1)"/>
+<use xlink:href="#t" transform="translate(260 281) rotate(-95) scale(1)"/>
+<use xlink:href="#t" transform="translate(362 262) rotate(-135) scale(1)"/>
+<use xlink:href="#t" transform="translate(405 202) rotate(180) scale(1)"/>
+</g>
+<g id="tail-bands">
+<use xlink:href="#b" transform="translate(108 209) rotate(-10) scale(1)"/>
+<use xlink:href="#b" transform="translate(156 265) rotate(-65) scale(1)"/>
+<use xlink:href="#b" transform="translate(260 281) rotate(-95) scale(1)"/>
+<use xlink:href="#b" transform="translate(362 262) rotate(-135) scale(1)"/>
+<use xlink:href="#b" transform="translate(405 202) rotate(180) scale(1)"/>
+</g>
+<g id="green-onion">
+<use xlink:href="#o" x="246" y="104"/>
+<use xlink:href="#o" x="283" y="145"/>
+<use xlink:href="#o" x="222" y="157"/>
+<use xlink:href="#o" x="230" y="211"/>
+<use xlink:href="#o" x="317" y="210"/>
+<use xlink:href="#o" x="164" y="157"/>
+<use xlink:href="#o" x="353" y="157"/>
+</g>
+</svg>

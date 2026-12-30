@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="ball" cx="0.34" cy="0.28" r="0.78">
+<stop offset="0" stop-color="#D96E22"/><stop offset="0.5" stop-color="#A84710"/><stop offset="1" stop-color="#5A220A"/>
+</radialGradient>
+<radialGradient id="front" cx="0.34" cy="0.28" r="0.8">
+<stop offset="0" stop-color="#FFA044"/><stop offset="0.5" stop-color="#D66618"/><stop offset="0.85" stop-color="#AC4A10"/><stop offset="1" stop-color="#8A3B12"/>
+</radialGradient>
+<radialGradient id="contact" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0.82" stop-color="#3A1404" stop-opacity="0.85"/><stop offset="1" stop-color="#3A1404" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="syr" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE07A"/><stop offset="1" stop-color="#F5AE2C"/>
+</linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0.35">
+<stop offset="0" stop-color="#F0F4F7"/><stop offset="0.5" stop-color="#D3DAE0"/><stop offset="1" stop-color="#99A4AE"/>
+</linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#96A1AB"/><stop offset="1" stop-color="#D3DAE0"/>
+</linearGradient>
+</defs>
+<g id="bowl-back" transform="translate(0 -30)">
+<ellipse cx="256" cy="292" rx="234" ry="78" fill="url(#inner)"/>
+</g>
+<g id="syrup" transform="translate(0 -30)">
+<ellipse cx="256" cy="298" rx="217" ry="65" fill="url(#syr)"/>
+</g>
+<g id="ball-left" transform="translate(0 -30)">
+<circle cx="164" cy="221" r="95" fill="url(#ball)"/>
+</g>
+<g id="ball-right" transform="translate(0 -30)">
+<circle cx="348" cy="221" r="95" fill="url(#ball)"/>
+</g>
+<g id="ball-front" transform="translate(0 -30)">
+<circle cx="256" cy="259" r="116" fill="url(#contact)"/>
+<circle cx="256" cy="262" r="98" fill="url(#front)"/>
+<!-- syrup over the lowest quarter of each ball -->
+<path d="M39 298 C55 278 75 278 92 282 C125 298 180 300 182 308 C195 325 220 328 256 328 C292 328 317 325 330 308 C332 300 387 298 420 282 C437 278 457 278 473 298 C470 336 376 363 256 363 C136 363 42 336 39 298 Z" fill="url(#syr)"/>
+<path d="M176 323 Q256 355 336 323" fill="none" stroke="#FFF0A8" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="ball-highlights" transform="translate(0 -30)" fill="#FFD9A0">
+<ellipse cx="117" cy="194" rx="29" ry="19" transform="rotate(-42 117 194)"/>
+<ellipse cx="315" cy="180" rx="27" ry="18" transform="rotate(-38 315 180)"/>
+<ellipse cx="207" cy="234" rx="31" ry="20" transform="rotate(-42 207 234)"/>
+<g fill="#FFF8EA">
+<circle cx="112" cy="191" r="11"/><circle cx="310" cy="178" r="10"/><circle cx="202" cy="231" r="12"/>
+</g>
+</g>
+<g id="pistachio-slivers" transform="translate(0 -30)" fill="#B5E052">
+<rect x="129" y="131" width="55" height="22" rx="10" transform="rotate(-20 156 142)"/>
+<rect x="170" y="155" width="46" height="21" rx="10" transform="rotate(36 193 165)"/>
+<rect x="332" y="130" width="55" height="22" rx="10" transform="rotate(16 359 141)"/>
+<rect x="368" y="163" width="46" height="21" rx="10" transform="rotate(-42 391 173)"/>
+<rect x="227" y="170" width="55" height="23" rx="11" transform="rotate(-12 254 181)"/>
+<rect x="260" y="201" width="46" height="21" rx="10" transform="rotate(40 283 211)"/>
+</g>
+<g id="bowl-front" transform="translate(0 -30)">
+<path d="M22 292 C22 335 127 370 256 370 C385 370 490 335 490 292 C486 362 440 420 373 440 Q256 456 139 440 C72 420 26 362 22 292 Z" fill="url(#steel)"/>
+</g>
+<g id="bowl-rim" transform="translate(0 -30)">
+<path d="M22 292 C22 335 127 370 256 370 C385 370 490 335 490 292" fill="none" stroke="#8C969F" stroke-width="22" stroke-linecap="round"/>
+<path d="M22 290 C22 333 127 366 256 366 C385 366 490 333 490 290" fill="none" stroke="#F6F8FA" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="bowl-shine" transform="translate(0 -30)">
+<path d="M65 365 Q90 405 146 423" fill="none" stroke="#FFFFFF" stroke-width="25" stroke-linecap="round"/>
+</g>
+</svg>

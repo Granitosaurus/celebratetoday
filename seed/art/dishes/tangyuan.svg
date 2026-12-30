@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="ball" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#FFF6E5"/><stop offset=".8" stop-color="#E2CFB0"/><stop offset="1" stop-color="#A8824E"/></radialGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#FF7A5C"/><stop offset=".5" stop-color="#EA4535"/><stop offset="1" stop-color="#B52A25"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDBE91"/><stop offset=".4" stop-color="#F6E3C3"/></linearGradient>
+<linearGradient id="soup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6CB6C"/><stop offset="1" stop-color="#DB9C3E"/></linearGradient>
+<radialGradient id="fill" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4A3A3D"/><stop offset=".6" stop-color="#2B2224"/><stop offset="1" stop-color="#161012"/></radialGradient>
+<g id="whole">
+<ellipse cx="0" cy="25" rx="66" ry="20" fill="#B9772C" opacity=".65"/>
+<path d="M-54 22C-57 14 -58 7 -58 0C-58 -32 -32 -58 0 -58C32 -58 58 -32 58 0C58 7 57 14 54 22C40 43 -40 43 -54 22Z" fill="url(#ball)"/>
+</g>
+</defs>
+<g id="bowl-shadow"><ellipse cx="256" cy="382" rx="94" ry="15" fill="#5E1413"/></g>
+<g id="bowl-foot"><path d="M164 356L167 381C190 400 322 400 345 381L348 356Z" fill="#94211F"/></g>
+<g id="bowl-body"><path d="M20 232C28 308 92 356 170 369C225 379 287 379 342 369C420 356 484 308 492 232C492 108 20 108 20 232Z" fill="url(#body)"/></g>
+<g id="bowl-inside"><ellipse cx="256" cy="232" rx="227" ry="84" fill="url(#in)"/></g>
+<g id="broth"><ellipse cx="256" cy="246" rx="212" ry="70" fill="url(#soup)"/></g>
+<g id="balls-back"><use href="#whole" x="194" y="203"/><use href="#whole" x="318" y="203"/></g>
+<g id="balls-front"><use href="#whole" x="112" y="241"/><use href="#whole" x="400" y="241"/></g>
+<g id="ball-opened">
+<ellipse cx="256" cy="293" rx="80" ry="21" fill="#B9772C" opacity=".7"/>
+<path d="M194 290C190 280 188 270 188 259C188 219 218 191 256 191C294 191 324 219 324 259C324 270 322 280 318 290C302 322 210 322 194 290Z" fill="url(#ball)"/>
+<path d="M194 259Q194 236 215 240Q219 219 240 227Q256 211 272 227Q293 219 297 240Q318 236 318 259C322 290 292 310 256 310C220 310 190 290 194 259Z" fill="#FFFCF5" stroke="#D2B98F" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="sesame-filling">
+<path d="M223 265C223 249 238 243 256 244C277 243 291 252 290 266C290 277 284 283 278 286C274 290 279 300 278 308C277 320 259 321 257 309C256 302 259 293 252 290C234 290 223 279 223 265Z" fill="url(#fill)"/>
+<path d="M235 261Q242 254 255 254" stroke="#BBAAB0" stroke-width="6" stroke-linecap="round" fill="none"/>
+</g>
+<g id="ball-highlights" fill="#fff"><ellipse cx="172" cy="175" rx="15" ry="10" transform="rotate(-35 172 175)"/><ellipse cx="296" cy="175" rx="15" ry="10" transform="rotate(-35 296 175)"/><ellipse cx="90" cy="213" rx="15" ry="10" transform="rotate(-35 90 213)"/><ellipse cx="378" cy="213" rx="15" ry="10" transform="rotate(-35 378 213)"/></g>
+<g id="bowl-rim-front"><path d="M20 232C24 362 488 362 492 232L483 232C470 344 42 344 29 232Z" fill="#F6E3C3"/></g>
+</svg>

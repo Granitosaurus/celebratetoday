@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EEF4F8"/><stop offset=".45" stop-color="#CBD6DE"/><stop offset="1" stop-color="#94A3AF"/></linearGradient>
+<linearGradient id="plat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EAEE"/><stop offset=".35" stop-color="#CFDCE6"/><stop offset="1" stop-color="#8C9BA8"/></linearGradient>
+<radialGradient id="meatg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EBA06A"/><stop offset=".6" stop-color="#C9784A"/><stop offset="1" stop-color="#9C532F"/></radialGradient>
+<radialGradient id="stg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#55525A"/><stop offset=".6" stop-color="#2F2D30"/><stop offset="1" stop-color="#1B1A1D"/></radialGradient>
+<radialGradient id="potg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FBE09A"/><stop offset="1" stop-color="#DDAA4C"/></radialGradient>
+<linearGradient id="carg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9E45"/><stop offset="1" stop-color="#D9661C"/></linearGradient>
+</defs>
+<g id="can-handles" fill="none" stroke="#6F7A83" stroke-width="20" stroke-linecap="round">
+<path d="M167 147 C112 132 100 196 143 205"/>
+<path d="M345 147 C400 132 412 196 369 205"/>
+</g>
+<g id="can-body">
+<path fill="url(#metal)" d="M208 126 L304 126 C310 152 381 163 381 208 L381 420 Q256 446 131 420 L131 208 C131 163 202 152 208 126 Z"/>
+<path fill="#94A3AF" d="M131 225 Q256 249 381 225 L381 241 Q256 265 131 241 Z"/>
+</g>
+<g id="can-neck">
+<path fill="url(#metal)" d="M173 62 L339 62 L339 132 Q256 148 173 132 Z"/>
+<path fill="#6F7A83" d="M173 124 Q256 140 339 124 L342 138 Q256 156 170 138 Z"/>
+</g>
+<g id="can-mouth">
+<ellipse cx="256" cy="58" rx="93" ry="24" fill="#D5DDE3"/>
+<ellipse cx="256" cy="58" rx="76" ry="15" fill="#4B545D"/>
+</g>
+<g id="can-highlight" fill="#EEF3F6">
+<path d="M153 206 Q156 187 173 178 Q182 180 178 188 L175 208 L175 214 Q164 216 153 212 Z"/>
+<rect x="191" y="82" width="18" height="42" rx="9"/>
+</g>
+<g id="steam" fill="none" stroke="#9BA7B1" stroke-width="14" stroke-linecap="round" opacity=".75">
+<path d="M417 130 C395 103 440 87 418 55"/>
+<path d="M454 164 C437 142 470 126 453 101"/>
+</g>
+<g id="platter">
+<path fill="url(#plat)" d="M22 410 L490 410 C486 455 433 492 366 492 L146 492 C79 492 26 455 22 410 Z"/>
+<ellipse cx="256" cy="410" rx="234" ry="27" fill="#D3DCE3"/>
+<ellipse cx="256" cy="412" rx="213" ry="18" fill="#8E9AA4"/>
+</g>
+<g id="potatoes" fill="url(#potg)">
+<ellipse cx="83" cy="390" rx="43" ry="34" transform="rotate(-18 83 390)"/>
+<ellipse cx="338" cy="412" rx="43" ry="31" transform="rotate(10 338 412)"/>
+</g>
+<g id="carrots" fill="url(#carg)">
+<path d="M420 366 Q445 355 454 376 L486 416 Q486 434 468 430 L421 402 Q404 382 420 366 Z"/>
+<path d="M135 420 Q138 398 161 402 L218 417 Q232 431 214 438 L156 444 Q133 442 135 420 Z"/>
+</g>
+<g id="meat" fill="url(#meatg)">
+<path d="M104 354 C101 314 140 298 171 309 C209 305 231 338 218 370 C214 404 171 417 141 402 C112 400 99 381 104 354 Z" transform="translate(162 357) scale(.9) translate(-162 -357)"/>
+<path d="M283 347 C289 310 329 299 357 311 C394 309 421 337 408 371 C402 402 363 409 336 396 C300 400 276 378 283 347 Z" transform="translate(346 354) scale(.9) translate(-346 -354)"/>
+<path d="M189 390 C194 360 227 348 253 358 C285 354 313 379 302 411 C294 442 255 448 231 438 C200 440 182 419 189 390 Z" transform="translate(250 400) scale(.9) translate(-250 -400)"/>
+</g>
+<g id="bones" fill="#F6EACF" stroke="#F6EACF">
+<path d="M128 330 L91 291" stroke-width="24" fill="none"/>
+<g stroke="none"><circle cx="79" cy="292" r="16"/><circle cx="95" cy="277" r="16"/></g>
+<path d="M382 331 L417 297" stroke-width="24" fill="none"/>
+<g stroke="none"><circle cx="413" cy="283" r="16"/><circle cx="429" cy="299" r="16"/></g>
+<path d="M248 382 L271 343" stroke-width="24" fill="none"/>
+<g stroke="none"><circle cx="264" cy="330" r="15"/><circle cx="284" cy="342" r="15"/></g>
+</g>
+<g id="stones" fill="url(#stg)">
+<path transform="translate(197 392)" d="M-37 4 C-39 -20 -17 -32 7 -30 C29 -29 40 -13 37 7 C35 25 16 32 -7 31 C-27 30 -36 21 -37 4 Z"/>
+<path transform="translate(311 386)" d="M-36 -4 C-31 -25 -8 -32 13 -28 C34 -23 39 -6 36 11 C31 28 8 32 -13 29 C-33 25 -40 13 -36 -4 Z"/>
+<path transform="translate(101 414)" d="M-36 -4 C-31 -25 -8 -32 13 -28 C34 -23 39 -6 36 11 C31 28 8 32 -13 29 C-33 25 -40 13 -36 -4 Z"/>
+<path transform="translate(406 414)" d="M-37 4 C-39 -20 -17 -32 7 -30 C29 -29 40 -13 37 7 C35 25 16 32 -7 31 C-27 30 -36 21 -37 4 Z"/>
+</g>
+<g id="stone-highlights" fill="#D9DDE2">
+<path transform="translate(197 392)" d="M-25 -5 C-22 -19 -8 -24 6 -22 C10 -18 7 -13 1 -13 C-9 -13 -15 -8 -17 -2 C-21 2 -26 1 -25 -5 Z"/>
+<path transform="translate(311 386)" d="M-25 -5 C-22 -19 -8 -24 6 -22 C10 -18 7 -13 1 -13 C-9 -13 -15 -8 -17 -2 C-21 2 -26 1 -25 -5 Z"/>
+<path transform="translate(101 414)" d="M-25 -5 C-22 -19 -8 -24 6 -22 C10 -18 7 -13 1 -13 C-9 -13 -15 -8 -17 -2 C-21 2 -26 1 -25 -5 Z"/>
+<path transform="translate(406 414)" d="M-25 -5 C-22 -19 -8 -24 6 -22 C10 -18 7 -13 1 -13 C-9 -13 -15 -8 -17 -2 C-21 2 -26 1 -25 -5 Z"/>
+</g>
+</svg>

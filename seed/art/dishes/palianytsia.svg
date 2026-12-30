@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="base" gradientUnits="userSpaceOnUse" cx="185" cy="212" r="370">
+<stop offset="0" stop-color="#FFCB78"/><stop offset="0.65" stop-color="#EDA24A"/><stop offset="1" stop-color="#D5862F"/>
+</radialGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.74" stop-color="#A45C22" stop-opacity="0"/><stop offset="1" stop-color="#A45C22" stop-opacity="0.45"/>
+</linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F0D49C"/><stop offset="0.6" stop-color="#FAE8BE"/><stop offset="1" stop-color="#FFF1CE"/>
+</linearGradient>
+<linearGradient id="lip" gradientUnits="userSpaceOnUse" x1="100" y1="250" x2="420" y2="310">
+<stop offset="0" stop-color="#B86C2C"/><stop offset="0.5" stop-color="#9C5722"/><stop offset="1" stop-color="#8F4F1F"/>
+</linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFE3AE"/><stop offset="1" stop-color="#FFE3AE" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="loaf-base">
+<path fill="url(#base)" d="M20 286C20 196 122 130 260 130C396 130 492 200 492 290C492 346 472 378 444 388C398 400 330 403 256 403S114 400 68 388C40 378 20 340 20 286Z"/>
+</g>
+<g id="loaf-shading">
+<path fill="url(#shade)" d="M20 286C20 196 122 130 260 130C396 130 492 200 492 290C492 346 472 378 444 388C398 400 330 403 256 403S114 400 68 388C40 378 20 340 20 286Z"/>
+</g>
+<g id="slash-crumb">
+<path fill="url(#crumb)" d="M68 252C135 326 326 345 440 220C425 300 370 364 276 368C176 372 92 325 68 252Z"/>
+</g>
+<g id="crumb-texture" fill="#E4BC7A">
+<ellipse cx="164" cy="335" rx="13" ry="5" transform="rotate(20 164 335)"/>
+<ellipse cx="264" cy="348" rx="17" ry="6" transform="rotate(-3 264 348)"/>
+<ellipse cx="352" cy="320" rx="13" ry="5" transform="rotate(-28 352 320)"/>
+</g>
+<g id="crust-cap">
+<path fill="url(#base)" d="M32 257C50 184 143 130 260 130C380 130 468 188 482 256C470 240 455 225 440 220C360 290 300 306 232 304C160 302 100 284 68 252C55 250 42 252 32 257Z"/>
+</g>
+<g id="visor-edge">
+<path fill="url(#lip)" d="M68 252C130 286 180 290 240 289C320 287 385 260 440 220C420 285 345 332 260 332C170 332 95 300 68 252Z"/>
+<path fill="none" stroke="#FFD58C" stroke-width="10" stroke-linecap="round" d="M106 273C142 287 185 291 240 290C305 288 362 270 409 241"/>
+</g>
+<g id="crust-highlight">
+<ellipse cx="190" cy="187" rx="115" ry="48" fill="url(#hl)" transform="rotate(-14 190 187)"/>
+</g>
+<g id="flour-dusting" fill="#FBF3E2">
+<circle cx="178" cy="178" r="10" opacity="0.85"/>
+<circle cx="213" cy="163" r="13" opacity="0.85"/>
+<circle cx="252" cy="170" r="8" opacity="0.8"/>
+<circle cx="158" cy="207" r="7" opacity="0.75"/>
+<circle cx="220" cy="196" r="6" opacity="0.75"/>
+<circle cx="285" cy="154" r="6" opacity="0.75"/>
+</g>
+</svg>

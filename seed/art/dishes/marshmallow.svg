@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#F1E6E0"/><stop offset=".3" stop-color="#FBF6F0"/><stop offset=".7" stop-color="#E9DDD8"/><stop offset="1" stop-color="#C3ADAC"/>
+</linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAF3EE"/>
+</linearGradient>
+<linearGradient id="lie" gradientUnits="userSpaceOnUse" x1="250" y1="30" x2="300" y2="265">
+<stop offset="0" stop-color="#FFFDFA"/><stop offset=".4" stop-color="#FBF6F0"/><stop offset=".75" stop-color="#E4D5D1"/><stop offset="1" stop-color="#BBA4A3"/>
+</linearGradient>
+<linearGradient id="shade" gradientUnits="userSpaceOnUse" x1="0" y1="232" x2="0" y2="296">
+<stop offset="0" stop-color="#CDBBB9"/><stop offset="1" stop-color="#CDBBB9" stop-opacity=".2"/>
+</linearGradient>
+<clipPath id="tops"><ellipse cx="153" cy="260" rx="88" ry="30"/><ellipse cx="359" cy="260" rx="88" ry="30"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="marshmallow-left">
+<path d="M53 260C53 236 93 224 153 224S253 236 253 260Q260 360 253 458C253 480 213 494 153 494S53 480 53 458Q46 360 53 260Z" fill="url(#side)" stroke="#A8928F" stroke-width="11"/>
+</g>
+<g id="marshmallow-left-top">
+<ellipse cx="153" cy="260" rx="88" ry="30" fill="url(#top)" stroke="#CDBBB9" stroke-width="11"/>
+</g>
+<g id="marshmallow-right">
+<path d="M259 260C259 236 299 224 359 224S459 236 459 260Q466 360 459 458C459 480 419 494 359 494S259 480 259 458Q252 360 259 260Z" fill="url(#side)" stroke="#A8928F" stroke-width="11"/>
+</g>
+<g id="marshmallow-right-top">
+<ellipse cx="359" cy="260" rx="88" ry="30" fill="url(#top)" stroke="#CDBBB9" stroke-width="11"/>
+</g>
+<g id="contact-shade">
+<g clip-path="url(#tops)"><path d="M108 215Q135 280 250 284Q350 296 405 250V215Z" fill="url(#shade)"/></g>
+</g>
+<g id="marshmallow-upper">
+<path d="M184 35C200 24 235 17 270 22L343 37C385 48 406 87 400 148C395 208 370 262 326 266C300 267 250 256 196 244C140 230 110 196 114 135C118 76 146 37 184 35Z" fill="url(#lie)" stroke="#A8928F" stroke-width="11"/>
+</g>
+<g id="marshmallow-upper-end">
+<ellipse cx="203" cy="138" rx="86" ry="100" transform="rotate(9 203 138)" fill="#DCCCC9"/>
+<ellipse cx="200" cy="137" rx="73" ry="87" transform="rotate(9 200 137)" fill="url(#top)"/>
+</g>
+<g id="highlights">
+<path d="M79 312Q75 375 80 436" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+<path d="M285 312Q281 375 286 436" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>

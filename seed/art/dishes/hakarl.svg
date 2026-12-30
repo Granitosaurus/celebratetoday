@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCEF"/><stop offset="1" stop-color="#FDF3D6"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FCEDC2"/><stop offset="1" stop-color="#F5DDA2"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3BC74"/><stop offset="1" stop-color="#D2A65C"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BF742F"/><stop offset="1" stop-color="#99531F"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CB8D55"/><stop offset="1" stop-color="#AE7042"/></linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D8F0F8"/><stop offset="1" stop-color="#8FC3D9"/></linearGradient>
+<g id="cube">
+<path d="M-59,-23Q-59,-13 -50,-11L-9,-2Q0,0 8,-5L29,-17Q36,-21 36,-30L36,-77Q36,-86 28,-88L-15,-97Q-23,-99 -31,-96L-52,-83Q-59,-78 -59,-69Z" fill="url(#l)"/>
+<path d="M0,-56Q0,-65 8,-70L29,-82Q36,-86 36,-77L36,-30Q36,-21 29,-17L8,-5Q0,0 0,-9Z" fill="url(#r)"/>
+<path d="M-52,-83L-31,-96Q-23,-99 -15,-97L28,-88Q36,-86 29,-82L8,-70Q0,-65 -9,-67L-50,-76Q-59,-78 -52,-83Z" fill="url(#t)"/>
+<path d="M-38,-80L-22,-89" stroke="#FFFFFD" stroke-width="8" stroke-linecap="round" fill="none"/>
+</g>
+<path id="edge" d="M-59,-69Q-59,-78 -50,-76L-40,-74C-44,-58 -37,-30 -41,-9L-50,-11Q-59,-13 -59,-23Z" fill="url(#c)"/>
+</defs>
+<g id="board" transform="translate(0,-14)">
+<path d="M38,400L38,424Q38,448 64,448L448,448Q474,448 474,424L474,400Z" fill="#7A4A2B"/>
+<rect x="38" y="298" width="436" height="126" rx="26" fill="url(#b)"/>
+</g>
+<g id="shot-glass" transform="translate(0,-14)">
+<path d="M340,164L350,328C352,354 434,354 436,328L446,164Z" fill="#C4E3EE" stroke="#4F91AD" stroke-width="10" stroke-linejoin="round"/>
+<ellipse cx="393" cy="164" rx="53" ry="16" fill="#E4F4F8" stroke="#4F91AD" stroke-width="10"/>
+</g>
+<g id="spirit" transform="translate(0,-14)">
+<path d="M347,208L354,312C358,333 428,333 432,312L439,208Z" fill="url(#g)"/>
+<ellipse cx="393" cy="208" rx="46" ry="11" fill="#EAF8FC" stroke="#6FAFC8" stroke-width="5"/>
+<path d="M355,328C365,348 421,348 431,328C415,339 371,339 355,328Z" fill="#6FAAC2"/>
+</g>
+<g id="glass-highlight" transform="translate(0,-14)">
+<path d="M362,224L367,304" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+</g>
+<g id="cubes-back" transform="translate(0,-14)">
+<use href="#cube" x="124" y="353"/>
+<use href="#cube" x="286" y="355"/>
+</g>
+<g id="cubes-front" transform="translate(0,-14)">
+<path d="M82,406L140,426L182,400L192,408L248,427L290,400L280,394Z" fill="#8A5530" opacity="0.45"/>
+<use href="#cube" x="137" y="420"/>
+<use href="#cube" x="251" y="421"/>
+</g>
+<g id="cured-edges" transform="translate(0,-14)">
+<use href="#edge" x="137" y="420"/>
+<use href="#edge" x="251" y="421"/>
+</g>
+<g id="top-cube" transform="translate(0,-14)">
+<path d="M130,310L183,338L236,312L232,296L190,318Z" fill="#A87432" opacity="0.5"/>
+<use href="#cube" x="192" y="327"/>
+<use href="#edge" x="192" y="327"/>
+</g>
+<g id="cocktail-stick" transform="translate(0,-14)">
+<path d="M174,98Q180,86 186,98L186,242Q180,249 174,242Z" fill="#D9A75B"/>
+<path d="M181,93L186,99L186,242L181,245Z" fill="#A87632"/>
+</g>
+</svg>

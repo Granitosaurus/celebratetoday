@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DE9648"/><stop offset=".5" stop-color="#C87C34"/><stop offset="1" stop-color="#AA6228"/></linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC768"/><stop offset=".55" stop-color="#F4AD4C"/><stop offset="1" stop-color="#E4973A"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D68D3C"/><stop offset="1" stop-color="#AC6225"/></linearGradient>
+ <radialGradient id="hi"><stop offset="0" stop-color="#FFE3A8"/><stop offset=".4" stop-color="#FBCF80" stop-opacity=".85"/><stop offset="1" stop-color="#F2BC6B" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="shadow"><path fill="#8C4C1C" d="M30 286C30 375 128 447 256 449V457C128 455 30 383 30 294ZM424 395C460 367 482 328 482 286V294C482 336 460 375 424 403Z"/></g>
+<g id="cake-side" fill="url(#side)">
+ <path d="M30 218C30 308 131 381 256 381V457C131 457 30 384 30 294Z"/>
+ <path d="M424 327A226 163 0 0 0 482 218V294A226 163 0 0 1 424 403Z"/>
+</g>
+<g id="cut-pastry-bottom">
+ <path fill="#EBC677" d="M300 244L256 381V457L300 320Z"/>
+ <path fill="#FCE6AA" d="M300 244L424 327V403L300 320Z"/>
+ <path fill="#C57E34" d="M300 312L424 395V403L300 320ZM300 312L256 449V457L300 320Z"/>
+</g>
+<g id="cut-jam">
+ <path fill="#5A1024" d="M300 272C318 284 326 293 342 298S370 320 386 326S412 349 424 355V375C408 372 398 357 382 352S354 330 338 325S314 302 300 296Z"/>
+ <path fill="#480B1C" d="M300 272L256 409V433L300 296Z"/>
+</g>
+<g id="cut-pastry-top">
+ <path fill="#C57E34" d="M300 244L424 327V335L300 252ZM300 244L256 381V389L300 252Z"/>
+</g>
+<g id="top-crust"><path fill="url(#top)" d="M256 381A226 163 0 1 1 424 327L300 244Z"/></g>
+<g id="rim-shade">
+ <path fill="url(#rim)" d="M256 381A226 163 0 1 1 424 327L408 316A205 144 0 1 0 256 362Z"/>
+ <path fill="none" stroke="#FACB7E" stroke-width="7" stroke-linecap="round" d="M34 224C44 307 138 377 246 381M429 325Q469 292 479 236"/>
+</g>
+<g id="top-highlight"><ellipse cx="160" cy="142" rx="112" ry="68" fill="url(#hi)" transform="rotate(-22 160 142)"/></g>
+<g id="lauburu" fill="#7A3F16" transform="translate(224 192) scale(1 .72)">
+ <circle r="14"/>
+ <path d="M0 0A56 56 0 0 1 0-112A29 29 0 0 1 0-54A27 27 0 0 0 0 0Z"/>
+ <path d="M0 0A56 56 0 0 1 0-112A29 29 0 0 1 0-54A27 27 0 0 0 0 0Z" transform="rotate(90)"/>
+ <path d="M0 0A56 56 0 0 1 0-112A29 29 0 0 1 0-54A27 27 0 0 0 0 0Z" transform="rotate(180)"/>
+ <path d="M0 0A56 56 0 0 1 0-112A29 29 0 0 1 0-54A27 27 0 0 0 0 0Z" transform="rotate(270)"/>
+</g>
+<g id="jam-highlight" fill="none" stroke="#B52C4E" stroke-width="8" stroke-linecap="round">
+ <path d="M317 290Q328 298 340 303M366 323Q376 330 388 336"/>
+</g>
+</svg>

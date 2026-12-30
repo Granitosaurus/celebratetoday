@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="ring" fill-rule="evenodd" d="M481,256 Q498.1,320.9 450.9,368.5 Q433.2,433.2 368.5,450.9 Q320.9,498.1 256,481 Q191.1,498.1 143.5,450.9 Q78.8,433.2 61.1,368.5 Q13.9,320.9 31,256 Q13.9,191.1 61.1,143.5 Q78.8,78.8 143.5,61.1 Q191.1,13.9 256,31 Q320.9,13.9 368.5,61.1 Q433.2,78.8 450.9,143.5 Q498.1,191.1 481,256Z M376,256 Q362.3,227.5 359.9,196 Q333.8,178.2 316,152.1 Q284.5,149.7 256,136 Q227.5,149.7 196,152.1 Q178.2,178.2 152.1,196 Q149.7,227.5 136,256 Q149.7,284.5 152.1,316 Q178.2,333.8 196,359.9 Q227.5,362.3 256,376 Q284.5,362.3 316,359.9 Q333.8,333.8 359.9,316 Q362.3,284.5 376,256Z"/>
+<linearGradient id="crust" gradientUnits="userSpaceOnUse" x1="80" y1="60" x2="430" y2="460">
+<stop offset="0" stop-color="#F2AC4C"/><stop offset=".5" stop-color="#DF8C2C"/><stop offset="1" stop-color="#C5721F"/>
+</linearGradient>
+<radialGradient id="round" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="236">
+<stop offset=".49" stop-color="#A85A18" stop-opacity=".6"/><stop offset=".6" stop-color="#A85A18" stop-opacity="0"/><stop offset=".88" stop-color="#A85A18" stop-opacity="0"/><stop offset="1" stop-color="#A85A18" stop-opacity=".55"/>
+</radialGradient>
+<!-- one strand segment, between the grooves at 0 and 30 degrees -->
+<path id="seg" d="M376,256 Q446,274 450.9,368.5 Q433.2,433.2 368.5,450.9 Q411.5,366.6 359.9,316 Q362.3,284.5 376,256Z"/>
+<path id="groove" d="M376,256 Q444,272 450.9,368.5 Q422,304 376,256Z"/>
+<path id="shine" d="M394,276 Q438,298 450,344 Q424,308 394,276Z" fill="#FFD38A" stroke="#FFD38A" stroke-width="7" stroke-linejoin="round" opacity=".75"/>
+<path id="seed" d="M-7.5,0 C-4,-2.5 -1,-4.2 3,-4 C8.8,-3.2 8.8,3.2 3,4 C-1,4.2 -4,2.5 -7.5,0Z"/>
+<!-- seeds for one segment; two arrangements alternate -->
+<g id="tA" fill="#F2C975">
+<use xlink:href="#seed" transform="translate(384,288) rotate(25)"/>
+<use xlink:href="#seed" transform="translate(398,345) rotate(100)"/>
+<use xlink:href="#seed" transform="translate(402,374) rotate(-20)"/>
+<use xlink:href="#seed" transform="translate(399,415) rotate(65)"/>
+</g>
+<g id="lA" fill="#FFEFC2">
+<use xlink:href="#seed" transform="translate(373,318) rotate(-50)"/>
+<use xlink:href="#seed" transform="translate(405,315) rotate(150)"/>
+<use xlink:href="#seed" transform="translate(426,335) rotate(40)"/>
+<use xlink:href="#seed" transform="translate(426,367) rotate(120)"/>
+<use xlink:href="#seed" transform="translate(416,400) rotate(-70)"/>
+<use xlink:href="#seed" transform="translate(440,384) rotate(10)"/>
+<use xlink:href="#seed" transform="translate(382,437) rotate(-35)"/>
+</g>
+<g id="tB" fill="#F2C975">
+<use xlink:href="#seed" transform="translate(387,281) rotate(115)"/>
+<use xlink:href="#seed" transform="translate(394,333) rotate(-15)"/>
+<use xlink:href="#seed" transform="translate(424,354) rotate(75)"/>
+<use xlink:href="#seed" transform="translate(385,431) rotate(30)"/>
+</g>
+<g id="lB" fill="#FFEFC2">
+<use xlink:href="#seed" transform="translate(372,310) rotate(45)"/>
+<use xlink:href="#seed" transform="translate(407,307) rotate(-65)"/>
+<use xlink:href="#seed" transform="translate(403,360) rotate(155)"/>
+<use xlink:href="#seed" transform="translate(421,389) rotate(20)"/>
+<use xlink:href="#seed" transform="translate(408,421) rotate(110)"/>
+<use xlink:href="#seed" transform="translate(442,369) rotate(-40)"/>
+<use xlink:href="#seed" transform="translate(403,393) rotate(70)"/>
+</g>
+</defs>
+<g id="ring-shadow"><use xlink:href="#ring" transform="translate(3,5)" fill="#8A4815"/></g>
+<g id="ring-base"><use xlink:href="#ring" fill="url(#crust)"/></g>
+<g id="twist-strands">
+<g fill="#FFC060" opacity=".3">
+<use xlink:href="#seg"/><use xlink:href="#seg" transform="rotate(60 256 256)"/><use xlink:href="#seg" transform="rotate(120 256 256)"/><use xlink:href="#seg" transform="rotate(180 256 256)"/><use xlink:href="#seg" transform="rotate(240 256 256)"/><use xlink:href="#seg" transform="rotate(300 256 256)"/>
+</g>
+<use xlink:href="#ring" fill="url(#round)"/>
+</g>
+<g id="twist-grooves" fill="#8E430E" stroke="#8E430E" stroke-width="4" stroke-linejoin="round">
+<use xlink:href="#groove"/><use xlink:href="#groove" transform="rotate(30 256 256)"/><use xlink:href="#groove" transform="rotate(60 256 256)"/><use xlink:href="#groove" transform="rotate(90 256 256)"/><use xlink:href="#groove" transform="rotate(120 256 256)"/><use xlink:href="#groove" transform="rotate(150 256 256)"/><use xlink:href="#groove" transform="rotate(180 256 256)"/><use xlink:href="#groove" transform="rotate(210 256 256)"/><use xlink:href="#groove" transform="rotate(240 256 256)"/><use xlink:href="#groove" transform="rotate(270 256 256)"/><use xlink:href="#groove" transform="rotate(300 256 256)"/><use xlink:href="#groove" transform="rotate(330 256 256)"/>
+</g>
+<g id="crust-highlights">
+<use xlink:href="#shine"/><use xlink:href="#shine" transform="rotate(30 256 256)"/><use xlink:href="#shine" transform="rotate(60 256 256)"/><use xlink:href="#shine" transform="rotate(90 256 256)"/><use xlink:href="#shine" transform="rotate(300 256 256)"/><use xlink:href="#shine" transform="rotate(330 256 256)"/><use xlink:href="#shine" transform="rotate(120 256 256)"/><use xlink:href="#shine" transform="rotate(150 256 256)"/><use xlink:href="#shine" transform="rotate(180 256 256)"/><use xlink:href="#shine" transform="rotate(210 256 256)"/><use xlink:href="#shine" transform="rotate(240 256 256)"/><use xlink:href="#shine" transform="rotate(270 256 256)"/>
+</g>
+<g id="sesame-toasted">
+<use xlink:href="#tA"/><use xlink:href="#tB" transform="rotate(30 256 256)"/><use xlink:href="#tA" transform="rotate(60 256 256)"/><use xlink:href="#tB" transform="rotate(90 256 256)"/><use xlink:href="#tA" transform="rotate(120 256 256)"/><use xlink:href="#tB" transform="rotate(150 256 256)"/><use xlink:href="#tA" transform="rotate(180 256 256)"/><use xlink:href="#tB" transform="rotate(210 256 256)"/><use xlink:href="#tA" transform="rotate(240 256 256)"/><use xlink:href="#tB" transform="rotate(270 256 256)"/><use xlink:href="#tA" transform="rotate(300 256 256)"/><use xlink:href="#tB" transform="rotate(330 256 256)"/>
+</g>
+<g id="sesame-light">
+<use xlink:href="#lA"/><use xlink:href="#lB" transform="rotate(30 256 256)"/><use xlink:href="#lA" transform="rotate(60 256 256)"/><use xlink:href="#lB" transform="rotate(90 256 256)"/><use xlink:href="#lA" transform="rotate(120 256 256)"/><use xlink:href="#lB" transform="rotate(150 256 256)"/><use xlink:href="#lA" transform="rotate(180 256 256)"/><use xlink:href="#lB" transform="rotate(210 256 256)"/><use xlink:href="#lA" transform="rotate(240 256 256)"/><use xlink:href="#lB" transform="rotate(270 256 256)"/><use xlink:href="#lA" transform="rotate(300 256 256)"/><use xlink:href="#lB" transform="rotate(330 256 256)"/>
+</g>
+</svg>

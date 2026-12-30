@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#8FD6E0"/><stop offset="1" stop-color="#48A0B2"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D4F2F4"/><stop offset="1" stop-color="#7CC3CD"/></linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FA9436"/><stop offset="1" stop-color="#E87424"/></linearGradient>
+<linearGradient id="pottop" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFF2B4"/><stop offset="1" stop-color="#FFDC70"/></linearGradient>
+<linearGradient id="potside" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFD45C"/><stop offset="1" stop-color="#E8A834"/></linearGradient>
+<linearGradient id="meat" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#A85C2E"/><stop offset="1" stop-color="#753617"/></linearGradient>
+<linearGradient id="nut" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#FFF0CC"/><stop offset="1" stop-color="#F0C488"/></linearGradient>
+<linearGradient id="cin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4844A"/><stop offset="1" stop-color="#96461E"/></linearGradient>
+<path id="pot-side" d="M-57,-14C-56,-30 -44,-37 -28,-40L22,-45C40,-46 52,-39 55,-23L59,16C60,31 50,39 34,40L-30,43C-46,43 -55,35 -56,20Z"/>
+<path id="pot-top" d="M-57,-14C-56,-30 -44,-37 -28,-40L22,-45C40,-46 55,-36 54,-22C53,-8 40,-3 22,-1L-25,4C-44,6 -57,0 -57,-14Z"/>
+<g id="potato">
+<ellipse cx="3" cy="30" rx="65" ry="21" fill="#BC5214"/>
+<use href="#pot-side" fill="url(#potside)"/>
+<use href="#pot-top" fill="url(#pottop)"/>
+</g>
+<g id="meat-piece">
+<ellipse cx="0" cy="17" rx="55" ry="17" fill="#BC5214"/>
+<path d="M-46,12C-50,-8 -38,-27 -18,-27C-6,-33 14,-31 24,-25C42,-24 50,-8 46,12C30,24 -28,25 -46,12Z" fill="url(#meat)"/>
+<path d="M-32,-13C-18,-27 8,-27 26,-17C10,-7 -16,-5 -32,-13Z" fill="#D08450"/>
+<path d="M-50,11C-28,22 26,23 50,10C45,28 -42,30 -50,11Z" fill="#F4882E"/>
+</g>
+<path id="petal" d="M0,-8C11,-18 19,-32 0,-56C-19,-32 -11,-18 0,-8Z"/>
+<g id="petals">
+<use href="#petal" transform="rotate(10)"/><use href="#petal" transform="rotate(55)"/><use href="#petal" transform="rotate(100)"/><use href="#petal" transform="rotate(145)"/><use href="#petal" transform="rotate(190)"/><use href="#petal" transform="rotate(235)"/><use href="#petal" transform="rotate(280)"/><use href="#petal" transform="rotate(325)"/><circle r="15"/>
+</g>
+<ellipse id="seed" cx="0" cy="-31" rx="5.5" ry="10"/>
+<path id="lobed" d="M-27,0C-27,-13 -17,-18 -8,-16C-3,-15 -2,-11 3,-11C8,-12 11,-18 18,-17C32,-15 32,15 18,17C11,18 8,12 3,11C-2,11 -3,15 -8,16C-17,18 -27,13 -27,0Z"/>
+<path id="oval" d="M-25,0C-25,-22 25,-22 25,0C25,21 -25,21 -25,0Z"/>
+<g id="nut-lobed"><use href="#lobed" transform="translate(2 6)" fill="#A84A14"/><use href="#lobed" fill="url(#nut)"/></g>
+<g id="nut-split"><use href="#oval" transform="translate(2 6)" fill="#A84A14"/><use href="#oval" fill="url(#nut)"/><path d="M-16,1Q0,-4 16,1" fill="none" stroke="#C88C50" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-foot"><path d="M164,350L170,377C190,398 322,398 342,377L348,350Z" fill="#3F8FA2"/></g>
+<g id="bowl-body">
+<path d="M26,236C30,313 110,375 256,375C402,375 482,313 486,236Z" fill="url(#body)"/>
+<path d="M58,294C78,326 112,345 152,357" fill="none" stroke="#D0F0F3" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="bowl-rim">
+<ellipse cx="256" cy="236" rx="230" ry="98" fill="url(#rim)"/>
+<ellipse cx="256" cy="237" rx="212" ry="88" fill="#3F8C9C"/>
+</g>
+<g id="curry-sauce"><ellipse cx="256" cy="240" rx="208" ry="84" fill="url(#sauce)"/></g>
+<g id="oil-highlights" fill="#FFBC54">
+<path d="M66,240C70,210 100,188 138,176C112,198 92,218 86,246C80,262 66,256 66,240Z"/>
+<ellipse cx="270" cy="276" rx="17" ry="8"/>
+<ellipse cx="426" cy="266" rx="20" ry="10" transform="rotate(-25 426 266)"/>
+<ellipse cx="220" cy="172" rx="22" ry="7"/>
+</g>
+<g id="meat-chunks">
+<use href="#meat-piece" transform="translate(194 293) rotate(4)"/>
+<use href="#meat-piece" transform="translate(398 215) rotate(14)"/>
+</g>
+<g id="potato-chunks">
+<use href="#potato" transform="translate(134 224) rotate(-9)"/>
+<use href="#potato" transform="translate(299 180) rotate(7)"/>
+<use href="#potato" transform="translate(337 270) rotate(-6)"/>
+</g>
+<g id="cinnamon-stick">
+<g transform="translate(184 171) rotate(-14)">
+<rect x="-64" y="-8" width="132" height="32" rx="14" fill="#BC5214"/>
+<rect x="-68" y="-18" width="134" height="32" rx="12" fill="url(#cin)"/>
+<path d="M-52,-8H40" stroke="#F4B474" stroke-width="10" stroke-linecap="round"/>
+<ellipse cx="58" cy="-2" rx="12" ry="16" fill="#F8C088"/>
+<ellipse cx="58" cy="-2" rx="5" ry="8" fill="#8A3C18"/>
+</g>
+</g>
+<g id="star-anise">
+<g transform="translate(236 226) scale(1 .76)">
+<use href="#petals" transform="translate(0 9)" fill="#BC5214"/>
+<use href="#petals" fill="#6A2C12"/>
+<g fill="#E8A060">
+<use href="#seed" transform="rotate(10)"/><use href="#seed" transform="rotate(55)"/><use href="#seed" transform="rotate(100)"/><use href="#seed" transform="rotate(145)"/><use href="#seed" transform="rotate(190)"/><use href="#seed" transform="rotate(235)"/><use href="#seed" transform="rotate(280)"/><use href="#seed" transform="rotate(325)"/><circle r="10"/>
+</g>
+</g>
+</g>
+<g id="peanuts">
+<use href="#nut-lobed" transform="translate(108 276) rotate(28) scale(.78)"/>
+<use href="#nut-split" transform="translate(275 307) rotate(-10) scale(.82)"/>
+<use href="#nut-lobed" transform="translate(284 234) rotate(-52) scale(.78)"/>
+<use href="#nut-split" transform="translate(384 166) rotate(24) scale(.82)"/>
+<use href="#nut-lobed" transform="translate(427 258) rotate(-55) scale(.78)"/>
+<use href="#nut-split" transform="translate(183 201) rotate(12) scale(.82)"/>
+</g>
+</svg>

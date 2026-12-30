@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="68" x2="444" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F0AE55"/><stop offset=".25" stop-color="#F7BA60"/><stop offset=".7" stop-color="#E29C47"/><stop offset="1" stop-color="#C98536"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD88C"/><stop offset="1" stop-color="#EDB25A"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5220"/><stop offset="1" stop-color="#B87732"/></linearGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDE68E"/><stop offset="1" stop-color="#F9DA76"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3B4"/><stop offset="1" stop-color="#FFE68E"/></linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EDF7FB"/><stop offset="1" stop-color="#CDE2ED"/></linearGradient>
+</defs>
+<g id="plate-shadow"><path d="M20 343V360A236 80 0 0 0 492 360V343Z" fill="#A9BDC8"/></g>
+<g id="plate">
+<ellipse cx="256" cy="343" rx="236" ry="80" fill="url(#plate)"/>
+<ellipse cx="262" cy="340" rx="200" ry="65" fill="#C6D9E3"/>
+</g>
+<g id="cake-side" fill="url(#side)">
+<path d="M68 145V333C68 362 119 386 191.7 392.2V204.2C119 198 68 174 68 145Z"/>
+<path d="M444 145V333C444 350 423 366 388.9 377.5V189.5C423 178 444 162 444 145Z"/>
+</g>
+<g id="cake-top"><path d="M191.7 204.2A188 63 0 1 1 388.9 189.5L284.3 155.6A40 17 0 1 0 242.3 159.1Z" fill="url(#top)"/></g>
+<g id="center-hole"><path d="M242.3 159.1A40 17 0 1 1 284.3 155.6V343.6Q264 336 242.3 347.1Z" fill="url(#hole)"/></g>
+<g id="cut-face-left"><path d="M242.3 159.1L191.7 204.2V392.2L242.3 347.1Z" fill="url(#cl)"/></g>
+<g id="cut-face-right"><path d="M284.3 155.6L388.9 189.5V377.5L284.3 343.6Z" fill="url(#cr)"/></g>
+<g id="crumb-pores" fill="#D59E35">
+<ellipse cx="217" cy="232" rx="10" ry="14"/>
+<ellipse cx="220" cy="292" rx="9" ry="11"/>
+<ellipse cx="212" cy="343" rx="10" ry="13"/>
+<ellipse cx="315" cy="199" rx="13" ry="11"/>
+<ellipse cx="359" cy="236" rx="11" ry="15"/>
+<ellipse cx="317" cy="262" rx="10" ry="10"/>
+<ellipse cx="348" cy="305" rx="16" ry="12"/>
+<ellipse cx="310" cy="323" rx="8" ry="10"/>
+<ellipse cx="364" cy="345" rx="9" ry="10"/>
+</g>
+<g id="crust-edge" fill="none" stroke="#CB8536" stroke-width="12" stroke-linejoin="round">
+<path d="M242.3 159.1L191.7 204.2V392.2L242.3 347.1Z"/>
+<path d="M284.3 155.6L388.9 189.5V377.5L284.3 343.6Z"/>
+</g>
+<g id="top-highlight"><path d="M94 141C104 112 160 93 226 91C242 91 244 106 228 108C172 112 130 124 111 145C101 155 91 152 94 141Z" fill="#FFE9B8" opacity=".85"/></g>
+</svg>

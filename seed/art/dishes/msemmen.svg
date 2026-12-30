@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9B4"/><stop offset="1" stop-color="#F8CF80"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="35" y1="0" x2="477" y2="0"><stop offset="0" stop-color="#FFF2CC"/><stop offset=".48" stop-color="#FFE9B8"/><stop offset=".53" stop-color="#F8D48F"/><stop offset="1" stop-color="#EFC57C"/></linearGradient>
+<linearGradient id="honey" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F09A0C"/><stop offset="1" stop-color="#C96C00"/></linearGradient>
+<path id="face" d="M237.6 76.8Q256 66 274.4 76.8L467.6 190.2Q486 201 467.6 211.8L274.4 325.2Q256 336 237.6 325.2L44.4 211.8Q26 201 44.4 190.2Z"/>
+<path id="band" d="M35.2 201Q35.2 206.4 44.4 211.8L237.6 325.2Q256 336 274.4 325.2L467.6 211.8Q476.8 206.4 476.8 201V239Q476.8 244.4 467.6 249.8L274.4 363.2Q256 374 237.6 363.2L44.4 249.8Q35.2 244.4 35.2 239Z"/>
+<path id="rim" fill="none" stroke="#A86E2E" stroke-width="10" stroke-linecap="round" d="M39 242Q40 247 46 250L237.6 362Q256 373 274.4 362L466 250Q472 247 473 242"/>
+<g id="layers" fill="none" stroke="#CF9A50" stroke-width="6" stroke-linecap="round">
+<path d="M48 225Q90 253 136 276T234 336M58 244Q110 270 140 292T222 342"/>
+<path d="M278 336Q330 310 368 283T462 226M290 342Q340 317 380 289T452 249"/>
+</g>
+</defs>
+<g id="shadow"><use href="#rim" transform="translate(-6 80) rotate(-1.5 256 201)" opacity=".7"/></g>
+<g id="bread-bottom"><g transform="translate(-6 76) rotate(-1.5 256 201)"><use href="#band" fill="url(#side)"/><use href="#face" fill="url(#top)"/><use href="#rim"/></g></g>
+<g id="bread-middle"><g transform="translate(8 38) rotate(1.5 256 201)"><use href="#band" fill="url(#side)"/><use href="#face" fill="url(#top)"/><use href="#rim"/></g></g>
+<g id="bread-top-side"><use href="#band" fill="url(#side)"/><use href="#rim"/></g>
+<g id="bread-top-face"><use href="#face" fill="url(#top)"/></g>
+<g id="layer-lines">
+<use href="#layers" transform="translate(-6 76) rotate(-1.5 256 201)"/>
+<use href="#layers" transform="translate(8 38) rotate(1.5 256 201)"/>
+<use href="#layers"/>
+</g>
+<g id="fold-lines" transform="matrix(2.3 1.35 -2.3 1.35 256 66)" fill="none" stroke-linecap="round">
+<path stroke="#FFF4D2" stroke-width="4" d="M7 25Q40 23 62 25T93 24M75 7Q77 40 75 62T76 93"/>
+<path stroke="#C58F45" stroke-width="5.5" d="M6 30Q40 28 62 30T94 29M70 6Q72 40 70 62T71 94"/>
+</g>
+<g id="griddle-spots" transform="matrix(2.3 1.35 -2.3 1.35 256 66)" fill="#A8642A">
+<path d="M10 11Q15 6 21 10Q24 15 18 18Q15 22 11 18Q7 15 10 11Z"/>
+<path d="M44 12Q51 10 55 15Q53 20 48 18Q42 20 44 12Z"/>
+<path d="M83 11Q89 10 90 16Q93 21 87 22Q81 20 83 11Z"/>
+<path d="M42 39Q50 34 58 39Q63 46 55 48Q52 54 46 50Q38 46 42 39Z"/>
+<path d="M82 45Q88 43 91 49Q89 57 84 55Q79 52 82 45Z"/>
+<path d="M80 78Q87 74 91 81Q95 88 87 89Q82 93 79 87Q76 82 80 78Z"/>
+<path d="M11 40Q17 38 18 43Q16 49 11 47Q8 44 11 40Z"/>
+</g>
+<g id="honey-pool" transform="matrix(2.3 1.35 -2.3 1.35 256 66)"><path fill="url(#honey)" d="M12 67C9 52 26 49 36 51C48 53 58 46 65 57C74 69 59 74 61 84C63 95 57 101 50 101L27 101C19 99 23 90 17 84C11 78 14 75 12 67Z"/></g>
+<g id="honey-drip"><path fill="url(#honey)" d="M88 235L154 274C153 286 141 284 140 298V332C140 358 108 357 109 332C110 315 112 300 111 282C110 262 90 254 88 235Z"/></g>
+<g id="honey-highlight" fill="none" stroke="#FFD466" stroke-linecap="round">
+<path stroke-width="17" d="M115 220Q128 198 166 206"/>
+<path stroke-width="12" d="M122 280Q125 300 122 322"/>
+<circle cx="122" cy="340" r="6" fill="#FFD466" stroke="none"/>
+</g>
+</svg>

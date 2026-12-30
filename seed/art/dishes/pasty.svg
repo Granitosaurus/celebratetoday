@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="bodyG" x1="0.2" y1="0" x2="0.75" y2="1">
+    <stop offset="0" stop-color="#FFD57F"/><stop offset="0.55" stop-color="#F8BC58"/><stop offset="1" stop-color="#E49C40"/>
+  </linearGradient>
+  <linearGradient id="foldG" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#F8BC5C"/><stop offset="0.6" stop-color="#E29A42"/><stop offset="1" stop-color="#CC8435"/>
+  </linearGradient>
+  <radialGradient id="patchG">
+    <stop offset="0" stop-color="#A65E22"/><stop offset="0.6" stop-color="#A65E22" stop-opacity="0.85"/><stop offset="1" stop-color="#A65E22" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="hiG">
+    <stop offset="0" stop-color="#FFE0A0"/><stop offset="0.55" stop-color="#F9D388" stop-opacity="0.8"/><stop offset="1" stop-color="#F4CB7C" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="underG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#B8722C" stop-opacity="0"/><stop offset="1" stop-color="#A65E22"/>
+  </linearGradient>
+  <g id="fold">
+    <path d="M-33,23 C-42,2 -14,-29 17,-29 C36,-29 43,-15 33,-5 C20,6 10,27 -12,29 C-22,30 -30,28 -33,23Z" fill="url(#foldG)" stroke="#7A4218" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M-20,8 C-12,-8 2,-17 17,-18" fill="none" stroke="#FFE09C" stroke-width="14" stroke-linecap="round"/>
+    <path d="M7,-27 C27,-31 41,-18 33,-7 C27,-13 17,-19 7,-27Z" fill="#A65E22"/>
+  </g>
+</defs>
+<g id="shadow" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <path d="M26,354 C28,336 60,340 256,345 C452,340 484,336 486,354 C490,376 464,384 430,383 C340,395 172,395 82,383 C48,384 22,376 26,354Z" fill="#8C4E1E"/>
+</g>
+<g id="crimp-base" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <path d="M28,352 C24,232 128,128 256,128 C384,128 488,232 484,352 C486,372 468,378 448,372 L64,372 C44,378 26,372 28,352Z" fill="#A65E22"/>
+</g>
+<g id="crimp-folds" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <use href="#fold" transform="translate(44,331) rotate(-82) scale(0.66)"/>
+  <use href="#fold" transform="translate(58,276) rotate(-67) scale(0.76)"/>
+  <use href="#fold" transform="translate(86,228) rotate(-51) scale(0.86)"/>
+  <use href="#fold" transform="translate(126,190) rotate(-36) scale(0.93)"/>
+  <use href="#fold" transform="translate(174,163) rotate(-22) scale(0.98)"/>
+  <use href="#fold" transform="translate(228,149) rotate(-7)"/>
+  <use href="#fold" transform="translate(284,149) rotate(7)"/>
+  <use href="#fold" transform="translate(338,163) rotate(22) scale(0.98)"/>
+  <use href="#fold" transform="translate(386,190) rotate(36) scale(0.93)"/>
+  <use href="#fold" transform="translate(426,228) rotate(51) scale(0.86)"/>
+  <use href="#fold" transform="translate(454,276) rotate(67) scale(0.76)"/>
+  <use href="#fold" transform="translate(468,331) rotate(82) scale(0.66)"/>
+</g>
+<g id="body" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <path d="M54,354 C54,256 140,173 256,173 C372,173 458,256 458,354 C462,370 446,375 420,376 C330,386 182,386 92,376 C66,375 50,370 54,354Z" fill="url(#bodyG)" stroke="#8C4E1E" stroke-width="7"/>
+</g>
+<g id="body-shading" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <path d="M55,335 C110,358 180,362 256,362 C332,362 402,358 457,335 L458,354 C462,370 446,375 420,376 C330,386 182,386 92,376 C66,375 50,370 54,354Z" fill="url(#underG)"/>
+</g>
+<g id="baked-patches" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <ellipse cx="335" cy="223" rx="48" ry="27" transform="rotate(18 335 223)" fill="url(#patchG)"/>
+  <ellipse cx="392" cy="318" rx="42" ry="32" transform="rotate(-20 392 318)" fill="url(#patchG)"/>
+  <ellipse cx="134" cy="326" rx="44" ry="25" transform="rotate(12 134 326)" fill="url(#patchG)"/>
+  <ellipse cx="282" cy="346" rx="36" ry="19" fill="url(#patchG)"/>
+</g>
+<g id="highlight" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <ellipse cx="176" cy="244" rx="90" ry="46" transform="rotate(-30 176 244)" fill="url(#hiG)"/>
+</g>
+<g id="steam-slit" transform="matrix(1.015 0 0 0.955 -3.8 11.3)">
+  <path d="M214,285 C232,258 269,247 303,255 C285,278 248,292 214,285Z" fill="#7A4218" stroke="#7A4218" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M221,296 C250,301 281,290 300,271" fill="none" stroke="#FBD793" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>

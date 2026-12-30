@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#F4F1EA"/><stop offset="0.45" stop-color="#F4F1EA"/><stop offset="1" stop-color="#CFC8BA"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E4DFD4"/><stop offset="0.5" stop-color="#F4F1EA"/><stop offset="1" stop-color="#CFC8BA"/></linearGradient>
+<radialGradient id="broth" cx="0.35" cy="0.35" r="0.75"><stop offset="0" stop-color="#FFF09A"/><stop offset="0.6" stop-color="#FFE372"/><stop offset="1" stop-color="#FACB48"/></radialGradient>
+<radialGradient id="meat" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#F0B876"/><stop offset="0.55" stop-color="#D69450"/><stop offset="1" stop-color="#AC6A2A"/></radialGradient>
+</defs>
+<g id="shadow" transform="translate(0,14)"><path d="M160 412 Q164 446 190 446 L322 446 Q348 446 352 412 Z" fill="#B9B0A0"/></g>
+<g id="bowl-body" transform="translate(0,14)"><path d="M26 250 C32 352 112 430 200 434 L312 434 C400 430 480 352 486 250 Z" fill="url(#bowl)"/></g>
+<g id="bowl-shading" transform="translate(0,14)"><path d="M486 250 C480 352 400 430 312 434 L200 434 C165 432 130 420 104 398 C170 418 300 420 370 390 C430 364 470 320 486 250 Z" fill="#CFC8BA" opacity="0.75"/></g>
+<g id="bowl-rim" transform="translate(0,14)">
+<ellipse cx="256" cy="250" rx="230" ry="96" fill="#AFA593"/>
+<ellipse cx="256" cy="248" rx="227" ry="91" fill="url(#rim)"/>
+<ellipse cx="256" cy="251" rx="209" ry="84" fill="#D5CEC0"/>
+</g>
+<g id="broth" transform="translate(0,14)"><ellipse cx="256" cy="255" rx="205" ry="79" fill="url(#broth)"/></g>
+<g id="broth-highlights" transform="translate(0,14)" fill="none" stroke="#FFFAD8" stroke-linecap="round">
+<path d="M76 243 C92 215 128 197 172 188" stroke-width="13"/>
+<path d="M330 321 C360 315 390 305 412 291" stroke-width="10"/>
+</g>
+<g id="noodles" transform="translate(0,14)" fill="none" stroke="#FFF7C4" stroke-width="13" stroke-linecap="round">
+<path d="M84 274 q18 -22 36 -6 t36 -2 t30 -8"/>
+<path d="M146 224 q18 -20 36 -4 t36 -4 t34 -6"/>
+<path d="M190 319 q18 -18 36 -3 t36 0 t30 -5"/>
+<path d="M340 251 q18 -18 36 -3 t36 0 t28 -4"/>
+</g>
+<g id="carrots" transform="translate(0,14)">
+<g transform="translate(108,245)"><ellipse cy="7" rx="30" ry="21" fill="#C4560F"/><ellipse rx="30" ry="21" fill="#F07C1E"/><ellipse rx="13" ry="8" fill="#FFB35C"/></g>
+<g transform="translate(162,296)"><ellipse cy="7" rx="30" ry="21" fill="#C4560F"/><ellipse rx="30" ry="21" fill="#F07C1E"/><ellipse rx="13" ry="8" fill="#FFB35C"/></g>
+<g transform="translate(245,195)"><ellipse cy="7" rx="29" ry="20" fill="#C4560F"/><ellipse rx="29" ry="20" fill="#F07C1E"/><ellipse rx="12" ry="8" fill="#FFB35C"/></g>
+<g transform="translate(382,288)"><ellipse cy="7" rx="30" ry="21" fill="#C4560F"/><ellipse rx="30" ry="21" fill="#F07C1E"/><ellipse rx="13" ry="8" fill="#FFB35C"/></g>
+</g>
+<g id="drumstick-bone" transform="translate(0,14) translate(245,289) rotate(-32)">
+<g fill="#AD9670"><rect x="160" y="-21" width="102" height="42" rx="10"/><circle cx="262" cy="-17" r="23"/><circle cx="262" cy="17" r="23"/></g>
+<g fill="#FFF6E3"><rect x="160" y="-16" width="102" height="32" rx="8"/><circle cx="262" cy="-17" r="18"/><circle cx="262" cy="17" r="18"/></g>
+</g>
+<g id="drumstick-meat" transform="translate(0,14)">
+<ellipse cx="262" cy="308" rx="90" ry="25" fill="#EDB02E" opacity="0.55"/>
+<g transform="translate(245,289) rotate(-32)">
+<path d="M-4 0 C-4 -34 22 -53 58 -53 C105 -53 130 -23 180 -20 Q196 -16 192 0 Q196 16 180 20 C130 23 105 53 58 53 C22 53 -4 34 -4 0 Z" fill="none" stroke="#FFF7C4" stroke-width="22"/>
+<path d="M-4 0 C-4 -34 22 -53 58 -53 C105 -53 130 -23 180 -20 Q196 -16 192 0 Q196 16 180 20 C130 23 105 53 58 53 C22 53 -4 34 -4 0 Z" fill="url(#meat)"/>
+<path d="M18 -23 C32 -39 62 -43 86 -34" fill="none" stroke="#FFD9A0" stroke-width="15" stroke-linecap="round"/>
+</g>
+<path d="M205 311 C232 334 285 322 320 296" fill="none" stroke="#FFF7C4" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="parsley" transform="translate(0,14)">
+<g transform="translate(168,255) rotate(-30)"><path id="leaf" d="M-25 3 C-29 -10 -16 -17 -8 -11 C-7 -23 10 -23 12 -12 C22 -16 31 -5 24 2 C30 11 17 19 9 13 C3 23 -12 19 -11 11 C-18 14 -26 10 -25 3 Z" fill="#4C9A3A"/><path d="M-18 3 L12 0" stroke="#A6DC80" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(170,194) rotate(20)"><use href="#leaf"/><path d="M-18 3 L12 0" stroke="#A6DC80" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(390,243) rotate(-15)"><use href="#leaf"/><path d="M-18 3 L12 0" stroke="#A6DC80" stroke-width="6" stroke-linecap="round"/></g>
+</g>
+<g id="steam" fill="none" stroke="#E0DCD4" stroke-width="17" stroke-linecap="round">
+<path d="M145 142 C115 112 175 90 145 52"/>
+<path d="M227 138 C197 104 260 76 227 34"/>
+<path d="M305 138 C280 112 328 96 305 68"/>
+</g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A4643F"/><stop offset="1" stop-color="#7A432A"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A432A"/><stop offset="1" stop-color="#55291A"/></linearGradient>
+<radialGradient id="white" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFCF3"/><stop offset=".6" stop-color="#F6EEDC"/><stop offset="1" stop-color="#D3C3A4"/></radialGradient>
+<radialGradient id="pink" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFC6D0"/><stop offset=".6" stop-color="#F59AAC"/><stop offset="1" stop-color="#DA6F87"/></radialGradient>
+<radialGradient id="green" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#C9E595"/><stop offset=".6" stop-color="#A2C96C"/><stop offset="1" stop-color="#7BA250"/></radialGradient>
+<linearGradient id="disc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCF1D6"/><stop offset="1" stop-color="#E9D3A6"/></linearGradient>
+</defs>
+<g id="tray-foot" transform="translate(0,-58)">
+<path fill="#55291A" d="M52,408 H460 L468,434 H402 C396,418 380,420 360,420 H152 C132,420 116,418 110,434 H44 Z"/>
+</g>
+<g id="tray-top" transform="translate(0,-58)">
+<path fill="url(#rim)" d="M21,388 H491 V403 Q491,416 476,416 H36 Q21,416 21,403 Z"/>
+<path fill="url(#wood)" d="M52,334 H460 Q470,334 474,342 L491,388 Q493,398 480,398 H32 Q19,398 21,388 L38,342 Q42,334 52,334 Z"/>
+</g>
+<g id="layered-block" transform="translate(0,-76)">
+<path fill="#FFC9D2" d="M100,214 H228 Q236,214 237,221 L240,238 H88 L91,221 Q92,214 100,214 Z"/>
+<rect x="88" y="232" width="152" height="120" rx="9" fill="#B89B72"/>
+</g>
+<g id="block-layers" transform="translate(0,-76)">
+<path fill="#EE879D" d="M88,232 H240 V262 H88 Z"/>
+<path fill="#F8CE55" d="M88,262 H240 V292 H88 Z"/>
+<path fill="#91BC60" d="M88,292 H240 V322 H88 Z"/>
+<path fill="#F4ECD8" d="M88,322 H240 V343 Q240,352 231,352 H97 Q88,352 88,343 Z"/>
+<path fill="none" stroke="#B89B72" stroke-width="7" d="M91.500,322 V343 Q91.500,348.500 98,348.500 H230 Q236.500,348.500 236.500,343 V322"/>
+</g>
+<g id="stamped-disc" transform="translate(0,-58)">
+<ellipse cx="371" cy="273" rx="76" ry="74" fill="#B89B72"/>
+<ellipse cx="366" cy="269" rx="74" ry="72" fill="url(#disc)"/>
+</g>
+<g id="disc-flower" transform="translate(0,-58)">
+<g transform="translate(366,266) scale(0.900)" fill="#AD8A5C">
+<path id="p" d="M0,-15 C-8,-22 -16,-38 -12,-48 C-8,-56 8,-56 12,-48 C16,-38 8,-22 0,-15 Z"/>
+<use href="#p" transform="rotate(45)"/><use href="#p" transform="rotate(90)"/><use href="#p" transform="rotate(135)"/><use href="#p" transform="rotate(180)"/><use href="#p" transform="rotate(225)"/><use href="#p" transform="rotate(270)"/><use href="#p" transform="rotate(315)"/>
+<circle r="10"/>
+</g>
+</g>
+<g id="songpyeon-white" transform="translate(0,-58)">
+<path fill="url(#white)" stroke="#BBA780" stroke-width="4" d="M183,385 C183,349 214,316 256,316 C298,316 329,349 329,385 C329,398 317,403 301,403 H211 C195,403 183,398 183,385 Z"/>
+</g>
+<g id="songpyeon-pink" transform="translate(0,-58)">
+<path fill="url(#pink)" d="M33,385 C33,349 64,316 106,316 C148,316 179,349 179,385 C179,398 167,403 151,403 H61 C45,403 33,398 33,385 Z"/>
+</g>
+<g id="songpyeon-green" transform="translate(0,-58)">
+<path fill="url(#green)" d="M333,385 C333,349 364,316 406,316 C448,316 479,349 479,385 C479,398 467,403 451,403 H361 C345,403 333,398 333,385 Z"/>
+</g>
+<g id="songpyeon-seams" transform="translate(0,-58)" fill="none" stroke-width="13" stroke-linecap="round">
+<path stroke="#CB5974" d="M44,371 C52,343 76,328 106,328 C136,328 160,343 168,371"/>
+<path stroke="#B89B72" d="M194,371 C202,343 226,328 256,328 C286,328 310,343 318,371"/>
+<path stroke="#5F8638" d="M344,371 C352,343 376,328 406,328 C436,328 460,343 468,371"/>
+</g>
+<g id="highlights" transform="translate(0,-58)" fill="#FFFFFF">
+<ellipse cx="78" cy="366" rx="17" ry="9" transform="rotate(-32 78 366)" opacity=".7"/>
+<ellipse cx="228" cy="366" rx="17" ry="9" transform="rotate(-32 228 366)"/>
+<ellipse cx="378" cy="366" rx="17" ry="9" transform="rotate(-32 378 366)" opacity=".55"/>
+<rect x="100" y="201" width="76" height="7" rx="3.500" opacity=".7"/>
+</g>
+</svg>

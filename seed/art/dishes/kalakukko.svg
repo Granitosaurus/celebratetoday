@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="crust" x1="0.15" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#E8AC64"/><stop offset="0.55" stop-color="#CC8A44"/><stop offset="1" stop-color="#A26630"/>
+</linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#7A4A26" stop-opacity="0"/><stop offset="1" stop-color="#7A4A26" stop-opacity="0.7"/>
+</linearGradient>
+<radialGradient id="hi" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FACE8A" stop-opacity="0.95"/><stop offset="1" stop-color="#FACE8A" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="fill" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#A86C36"/><stop offset="1" stop-color="#8A552A"/>
+</linearGradient>
+<linearGradient id="fishg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#E3EAEE"/><stop offset="0.5" stop-color="#B4BEC4"/><stop offset="1" stop-color="#6F7D86"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="loaf-body">
+<path fill="url(#crust)" d="M20 318C20 204 122 100 270 100C340 100 380 108 410 124L410 418C404 420 398 420 390 420L112 420C52 420 20 382 20 318Z"/>
+</g>
+<g id="loaf-shade">
+<path fill="url(#shade)" d="M22 340C90 362 200 362 330 350L370 420L112 420C58 420 28 388 22 340Z"/>
+</g>
+<g id="loaf-highlight">
+<ellipse cx="162" cy="184" rx="124" ry="64" transform="rotate(-25 162 184)" fill="url(#hi)"/>
+</g>
+<g id="crust-cracks" fill="none" stroke="#F0D3A6" stroke-width="14" stroke-linecap="round">
+<path d="M90 238Q108 212 137 200"/>
+<path d="M184 162Q213 148 244 148"/>
+<path d="M132 299Q154 279 184 273"/>
+</g>
+<g id="cut-rye-edge">
+<path fill="#74431F" d="M394 118C452 118 492 178 492 280C492 372 460 422 394 422C324 422 284 368 284 276C284 180 330 118 394 118Z"/>
+<path fill="#EBBA7E" d="M393 130C446 130 480 186 480 278C480 363 451 410 393 410C332 410 297 361 297 275C297 188 338 130 393 130Z"/>
+</g>
+<g id="filling-base">
+<path fill="url(#fill)" d="M392 147C438 147 464 200 464 278C464 352 438 394 392 394C343 394 312 348 312 275C312 201 344 147 392 147Z"/>
+</g>
+<g id="pork-strips" fill="#F8C4AF">
+<path d="M347 180Q367 154 400 160Q426 163 436 180Q415 189 392 182Q370 180 347 180Z"/>
+<path d="M322 252Q352 236 390 248Q425 260 455 244Q460 265 432 273Q400 280 374 269Q348 260 325 272Q317 261 322 252Z"/>
+<path d="M326 322Q360 308 394 318Q426 328 454 312Q458 332 432 341Q404 348 375 337Q352 330 332 340Q321 332 326 322Z"/>
+</g>
+<g id="fish" fill="url(#fishg)">
+<path d="M332 215C348 195 390 195 418 211L442 197Q436 215 442 233L418 219C390 235 348 235 332 215Z"/>
+<path d="M442 287C426 267 384 267 356 283L332 269Q338 287 332 305L356 291C384 307 426 307 442 287Z"/>
+<path d="M332 357C348 337 390 337 418 353L442 339Q436 357 442 375L418 361C390 377 348 377 332 357Z"/>
+</g>
+<g id="fish-details">
+<g fill="#2F3B44"><circle cx="348" cy="213" r="6"/><circle cx="426" cy="285" r="6"/><circle cx="348" cy="355" r="6"/></g>
+<g fill="none" stroke="#6F7D86" stroke-width="5" stroke-linecap="round"><path d="M362 206Q369 215 362 224"/><path d="M412 278Q405 287 412 296"/><path d="M362 348Q369 357 362 366"/></g>
+</g>
+</svg>

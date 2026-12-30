@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#F7AC70"/><stop offset=".5" stop-color="#E68C52"/><stop offset="1" stop-color="#BC6434"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDDBB"/><stop offset="1" stop-color="#EDAC76"/></linearGradient>
+<linearGradient id="soup" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76A62E"/><stop offset=".5" stop-color="#5E8E24"/><stop offset="1" stop-color="#48751E"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F5"/><stop offset=".5" stop-color="#C3CAD1"/><stop offset="1" stop-color="#96A1AD"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#98D870"/><stop offset="1" stop-color="#5CA842"/></linearGradient>
+<path id="blade" d="M0,0 L12,-10 L14,-9 L24,-19 L27,-17 L38,-24 L41,-21 L53,-26 L55,-22 L68,-24 L69,-20 L82,-20 L83,-16 L95,-14 L96,-10 L108,-7 L124,0 L108,7 L96,10 L95,14 L83,16 L82,20 L69,20 L68,24 L55,22 L53,26 L41,21 L38,24 L27,17 L24,19 L14,9 L12,10 Z"/>
+</defs>
+<g id="shadow"></g>
+<g id="jute-sprig">
+<path d="M150,432 Q175,432 198,418" fill="none" stroke="#5B9C3C" stroke-width="14" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#5AA440" stroke-width="3" stroke-linejoin="round">
+<use href="#blade" transform="translate(142,424) rotate(-102)"/>
+<use href="#blade" transform="translate(140,428) rotate(-161)"/>
+<use href="#blade" transform="translate(150,436) rotate(154)"/>
+</g>
+</g>
+<g id="leaf-veins" fill="none" stroke="#E6F8CC" stroke-width="7" stroke-linecap="round">
+<path d="M4,0 Q55,-4 104,0" transform="translate(142,424) rotate(-102)"/>
+<path d="M4,0 Q55,-4 104,0" transform="translate(140,428) rotate(-161)"/>
+<path d="M4,0 Q55,4 104,0" transform="translate(150,436) rotate(154)"/>
+</g>
+<g id="bowl-body"><path d="M150,290 C153,348 195,394 252,404 Q320,414 388,404 C445,394 487,348 490,290 Z" fill="url(#bowl)"/></g>
+<g id="bowl-foot"><path d="M252,399 Q320,414 388,399 L383,418 Q320,431 257,418 Z" fill="#A8552F"/></g>
+<g id="bowl-rim"><ellipse cx="320" cy="290" rx="170" ry="60" fill="url(#rim)"/></g>
+<g id="soup-surface"><ellipse cx="320" cy="292" rx="151" ry="50" fill="url(#soup)"/></g>
+<g id="leaf-flecks" fill="#213F10" stroke="#213F10" stroke-width="4" stroke-linejoin="round">
+<path d="M192,287l13,-6 5,7 -12,5z M213,308l14,1 -3,9 -11,-3z M232,268l12,-5 4,8 -11,3z M248,325l11,-7 6,7 -10,6z M252,294l-13,-3 3,-8 11,3z M341,259l14,2 -4,8 -11,-3z M360,291l12,-7 6,7 -11,6z M338,320l14,-3 2,9 -12,2z M389,312l11,-7 5,8 -11,4z M411,276l13,2 -3,9 -11,-3z M435,298l11,-5 4,8 -11,4z M295,332l13,-3 2,8 -12,2z M386,265l10,-3 3,7 -10,3z M338,286l10,-6 5,7 -10,4z"/>
+</g>
+<g id="soup-highlights" fill="none" stroke="#D6EE8C" stroke-linecap="round">
+<path d="M188,304 Q207,328 250,336" stroke-width="15"/>
+<path d="M368,252 Q418,259 446,279" stroke-width="15"/>
+<path d="M367,330 Q392,327 410,320" stroke-width="13"/>
+</g>
+<g id="soup-strand">
+<ellipse cx="288" cy="307" rx="50" ry="16" fill="#B5D95C"/>
+<ellipse cx="288" cy="304" rx="35" ry="10" fill="#6F9F28"/>
+<path d="M255,166 C274,200 279,222 278,245 C277,275 268,296 248,308 Q288,322 328,308 C307,296 300,275 299,245 C299,218 310,192 329,170 Z" fill="#8FBC34"/>
+<path d="M275,190 C287,214 288,240 286,265 Q284,288 273,303" fill="none" stroke="#E9FAB4" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="spoon">
+<path d="M325,148 Q385,108 454,44 Q467,33 478,45 Q487,57 475,68 Q410,130 341,175 Z" fill="url(#steel)"/>
+<path d="M246,153 C246,190 268,206 294,204 C324,202 344,180 344,153 Z" fill="url(#steel)"/>
+<ellipse cx="295" cy="153" rx="49" ry="23" fill="#E6EBEF"/>
+<ellipse cx="295" cy="155" rx="39" ry="16" fill="#608F25"/>
+<path d="M270,153 Q280,145 298,145" fill="none" stroke="#D6EE8C" stroke-width="7" stroke-linecap="round"/>
+<path d="M260,161 Q264,192 283,203 Q295,194 307,203 Q324,190 328,165 Q295,178 260,161 Z" fill="#8FBC34"/>
+</g>
+</svg>

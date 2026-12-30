@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M204 102C230 96 282 96 308 102C337 98 374 112 401 135C435 149 466 182 476 220C496 250 494 290 482 320C467 360 442 392 416 408C395 421 370 408 375 386C380 372 394 345 388 305C384 280 374 262 354 248C340 232 320 222 298 219C277 214 235 214 214 219C192 222 172 232 158 248C138 262 128 280 124 305C118 345 132 372 137 386C142 408 117 421 96 408C70 392 45 360 30 320C18 290 16 250 36 220C46 182 77 149 111 135C138 112 175 98 204 102Z"/>
+<clipPath id="c"><use href="#o"/></clipPath>
+<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="100" y1="90" x2="360" y2="420"><stop offset="0" stop-color="#FFC266"/><stop offset=".55" stop-color="#F6AC4C"/><stop offset="1" stop-color="#E7973D"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCE80"/><stop offset=".6" stop-color="#EFAA50"/><stop offset="1" stop-color="#C9762E"/></linearGradient>
+<radialGradient id="h"><stop offset="0" stop-color="#FFE7B8"/><stop offset=".55" stop-color="#FFDDA0" stop-opacity=".85"/><stop offset="1" stop-color="#F2BE73" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="crescent-body"><use href="#o" fill="url(#g)"/></g>
+<g id="underside-shade" clip-path="url(#c)" fill="none" stroke="#A85C22" stroke-linecap="round">
+<path d="M126 400C112 340 118 270 160 240C200 212 312 212 352 240C394 270 400 340 386 400" stroke-width="44" opacity=".22"/>
+<path d="M126 400C112 340 118 270 160 240C200 212 312 212 352 240C394 270 400 340 386 400" stroke-width="20" opacity=".28"/>
+</g>
+<g id="left-wraps" clip-path="url(#c)" fill="#FFD08A" opacity=".4">
+<path d="M111 135Q152 182 158 247L190 225Q180 160 140 112Z"/>
+<path d="M37 220Q96 248 123 305L140 265Q110 215 62 185Z"/>
+</g>
+<g id="right-wraps" clip-path="url(#c)" fill="#FFD08A" opacity=".2">
+<path d="M401 135Q360 182 354 247L322 225Q332 160 372 112Z"/>
+<path d="M475 220Q416 248 389 305L372 265Q402 215 450 185Z"/>
+</g>
+<g id="center-band"><path d="M204 102C230 96 282 96 308 102Q286 160 298 219C277 214 235 214 214 219Q226 160 204 102Z" fill="url(#m)"/></g>
+<g id="wrap-lines" clip-path="url(#c)" fill="none" stroke="#8A4818" stroke-width="13" stroke-linecap="round">
+<path d="M203 98Q228 160 213 222"/><path d="M309 98Q284 160 299 222"/>
+<path d="M108 132Q154 182 158 251"/><path d="M404 132Q358 182 354 251"/>
+<path d="M32 219Q98 248 124 309"/><path d="M480 219Q414 248 388 309"/>
+</g>
+<g id="pale-seams" clip-path="url(#c)" fill="none" stroke="#F6DDA8" stroke-width="7" stroke-linecap="round">
+<path d="M194 120Q214 162 203 207"/><path d="M318 120Q298 162 309 207"/>
+<path d="M108 152Q142 190 146 236"/><path d="M404 152Q370 190 366 236"/>
+<path d="M51 239Q93 262 112 302"/><path d="M461 239Q419 262 400 302"/>
+</g>
+<g id="highlight" clip-path="url(#c)">
+<ellipse cx="163" cy="132" rx="82" ry="23" transform="rotate(-21 163 132)" fill="url(#h)"/>
+<ellipse cx="256" cy="116" rx="62" ry="17" fill="url(#h)"/>
+</g>
+<g id="salt-grains">
+<g fill="#8A4818" opacity=".75" transform="translate(4 6)">
+<path id="s" d="M230 138l13-5 8 10-10 10-12-4zM268 130l14 2 2 13-12 5-8-9zM252 164l12-6 10 9-7 12-13-3zM227 185l11-7 10 8-4 12-14-1zM277 185l13-4 7 11-10 9-11-5zM184 151l11-4 8 9-8 10-11-4zM318 149l12 1 3 12-11 6-8-9zM173 188l11-5 8 10-9 9-10-4zM330 187l11-3 7 10-8 9-11-5zM280 158l9-3 6 8-7 8-9-4z"/>
+</g>
+<use href="#s" fill="#FFF9EC"/>
+</g>
+</svg>

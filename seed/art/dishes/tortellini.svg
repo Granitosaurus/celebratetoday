@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="body" gradientUnits="userSpaceOnUse" cx="170" cy="200" r="340">
+<stop offset="0" stop-color="#FFE08A"/><stop offset="0.55" stop-color="#F7C950"/><stop offset="1" stop-color="#DC9A2C"/>
+</radialGradient>
+<linearGradient id="flap" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F0BC4E"/><stop offset="1" stop-color="#CC8A2A"/>
+</linearGradient>
+<linearGradient id="lend" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#FFE293"/><stop offset="1" stop-color="#EDB443"/>
+</linearGradient>
+<linearGradient id="rend" x1="0" y1="0" x2="0.4" y2="1">
+<stop offset="0" stop-color="#E9AE40"/><stop offset="1" stop-color="#C07D22"/>
+</linearGradient>
+<radialGradient id="hl">
+<stop offset="0" stop-color="#FFF4C4"/><stop offset="0.5" stop-color="#FFF0B4" stop-opacity="0.85"/><stop offset="1" stop-color="#FFF0B4" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="shadow"></g>
+<g id="back-flap">
+<path fill="url(#flap)" d="M130 200 C176 162 214 96 240 48 Q256 22 272 48 C298 96 336 162 382 200 C340 250 172 250 130 200Z"/>
+</g>
+<g id="flap-highlight">
+<path fill="#FBE3A0" d="M244 66 C228 100 204 134 174 164 C206 158 232 128 246 96 Q258 62 244 66Z"/>
+</g>
+<g id="hole">
+<ellipse cx="256" cy="300" rx="56" ry="46" fill="#8A5520"/>
+</g>
+<g id="ring-body">
+<path fill="url(#body)" fill-rule="evenodd" d="M256 152 C392 152 496 214 496 310 C496 400 420 456 330 456 C296 456 272 440 256 428 C240 440 216 456 182 456 C92 456 16 400 16 310 C16 214 120 152 256 152Z M256 256 C224 256 202 276 202 300 C202 326 226 346 256 346 C286 346 310 326 310 300 C310 276 288 256 256 256Z"/>
+</g>
+<g id="ring-shade">
+<path fill="#D79A35" d="M496 310 C496 400 420 456 330 456 L318 426 C408 426 474 382 496 310Z M16 310 C16 400 92 456 182 456 L194 426 C104 426 38 382 16 310Z"/>
+<path fill="#D79A35" d="M202 300 C202 272 226 250 256 250 C286 250 310 272 310 300 C298 280 280 270 256 270 C232 270 214 280 202 300Z"/>
+</g>
+<g id="fold-crease">
+<path fill="none" stroke="#A96C24" stroke-width="16" stroke-linecap="round" d="M110 200 C150 166 202 152 256 152 C310 152 362 166 402 200"/>
+<path fill="none" stroke="#FFE59A" stroke-width="12" stroke-linecap="round" d="M128 213 C166 186 210 175 256 175 C302 175 346 186 384 213"/>
+</g>
+<g id="left-end">
+<path fill="url(#lend)" d="M138 372 C152 342 188 334 222 344 C282 362 332 408 350 454 Q360 482 330 478 C278 456 216 450 166 434 C136 422 128 396 138 372Z"/>
+</g>
+<g id="right-end">
+<path fill="url(#rend)" d="M374 372 C360 342 324 334 290 344 C270 350 252 362 236 376 L292 424 C268 438 214 446 178 456 Q150 482 182 478 C234 458 296 450 346 434 C376 422 384 396 374 372Z"/>
+</g>
+<g id="pinch-crease">
+<path fill="none" stroke="#A96C24" stroke-width="15" stroke-linecap="round" stroke-linejoin="round" d="M208 344 C272 358 334 404 354 458"/>
+</g>
+<g id="highlights">
+<ellipse cx="104" cy="270" rx="68" ry="50" transform="rotate(-42 104 270)" fill="url(#hl)"/>
+<ellipse cx="398" cy="254" rx="60" ry="38" transform="rotate(35 398 254)" fill="url(#hl)"/>
+</g>
+</svg>

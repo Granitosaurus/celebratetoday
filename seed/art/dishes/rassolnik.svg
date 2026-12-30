@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.45"><stop offset="0" stop-color="#FFFCF4"/><stop offset=".55" stop-color="#F6EFDF"/><stop offset="1" stop-color="#CCBFA3"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF0"/><stop offset="1" stop-color="#D3C6AC"/></linearGradient>
+<linearGradient id="broth" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE16A"/><stop offset=".55" stop-color="#F0CC4E"/><stop offset="1" stop-color="#D6BC3A"/></linearGradient>
+<radialGradient id="flesh" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#F7FBCB"/><stop offset="1" stop-color="#DAE48C"/></radialGradient>
+<radialGradient id="cream" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFC"/><stop offset=".6" stop-color="#FFFBEF"/><stop offset="1" stop-color="#D9D2BE"/></radialGradient>
+<linearGradient id="pk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CBE368"/><stop offset=".5" stop-color="#A0BC3C"/><stop offset="1" stop-color="#728E2A"/></linearGradient>
+<g id="slice">
+<ellipse cy="5" rx="47" ry="34" fill="#7E6A18" opacity=".45"/>
+<ellipse rx="46" ry="33" fill="#4F7320"/>
+<ellipse cy="-1" rx="36" ry="24.5" fill="url(#flesh)"/>
+<g fill="#6F7F27"><ellipse cx="0" cy="-13" rx="4" ry="5"/><ellipse cx="17" cy="-8" rx="5" ry="4"/><ellipse cx="18" cy="7" rx="5" ry="4"/><ellipse cx="0" cy="12" rx="4" ry="5"/><ellipse cx="-18" cy="7" rx="5" ry="4"/><ellipse cx="-17" cy="-8" rx="5" ry="4"/></g>
+</g>
+<g id="grain">
+<ellipse cx="1" cy="3" rx="16" ry="11" fill="#806516" opacity=".6"/>
+<ellipse rx="15" ry="10.5" fill="#FBEDBF"/>
+<path d="M-10 1Q0 5 10 0" fill="none" stroke="#A37B2C" stroke-width="4.5" stroke-linecap="round"/>
+</g>
+<g id="carrot">
+<path d="M-20 -6Q-18 -15 -4 -15L16 -11Q23 -8 21 2L18 12Q14 18 2 16L-16 10Q-22 7 -20 -6Z" fill="#B65312"/>
+<path d="M-20 -6Q-18 -15 -4 -15L16 -11Q24 -7 17 -2Q10 4 -2 2L-15 -1Q-21 -2 -20 -6Z" fill="#F59235"/>
+</g>
+<g id="potato">
+<path d="M-23 -7L-3 -19L23 -10L21 11L1 22L-21 12Z" fill="#C9A552" stroke="#C9A552" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-23 -7L-3 -19L23 -10L2 1Z" fill="#FFF5CF" stroke="#FFF5CF" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-22 -4L1 4L1 20L-20 11Z" fill="#EDD791"/>
+</g>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-body">
+<path d="M36 166C40 296 86 398 160 438L164 456Q170 476 256 476Q342 476 348 456L352 438C426 398 472 296 476 166Z" fill="url(#wall)"/>
+<path d="M161 438Q256 468 351 438L348 456Q342 476 256 476Q170 476 164 456Z" fill="#B5A68A"/>
+</g>
+<g id="bowl-rim">
+<ellipse cx="256" cy="170" rx="221" ry="101" fill="#A89777"/>
+<ellipse cx="256" cy="165" rx="220" ry="100" fill="url(#rim)"/>
+<ellipse cx="256" cy="168" rx="198" ry="86" fill="#A9997A"/>
+</g>
+<g id="broth">
+<ellipse cx="256" cy="173" rx="194" ry="80" fill="url(#broth)"/>
+</g>
+<g id="potato-cubes">
+<use xlink:href="#potato" transform="translate(101 196)"/>
+<use xlink:href="#potato" transform="translate(317 115) rotate(12)"/>
+<use xlink:href="#potato" transform="translate(413 194) rotate(-14)"/>
+</g>
+<g id="carrot-pieces">
+<use xlink:href="#carrot" transform="translate(178 119) rotate(-8)"/>
+<use xlink:href="#carrot" transform="translate(267 225) rotate(14)"/>
+<use xlink:href="#carrot" transform="translate(137 217) rotate(30)"/>
+<use xlink:href="#carrot" transform="translate(317 170) rotate(-24)"/>
+</g>
+<g id="barley-grains">
+<use xlink:href="#grain" transform="translate(130 114) rotate(-25)"/>
+<use xlink:href="#grain" transform="translate(236 98) rotate(8)"/>
+<use xlink:href="#grain" transform="translate(373 103) rotate(30)"/>
+<use xlink:href="#grain" transform="translate(84 164) rotate(70)"/>
+<use xlink:href="#grain" transform="translate(194 160) rotate(-35)"/>
+<use xlink:href="#grain" transform="translate(236 186) rotate(20)"/>
+<use xlink:href="#grain" transform="translate(276 183) rotate(-15)"/>
+<use xlink:href="#grain" transform="translate(146 242) rotate(15)"/>
+<use xlink:href="#grain" transform="translate(264 248) rotate(-5)"/>
+<use xlink:href="#grain" transform="translate(378 206) rotate(-45)"/>
+<use xlink:href="#grain" transform="translate(432 160) rotate(65)"/>
+<use xlink:href="#grain" transform="translate(183 182) rotate(50)"/>
+</g>
+<g id="pickle-slices">
+<use xlink:href="#slice" transform="translate(135 158) rotate(-8)"/>
+<use xlink:href="#slice" transform="translate(205 217) rotate(6)"/>
+<use xlink:href="#slice" transform="translate(331 215) rotate(-6)"/>
+<use xlink:href="#slice" transform="translate(377 148) rotate(10)"/>
+</g>
+<g id="sour-cream">
+<ellipse cx="258" cy="151" rx="60" ry="27" fill="#8C711C" opacity=".45"/>
+<path d="M200 143C196 125 217 119 228 116C229 101 247 95 262 98C274 99 270 87 281 82C283 96 299 103 295 113C312 117 320 131 312 145C301 167 214 170 200 143Z" fill="url(#cream)"/>
+<path d="M230 119Q257 132 293 114" fill="none" stroke="#D5CDB6" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="dill-sprig" fill="none" stroke="#35661F" stroke-linecap="round">
+<path d="M231 149Q254 135 284 126" stroke-width="7"/>
+<path d="M245 141L235 123M246 141L250 160M261 134L255 114M261 134L272 153M275 129L278 111M276 129L294 138M283 126L299 119" stroke-width="7"/>
+</g>
+<g id="whole-pickle" transform="translate(366 418) rotate(-20)">
+<path d="M-112 2C-112 -26 -86 -38 -52 -36C-18 -34 4 -30 40 -37C82 -45 114 -28 114 -2C114 26 88 40 50 39C14 38 -10 32 -48 37C-88 42 -112 28 -112 2Z" fill="url(#pk)"/>
+<path d="M-112 0Q-126 -3 -124 6Q-120 12 -110 9Z" fill="#8A7A3A"/>
+<path d="M-85 -20Q-60 -29 -30 -23M28 -25Q58 -32 83 -22" fill="none" stroke="#C5DA74" stroke-width="11" stroke-linecap="round"/>
+</g>
+<g id="pickle-bumps" transform="translate(366 418) rotate(-20)">
+<g fill="#789529"><circle cx="-66" cy="-35" r="9"/><circle cx="-14" cy="-32" r="8"/><circle cx="55" cy="-38" r="9"/><circle cx="-30" cy="35" r="8"/><circle cx="72" cy="35" r="9"/></g>
+<g fill="#55701D"><circle cx="-67" cy="6" r="10"/><circle cx="-30" cy="-4" r="9"/><circle cx="6" cy="14" r="10"/><circle cx="46" cy="-3" r="10"/><circle cx="82" cy="10" r="9"/><circle cx="-49" cy="23" r="7"/></g>
+<g fill="#E3F498"><circle cx="-70" cy="2" r="7"/><circle cx="-33" cy="-8" r="6.5"/><circle cx="3" cy="10" r="7"/><circle cx="43" cy="-7" r="7"/><circle cx="79" cy="6" r="6.5"/><circle cx="-52" cy="20" r="5"/></g>
+</g>
+</svg>

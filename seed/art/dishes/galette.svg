@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="base" cx="0.3" cy="0.25" r="0.85"><stop offset="0" stop-color="#F3CB8A"/><stop offset="0.6" stop-color="#E0A458"/><stop offset="1" stop-color="#C9873E"/></radialGradient>
+ <radialGradient id="juice" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#C04530"/><stop offset="1" stop-color="#8E2C22"/></radialGradient>
+ <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="-90" y1="-150" x2="90" y2="-200"><stop offset="0" stop-color="#CC8A3E"/><stop offset="0.55" stop-color="#EAB466"/><stop offset="1" stop-color="#FADCA0"/></linearGradient>
+ <linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFAC55"/><stop offset="1" stop-color="#FFD183"/></linearGradient>
+ <radialGradient id="berry" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#6D7BC4"/><stop offset="0.5" stop-color="#3F4A8A"/><stop offset="1" stop-color="#2A3163"/></radialGradient>
+ <linearGradient id="light" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="450" y2="450"><stop offset="0" stop-color="#FFF0CC" stop-opacity="0.4"/><stop offset="0.5" stop-color="#FFF0CC" stop-opacity="0"/></linearGradient>
+ <path id="s" d="M-60 9C-46-32 40-33 60 7Q62 13 55 14C25 23-28 23-55 15Q-63 14-60 9Z"/>
+ <path id="f" d="M-93-206C-55-250 45-253 87-216C118-192 112-150 84-116Q76-108 66-118C40-146 5-154-25-142C-60-141-103-166-93-206Z"/>
+ <mask id="m" maskUnits="userSpaceOnUse" x="-100" y="-100" width="200" height="200"><rect x="-100" y="-100" width="200" height="200" fill="#fff"/><use href="#s" fill="#000" transform="rotate(-35) translate(0 94) rotate(40) translate(0 -94) rotate(35)"/></mask>
+ <clipPath id="cs"><use href="#s" transform="rotate(-35) translate(0 94) rotate(-40) translate(0 -94) rotate(35)"/></clipPath>
+ <clipPath id="cf"><path d="M80 50L150 0H256V170Z"/></clipPath>
+ <g id="slice"><use href="#s" fill="#7C241C" opacity="0.6" transform="translate(-6 5)"/><use href="#s" fill="url(#peach)"/></g>
+ <g id="blush"><path d="M-60 9C-46-32 40-33 60 7Q61 10 57 11C34-16-36-17-57 12Q-61 12-60 9Z" fill="#D64B2F"/></g>
+ <g id="fd"><use href="#f" fill="#6E2A14" opacity="0.45" transform="translate(3 9)"/><use href="#f" fill="url(#fold)"/></g>
+ <path id="line" d="M84-214C116-191 110-150 82-117" fill="none" stroke="#B06F2C" stroke-width="13" stroke-linecap="round"/>
+</defs>
+<g id="crust-base"><path fill="url(#base)" d="M256 34C318 32 374 54 414 94C456 136 480 194 478 254C481 320 456 378 414 418C372 458 318 480 254 478C192 481 136 458 96 416C54 374 32 318 35 258C32 194 54 136 96 96C136 54 194 36 256 34Z"/></g>
+<g id="fruit-juice"><circle cx="256" cy="256" r="158" fill="url(#juice)"/></g>
+<g id="peach-slices" transform="translate(256 256)">
+ <use href="#slice" transform="rotate(0) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(40) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(80) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(120) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(160) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(200) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(240) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(280) translate(0 -94) rotate(35)"/>
+ <use href="#slice" transform="rotate(320) translate(0 -94) rotate(35)"/>
+ <g transform="translate(0 -94) rotate(35)"><g clip-path="url(#cs)"><use href="#slice"/></g></g>
+</g>
+<g id="peach-blush" transform="translate(256 256)">
+ <g transform="rotate(0) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(40) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(80) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(120) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(160) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(200) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(240) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(280) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+ <g transform="rotate(320) translate(0 -94) rotate(35)"><use href="#blush" mask="url(#m)"/></g>
+</g>
+<g id="blueberries" fill="url(#berry)" stroke="none">
+ <g fill="#5E1C18" opacity="0.6"><circle cx="232" cy="236" r="22"/><circle cx="274" cy="229" r="22"/><circle cx="213" cy="272" r="22"/><circle cx="253" cy="267" r="22"/><circle cx="292" cy="264" r="22"/><circle cx="244" cy="304" r="22"/></g>
+ <circle cx="235" cy="231" r="21"/><circle cx="277" cy="224" r="21"/><circle cx="216" cy="267" r="21"/><circle cx="256" cy="262" r="21"/><circle cx="295" cy="259" r="21"/><circle cx="247" cy="299" r="21"/>
+ <g fill="#AEB8EA"><circle cx="228" cy="224" r="6"/><circle cx="270" cy="217" r="6"/><circle cx="209" cy="260" r="6"/><circle cx="249" cy="255" r="6"/><circle cx="288" cy="252" r="6"/><circle cx="240" cy="292" r="6"/></g>
+</g>
+<g id="crust-folds">
+ <use href="#fd" transform="translate(256 256) rotate(318)"/>
+ <use href="#fd" transform="translate(256 256) rotate(271)"/>
+ <use href="#fd" transform="translate(256 256) rotate(228) scale(0.99)"/>
+ <use href="#fd" transform="translate(256 256) rotate(182)"/>
+ <use href="#fd" transform="translate(256 256) rotate(137) scale(0.99)"/>
+ <use href="#fd" transform="translate(256 256) rotate(93)"/>
+ <use href="#fd" transform="translate(256 256) rotate(47) scale(0.99)"/>
+ <use href="#fd" transform="translate(256 256) rotate(3)"/>
+ <g clip-path="url(#cf)"><use href="#fd" transform="translate(256 256) rotate(318)"/></g>
+</g>
+<g id="fold-shadows">
+ <use href="#line" transform="translate(256 256) rotate(318)"/>
+ <use href="#line" transform="translate(256 256) rotate(271)"/>
+ <use href="#line" transform="translate(256 256) rotate(228) scale(0.99)"/>
+ <use href="#line" transform="translate(256 256) rotate(182)"/>
+ <use href="#line" transform="translate(256 256) rotate(137) scale(0.99)"/>
+ <use href="#line" transform="translate(256 256) rotate(93)"/>
+ <use href="#line" transform="translate(256 256) rotate(47) scale(0.99)"/>
+ <use href="#line" transform="translate(256 256) rotate(3)"/>
+</g>
+<g id="crust-highlights">
+ <g fill="none" stroke="#FBE0AA" stroke-width="13" stroke-linecap="round">
+ <path id="h" d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(318)"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(271)"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(228)" opacity="0.6"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(182)" opacity="0.6"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(137)" opacity="0.6"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(93)" opacity="0.7"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(47)"/>
+ <path d="M22-218C45-216 66-207 80-193" transform="translate(256 256) rotate(3)"/>
+ </g>
+ <circle cx="256" cy="256" r="196" fill="none" stroke="url(#light)" stroke-width="50"/>
+</g>
+</svg>

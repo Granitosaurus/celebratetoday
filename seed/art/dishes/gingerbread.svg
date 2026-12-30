@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFCB7C"/><stop offset="1" stop-color="#F2A64A"/>
+</linearGradient>
+<radialGradient id="h" cx=".5" cy=".5" r=".5">
+<stop offset="0" stop-color="#FFE6B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFE6B8" stop-opacity="0"/>
+</radialGradient>
+<!-- outline: head circle r86 at 256,108; arms 86 thick; legs 100 thick -->
+<path id="o" d="M220 188
+A88 88 0 1 1 292 188 C300 195 312 196 326 196 L414 196 C471 196 471 282 414 282 L354 282
+C345 282 340 288 340 298 L340 328 L395 413 A52 52 0 0 1 301 459 L272 394
+C265 377 247 377 240 394 L211 459 A52 52 0 0 1 117 413 L172 328 L172 298
+C172 288 167 282 158 282 L98 282 C41 282 41 196 98 196 L186 196 C200 196 212 195 220 188 Z"/>
+</defs>
+<g id="biscuit-edge"><use href="#o" fill="#9A5120" stroke="#9A5120" stroke-width="18" stroke-linejoin="round"/></g>
+<g id="biscuit-body"><use href="#o" fill="url(#b)"/></g>
+<g id="biscuit-highlight">
+<ellipse cx="226" cy="68" rx="55" ry="40" fill="url(#h)"/>
+<ellipse cx="135" cy="220" rx="75" ry="24" fill="url(#h)"/>
+<ellipse cx="226" cy="240" rx="50" ry="60" fill="url(#h)"/>
+</g>
+<g id="icing-wrists" fill="none" stroke="#FFF8EC" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+<path d="M108 201 Q90 212 108 225 Q126 239 108 252 Q90 265 108 277"/>
+<path d="M404 201 Q422 212 404 225 Q386 239 404 252 Q422 265 404 277"/>
+</g>
+<g id="icing-ankles" fill="none" stroke="#FFF8EC" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+<path d="M129 414 Q149 409 151 428 Q154 447 174 442 Q194 437 196 456 Q198 464 206 462" />
+<path d="M383 414 Q363 409 361 428 Q358 447 338 442 Q318 437 316 456 Q314 464 306 462"/>
+</g>
+<g id="buttons" fill="#D0342C" stroke="#FFF8EC" stroke-width="8">
+<circle cx="256" cy="221" r="24"/><circle cx="256" cy="279" r="24"/><circle cx="256" cy="337" r="24"/>
+</g>
+<g id="cheeks" fill="#E8735A">
+<ellipse cx="199" cy="128" rx="17" ry="12"/><ellipse cx="313" cy="128" rx="17" ry="12"/>
+</g>
+<g id="eyes" fill="#FFF8EC">
+<circle cx="222" cy="94" r="17"/><circle cx="290" cy="94" r="17"/>
+</g>
+<g id="smile"><path d="M217 132 Q256 176 295 132" fill="none" stroke="#FFF8EC" stroke-width="17" stroke-linecap="round"/></g>
+</svg>

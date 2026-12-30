@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="bowlG" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#F29A6A"/><stop offset="0.55" stop-color="#DA744C"/><stop offset="1" stop-color="#A24A2C"/>
+  </linearGradient>
+  <linearGradient id="rimG" x1="0" y1="0" x2="1" y2="0.5">
+    <stop offset="0" stop-color="#F6A577"/><stop offset="0.6" stop-color="#E07C4F"/><stop offset="1" stop-color="#B85C38"/>
+  </linearGradient>
+  <linearGradient id="brothG" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#C9782F"/><stop offset="1" stop-color="#E08E36"/>
+  </linearGradient>
+  <linearGradient id="breadG" x1="0" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#FFDF9C"/><stop offset="0.6" stop-color="#EDBD6C"/><stop offset="1" stop-color="#D9A04E"/>
+  </linearGradient>
+  <linearGradient id="kaleG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#3E7A48"/><stop offset="1" stop-color="#1F462B"/>
+  </linearGradient>
+  <radialGradient id="beanG" cx="0.35" cy="0.3" r="0.8">
+    <stop offset="0" stop-color="#FFFBEA"/><stop offset="0.65" stop-color="#F6EACB"/><stop offset="1" stop-color="#D5BD88"/>
+  </radialGradient>
+  <g id="leaf">
+    <path fill="url(#kaleG)" d="M-58 4Q-68-14-46-18Q-48-38-24-32Q-14-48 4-35Q22-47 32-30Q56-34 52-12Q72-4 56 10Q64 30 38 27Q30 45 10 33Q-6 46-20 31Q-44 40-44 20Q-66 20-58 4Z"/>
+    <path fill="none" stroke="#6FA365" stroke-width="7" stroke-linecap="round" d="M-36 6Q-4-6 34-4M-6-2L8-18M6-1L18 15"/>
+  </g>
+  <g id="bean">
+    <ellipse rx="25" ry="14" fill="url(#beanG)"/>
+  </g>
+  <g id="carrot">
+    <path fill="#F5912A" d="M-21-8Q-19-19-5-18L16-13Q25-9 21 3L16 14Q11 20 0 18L-17 12Q-24 7-22-1Z"/>
+    <path fill="#FFB452" d="M-19-9Q-17-17-5-16L17-11Q21-8 18-3Q0-2-19-9Z"/>
+  </g>
+</defs>
+<g id="shadow">
+  <path fill="#7A351F" d="M139 364H373L366 388Q362 397 346 398Q256 408 166 398Q150 397 146 388Z"/>
+</g>
+<g id="bowl-back-rim">
+  <ellipse cx="256" cy="248" rx="235" ry="98" fill="url(#rimG)"/>
+  <ellipse cx="256" cy="248" rx="207" ry="83" fill="#8A3F26"/>
+</g>
+<g id="broth">
+  <ellipse cx="256" cy="251" rx="200" ry="79" fill="url(#brothG)"/>
+</g>
+<g id="kale">
+  <use href="#leaf" transform="translate(120 242) rotate(-18)"/>
+  <use href="#leaf" transform="translate(252 198) rotate(6) scale(.95)"/>
+  <use href="#leaf" transform="translate(390 252) rotate(22)"/>
+  <use href="#leaf" transform="translate(172 296) rotate(12) scale(.92)"/>
+  <use href="#leaf" transform="translate(332 296) rotate(-10)"/>
+  <use href="#leaf" transform="translate(258 310) rotate(176) scale(.72)"/>
+</g>
+<g id="bread-chunks">
+  <g stroke-linejoin="round">
+    <path fill="#9C5824" stroke="#9C5824" stroke-width="10" d="M112 154L152 127L178 134L215 145L220 168L209 207L178 214L160 209L123 216L114 188Z"/>
+    <path fill="url(#breadG)" d="M118 156L153 133L175 142L209 149L188 169L162 165L127 175Z"/>
+    <path fill="#DDA455" d="M127 175L162 165L188 169L181 206L160 200L130 207Z"/>
+    <path fill="#9C5824" stroke="#9C5824" stroke-width="10" d="M298 143L331 137L362 121L405 154L394 175L392 205L355 219L335 208L310 207L305 176Z"/>
+    <path fill="url(#breadG)" d="M305 147L334 143L361 128L397 155L370 171L346 164L319 172Z"/>
+    <path fill="#DDA455" d="M319 172L346 164L370 171L374 204L353 211L322 200Z"/>
+    <path fill="#9C5824" stroke="#9C5824" stroke-width="10" d="M199 233L236 224L259 211L311 237L302 259L304 287L268 297L246 290L214 293L210 260Z"/>
+    <path fill="url(#breadG)" d="M206 236L238 230L259 219L303 239L278 254L250 247L220 256Z"/>
+    <path fill="#DDA455" d="M220 256L250 247L278 254L282 285L262 289L222 284Z"/>
+  </g>
+  <g fill="#C98C40">
+    <ellipse cx="151" cy="151" rx="10" ry="5"/><ellipse cx="156" cy="187" rx="8" ry="6"/>
+    <ellipse cx="362" cy="148" rx="10" ry="5"/><ellipse cx="344" cy="188" rx="8" ry="6"/>
+    <ellipse cx="260" cy="236" rx="10" ry="5"/><ellipse cx="248" cy="270" rx="8" ry="6"/>
+  </g>
+  <path fill="#C9782F" d="M110 208Q140 198 163 209Q187 197 216 209Q190 228 160 219Q132 228 110 208ZM301 208Q326 196 349 209Q372 198 400 208Q378 229 352 221Q322 224 301 208ZM204 289Q232 278 252 290Q280 279 312 288Q286 310 254 300Q224 308 204 289Z"/>
+</g>
+<g id="carrots">
+  <use href="#carrot" transform="translate(95 274) rotate(-12)"/>
+  <use href="#carrot" transform="translate(276 186) rotate(18)"/>
+  <use href="#carrot" transform="translate(360 248) rotate(-24) scale(1.1)"/>
+  <use href="#carrot" transform="translate(204 305) rotate(30)"/>
+</g>
+<g id="beans">
+  <use href="#bean" transform="translate(130 241) rotate(-28)"/>
+  <use href="#bean" transform="translate(232 188) rotate(12)"/>
+  <use href="#bean" transform="translate(411 242) rotate(55)"/>
+  <use href="#bean" transform="translate(167 277) rotate(22)"/>
+  <use href="#bean" transform="translate(337 291) rotate(-18)"/>
+  <use href="#bean" transform="translate(263 312) rotate(6)"/>
+</g>
+<g id="bowl-body">
+  <path fill="url(#bowlG)" d="M21 248C21 302 126 346 256 346S491 302 491 248C488 310 440 362 373 384Q320 394 256 394T139 384C72 362 24 310 21 248Z"/>
+</g>
+<g id="bowl-front-rim">
+  <path fill="url(#rimG)" d="M21 248C21 302 126 346 256 346S491 302 491 248C491 232 482 217 466 204C468 250 376 328 256 328S44 250 46 204C30 217 21 232 21 248Z"/>
+</g>
+<g id="bowl-highlight">
+  <path fill="none" stroke="#FFC29A" stroke-width="14" stroke-linecap="round" opacity=".75" d="M59 310Q89 349 141 368"/>
+  <path fill="none" stroke="#FFD0AC" stroke-width="8" stroke-linecap="round" opacity=".8" d="M45 271Q83 314 170 332"/>
+</g>
+</svg>

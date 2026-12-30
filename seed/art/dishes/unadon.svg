@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="out" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#5A3A34"/><stop offset=".45" stop-color="#2B1A18"/><stop offset="1" stop-color="#1C100F"/></linearGradient>
+<linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC4532"/><stop offset="1" stop-color="#A9221A"/></linearGradient>
+<linearGradient id="rice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset="1" stop-color="#EBDDBE"/></linearGradient>
+<linearGradient id="eel" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#F7A848"/><stop offset="1" stop-color="#D87623"/></linearGradient>
+<clipPath id="in"><ellipse cx="256" cy="199" rx="213" ry="101"/></clipPath>
+</defs>
+<g id="bowl-foot">
+<path d="M162 380 L163 420 C185 440 327 440 349 420 L350 380 Z" fill="url(#out)"/>
+<path d="M171 421 C210 435 302 435 341 421" fill="none" stroke="#A87A70" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="bowl-body">
+<path d="M21 197 C23 302 88 381 160 395 C210 407 302 407 352 395 C424 381 489 302 491 197 Z" fill="url(#out)"/>
+<path d="M54 278 C74 326 113 359 158 375" fill="none" stroke="#A87A70" stroke-width="18" stroke-linecap="round"/>
+</g>
+<g id="bowl-inside"><ellipse cx="256" cy="197" rx="235" ry="117" fill="url(#red)"/></g>
+<g id="rice"><g clip-path="url(#in)"><ellipse cx="256" cy="213" rx="213" ry="102" fill="url(#rice)"/></g></g>
+<g id="rice-grains" fill="#C9B487">
+<g transform="translate(73 195) rotate(-35)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(86 230) rotate(20)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(160 125) rotate(10)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(314 115) rotate(-20)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(438 207) rotate(50)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(418 243) rotate(-25)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(191 289) rotate(-10)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(288 287) rotate(25)"><ellipse rx="11" ry="6"/></g>
+<g transform="translate(350 275) rotate(-30)"><ellipse rx="11" ry="6"/></g>
+</g>
+<g id="eel-back" transform="rotate(-6 256 200)">
+<rect x="114" y="127" width="304" height="86" rx="28" fill="#7A3812"/>
+<rect x="114" y="121" width="304" height="84" rx="28" fill="url(#eel)"/>
+</g>
+<g id="eel-front" transform="rotate(-6 256 200)">
+<rect x="101" y="207" width="304" height="86" rx="28" fill="#8C7350" opacity=".3"/>
+<rect x="96" y="198" width="304" height="86" rx="28" fill="#7A3812"/>
+<rect x="96" y="191" width="304" height="84" rx="28" fill="url(#eel)"/>
+</g>
+<g id="eel-char" transform="rotate(-6 256 200)" fill="none" stroke="#6A2E0F" stroke-width="9" stroke-linecap="round">
+<path d="M119 186 V149 Q119 126 142 126 H390 Q413 126 413 149 V180"/>
+<rect x="101" y="196" width="294" height="74" rx="24"/>
+</g>
+<g id="eel-lines" transform="rotate(-6 256 200)" fill="none" stroke="#9A4A17" stroke-linecap="round">
+<path d="M142 166 C205 160 320 170 390 163 M124 236 C190 230 305 240 372 233" stroke-width="13"/>
+<path stroke-width="11" d="M202 139 l-12 15 M282 139 l-12 15 M362 139 l-12 15 M242 179 l-12 15 M322 179 l-12 15 M184 209 l-12 15 M264 209 l-12 15 M344 209 l-12 15 M224 249 l-12 15 M304 249 l-12 15"/>
+</g>
+<g id="eel-highlights" transform="rotate(-6 256 200)" fill="none" stroke="#FFE3A8" stroke-linecap="round" stroke-width="14">
+<path d="M139 151 Q141 141 160 141"/>
+<path d="M121 221 Q123 211 142 211"/>
+</g>
+<g id="bowl-rim-front">
+<path d="M21 197 C21 262 126 314 256 314 C386 314 491 262 491 197 L469 199 C469 255 374 300 256 300 C138 300 43 255 43 199 Z" fill="url(#red)"/>
+<path d="M28 219 C53 273 145 312 256 312 C367 312 459 273 484 219" fill="none" stroke="#F0705A" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>

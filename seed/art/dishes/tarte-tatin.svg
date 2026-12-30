@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFCF9"/><stop offset="1" stop-color="#E6E1D6"/></linearGradient>
+<linearGradient id="pa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEAB4"/><stop offset="1" stop-color="#F7CB7C"/></linearGradient>
+<radialGradient id="ap" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#FFD673"/><stop offset=".6" stop-color="#FAA83C"/><stop offset="1" stop-color="#E88626"/></radialGradient>
+<path id="o" d="M-24,-181 Q0,-191 24,-181 C50,-175 54,-153 47,-132 L30,-91 Q25,-78 12,-80 Q0,-83 -12,-80 Q-25,-78 -30,-91 L-47,-132 C-54,-153 -50,-175 -24,-181 Z"/>
+<g id="ring"><use xlink:href="#o"/><use xlink:href="#o" transform="rotate(40)"/><use xlink:href="#o" transform="rotate(80)"/><use xlink:href="#o" transform="rotate(120)"/><use xlink:href="#o" transform="rotate(160)"/><use xlink:href="#o" transform="rotate(200)"/><use xlink:href="#o" transform="rotate(240)"/><use xlink:href="#o" transform="rotate(280)"/><use xlink:href="#o" transform="rotate(320)"/></g>
+<path id="c" d="M-30,-62 C0,-78 40,-64 36,-38 C32,-14 12,-6 -2,-7 C-22,-8 -44,-46 -30,-62 Z"/>
+<g id="core"><use xlink:href="#c"/><use xlink:href="#c" transform="rotate(120)"/><use xlink:href="#c" transform="rotate(240)"/></g>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="287" rx="236" ry="148" fill="#CFC8BC"/></g>
+<g id="plate"><ellipse cx="256" cy="275" rx="236" ry="148" fill="url(#pl)"/><ellipse cx="256" cy="278" rx="208" ry="128" fill="#DCD6CA"/><ellipse cx="256" cy="282" rx="204" ry="123" fill="#F4F1EA"/></g>
+<g id="pastry-base"><path d="M67,230 V277 C67,338 152,388 256,388 C360,388 445,338 445,277 V230 Z" fill="url(#pa)"/></g>
+<g id="pastry-edge"><path d="M67,270 C67,332 152,383 256,383 C360,383 445,332 445,270 V277 C445,338 360,388 256,388 C152,388 67,338 67,277 Z" fill="#B97A38"/></g>
+<g id="caramel-layer"><path d="M67,201 C67,140 152,90 256,90 C360,90 445,140 445,201 V252 C445,313 360,363 256,363 C152,363 67,313 67,252 Z" fill="#964610"/></g>
+<g id="apples-outer-ring">
+<g fill="#C4651B"><use xlink:href="#ring" transform="translate(256,243) scale(1,.587)"/><use xlink:href="#ring" transform="translate(256,232) scale(1,.587)"/></g>
+<g fill="#E08224"><use xlink:href="#ring" transform="translate(256,221) scale(1,.587)"/><use xlink:href="#ring" transform="translate(256,211) scale(1,.587)"/></g>
+<use xlink:href="#ring" fill="url(#ap)" transform="translate(256,199) scale(1,.587)"/>
+</g>
+<g id="apples-centre">
+<use xlink:href="#core" fill="#C4651B" transform="translate(256,213) scale(1.1,.646)"/>
+<use xlink:href="#core" fill="url(#ap)" transform="translate(256,197) scale(1.1,.646)"/>
+</g>
+<g id="caramel-drips" fill="#964610">
+<path d="M122,329 Q146,344 172,351 Q164,355 161,362 L161,367 C161,378 145,377 145,366 L144,353 Q139,339 122,329 Z"/>
+<path d="M303,360 Q330,357 354,348 Q345,357 343,365 C343,377 327,378 327,367 Q326,360 303,360 Z"/>
+</g>
+<g id="gloss-highlights" fill="#FFF0C2">
+<ellipse cx="171" cy="140" rx="25" ry="11" transform="rotate(-25 171 140)"/>
+<ellipse cx="270" cy="112" rx="23" ry="9" transform="rotate(6 270 112)"/>
+<ellipse cx="119" cy="204" rx="11" ry="20" transform="rotate(20 119 204)"/>
+<ellipse cx="247" cy="170" rx="18" ry="8" transform="rotate(-15 247 170)"/>
+<ellipse cx="290" cy="270" rx="22" ry="10" transform="rotate(-8 290 270)"/>
+</g>
+</svg>

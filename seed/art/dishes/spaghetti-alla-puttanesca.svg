@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="outer" x1="0" y1="0" x2="1" y2="0.6">
+<stop offset="0" stop-color="#F8F4EC"/><stop offset="0.55" stop-color="#E6DECF"/><stop offset="1" stop-color="#C4B8A3"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FBF8F2"/><stop offset="0.6" stop-color="#EEE7DA"/><stop offset="1" stop-color="#CFC5B5"/>
+</linearGradient>
+<linearGradient id="well" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#CFC5B5"/><stop offset="0.6" stop-color="#E3DBCC"/><stop offset="1" stop-color="#F6F2EA"/>
+</linearGradient>
+<radialGradient id="nest" cx="0.38" cy="0.3" r="0.75">
+<stop offset="0" stop-color="#FFD766"/><stop offset="1" stop-color="#EFAE38"/>
+</radialGradient>
+<radialGradient id="sauce" cx="0.38" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#F4503A"/><stop offset="1" stop-color="#DC3522"/>
+</radialGradient>
+<radialGradient id="olive" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#62466A"/><stop offset="0.5" stop-color="#35233A"/><stop offset="1" stop-color="#22152A"/>
+</radialGradient>
+<radialGradient id="caper" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#E0EE8C"/><stop offset="1" stop-color="#98AD44"/>
+</radialGradient>
+</defs>
+
+<g id="bowl-shadow">
+<path d="M150 420 L164 456 C190 476 322 476 348 456 L362 420 Z" fill="#A89A82"/>
+</g>
+
+<g id="bowl-outer">
+<path d="M21 280 C28 385 130 456 256 456 C382 456 484 385 491 280 Z" fill="url(#outer)"/>
+<ellipse cx="256" cy="286" rx="235" ry="117" fill="#BFB29C"/>
+<ellipse cx="256" cy="280" rx="235" ry="117" fill="url(#rim)"/>
+</g>
+
+<g id="bowl-inner">
+<ellipse cx="256" cy="282" rx="206" ry="99" fill="url(#well)"/>
+</g>
+
+<g id="pasta-base">
+<path d="M80 292 C78 250 104 214 134 188 C158 134 204 104 258 104 C316 104 358 138 380 186 C412 214 434 252 432 292 C430 346 350 372 256 372 C162 372 82 346 80 292 Z" fill="url(#nest)"/>
+</g>
+
+<g id="pasta-strands" fill="none" stroke-linecap="round">
+<g stroke="#D48E22" stroke-width="18">
+<path d="M94 302 C92 232 160 176 250 180"/>
+<path d="M112 250 C130 160 230 100 330 134"/>
+<path d="M166 160 C230 108 350 130 396 224"/>
+<path d="M270 156 C360 158 428 232 414 306"/>
+<path d="M98 286 C112 348 210 372 300 354"/>
+<path d="M188 346 C280 376 390 350 418 280"/>
+<path d="M126 274 C128 314 170 338 216 340"/>
+<path d="M386 258 C384 312 330 342 270 340"/>
+<path d="M134 248 C138 196 190 152 250 144"/>
+<path d="M206 130 C254 108 312 122 342 160"/>
+</g>
+<g stroke="#FFE48A" stroke-width="13">
+<path d="M94 300 C92 230 160 174 250 178"/>
+<path d="M112 248 C130 158 230 98 330 132"/>
+<path d="M166 158 C230 106 350 128 396 222"/>
+<path d="M270 154 C360 156 428 230 414 304"/>
+<path d="M98 284 C112 346 210 370 300 352"/>
+<path d="M188 344 C280 374 390 348 418 278"/>
+<path d="M126 272 C128 312 170 336 216 338"/>
+<path d="M386 256 C384 310 330 340 270 338"/>
+<path d="M134 246 C138 194 190 150 250 142"/>
+<path d="M206 128 C254 106 312 120 342 158"/>
+</g>
+</g>
+
+<g id="sauce" transform="translate(26 25) scale(0.9)">
+<path d="M158 238 C150 208 188 204 204 184 C220 156 254 170 278 162 C310 152 322 186 346 196 C378 208 362 236 366 254 C374 288 336 286 322 304 C304 332 276 308 248 318 C214 332 208 302 186 294 C152 286 170 260 158 238 Z" fill="url(#sauce)"/>
+</g>
+
+<g id="tomato-chunks" fill="#FF8A62">
+<path d="M180 232 Q182 214 204 216 L220 228 Q218 248 198 250 Q180 248 180 232 Z"/>
+<path d="M300 204 Q316 192 334 206 L336 224 Q320 240 302 230 Z"/>
+<path d="M236 284 Q246 266 272 272 L280 290 Q266 308 242 302 Z"/>
+</g>
+
+<g id="olives">
+<!-- whole -->
+<ellipse cx="248" cy="184" rx="31" ry="25" fill="url(#olive)" transform="rotate(-18 248 184)"/>
+<ellipse cx="172" cy="270" rx="31" ry="25" fill="url(#olive)" transform="rotate(25 172 270)"/>
+<ellipse cx="348" cy="274" rx="31" ry="25" fill="url(#olive)" transform="rotate(-30 348 274)"/>
+<!-- pitted rings -->
+<path fill="url(#olive)" fill-rule="evenodd" d="M225 242 a33 27 0 1 0 66 0 a33 27 0 1 0 -66 0 Z M244 240 a14 11 0 1 0 28 0 a14 11 0 1 0 -28 0 Z"/>
+<path fill="url(#olive)" fill-rule="evenodd" d="M308 164 a32 26 0 1 0 64 0 a32 26 0 1 0 -64 0 Z M325 162 a15 12 0 1 0 30 0 a15 12 0 1 0 -30 0 Z"/>
+<g fill="#FFD56A">
+<ellipse cx="258" cy="240" rx="14" ry="11"/>
+<ellipse cx="340" cy="162" rx="15" ry="12"/>
+</g>
+</g>
+
+<g id="capers" fill="url(#caper)">
+<circle cx="198" cy="190" r="16"/>
+<circle cx="291" cy="203" r="16"/>
+<circle cx="213" cy="269" r="16"/>
+<circle cx="312" cy="255" r="16"/>
+<circle cx="292" cy="313" r="16"/>
+<circle cx="137" cy="223" r="16"/>
+<circle cx="377" cy="226" r="16"/>
+</g>
+
+<g id="parsley" fill="#3CC43F">
+<path d="M255 126 q10 -16 20 -6 q16 -2 10 13 q-4 14 -18 8 q-18 2 -12 -15 Z"/>
+<path d="M149 318 q10 -16 20 -6 q16 -2 10 13 q-4 14 -18 8 q-18 2 -12 -15 Z"/>
+<path d="M322 225 q10 -15 19 -5 q14 -1 8 13 q-5 12 -17 7 q-15 1 -10 -15 Z"/>
+<path d="M369 322 q10 -16 20 -6 q16 -2 10 13 q-4 14 -18 8 q-18 2 -12 -15 Z"/>
+<path d="M208 297 q9 -14 18 -5 q13 -1 8 11 q-4 12 -16 7 q-14 1 -10 -13 Z"/>
+</g>
+
+<g id="highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+<path d="M46 270 C62 224 106 196 140 186" stroke-width="12" opacity="0.9"/>
+<path d="M52 330 C72 378 118 408 160 424" stroke-width="14" opacity="0.6"/>
+<g stroke-width="7" opacity="0.7">
+<path d="M229 180 q4 -10 16 -12"/>
+<path d="M154 260 q6 -9 17 -8"/>
+<path d="M331 272 q3 -10 14 -14"/>
+<path d="M235 239 q3 -12 17 -15"/>
+<path d="M318 160 q3 -11 15 -14"/>
+</g>
+</g>
+</svg>

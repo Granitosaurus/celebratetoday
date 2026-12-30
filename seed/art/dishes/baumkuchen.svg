@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="492" y2="0"><stop offset="0" stop-color="#E6CC9E"/><stop offset=".3" stop-color="#F6E4C2"/><stop offset="1" stop-color="#CDA877"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A4F20"/><stop offset="1" stop-color="#B97A3C"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B8"/><stop offset="1" stop-color="#FADB88"/></linearGradient>
+<linearGradient id="cutR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBD57E"/><stop offset="1" stop-color="#E9B65C"/></linearGradient>
+<linearGradient id="cutL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EDC06A"/><stop offset="1" stop-color="#D89F4A"/></linearGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="hole-interior">
+<path fill="url(#hole)" d="M177 215 A79 37.5 0 0 1 335 215 L310.9 244 V272 C295 263 278 259.5 256 259.5 C246 259.5 237 260.5 229 263 V252 C197 244 177 231 177 215 Z"/>
+</g>
+<g id="side-glaze" fill="url(#side)">
+<path d="M20 215 C20 260 86 308 175.3 320.3 V402 C160 413 128 409 108 390 C90 396 57 383 46 355 C28 342 20 320 20 297 Z"/>
+<path d="M492 215 C492 245 464 275 419.9 295.6 V377.6 C438 385 465 372 473 349 C487 335 492 317 492 297 Z"/>
+</g>
+<g id="glaze-shadow" transform="translate(0 -5)" fill="none" stroke="#D3B17E" stroke-width="13" stroke-linecap="round">
+<path d="M169 399 C154 405 129 401 108 383 C90 389 60 377 49 350 C34 339 26 322 25 300"/>
+<path d="M425 372 C442 375 461 366 468 345 C480 333 486 320 487 302"/>
+</g>
+<g id="top-face">
+<path transform="translate(256 215) scale(1 .4746)" fill="url(#top)" d="M-80.7 221.8 A236 236 0 1 1 163.9 169.8 L54.9 56.8 A79 79 0 1 0 -27 74.2 Z"/>
+</g>
+<g id="top-rings" transform="translate(256 215) scale(1 .4746)" fill="none" stroke="#B8702D" stroke-width="10.5">
+<path d="M-34.7 95.4 A101.5 101.5 0 1 1 70.5 73"/>
+<path d="M-42.8 117.5 A125 125 0 1 1 86.8 89.9"/>
+<path d="M-50.9 139.7 A148.7 148.7 0 1 1 103.3 107"/>
+<path d="M-58.9 161.9 A172.3 172.3 0 1 1 119.7 123.9"/>
+<path d="M-67 184.1 A195.9 195.9 0 1 1 136.1 140.9"/>
+</g>
+<g id="cut-faces">
+<path fill="url(#cutR)" d="M310.9 242 L419.9 295.6 V377.6 L310.9 324 Z"/>
+<path fill="url(#cutL)" d="M229 250.2 L175.3 320.3 V402.3 L229 332.2 Z"/>
+</g>
+<g id="cut-layer-lines" stroke="#B8702D" fill="none">
+<path stroke-width="8.5" d="M326.5 249.6v82M342.8 257.7v82M359.3 265.8v82M375.7 273.8v82M392.1 281.9v82"/>
+<path stroke-width="5" d="M221.3 260.3v82M213.2 270.8v82M205.1 281.3v82M197.1 291.8v82M189 302.4v82"/>
+</g>
+<g id="glaze-rim">
+<path transform="translate(256 215) scale(1 .4746)" fill="none" stroke="#FFF6E6" stroke-width="20" d="M-77.3 212.4 A226 226 0 1 1 157 162.6"/>
+<path fill="#FFF3DF" d="M406.7 289 L419.9 295.6 V377.6 L406.7 371 Z M181.8 311.8 L175.3 320.3 V402.3 L181.8 393.8 Z"/>
+<path fill="none" stroke="#D5B383" stroke-width="7" d="M20 215 C20 260 86 308 175.3 320.3 M419.9 295.6 C464 275 492 245 492 215"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFFDF7" stroke-linecap="round">
+<path stroke-width="14" d="M57 290 C68 314 90 332 122 345"/>
+<path stroke-width="7" d="M52 180 C78 148 130 125 190 117"/>
+</g>
+</svg>

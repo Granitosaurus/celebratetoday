@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bo" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#7FD0D3"/><stop offset=".5" stop-color="#4AAAB1"/><stop offset="1" stop-color="#31868E"/></linearGradient>
+<linearGradient id="sy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E79A3E"/><stop offset="1" stop-color="#C9782B"/></linearGradient>
+<linearGradient id="tf" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FFFCF2"/><stop offset=".65" stop-color="#FFF8E7"/><stop offset="1" stop-color="#F5EACD"/></linearGradient>
+<!-- each tofu edge is hidden where a slab covers it -->
+<mask id="ma" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<rect width="512" height="512" fill="#fff"/>
+<g fill="#000">
+<path d="M128 172 C132 134 190 104 248 106 C288 108 300 128 282 148 C260 174 222 166 194 186 C164 204 126 196 128 172 Z"/>
+<path d="M300 148 C318 126 372 130 408 152 C438 172 432 192 402 190 C374 188 360 204 328 196 C296 188 284 166 300 148 Z"/>
+<path d="M70 222 C72 196 112 186 150 198 C184 208 214 188 236 204 C254 222 228 248 186 248 C130 256 72 246 70 222 Z"/>
+<path d="M270 226 C284 200 322 214 354 206 C398 194 442 208 434 228 C424 252 388 248 352 260 C306 272 258 252 270 226 Z"/>
+<path d="M160 252 C170 224 208 230 236 216 C272 200 306 222 296 242 C286 262 262 256 240 268 C204 284 152 274 160 252 Z"/>
+</g>
+</mask>
+</defs>
+<g id="bowl-foot"><path d="M162 370 L162 399 C162 432 350 432 350 399 L350 370 Z" fill="#2F7F86"/></g>
+<g id="bowl-outside"><path d="M20 204 C24 320 120 396 256 396 C392 396 488 320 492 204 Z" fill="url(#bo)"/></g>
+<g id="bowl-shadow"><path d="M486 236 C462 334 372 396 256 396 C214 396 174 389 142 375 C190 381 238 379 290 368 C390 348 458 302 486 236 Z" fill="#2F7F86"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="204" rx="236" ry="96" fill="#BDE6E4"/></g>
+<g id="syrup"><ellipse cx="256" cy="207" rx="212" ry="80" fill="url(#sy)"/></g>
+<g id="tofu-back" fill="url(#tf)" stroke="#D5BC88" stroke-width="5">
+<path d="M128 172 C132 134 190 104 248 106 C288 108 300 128 282 148 C260 174 222 166 194 186 C164 204 126 196 128 172 Z"/>
+<path d="M300 148 C318 126 372 130 408 152 C438 172 432 192 402 190 C374 188 360 204 328 196 C296 188 284 166 300 148 Z"/>
+</g>
+<g id="tofu-middle" fill="url(#tf)" stroke="#D5BC88" stroke-width="5">
+<path d="M70 222 C72 196 112 186 150 198 C184 208 214 188 236 204 C254 222 228 248 186 248 C130 256 72 246 70 222 Z"/>
+<path d="M270 226 C284 200 322 214 354 206 C398 194 442 208 434 228 C424 252 388 248 352 260 C306 272 258 252 270 226 Z"/>
+</g>
+<g id="tofu-front" fill="url(#tf)" stroke="#D5BC88" stroke-width="5">
+<path d="M160 252 C170 224 208 230 236 216 C272 200 306 222 296 242 C286 262 262 256 240 268 C204 284 152 274 160 252 Z"/>
+</g>
+<g id="tofu-shadow" fill="#E2CD9F" mask="url(#ma)">
+<path transform="translate(0 14)" d="M128 172 C132 134 190 104 248 106 C288 108 300 128 282 148 C260 174 222 166 194 186 C164 204 126 196 128 172 Z"/>
+<path transform="translate(0 14)" d="M300 148 C318 126 372 130 408 152 C438 172 432 192 402 190 C374 188 360 204 328 196 C296 188 284 166 300 148 Z"/>
+<path transform="translate(0 14)" d="M70 222 C72 196 112 186 150 198 C184 208 214 188 236 204 C254 222 228 248 186 248 C130 256 72 246 70 222 Z"/>
+<path transform="translate(0 14)" d="M270 226 C284 200 322 214 354 206 C398 194 442 208 434 228 C424 252 388 248 352 260 C306 272 258 252 270 226 Z"/>
+<path transform="translate(0 14)" d="M160 252 C170 224 208 230 236 216 C272 200 306 222 296 242 C286 262 262 256 240 268 C204 284 152 274 160 252 Z"/>
+</g>
+<g id="syrup-highlight" fill="none" stroke="#F6BC5E" stroke-width="12" stroke-linecap="round"><path d="M76 252 C92 263 112 270 136 275"/><path d="M346 278 C370 274 390 268 408 260"/></g>
+<g id="tofu-highlight" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round"><path d="M160 156 C176 134 204 123 236 122"/><path d="M298 224 C320 230 334 222 362 219"/></g>
+</svg>

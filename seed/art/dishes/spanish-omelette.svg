@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF9F4"/><stop offset="1" stop-color="#E2DED5"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDA6A"/><stop offset="1" stop-color="#F4BA3C"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDAE3C"/><stop offset=".5" stop-color="#DC9A2E"/><stop offset="1" stop-color="#BC7820"/></linearGradient>
+<linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFDC55"/><stop offset="1" stop-color="#FAC634"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE680"/><stop offset="1" stop-color="#FFD648"/></linearGradient>
+</defs>
+<!-- omelette: centre 256, top cy 215, rx 190, ry 86, wall 95; plate rx 238 -->
+<g id="plate-shadow"><ellipse cx="256" cy="325" rx="242" ry="138" fill="#C9C5BC"/></g>
+<g id="plate"><ellipse cx="256" cy="312" rx="242" ry="137" fill="url(#pl)"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="312" rx="214" ry="117" fill="#D3CEC3"/><ellipse cx="256" cy="316" rx="208" ry="111" fill="#EAE7DF"/></g>
+<g id="omelette-shadow"><ellipse cx="262" cy="320" rx="200" ry="91" fill="#CFCABF"/></g>
+<!-- wedge from 50deg to 112deg -->
+<g id="side-wall" fill="url(#side)">
+<path d="M66 215 C50 238 50 286 67 312 A190 86 0 0 0 185 390 L185 295 Z"/>
+<path d="M378 281 L446 215 C462 238 462 286 445 312 A190 86 0 0 1 378 376 Z"/></g>
+<g id="cut-face-left"><path d="M256 215 L185 295 C173 320 173 366 185 390 L256 310 Z" fill="url(#cl)"/></g>
+<g id="cut-face-right"><path d="M256 215 L378 281 C392 306 392 352 378 376 L256 310 Z" fill="url(#cr)"/></g>
+<g id="potato-slices" fill="#FFF6CC" stroke="#DC9A1C" stroke-width="3">
+<ellipse cx="234" cy="265" rx="29" ry="11.5" transform="rotate(-44 234 265)"/>
+<ellipse cx="213" cy="311" rx="29" ry="11.5" transform="rotate(-52 213 311)"/>
+<ellipse cx="211" cy="353" rx="28" ry="11.5" transform="rotate(-38 211 353)"/>
+<ellipse cx="292" cy="261" rx="31" ry="12" transform="rotate(26 292 261)"/>
+<ellipse cx="348" cy="292" rx="30" ry="12" transform="rotate(34 348 292)"/>
+<ellipse cx="292" cy="304" rx="31" ry="12" transform="rotate(32 292 304)"/>
+<ellipse cx="347" cy="334" rx="30" ry="12" transform="rotate(24 347 334)"/>
+</g>
+<g id="omelette-top"><path d="M256 215 L378 281 A190 86 0 0 0 446 215 A190 86 0 0 0 66 215 A190 86 0 0 0 185 295 Z" fill="url(#top)"/></g>
+<g id="browned-patches" fill="#C47C28">
+<path d="M122 195 C133 178 166 174 176 186 C184 198 164 203 152 212 C136 220 114 210 122 195Z"/>
+<path d="M214 150 C230 139 262 143 270 153 C274 165 252 164 240 170 C224 174 204 162 214 150Z"/>
+<path d="M330 165 C346 158 376 168 381 181 C382 193 362 187 350 190 C334 192 316 173 330 165Z"/>
+<path d="M164 252 C176 239 205 243 219 255 C228 270 207 273 193 270 C176 273 154 264 164 252Z"/>
+<path transform="translate(2 -3)" d="M360 213 C374 204 409 207 415 219 C416 232 397 226 385 230 C370 234 350 223 360 213Z"/>
+<path d="M248 186 C258 180 274 184 273 193 C268 203 244 199 248 186Z"/>
+</g>
+<g id="top-highlight"><path d="M88 206 C97 168 154 143 221 137 C236 137 232 146 218 149 C163 157 117 177 101 209 C95 220 87 217 88 206Z" fill="#FFE590"/></g>
+</svg>

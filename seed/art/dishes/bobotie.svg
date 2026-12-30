@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stop-color="#F7EEDC"/><stop offset="0.5" stop-color="#EADDC3"/><stop offset="1" stop-color="#C4B190"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9EC"/><stop offset="0.6" stop-color="#EFE3CC"/><stop offset="1" stop-color="#CDBB9C"/></linearGradient>
+ <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7A282"/><stop offset="1" stop-color="#E6D8BD"/></linearGradient>
+ <linearGradient id="egg" gradientUnits="userSpaceOnUse" x1="110" y1="110" x2="400" y2="300"><stop offset="0" stop-color="#FFDC5E"/><stop offset="0.55" stop-color="#F8C63F"/><stop offset="1" stop-color="#EDAE2C"/></linearGradient>
+ <radialGradient id="brown"><stop offset="0" stop-color="#B8651A"/><stop offset="0.65" stop-color="#C97B25"/><stop offset="1" stop-color="#DC9A30"/></radialGradient>
+ <linearGradient id="leaf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94BA48"/><stop offset="1" stop-color="#6E9436"/></linearGradient>
+ <clipPath id="in"><ellipse cx="256" cy="206" rx="180" ry="94"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="dish-handles" fill="none" stroke-linecap="round">
+ <path d="M70 178 C36 174 33 188 33 208 C33 232 40 244 76 244" stroke="#BCA888" stroke-width="26"/>
+ <path d="M442 178 C476 174 479 188 479 208 C479 232 472 244 436 244" stroke="#9E896B" stroke-width="26"/>
+</g>
+<g id="dish-body">
+ <path d="M54 206 C55 245 62 290 80 327 C104 384 170 418 256 418 C342 418 408 384 432 327 C450 290 457 245 458 206 Z" fill="url(#body)"/>
+</g>
+<g id="dish-rim">
+ <ellipse cx="256" cy="206" rx="202" ry="112" fill="url(#rim)"/>
+</g>
+<g id="dish-interior">
+ <ellipse cx="256" cy="206" rx="180" ry="94" fill="url(#inner)"/>
+</g>
+<g id="mince-layer" clip-path="url(#in)">
+ <!-- back cut face -->
+ <path d="M270 196 L444 181 L444 269 Q360 282 270 286 Z" fill="#CF7C36"/>
+ <!-- left cut face -->
+ <path d="M270 196 L228 310 L228 398 L270 286 Z" fill="#A65A27"/>
+ <g fill="#E29A4C"><circle cx="291" cy="232" r="9"/><circle cx="326" cy="262" r="11"/><circle cx="371" cy="221" r="9"/><circle cx="414" cy="249" r="10"/><circle cx="257" cy="262" r="7"/></g>
+</g>
+<g id="raisins" clip-path="url(#in)" fill="#2E1418">
+ <ellipse cx="303" cy="254" rx="14" ry="11" transform="rotate(-20 303 254)"/>
+ <ellipse cx="342" cy="232" rx="14" ry="10" transform="rotate(18 342 232)"/>
+ <ellipse cx="372" cy="253" rx="13" ry="11" transform="rotate(-8 372 253)"/>
+ <ellipse cx="406" cy="225" rx="13" ry="10" transform="rotate(25 406 225)"/>
+</g>
+<g id="egg-cut-edge" clip-path="url(#in)">
+ <path d="M270 196 L444 181 L444 204 Q405 204 370 210 Q320 214 270 219 Z" fill="#FFE489"/>
+ <path d="M270 196 L228 310 L228 333 L270 219 Z" fill="#F6CD58"/>
+</g>
+<g id="egg-topping">
+ <path d="M232 299.2 Q247 250 270 196 Q350 187 430 182 A180 94 0 1 0 232 299.2 Z" fill="url(#egg)"/>
+ <path d="M430 182 A180 94 0 1 0 232 299.2" fill="none" stroke="#C97B25" stroke-width="9"/>
+</g>
+<g id="browned-patches" fill="url(#brown)">
+ <path d="M300 130 C314 121 334 128 342 138 C351 150 334 158 320 154 C308 162 290 153 295 144 C292 138 294 133 300 130Z"/>
+ <path d="M367 158 C379 151 391 156 399 160 C413 164 406 177 394 175 C385 182 368 177 371 170 C362 168 361 162 367 158Z"/>
+ <path d="M169 145 C178 134 196 138 200 146 C211 152 199 164 188 160 C176 166 160 156 169 145Z"/>
+ <path d="M247 203 C262 194 275 203 289 205 C299 213 285 224 273 220 C264 230 240 224 244 216 C237 212 240 207 247 203Z"/>
+ <path d="M98 225 C107 217 121 224 130 229 C142 237 130 249 119 244 C108 249 91 236 98 225Z"/>
+ <path d="M157 273 C168 265 179 271 190 272 C203 279 191 290 179 287 C169 292 151 283 157 273Z"/>
+</g>
+<g id="bay-leaves">
+ <g transform="translate(139 188) rotate(-28)">
+  <path d="M-54 0 C-30 -28 22 -26 54 0 C22 26 -30 28 -54 0Z" fill="url(#leaf)"/>
+  <path d="M-60 1 Q-8 -5 40 0 Q-8 7 -60 7Z" fill="#E8F2A8"/>
+ </g>
+ <g transform="translate(253 151) rotate(12)">
+  <path d="M-54 0 C-30 -28 22 -26 54 0 C22 26 -30 28 -54 0Z" fill="url(#leaf)"/>
+  <path d="M-60 -3 Q-8 -7 40 0 Q-8 6 -60 3Z" fill="#E8F2A8"/>
+ </g>
+ <g transform="translate(191 236) rotate(24)">
+  <path d="M-54 0 C-30 -28 22 -26 54 0 C22 26 -30 28 -54 0Z" fill="url(#leaf)"/>
+  <path d="M-60 -3 Q-8 -7 40 0 Q-8 6 -60 3Z" fill="#E8F2A8"/>
+ </g>
+</g>
+<g id="highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+ <path d="M78 171 C105 132 165 107 232 103" stroke-width="8" opacity="0.85"/>
+ <path d="M92 295 C106 340 135 370 175 386" stroke-width="13" opacity="0.5"/>
+ <path d="M112 182 C130 147 170 130 205 123" stroke="#FFF0A8" stroke-width="10" opacity="0.8"/>
+</g>
+</svg>

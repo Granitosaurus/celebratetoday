@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9D5F2"/><stop offset="1" stop-color="#86BBE2"/></linearGradient>
+<radialGradient id="dg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FAE9BA"/><stop offset=".55" stop-color="#F3D894"/><stop offset="1" stop-color="#DCAE5E"/></radialGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6DA"/><stop offset="1" stop-color="#F8E6B6"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFFDF3"/><stop offset="1" stop-color="#FFFDF3" stop-opacity="0"/></radialGradient>
+<path id="body" d="M-115 0A21 21 0 0 1-108-35A21 21 0 0 1-92-67A21 21 0 0 1-67-92A21 21 0 0 1-35-108A21 21 0 0 1 0-115A21 21 0 0 1 35-108A21 21 0 0 1 67-92A21 21 0 0 1 92-67A21 21 0 0 1 108-35A21 21 0 0 1 115 0Q116 13 98 13Q0 19-98 13Q-116 13-115 0Z"/>
+<path id="belly" d="M-92 0C-92-55-53-91 0-91S92-55 92 0Q93 11 75 11Q0 17-75 11Q-93 11-92 0Z"/>
+<path id="crimp" fill="none" stroke="#CF9F50" stroke-width="11" stroke-linecap="round" d="M-95-31L-107-35M-81-59L-90-66M-59-81L-66-90M-31-95L-35-107M0-100V-113M31-95L35-107M59-81L66-90M81-59L90-66M95-31L107-35"/>
+</defs>
+<g id="plate"><ellipse cx="256" cy="265" rx="236" ry="161" fill="#5B8DB8"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="255" rx="236" ry="158" fill="#6697C0"/><ellipse cx="256" cy="255" rx="215" ry="141" fill="url(#pl)"/></g>
+<g id="pierogi-back-left" transform="translate(180 262) rotate(-35)">
+<use href="#body" transform="translate(5 11)" fill="#355F88" opacity=".45"/>
+<use href="#body" fill="url(#rg)"/><use href="#belly" fill="url(#dg)"/></g>
+<g id="crimps-back-left" transform="translate(180 262) rotate(-35)"><use href="#crimp"/></g>
+<g id="pierogi-back-right" transform="translate(332 262) rotate(35)">
+<use href="#body" transform="translate(-3 12)" fill="#355F88" opacity=".45"/>
+<use href="#body" fill="url(#rg)"/><use href="#belly" fill="url(#dg)"/></g>
+<g id="crimps-back-right" transform="translate(332 262) rotate(35)"><use href="#crimp"/></g>
+<g id="pierogi-front" transform="translate(256 384)">
+<use href="#body" transform="translate(3 12)" fill="#355F88" opacity=".55"/>
+<use href="#body" transform="translate(0 4)" fill="#C9984C"/>
+<use href="#body" fill="url(#rg)"/><use href="#belly" fill="url(#dg)"/></g>
+<g id="crimps-front" transform="translate(256 384)"><use href="#crimp"/></g>
+<g id="highlights">
+<ellipse cx="140" cy="206" rx="36" ry="20" fill="url(#hl)" transform="rotate(-38 140 206)"/>
+<ellipse cx="338" cy="196" rx="36" ry="20" fill="url(#hl)" transform="rotate(10 338 196)"/>
+<ellipse cx="219" cy="335" rx="40" ry="22" fill="url(#hl)" transform="rotate(-22 219 335)"/>
+</g>
+<g id="fried-onions">
+<g fill="#D58A2A" stroke="#9A561C" stroke-width="5" stroke-linejoin="round">
+<path d="M157 236C165 220 183 217 195 225L188 233C180 229 173 232 169 242L160 244Z"/>
+<path d="M199 201C207 196 215 197 222 203L218 215L208 212L198 214Z"/>
+<path d="M183 265C192 270 202 268 209 258L215 267C209 281 192 285 181 276Z"/>
+<path d="M298 219L312 211L324 217L319 229L308 226L300 232Z"/>
+<path d="M343 232C357 229 370 237 374 252L364 255C360 246 353 242 344 245Z"/>
+<path d="M309 265C316 256 325 255 333 259L330 268L337 275L320 281Z"/>
+<path d="M231 317C241 303 258 301 270 310L262 319C255 314 245 316 240 325Z"/>
+<path d="M283 337L297 334L308 345L298 353L292 346L282 349Z"/>
+<path d="M229 355C236 347 247 346 254 351L249 359L254 366L238 369Z"/>
+</g>
+</g>
+</svg>

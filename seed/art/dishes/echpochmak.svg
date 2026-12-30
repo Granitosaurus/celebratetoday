@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0.15" y1="0.1" x2="0.8" y2="1"><stop offset="0" stop-color="#FFDC94"/><stop offset="0.55" stop-color="#F8C062"/><stop offset="1" stop-color="#EAA443"/></linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="#C47A32"/><stop offset="1" stop-color="#9A5824"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFE9B6"/><stop offset="1" stop-color="#FFE9B6" stop-opacity="0"/></radialGradient>
+<radialGradient id="br"><stop offset="0" stop-color="#C27226" stop-opacity="0.6"/><stop offset="1" stop-color="#C27226" stop-opacity="0"/></radialGradient>
+<path id="outline" d="M218 76C236 46 276 46 294 76C381 160 448 266 481 376C494 414 476 432 444 437C320 464 192 464 68 437C36 432 18 414 31 376C64 266 131 160 218 76Z"/>
+<clipPath id="clip"><use href="#outline"/></clipPath>
+</defs>
+<g id="shadow"><use href="#outline" fill="#9A5824"/></g>
+<g id="crust-underside"><use href="#outline" fill="url(#under)" transform="translate(256 253) scale(.995 .99) translate(-256 -256)"/></g>
+<g id="crust-base"><path fill="url(#base)" d="M220 75C237 48 275 48 292 75C375 157 438 258 471 362C484 400 468 415 438 419C318 440 194 440 74 419C44 415 28 400 41 362C74 258 137 157 220 75Z"/></g>
+<g id="crust-browning" clip-path="url(#clip)">
+<ellipse cx="256" cy="422" rx="150" ry="24" fill="url(#br)"/>
+<ellipse cx="420" cy="300" rx="36" ry="100" fill="url(#br)" transform="rotate(-27 420 300)"/>
+</g>
+<g id="crust-highlights">
+<ellipse cx="174" cy="232" rx="52" ry="94" fill="url(#hl)" transform="rotate(33 174 232)"/>
+<ellipse cx="256" cy="392" rx="80" ry="30" fill="url(#hl)" opacity=".6"/>
+</g>
+<g id="hole">
+<circle cx="256" cy="300" r="70" fill="#B36A28"/>
+<circle cx="254" cy="297" r="64" fill="#FBD284"/>
+<circle cx="256" cy="301" r="52" fill="#6B3A1C"/>
+</g>
+<g id="filling-meat">
+<path fill="#B8603F" d="M258 303Q277 285 299 297Q312 313 300 332Q283 353 261 344Q245 324 258 303Z"/>
+<path fill="#DC8D68" d="M267 307Q280 296 295 304Q283 309 270 319Z"/>
+<path fill="#A4593C" d="M256 254Q284 253 300 277L275 288Q259 278 256 254Z"/>
+</g>
+<g id="filling-potato">
+<path fill="#FFF1B6" d="M210 276L245 263L264 291L229 304Z"/>
+<path fill="#DDBB66" d="M210 276L229 304L231 339L212 309Z"/>
+<path fill="#F5E3A1" d="M229 304L264 291L265 325L231 339Z"/>
+</g>
+<g id="seams">
+<defs><path id="seam" d="M240 70Q256 52 272 70Q283 84 273 99Q288 113 277 129Q292 144 280 161Q297 176 283 193Q300 210 287 238Q256 226 225 238Q212 210 229 193Q215 176 232 161Q220 144 235 129Q224 113 239 99Q229 84 240 70Z" fill="#D48A38" stroke="#AD672A" stroke-width="6" stroke-linejoin="round"/></defs>
+<use href="#seam"/>
+<use href="#seam" transform="rotate(121.5 256 300)"/>
+<use href="#seam" transform="rotate(-121.5 256 300)"/>
+</g>
+<g id="seam-pleats">
+<defs><g id="pleats" fill="none" stroke-linecap="round">
+<path stroke="#FFD98E" stroke-width="12" d="M247 86Q258 86 265 77M244 115Q258 116 269 103M240 146Q257 147 273 133M237 178Q256 180 276 164M234 211Q257 214 279 197"/>
+<path stroke="#965220" stroke-width="12" d="M243 101Q259 102 271 90M239 131Q258 133 275 118M236 163Q257 166 278 148M232 196Q257 199 281 180"/>
+</g></defs>
+<use href="#pleats"/>
+<use href="#pleats" transform="rotate(121.5 256 300)"/>
+<use href="#pleats" transform="rotate(-121.5 256 300)"/>
+</g>
+<g id="glaze-shine" fill="none" stroke="#FFF2CE" stroke-width="15" stroke-linecap="round">
+<path d="M97 318Q127 243 180 180" opacity=".85"/>
+<path d="M314 141Q329 157 343 175" opacity=".7"/>
+</g>
+</svg>

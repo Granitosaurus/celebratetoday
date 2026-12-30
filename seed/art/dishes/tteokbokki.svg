@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="gb" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#6A6064"/><stop offset="0.5" stop-color="#453E41"/><stop offset="1" stop-color="#2C272A"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3A8AC"/><stop offset="1" stop-color="#6A6064"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D42E12"/><stop offset="1" stop-color="#A81C0A"/></linearGradient>
+<linearGradient id="gc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB27A"/><stop offset="0.55" stop-color="#FF8C50"/><stop offset="1" stop-color="#F0693A"/></linearGradient>
+<linearGradient id="gf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6C678"/><stop offset="1" stop-color="#D99A4E"/></linearGradient>
+<linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBF2"/><stop offset="1" stop-color="#EBD9C4"/></linearGradient>
+<radialGradient id="gy" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFD65A"/><stop offset="1" stop-color="#F5A31C"/></radialGradient>
+<path id="cake" d="M-55-21H62V21H-55C-72 21-79 12-79 0S-72-21-55-21Z"/>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-outer">
+<path d="M26 238C28 320 70 400 130 448C160 480 352 480 382 448C442 400 484 320 486 238Z" fill="url(#gb)"/>
+<path d="M58 320C74 368 100 404 134 432" fill="none" stroke="#8A7F83" stroke-width="16" stroke-linecap="round"/>
+</g>
+<g id="bowl-rim">
+<ellipse cx="256" cy="238" rx="234" ry="117" fill="url(#gr)"/>
+<ellipse cx="256" cy="240" rx="214" ry="102" fill="#2C2629"/>
+</g>
+<g id="sauce">
+<ellipse cx="256" cy="246" rx="207" ry="94" fill="url(#gs)"/>
+</g>
+<g id="fish-cakes">
+<path d="M84 240L142 118Q151 104 163 116L246 200Q254 214 236 218L104 256Q80 260 84 240Z" fill="#7E1205" opacity="0.6" transform="translate(5 9)"/>
+<path d="M84 240L142 118Q151 104 163 116L246 200Q254 214 236 218L104 256Q80 260 84 240Z" fill="url(#gf)"/>
+<path d="M284 172L405 133Q423 130 424 147L432 248Q430 266 414 256L286 195Q270 180 284 172Z" fill="#7E1205" opacity="0.6" transform="translate(-4 9)"/>
+<path d="M284 172L405 133Q423 130 424 147L432 248Q430 266 414 256L286 195Q270 180 284 172Z" fill="url(#gf)"/>
+</g>
+<g id="rice-cakes-back">
+<g fill="#7E1205" opacity="0.75">
+<use href="#cake" transform="translate(264 191) rotate(-14)"/>
+<use href="#cake" transform="translate(162 244) rotate(20) scale(-1 1)"/>
+<use href="#cake" transform="translate(338 236) rotate(24)"/>
+</g>
+<g fill="url(#gc)">
+<use href="#cake" transform="translate(260 180) rotate(-14)"/>
+<use href="#cake" transform="translate(158 233) rotate(20) scale(-1 1)"/>
+<use href="#cake" transform="translate(334 224) rotate(24)"/>
+</g>
+</g>
+<g id="rice-cakes-front">
+<g fill="#7E1205" opacity="0.8"><use href="#cake" transform="translate(255 260) rotate(42) scale(-1 1)"/></g>
+<g fill="url(#gc)"><use href="#cake" transform="translate(252 248) rotate(42) scale(-1 1)"/></g>
+<g fill="#7E1205" opacity="0.8">
+<use href="#cake" transform="translate(174 298) rotate(-18) scale(-1 1)"/>
+<use href="#cake" transform="translate(283 318) rotate(8) scale(-1 1)"/>
+</g>
+<g fill="url(#gc)">
+<use href="#cake" transform="translate(171 286) rotate(-18) scale(-1 1)"/>
+<use href="#cake" transform="translate(280 306) rotate(8) scale(-1 1)"/>
+</g>
+</g>
+<g id="rice-cake-ends" fill="url(#gw)">
+<ellipse transform="translate(260 180) rotate(-14)" cx="62" rx="15" ry="21"/>
+<ellipse transform="translate(158 233) rotate(20)" cx="-62" rx="15" ry="21"/>
+<ellipse transform="translate(334 224) rotate(24)" cx="62" rx="15" ry="21"/>
+<ellipse transform="translate(252 248) rotate(42)" cx="-62" rx="15" ry="21"/>
+<ellipse transform="translate(171 286) rotate(-18)" cx="-62" rx="15" ry="21"/>
+<ellipse transform="translate(280 306) rotate(8)" cx="-62" rx="15" ry="21"/>
+</g>
+<g id="egg-white">
+<ellipse cx="382" cy="292" rx="61" ry="48" transform="rotate(-18 382 292)" fill="#7E1205" opacity="0.8"/>
+<ellipse cx="378" cy="280" rx="61" ry="48" transform="rotate(-18 378 280)" fill="url(#gw)"/>
+</g>
+<g id="egg-yolk">
+<ellipse cx="376" cy="279" rx="31" ry="27" transform="rotate(-18 376 279)" fill="url(#gy)"/>
+</g>
+<g id="green-onion" fill="none" stroke="#5FA83C" stroke-width="13">
+<ellipse cx="196" cy="186" rx="15" ry="11" transform="rotate(-20 196 186)"/>
+<ellipse cx="313" cy="168" rx="15" ry="11" transform="rotate(18 313 168)"/>
+<ellipse cx="213" cy="246" rx="15" ry="11" transform="rotate(25 213 246)" stroke="#8DCB52"/>
+<ellipse cx="303" cy="262" rx="15" ry="11" transform="rotate(-15 303 262)" stroke="#8DCB52"/>
+<ellipse cx="122" cy="276" rx="15" ry="11" transform="rotate(15 122 276)"/>
+<ellipse cx="226" cy="321" rx="15" ry="11" transform="rotate(-25 226 321)" stroke="#8DCB52"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFD9B8" stroke-width="10" stroke-linecap="round">
+<path transform="translate(260 180) rotate(-14)" d="M-52-9H4"/>
+<path transform="translate(158 233) rotate(20)" d="M-20-9H42"/>
+<path transform="translate(334 224) rotate(24)" d="M-22-9H30"/>
+<path transform="translate(252 248) rotate(42)" d="M-24-9H32"/>
+<path transform="translate(171 286) rotate(-18)" d="M-24-9H40"/>
+<path transform="translate(280 306) rotate(8)" d="M-22-9H42"/>
+<path d="M58 210C78 174 120 148 168 136" stroke="#C9BFC3" opacity="0.0"/>
+</g>
+</svg>

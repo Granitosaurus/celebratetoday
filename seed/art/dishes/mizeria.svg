@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#A9D2F2"/><stop offset="0.5" stop-color="#7DB2DE"/><stop offset="1" stop-color="#5B8DB8"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F8FC"/><stop offset="1" stop-color="#C4DAEB"/></linearGradient>
+ <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#96BBD9"/><stop offset="1" stop-color="#DCE8F0"/></linearGradient>
+ <radialGradient id="cream" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFBEF"/><stop offset="1" stop-color="#EFE8D2"/></radialGradient>
+ <radialGradient id="flesh" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#F0FACF"/><stop offset="1" stop-color="#D3EDA2"/></radialGradient>
+ <g id="slice">
+  <ellipse cy="7" rx="64" ry="43" fill="#3F8A3A"/>
+  <ellipse rx="64" ry="43" fill="#55A84B"/>
+  <ellipse rx="51" ry="31" fill="url(#flesh)"/>
+ </g>
+ <g id="seeds" fill="#FCFEE8" stroke="#9BC265" stroke-width="3">
+  <ellipse cx="0" cy="-13" rx="7" ry="6"/><ellipse cx="19" cy="-6" rx="7" ry="6"/><ellipse cx="19" cy="8" rx="7" ry="6"/>
+  <ellipse cx="0" cy="14" rx="7" ry="6"/><ellipse cx="-19" cy="8" rx="7" ry="6"/><ellipse cx="-19" cy="-6" rx="7" ry="6"/>
+ </g>
+</defs>
+<g id="bowl-foot"><path d="M161 368 L351 368 L346 392 Q340 402 256 402 Q172 402 166 392 Z" fill="#5B8DB8"/></g>
+<g id="bowl-body"><path d="M20 226 C20 312 100 386 256 386 C412 386 492 312 492 226 Z" fill="url(#body)"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="226" rx="236" ry="114" fill="url(#rim)"/></g>
+<g id="bowl-inside"><ellipse cx="256" cy="227" rx="216" ry="99" fill="url(#in)"/></g>
+<g id="sour-cream"><path d="M48 236 C48 176 140 142 256 142 C376 142 464 176 464 236 C464 290 376 323 256 323 C140 323 48 290 48 236 Z" fill="url(#cream)"/></g>
+<g id="slices-back">
+ <use href="#slice" x="156" y="184"/>
+ <use href="#slice" x="361" y="186"/>
+ <use href="#slice" x="262" y="160"/>
+</g>
+<g id="slices-front">
+ <use href="#slice" x="114" y="241"/>
+ <use href="#slice" x="398" y="240"/>
+ <use href="#slice" x="180" y="279"/>
+ <use href="#slice" x="325" y="279"/>
+ <use href="#slice" x="304" y="223"/>
+</g>
+<g id="slice-seeds">
+ <use href="#seeds" x="156" y="184"/>
+ <use href="#seeds" x="361" y="186"/>
+ <use href="#seeds" x="262" y="159"/>
+ <use href="#seeds" x="114" y="241"/>
+ <use href="#seeds" x="398" y="240"/>
+ <use href="#seeds" x="180" y="279"/>
+ <use href="#seeds" x="325" y="279"/>
+ <use href="#seeds" x="304" y="223"/>
+</g>
+<g id="cream-drizzle" fill="#FFFBEF">
+ <path d="M68 256 C90 252 98 270 123 268 C150 264 154 282 136 292 C110 300 76 282 68 256 Z"/>
+ <path d="M226 270 C244 262 250 280 262 288 C280 298 262 316 240 312 C218 310 214 278 226 270 Z"/>
+ <path d="M392 264 C410 272 430 254 456 250 C452 278 420 296 392 290 C374 284 378 262 392 264 Z"/>
+ <path d="M312 158 C328 148 340 170 362 160 C378 154 384 170 366 176 C340 188 306 174 312 158 Z"/>
+</g>
+<g id="dill-flecks" fill="#2F6B2B">
+ <ellipse cx="111" cy="207" rx="10" ry="6" transform="rotate(-25 111 207)"/>
+ <ellipse cx="200" cy="154" rx="9" ry="6" transform="rotate(30 200 154)"/>
+ <ellipse cx="316" cy="182" rx="10" ry="6" transform="rotate(-35 316 182)"/>
+ <ellipse cx="413" cy="203" rx="10" ry="6" transform="rotate(20 413 203)"/>
+ <ellipse cx="117" cy="279" rx="10" ry="6" transform="rotate(35 117 279)"/>
+ <ellipse cx="250" cy="298" rx="10" ry="6" transform="rotate(-20 250 298)"/>
+ <ellipse cx="264" cy="311" rx="7" ry="5" transform="rotate(40 264 311)"/>
+ <ellipse cx="398" cy="282" rx="10" ry="6" transform="rotate(-30 398 282)"/>
+ <ellipse cx="360" cy="254" rx="9" ry="6" transform="rotate(50 360 254)"/>
+ <ellipse cx="171" cy="239" rx="9" ry="6" transform="rotate(-45 171 239)"/>
+</g>
+<g id="dill-sprig" fill="none" stroke="#2F6B2B" stroke-linecap="round">
+ <path d="M266 258 Q238 244 222 222 Q206 202 178 194" stroke-width="11"/>
+ <path d="M248 244 Q218 248 192 236 M248 244 Q258 218 252 192 M229 230 Q204 228 176 215 M229 230 Q234 204 222 180 M210 208 Q190 214 170 210 M210 208 Q208 190 194 174 M220 240 L206 254 M253 216 L270 200 M202 225 L188 216 M230 202 L243 188 M192 198 L178 179" stroke-width="9"/>
+</g>
+</svg>

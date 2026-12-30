@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="490" y2="0">
+    <stop offset="0" stop-color="#E29C45"/><stop offset="1" stop-color="#BC7830"/>
+  </linearGradient>
+  <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="70" y1="90" x2="420" y2="380">
+    <stop offset="0" stop-color="#FFD887"/><stop offset="0.55" stop-color="#FAC060"/><stop offset="1" stop-color="#EDA945"/>
+  </linearGradient>
+  <radialGradient id="fill" gradientUnits="userSpaceOnUse" cx="180" cy="180" r="260">
+    <stop offset="0" stop-color="#DE3450"/><stop offset="0.6" stop-color="#C4223F"/><stop offset="1" stop-color="#9E1B32"/>
+  </radialGradient>
+  <clipPath id="cTart"><path d="M236,233 L334,333.6 A180,120 0 1 1 412.1,257.9 Z"/></clipPath>
+  <clipPath id="cWedge"><path d="M236,233 L412.1,257.9 A180,120 0 0 1 334,333.6 Z"/></clipPath>
+</defs>
+
+<g id="ground-shadow"></g>
+
+
+<g id="tart-side" fill="url(#side)" transform="translate(1 2) scale(0.949)">
+  <path d="M20,233 A216,144 0 0 0 353.6,353.8 L353.6,399.8 A216,144 0 0 1 20,279 Z"/>
+  <path d="M452,233 A216,144 0 0 1 447.3,262.9 L447.3,308.9 A216,144 0 0 0 452,279 Z"/>
+</g>
+
+<g id="tart-base" transform="translate(1 2) scale(0.949)">
+  <path fill="#F2B855" d="M236,233 L353.6,353.8 A216,144 0 1 1 447.3,262.9 Z"/>
+</g>
+
+<g id="filling" transform="translate(1 2) scale(0.949)">
+  <path fill="url(#fill)" d="M236,233 L334,333.6 A180,120 0 1 1 412.1,257.9 Z"/>
+  <g clip-path="url(#cTart)"><path fill="none" stroke="#8C172C" stroke-width="18" d="M56,233 A180,120 0 0 1 416,233"/></g>
+</g>
+
+<g id="filling-gloss" fill="#FF97A0" transform="translate(1 2) scale(0.949)">
+  <ellipse cx="229" cy="145" rx="15" ry="9" transform="rotate(-15 229 145)"/>
+  <ellipse cx="167" cy="187" rx="17" ry="10" transform="rotate(-20 167 187)"/>
+  <ellipse cx="106" cy="229" rx="15" ry="9" transform="rotate(-20 106 229)"/>
+  <ellipse cx="290" cy="188" rx="16" ry="9" transform="rotate(-15 290 188)"/>
+  <ellipse cx="168" cy="270" rx="16" ry="9" transform="rotate(-20 168 270)"/>
+  <ellipse cx="350" cy="229" rx="14" ry="9" transform="rotate(-15 350 229)"/>
+  <ellipse cx="229" cy="310" rx="14" ry="8" transform="rotate(-15 229 310)"/>
+</g>
+
+<g id="lattice-back" transform="translate(1 2) scale(0.949)">
+  <g clip-path="url(#cTart)">
+    <g transform="translate(236 233) scale(1 0.6667) rotate(45)" fill="none">
+      <path stroke="#7A1226" stroke-width="27" d="M-122,-200V200 M-36,-200V200 M50,-200V200 M136,-200V200"/>
+      <path stroke="#F2AE4C" stroke-width="27" d="M-129,-200V200 M-43,-200V200 M43,-200V200 M129,-200V200"/>
+    </g>
+  </g>
+</g>
+
+<g id="lattice-front" transform="translate(1 2) scale(0.949)">
+  <g clip-path="url(#cTart)">
+    <g transform="translate(236 233) scale(1 0.6667) rotate(45)" fill="none">
+      <path stroke="#A85A1E" stroke-opacity="0.5" stroke-width="27" d="M-200,-122H200 M-200,-36H200 M-200,50H200 M-200,136H200"/>
+      <path stroke="#FFD073" stroke-width="27" d="M-200,-129H200 M-200,-43H200 M-200,43H200 M-200,129H200"/>
+    </g>
+  </g>
+</g>
+
+<g id="crust-rim" transform="translate(1 2) scale(0.949)">
+  <path fill="url(#rim)" d="M353.6,353.8 A216,144 0 1 1 447.3,262.9 L412.1,257.9 A180,120 0 1 0 334,333.6 Z"/>
+</g>
+
+<g id="rim-highlight" transform="translate(1 2) scale(0.949)">
+  <path fill="none" stroke="#FFE9AE" stroke-width="15" stroke-linecap="round" d="M52,281 A198,132 0 0 1 320,111"/>
+</g>
+
+<g id="cut-gap" transform="translate(1 2) scale(0.949)">
+  <path fill="#FCE8B4" d="M236,233 L447.3,262.9 L447.3,308.9 L236,279 Z"/>
+  <path fill="#B51E39" d="M236,233 L412.1,257.9 L412.1,282.9 L236,258 Z"/>
+</g>
+
+<g id="wedge-side" transform="translate(1 2) scale(0.949) translate(70 46)">
+  <path fill="url(#side)" d="M447.3,262.9 A216,144 0 0 1 353.6,353.8 L353.6,399.8 A216,144 0 0 0 447.3,308.9 Z"/>
+  <path fill="#FCE8B4" d="M236,233 L353.6,353.8 L353.6,399.8 L236,279 Z"/>
+</g>
+
+<g id="wedge-filling" transform="translate(1 2) scale(0.949) translate(70 46)">
+  <path fill="url(#fill)" d="M236,233 L412.1,257.9 A180,120 0 0 1 334,333.6 Z"/>
+  <path fill="#B51E39" d="M236,233 L334,333.6 L334,358.6 L236,258 Z"/>
+</g>
+
+<g id="wedge-lattice" transform="translate(1 2) scale(0.949) translate(70 46)">
+  <g clip-path="url(#cWedge)">
+    <g transform="translate(236 233) scale(1 0.6667) rotate(45)" fill="none">
+      <path stroke="#F2AE4C" stroke-width="27" d="M-129,-200V200 M-43,-200V200 M43,-200V200 M129,-200V200"/>
+      <path stroke="#A85A1E" stroke-opacity="0.5" stroke-width="27" d="M-200,-36H200 M-200,50H200 M-200,136H200"/>
+      <path stroke="#FFD073" stroke-width="27" d="M-200,-43H200 M-200,43H200 M-200,129H200"/>
+    </g>
+  </g>
+  <ellipse fill="#FF97A0" cx="292" cy="269" rx="13" ry="7" transform="rotate(-10 292 269)"/>
+  <ellipse fill="#FF97A0" cx="350" cy="307" rx="12" ry="7" transform="rotate(-10 350 307)"/>
+</g>
+
+<g id="wedge-crust" transform="translate(1 2) scale(0.949) translate(70 46)">
+  <path fill="url(#rim)" d="M447.3,262.9 A216,144 0 0 1 353.6,353.8 L334,333.6 A180,120 0 0 0 412.1,257.9 Z"/>
+</g>
+</svg>

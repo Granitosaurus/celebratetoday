@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#DCE3E8"/><stop offset=".25" stop-color="#F6F8F9"/><stop offset=".65" stop-color="#DCE3E8"/><stop offset="1" stop-color="#9AA6AF"/></linearGradient>
+<linearGradient id="lidg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#F6F8F9"/><stop offset=".5" stop-color="#E0E6EA"/><stop offset="1" stop-color="#B4BEC5"/></linearGradient>
+<linearGradient id="band" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#62D6D0"/><stop offset=".3" stop-color="#8AE6E0"/><stop offset="1" stop-color="#36ABA7"/></linearGradient>
+<linearGradient id="sauceg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#EC6420"/><stop offset="1" stop-color="#CC4A14"/></linearGradient>
+<radialGradient id="beang" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#FFEBCB"/><stop offset=".55" stop-color="#FFD08F"/><stop offset="1" stop-color="#F5AD62"/></radialGradient>
+<path id="bean" d="M-29,1 C-29,-14 -15,-21 1,-20 C19,-20 30,-10 29,3 C28,16 18,21 10,17 C4,11 -4,11 -10,17 C-19,22 -29,15 -29,1Z" fill="url(#beang)" stroke="#A63A10" stroke-width="6"/>
+<ellipse id="shine" cx="-9" cy="-9" rx="11" ry="6" fill="#FFE8C8"/>
+</defs>
+<g id="lid"><ellipse cx="256" cy="91" rx="117" ry="63" fill="#9AA6AF"/><ellipse cx="255" cy="87" rx="113" ry="58" fill="url(#lidg)"/><ellipse cx="256" cy="90" rx="90" ry="43" fill="none" stroke="#C3CBD1" stroke-width="8"/></g>
+<g id="ring-pull"><path d="M243,72 L269,72 L265,108 Q256,116 247,108Z" fill="#69747D"/><ellipse cx="256" cy="63" rx="29" ry="18" fill="none" stroke="#56616A" stroke-width="13"/><circle cx="256" cy="102" r="6" fill="#EEF2F4"/></g>
+<g id="tin-body"><path d="M126,175 L126,444 C126,501 386,501 386,444 L386,175Z" fill="url(#body)"/></g>
+<g id="tin-ridges" fill="none" stroke="#A9B3BA" stroke-width="9"><path d="M131,246 C160,292 352,292 381,246"/><path d="M131,442 C160,488 352,488 381,442"/></g>
+<g id="label-band"><path d="M126,261 C126,318 386,318 386,261 L386,397 C386,454 126,454 126,397Z" fill="url(#band)"/></g>
+<g id="tin-inside"><ellipse cx="256" cy="175" rx="130" ry="43" fill="#69747D"/></g>
+<g id="sauce"><ellipse cx="256" cy="177" rx="122" ry="38" fill="#B94312"/></g>
+<g id="beans-back">
+<use xlink:href="#bean" transform="translate(185 162) rotate(-14)"/>
+<use xlink:href="#bean" transform="translate(241 151) rotate(8)"/>
+<use xlink:href="#bean" transform="translate(300 155) rotate(-10)"/>
+<use xlink:href="#bean" transform="translate(347 173) rotate(24)"/>
+</g>
+<g id="beans-front">
+<use xlink:href="#bean" transform="translate(166 188) rotate(18)"/>
+<use xlink:href="#bean" transform="translate(223 186) rotate(-12)"/>
+<use xlink:href="#bean" transform="translate(281 189) rotate(14)"/>
+<use xlink:href="#bean" transform="translate(333 199) rotate(-18)"/>
+</g>
+<g id="bean-highlights">
+<use xlink:href="#shine" transform="translate(185 162) rotate(-14)"/>
+<use xlink:href="#shine" transform="translate(241 151) rotate(8)"/>
+<use xlink:href="#shine" transform="translate(300 155) rotate(-10)"/>
+<use xlink:href="#shine" transform="translate(347 173) rotate(24)"/>
+<use xlink:href="#shine" transform="translate(166 188) rotate(18)"/>
+<use xlink:href="#shine" transform="translate(223 186) rotate(-12)"/>
+<use xlink:href="#shine" transform="translate(281 189) rotate(14)"/>
+<use xlink:href="#shine" transform="translate(333 199) rotate(-18)"/>
+</g>
+<g id="rim" fill="none"><path d="M126,175 C126,232 386,232 386,175" stroke="#7D8891" stroke-width="17"/><path d="M126,173 C126,229 386,229 386,173" stroke="#E3E8EB" stroke-width="9"/><path d="M126,175 C126,118 386,118 386,175" stroke="#A9B3BA" stroke-width="9"/></g>
+<g id="sauce-drip"><path d="M160,196 C185,196 230,208 260,214 C248,228 238,232 238,252 L238,297 C238,337 184,339 184,303 C184,285 190,270 180,258 C170,248 174,220 160,196Z" fill="url(#sauceg)"/><path d="M183,220 C192,230 196,240 197,256" fill="none" stroke="#F58A45" stroke-width="9" stroke-linecap="round"/></g>
+<g id="drip-beans">
+<use xlink:href="#bean" transform="translate(215 233) rotate(28)"/>
+<use xlink:href="#bean" transform="translate(211 299) rotate(-68)"/>
+<use xlink:href="#shine" transform="translate(215 233) rotate(28)"/>
+<use xlink:href="#shine" transform="translate(211 299) rotate(-20)"/>
+</g>
+</svg>

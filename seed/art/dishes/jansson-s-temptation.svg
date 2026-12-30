@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#F6F3EC"/><stop offset="0.5" stop-color="#E2E4E4"/><stop offset="1" stop-color="#B4BDC6"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#FDFBF6"/><stop offset="0.6" stop-color="#EBEAE6"/><stop offset="1" stop-color="#CDD2D7"/>
+  </linearGradient>
+  <linearGradient id="crust" x1="0" y1="0" x2="0.8" y2="1">
+    <stop offset="0" stop-color="#F8C957"/><stop offset="1" stop-color="#E3A238"/>
+  </linearGradient>
+  <linearGradient id="fish" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#857371"/><stop offset="1" stop-color="#4F403F"/>
+  </linearGradient>
+  <g id="stick">
+    <rect x="-36" y="-2" width="72" height="12" rx="2" fill="#A8622A" opacity="0.7"/>
+    <rect x="-36" y="-7" width="72" height="12" rx="2" fill="#FCE595"/>
+  </g>
+  <g id="stick-in">
+    <rect x="-36" y="-1" width="72" height="12" rx="2" fill="#B5751F"/>
+    <rect x="-36" y="-6" width="72" height="12" rx="2" fill="#F6CF5C"/>
+  </g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="dish-handles">
+  <path fill="#C9CED3" fill-rule="evenodd" d="M78 204 H46 C28 204 20 216 20 236 C20 256 28 268 46 268 H80 Z M66 222 H47 C41 222 39 228 39 236 C39 244 41 249 47 249 H66 Z"/>
+  <path fill="#AAB4BE" fill-rule="evenodd" d="M434 204 H466 C484 204 492 216 492 236 C492 256 484 268 466 268 H432 Z M446 222 H465 C471 222 473 228 473 236 C473 244 471 249 465 249 H446 Z"/>
+</g>
+<g id="dish-body">
+  <path fill="url(#wall)" d="M59 233 C59 180 147 137 256 137 C365 137 453 180 453 233 L450 264 C436 333 358 377 256 377 C154 377 76 333 62 264 Z"/>
+  <path fill="#AAB4BE" opacity="0.55" d="M70 291 C100 344 171 377 256 377 C341 377 412 344 442 291 C415 339 345 366 256 366 C167 366 97 339 70 291 Z"/>
+</g>
+<g id="dish-inside">
+  <ellipse cx="256" cy="234" rx="180" ry="84" fill="#C2C8CF"/>
+</g>
+<g id="cream">
+  <path fill="#FFF4D6" d="M434 221 L348 214 L264 224 L234 240 L206 314 C330 330 434 286 434 231 Z"/>
+</g>
+<g id="potato-sticks-inner">
+  <!-- cut face of the bake: stacked sticks in section -->
+  <path fill="#B87524" d="M432 219 L390 210 L348 214 L302 210 L264 224 L234 240 L228 266 L212 288 L206 314 L240 320 L242 302 L256 283 L261 259 L286 247 L312 235 L352 239 L390 234 L434 240 Z"/>
+  <g fill="#FCE28A">
+    <path d="M370 217 L420 223 L419 234 L369 228 Z"/>
+    <path d="M305 219 L354 221 L354 232 L304 230 Z"/>
+    <path d="M252 237 L292 220 L297 230 L257 247 Z"/>
+    <path d="M233 271 L243 238 L253 241 L243 274 Z"/>
+    <path d="M211 304 L238 274 L246 282 L220 312 Z"/>
+  </g>
+  <use xlink:href="#stick-in" transform="translate(290 283) rotate(-38)"/>
+  <use xlink:href="#stick-in" transform="translate(367 266) rotate(16)"/>
+  <use xlink:href="#stick-in" transform="translate(312 299) rotate(6) scale(0.85)"/>
+</g>
+<g id="golden-crust">
+  <path fill="url(#crust)" d="M206 314 C132 303 81 272 81 235 C81 190 159 155 256 155 C344 155 418 182 432 219 L390 210 L348 214 L302 210 L264 224 L234 240 L228 266 L212 288 Z"/>
+</g>
+<g id="potato-sticks-top">
+  <use xlink:href="#stick" transform="translate(121 218) rotate(-41)"/>
+  <use xlink:href="#stick" transform="translate(130 266) rotate(17)"/>
+  <use xlink:href="#stick" transform="translate(195 178) rotate(9)"/>
+  <use xlink:href="#stick" transform="translate(344 181) rotate(21)"/>
+  <use xlink:href="#stick" transform="translate(381 204) rotate(-9)"/>
+  <use xlink:href="#stick" transform="translate(183 287) rotate(-12)"/>
+  <use xlink:href="#stick" transform="translate(196 270) rotate(52)"/>
+  <use xlink:href="#stick" transform="translate(245 199) rotate(-29)"/>
+  <use xlink:href="#stick" transform="translate(326 196) rotate(-6)"/>
+  <use xlink:href="#stick" transform="translate(215 208) rotate(57)"/>
+</g>
+<g id="browned-spots" fill="#A8622A">
+  <path d="M97 244 C104 233 124 238 122 248 C127 260 108 263 101 258 C93 255 92 250 97 244 Z"/>
+  <path d="M141 186 C151 175 175 174 173 184 C177 193 160 193 152 198 C139 201 134 193 141 186 Z"/>
+  <path d="M141 288 C144 276 162 278 168 284 C181 285 177 299 163 298 C152 303 137 298 141 288 Z"/>
+  <path d="M247 165 C258 157 282 163 279 172 C284 181 264 181 256 178 C244 179 240 170 247 165 Z"/>
+  <path d="M370 188 C380 182 399 193 395 201 C393 211 379 202 372 202 C362 199 362 191 370 188 Z"/>
+  <path d="M194 260 C203 251 222 257 222 266 C230 275 209 278 201 273 C192 273 189 266 194 260 Z"/>
+</g>
+<g id="sprat-fillets">
+  <g transform="translate(166 232) rotate(-20)">
+    <path fill="#8A4F22" opacity="0.5" d="M-52 6 C-42 -10 -10 -12 20 -6 C36 -2 46 4 56 8 C40 14 20 22 -10 21 C-36 21 -52 16 -52 6 Z"/>
+    <path fill="url(#fish)" d="M-52 0 C-50 -15 -20 -17 8 -13 C28 -10 40 -3 54 2 C38 6 22 15 -8 15 C-34 16 -52 12 -52 0 Z"/>
+    <path fill="#D5CCCB" d="M-40 -3 C-20 -8 8 -6 34 1 C8 0 -18 -1 -40 3 Z"/>
+  </g>
+  <g transform="translate(295 190) rotate(10)">
+    <path fill="#8A4F22" opacity="0.5" d="M-52 6 C-42 -10 -10 -12 20 -6 C36 -2 46 4 56 8 C40 14 20 22 -10 21 C-36 21 -52 16 -52 6 Z"/>
+    <path fill="url(#fish)" d="M-52 0 C-50 -15 -20 -17 8 -13 C28 -10 40 -3 54 2 C38 6 22 15 -8 15 C-34 16 -52 12 -52 0 Z"/>
+    <path fill="#D5CCCB" d="M-40 -3 C-20 -8 8 -6 34 1 C8 0 -18 -1 -40 3 Z"/>
+  </g>
+</g>
+<g id="dish-rim">
+  <path fill="url(#rim)" fill-rule="evenodd" d="M59 233 C59 180 147 137 256 137 C365 137 453 180 453 233 C453 286 365 331 256 331 C147 331 59 286 59 233 Z M81 235 C81 280 159 315 256 315 C353 315 431 280 431 233 C431 190 353 154 256 154 C159 154 81 190 81 235 Z"/>
+  <path fill="#B4BDC6" d="M59 233 C59 286 147 331 256 331 C365 331 453 286 453 233 C453 293 365 341 256 341 C147 341 59 293 59 233 Z"/>
+</g>
+<g id="highlights" fill="#FFFFFF">
+  <path opacity="0.9" d="M86 290 C96 312 122 333 154 345 C150 352 142 352 134 348 C110 336 93 318 86 300 Z"/>
+  <path opacity="0.8" d="M82 205 C100 176 146 154 200 147 C150 160 106 180 82 205 Z"/>
+</g>
+</svg>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#FFD083"/><stop offset=".5" stop-color="#F7B85C"/><stop offset="1" stop-color="#E29A45"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFEBC0"/><stop offset=".6" stop-color="#FFDA96"/><stop offset="1" stop-color="#F7C272"/>
+</linearGradient>
+<radialGradient id="cus" cx=".4" cy=".35" r=".7">
+<stop offset="0" stop-color="#FFEA55"/><stop offset=".65" stop-color="#FFDB30"/><stop offset="1" stop-color="#FFC626"/>
+</radialGradient>
+</defs>
+<g id="shadow"></g>
+<g id="crust-wall">
+<path fill="url(#wall)" d="M20 219 C40 270 62 320 92 364 Q108 386 122 375 Q140 404 164 392 Q184 418 208 405 Q232 428 256 411 Q280 428 304 405 Q328 418 348 392 Q372 404 390 375 Q404 386 420 364 C450 320 472 270 492 219 Z"/>
+</g>
+<g id="crust-grooves" stroke="#BC7630" stroke-width="13" stroke-linecap="round" fill="none">
+<path d="M58 278 Q82 332 118 372"/>
+<path d="M105 300 Q128 352 164 388"/>
+<path d="M162 318 Q177 368 208 400"/>
+<path d="M224 325 Q231 376 256 406"/>
+<path d="M288 325 Q281 376 304 400"/>
+<path d="M350 318 Q335 368 348 388"/>
+<path d="M407 300 Q384 352 390 372"/>
+<path d="M454 278 Q434 326 414 357"/>
+</g>
+<g transform="translate(0 30.8) scale(1 .86)">
+<g id="crust-rim">
+<path fill="url(#rim)" d="M492 219 Q500 246 467 254 Q466 284 424 283 Q413 312 367 306 Q347 333 299 322 Q275 346 235 331 Q197 350 165 324 Q122 336 103 308 Q56 309 54 280 Q14 272 24 248 Q0 232 20 214 Q10 188 46 180 Q46 152 89 153 Q100 124 146 130 Q166 103 214 114 Q238 90 278 105 Q316 86 348 112 Q391 100 410 128 Q457 127 459 156 Q499 164 489 188 Q510 204 492 219 Z"/>
+</g>
+<g id="crust-inner-edge">
+<ellipse cx="256" cy="216" rx="207" ry="96" fill="#CF8A38"/>
+</g>
+<g id="custard">
+<ellipse cx="256" cy="220" rx="200" ry="89" fill="url(#cus)"/>
+</g>
+<g id="custard-edge">
+<path fill="#F7AE1E" d="M56 220 C56 269 145 309 256 309 C367 309 456 269 456 220 C444 262 362 290 256 290 C150 290 68 262 56 220 Z"/>
+</g>
+<g id="custard-highlight" fill="none" stroke="#FFF6BC" stroke-linecap="round">
+<path stroke-width="31" d="M103 214 C116 177 165 155 225 149"/>
+<path stroke-width="24" d="M265 148 L282 149"/>
+</g>
+</g>
+</svg>

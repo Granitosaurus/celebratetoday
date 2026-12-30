@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F6F9"/><stop offset=".5" stop-color="#E6EDF2"/><stop offset="1" stop-color="#BCCBD8"/></linearGradient>
+<linearGradient id="sd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FAD186"/><stop offset=".45" stop-color="#EDBB66"/><stop offset="1" stop-color="#D4953F"/></linearGradient>
+<linearGradient id="gz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9772A"/><stop offset=".5" stop-color="#B5651D"/><stop offset="1" stop-color="#99500F"/></linearGradient>
+<linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF09A"/><stop offset=".5" stop-color="#FFE060"/><stop offset="1" stop-color="#FFD04A"/></linearGradient>
+<radialGradient id="ch" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F4475A"/><stop offset=".5" stop-color="#D0182B"/><stop offset="1" stop-color="#940A1C"/></radialGradient>
+<g id="ring">
+<ellipse rx="59" ry="39.5" fill="url(#pa)" stroke="#E09A1F" stroke-width="5"/>
+</g>
+<g id="seg" transform="scale(1 .67)" stroke="#EDAA2A" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M28 12L48 20M12 28L20 48M-12 28L-20 48M-28 12L-48 20M-28-12L-48-20M-12-28L-20-48M12-28L20-48M28-12L48-20"/>
+</g>
+<g id="cherry">
+<ellipse cy="3" rx="25" ry="18" fill="#9A4A0C"/>
+<circle cy="-5" r="22" fill="url(#ch)"/>
+</g>
+</defs>
+<g id="plate-shadow">
+<ellipse cx="256" cy="308" rx="236" ry="156" fill="#9DAFBF"/>
+</g>
+<g id="plate">
+<ellipse cx="256" cy="296" rx="236" ry="156" fill="url(#pl)"/>
+<ellipse cx="256" cy="298" rx="212" ry="138" fill="#CEDAE4"/>
+<ellipse cx="256" cy="302" rx="208" ry="133" fill="#E6EDF2"/>
+</g>
+<g id="cake-side">
+<path d="M60 194V292C60 364 148 423 256 423S452 364 452 292V194Z" fill="url(#sd)"/>
+</g>
+<g id="cake-top">
+<ellipse cx="256" cy="194" rx="196" ry="131" fill="#A45A18"/>
+</g>
+<g id="caramel-glaze">
+<ellipse cx="256" cy="193" rx="196" ry="130" fill="url(#gz)"/>
+</g>
+<g id="caramel-drips" fill="#B5651D">
+<path d="M82 250C92 267 107 280 123 290C118 296 118 303 118 318C118 335 94 335 94 318V283C94 270 90 260 82 250Z"/>
+<path d="M164 308Q190 320 216 323C204 328 203 335 203 344C203 361 179 361 179 344C179 325 177 317 164 308Z"/>
+<path d="M272 324Q299 322 322 316C311 325 310 336 310 361C310 380 284 380 284 361C284 338 283 329 272 324Z"/>
+<path d="M377 297Q406 281 430 251C425 265 420 273 420 290V300C420 317 396 317 396 300C396 289 391 291 377 297Z"/>
+</g>
+<g id="pineapple-rings">
+<use href="#ring" x="191" y="119"/><use href="#ring" x="321" y="119"/>
+<use href="#ring" x="126" y="194"/><use href="#ring" x="256" y="194"/><use href="#ring" x="386" y="194"/>
+<use href="#ring" x="191" y="269"/><use href="#ring" x="321" y="269"/>
+</g>
+<g id="ring-segments">
+<use href="#seg" x="0" y="0" transform="translate(191 119)"/><use href="#seg" transform="translate(321 119)"/>
+<use href="#seg" transform="translate(126 194)"/><use href="#seg" transform="translate(256 194)"/><use href="#seg" transform="translate(386 194)"/>
+<use href="#seg" transform="translate(191 269)"/><use href="#seg" transform="translate(321 269)"/>
+</g>
+<g id="cherries">
+<use href="#cherry" x="191" y="119"/><use href="#cherry" x="321" y="119"/>
+<use href="#cherry" x="126" y="194"/><use href="#cherry" x="256" y="194"/><use href="#cherry" x="386" y="194"/>
+<use href="#cherry" x="191" y="269"/><use href="#cherry" x="321" y="269"/>
+</g>
+<g id="highlights" fill="#FFF3C4">
+<circle cx="183" cy="106" r="6"/><circle cx="313" cy="106" r="6"/>
+<circle cx="118" cy="181" r="6"/><circle cx="248" cy="181" r="6"/><circle cx="378" cy="181" r="6"/>
+<circle cx="183" cy="256" r="6"/><circle cx="313" cy="256" r="6"/>
+<path d="M79 169C91 126 126 97 156 84" fill="none" stroke="#FFF3C4" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+</g>
+</svg>

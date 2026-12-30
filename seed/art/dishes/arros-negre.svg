@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#E8EDF1"/><stop offset=".5" stop-color="#C3CAD1"/><stop offset="1" stop-color="#A0A9B2"/>
+</linearGradient>
+<linearGradient id="inner" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8D959E"/><stop offset="1" stop-color="#DDE2E6"/>
+</linearGradient>
+<radialGradient id="rice" cx=".35" cy=".3" r=".8">
+<stop offset="0" stop-color="#2D2A34"/><stop offset=".5" stop-color="#1C1A20"/><stop offset="1" stop-color="#121115"/>
+</radialGradient>
+<linearGradient id="squid" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF6EC"/><stop offset=".55" stop-color="#F3E6D8"/><stop offset="1" stop-color="#D5BBA6"/>
+</linearGradient>
+<linearGradient id="prawn" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFAA84"/><stop offset=".5" stop-color="#EE7B55"/><stop offset="1" stop-color="#CF5334"/>
+</linearGradient>
+<linearGradient id="lemon" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE978"/><stop offset=".6" stop-color="#F7CF3D"/><stop offset="1" stop-color="#DDA61C"/>
+</linearGradient>
+<radialGradient id="aioli" cx=".35" cy=".3" r=".75">
+<stop offset="0" stop-color="#FFFBE0"/><stop offset=".55" stop-color="#F8EDB8"/><stop offset="1" stop-color="#D9C578"/>
+</radialGradient>
+</defs>
+<!-- pan diameter 408, centre 256; handles length 104, protrude 40 -->
+<g id="handles" fill="none" stroke="url(#metal)" stroke-width="24" stroke-linecap="round">
+<path d="M72 217 C44 209 32 220 32 236 L32 276 C32 292 44 303 72 295"/>
+<path d="M440 217 C468 209 480 220 480 236 L480 276 C480 292 468 303 440 295"/>
+</g>
+<g id="pan-rim" transform="translate(256 256) scale(.961) translate(-256 -256)"><circle cx="256" cy="256" r="204" fill="url(#metal)"/></g>
+<g id="pan-inner" transform="translate(256 256) scale(.961) translate(-256 -256)"><circle cx="256" cy="256" r="188" fill="url(#inner)"/></g>
+<g id="rice-base" transform="translate(256 256) scale(.961) translate(-256 -256)"><circle cx="256" cy="256" r="180" fill="url(#rice)"/></g>
+<g id="rice-grains" transform="translate(256 256) scale(.961) translate(-256 -256)" fill="none" stroke="#8A8496" stroke-width="11" stroke-linecap="round">
+<path d="M222 93l13 5M278 90l11 8M175 118l8 12M247 127l14-3M329 112l5 13M128 162l13-4M196 160l11 9M301 155l13-6M375 151l8 11M104 217l6 12M159 213l14 2M206 203l5-13M311 205l12 6M368 203l13-5M413 221l3 13M95 275l13-4M137 259l7 11M189 258l12-7M325 255l6 13M377 268l13 3M411 290l-8 11M118 325l11 8M177 311l5 13M214 296l13 5M298 303l13-7M355 313l11 8M151 367l13-5M217 356l8 11M270 341l14 2M318 358l6-13M384 357l-10 9M190 406l12 6M250 392l5 13M298 411l13-5M349 392l8-10M255 188l12 5M108 190l9-9M400 182l4 12M237 425l14 1M165 190l3 12M334 178l12 3M276 221l9-9"/>
+</g>
+<g id="squid-rings" transform="translate(256 256) scale(.961) translate(-256 -256)" fill="url(#squid)" fill-rule="evenodd">
+<path d="M177 137a37 35 0 1 0 .1 0zM177 155a18 17 0 1 1-.1 0z"/>
+<path d="M375 217a35 37 0 1 0 .1 0zM375 236a17 18 0 1 1-.1 0z"/>
+<path d="M285 339a37 35 0 1 0 .1 0zM285 357a18 17 0 1 1-.1 0z"/>
+<path d="M133 242a34 35 0 1 0 .1 0zM133 260a17 17 0 1 1-.1 0z"/>
+</g>
+<g id="prawns" transform="translate(256 256) scale(.961) translate(-256 -256)">
+<g transform="translate(312 154) rotate(32)">
+<path d="M-62 26C-66-20-34-50 8-48C48-46 70-14 64 22C62 36 52 44 42 40L30 34C38 14 30-6 6-8C-18-10-30 6-32 24C-34 40-60 44-62 26Z" fill="url(#prawn)"/>
+<path d="M36 34L68 36L62 66L46 52L26 62Z" fill="url(#prawn)" stroke="url(#prawn)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-28-33Q-20-18-18-8M8-46Q6-28 6-10M42-35Q30-22 24-3" fill="none" stroke="#FFD0B8" stroke-width="7" stroke-linecap="round"/>
+<circle cx="-48" cy="20" r="6" fill="#3A1A18"/>
+<path d="M-57 33Q-78 48-62 62" fill="none" stroke="#EE7B55" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g transform="translate(184 340) rotate(212)">
+<path d="M-62 26C-66-20-34-50 8-48C48-46 70-14 64 22C62 36 52 44 42 40L30 34C38 14 30-6 6-8C-18-10-30 6-32 24C-34 40-60 44-62 26Z" fill="url(#prawn)"/>
+<path d="M36 34L68 36L62 66L46 52L26 62Z" fill="url(#prawn)" stroke="url(#prawn)" stroke-width="6" stroke-linejoin="round"/>
+<path d="M-28-33Q-20-18-18-8M8-46Q6-28 6-10M42-35Q30-22 24-3" fill="none" stroke="#FFD0B8" stroke-width="7" stroke-linecap="round"/>
+<circle cx="-48" cy="20" r="6" fill="#3A1A18"/>
+<path d="M-57 33Q-78 48-62 62" fill="none" stroke="#EE7B55" stroke-width="6" stroke-linecap="round"/>
+</g>
+</g>
+<g id="lemon-wedge" transform="translate(256 256) scale(.961) translate(-256 -256) translate(357 341) rotate(-42)">
+<path d="M-55-12L55-12C52 24 28 46 0 46C-28 46-52 24-55-12Z" fill="url(#lemon)" stroke="url(#lemon)" stroke-width="10" stroke-linejoin="round"/>
+<path d="M-42-8L42-8C39 18 21 32 0 32C-21 32-39 18-42-8Z" fill="#FFF0A0"/>
+<path d="M0-7V30M-4-7L-28 20M4-7L28 20" stroke="#E5B42A" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="allioli" transform="translate(256 256) scale(.961) translate(-256 -256)">
+<path d="M213 262C207 238 226 222 244 219C254 217 256 205 268 204C264 214 272 219 284 224C303 232 307 252 298 270C288 291 262 298 241 291C225 287 216 277 213 262Z" fill="url(#aioli)"/>
+<path d="M232 256C234 239 252 232 268 238C282 244 280 262 265 265" fill="none" stroke="#FFFBE6" stroke-width="10" stroke-linecap="round"/>
+</g>
+</svg>

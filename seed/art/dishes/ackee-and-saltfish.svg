@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CCBE0"/><stop offset="1" stop-color="#3F7F99"/></linearGradient>
+<linearGradient id="well" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3F7C94"/><stop offset="1" stop-color="#5EA5BF"/></linearGradient>
+<radialGradient id="ack" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFEC7E"/><stop offset="0.6" stop-color="#F9D444"/><stop offset="1" stop-color="#DDA62B"/></radialGradient>
+<linearGradient id="cod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="0.55" stop-color="#FBF1E0"/><stop offset="1" stop-color="#CDBFA8"/></linearGradient>
+<linearGradient id="pod" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7604A"/><stop offset="0.5" stop-color="#D9382B"/><stop offset="1" stop-color="#A8221C"/></linearGradient>
+<linearGradient id="aril" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6C4"/><stop offset="1" stop-color="#EFD27A"/></linearGradient>
+<radialGradient id="seed" cx="0.35" cy="0.3" r="0.7"><stop offset="0" stop-color="#55494F"/><stop offset="0.6" stop-color="#1E1A1C"/><stop offset="1" stop-color="#0E0C0D"/></radialGradient>
+<g id="lobe">
+<path fill="url(#ack)" d="M-45 2C-45-22-25-32 2-31C30-30 46-17 45 3C44 23 24 32-2 31C-29 30-45 23-45 2Z"/>
+<path fill="#D29518" d="M-33 1C-14-13 12-13 34-5C12-2-10-1-33 1Z" stroke="#D29518" stroke-width="3" stroke-linejoin="round"/>
+</g>
+<g id="flake">
+<path fill="url(#cod)" stroke="#A87A2A" stroke-width="4" stroke-linejoin="round" d="M-44 6L-23-19L23-18L45-5L29 18L-20 20Z"/>
+<path fill="none" stroke="#CFBE9F" stroke-width="5" stroke-linejoin="round" d="M-12-15L-1 1L-12 15M14-14L25 0L13 14"/>
+</g>
+</defs>
+<g id="shadow"><ellipse cx="256" cy="334" rx="232" ry="116" fill="#2F6277"/></g>
+<g id="plate"><ellipse cx="256" cy="320" rx="236" ry="118" fill="url(#rim)"/></g>
+<g id="plate-rim">
+<ellipse cx="256" cy="320" rx="202" ry="96" fill="url(#well)"/>
+</g>
+<g id="mound-base">
+<path fill="#B87C1C" d="M76 320C70 270 98 222 134 192C150 142 196 112 232 112C262 84 322 98 346 132C392 140 420 184 418 222C446 260 444 306 420 344C380 392 310 398 250 396C170 396 88 372 76 320Z"/>
+</g>
+<g id="ackee-lobes-back">
+<use href="#lobe" transform="translate(222 130) rotate(-18)"/>
+<use href="#lobe" transform="translate(299 123) rotate(16)"/>
+<use href="#lobe" transform="translate(161 180) rotate(-42)"/>
+<use href="#lobe" transform="translate(256 180) rotate(8)"/>
+<use href="#lobe" transform="translate(362 180) rotate(38)"/>
+<use href="#lobe" transform="translate(112 248) rotate(-58)"/>
+<use href="#lobe" transform="translate(397 249) rotate(64)"/>
+<use href="#lobe" transform="translate(199 235) rotate(28)"/>
+<use href="#lobe" transform="translate(316 232) rotate(-30)"/>
+</g>
+<g id="cod-flakes">
+<use href="#flake" transform="translate(209 182) rotate(-52)"/>
+<use href="#flake" transform="translate(314 174) rotate(48)"/>
+<use href="#flake" transform="translate(150 244) rotate(14)"/>
+<use href="#flake" transform="translate(262 246) rotate(-12)"/>
+<use href="#flake" transform="translate(362 254) rotate(-42)"/>
+<use href="#flake" transform="translate(208 318) rotate(38)"/>
+</g>
+<g id="onion-slices" fill="none" stroke="#E9CFE4" stroke-width="12" stroke-linecap="round">
+<path d="M243 147Q276 132 300 154"/>
+<path d="M108 297Q127 270 160 281"/>
+</g>
+<g id="ackee-lobes-front">
+<use href="#lobe" transform="translate(134 323) rotate(24)"/>
+<use href="#lobe" transform="translate(165 290) rotate(-24)"/>
+<use href="#lobe" transform="translate(260 297) rotate(14)"/>
+<use href="#lobe" transform="translate(340 297) rotate(-16)"/>
+<use href="#lobe" transform="translate(196 358) rotate(-6)"/>
+<use href="#lobe" transform="translate(282 355) rotate(-24)"/>
+</g>
+<g id="pepper-strips" fill="none" stroke-width="17" stroke-linecap="round">
+<path stroke="#D9382B" d="M172 154Q213 137 240 162"/>
+<path stroke="#3F8A35" d="M326 147Q332 191 370 214"/>
+<path stroke="#3F8A35" d="M181 266Q224 256 248 279"/>
+<path stroke="#D9382B" d="M281 275Q298 237 344 253"/>
+<path stroke="#D9382B" d="M226 339Q250 317 281 325"/>
+</g>
+<g id="pod-skin" transform="translate(390 374)">
+<path fill="#8F1F19" d="M0-80C30-70 66-20 68 36C64 66 34 82 0 82C-34 82-64 66-68 36C-66-20-30-70 0-80Z"/>
+<path fill="url(#pod)" d="M3-88C-30-90-36-56-56-32C-84 2-94 42-70 68C-46 58-55 24-42-6C-30-36-2-52 3-88Z"/>
+<path fill="url(#pod)" d="M-3-88C30-90 36-56 56-32C84 2 94 42 70 68C46 58 55 24 42-6C30-36 2-52-3-88Z"/>
+<path fill="url(#pod)" d="M-60 76C-34 54 34 54 60 76C48 94 26 100 0 100C-26 100-48 94-60 76Z"/>
+<path fill="none" stroke="#FF9A80" stroke-width="6" stroke-linecap="round" d="M-64 50C-62 14-46-22-20-50M64 50C62 14 46-22 20-50M-40 70Q0 56 40 70"/>
+<path fill="none" stroke="#6E5424" stroke-width="15" stroke-linecap="round" d="M0-84Q-1-97 13-104"/>
+</g>
+<g id="pod-arils" transform="translate(390 374)" fill="url(#aril)" stroke="#C9952E" stroke-width="4">
+<ellipse cx="-23" cy="30" rx="25" ry="36" transform="rotate(55 -23 30)"/>
+<ellipse cx="23" cy="30" rx="25" ry="36" transform="rotate(-55 23 30)"/>
+<ellipse cx="0" cy="-5" rx="26" ry="40"/>
+</g>
+<g id="pod-seeds" transform="translate(390 374)" fill="url(#seed)">
+<circle cx="-34" cy="37" r="20"/>
+<circle cx="0" cy="-24" r="20"/>
+<circle cx="34" cy="37" r="20"/>
+</g>
+<g id="highlights" fill="#FFFDF5">
+<g transform="translate(390 374)"><ellipse cx="-41" cy="30" rx="7" ry="5"/><ellipse cx="-7" cy="-31" rx="7" ry="5"/><ellipse cx="27" cy="30" rx="7" ry="5"/></g>
+<g fill="none" stroke="#FFF7C2" stroke-width="8" stroke-linecap="round" opacity="0.85">
+<path d="M278 107Q299 101 320 115"/><path d="M133 191Q142 170 162 159"/><path d="M175 347Q190 338 209 339"/>
+</g>
+<path fill="none" stroke="#C4EAF5" stroke-width="9" stroke-linecap="round" d="M44 306Q55 260 112 233"/>
+</g>
+</svg>

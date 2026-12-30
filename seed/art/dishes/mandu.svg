@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#F2BC70"/><stop offset=".5" stop-color="#E3A258"/><stop offset="1" stop-color="#C0803F"/>
+  </linearGradient>
+  <linearGradient id="lip" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#F3C47E"/><stop offset="1" stop-color="#C58541"/>
+  </linearGradient>
+  <radialGradient id="cloth" cx=".4" cy=".35" r=".7">
+    <stop offset="0" stop-color="#EFEBE2"/><stop offset="1" stop-color="#D2CABA"/>
+  </radialGradient>
+  <linearGradient id="rim" x1=".15" y1="0" x2=".85" y2="1">
+    <stop offset="0" stop-color="#FFFAEE"/><stop offset=".55" stop-color="#F6E7C6"/><stop offset="1" stop-color="#DCBF8C"/>
+  </linearGradient>
+  <radialGradient id="belly" cx=".34" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFFCF3"/><stop offset=".55" stop-color="#F8ECD0"/><stop offset="1" stop-color="#D9BC89"/>
+  </radialGradient>
+  <linearGradient id="dent" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#96733F"/><stop offset="1" stop-color="#D9BF90"/>
+  </linearGradient>
+  <radialGradient id="tint">
+    <stop offset="0" stop-color="#BFC77F" stop-opacity=".75"/><stop offset="1" stop-color="#C9CF9C" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="shine">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#FFFAEE" stop-opacity="0"/>
+  </radialGradient>
+
+  <path id="r" d="M-34 70C-78 70-106 44-106 6C-106-46-62-82 0-82C62-82 106-46 106 6C106 44 78 70 34 70Z"/>
+  <path id="b" d="M-76 22C-78-14-56-42-32-42C-18-42-14-26 0-26C14-26 18-42 32-42C56-42 78-14 76 22C74 58 42 76 0 76C-42 76-74 58-76 22Z"/>
+
+  <g id="m-rim">
+    <use href="#r" fill="url(#rim)" stroke="#AD8A55" stroke-width="5"/>
+  </g>
+  <g id="m-belly">
+    <use href="#b" transform="translate(0,-7) scale(1.08,1.03)" fill="#C4A373"/>
+    <use href="#b" fill="url(#belly)"/>
+    <ellipse cx="0" cy="-41" rx="30" ry="14" fill="url(#dent)"/>
+  </g>
+  <g id="m-joint">
+    <g fill="none" stroke-linecap="round">
+      <path d="M78 30C62 58 18 48-22 74" stroke="#A98550" stroke-width="36"/>
+      <path d="M77 29C61 55 18 46-22 73" stroke="#EBD3A2" stroke-width="23"/>
+      <path d="M-78 30C-62 58-18 48 22 74" stroke="#9C7A47" stroke-width="40"/>
+      <path d="M-77 29C-61 55-18 46 22 73" stroke="#FBF1D9" stroke-width="25"/>
+    </g>
+  </g>
+</defs>
+
+<g id="steamer-shadow">
+  <path d="M20 259V347C20 402 126 447 256 447S492 402 492 347V259Z" fill="#8A5A2B"/>
+</g>
+<g id="steamer-wall">
+  <path d="M20 259V337C20 392 126 437 256 437S492 392 492 337V259Z" fill="url(#wall)"/>
+  <ellipse cx="256" cy="259" rx="236" ry="100" fill="url(#lip)"/>
+</g>
+<g id="steamer-bands">
+  <path d="M20 282C20 337 126 382 256 382S492 337 492 282V300C492 355 386 400 256 400S20 355 20 300Z" fill="#8A5A2B"/>
+  <ellipse cx="256" cy="259" rx="222" ry="90" fill="#8A5A2B"/>
+</g>
+<g id="steamer-cloth">
+  <ellipse cx="256" cy="261" rx="211" ry="82" fill="url(#cloth)"/>
+</g>
+<g id="mandu-back-left">
+  <ellipse cx="157" cy="200" rx="96" ry="38" fill="#A2977F" opacity=".55"/>
+  <g transform="translate(152,139) scale(.9)"><use href="#m-rim"/><use href="#m-belly"/><use href="#m-joint"/></g>
+</g>
+<g id="mandu-back-right">
+  <ellipse cx="365" cy="200" rx="96" ry="38" fill="#A2977F" opacity=".55"/>
+  <g transform="translate(360,139) scale(.9)"><use href="#m-rim"/><use href="#m-belly"/><use href="#m-joint"/></g>
+</g>
+<g id="mandu-front-shadow">
+  <ellipse cx="264" cy="300" rx="114" ry="45" fill="#93876F" opacity=".65"/>
+</g>
+<g id="mandu-front-rim">
+  <use href="#m-rim" transform="translate(256,254)"/>
+</g>
+<g id="mandu-front-belly">
+  <use href="#m-belly" transform="translate(256,254)"/>
+</g>
+<g id="mandu-front-joint">
+  <use href="#m-joint" transform="translate(256,254)"/>
+</g>
+<g id="filling-tint">
+  <ellipse cx="300" cy="260" rx="34" ry="27" fill="url(#tint)"/>
+  <ellipse cx="192" cy="136" rx="30" ry="24" fill="url(#tint)"/>
+  <ellipse cx="400" cy="140" rx="30" ry="24" fill="url(#tint)"/>
+</g>
+<g id="highlights">
+  <ellipse cx="212" cy="244" rx="28" ry="19" transform="rotate(-30 212 244)" fill="url(#shine)"/>
+  <ellipse cx="112" cy="130" rx="24" ry="17" transform="rotate(-30 112 130)" fill="url(#shine)"/>
+  <ellipse cx="320" cy="130" rx="24" ry="17" transform="rotate(-30 320 130)" fill="url(#shine)"/>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#B4E6FA"/><stop offset="0.45" stop-color="#7CC2E4"/><stop offset="1" stop-color="#4F98BF"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#4C86A6"/><stop offset="1" stop-color="#2C546D"/>
+</linearGradient>
+<radialGradient id="grits" cx="0.38" cy="0.35" r="0.72">
+<stop offset="0" stop-color="#FFF9E4"/><stop offset="0.65" stop-color="#FAF0D2"/><stop offset="1" stop-color="#EAD9A8"/>
+</radialGradient>
+<radialGradient id="pool" cx="0.4" cy="0.35" r="0.7">
+<stop offset="0" stop-color="#FAC23C"/><stop offset="1" stop-color="#EDA722"/>
+</radialGradient>
+</defs>
+<g id="shadow"><ellipse cx="256" cy="392" rx="116" ry="16" fill="#2C546D" opacity="0.2"/></g>
+<g id="bowl-foot"><path d="M161 355 L165 383 C190 404 322 404 347 383 L351 355 Z" fill="url(#rim)"/></g>
+<g id="bowl-body"><path d="M20 235 C24 305 110 375 256 376 C402 375 488 305 492 235 Z" fill="url(#body)"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="235" rx="236" ry="95" fill="url(#rim)"/></g>
+<g transform="translate(0 39)" id="grits-surface">
+<path d="M42 196 C42 160 90 134 140 122 C180 92 220 80 262 82 C320 82 350 108 390 123 C436 138 470 164 470 196 C470 244 374 273 256 273 C138 273 42 244 42 196 Z" fill="url(#grits)"/>
+</g>
+<g id="grits-swirls" transform="translate(0 39)" fill="none" stroke-linecap="round">
+<path d="M82 200 C84 162 130 136 184 130" stroke="#E3D19E" stroke-width="17"/>
+<path d="M305 112 C357 116 397 138 415 164" stroke="#E3D19E" stroke-width="16"/>
+<path d="M130 236 C178 262 264 269 338 250" stroke="#E3D19E" stroke-width="17"/>
+<path d="M86 191 C92 160 132 141 180 137 M309 104 C357 107 397 127 419 153 M136 226 C186 250 264 256 334 239" stroke="#FFFAEA" stroke-width="9"/>
+</g>
+<g id="grits-grains" transform="translate(0 39)" fill="#C6A954">
+<circle cx="112" cy="178" r="8"/><circle cx="96" cy="220" r="7"/><circle cx="143" cy="153" r="6"/><circle cx="144" cy="215" r="6"/>
+<circle cx="194" cy="108" r="7"/><circle cx="244" cy="100" r="6"/><circle cx="292" cy="98" r="7"/><circle cx="222" cy="125" r="6"/>
+<circle cx="363" cy="144" r="8"/><circle cx="436" cy="193" r="8"/><circle cx="399" cy="207" r="7"/><circle cx="382" cy="240" r="7"/>
+<circle cx="206" cy="247" r="7"/><circle cx="289" cy="245" r="6"/><circle cx="72" cy="190" r="5"/><circle cx="338" cy="118" r="5"/>
+</g>
+<g id="butter-pool" transform="translate(0 39)">
+<path d="M164 184 C160 162 190 162 208 149 C228 132 262 143 290 140 C322 137 322 163 343 172 C366 185 352 204 329 208 C309 212 314 232 286 229 C266 227 253 221 233 227 C207 235 196 221 198 210 C195 198 167 205 164 184 Z" fill="url(#pool)"/>
+</g>
+<g id="butter-pat" transform="translate(0 39)">
+<path d="M207 162 L257 180 L257 219 Q232 215 207 198 Z" fill="#E49B12"/>
+<path d="M257 180 L305 157 L305 193 Q286 212 257 219 Z" fill="#BC750A"/>
+<path d="M207 162 L255 140 L305 157 L257 180 Z" fill="#FFEC78" stroke="#FFEC78" stroke-width="6" stroke-linejoin="round"/>
+</g>
+<g id="butter-highlight" transform="translate(0 39)">
+<path d="M225 161 L253 149" fill="none" stroke="#FFFBD6" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="188" cy="182" rx="12" ry="6" fill="#FFE68A"/>
+</g>
+</svg>

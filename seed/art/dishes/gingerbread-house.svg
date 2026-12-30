@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E39A52"/><stop offset="1" stop-color="#C47632"/></linearGradient>
+<linearGradient id="roofg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96501F"/><stop offset="1" stop-color="#6E3413"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#DCD8E2"/></linearGradient>
+<linearGradient id="doorg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#743A17"/><stop offset="1" stop-color="#52250C"/></linearGradient>
+<radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF6B68"/><stop offset="1" stop-color="#C41F2C"/></radialGradient>
+<radialGradient id="green" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7BD672"/><stop offset="1" stop-color="#2A8A3C"/></radialGradient>
+<radialGradient id="yellow" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFE88A"/><stop offset="1" stop-color="#EDAE1E"/></radialGradient>
+</defs>
+<g id="icing-base">
+<path d="M24 468C24 444 60 436 98 440C130 424 180 432 214 436C250 424 300 428 332 438C370 426 420 430 436 442C470 440 490 452 488 468C486 490 420 494 256 494C92 494 24 490 24 468Z" fill="url(#ice)" stroke="#B9B2C4" stroke-width="6"/>
+</g>
+<g id="walls">
+<path d="M70 250L256 74L442 250V450H70Z" fill="url(#wall)"/>
+</g>
+<g id="wall-icing">
+<path d="M78 260V443H434V260" fill="none" stroke="url(#ice)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="gable-window">
+<circle cx="256" cy="200" r="38" fill="url(#yellow)" stroke="#FFF8EE" stroke-width="14"/>
+<path d="M256 165V235M221 200H291" stroke="#FFF8EE" stroke-width="12"/>
+</g>
+<g id="door">
+<path d="M212 440V341C212 283 300 283 300 341V440Z" fill="url(#doorg)"/>
+</g>
+<g id="door-icing">
+<path d="M212 440V341C212 283 300 283 300 341V440" fill="none" stroke="#FFF8EE" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="door-knob">
+<circle cx="279" cy="378" r="13" fill="url(#yellow)"/>
+</g>
+<g id="candy-canes">
+<g fill="none" stroke-linecap="round" stroke-width="30">
+<path d="M158 436V346C158 306 110 306 110 346V354" stroke="#FFF8EE"/>
+<path d="M354 436V346C354 306 402 306 402 346V354" stroke="#FFF8EE"/>
+<path d="M158 436V346C158 306 110 306 110 346V354" stroke="#D9303A" stroke-linecap="butt" stroke-dasharray="20 22"/>
+<path d="M354 436V346C354 306 402 306 402 346V354" stroke="#D9303A" stroke-linecap="butt" stroke-dasharray="20 22"/>
+</g>
+</g>
+<g id="roof">
+<path d="M256 26L478 236Q490 250 478 264L468 273Q456 282 444 272L256 94L68 272Q56 282 44 273L34 264Q22 250 34 236Z" fill="url(#roofg)"/>
+</g>
+<g id="roof-icing">
+<path d="M62 262L256 78L450 262L450 240L256 56L62 240Z" fill="#E6E1EA"/>
+<g stroke="#E6E1EA" stroke-width="30" stroke-linecap="round">
+<path d="M220 108v28"/>
+<path d="M292 108v28"/>
+<path d="M174 152v18"/>
+<path d="M338 152v18"/>
+<path d="M128 195v30"/>
+<path d="M384 195v30"/>
+<path d="M84 237v20"/>
+<path d="M428 237v20"/>
+</g>
+<path d="M36 240L256 32L476 240" fill="none" stroke="url(#ice)" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="roof-sweets">
+<circle cx="256" cy="62" r="23" fill="url(#red)"/>
+<circle cx="201" cy="113" r="23" fill="url(#green)"/>
+<circle cx="311" cy="113" r="23" fill="url(#yellow)"/>
+<circle cx="146" cy="165" r="23" fill="url(#yellow)"/>
+<circle cx="366" cy="165" r="23" fill="url(#green)"/>
+<circle cx="91" cy="217" r="23" fill="url(#red)"/>
+<circle cx="421" cy="217" r="23" fill="url(#red)"/>
+</g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bw" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#f4ede1"/><stop offset="1" stop-color="#cbbda9"/></linearGradient>
+<linearGradient id="rm" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbf6ec"/><stop offset="1" stop-color="#d6c9b6"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#4a1016"/><stop offset="1" stop-color="#70202a"/></linearGradient>
+<linearGradient id="bt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f6b880"/><stop offset="1" stop-color="#de8c58"/></linearGradient>
+<linearGradient id="bf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c97045"/><stop offset="1" stop-color="#ad5833"/></linearGradient>
+<linearGradient id="bs" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#94452a"/><stop offset="1" stop-color="#76321f"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbebc6"/><stop offset="1" stop-color="#dcbc86"/></linearGradient>
+<linearGradient id="pa" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79c247"/><stop offset="1" stop-color="#3f8030"/></linearGradient>
+<radialGradient id="ca" cx=".35" cy=".3" r=".8"><stop stop-color="#ffa63d"/><stop offset="1" stop-color="#e9741b"/></radialGradient>
+<radialGradient id="on" cx=".35" cy=".3" r=".8"><stop stop-color="#fff4d6"/><stop offset="1" stop-color="#e3bd80"/></radialGradient>
+<radialGradient id="cp" cx=".35" cy=".3" r=".8"><stop stop-color="#e8bd80"/><stop offset="1" stop-color="#b47c45"/></radialGradient>
+<g id="chunk">
+<path d="M-52,-24Q-52,-33-43,-35L16,-52Q25,-54 33,-49L51,-35Q58,-29 54,-22L52,27Q52,36 43,39L4,51Q-4,54-12,50L-44,35Q-52,31-52,22Z" fill="#6a2f1c"/>
+<path d="M-52,-25L-4,-9V52Q-8,52-12,50L-44,35Q-52,31-52,22Z" fill="url(#bf)"/>
+<path d="M-4,-9L54,-28L52,27Q52,36 43,39L4,51Q0,53-4,52Z" fill="url(#bs)"/>
+<path d="M-48,-22Q-57,-31-43,-35L16,-52Q25,-54 33,-49L51,-35Q59,-28 48,-26L3,-11Q-4,-8-12,-11Z" fill="url(#bt)"/>
+</g>
+<g id="carrot">
+<path d="M-30,-4V11C-30,35 30,35 30,11V-4Z" fill="#b8510f"/>
+<ellipse cy="-4" rx="30" ry="21" fill="url(#ca)"/>
+<ellipse cy="-4" rx="13" ry="9" fill="#ffc35a"/>
+</g>
+<g id="onion">
+<circle r="29" fill="url(#on)"/>
+<path d="M5,-27Q27,-8 17,22" fill="none" stroke="#d5ae74" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<ellipse cx="-10" cy="-11" rx="9" ry="7" fill="#fffdf2"/>
+</g>
+<g id="mush">
+<path d="M-15,-2Q-10,16-17,30Q-18,40 0,40Q18,40 17,30Q10,16 15,-2Z" fill="url(#st)"/>
+<path d="M-39,2C-39,-48 39,-48 39,2Q39,11 27,10Q0,0-27,10Q-39,11-39,2Z" fill="url(#cp)"/>
+</g>
+<path id="leaf" d="M0,3C-19,7-23,-9-11,-10C-15,-23 2,-25 5,-13C17,-22 27,-8 14,-2C21,9 7,13 0,3Z" fill="url(#pa)"/>
+</defs>
+<g id="shadow"/>
+<g id="bowl-body"><path d="M20,197C22,296 72,375 154,411Q196,433 256,433Q316,433 358,411C440,375 490,296 492,197Z" fill="url(#bw)"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="197" rx="236" ry="118" fill="#b9a890"/><ellipse cx="256" cy="194" rx="233" ry="115" fill="url(#rm)"/></g>
+<g id="sauce"><ellipse cx="256" cy="198" rx="202" ry="99" fill="#b8a48c"/><ellipse cx="256" cy="200" rx="199" ry="96" fill="url(#sa)"/></g>
+<g id="beef-chunks">
+<use xlink:href="#chunk" transform="translate(182 144) rotate(4)"/>
+<use xlink:href="#chunk" transform="translate(317 139) rotate(-7) scale(.98)"/>
+<use xlink:href="#chunk" transform="translate(166 229) rotate(-5) scale(1.03)"/>
+<use xlink:href="#chunk" transform="translate(322 227) rotate(6) scale(1.06)"/>
+</g>
+<g id="carrot-slices">
+<use xlink:href="#carrot" transform="translate(97 183) rotate(-12)"/>
+<use xlink:href="#carrot" transform="translate(410 207) rotate(14)"/>
+<use xlink:href="#carrot" transform="translate(244 269) rotate(-4)"/>
+</g>
+<g id="mushrooms">
+<use xlink:href="#mush" transform="translate(399 153) rotate(24)"/>
+<use xlink:href="#mush" transform="translate(248 109) rotate(-12)"/>
+</g>
+<g id="pearl-onions">
+<use xlink:href="#onion" transform="translate(244 196)"/>
+<use xlink:href="#onion" transform="translate(93 235)"/>
+<use xlink:href="#onion" transform="translate(400 254)"/>
+</g>
+<g id="parsley">
+<use xlink:href="#leaf" transform="translate(211 233) rotate(10)"/>
+<use xlink:href="#leaf" transform="translate(281 207) rotate(35)"/>
+<use xlink:href="#leaf" transform="translate(372 182) rotate(40)"/>
+<use xlink:href="#leaf" transform="translate(135 183) rotate(-10)"/>
+</g>
+<g id="sauce-highlights" fill="none" stroke="#d4675f" stroke-linecap="round">
+<path d="M126,262Q149,278 184,286" stroke-width="11"/>
+<path d="M302,286Q332,284 354,272" stroke-width="9"/>
+</g>
+</svg>

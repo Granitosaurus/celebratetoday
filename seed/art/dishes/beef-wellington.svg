@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bd" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#DCAE82"/><stop offset="1" stop-color="#C08C62"/></linearGradient>
+<linearGradient id="pa" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#FFD472"/><stop offset="0.55" stop-color="#F4B248"/><stop offset="1" stop-color="#D08830"/></linearGradient>
+<linearGradient id="cr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE092"/><stop offset="1" stop-color="#E09C38"/></linearGradient>
+<radialGradient id="me" cx="0.45" cy="0.42" r="0.55"><stop offset="0" stop-color="#F0707C"/><stop offset="0.6" stop-color="#F57C80"/><stop offset="0.82" stop-color="#DE6C64"/><stop offset="1" stop-color="#AC604F"/></radialGradient>
+<clipPath id="body"><path d="M375 57C290 52 190 54 115 62C50 70 22 108 22 164C22 222 54 258 116 265C195 275 290 277 375 273Z"/></clipPath>
+</defs>
+<g id="board"><path d="M70 230H446Q478 230 485 262L499 440V458Q497 492 458 492H54Q15 492 13 458V440L33 262Q39 230 70 230Z" fill="#7A5236"/><path d="M70 230H446Q478 230 485 262L499 440Q500 468 458 468H54Q12 468 13 440L33 262Q39 230 70 230Z" fill="url(#bd)"/></g>
+<g id="loaf-pastry"><path d="M375 57C290 52 190 54 115 62C50 70 22 108 22 164C22 222 54 258 116 265C195 275 290 277 375 273Z" fill="url(#pa)"/></g>
+<g id="pastry-shading" clip-path="url(#body)"><path d="M10 205C90 252 240 254 390 242V290H10Z" fill="#A8641F" opacity="0.6"/></g>
+<g id="pastry-lattice" clip-path="url(#body)" fill="none" stroke="#B06A22" stroke-width="12" stroke-linecap="round">
+<path d="M8 160Q70 130 98 50M22 244Q132 190 166 45M76 290Q200 215 234 45M144 290Q268 215 302 45M212 290Q336 215 370 45M280 290Q390 225 428 90"/>
+<path d="M20 120Q90 175 100 290M60 60Q156 140 168 290M128 45Q224 140 236 290M196 45Q292 140 304 290M264 45Q360 140 372 290M332 45Q400 100 430 190"/>
+</g>
+<g id="pastry-highlight" fill="none" stroke="#FFF0C0" stroke-linecap="round"><path d="M76 92Q105 76 160 76" stroke-width="18"/><path d="M194 75Q230 73 260 74" stroke-width="15"/></g>
+<g id="cut-crust"><ellipse cx="375" cy="165" rx="113" ry="108" fill="url(#cr)"/></g>
+<g id="cut-duxelles"><ellipse cx="376" cy="166" rx="96" ry="92" fill="#4F3524"/></g>
+<g id="cut-fillet"><ellipse cx="376" cy="166" rx="80" ry="77" fill="url(#me)"/></g>
+<g id="slice-side"><path d="M83 352V404C83 442 133 472 196 472S309 442 309 404V352Z" fill="#D9963A"/></g>
+<g id="slice-crust"><ellipse cx="196" cy="352" rx="113" ry="70" fill="url(#cr)"/></g>
+<g id="slice-duxelles"><ellipse cx="196" cy="353" rx="96" ry="57" fill="#4F3524"/></g>
+<g id="slice-fillet"><ellipse cx="196" cy="353" rx="79" ry="44" fill="url(#me)"/></g>
+</svg>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F1F7F9"/><stop offset=".5" stop-color="#C9DCE4"/><stop offset="1" stop-color="#8FAAB8"/></linearGradient>
+<linearGradient id="c" gradientUnits="userSpaceOnUse" x1="120" y1="120" x2="460" y2="290"><stop offset="0" stop-color="#FFDC92"/><stop offset="1" stop-color="#E9AC54"/></linearGradient>
+<linearGradient id="r" gradientUnits="userSpaceOnUse" x1="100" y1="120" x2="460" y2="290"><stop offset="0" stop-color="#F0B55C"/><stop offset="1" stop-color="#C9863A"/></linearGradient>
+<radialGradient id="a" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F4695A"/><stop offset=".55" stop-color="#D2342B"/><stop offset="1" stop-color="#961D1C"/></radialGradient>
+<clipPath id="k"><path d="M292 200L219 272A194 78 0 1 1 422 258Z"/></clipPath>
+</defs>
+<g id="shadow"></g>
+<g id="dish">
+<path d="M92 200L142 302A150 62 0 0 0 442 302L492 200A200 80 0 0 1 92 200Z" fill="url(#d)"/>
+<ellipse cx="292" cy="200" rx="204" ry="85" fill="url(#d)"/>
+</g>
+<g id="bottom-crust">
+<path d="M292 200L422 258V334L292 276Z" fill="#D9963F"/>
+<path d="M292 200L219 272V348L292 276Z" fill="#B87333"/>
+</g>
+<g id="filling">
+<path d="M292 200L219 272A194 78 0 1 1 422 258Z" fill="#9A4C16"/>
+<path d="M292 214L422 272V319L292 261Z" fill="#CF8628"/>
+<path d="M292 214L219 286V333L292 261Z" fill="#B06A20"/>
+</g>
+<g id="apple-slices" fill="#FFEFAC">
+<path transform="translate(316 250) rotate(8)" d="M-23 7C-14-19 14-19 23 7C9 1-9 1-23 7Z"/>
+<path transform="translate(356 270) rotate(30)" d="M-23 7C-14-19 14-19 23 7C9 1-9 1-23 7Z"/>
+<path transform="translate(395 283) rotate(12)" d="M-23 7C-14-19 14-19 23 7C9 1-9 1-23 7Z"/>
+<path transform="translate(270 259) rotate(-45)" d="M-23 7C-14-19 14-19 23 7C9 1-9 1-23 7Z"/>
+<path transform="translate(239 296) rotate(-48)" d="M-23 7C-14-19 14-19 23 7C9 1-9 1-23 7Z"/>
+</g>
+<g id="lattice-back"><g clip-path="url(#k)"><g transform="translate(292 200) scale(1 .42) rotate(45)">
+<path d="M-129-240V240M-43-240V240M43-240V240M129-240V240" stroke="#7A3A12" stroke-opacity=".5" stroke-width="56"/>
+<path d="M-129-240V240M-43-240V240M43-240V240M129-240V240" stroke="#EDB65F" stroke-width="44"/>
+</g></g></g>
+<g id="lattice-front"><g clip-path="url(#k)"><g transform="translate(292 200) scale(1 .42) rotate(45)">
+<path d="M-240-129H240M-240-43H240M-240 43H240M-240 129H240" stroke="#7A3A12" stroke-opacity=".5" stroke-width="56"/>
+<path d="M-240-129H240M-240-43H240M-240 43H240M-240 129H240" stroke="url(#c)" stroke-width="44"/>
+<path fill="#F4C878" d="M-151-159h44v60h-44zM21-159h44v60H21zM-65-73h44v60h-44zM107-73h44v60h-44zM-151 13h44v60h-44zM21 13h44v60H21zM-65 99h44v60h-44zM107 99h44v60h-44z"/>
+</g></g></g>
+<g id="crimped-rim" fill="none" stroke-linecap="round">
+<path d="M219 272A194 78 0 1 1 422 258" stroke="#A8642A" stroke-width="35" stroke-dasharray="0.1 38.2" transform="translate(0 5)"/>
+<path d="M219 272A194 78 0 1 1 422 258" stroke="url(#r)" stroke-width="24"/>
+<path d="M219 272A194 78 0 1 1 422 258" stroke="url(#r)" stroke-width="34" stroke-dasharray="0.1 38.2"/>
+<path d="M219 272A194 78 0 1 1 422 258" stroke="#FFD58A" stroke-width="15" stroke-dasharray="0.1 38.2" transform="translate(-3 -5)"/>
+</g>
+<g id="cut-wedge">
+<path d="M292 276L422 334A194 78 0 0 1 219 348Z" fill="#C3D7DF"/>
+<path d="M219 348A194 78 0 0 0 422 334" fill="none" stroke="#F1F7F9" stroke-width="12" stroke-linecap="round"/>
+<path d="M292 200L422 258V274L292 216Z" fill="#FFD283"/>
+<path d="M292 200L219 272V288L292 216Z" fill="#E0A04A"/>
+<path d="M292 260L422 318V334L292 276Z" fill="#F0B45C"/>
+<path d="M292 260L219 332V348L292 276Z" fill="#C4813A"/>
+</g>
+<g id="apple">
+<path d="M72 310C90 293 126 303 124 342C122 374 102 399 86 397Q73 391 60 397C42 399 20 374 20 342C19 303 54 293 72 310Z" fill="url(#a)"/>
+<ellipse cx="45" cy="330" rx="10" ry="15" transform="rotate(30 45 330)" fill="#FF9A8A" opacity=".8"/>
+</g>
+<g id="apple-stem"><path d="M72 314Q70 290 82 274" fill="none" stroke="#6E431F" stroke-width="12" stroke-linecap="round"/></g>
+<g id="apple-leaf"><path d="M74 292C60 262 36 262 22 272C32 298 55 305 74 292Z" fill="#4E9A32"/></g>
+</svg>

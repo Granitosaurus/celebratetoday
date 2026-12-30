@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#CC8446"/><stop offset="1" stop-color="#A9642F"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5029"/><stop offset="1" stop-color="#6B3A1E"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EBAA66"/><stop offset="1" stop-color="#D69050"/></linearGradient>
+<linearGradient id="slice" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0B26C"/><stop offset="1" stop-color="#DC9754"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0A8"/><stop offset="1" stop-color="#FFDF70"/></linearGradient>
+</defs>
+<g id="shadow">
+<!-- contact shade only, under the slices where they meet the loaf; no ground shadow -->
+<path d="M84 262 L170 268 L250 270 L285 320 L285 356 Z" fill="#4A2410" opacity="0.35"/>
+</g>
+<g id="loaf-side">
+<path d="M32 88 L285 200 L285 351 Q285 362 273 357 L46 244 Q32 237 32 222 Z" fill="url(#side)"/>
+</g>
+<g id="loaf-top-crust">
+<path d="M32 88 Q30 76 44 73 L202 46 Q216 43 232 50 L462 154 Q478 163 470 176 L285 204 Z" fill="url(#top)"/>
+</g>
+<g id="loaf-cut-face">
+<path d="M283 200 Q372 176 463 170 Q474 169 474 182 L472 312 Q472 326 458 328 L297 355 Q283 357 283 343 Z" fill="url(#face)"/>
+<path d="M283 200 Q372 176 463 170 Q474 169 474 182 L474 194 Q380 196 283 225 Z" fill="#65351B"/>
+</g>
+<g id="loaf-pores" fill="#94552A">
+<ellipse cx="318" cy="250" rx="8" ry="6"/><ellipse cx="370" cy="232" rx="6" ry="5"/><ellipse cx="430" cy="226" rx="8" ry="7"/>
+<ellipse cx="394" cy="272" rx="7" ry="6"/><ellipse cx="448" cy="278" rx="6" ry="6"/><ellipse cx="342" cy="292" rx="6" ry="5"/>
+</g>
+<g id="slice-back">
+<path d="M48 310 Q46 298 60 296 L232 280 Q245 279 250 290 L292 385 L292 418 Q292 428 280 429 L100 446 Q88 447 83 437 L48 350 Z" fill="#8F5028"/>
+<path d="M48 310 Q46 298 60 296 L232 280 Q245 279 250 290 L290 380 Q296 392 282 394 L100 411 Q88 412 83 402 Z" fill="url(#slice)"/>
+</g>
+<g id="slice-back-crust">
+<path d="M48 310 Q46 298 60 296 L232 280 Q245 279 250 290 L257 306 L55 326 Z" fill="#65351B"/>
+</g>
+<g id="slice-front" transform="translate(214 344) scale(0.93) translate(-214 -350)">
+<!-- shade cast on the back slice -->
+<path d="M200 360 Q198 345 216 343 L240 345 L260 455 Z" fill="#5A2C12" opacity="0.35"/>
+<path d="M214 364 Q212 351 226 350 L413 335 Q426 334 431 345 L478 444 L478 476 Q478 487 465 488 L270 505 Q257 506 252 495 L214 407 Z" fill="#8F5028"/>
+<path d="M214 364 Q212 351 226 350 L413 335 Q426 334 431 345 L476 440 Q482 452 468 453 L270 470 Q257 471 252 460 Z" fill="url(#slice)"/>
+</g>
+<g id="slice-front-crust" transform="translate(214 344) scale(0.93) translate(-214 -350)">
+<path d="M214 364 Q212 351 226 350 L413 335 Q426 334 431 345 L439 362 L222 381 Z" fill="#65351B"/>
+</g>
+<g id="slice-pores" fill="#94552A">
+<ellipse cx="89" cy="345" rx="7" ry="5"/><ellipse cx="141" cy="358" rx="8" ry="6"/><ellipse cx="111" cy="387" rx="7" ry="5"/><ellipse cx="185" cy="392" rx="6" ry="5"/><ellipse cx="183" cy="337" rx="6" ry="5"/>
+<ellipse cx="432" cy="424" rx="6" ry="6"/><ellipse cx="276" cy="438" rx="7" ry="5"/>
+</g>
+<g id="butter" transform="translate(214 353) scale(0.93) translate(-214 -350)">
+<path d="M244 388 C262 374 281 391 305 380 C330 368 349 383 372 374 C396 364 425 366 429 383 C432 394 424 399 434 411 C449 428 444 440 422 439 C401 437 392 452 369 447 C346 442 334 459 309 453 C286 448 265 459 260 441 C257 431 268 424 254 414 C241 405 234 397 244 388 Z" transform="translate(0 9)" fill="#D99A2E"/>
+<path transform="translate(0 -2)" d="M244 376 C262 362 281 379 305 368 C330 356 349 371 372 362 C396 352 425 354 429 371 C432 382 424 387 434 399 C449 416 444 428 422 427 C401 425 392 440 369 435 C346 430 334 447 309 441 C286 436 265 447 260 429 C257 419 268 412 254 402 C241 393 234 385 244 376 Z" fill="url(#butter)"/>
+</g>
+<g id="butter-highlight" transform="translate(214 353) scale(0.93) translate(-214 -350)" fill="none" stroke="#FFF9DC" stroke-linecap="round">
+<path d="M270 390 Q292 394 314 385 T362 379" stroke-width="13"/>
+<path d="M322 420 Q351 409 394 410" stroke-width="12"/>
+</g>
+</svg>

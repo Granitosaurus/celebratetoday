@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="belly" gradientUnits="userSpaceOnUse" cx="-70" cy="-60" r="330">
+    <stop offset="0" stop-color="#FFDC92"/>
+    <stop offset="0.55" stop-color="#F6BB55"/>
+    <stop offset="1" stop-color="#E29C3C"/>
+  </radialGradient>
+  <linearGradient id="lobe" x1="0" y1="0" x2="0.6" y2="1">
+    <stop offset="0" stop-color="#FFE0A0"/>
+    <stop offset="0.55" stop-color="#F5C16A"/>
+    <stop offset="1" stop-color="#DC9A42"/>
+  </linearGradient>
+  <radialGradient id="gloss">
+    <stop offset="0" stop-color="#FFF4D2" stop-opacity="1"/>
+    <stop offset="0.5" stop-color="#FFEBB5" stop-opacity="0.85"/>
+    <stop offset="1" stop-color="#FFE3A0" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="spot">
+    <stop offset="0" stop-color="#A9601F"/>
+    <stop offset="0.6" stop-color="#A9601F" stop-opacity="0.9"/>
+    <stop offset="1" stop-color="#A9601F" stop-opacity="0"/>
+  </radialGradient>
+  <path id="c" d="M-32,20 C-34,-6 -12,-29 16,-28 C36,-27 40,-10 31,4 C20,21 0,29 -17,28 C-27,28 -31,26 -32,20Z"/>
+  <path id="g" d="M-28,19 C-29,-5 -10,-25 15,-25" fill="none" stroke="#96531D" stroke-width="12.5" stroke-linecap="round"/>
+</defs>
+
+<g id="shadow" transform="translate(245 271) rotate(-10)">
+  <path fill="#BD772B" d="M-232,88 C-226,-44 -128,-145 0,-145 C128,-145 226,-44 232,88 C235,108 220,116 202,111 Q0,142 -202,111 C-220,116 -235,108 -232,88Z"/>
+</g>
+
+<g id="crust-base" transform="translate(245 271) rotate(-10)">
+  <path fill="url(#belly)" d="M-232,78 C-226,-52 -128,-152 0,-152 C128,-152 226,-52 232,78 C235,99 221,108 202,102 Q0,132 -202,102 C-221,108 -235,99 -232,78Z"/>
+</g>
+
+<g id="crust-shade" transform="translate(245 271) rotate(-10)">
+  <path fill="#C9802F" opacity="0.5" d="M-222,94 Q-100,103 0,103 Q130,101 222,82 C228,98 218,106 202,102 Q0,132 -202,102 C-214,106 -222,102 -222,94Z"/>
+  <path fill="none" stroke="#B86F2A" stroke-width="18" stroke-linecap="round" opacity="0.55" d="M-179,66 C-179,-40 -100,-108 0,-108 C100,-108 179,-40 179,66"/>
+</g>
+
+<g id="crimp-edge" transform="translate(245 271) rotate(-10)">
+  <path fill="#E5A34B" d="M-227,70 C-222,-52 -126,-148 0,-148 C126,-148 222,-52 227,70 Q210,86 190,70 C190,-38 112,-116 0,-116 C-112,-116 -190,-38 -190,70 Q-210,86 -230,70Z"/>
+  <g fill="url(#lobe)">
+    <use href="#c" transform="translate(-213 51) rotate(-82.5) scale(0.82)"/>
+    <use href="#c" transform="translate(-199 -8) rotate(-67.5) scale(0.93)"/>
+    <use href="#c" transform="translate(-170 -59) rotate(-52.5)"/>
+    <use href="#c" transform="translate(-131 -99) rotate(-37.5)"/>
+    <use href="#c" transform="translate(-83 -128) rotate(-22.5)"/>
+    <use href="#c" transform="translate(-28 -142) rotate(-7.5)"/>
+    <use href="#c" transform="translate(28 -142) rotate(7.5)"/>
+    <use href="#c" transform="translate(83 -128) rotate(22.5)"/>
+    <use href="#c" transform="translate(131 -99) rotate(37.5)"/>
+    <use href="#c" transform="translate(170 -59) rotate(52.5)"/>
+    <use href="#c" transform="translate(199 -8) rotate(67.5) scale(0.93)"/>
+    <use href="#c" transform="translate(213 51) rotate(82.5) scale(0.82)"/>
+  </g>
+</g>
+
+<g id="crimp-grooves" transform="translate(245 271) rotate(-10)">
+  <use href="#g" transform="translate(-213 51) rotate(-82.5) scale(0.82)"/>
+  <use href="#g" transform="translate(-199 -8) rotate(-67.5) scale(0.93)"/>
+  <use href="#g" transform="translate(-170 -59) rotate(-52.5)"/>
+  <use href="#g" transform="translate(-131 -99) rotate(-37.5)"/>
+  <use href="#g" transform="translate(-83 -128) rotate(-22.5)"/>
+  <use href="#g" transform="translate(-28 -142) rotate(-7.5)"/>
+  <use href="#g" transform="translate(28 -142) rotate(7.5)"/>
+  <use href="#g" transform="translate(83 -128) rotate(22.5)"/>
+  <use href="#g" transform="translate(131 -99) rotate(37.5)"/>
+  <use href="#g" transform="translate(170 -59) rotate(52.5)"/>
+  <use href="#g" transform="translate(199 -8) rotate(67.5) scale(0.93)"/>
+  <use href="#g" transform="translate(213 51) rotate(82.5) scale(0.82)"/>
+</g>
+
+<g id="baked-spots" transform="translate(245 271) rotate(-10)" fill="url(#spot)">
+  <ellipse cx="-126" cy="48" rx="31" ry="22" transform="rotate(-25 -126 48)"/>
+  <ellipse cx="-22" cy="68" rx="22" ry="17"/>
+  <ellipse cx="72" cy="-48" rx="24" ry="18" transform="rotate(25 72 -48)"/>
+  <ellipse cx="108" cy="44" rx="36" ry="24" transform="rotate(-12 108 44)"/>
+  <ellipse cx="38" cy="22" rx="14" ry="12"/>
+</g>
+
+<g id="highlight" transform="translate(245 271) rotate(-10)">
+  <ellipse cx="-62" cy="-48" rx="100" ry="46" fill="url(#gloss)" transform="rotate(-18 -62 -48)"/>
+</g>
+</svg>

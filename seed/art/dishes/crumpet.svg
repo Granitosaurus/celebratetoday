@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6D08A"/><stop offset=".4" stop-color="#F0C478"/><stop offset="1" stop-color="#D99F55"/></linearGradient>
+<radialGradient id="top" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFEAB0"/><stop offset="1" stop-color="#F3CF82"/></radialGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC9844"/><stop offset="1" stop-color="#BC7430"/></linearGradient>
+<radialGradient id="patch"><stop offset="0" stop-color="#D89040" stop-opacity=".75"/><stop offset="1" stop-color="#D89040" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="shadow"/>
+<g id="side-wall"><path fill="url(#wall)" d="M24 200L30 316C30 399 131 466 256 466S482 399 482 316L488 200Z"/></g>
+<g id="base-edge"><path fill="#A8622A" d="M28.5 285C38 364 135 428 256 428S474 364 483.500 285L482 316C482 399 381 466 256 466S30 399 30 316Z"/></g>
+<g id="top-surface"><ellipse cx="256" cy="200" rx="232" ry="152" fill="url(#top)"/></g>
+<g id="toasted-rim"><path fill="url(#rim)" fill-rule="evenodd" d="M24 200a232 152 0 1 0 464 0a232 152 0 1 0-464 0ZM48 196a208 132 0 1 0 416 0a208 132 0 1 0-416 0Z"/></g>
+<g id="toasted-patches" fill="url(#patch)">
+<ellipse cx="130" cy="220" rx="80" ry="55"/><ellipse cx="370" cy="130" rx="75" ry="48"/><ellipse cx="340" cy="285" rx="100" ry="50"/><ellipse cx="185" cy="100" rx="60" ry="32"/>
+</g>
+<g id="holes" fill="#8F5524">
+<ellipse cx="178" cy="98" rx="13" ry="9"/><ellipse cx="232" cy="90" rx="18" ry="12"/><ellipse cx="289" cy="96" rx="10" ry="8"/><ellipse cx="338" cy="100" rx="16" ry="11"/>
+<ellipse cx="128" cy="122" rx="17" ry="12"/><ellipse cx="196" cy="126" rx="9" ry="7"/><ellipse cx="270" cy="121" rx="12" ry="8"/><ellipse cx="388" cy="125" rx="12" ry="9"/>
+<ellipse cx="89" cy="151" rx="11" ry="9"/><ellipse cx="148" cy="156" rx="13" ry="10"/><ellipse cx="369" cy="161" rx="19" ry="13"/><ellipse cx="426" cy="160" rx="10" ry="8"/>
+<ellipse cx="68" cy="193" rx="12" ry="10"/><ellipse cx="117" cy="190" rx="19" ry="14"/><ellipse cx="398" cy="196" rx="10" ry="8"/><ellipse cx="438" cy="203" rx="14" ry="11"/>
+<ellipse cx="88" cy="233" rx="15" ry="11"/><ellipse cx="139" cy="229" rx="10" ry="8"/><ellipse cx="381" cy="234" rx="18" ry="13"/><ellipse cx="434" cy="240" rx="9" ry="8"/>
+<ellipse cx="128" cy="270" rx="18" ry="13"/><ellipse cx="173" cy="260" rx="10" ry="8"/><ellipse cx="343" cy="268" rx="12" ry="9"/><ellipse cx="402" cy="272" rx="16" ry="12"/>
+<ellipse cx="171" cy="299" rx="12" ry="9"/><ellipse cx="220" cy="288" rx="19" ry="13"/><ellipse cx="277" cy="293" rx="10" ry="8"/><ellipse cx="322" cy="305" rx="18" ry="12"/><ellipse cx="371" cy="305" rx="9" ry="7"/>
+<ellipse cx="204" cy="322" rx="9" ry="7"/><ellipse cx="259" cy="323" rx="16" ry="11"/>
+</g>
+<g id="melted-butter">
+<path fill="#F7C437" d="M160 190C158 156 200 140 244 136C290 130 350 142 356 178C362 206 334 216 314 226C296 236 304 266 282 268C262 270 268 240 246 238C214 236 164 226 160 190Z"/>
+</g>
+<g id="butter-pat">
+<path fill="#B97A18" d="M186 196Q190 188 200 190L246 212L314 186Q328 188 322 198L256 229Q246 233 236 229L190 207Z"/>
+<path fill="#E9A820" d="M197 163L197 190Q198 198 208 201L238 216Q247 220 256 216L309 196Q316 192 316 184L316 164L246 180Z"/>
+<path fill="#FFD63C" d="M197 163L245 189L246 219Q241 219 236 216L207 201Q197 197 197 188Z"/>
+<path fill="#FFF7A8" d="M200 156L266 133Q274 131 281 135L313 156Q320 163 311 167L253 189Q245 192 238 188L201 169Q192 161 200 156Z"/>
+</g>
+<g id="highlights">
+<path fill="#FFF8C8" d="M214 158L266 141Q277 141 273 148L227 165Q211 168 214 158Z"/>
+<ellipse cx="187" cy="199" rx="14" ry="7" transform="rotate(25 187 199)" fill="#FFF0A0"/>
+<ellipse cx="283" cy="253" rx="8" ry="10" fill="#FFE57A"/>
+<path fill="none" stroke="#FFF0BC" stroke-width="12" stroke-linecap="round" opacity=".8" d="M54 148C78 110 120 82 170 66"/>
+</g>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFD06A"/><stop offset=".5" stop-color="#FBAE42"/><stop offset="1" stop-color="#DF862B"/>
+</linearGradient>
+<radialGradient id="b" cx=".35" cy=".3" r=".75">
+<stop offset="0" stop-color="#FFE09A"/><stop offset=".6" stop-color="#F5B957"/><stop offset="1" stop-color="#E08C2C"/>
+</radialGradient>
+<clipPath id="c"><path transform="translate(256 170) rotate(-6)" d="M-190,-86 C-120,-94 110,-94 188,-86 C222,-82 236,-48 236,0 C236,48 222,82 188,86 C110,94 -120,94 -190,86 C-222,82 -236,48 -236,0 C-236,-48 -222,-82 -190,-86Z"/></clipPath>
+</defs>
+<g id="shadow"/>
+<g id="whole-roll-body" transform="translate(256 170) rotate(-6)">
+<path fill="url(#w)" d="M-190,-86 C-120,-94 110,-94 188,-86 C222,-82 236,-48 236,0 C236,48 222,82 188,86 C110,94 -120,94 -190,86 C-222,82 -236,48 -236,0 C-236,-48 -222,-82 -190,-86Z"/>
+</g>
+<g id="whole-roll-shading" transform="translate(256 170) rotate(-6)">
+<path fill="#FFD47E" opacity=".65" d="M-188,-72 C-100,-82 90,-80 170,-72 C190,-66 180,-52 160,-52 C70,-58 -90,-58 -180,-48 C-206,-48 -208,-68 -188,-72Z"/>
+<!-- folded closed end: one end flap tucked over the other -->
+<path fill="#E58F30" d="M188,-86 C222,-82 236,-48 236,0 C236,48 222,82 188,86 C172,50 166,20 168,0 C166,-30 174,-60 188,-86Z"/>
+<path fill="#FFC65C" d="M188,-86 C222,-82 236,-48 236,0 C218,16 190,22 168,6 C166,-30 174,-60 188,-86Z"/>
+<path fill="none" stroke="#B8661F" stroke-width="12" stroke-linecap="round" d="M170,8 C190,22 216,16 232,3"/>
+</g>
+<g id="whole-roll-seam" transform="translate(256 170) rotate(-6)">
+<path fill="#B8661F" d="M-62,-91 C-30,-50 40,-14 174,6 C182,10 180,24 170,24 C30,8 -56,-36 -90,-91Z"/>
+<path fill="#FFD47E" d="M-62,-91 C-30,-50 40,-14 174,6 C40,-4 -40,-44 -78,-91Z"/>
+</g>
+<g id="whole-roll-blisters" transform="translate(256 170) rotate(-6)" fill="url(#b)">
+<ellipse cx="-170" cy="-32" rx="23" ry="18"/>
+<ellipse cx="-112" cy="-62" rx="17" ry="14"/>
+<ellipse cx="-118" cy="4" rx="14" ry="12"/>
+<ellipse cx="34" cy="-60" rx="24" ry="17"/>
+<ellipse cx="108" cy="-42" rx="16" ry="14"/>
+<ellipse cx="146" cy="-70" rx="13" ry="11"/>
+</g>
+<g id="cut-roll-body" transform="translate(262 338) rotate(30)">
+<g transform="rotate(-30) translate(-262 -338)" clip-path="url(#c)"><path transform="translate(262 338) rotate(30)" fill="#B5651F" opacity=".6" d="M-96,-110 C-40,-120 70,-118 140,-102 L140,0 L-130,0 C-134,-60 -124,-100 -96,-110Z"/></g>
+<path fill="url(#w)" d="M-84,-88 C-30,-95 60,-94 132,-86 C180,-70 180,70 132,86 C60,94 -30,95 -84,88 C-116,84 -130,50 -130,0 C-130,-50 -116,-84 -84,-88Z"/>
+</g>
+<g id="cut-roll-shading" transform="translate(262 338) rotate(30)">
+<path fill="#FFE08E" opacity=".75" d="M-86,-76 C-40,-84 40,-82 90,-76 C106,-70 98,-56 80,-57 C30,-62 -30,-62 -80,-52 C-106,-50 -108,-72 -86,-76Z"/>
+<path fill="#C46F22" opacity=".55" d="M-92,-86 C-122,-72 -130,-40 -130,0 C-130,46 -118,80 -92,87 C-106,50 -108,-46 -92,-86Z"/>
+</g>
+<g id="cut-roll-blisters" transform="translate(262 338) rotate(30)" fill="url(#b)">
+<ellipse cx="-76" cy="-28" rx="23" ry="19"/>
+<ellipse cx="-20" cy="20" rx="19" ry="16"/>
+<ellipse cx="6" cy="-42" rx="17" ry="14"/>
+<ellipse cx="-70" cy="48" rx="16" ry="14"/>
+<ellipse cx="36" cy="56" rx="21" ry="15"/>
+</g>
+<!-- cut face: upright oval facing lower right, 2rx=152, 2ry=194 -->
+<g id="cut-face-rim" transform="translate(377 404) rotate(14)">
+<ellipse rx="80" ry="101" fill="#D57A24"/>
+<ellipse rx="73" ry="94" fill="#FFF0BC"/>
+</g>
+<g id="filling-base" transform="translate(377 404) rotate(14)">
+<ellipse rx="59" ry="80" fill="#D5DC85"/>
+</g>
+<g id="cabbage-shreds" transform="translate(377 404) rotate(14)" fill="none" stroke-linecap="round" stroke-width="15">
+<g stroke="#A9D04E">
+<path d="M-36,-42 Q-10,-70 26,-55"/>
+<path d="M-46,-6 Q-20,-30 8,-18"/>
+<path d="M12,-38 Q42,-22 40,8"/>
+<path d="M-40,26 Q-14,10 4,28"/>
+<path d="M-24,58 Q10,70 34,44"/>
+</g>
+<g stroke="#EEF8AE">
+<path d="M-20,-36 Q4,-42 18,-20"/>
+<path d="M-44,8 Q-34,30 -14,42"/>
+<path d="M16,16 Q34,26 34,36"/>
+</g>
+</g>
+<g id="carrot-shreds" transform="translate(377 404) rotate(14)" fill="none" stroke="#F4751C" stroke-width="13" stroke-linecap="round">
+<path d="M-8,-58 L18,-36"/>
+<path d="M-42,-20 L-18,-2"/>
+<path d="M14,4 L40,-16"/>
+<path d="M-2,58 L22,32"/>
+</g>
+<g id="pork-bits" transform="translate(377 404) rotate(14)" fill="#99533D">
+<path d="M-8,-4 Q8,-14 14,0 Q16,14 0,15 Q-14,12 -8,-4Z"/>
+<path d="M-36,40 Q-20,34 -18,47 Q-20,58 -32,54 Q-42,48 -36,40Z"/>
+<path d="M27,-44 Q41,-40 37,-28 Q27,-22 21,-31 Q20,-42 27,-44Z"/>
+</g>
+</svg>

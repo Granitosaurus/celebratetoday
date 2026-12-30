@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0.2" y1="0" x2="0.6" y2="1">
+<stop offset="0.35" stop-color="#F8B060"/><stop offset="0.75" stop-color="#EE9C48"/><stop offset="1" stop-color="#D88432"/>
+</linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0.86" stop-color="#97531F" stop-opacity="0"/><stop offset="1" stop-color="#97531F" stop-opacity="0.6"/>
+</linearGradient>
+<radialGradient id="crust" gradientUnits="userSpaceOnUse" cx="190" cy="165" r="300">
+<stop offset="0" stop-color="#FFEA95"/><stop offset="0.5" stop-color="#FFD552"/><stop offset="0.82" stop-color="#FAC23E"/><stop offset="1" stop-color="#DE9228"/>
+</radialGradient>
+<radialGradient id="hi">
+<stop offset="0" stop-color="#FFF0AE"/><stop offset="0.5" stop-color="#FFE08A" stop-opacity="0.8"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="cap">
+<path d="M32 278C32 180 124 98 256 98S480 180 480 278C482 294 466 301 451 300C438 299 432 317 414 317C398 316 391 310 376 319C360 334 344 338 328 330C312 323 300 344 278 344C260 344 252 332 234 335C214 339 202 344 184 332C170 322 158 330 140 323C122 315 122 303 103 304C84 306 77 291 62 293C44 296 30 290 32 278Z"/>
+</clipPath>
+</defs>
+<g id="bun-base">
+<path d="M20 304C20 220 120 160 256 160S492 220 492 304C492 362 468 398 420 406C370 414 310 415 256 415S142 414 92 406C44 398 20 362 20 304Z" fill="url(#side)"/>
+</g>
+<g id="bun-shade">
+<path d="M20 304C20 220 120 160 256 160S492 220 492 304C492 362 468 398 420 406C370 414 310 415 256 415S142 414 92 406C44 398 20 362 20 304Z" fill="url(#under)"/>
+</g>
+<g id="crust-cap">
+<path d="M32 278C32 180 124 98 256 98S480 180 480 278C482 294 466 301 451 300C438 299 432 317 414 317C398 316 391 310 376 319C360 334 344 338 328 330C312 323 300 344 278 344C260 344 252 332 234 335C214 339 202 344 184 332C170 322 158 330 140 323C122 315 122 303 103 304C84 306 77 291 62 293C44 296 30 290 32 278Z" fill="url(#crust)"/>
+</g>
+<g id="crust-edge">
+<path clip-path="url(#cap)" d="M32 278C30 290 44 296 62 293C77 291 84 306 103 304C122 303 122 315 140 323C158 330 170 322 184 332C202 344 214 339 234 335C252 332 260 344 278 344C300 344 312 323 328 330C344 338 360 334 376 319C391 310 398 316 414 317C432 317 438 299 451 300C466 301 482 294 480 278" fill="none" stroke="#EBA430" stroke-width="24" stroke-linejoin="round"/>
+</g>
+<g id="crust-cracks" clip-path="url(#cap)" fill="none" stroke="#BE7422" stroke-width="13" stroke-linecap="round">
+<path d="M-8 335Q80 205 286 112"/>
+<path d="M80 356Q178 202 368 112"/>
+<path d="M174 366Q274 210 458 126"/>
+<path d="M272 374Q366 232 522 166"/>
+<path d="M520 335Q432 205 226 112"/>
+<path d="M432 356Q334 202 144 112"/>
+<path d="M338 366Q238 210 54 126"/>
+<path d="M240 374Q146 232 -10 166"/>
+</g>
+<g id="tile-highlights" fill="url(#hi)">
+<ellipse cx="164" cy="208" rx="32" ry="23"/>
+<ellipse cx="252" cy="206" rx="34" ry="24"/>
+<ellipse cx="208" cy="171" rx="30" ry="20"/>
+<ellipse cx="253" cy="138" rx="26" ry="17"/>
+<ellipse cx="208" cy="250" rx="33" ry="23"/>
+<ellipse cx="300" cy="172" rx="29" ry="19"/>
+<ellipse cx="120" cy="177" rx="24" ry="16"/>
+<ellipse cx="342" cy="212" rx="27" ry="20"/>
+</g>
+<g id="crust-shine">
+<ellipse cx="160" cy="156" rx="74" ry="34" transform="rotate(-28 160 156)" fill="url(#hi)" opacity="0.7"/>
+</g>
+</svg>

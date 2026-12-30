@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="b" d="M-59-81C-100-170 100-170 59-81C131-148 193 43 95 31C181 79 19 196 0 100C-19 196-181 79-95 31C-193 43-131-148-59-81Z"/>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#57353B"/><stop offset="1" stop-color="#2C181C"/></linearGradient>
+<radialGradient id="top" gradientUnits="userSpaceOnUse" cx="-45" cy="-55" r="220"><stop offset="0" stop-color="#FCD0DA"/><stop offset=".55" stop-color="#F6A9BB"/><stop offset="1" stop-color="#EE8EA6"/></radialGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="-145" y1="0" x2="145" y2="0"><stop offset="0" stop-color="#DC718E"/><stop offset="1" stop-color="#B84C6C"/></linearGradient>
+<linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCF59A"/><stop offset="1" stop-color="#A6D05C"/></linearGradient>
+<radialGradient id="hl"><stop offset="0" stop-color="#FFF0F2"/><stop offset=".55" stop-color="#FCDDE3" stop-opacity=".85"/><stop offset="1" stop-color="#FCDDE3" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="292" rx="236" ry="178" fill="#1E1012"/></g>
+<g id="plate"><ellipse cx="256" cy="275" rx="236" ry="178" fill="url(#pl)"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="275" rx="228" ry="170" fill="none" stroke="#C4453A" stroke-width="15"/></g>
+<g id="sweet-shadow"><use href="#b" fill="#17090C" opacity=".6" transform="translate(262 291) scale(1.03 .68)"/></g>
+<g id="leaf-sweet" transform="translate(389 362) rotate(-40)">
+<path d="M-52 8C-30-30 22-34 56-2C28 34-24 36-52 8Z" fill="#719C40" transform="translate(0 11)"/>
+<path d="M-52 8C-30-30 22-34 56-2C28 34-24 36-52 8Z" fill="url(#lf)"/>
+</g>
+<g id="leaf-vein" transform="translate(389 362) rotate(-40)"><path d="M-40 7Q0-6 40-2" fill="none" stroke="#709A3A" stroke-width="10" stroke-linecap="round"/></g>
+<g id="blossom-side" fill="url(#side)">
+<use href="#b" transform="translate(250 282) scale(1 .66)"/>
+<use href="#b" transform="translate(250 275) scale(1.01 .66)"/>
+<use href="#b" transform="translate(250 268) scale(1.015 .66)"/>
+<use href="#b" transform="translate(250 261) scale(1.015 .66)"/>
+<use href="#b" transform="translate(250 254) scale(1.01 .66)"/>
+<use href="#b" transform="translate(250 247) scale(1 .66)"/>
+</g>
+<g id="blossom-petals"><use href="#b" fill="url(#top)" transform="translate(250 240) scale(1 .66)"/></g>
+<g id="petal-highlights" fill="url(#hl)" opacity=".65">
+<ellipse cx="243" cy="173" rx="44" ry="25"/>
+<ellipse cx="162" cy="221" rx="43" ry="27" transform="rotate(-18 162 221)"/>
+<ellipse cx="338" cy="220" rx="38" ry="23" opacity=".75"/>
+<ellipse cx="193" cy="292" rx="35" ry="22" opacity=".8"/>
+<ellipse cx="303" cy="292" rx="33" ry="20" opacity=".6"/>
+</g>
+<g id="petal-grooves" fill="#C44A6E" transform="translate(250 240) scale(1 .66)">
+<!-- pressed grooves from the centre out to each notch -->
+<path id="g" d="M-7 0Q-14-55-7-101L0-98L7-101Q14-55 7 0Z" transform="rotate(36)"/>
+<use href="#g" transform="rotate(72)"/>
+<use href="#g" transform="rotate(144)"/>
+<use href="#g" transform="rotate(216)"/>
+<use href="#g" transform="rotate(288)"/>
+</g>
+<g id="blossom-centre">
+<ellipse cx="251" cy="244" rx="33" ry="24" fill="#B9566A" opacity=".55"/>
+<ellipse cx="250" cy="238" rx="30" ry="22" fill="#D99A1E"/>
+<g fill="#F2C443"><circle cx="232" cy="237" r="10"/><circle cx="267" cy="238" r="10"/><circle cx="241" cy="225" r="10"/><circle cx="260" cy="226" r="10"/><circle cx="241" cy="249" r="10"/><circle cx="259" cy="250" r="10"/><circle cx="250" cy="236" r="11"/></g>
+<g fill="#FFE486"><circle cx="229" cy="234" r="4"/><circle cx="238" cy="222" r="4.5"/><circle cx="257" cy="223" r="4.5"/><circle cx="247" cy="233" r="5"/><circle cx="264" cy="235" r="4"/><circle cx="238" cy="246" r="4"/><circle cx="256" cy="247" r="4"/></g>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF9F3"/><stop offset="1" stop-color="#DDD7CB"/></linearGradient>
+<linearGradient id="ps" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9C1B3"/><stop offset="1" stop-color="#A49B8D"/></linearGradient>
+<linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6BEB0"/><stop offset=".6" stop-color="#E6E1D7"/><stop offset="1" stop-color="#F4F1EA"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A3A18"/><stop offset="1" stop-color="#5C270F"/></linearGradient>
+<linearGradient id="bf" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#FFC48A"/><stop offset=".5" stop-color="#E89658"/><stop offset="1" stop-color="#C06C36"/></linearGradient>
+<linearGradient id="bb" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#E29458"/><stop offset="1" stop-color="#B86834"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#94E872"/><stop offset="1" stop-color="#55BE48"/></linearGradient>
+<linearGradient id="rd" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#FF8468"/><stop offset="1" stop-color="#EC4A3C"/></linearGradient>
+<path id="beef" d="M-64,-10 Q-63,-22 -50,-22 Q-36,-20 -26,-24 Q-10,-25 2,-20 Q14,-19 26,-23 Q42,-25 54,-20 Q66,-16 62,-5 Q60,2 65,10 Q66,22 52,22 Q40,19 30,22 Q18,25 6,20 Q-8,18 -20,23 Q-36,25 -48,20 Q-65,20 -63,9 Q-60,1 -64,-10Z"/>
+<path id="pep" d="M-64,16 C-42,-36 42,-36 64,16 C68,29 48,37 42,26 C22,-4 -22,-4 -42,26 C-48,37 -68,29 -64,16Z"/>
+<path id="edge" d="M-49,21 C-27,-13 27,-13 49,21" fill="none" stroke-width="11" stroke-linecap="round"/>
+</defs>
+<g id="plate-shadow"><path d="M20,310 C20,375 126,428 256,428 C386,428 492,375 492,310 L492,320 C492,395 386,456 256,456 C126,456 20,395 20,320Z" fill="url(#ps)"/></g>
+<g id="plate"><ellipse cx="256" cy="310" rx="236" ry="118" fill="url(#pl)"/></g>
+<g id="plate-well"><ellipse cx="256" cy="311" rx="207" ry="99" fill="url(#wl)"/></g>
+<g id="sauce">
+<path d="M62,318 C60,286 100,262 140,262 L372,260 C420,264 456,290 448,322 C452,350 420,358 402,368 C380,394 326,386 296,397 C254,410 214,390 176,392 C132,392 122,370 94,360 C70,350 60,338 62,318Z" fill="url(#sc)"/>
+<path d="M90,325 C90,240 150,115 256,108 C366,105 424,238 424,322 C390,385 128,388 90,325Z" fill="#8C421C"/>
+</g>
+<g id="onion-slices" fill="none" stroke="#FBEBC4" stroke-linecap="round">
+<path d="M101,328 C84,286 103,246 138,228" stroke-width="19"/>
+<path d="M352,160 Q398,176 408,224" stroke-width="19"/>
+</g>
+<g id="peppers-back">
+<g transform="translate(203,133) rotate(-18) scale(.95)"><use href="#pep" fill="url(#gr)"/><use href="#edge" stroke="#DDF7B8"/></g>
+<g transform="translate(317,142) rotate(27) scale(.95)"><use href="#pep" fill="url(#rd)"/><use href="#edge" stroke="#FFC4B0"/></g>
+</g>
+<g id="beef-back" fill="url(#bb)">
+<use href="#beef" transform="translate(258,156) rotate(8) scale(.95)"/>
+<use href="#beef" transform="translate(160,201) rotate(-40)"/>
+<use href="#beef" transform="translate(358,224) rotate(42)"/>
+</g>
+<g id="peppers-green">
+<g transform="translate(236,207) rotate(-32)"><use href="#pep" fill="url(#gr)"/><use href="#edge" stroke="#DDF7B8"/></g>
+<g transform="translate(130,268) rotate(-58)"><use href="#pep" fill="url(#gr)"/><use href="#edge" stroke="#DDF7B8"/></g>
+<g transform="translate(386,285) rotate(48)"><use href="#pep" fill="url(#gr)"/><use href="#edge" stroke="#DDF7B8"/></g>
+<g transform="translate(266,358) rotate(174)"><use href="#pep" fill="url(#gr)"/><use href="#edge" stroke="#DDF7B8"/></g>
+</g>
+<g id="peppers-red">
+<g transform="translate(327,220) rotate(18)"><use href="#pep" fill="url(#rd)"/><use href="#edge" stroke="#FFC4B0"/></g>
+<g transform="translate(155,340) rotate(24) scale(.95)"><use href="#pep" fill="url(#rd)"/><use href="#edge" stroke="#FFC4B0"/></g>
+</g>
+<g id="beef-front" fill="url(#bf)">
+<use href="#beef" transform="translate(196,260) rotate(22)"/>
+<use href="#beef" transform="translate(304,281) rotate(-25) scale(1.03)"/>
+<use href="#beef" transform="translate(214,319) rotate(-16)"/>
+<use href="#beef" transform="translate(344,342) rotate(22)"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFF3E0" stroke-width="13" stroke-linecap="round">
+<path d="M167,240 Q184,240 200,248"/>
+<path d="M275,282 Q288,270 306,265"/>
+<path d="M186,317 Q198,308 215,305"/>
+<path d="M325,325 Q340,327 354,335"/>
+<path d="M237,143 Q252,141 267,143"/>
+</g>
+</svg>

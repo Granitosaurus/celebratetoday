@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDEAF2"/><stop offset="1" stop-color="#6FA3B5"/></linearGradient>
+<linearGradient id="stem" x1="0" x2="1"><stop offset="0" stop-color="#C6E6EF"/><stop offset="1" stop-color="#6FA3B5"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3EDF4"/><stop offset=".5" stop-color="#B9DCE6"/><stop offset="1" stop-color="#7FB3C5"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2=".7"><stop offset="0" stop-color="#FFFCF4"/><stop offset=".55" stop-color="#FBF1DE"/><stop offset="1" stop-color="#E3CFAE"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FAEDD3"/></linearGradient>
+<linearGradient id="mound" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5DA62"/><stop offset="1" stop-color="#86AE3E"/></linearGradient>
+<linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F28BA8"/><stop offset="1" stop-color="#D4507A"/></linearGradient>
+</defs>
+<g id="glass-foot">
+<ellipse cx="256" cy="464" rx="100" ry="26" fill="#6FA3B5"/>
+<ellipse cx="256" cy="456" rx="100" ry="24" fill="url(#foot)"/>
+</g>
+<g id="glass-stem">
+<path d="M228 326 H284 C270 360 270 420 298 452 C280 466 232 466 214 452 C242 420 242 360 228 326 Z" fill="url(#stem)"/>
+<ellipse cx="256" cy="356" rx="30" ry="12" fill="#8FC0D0"/>
+</g>
+<g id="bowl-back">
+<path d="M61 84 C61 56 148 35 256 35 S451 56 451 84 C446 240 372 341 256 341 S66 240 61 84 Z" fill="url(#glass)"/>
+</g>
+<g id="pudding-body">
+<path d="M80 102 C80 126 159 146 256 146 S432 126 432 102 C426 226 362 317 256 317 S86 226 80 102 Z" fill="url(#body)"/>
+</g>
+<g id="pudding-surface">
+<ellipse cx="256" cy="102" rx="176" ry="45" fill="url(#top)"/>
+</g>
+<g id="pistachio-mound" transform="translate(256 139) scale(.88) translate(-256 -139)">
+<path d="M184 115 C190 92 214 54 252 50 C292 48 318 90 330 114 C312 137 204 139 184 115 Z" fill="url(#mound)"/>
+</g>
+<g id="pistachio-pieces" transform="translate(256 139) scale(.88) translate(-256 -139)">
+<path d="M236 55 L258 43 L272 59 L254 72 Z" fill="#D2EE8C"/>
+<path d="M208 76 L232 68 L240 88 L218 94 Z" fill="#668F2E"/>
+<path d="M260 75 L284 67 L294 86 L271 96 Z" fill="#D2EE8C"/>
+<path d="M186 104 L206 93 L220 111 L200 122 Z" fill="#D2EE8C"/>
+<path d="M230 99 L254 91 L265 112 L240 119 Z" fill="#739C33"/>
+<path d="M289 101 L309 92 L325 111 L303 122 Z" fill="#739C33"/>
+<path d="M208 123 L229 119 L233 137 L214 138 Z" fill="#668F2E"/>
+<path d="M265 121 L288 113 L295 133 L272 139 Z" fill="#D2EE8C"/>
+</g>
+<g id="rose-petals" fill="url(#petal)">
+<path transform="translate(137 108) rotate(-18)" d="M-36 2 C-28 -14 -6 -24 18 -22 C32 -21 40 -12 32 -3 C40 4 36 18 20 21 C-4 24 -28 16 -36 2 Z"/>
+<path transform="translate(362 80) rotate(200) scale(.9)" d="M-36 2 C-28 -14 -6 -24 18 -22 C32 -21 40 -12 32 -3 C40 4 36 18 20 21 C-4 24 -28 16 -36 2 Z"/>
+<path transform="translate(358 126) rotate(160) scale(.9)" d="M-36 2 C-28 -14 -6 -24 18 -22 C32 -21 40 -12 32 -3 C40 4 36 18 20 21 C-4 24 -28 16 -36 2 Z"/>
+</g>
+<g id="bowl-front">
+<path d="M61 84 C66 240 140 341 256 341 S446 240 451 84 L432 102 C426 226 362 317 256 317 S86 226 80 102 Z" fill="url(#glass)" opacity=".75"/>
+<path d="M63 110 C76 249 148 339 256 339 S436 249 449 110" fill="none" stroke="#6FA3B5" stroke-width="7" stroke-linecap="round"/>
+<path d="M65 84 C65 57 150 39 256 39 S447 57 447 84" fill="none" stroke="#6FA3B5" stroke-width="8" opacity=".8"/>
+<path d="M65 84 C65 120 150 160 256 160 S447 120 447 84" fill="none" stroke="#6FA3B5" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="glass-highlight" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+<path d="M98 172 C112 232 140 270 174 296" stroke-width="18" opacity=".85"/>
+<path d="M196 466 Q216 474 240 475" stroke-width="10" opacity=".8"/>
+<path d="M245 376 C248 395 246 415 238 432" stroke-width="10" opacity=".75"/>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CC8C4E"/><stop offset=".55" stop-color="#B4743C"/><stop offset="1" stop-color="#94592D"/></linearGradient>
+<radialGradient id="jg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#CC2239"/><stop offset="1" stop-color="#AA162D"/></radialGradient>
+<linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="80" y1="90" x2="430" y2="370"><stop offset="0" stop-color="#E2A564"/><stop offset=".5" stop-color="#C88541"/><stop offset="1" stop-color="#AC6A32"/></linearGradient>
+<clipPath id="in"><ellipse cx="256" cy="227" rx="191" ry="110"/></clipPath>
+<path id="flake" d="M-25 0C-17-15 8-18 23-6Q28 0 23 6C8 17-14 13-25 0Z"/>
+</defs>
+<g id="ground-shadow"/>
+<g id="tart-side"><path d="M20 227V286C20 367 126 433 256 433S492 367 492 286V227Z" fill="url(#side)"/></g>
+<g id="tart-base"><ellipse cx="256" cy="227" rx="236" ry="147" fill="#B9773F"/></g>
+<g id="jam"><ellipse cx="256" cy="227" rx="191" ry="110" fill="url(#jg)"/></g>
+<g id="jam-highlights" fill="#E04552">
+<ellipse cx="247" cy="139" rx="12" ry="6"/>
+<ellipse cx="164" cy="180" rx="12" ry="6"/>
+<ellipse cx="247" cy="222" rx="12" ry="6"/>
+<ellipse cx="330" cy="180" rx="12" ry="6"/>
+<ellipse cx="164" cy="263" rx="12" ry="6"/>
+</g>
+<g id="lattice-back" clip-path="url(#in)">
+<g transform="translate(256 238) scale(1 .6) rotate(45)" fill="#560815" opacity=".6">
+<path d="M-215-167H215v39H-215ZM-215-69H215v39H-215ZM-215 30H215v39H-215ZM-215 128H215v39H-215Z"/>
+</g>
+<g transform="translate(256 227) scale(1 .6) rotate(45)" fill="#D69450">
+<path d="M-215-167H215v39H-215ZM-215-69H215v39H-215ZM-215 30H215v39H-215ZM-215 128H215v39H-215Z"/>
+</g>
+</g>
+<g id="lattice-front" clip-path="url(#in)">
+<g transform="translate(256 238) scale(1 .6) rotate(-45)" fill="#560815" opacity=".55">
+<path d="M-215-167H215v39H-215ZM-215-69H215v39H-215ZM-215 30H215v39H-215ZM-215 128H215v39H-215Z"/>
+</g>
+<g transform="translate(256 227) scale(1 .6) rotate(-45)" fill="#E6AC68">
+<path d="M-215-167H215v39H-215ZM-215-69H215v39H-215ZM-215 30H215v39H-215ZM-215 128H215v39H-215Z"/>
+</g>
+</g>
+<g id="rim">
+<path d="M20 227a236 147 0 1 0 472 0a236 147 0 1 0-472 0ZM67 227a189 108 0 1 0 378 0a189 108 0 1 0-378 0Z" fill="url(#rg)" fill-rule="evenodd"/>
+<ellipse cx="256" cy="227" rx="189" ry="108" fill="none" stroke="#8E5326" stroke-width="7"/>
+</g>
+<g id="rim-highlight" fill="none" stroke-linecap="round">
+<path d="M32 222C38 145 135 87 256 87S450 130 475 195" stroke="#F0C080" stroke-width="10" opacity=".85"/>
+<path d="M36 258C62 324 150 368 256 368S450 324 476 258" stroke="#E8AE6C" stroke-width="10" opacity=".85"/>
+</g>
+<g id="almond-flakes">
+<g fill="#77421C" opacity=".7">
+<use href="#flake" transform="translate(463 266) rotate(-57)"/>
+<use href="#flake" transform="translate(408 323) rotate(-40)"/>
+<use href="#flake" transform="translate(313 356) rotate(0)"/>
+<use href="#flake" transform="translate(203 356) rotate(0)"/>
+<use href="#flake" transform="translate(108 323) rotate(40)"/>
+<use href="#flake" transform="translate(53 266) rotate(57)"/>
+<use href="#flake" transform="translate(53 200) rotate(-57)"/>
+<use href="#flake" transform="translate(108 143) rotate(-40)"/>
+<use href="#flake" transform="translate(203 110) rotate(0)"/>
+<use href="#flake" transform="translate(313 110) rotate(0)"/>
+<use href="#flake" transform="translate(408 143) rotate(40)"/>
+<use href="#flake" transform="translate(463 200) rotate(57)"/>
+</g>
+<g fill="#FBEAC4">
+<use href="#flake" transform="translate(461 260) rotate(-57)"/>
+<use href="#flake" transform="translate(406 317) rotate(-40)"/>
+<use href="#flake" transform="translate(311 350) rotate(0)"/>
+<use href="#flake" transform="translate(201 350) rotate(0)"/>
+<use href="#flake" transform="translate(106 317) rotate(40)"/>
+<use href="#flake" transform="translate(51 260) rotate(57)"/>
+<use href="#flake" transform="translate(51 194) rotate(-57)"/>
+<use href="#flake" transform="translate(106 137) rotate(-40)"/>
+<use href="#flake" transform="translate(201 104) rotate(0)"/>
+<use href="#flake" transform="translate(311 104) rotate(0)"/>
+<use href="#flake" transform="translate(406 137) rotate(40)"/>
+<use href="#flake" transform="translate(461 194) rotate(57)"/>
+</g>
+</g>
+</svg>
