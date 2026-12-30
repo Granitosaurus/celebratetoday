@@ -7,6 +7,7 @@ migrations appended to `_migrate`.
 from __future__ import annotations
 
 import sqlite3
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -454,6 +455,21 @@ def init_db(path: Path | None = None) -> None:
             conn.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
 
 
+_writes = 0
+_writes_lock = threading.Lock()
+
+
+def writes() -> int:
+    """How many times this process has written to the database, for `memo.Memo`."""
+    return _writes
+
+
+def _count_write() -> None:
+    global _writes
+    with _writes_lock:
+        _writes += 1
+
+
 @contextmanager
 def _transaction(path: Path | None, begin: str, read_only: bool) -> Iterator[sqlite3.Connection]:
     conn = sqlite3.connect(path or settings.db_path, timeout=10, isolation_level=None)
@@ -466,6 +482,8 @@ def _transaction(path: Path | None, begin: str, read_only: bool) -> Iterator[sql
         conn.execute(begin)
         yield conn
         conn.execute("COMMIT")
+        if not read_only:
+            _count_write()
     except BaseException:
         if conn.in_transaction:  # BEGIN itself may be what failed
             conn.execute("ROLLBACK")

@@ -589,6 +589,7 @@ def test_import_curated_calendar(client):
 def test_event_filter_urls_are_kept_away_from_crawlers(client):
     robots = client.get("/robots.txt").text
     assert "Disallow: /events?" in robots
+    assert "Disallow: /*?story=\nDisallow: /*&story=\n" in robots
     bare = client.get("/events").text
     assert 'name="robots"' not in bare  # the unfiltered library stays indexable
     assert 'rel="nofollow"' in bare  # ...but its facet links aren't followed

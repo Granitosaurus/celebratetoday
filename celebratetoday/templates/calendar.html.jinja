@@ -88,6 +88,10 @@
 {% set story_url = '?story=%d' if year == this_year else '?y=' ~ year ~ '&story=%d' %}
 {{ browse_cycle(browse, browse_at, browse_first, browse_total, story_url % browse_prev, story_url % browse_next, liked_events, clipped, user, show_cal=false, cls='ruled') }}
 <div id="calendar-days">
+{# Nothing in the list depends on the visitor but the owner's ✕, so everyone else shares it. #}
+{% set days = none if can_add else shared.html.get(ui_lang) %}
+{% if not days %}
+{% set days %}
 {% for m, items in by_month.items() %}
 <section class="mt-8">
   <header class="section-head"><h2 class="section-title"><a class="hl" href="/month/{{ m }}">{{ month_title(m) }}</a></h2></header>
@@ -100,5 +104,9 @@
   </ul>
 </section>
 {% else %}<div class="box mt-8">{{ t('No events yet.') }}</div>{% endfor %}
+{% endset %}
+{% if not can_add %}{% set days = shared.keep(ui_lang, days) %}{% endif %}
+{% endif %}
+{{ days }}
 </div>
 {% endblock %}

@@ -48,7 +48,9 @@ def assetlinks() -> list[dict]:
 def robots() -> Response:
     body = (
         "User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nDisallow: /admin\n"
-        "Disallow: /my/\nDisallow: /pebble/\nDisallow: /events?\nDisallow: /events/new\n\n"
+        "Disallow: /my/\nDisallow: /pebble/\nDisallow: /events?\nDisallow: /events/new\n"
+        # a carousel's position: the same page again, for every event, year and language
+        "Disallow: /*?story=\nDisallow: /*&story=\n\n"
         f"Sitemap: {settings.url('/sitemap.xml')}\n"
     )
     return Response(body, media_type="text/plain", headers=SHARED_HOUR)
