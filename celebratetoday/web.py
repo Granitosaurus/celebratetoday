@@ -8,10 +8,11 @@ from urllib.parse import urlencode
 
 from litestar import Request
 from litestar.connection import ASGIConnection
+from litestar.enums import MediaType
 from litestar.exceptions import NotAuthorizedException, NotFoundException
 from litestar.handlers.base import BaseRouteHandler
 from litestar.middleware.rate_limit import RateLimitConfig
-from litestar.response import Template
+from litestar.response import Response, Template
 
 from . import cards, dates, db, i18n, services, ui
 from .config import (
@@ -226,6 +227,18 @@ def _language_context(request: Request, context: dict[str, Any]) -> dict[str, An
     return extra
 
 
+class _Page(Template):
+    """A template rendered as soon as it is made, in the handler's thread. Litestar renders a
+    `Template` on the event loop, where a large page holds up every other request."""
+
+    def __init__(self, request: Request, template: str, **kwargs: Any) -> None:
+        super().__init__(template, media_type=MediaType.HTML, **kwargs)
+        page = request.app.template_engine.get_template(template)
+        self.content = page.render(**self.create_template_context(request))
+
+    to_asgi_response = Response.to_asgi_response
+
+
 def render(request: Request, template: str, status_code: int = 200, **context: Any) -> Template:
     flashes = request.session.pop("flash", []) if "session" in request.scope else []
     context.setdefault("user", None)
@@ -243,7 +256,8 @@ def render(request: Request, template: str, status_code: int = 200, **context: A
         context["error"] = ui.tr(context["ui_lang"], error.template, **error.params)
     elif isinstance(error, str):
         context["error"] = ui.tr(context["ui_lang"], error)
-    return Template(
+    return _Page(
+        request,
         template,
         status_code=status_code,
         # Every page holds the visitor's CSRF token and login, so only their browser may keep it,

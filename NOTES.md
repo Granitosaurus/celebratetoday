@@ -231,6 +231,16 @@ nothing under `/static` was cached until now.
   private, ours are public build output whose URL changes with the content. Cards can show a
   user's event, hence only an hour.
 - **Pages can't be cached at the edge**: each holds the visitor's CSRF token, login and language.
+- **Calendar pages share their events and day list in memory** (`memo.py`,
+  `services.calendar_year`, 2026-12-30): a crawler walking `?story=<n>` over every event, year
+  and language made each request read and render up to 3,000 events. Any write through
+  `db.connect` drops everything remembered; writes from outside the process (`ct` in the
+  container) show within a minute. What it returns is shared between requests: copy an event
+  before changing it. Pass `db.writes()` taken *before* `db.read()`, or an old snapshot could be
+  kept as new. The owner's own list has forms with their CSRF token and is never kept.
+- **Pages render in the handler's thread** (`web._Page`), not on the event loop as Litestar does
+  with a `Template`, so a large page doesn't hold up the others.
+- **`assets.digest` looks at a file at most every 5 seconds**: a page can show 1,400 images.
 - **Cloudflare ignores `Vary`** for Accept-Language and Cookie. A Cache Rule for the JSON would
   be safe only because the answers without a language in the URL are `private`.
 - **Browser Cache TTL** in the Cloudflare zone must be "Respect Existing Headers". Its default

@@ -60,8 +60,14 @@ def _story(value: str) -> int:
 
 
 def _decorate(conn, user, events: list[dict], lang: str) -> dict:
-    """Context every event list needs: which ones the viewer liked, their calendars, and the
-    public calendar each card names in its corner."""
+    """Context every event list needs: `_marks`, and the public calendar each card names in its
+    corner."""
+    corner = services.event_calendars(conn, [e["id"] for e in events], lang)
+    return _marks(conn, user, events) | {"event_cal": corner}
+
+
+def _marks(conn, user, events: list[dict]) -> dict:
+    """What the viewer did with these events: which ones they liked, and their calendars."""
     ids = [e["id"] for e in events]
     mine = services.user_calendars(conn, user["id"]) if user else []
     return {
@@ -69,7 +75,6 @@ def _decorate(conn, user, events: list[dict], lang: str) -> dict:
         "my_calendars": mine,
         "clipped": services.clipped_events(conn, user, ids),
         "clip_to": services.clip_choices(conn, user, mine),
-        "event_cal": services.event_calendars(conn, ids, lang),
     }
 
 
@@ -842,9 +847,7 @@ def calendar_create(request: Request, user: NamedDependency[dict | None], data: 
     return Redirect(services.calendar_url(c) + "/edit")
 
 
-def _browse(
-    conn, user, c: dict, events: list[dict], story: str, lang: str, this_year: bool
-) -> dict:
+def _browse(conn, user, c: dict, events: list[dict], story: str, this_year: bool) -> dict:
     """Context of a calendar page's carousel: a window of its events around the one on show,
     `story` (its place in the calendar's year) or else the first from today on, or the year's
     first when the page is on another year. Name-day calendars
@@ -866,7 +869,7 @@ def _browse(
         window = [events[(first + i) % total] for i in range(2 * BROWSE_EACH_WAY + 1)]
     else:
         first, window = 0, events
-    ctx = _decorate(conn, user, window, lang)
+    ctx = _marks(conn, user, window)
     return {
         "browse": window,
         "browse_at": (at - first) % total if total else 0,
@@ -917,6 +920,7 @@ def _calendar_page(
     itself."""
     lang = i18n.request_lang(request, user)
     today, year = dates.today(), _year(y)
+    writes = db.writes()  # before the snapshot, see memo.Memo.get
     with db.read() as conn:
         c = services.get_calendar_by_path(conn, acct, slug)
         if not services.can_view_calendar(c, user):
@@ -926,12 +930,15 @@ def _calendar_page(
             return Redirect(services.calendar_url(c) + suffix, status_code=301)
         services.translate_calendars(conn, [c], lang)
         years = services.calendar_years(conn, c["id"])
-        events = services.calendar_events(conn, c["id"], None if story is None else (year,))
-        services.translate_events(conn, events, lang)
+        if story is None:
+            events = services.translate_events(conn, services.calendar_events(conn, c["id"]), lang)
+        else:
+            extra["shared"] = services.calendar_year(conn, c["id"], year, lang, writes)
+            events = extra["shared"].events
         liked = services.liked_calendar_ids(conn, user, [c["id"]])
         unrev = services.unreviewed_events(conn, [c["id"]]).get(c["id"])
         if story is not None:
-            extra |= _browse(conn, user, c, events, story, lang, year == today.year)
+            extra |= _browse(conn, user, c, events, story, year == today.year)
         extra["can_add"] = bool(user) and c["owner_id"] == user["id"] and story is not None
         if extra["can_add"]:
             extra["find"], extra["tag"], page = add or ("", "", 1)

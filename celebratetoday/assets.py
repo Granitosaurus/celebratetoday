@@ -9,6 +9,7 @@ See "Caching" in NOTES.md.
 from __future__ import annotations
 
 import hashlib
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -22,13 +23,24 @@ def _digest(path: Path, mtime_ns: int, size: int) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:10]
 
 
+RECHECK_SECONDS = 5  # a page can show thousands of images: don't ask the disk for each
+_checked: dict[Path, tuple[float, str]] = {}
+
+
 def digest(path: Path) -> str | None:
-    """A short hash of the file's content, or None without a file. Read once per change."""
+    """A short hash of the file's content, or None without a file. Read once per change, which
+    is noticed within `RECHECK_SECONDS`."""
+    now = time.monotonic()
+    hit = _checked.get(path)
+    if hit and now - hit[0] < RECHECK_SECONDS:
+        return hit[1]
     try:
         stat = path.stat()
-        return _digest(path, stat.st_mtime_ns, stat.st_size)
+        found = _digest(path, stat.st_mtime_ns, stat.st_size)
     except OSError:
         return None
+    _checked[path] = (now, found)
+    return found
 
 
 def url(name: str, file: Path | None = None) -> str:

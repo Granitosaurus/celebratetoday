@@ -13,13 +13,15 @@ import json
 import re
 import secrets
 import sqlite3
-from dataclasses import replace
+from dataclasses import dataclass, field, replace
 from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from . import bluesky, dates, db, emoji, i18n, mastodon, moving
+from markupsafe import Markup
+
+from . import bluesky, dates, db, emoji, i18n, mastodon, memo, moving
 from .config import settings
 from .slugs import private_slug, slugify, unique_slug
 
@@ -1731,8 +1733,9 @@ def fill_site_calendars(conn: sqlite3.Connection, rebuild: bool = False) -> dict
     return added
 
 
-def _by_date(e: dict) -> tuple:
-    return (e["month"], e["day"], -e["likes"], -e["popularity"], e["name"].lower())
+def _by_date(e: dict, name: str | None = None) -> tuple:
+    """Sort key. `name` is the stored one, if the event shows another by now (a translation)."""
+    return (e["month"], e["day"], -e["likes"], -e["popularity"], (name or e["name"]).lower())
 
 
 def calendar_events(
@@ -1741,6 +1744,14 @@ def calendar_events(
     """Events in a calendar in date order, each with the calendar's emoji applied. With
     `years`, the ones that fall in those years, dated: a moving event is there once per date.
     Without, everything in the calendar once."""
+    rows = calendar_rows(conn, calendar_id)
+    if years is not None:
+        rows = in_years(rows, calendar_dates(conn, calendar_id, years), years)
+    return sorted(rows, key=_by_date)
+
+
+def calendar_rows(conn: sqlite3.Connection, calendar_id: int) -> list[dict]:
+    """Everything in a calendar once, in no order, each with the calendar's emoji applied."""
     rows = conn.execute(
         """SELECT e.*, u.acct AS owner_acct, u.banned AS owner_banned,
                   (SELECT COUNT(*) FROM event_likes l WHERE l.event_id = e.id) AS likes,
@@ -1750,21 +1761,72 @@ def calendar_events(
            WHERE ce.calendar_id = ?""",
         (calendar_id,),
     ).fetchall()
-    if years is not None:
-        when: dict[int, list[dict]] = {}
-        for d in conn.execute(
-            "SELECT d.* FROM calendar_events ce JOIN event_dates d ON d.event_id = ce.event_id"
-            " WHERE ce.calendar_id = ? AND d.year IN (SELECT value FROM json_each(?))"
-            " ORDER BY d.year, d.month, d.day",
-            (calendar_id, json.dumps(years)),
-        ):
-            at = {"year": d["year"], "month": d["month"], "day": d["day"]}
-            when.setdefault(d["event_id"], []).append(at)
-        plain = [r for r in rows if not r["moves"] and (r["year"] is None or r["year"] in years)]
-        rows = plain + [r | at for r in rows if r["moves"] for at in when.get(r["id"], [])]
     for r in rows:
         r["shown_emoji"] = r["emoji_override"] or r["emoji"]
-    return sorted(rows, key=_by_date)
+    return rows
+
+
+def calendar_dates(
+    conn: sqlite3.Connection, calendar_id: int, years: tuple[int, ...]
+) -> dict[int, list[dict]]:
+    """The dates of a calendar's moving events in those years, by event id."""
+    when: dict[int, list[dict]] = {}
+    for d in conn.execute(
+        "SELECT d.* FROM calendar_events ce JOIN event_dates d ON d.event_id = ce.event_id"
+        " WHERE ce.calendar_id = ? AND d.year IN (SELECT value FROM json_each(?))"
+        " ORDER BY d.year, d.month, d.day",
+        (calendar_id, json.dumps(years)),
+    ):
+        at = {"year": d["year"], "month": d["month"], "day": d["day"]}
+        when.setdefault(d["event_id"], []).append(at)
+    return when
+
+
+def in_years(rows: list[dict], when: dict[int, list[dict]], years: tuple[int, ...]) -> list[dict]:
+    """The `calendar_rows` that fall in those years, a moving event once per date in `when`."""
+    plain = [r for r in rows if not r["moves"] and (r["year"] is None or r["year"] in years)]
+    return plain + [r | at for r in rows if r["moves"] for at in when.get(r["id"], [])]
+
+
+_shared_rows = memo.Memo(16)  # up to ~5 MB each, for the largest name-day calendars
+
+
+@dataclass(slots=True)
+class CalendarYear:
+    """A calendar's events in one year, in date order and translated, shared by every request
+    for its page (`calendar_year`). `html` is their list as rendered, by interface language."""
+
+    events: list[dict]
+    html: dict[str, Markup] = field(default_factory=dict)
+
+    def keep(self, ui_lang: str, html: Markup) -> Markup:
+        self.html[ui_lang] = html
+        return html
+
+
+_shared_years = memo.Memo(128)  # mostly the html, up to ~0.6 MB each
+
+
+def calendar_year(
+    conn: sqlite3.Connection, calendar_id: int, year: int, lang: str, writes: int
+) -> CalendarYear:
+    """`calendar_events` for one year in `lang`, remembered (see `memo`; `writes` is from
+    before `conn` was opened). Read-only: copy an event before changing it. The events are kept
+    once per language and not per year, as only the moving ones differ."""
+    db_path = str(settings.db_path)
+
+    def load_rows() -> tuple[list[dict], dict[int, str]]:
+        rows = calendar_rows(conn, calendar_id)
+        stored = {r["id"]: r["name"] for r in rows}  # the order is by these in every language
+        return translate_events(conn, rows, lang), stored
+
+    def load() -> CalendarYear:
+        rows, stored = _shared_rows.get((db_path, calendar_id, lang), writes, load_rows)
+        when = calendar_dates(conn, calendar_id, (year,))
+        events = in_years(rows, when, (year,))
+        return CalendarYear(sorted(events, key=lambda e: _by_date(e, stored[e["id"]])))
+
+    return _shared_years.get((db_path, calendar_id, year, lang), writes, load)
 
 
 def calendar_years(conn: sqlite3.Connection, calendar_id: int) -> tuple[int, ...]:
