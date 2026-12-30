@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="tube" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6D98E"/><stop offset=".3" stop-color="#FFE6A2"/><stop offset=".65" stop-color="#F2CF7E"/><stop offset="1" stop-color="#D29C40"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="-180" y1="-200" x2="180" y2="200"><stop offset="0" stop-color="#C4EBEF"/><stop offset="1" stop-color="#86CAD5"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4C98A7"/><stop offset="1" stop-color="#6BB6C3"/></linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EC5030"/><stop offset="1" stop-color="#C8371F"/></linearGradient>
+<linearGradient id="cheese" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFE293"/></linearGradient>
+<path id="out" d="M0,-225 C137,-225 202,-153 202,0 C202,153 137,225 0,225 C-137,225 -202,153 -202,0 C-202,-153 -137,-225 0,-225 Z"/>
+<path id="body" d="M-46,-130 C-46,-181 46,-181 46,-130 L46,130 C46,181 -46,181 -46,130 Z"/>
+</defs>
+<g id="dish-back">
+<g fill="#4791A0">
+<g transform="translate(0 42)"><use href="#out" transform="translate(256 235) scale(.91) rotate(20)"/></g>
+<g transform="translate(0 32)"><use href="#out" transform="translate(256 235) scale(.91) rotate(20)"/></g>
+<g transform="translate(0 21)"><use href="#out" transform="translate(256 235) scale(.91) rotate(20)"/></g>
+<g transform="translate(0 11)"><use href="#out" transform="translate(256 235) scale(.91) rotate(20)"/></g>
+</g>
+<use href="#out" fill="url(#rim)" transform="translate(256 235) scale(.91) rotate(20)"/>
+</g>
+<g id="dish-inside"><path transform="translate(256 235) scale(.91) rotate(20)" d="M0,-204 C122,-204 180,-139 180,0 C180,139 122,204 0,204 C-122,204 -180,139 -180,0 C-180,-139 -122,-204 0,-204 Z" fill="url(#floor)"/></g>
+<g id="sauce-base"><path transform="translate(256 235) scale(.91) rotate(20)" d="M-162,-70 C-110,-90 110,-90 162,-70 C176,-30 160,10 170,60 C150,100 -130,100 -162,78 C-178,40 -160,0 -170,-36 Z" fill="#A82A17"/></g>
+<g id="tube-left"><use href="#body" fill="url(#tube)" transform="translate(256 235) scale(.91) rotate(20) translate(-97 0)"/></g>
+<g id="tube-middle"><use href="#body" fill="url(#tube)" transform="translate(256 235) scale(.91) rotate(20)"/></g>
+<g id="tube-right"><use href="#body" fill="url(#tube)" transform="translate(256 235) scale(.91) rotate(20) translate(97 0)"/></g>
+<g id="fillings"><g transform="translate(256 235) scale(.91) rotate(20)">
+<g fill="#D9A94F"><ellipse cx="-97" cy="130" rx="46" ry="39"/><ellipse cx="0" cy="130" rx="46" ry="39"/><ellipse cx="97" cy="130" rx="46" ry="39"/></g>
+<g fill="#FFE29A"><ellipse cx="-97" cy="128" rx="43" ry="35"/><ellipse cx="0" cy="128" rx="43" ry="35"/><ellipse cx="97" cy="128" rx="43" ry="35"/></g>
+<g fill="#8A4B2D"><ellipse cx="-97" cy="130" rx="31" ry="24"/><ellipse cx="0" cy="130" rx="31" ry="24"/><ellipse cx="97" cy="130" rx="31" ry="24"/></g>
+<g fill="#A9653D"><ellipse cx="-105" cy="124" rx="12" ry="8"/><ellipse cx="-8" cy="124" rx="12" ry="8"/><ellipse cx="89" cy="124" rx="12" ry="8"/></g>
+</g></g>
+<g id="sauce-top"><path transform="translate(256 235) scale(.91) rotate(20)" d="M-147,-72 Q-97,-108 -49,-78 Q0,-108 49,-78 Q97,-108 147,-72 C162,-40 146,0 156,34 C162,58 150,72 140,78 Q120,56 97,60 Q70,62 49,84 Q22,60 0,64 Q-24,60 -49,86 Q-72,62 -97,64 Q-122,60 -142,80 C-164,60 -146,30 -152,0 C-160,-30 -158,-54 -147,-72 Z" fill="url(#sauce)"/></g>
+<g id="cheese"><path transform="translate(256 235) scale(.91) rotate(20)" d="M-128,-52 Q-97,-76 -62,-56 Q-44,-46 -24,-62 Q4,-78 30,-58 Q48,-46 68,-60 Q100,-80 130,-50 C146,-28 120,-10 134,10 C146,34 122,52 100,40 C80,30 72,48 50,52 C28,56 24,34 2,38 C-18,42 -22,60 -48,52 C-70,46 -68,30 -92,40 C-118,52 -142,34 -132,12 C-122,-8 -146,-30 -128,-52 Z" fill="url(#cheese)"/></g>
+<g id="browned-spots"><g transform="translate(256 235) scale(.91) rotate(20)" fill="#B8702A">
+<ellipse cx="-93" cy="-36" rx="21" ry="14" transform="rotate(-20 -93 -36)"/>
+<ellipse cx="-36" cy="14" rx="17" ry="14"/>
+<ellipse cx="24" cy="-34" rx="23" ry="14" transform="rotate(12 24 -34)"/>
+<ellipse cx="96" cy="-14" rx="15" ry="20" transform="rotate(30 96 -14)"/>
+<ellipse cx="-101" cy="20" rx="11" ry="10"/>
+<ellipse cx="51" cy="21" rx="15" ry="11" transform="rotate(-25 51 21)"/>
+</g></g>
+<g id="dish-front"><path transform="translate(256 235) scale(.91) rotate(20)" d="M202,0 C202,153 137,225 0,225 C-137,225 -202,153 -202,0 L-180,0 C-180,139 -122,204 0,204 C122,204 180,139 180,0 Z" fill="url(#rim)"/></g>
+</svg>

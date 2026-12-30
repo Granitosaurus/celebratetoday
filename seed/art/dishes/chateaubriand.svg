@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#F3CC94"/><stop offset="1" stop-color="#D9A368"/></linearGradient>
+<linearGradient id="crust" x1="0.2" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#C4713A"/><stop offset="0.5" stop-color="#9C5328"/><stop offset="1" stop-color="#6E3418"/></linearGradient>
+<linearGradient id="pot" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#F7F3EA"/><stop offset="1" stop-color="#D3CED4"/></linearGradient>
+<radialGradient id="pink" cx="0.4" cy="0.35" r="0.75"><stop offset="0" stop-color="#F8888C"/><stop offset="1" stop-color="#DF5662"/></radialGradient>
+<radialGradient id="sauce" cx="0.35" cy="0.35" r="0.8"><stop offset="0" stop-color="#FFE68A"/><stop offset="1" stop-color="#EDBD3C"/></radialGradient>
+</defs>
+<g id="board">
+<ellipse cx="256" cy="374" rx="236" ry="98" fill="#A8733F"/>
+<ellipse cx="256" cy="356" rx="236" ry="96" fill="url(#wood)"/>
+</g>
+<g id="sauce-pot">
+<path d="M326 176 L336 270 Q342 296 398 296 Q454 296 460 270 L470 176 Z" fill="url(#pot)"/>
+<ellipse cx="398" cy="176" rx="72" ry="30" fill="#F7F3EA" stroke="#A7A1AA" stroke-width="7"/>
+</g>
+<g id="sauce">
+<ellipse cx="398" cy="178" rx="58" ry="21" fill="url(#sauce)"/>
+</g>
+<g id="fillet-body">
+<path d="M224 180 C170 178 108 184 72 200 C36 218 26 260 32 302 C38 348 62 378 100 384 C140 390 190 388 232 382 Z" fill="url(#crust)"/>
+</g>
+<g id="crust-highlights">
+<path d="M70 232 Q90 204 150 200 Q188 197 204 204 Q214 216 192 219 Q122 218 90 244 Q68 256 70 232Z" fill="#E59C5E"/>
+<path d="M62 312 Q76 340 108 350 Q122 362 100 362 Q68 350 56 322 Q52 302 62 312Z" fill="#BC7040"/>
+</g>
+<g id="fillet-cut-face">
+<ellipse cx="228" cy="281" rx="71" ry="102" fill="#80401E"/>
+<ellipse cx="229" cy="281" rx="60" ry="91" fill="#CC8A70"/>
+<ellipse cx="230" cy="282" rx="53" ry="83" fill="url(#pink)"/>
+</g>
+<g id="slice-back">
+<g transform="rotate(10 316 306)">
+<ellipse cx="290" cy="306" rx="35" ry="86" fill="#70331A"/>
+<rect x="290" y="220" width="26" height="172" fill="#70331A"/>
+<ellipse cx="316" cy="306" rx="35" ry="86" fill="#98502A"/>
+<ellipse cx="316" cy="306" rx="27" ry="76" fill="#D29A7C"/>
+</g>
+</g>
+<g id="slice-middle">
+<g transform="rotate(17 378 322)">
+<ellipse cx="352" cy="322" rx="35" ry="82" fill="#70331A"/>
+<rect x="352" y="240" width="26" height="164" fill="#70331A"/>
+<ellipse cx="378" cy="322" rx="35" ry="82" fill="#98502A"/>
+<ellipse cx="378" cy="322" rx="27" ry="72" fill="#D29A7C"/>
+</g>
+</g>
+<g id="slice-front">
+<g transform="rotate(25 440 340)">
+<ellipse cx="414" cy="340" rx="35" ry="78" fill="#70331A"/>
+<rect x="414" y="262" width="26" height="156" fill="#70331A"/>
+<ellipse cx="440" cy="340" rx="35" ry="78" fill="#98502A"/>
+<ellipse cx="440" cy="340" rx="27" ry="68" fill="#D29A7C"/>
+</g>
+</g>
+<g id="slice-centres">
+<!-- rear centres are trimmed to the part not covered by the slice in front -->
+<g transform="rotate(10 316 306)"><path d="M316 242 C302 242 294 272 294 306 C294 340 302 370 316 370 C320 370 324 368 327 365 C318 347 315 328 315 303 C315 280 318 260 326 247 C323 244 320 242 316 242Z" fill="url(#pink)"/></g>
+<g transform="rotate(17 378 322)"><path d="M378 262 C364 262 356 289 356 322 C356 355 364 382 378 382 C382 382 386 380 389 377 C380 360 377 342 377 319 C377 298 380 279 388 267 C385 264 382 262 378 262Z" fill="url(#pink)"/></g>
+<g transform="rotate(25 440 340)"><ellipse cx="441" cy="340" rx="23" ry="61" fill="url(#pink)"/></g>
+</g>
+<g id="herb-sprig">
+<path d="M92 196 Q120 160 170 152" fill="none" stroke="#3F6B2A" stroke-width="10" stroke-linecap="round"/>
+<g fill="#6DAE3E">
+<ellipse cx="112" cy="162" rx="24" ry="11" transform="rotate(50 112 162)"/>
+<ellipse cx="146" cy="144" rx="24" ry="11" transform="rotate(40 146 144)"/>
+<ellipse cx="136" cy="180" rx="24" ry="11" transform="rotate(10 136 180)"/>
+<ellipse cx="178" cy="154" rx="24" ry="11" transform="rotate(-8 178 154)"/>
+</g>
+</g>
+</svg>

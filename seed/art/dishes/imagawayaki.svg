@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" x2="1" y1="0" y2="0">
+<stop offset="0" stop-color="#FCE4AA"/><stop offset=".45" stop-color="#F8D690"/><stop offset="1" stop-color="#E5B466"/>
+</linearGradient>
+<radialGradient id="top" cx=".35" cy=".3" r=".85">
+<stop offset="0" stop-color="#E29238"/><stop offset=".65" stop-color="#CC7628"/><stop offset="1" stop-color="#B46120"/>
+</radialGradient>
+<linearGradient id="dough" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0" stop-color="#FFF0C6"/><stop offset="1" stop-color="#F8DD9C"/>
+</linearGradient>
+<linearGradient id="fill" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0" stop-color="#65261F"/><stop offset="1" stop-color="#4A1A17"/>
+</linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<g id="whole-side" transform="translate(0 -10)">
+<path fill="url(#side)" d="M20 130 V220 C20 249 109 272 219 272 C329 272 418 249 418 220 V130 Z"/>
+</g>
+<g id="whole-seam" transform="translate(0 -10)">
+<path fill="#C98A3E" d="M20 167 C20 196 109 219 219 219 C329 219 418 196 418 167 V183 C418 212 329 235 219 235 C109 235 20 212 20 183 Z"/>
+</g>
+<g id="whole-top" transform="translate(0 -10)">
+<ellipse cx="219" cy="130" rx="199" ry="52" fill="#EDAE58"/>
+<ellipse cx="219" cy="128" rx="185" ry="43" fill="url(#top)"/>
+</g>
+<g id="whole-top-highlight" transform="translate(0 -10)">
+<path fill="none" stroke="#FACB7C" stroke-width="13" stroke-linecap="round" d="M57 126 C70 106 125 94 205 92"/>
+</g>
+<g id="half-crust" transform="translate(0 -10)">
+<path fill="#EDAE58" d="M160 320 C160 271 232 240 326 240 C420 240 492 271 492 320 Z"/>
+<path fill="url(#top)" d="M177 320 C180 280 242 256 326 256 C410 256 472 280 475 320 Z"/>
+<path fill="none" stroke="#FACB7C" stroke-width="12" stroke-linecap="round" d="M196 292 C212 274 245 263 290 261"/>
+</g>
+<g id="half-dough" transform="translate(0 -10)">
+<rect x="160" y="308" width="332" height="170" rx="34" fill="url(#dough)"/>
+<path fill="none" stroke="#D08A38" stroke-width="10" d="M165 342 C165 323 175 313 194 313 H458 C477 313 487 323 487 342 V444 C487 463 477 473 458 473 H194 C175 473 165 463 165 444 Z"/>
+</g>
+<g id="half-filling" transform="translate(0 -10)">
+<rect x="193" y="342" width="266" height="102" rx="40" fill="url(#fill)"/>
+</g>
+<g id="half-beans" transform="translate(0 -10)" fill="#A34E40">
+<ellipse cx="236" cy="378" rx="24" ry="16" transform="rotate(-20 236 378)"/>
+<ellipse cx="296" cy="412" rx="25" ry="16" transform="rotate(14 296 412)"/>
+<ellipse cx="347" cy="373" rx="23" ry="16" transform="rotate(28 347 373)"/>
+<ellipse cx="410" cy="405" rx="25" ry="16" transform="rotate(-24 410 405)"/>
+</g>
+</svg>

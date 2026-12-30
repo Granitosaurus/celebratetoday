@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#F4B462"/><stop offset="1" stop-color="#E09844"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#D88436"/><stop offset="1" stop-color="#BC6A2A"/></linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFE89A"/><stop offset="1" stop-color="#F6D678"/></linearGradient>
+<path id="outline" d="M-78 0Q-88 0 -89 12L-97 138C-100 170 -55 185 0 185C55 185 100 170 97 138L89 12Q88 0 78 0Z"/>
+<path id="inner" d="M-72 12Q-76 12 -77 18L-85 136C-88 163 -48 173 0 173C48 173 88 163 85 136L77 18Q76 12 72 12Z"/>
+</defs>
+<g id="shadow"></g>
+<g id="loaf-side">
+<path fill="url(#side)" d="M128 200L225 184L450 82Q461 80 460 96L452 214Q451 225 441 231L228 328Q216 335 204 330L128 300Z"/>
+</g>
+<g id="loaf-top">
+<path fill="url(#top)" d="M31 172C29.5 156 40 145.5 58 140L293 35C310 29 336 28 363 32C418 39 465 60 460 93Q459 98 450 102L225 198C228 164 183 144 128 137Z"/>
+</g>
+<g id="top-split">
+<path fill="#97501F" d="M122 144C150 116 176 119 204 98C232 80 257 82 283 64C307 48 336 43 366 45C347 59 334 74 309 80C285 92 271 108 241 114C212 133 172 148 122 144Z"/>
+<path fill="#F9D07A" d="M122 140C148 113 176 114 202 94C228 74 256 77 282 58C306 42 338 39 368 43C346 52 332 67 308 71C283 83 268 100 240 105C210 125 170 143 122 140Z"/>
+</g>
+<g id="cut-face-crust">
+<use href="#outline" fill="#97501F" transform="matrix(1 .12 0 -1 128 322)"/>
+</g>
+<g id="cut-face-crumb">
+<use href="#inner" fill="url(#crumb)" transform="matrix(1 .12 0 -1 128 322)"/>
+</g>
+<g id="crumb-pores" fill="#E6BE66">
+<ellipse cx="80" cy="184" rx="6" ry="4"/><ellipse cx="158" cy="175" rx="4" ry="3"/><ellipse cx="121" cy="214" rx="4" ry="4"/><ellipse cx="185" cy="236" rx="6" ry="4"/><ellipse cx="68" cy="249" rx="4" ry="3"/><ellipse cx="141" cy="268" rx="6" ry="4"/><ellipse cx="92" cy="286" rx="4" ry="3"/><ellipse cx="184" cy="292" rx="3.5" ry="3"/>
+</g>
+<g id="slice-edge" fill="#C47832">
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 488)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 484)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 480)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 476)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 472)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 468)"/>
+<use href="#outline" transform="matrix(1 .04 .2 -.7 274 464)"/>
+</g>
+<g id="slice-crust">
+<use href="#outline" fill="#97501F" transform="matrix(1 .04 .2 -.7 274 462)"/>
+</g>
+<g id="slice-crumb">
+<use href="#inner" fill="url(#crumb)" transform="matrix(1 .04 .2 -.7 274 462)"/>
+</g>
+<g id="slice-pores" fill="#E6BE66">
+<ellipse cx="253" cy="381" rx="6" ry="3.5"/><ellipse cx="333" cy="368" rx="4" ry="3"/><ellipse cx="304" cy="401" rx="4" ry="2.5"/><ellipse cx="240" cy="428" rx="4" ry="3"/><ellipse cx="353" cy="419" rx="6" ry="3.5"/><ellipse cx="294" cy="441" rx="5" ry="3"/>
+</g>
+</svg>

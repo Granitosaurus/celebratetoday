@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4">
+    <stop offset="0" stop-color="#A6DCEE"/><stop offset="0.5" stop-color="#70B0CA"/><stop offset="1" stop-color="#5492AD"/>
+  </linearGradient>
+  <linearGradient id="inside" x1="0" y1="0" x2="0.3" y2="1">
+    <stop offset="0" stop-color="#417088"/><stop offset="1" stop-color="#649BB3"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#DDF3F8"/><stop offset="1" stop-color="#9CCDDD"/>
+  </linearGradient>
+  <radialGradient id="sauce" cx="0.35" cy="0.35" r="0.75">
+    <stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#FAE7AE"/>
+  </radialGradient>
+  <linearGradient id="strand" gradientUnits="userSpaceOnUse" x1="120" y1="100" x2="400" y2="340">
+    <stop offset="0" stop-color="#FFEFB6"/><stop offset="0.55" stop-color="#FCE096"/><stop offset="1" stop-color="#F2CB70"/>
+  </linearGradient>
+</defs>
+
+<g id="bowl-shadow">
+  <path d="M162 384 L172 408 Q256 426 340 408 L350 384 Z" fill="#345A6C"/>
+</g>
+
+<g id="bowl-body">
+  <path d="M21 287 C24 345 92 402 180 407 Q256 416 332 407 C420 402 488 345 491 287 Z" fill="url(#body)"/>
+</g>
+
+<g id="bowl-inside">
+  <ellipse cx="256" cy="287" rx="235" ry="74" fill="url(#rim)"/>
+  <ellipse cx="256" cy="288" rx="214" ry="61" fill="url(#inside)"/>
+</g>
+
+<g id="sauce-pool">
+  <path d="M62 299 C62 272 130 254 256 254 C382 254 450 272 450 299 C450 328 370 347 256 347 C142 347 62 328 62 299 Z" fill="url(#sauce)"/>
+</g>
+
+<g id="nest-base">
+  <path d="M100 292 C98 244 126 206 156 180 C176 134 214 106 262 106 C316 106 350 138 366 178 C394 208 416 246 412 292 C408 326 338 336 256 336 C174 336 104 326 100 292 Z" fill="#D5A450"/>
+</g>
+
+<g id="nest-strands" fill="none" stroke-linecap="round">
+  <!-- coils of one twirl: every strand bows the same way round the nest -->
+  <path d="M190 162 C202 116 300 104 338 148" stroke="#C28F3A" stroke-width="34"/>
+  <path d="M190 162 C202 116 300 104 338 148" stroke="url(#strand)" stroke-width="25"/>
+
+  <path d="M154 224 C136 176 220 196 272 172 C316 150 356 156 362 196" stroke="#C28F3A" stroke-width="34"/>
+  <path d="M154 224 C136 176 220 196 272 172 C316 150 356 156 362 196" stroke="url(#strand)" stroke-width="25"/>
+
+  <path d="M122 270 C112 214 184 250 260 216 C324 186 394 184 388 242" stroke="#C28F3A" stroke-width="34"/>
+  <path d="M122 270 C112 214 184 250 260 216 C324 186 394 184 388 242" stroke="url(#strand)" stroke-width="25"/>
+
+  <path d="M122 296 C142 328 228 278 288 248 C344 220 402 232 396 282" stroke="#C28F3A" stroke-width="34"/>
+  <path d="M122 296 C142 328 228 278 288 248 C344 220 402 232 396 282" stroke="url(#strand)" stroke-width="25"/>
+
+  <path d="M172 314 C232 330 282 290 330 276 C366 264 394 274 386 298" stroke="#C28F3A" stroke-width="34"/>
+  <path d="M172 314 C232 330 282 290 330 276 C366 264 394 274 386 298" stroke="url(#strand)" stroke-width="25"/>
+
+  <!-- loose end trailing into the sauce -->
+  <path d="M250 322 C300 328 344 298 386 312 C414 322 434 312 424 298" stroke="#C28F3A" stroke-width="31"/>
+  <path d="M250 322 C300 328 344 298 386 312 C414 322 434 312 424 298" stroke="url(#strand)" stroke-width="23"/>
+</g>
+
+<g id="strand-highlights" fill="none" stroke="#FFF9DC" stroke-width="8" stroke-linecap="round">
+  <path d="M206 139 C222 122 250 114 278 117"/>
+  <path d="M164 193 C184 185 210 188 240 182"/>
+  <path d="M136 241 C156 238 184 239 214 232"/>
+  <path d="M150 302 C176 303 204 290 232 276"/>
+  <path d="M212 314 C238 312 262 300 284 290"/>
+</g>
+
+<g id="cheese-heap">
+  <path d="M192 146 C198 132 212 134 218 120 C228 100 240 110 250 98 C264 88 278 100 286 108 C300 104 306 122 316 128 C330 132 338 146 326 152 C314 148 308 162 294 154 C282 164 270 150 258 160 C244 166 238 150 224 158 C212 162 204 148 192 146 Z" fill="#FFF9E6" stroke="#D9B66A" stroke-width="6" stroke-linejoin="round"/>
+  <g fill="none" stroke="#E5CB8C" stroke-width="7" stroke-linecap="round">
+    <path d="M228 128 L244 138"/><path d="M262 112 L276 124"/><path d="M286 138 L304 132"/><path d="M252 148 L268 142"/><path d="M212 146 L224 142"/>
+  </g>
+  <g stroke="#FFF9E6" stroke-width="10" stroke-linecap="round">
+    <path d="M184 164 L196 170"/><path d="M322 166 L334 160"/><path d="M272 170 L284 176"/>
+  </g>
+</g>
+
+<g id="pepper-specks" fill="#2E2723">
+  <path d="M237 114 l12 -4 7 9 -6 9 -12 -3z"/>
+  <path d="M287 121 l10 0 3 10 -10 5 -6 -8z"/>
+  <path d="M257 135 l9 -3 5 8 -8 7 -7 -4z"/>
+  <path d="M208 142 l8 -2 3 8 -8 4z"/>
+  <path d="M186 190 l13 -5 8 10 -8 10 -12 -4z"/>
+  <path d="M313 180 l11 -2 5 10 -10 7 -8 -5z"/>
+  <path d="M247 197 l8 -3 5 7 -7 6 -6 -3z"/>
+  <path d="M205 233 l11 -4 7 9 -8 8 -9 -3z"/>
+  <path d="M311 219 l13 -2 3 11 -11 6 -8 -7z"/>
+  <path d="M365 236 l9 -2 4 9 -9 5 -6 -6z"/>
+  <path d="M157 266 l9 -3 5 9 -9 5z"/>
+  <path d="M255 258 l12 -3 5 11 -11 7 -9 -7z"/>
+  <path d="M343 267 l9 -4 7 8 -6 8 -10 -3z"/>
+  <path d="M195 290 l11 -2 4 9 -10 7 -7 -5z"/>
+  <path d="M82 296 l11 -3 5 8 -9 7z"/>
+  <path d="M170 332 l9 -4 7 7 -8 6z"/>
+  <path d="M430 283 l9 -2 4 9 -10 4z"/>
+</g>
+
+<g id="bowl-front-rim">
+  <path d="M21 287 C21 328 126 361 256 361 C386 361 491 328 491 287 L470 288 C470 322 374 349 256 349 C138 349 42 322 42 288 Z" fill="url(#rim)"/>
+  <path d="M46 340 C92 372 160 386 240 389" fill="none" stroke="#D2EEF5" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+</g>
+</svg>

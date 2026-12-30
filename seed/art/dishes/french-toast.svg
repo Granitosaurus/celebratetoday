@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF1F5"/><stop offset="1" stop-color="#BFCADA"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD673"/><stop offset="1" stop-color="#F5AE44"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEFAE"/><stop offset="1" stop-color="#F8D478"/></linearGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C87C32"/><stop offset="1" stop-color="#A35C22"/></linearGradient>
+<linearGradient id="syr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AC4E10"/><stop offset="1" stop-color="#8A3B0C"/></linearGradient>
+<linearGradient id="but" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9BC"/><stop offset="1" stop-color="#FFE75E"/></linearGradient>
+<path id="bread" d="M150 298H412Q436 298 436 276L430 204C458 184 456 130 410 113C368 98 310 104 281 134C252 104 194 98 152 113C106 130 104 184 132 204L126 276Q126 298 150 298Z"/>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="322" rx="236" ry="94" fill="#8E9BB1"/></g>
+<g id="plate"><ellipse cx="256" cy="309" rx="236" ry="94" fill="url(#pl)"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="309" rx="214" ry="80" fill="none" stroke="#A9B6C9" stroke-width="10"/></g>
+<g id="slice-lower-side" transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<use href="#bread" transform="translate(-52 170)" fill="url(#crust)"/>
+<path fill="url(#crust)" d="M74 358H384V446Q384 468 360 468H98Q74 468 74 446Z"/>
+<path fill="url(#side)" d="M85 368H373V445Q373 456 357 456H101Q85 456 85 445Z"/>
+</g>
+<g id="slice-lower-face" transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<use href="#bread" transform="translate(-52 92)" fill="url(#crust)"/>
+<use href="#bread" transform="translate(-52 92) translate(281 205) scale(.91 .87) translate(-281 -205)" fill="#EDAA48"/>
+</g>
+<g id="slice-upper-side" transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<use href="#bread" transform="translate(0 80)" fill="url(#crust)"/>
+<path fill="url(#crust)" d="M126 268H436V356Q436 380 412 380H150Q126 380 126 356Z"/>
+<path fill="url(#side)" d="M137 280H425V355Q425 368 409 368H153Q137 368 137 355Z"/>
+</g>
+<g id="slice-upper-crust" transform="matrix(1 0 -.14 .76 41.7 27.5)"><use href="#bread" fill="url(#crust)"/></g>
+<g id="slice-upper-face" transform="matrix(1 0 -.14 .76 41.7 27.5)"><use href="#bread" transform="translate(281 205) scale(.9 .85) translate(-281 -205)" fill="url(#face)"/></g>
+<g id="browned-patches" fill="#C8752A" transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<path d="M150 147C156 128 182 122 198 132C214 141 201 154 189 159C181 176 152 176 150 147Z"/>
+<path d="M342 130C363 118 397 124 404 142C413 163 388 164 378 156C362 164 332 146 342 130Z"/>
+<path d="M146 228C163 211 182 224 178 238C193 253 180 272 163 265C144 274 133 242 146 228Z"/>
+<path d="M388 196C409 192 422 213 411 225C418 245 395 254 385 240C365 236 368 200 388 196Z"/>
+<path d="M364 258C381 247 413 254 409 268C402 283 383 274 372 282C352 283 352 266 364 258Z"/>
+</g>
+<g id="syrup-pool" transform="matrix(1 0 -.14 .76 41.7 27.5)"><path fill="url(#syr)" d="M209 180C229 150 262 162 285 156C325 144 367 168 355 200C378 226 358 250 338 254C335 270 350 281 345 290H203C193 275 222 262 213 249C182 242 180 204 209 180Z"/></g>
+<g id="syrup-drips" fill="url(#syr)" transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<path d="M197 278H239C229 291 232 303 232 332C232 355 204 355 204 332C204 302 209 290 197 278Z"/>
+<path d="M247 278H303C287 293 290 315 290 358C290 385 258 385 258 358C258 315 262 293 247 278Z"/>
+<path d="M307 278H357C340 287 345 297 345 315C345 337 317 337 317 315C317 294 321 288 307 278Z"/>
+</g>
+<g id="butter" transform="matrix(1 0 -.14 .76 41.7 27.5) translate(281 208) scale(.74) translate(-281 -208)">
+<path fill="#E2A41E" d="M235 186Q235 174 249 174H312Q325 174 327 187L332 224Q333 248 314 248H243Q226 248 229 230Z"/>
+<path fill="url(#but)" d="M249 168H310Q324 168 326 181L330 213Q332 228 316 228H244Q229 228 231 214L235 181Q237 168 249 168Z"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFF4DC" stroke-linecap="round">
+<g transform="matrix(1 0 -.14 .76 41.7 27.5)">
+<path d="M206 214Q204 196 220 182" stroke-width="10"/>
+<path d="M272 310V350" stroke-width="9"/>
+<path d="M217 305V326M330 299V310" stroke-width="7"/>
+<path d="M263 190H290" stroke="#FFFFFF" stroke-width="8"/>
+</g>
+<path d="M392 376Q448 354 465 322" stroke="#FFFFFF" stroke-width="9"/>
+</g>
+</svg>

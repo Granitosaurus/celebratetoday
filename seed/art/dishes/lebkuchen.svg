@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F5D488"/><stop offset="1" stop-color="#D5A650"/></linearGradient>
+<linearGradient id="sd" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DA9450"/><stop offset=".45" stop-color="#CC8542"/><stop offset="1" stop-color="#AC6934"/></linearGradient>
+<radialGradient id="tp" cx=".32" cy=".25" r=".85"><stop offset="0" stop-color="#F0B26C"/><stop offset=".6" stop-color="#DD9A54"/><stop offset="1" stop-color="#C47E3E"/></radialGradient>
+<radialGradient id="gz" cx=".32" cy=".25" r=".85"><stop offset="0" stop-color="#FFF8EC"/><stop offset=".6" stop-color="#F6EBDD"/><stop offset="1" stop-color="#DCC5A8"/></radialGradient>
+<linearGradient id="al" gradientUnits="userSpaceOnUse" x1="-29" y1="-90" x2="29" y2="-70"><stop offset="0" stop-color="#F2C779"/><stop offset="1" stop-color="#CF9446"/></linearGradient>
+<path id="nut" d="M0,-20 C10,-44 29,-70 29,-102 C29,-126 17,-138 0,-138 C-17,-138 -29,-126 -29,-102 C-29,-70 -10,-44 0,-20 Z"/>
+<path id="shine" d="M-16,-106 C-16,-121 -9,-128 1,-128 C-6,-118 -8,-102 -7,-82 C-12,-90 -16,-98 -16,-106 Z"/>
+</defs>
+<g id="ground-shadow"></g>
+<g id="wafer-base"><path d="M23,280 C23,375 127,448 256,448 C385,448 489,375 489,280 L489,294 C489,388 385,464 256,464 C127,464 23,388 23,294 Z" fill="url(#wf)"/></g>
+<g id="cake-side"><path d="M32,216 L32,280 A224,168 0 0 0 480,280 L480,216 Z" fill="url(#sd)"/></g>
+<g id="side-flecks" fill="#4A230E">
+<ellipse cx="74" cy="342" rx="13" ry="18" transform="rotate(-30 74 342)"/>
+<ellipse cx="135" cy="393" rx="22" ry="15" transform="rotate(25 135 393)"/>
+<ellipse cx="218" cy="407" rx="13" ry="12"/>
+<ellipse cx="301" cy="418" rx="23" ry="15" transform="rotate(-12 301 418)"/>
+<ellipse cx="370" cy="388" rx="13" ry="13"/>
+<ellipse cx="435" cy="354" rx="20" ry="13" transform="rotate(-48 435 354)"/>
+</g>
+<g id="cake-top"><ellipse cx="256" cy="216" rx="224" ry="168" fill="url(#tp)"/></g>
+<g id="glaze"><ellipse cx="256" cy="213" rx="190" ry="140" fill="url(#gz)"/></g>
+<g id="glaze-highlight"><path d="M90,196 C98,139 154,99 222,88 C236,87 238,100 224,104 C164,116 121,148 108,197 C104,211 88,210 90,196 Z" fill="#FFFDF8"/></g>
+<g id="almond-shadows" fill="#C7A77F" transform="translate(263 224) scale(1 .82)">
+<use href="#nut"/><use href="#nut" transform="rotate(72)"/><use href="#nut" transform="rotate(144)"/><use href="#nut" transform="rotate(216)"/><use href="#nut" transform="rotate(288)"/>
+</g>
+<g id="almonds" transform="translate(256 214) scale(1 .82)" fill="url(#al)" stroke="#A96F2C" stroke-width="5">
+<use href="#nut"/><use href="#nut" transform="rotate(72)"/><use href="#nut" transform="rotate(144)"/><use href="#nut" transform="rotate(216)"/><use href="#nut" transform="rotate(288)"/>
+</g>
+<g id="almond-highlights" fill="#FCE3AE" transform="translate(256 214) scale(1 .82)">
+<use href="#shine"/><use href="#shine" transform="rotate(72)"/><use href="#shine" transform="rotate(144)"/><use href="#shine" transform="rotate(216)"/><use href="#shine" transform="rotate(288)"/>
+</g>
+</svg>

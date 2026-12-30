@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="dough" cx="0.36" cy="0.28" r="0.8">
+<stop offset="0" stop-color="#FFFCF3"/><stop offset="0.55" stop-color="#FBF1DC"/><stop offset="1" stop-color="#E8D3AE"/>
+</radialGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#F7B64C"/><stop offset="0.5" stop-color="#EBA23C"/><stop offset="1" stop-color="#CF842C"/>
+</linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFDD6A"/><stop offset="1" stop-color="#F2BC2C"/>
+</linearGradient>
+<linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#B0D3EA"/><stop offset="1" stop-color="#86B0CE"/>
+</linearGradient>
+<radialGradient id="hl" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="rim" gradientUnits="userSpaceOnUse" cx="215" cy="250" r="220">
+<stop offset="0.35" stop-color="#E8CC98" stop-opacity="0"/><stop offset="1" stop-color="#D2A661"/>
+</radialGradient>
+</defs>
+<!-- plate 472 x 158; dumpling 316 x 212 -->
+<g id="plate-shadow"><ellipse cx="256" cy="389" rx="236" ry="79" fill="#98BCD6"/></g>
+<g id="plate"><ellipse cx="256" cy="373" rx="236" ry="79" fill="url(#plate)"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="371" rx="226" ry="72" fill="#CFE4F0"/></g>
+<g id="sauce-pool"><ellipse cx="256" cy="370" rx="200" ry="60" fill="url(#sauce)"/></g>
+<g id="sauce-highlight"><path d="M80 370C82 390 108 405 146 414" fill="none" stroke="#FFF0B0" stroke-width="13" stroke-linecap="round"/></g>
+<g id="dumpling-dome"><path d="M99 318C99 232 162 170 256 170C350 170 413 232 413 318C413 362 376 383 330 383L182 383C136 383 99 362 99 318Z" fill="url(#dough)"/></g>
+<g id="dome-shading"><path d="M99 318C99 232 162 170 256 170C350 170 413 232 413 318C413 362 376 383 330 383L182 383C136 383 99 362 99 318Z" fill="url(#rim)"/></g>
+<g id="crust-band"><path d="M100 334C116 322 130 346 152 340C172 334 186 353 210 347C232 342 248 356 272 350C294 345 310 354 332 345C352 337 366 348 383 336C395 327 403 332 411.5 329C407 364 374 383 330 383L182 383C138 383 105 366 100 334Z" fill="url(#crust)"/></g>
+<g id="crust-spots" fill="#B46F22"><ellipse cx="146" cy="359" rx="17" ry="7" transform="rotate(10 146 359)"/><ellipse cx="234" cy="368" rx="22" ry="7"/><ellipse cx="325" cy="364" rx="18" ry="7" transform="rotate(-6 325 364)"/></g>
+<g id="dome-highlight"><ellipse cx="192" cy="228" rx="54" ry="28" transform="rotate(-33 192 228)" fill="url(#hl)"/></g>
+</svg>

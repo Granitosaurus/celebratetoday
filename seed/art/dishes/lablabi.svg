@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="out" x1="0" y1="0" x2="1" y2="0.6">
+    <stop offset="0" stop-color="#FFB56C"/><stop offset=".5" stop-color="#E48842"/><stop offset="1" stop-color="#B9602A"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE0AA"/><stop offset=".55" stop-color="#F8C47A"/><stop offset="1" stop-color="#E3A457"/>
+  </linearGradient>
+  <linearGradient id="in" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C97C38"/><stop offset=".5" stop-color="#F0B66A"/>
+  </linearGradient>
+  <radialGradient id="soup" cx=".35" cy=".35" r=".75">
+    <stop offset="0" stop-color="#FFC64C"/><stop offset="1" stop-color="#EC9C2A"/>
+  </radialGradient>
+  <radialGradient id="pea" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FFFAE0"/><stop offset=".65" stop-color="#FFE9A8"/><stop offset="1" stop-color="#F0C46C"/>
+  </radialGradient>
+  <radialGradient id="white" cx=".38" cy=".32" r=".75">
+    <stop offset="0" stop-color="#FFFDF6"/><stop offset=".65" stop-color="#FFF6E3"/><stop offset="1" stop-color="#E2D9CB"/>
+  </radialGradient>
+  <radialGradient id="yolk" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#FFC940"/><stop offset=".6" stop-color="#F5A21B"/><stop offset="1" stop-color="#E67F08"/>
+  </radialGradient>
+  <radialGradient id="har" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#EC4C30"/><stop offset=".6" stop-color="#C4281B"/><stop offset="1" stop-color="#981A0E"/>
+  </radialGradient>
+  <g id="cp">
+    <path d="M6,-20 Q14,-20 20,-22 Q19,-16 19,-9 Q22,-2 20,6 C17,16 9,21 0,21 C-12,21 -21,12 -21,0 C-21,-12 -12,-21 0,-21 Q3,-21 6,-20 Z" fill="url(#pea)" stroke="#AD6A1E" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="M14,-14 Q4,-10 2,0" fill="none" stroke="#C9923E" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</defs>
+
+<g id="shadow"></g>
+
+<g id="bowl-outside" transform="translate(0,15)">
+  <path d="M26,210 C30,280 100,338 172,350 Q256,366 340,350 C412,338 482,280 486,210 Z" fill="url(#out)"/>
+  <path d="M54,272 C72,298 100,318 135,332" fill="none" stroke="#FFCB94" stroke-width="14" stroke-linecap="round" opacity=".8"/>
+</g>
+
+<g id="bowl-foot" transform="translate(0,15)">
+  <path d="M172,342 Q256,360 340,342 L348,368 C346,378 310,386 256,386 C202,386 166,378 164,368 Z" fill="url(#out)"/>
+  <path d="M172,346 Q256,367 340,346" fill="none" stroke="#99491B" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g id="bowl-inside" transform="translate(0,15)">
+  <ellipse cx="256" cy="210" rx="230" ry="114" fill="url(#rim)"/>
+  <ellipse cx="256" cy="211" rx="208" ry="96" fill="url(#in)"/>
+</g>
+
+<g id="broth" transform="translate(0,15)">
+  <path d="M50,224 C54,168 144,139 256,139 C368,139 458,168 462,224 C450,272 364,307 256,307 C148,307 62,272 50,224 Z" fill="url(#soup)"/>
+</g>
+
+<g id="bread-chunks" transform="translate(0,15)" stroke="#AC5C20" stroke-width="10" stroke-linejoin="round">
+  <path d="M70,205 L90,176 L116,184 L140,171 L162,198 L150,224 L122,218 L98,232 Z" fill="#FFDDA2"/>
+  <path d="M178,150 L206,127 L229,138 L254,130 L262,160 L236,177 L213,168 L188,180 Z" fill="#F8CC88"/>
+  <path d="M336,150 L364,143 L377,155 L406,161 L400,192 L372,187 L352,197 L330,177 Z" fill="#FFDDA2"/>
+  <path d="M147,260 L172,240 L191,250 L220,244 L229,274 L206,295 L186,288 L160,290 Z" fill="#FFE2AC"/>
+  <g stroke="none" fill="#D89C56">
+    <circle cx="103" cy="201" r="7"/><circle cx="133" cy="196" r="5"/><circle cx="215" cy="152" r="6"/><circle cx="373" cy="171" r="7"/><circle cx="180" cy="267" r="7"/><circle cx="203" cy="276" r="5"/>
+  </g>
+</g>
+
+<g id="chickpeas" transform="translate(0,15)">
+  <use href="#cp" transform="translate(292,160) rotate(-30) scale(.95)"/>
+  <use href="#cp" transform="translate(145,160) rotate(20) scale(.95)"/>
+  <use href="#cp" transform="translate(93,252) rotate(-60) scale(.95)"/>
+  <use href="#cp" transform="translate(172,207) rotate(100) scale(.95)"/>
+  <use href="#cp" transform="translate(131,247) rotate(10) scale(.95)"/>
+  <use href="#cp" transform="translate(420,200) rotate(45) scale(.95)"/>
+  <use href="#cp" transform="translate(416,245) rotate(130) scale(.95)"/>
+  <use href="#cp" transform="translate(375,262) rotate(-15) scale(.95)"/>
+  <use href="#cp" transform="translate(249,279) rotate(70) scale(.95)"/>
+  <use href="#cp" transform="translate(292,271) rotate(-45) scale(.95)"/>
+  <use href="#cp" transform="translate(334,279) rotate(160) scale(.95)"/>
+  <use href="#cp" transform="translate(73,231) rotate(200) scale(.8)"/>
+  <use href="#cp" transform="translate(325,148) rotate(80) scale(.8)"/>
+  <use href="#cp" transform="translate(171,171) rotate(-100) scale(.86)"/>
+</g>
+
+<g id="egg-white" transform="translate(0,15)">
+  <path d="M199,213 C196,186 224,165 260,165 C292,163 318,184 315,210 C318,236 290,252 258,249 C228,254 202,238 199,213 Z" fill="url(#white)" stroke="#C8965A" stroke-width="5"/>
+</g>
+
+<g id="egg-yolk" transform="translate(0,15)">
+  <path d="M225,203 C225,187 239,177 257,177 C276,177 290,189 290,205 C290,216 284,222 281,227 C279,236 283,246 273,247 C263,248 265,237 260,233 C241,232 225,220 225,203 Z" fill="url(#yolk)"/>
+  <ellipse cx="243" cy="192" rx="10" ry="6" transform="rotate(-25 243 192)" fill="#FFE9A0"/>
+</g>
+
+<g id="harissa" transform="translate(0,15)">
+  <path d="M322,226 C320,209 338,205 346,200 C353,190 369,192 374,203 C392,204 401,216 395,229 C392,244 374,248 359,246 C340,250 323,241 322,226 Z" fill="url(#har)"/>
+  <path d="M340,224 C345,210 370,208 376,221 C378,230 368,234 361,229" fill="none" stroke="#F56A48" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g id="cumin-dust" transform="translate(0,15)" fill="#8A5018">
+  <circle cx="213" cy="203" r="4.5"/><circle cx="222" cy="224" r="3.5"/><circle cx="209" cy="219" r="3"/>
+  <circle cx="297" cy="232" r="4"/><circle cx="310" cy="247" r="3.5"/><circle cx="320" cy="191" r="4.5"/>
+  <circle cx="305" cy="180" r="3"/><circle cx="232" cy="259" r="4"/><circle cx="111" cy="265" r="3.5"/>
+</g>
+
+<g id="bowl-rim-front" transform="translate(0,15)">
+  <path d="M26,210 C26,273 129,324 256,324 C383,324 486,273 486,210 L464,211 C464,264 371,307 256,307 C141,307 48,264 48,211 Z" fill="url(#rim)"/>
+  <path d="M28,224 C45,281 140,324 256,324 C372,324 467,281 484,224" fill="none" stroke="#B8622A" stroke-width="7" stroke-linecap="round"/>
+</g>
+</svg>

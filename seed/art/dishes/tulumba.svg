@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F6F0"/><stop offset="1" stop-color="#DDDAD3"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#CFCDCB"/><stop offset="1" stop-color="#A5A3A5"/></linearGradient>
+ <linearGradient id="pool" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAC860"/><stop offset="1" stop-color="#E39A2C"/></linearGradient>
+ <linearGradient id="end" gradientUnits="userSpaceOnUse" x1="0" y1="45" x2="0" y2="-45"><stop offset="0" stop-color="#FFE29A"/><stop offset="1" stop-color="#F0B250"/></linearGradient>
+ <g id="baton" fill="none" stroke-linecap="round">
+  <path d="M20,-52 H185 V30 H20 Q0,20 0,-14 Q0,-50 20,-52Z" fill="#6F350D" opacity=".75"/>
+  <path d="M20,-45 H185 V45 H20 Q-8,42 -8,0 Q-8,-42 20,-45Z" fill="#B4601E"/>
+  <path d="M15,-36 H180" stroke="#CC7A25" stroke-width="12"/>
+  <path d="M7,-18 H182" stroke="#EE9E38" stroke-width="12"/>
+  <path d="M4,0 H184" stroke="#FFB747" stroke-width="12"/>
+  <path d="M7,18 H182" stroke="#FFCC60" stroke-width="12"/>
+  <path d="M15,36 H180" stroke="#FFDD80" stroke-width="12"/>
+ </g>
+ <path id="star" d="M33,-8 Q38,0 33,8 L20,14 L25,32 Q24,43 16,43 L5,32 L-2,49 Q-8,54 -13,45 L-14,26 L-27,29 Q-35,24 -32,13 L-22,0 L-32,-13 Q-35,-24 -27,-29 L-14,-26 L-13,-45 Q-8,-54 -2,-49 L5,-32 L16,-43 Q24,-43 25,-32 L20,-14Z" stroke-linejoin="round"/>
+ <g id="cut">
+  <use xlink:href="#star" fill="#843F0F" stroke="#843F0F" stroke-width="10"/>
+  <use xlink:href="#star" fill="url(#end)"/>
+  <ellipse rx="10" ry="15" fill="#DC9131"/>
+ </g>
+</defs>
+<g id="ground-shadow"><ellipse cx="260" cy="408" rx="220" ry="39" fill="#5a4a3a" opacity=".15"/></g>
+<g id="plate">
+ <path d="M20,370 C20,444 492,444 492,370 L492,376 C480,460 32,460 20,376Z" fill="url(#side)"/>
+ <ellipse cx="256" cy="370" rx="236" ry="55" fill="url(#rim)" stroke="#B5B2AE" stroke-width="4"/>
+ <ellipse cx="256" cy="369" rx="208" ry="43" fill="#E3E0D9"/>
+</g>
+<g id="syrup-pool"><path d="M50,374 C46,346 130,331 250,332 C360,329 462,342 460,366 C464,386 424,386 396,393 C372,410 310,400 260,407 C200,416 170,402 120,402 C82,402 52,391 50,374Z" fill="url(#pool)"/></g>
+<g id="pastry-bottom-left"><use xlink:href="#baton" transform="translate(198,204) rotate(120)"/></g>
+<g id="pastry-bottom-middle"><use xlink:href="#baton" transform="translate(302,204) rotate(120)"/></g>
+<g id="pastry-bottom-right"><use xlink:href="#baton" transform="translate(406,204) rotate(120)"/></g>
+<g id="pastry-top-left"><use xlink:href="#baton" transform="translate(293,130) rotate(120)"/></g>
+<g id="pastry-top-right"><use xlink:href="#baton" transform="translate(397,130) rotate(120)"/></g>
+<g id="star-ends">
+ <use xlink:href="#cut" transform="translate(106,364) rotate(120)"/>
+ <use xlink:href="#cut" transform="translate(210,364) rotate(120)"/>
+ <use xlink:href="#cut" transform="translate(314,364) rotate(120)"/>
+ <use xlink:href="#cut" transform="translate(201,290) rotate(120)"/>
+ <use xlink:href="#cut" transform="translate(305,290) rotate(120)"/>
+</g>
+<g id="syrup-highlights" fill="none" stroke="#FFF5CC" stroke-width="13" stroke-linecap="round">
+ <path transform="translate(198,204) rotate(120)" d="M45,18 H108 M132,18 H142"/>
+ <path transform="translate(302,204) rotate(120)" d="M142,18 H154"/>
+ <path transform="translate(406,204) rotate(120)" d="M138,18 H156"/>
+ <path transform="translate(293,130) rotate(120)" d="M38,18 H100 M124,18 H134"/>
+ <path transform="translate(397,130) rotate(120)" d="M45,18 H105 M129,18 H139"/>
+</g>
+</svg>

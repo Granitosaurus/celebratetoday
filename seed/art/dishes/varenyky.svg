@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="clay" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E58A58"/><stop offset=".5" stop-color="#C8663A"/><stop offset="1" stop-color="#A44C2A"/></linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A3D20"/><stop offset="1" stop-color="#AC5630"/></linearGradient>
+<radialGradient id="belly" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#FFEAB0"/><stop offset=".6" stop-color="#F3CF7E"/><stop offset="1" stop-color="#DFAE58"/></radialGradient>
+<linearGradient id="crimp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9E6"/><stop offset="1" stop-color="#FBEBC4"/></linearGradient>
+<radialGradient id="cream" cx=".4" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".65" stop-color="#FAFAFA"/><stop offset="1" stop-color="#C9D3E0"/></radialGradient>
+<path id="edge" d="M-108,0 Q-126,-22 -103,-37 Q-113,-63 -87,-69 Q-90,-98 -64,-96 Q-58,-125 -33,-112 Q-20,-139 0,-118 Q20,-139 33,-112 Q58,-125 64,-96 Q90,-98 87,-69 Q113,-63 103,-37 Q126,-22 108,0 Q108,9 96,9 Q0,20 -96,9 Q-108,9 -108,0 Z"/>
+<g id="skin">
+ <use xlink:href="#edge" fill="url(#crimp)" stroke="#B57D38" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M-101,-36 L-87,-31 M-86,-68 L-73,-59 M-63,-94 L-53,-81 M-33,-110 L-28,-95 M0,-116 L0,-100 M33,-110 L28,-95 M63,-94 L53,-81 M86,-68 L73,-59 M101,-36 L87,-31" fill="none" stroke="#D29C4C" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path id="body" d="M-91,6 C-91,-58 -52,-97 0,-97 C52,-97 91,-58 91,6 Q0,21 -91,6 Z"/>
+</defs>
+<g id="bowl-back"><ellipse cx="256" cy="285" rx="236" ry="70" fill="url(#clay)"/></g>
+<g id="bowl-inside"><ellipse cx="256" cy="286" rx="217" ry="56" fill="url(#in)"/></g>
+<g id="dumpling-left"><g transform="translate(151,238) rotate(-11)"><use xlink:href="#body" fill="url(#belly)"/></g></g>
+<g id="dumpling-left-crimp"><g transform="translate(151,238) rotate(-11)"><use xlink:href="#skin"/><use xlink:href="#body" fill="url(#belly)" stroke="#D29C4C" stroke-width="6"/></g></g>
+<g id="dumpling-right"><g transform="translate(361,238) rotate(11)"><use xlink:href="#body" fill="url(#belly)"/></g></g>
+<g id="dumpling-right-crimp"><g transform="translate(361,238) rotate(11)"><use xlink:href="#skin"/><use xlink:href="#body" fill="url(#belly)" stroke="#D29C4C" stroke-width="6"/></g></g>
+<g id="dumpling-front"><g transform="translate(256,328)"><use xlink:href="#edge" transform="translate(5,-6) scale(1.05)" fill="#8A4A1E" opacity=".65"/><use xlink:href="#body" fill="url(#belly)"/></g></g>
+<g id="dumpling-front-crimp"><g transform="translate(256,328)"><use xlink:href="#skin"/><use xlink:href="#body" fill="url(#belly)" stroke="#D29C4C" stroke-width="6"/></g></g>
+<g id="sour-cream" transform="translate(0,9)">
+ <path d="M196,278 C190,259 213,251 227,248 C230,232 247,234 257,229 C265,224 272,222 275,225 C272,232 291,233 292,243 C310,246 326,259 316,277 C305,296 277,294 257,295 C230,297 201,296 196,278 Z" transform="translate(4,7)" fill="#A8712F" opacity=".6"/>
+ <path d="M196,278 C190,259 213,251 227,248 C230,232 247,234 257,229 C265,224 272,222 275,225 C272,232 291,233 292,243 C310,246 326,259 316,277 C305,296 277,294 257,295 C230,297 201,296 196,278 Z" fill="url(#cream)"/>
+ <path d="M229,253 Q256,265 290,247" fill="none" stroke="#C5CFDD" stroke-width="8" stroke-linecap="round"/>
+</g>
+<g id="fried-onion" fill="#C9781F" stroke="#8F4E12" stroke-width="4" stroke-linejoin="round">
+ <path d="M98,213 Q119,194 146,206 L140,222 Q122,212 108,227 Z"/>
+ <path d="M360,161 Q380,167 385,192 L368,196 Q365,180 351,176 Z"/>
+ <path d="M244,262 Q260,251 280,265 L271,280 Q259,269 248,277 Z"/>
+ <path d="M190,293 Q201,311 225,303 L229,319 Q197,333 176,303 Z"/>
+ <path d="M304,289 L334,284 Q340,300 329,313 L316,304 L302,307 Z"/>
+</g>
+<g id="bowl-front">
+ <path d="M20,285 A236,70 0 0 0 492,285 C482,352 402,404 256,404 C110,404 30,352 20,285 Z" fill="url(#clay)"/>
+ <path d="M28,289 C60,335 150,355 256,355 C362,355 452,335 484,289" fill="none" stroke="#E49468" stroke-width="13" stroke-linecap="round"/>
+</g>
+</svg>

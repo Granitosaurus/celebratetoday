@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="r" clip-rule="evenodd" d="M256 44C325 42 392 66 437 115C475 156 494 205 492 260C490 322 463 375 416 418C373 455 318 470 254 468C188 470 130 450 88 409C43 367 19 315 20 254C20 195 42 145 82 107C128 64 188 45 256 44ZM255 158C196 157 150 197 150 250C149 304 196 343 257 342C317 343 363 303 362 249C363 196 315 158 255 158Z"/>
+  <clipPath id="c"><use href="#r" clip-rule="evenodd"/></clipPath>
+  <linearGradient id="base" x1="0.15" y1="0.05" x2="0.8" y2="0.95">
+    <stop offset="0" stop-color="#FFD57C"/>
+    <stop offset="0.5" stop-color="#FABC55"/>
+    <stop offset="1" stop-color="#EBA03F"/>
+  </linearGradient>
+  <radialGradient id="inner" gradientUnits="userSpaceOnUse" cx="256" cy="250" r="160" gradientTransform="translate(0 33) scale(1 0.868)">
+    <stop offset="0.66" stop-color="#9C5A22" stop-opacity="0.9"/>
+    <stop offset="0.74" stop-color="#9C5A22" stop-opacity="0.6"/>
+    <stop offset="0.86" stop-color="#9C5A22" stop-opacity="0.12"/>
+    <stop offset="1" stop-color="#9C5A22" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="round" gradientUnits="userSpaceOnUse" cx="256" cy="244" r="236" gradientTransform="translate(0 24.4) scale(1 0.9)">
+    <stop offset="0.68" stop-color="#9C5A22" stop-opacity="0"/>
+    <stop offset="0.84" stop-color="#9C5A22" stop-opacity="0.08"/>
+    <stop offset="0.93" stop-color="#9C5A22" stop-opacity="0.55"/>
+    <stop offset="1" stop-color="#8A4A18" stop-opacity="0.95"/>
+  </radialGradient>
+  <radialGradient id="crown" gradientUnits="userSpaceOnUse" cx="256" cy="250" r="180" gradientTransform="translate(0 25) scale(1 0.9)">
+    <stop offset="0.67" stop-color="#F3C475" stop-opacity="0"/>
+    <stop offset="0.88" stop-color="#F3C475" stop-opacity="0.75"/>
+    <stop offset="1" stop-color="#F3C475" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="90" y1="70" x2="420" y2="450">
+    <stop offset="0" stop-color="#fff"/>
+    <stop offset="0.5" stop-color="#999"/>
+    <stop offset="1" stop-color="#000"/>
+  </linearGradient>
+  <mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#fade)"/></mask>
+</defs>
+<g id="ring-base">
+  <use href="#r" fill="url(#base)" fill-rule="evenodd"/>
+</g>
+<g id="ring-shade" clip-path="url(#c)">
+  <rect width="512" height="512" fill="url(#round)" opacity="0.7"/>
+  <g fill="none" stroke="#9C5A22" stroke-linecap="round">
+    <path d="M482 300C455 400 368 466 254 466C155 466 75 418 42 340" stroke-width="30" opacity="0.2"/>
+    <path d="M465 345C425 420 348 468 254 468C170 468 105 440 65 385" stroke-width="20" opacity="0.3"/>
+  </g>
+</g>
+<g id="hole-inner-shade" clip-path="url(#c)">
+  <rect width="512" height="512" fill="url(#inner)"/>
+</g>
+<g id="ring-light" clip-path="url(#c)">
+  <g mask="url(#m)"><rect width="512" height="512" fill="url(#crown)"/></g>
+</g>
+<g id="gloss" fill="none" stroke="#FBE3B0" stroke-linecap="round">
+  <path d="M77 232C83 165 130 112 201 92" stroke-width="25"/>
+  <path d="M233 87Q249 84 265 85" stroke-width="18"/>
+</g>
+<g id="poppy-seeds" fill="#2F2A33">
+  <g transform="translate(175 72) rotate(-25)"><ellipse rx="4.7" ry="3.8"/></g>
+  <ellipse cx="228" cy="121" rx="4.8" ry="3.8"/>
+  <ellipse cx="290" cy="74" rx="4.7" ry="3.7" transform="rotate(20 290 74)"/>
+  <ellipse cx="310" cy="119" rx="4.7" ry="3.8" transform="rotate(-30 310 119)"/>
+  <ellipse cx="351" cy="94" rx="4.8" ry="3.8" transform="rotate(45 351 94)"/>
+  <ellipse cx="373" cy="142" rx="4.7" ry="3.7" transform="rotate(10 373 142)"/>
+  <ellipse cx="416" cy="147" rx="4.7" ry="3.8" transform="rotate(55 416 147)"/>
+  <ellipse cx="398" cy="191" rx="4.8" ry="3.8" transform="rotate(-15 398 191)"/>
+  <ellipse cx="454" cy="217" rx="4.7" ry="3.7" transform="rotate(70 454 217)"/>
+  <ellipse cx="412" cy="249" rx="4.7" ry="3.8" transform="rotate(30 412 249)"/>
+  <ellipse cx="443" cy="283" rx="4.8" ry="3.8" transform="rotate(-50 443 283)"/>
+  <ellipse cx="394" cy="307" rx="4.7" ry="3.7" transform="rotate(15 394 307)"/>
+  <ellipse cx="420" cy="353" rx="4.7" ry="3.8" transform="rotate(-40 420 353)"/>
+  <ellipse cx="360" cy="368" rx="4.8" ry="3.8" transform="rotate(35 360 368)"/>
+  <ellipse cx="357" cy="417" rx="4.7" ry="3.7" transform="rotate(-20 357 417)"/>
+  <ellipse cx="300" cy="389" rx="4.7" ry="3.8" transform="rotate(5 300 389)"/>
+  <ellipse cx="270" cy="432" rx="4.8" ry="3.8" transform="rotate(-10 270 432)"/>
+  <ellipse cx="224" cy="383" rx="4.7" ry="3.7" transform="rotate(25 224 383)"/>
+  <ellipse cx="190" cy="422" rx="4.7" ry="3.8" transform="rotate(40 190 422)"/>
+  <ellipse cx="156" cy="375" rx="4.8" ry="3.8" transform="rotate(-35 156 375)"/>
+  <ellipse cx="103" cy="373" rx="4.7" ry="3.7" transform="rotate(50 103 373)"/>
+  <ellipse cx="111" cy="316" rx="4.7" ry="3.8" transform="rotate(-5 111 316)"/>
+  <ellipse cx="58" cy="293" rx="4.8" ry="3.8" transform="rotate(65 58 293)"/>
+  <ellipse cx="107" cy="256" rx="4.7" ry="3.7" transform="rotate(-60 107 256)"/>
+  <ellipse cx="50" cy="219" rx="4.7" ry="3.8" transform="rotate(-70 50 219)"/>
+  <ellipse cx="120" cy="190" rx="4.8" ry="3.8" transform="rotate(-45 120 190)"/>
+  <ellipse cx="96" cy="140" rx="4.7" ry="3.7" transform="rotate(-50 96 140)"/>
+  <ellipse cx="162" cy="137" rx="4.7" ry="3.8" transform="rotate(15 162 137)"/>
+  <ellipse cx="136" cy="101" rx="4.8" ry="3.8" transform="rotate(-30 136 101)"/>
+  <ellipse cx="263" cy="126" rx="4.7" ry="3.7" transform="rotate(-10 263 126)"/>
+  <ellipse cx="345" cy="152" rx="4.8" ry="3.8" transform="rotate(30 345 152)"/>
+  <ellipse cx="233" cy="55" rx="4.7" ry="3.7" transform="rotate(5 233 55)"/>
+</g>
+</svg>

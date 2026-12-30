@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#EDC488"/><stop offset="1" stop-color="#C98F52"/>
+  </linearGradient>
+  <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#6A6870"/><stop offset="0.5" stop-color="#37353A"/><stop offset="1" stop-color="#242327"/>
+  </linearGradient>
+  <linearGradient id="well" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#1D1C20"/><stop offset="1" stop-color="#3A383E"/>
+  </linearGradient>
+  <linearGradient id="meat" x1="0.1" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#EC9C55"/><stop offset="0.5" stop-color="#C66C2F"/><stop offset="1" stop-color="#9A4719"/>
+  </linearGradient>
+  <linearGradient id="meatDark" x1="0.1" y1="0" x2="0.7" y2="1">
+    <stop offset="0" stop-color="#B55E28"/><stop offset="1" stop-color="#7E3512"/>
+  </linearGradient>
+  <path id="f" d="M-44,10 C-26,-6 -8,16 14,8 C28,3 34,-4 46,-2" fill="none" stroke="#8A3B14" stroke-width="9" stroke-linecap="round"/>
+  <path id="a" d="M-72,4 C-75,-18 -54,-33 -35,-27 C-19,-22 -13,-43 9,-39 C26,-36 29,-25 45,-30 C65,-35 77,-15 71,2 C66,17 75,26 57,34 C42,41 31,24 16,31 C1,38 -7,47 -25,38 C-37,31 -46,41 -60,32 C-73,23 -71,15 -72,4Z"/>
+  <path id="b" d="M-70,-6 C-64,-28 -43,-22 -31,-32 C-15,-44 2,-28 17,-34 C36,-42 46,-24 58,-24 C76,-22 74,0 66,8 C58,17 68,32 48,37 C33,41 27,30 11,37 C-7,45 -16,28 -31,33 C-52,41 -54,23 -65,19 C-76,14 -73,5 -70,-6Z"/>
+</defs>
+
+<g id="wooden-tray">
+  <path d="M58,194 H454 Q470,194 473,210 L492,398 V416 Q492,438 468,438 H44 Q20,438 20,416 V398 L39,210 Q42,194 58,194Z" fill="#8E5A2C"/>
+  <path d="M58,194 H454 Q470,194 473,210 L492,394 Q494,412 474,412 H38 Q18,412 20,394 L39,210 Q42,194 58,194Z" fill="url(#wood)"/>
+</g>
+
+<g id="hot-plate">
+  <path d="M64,271 V297 C64,340 150,374 256,374 C362,374 448,340 448,297 V271Z" fill="#242327"/>
+  <ellipse cx="256" cy="271" rx="192" ry="77" fill="url(#iron)"/>
+</g>
+
+<g id="plate-inner">
+  <ellipse cx="256" cy="271" rx="171" ry="63" fill="url(#well)"/>
+</g>
+
+<g id="meat-back">
+  <path d="M118,262 C114,190 170,130 256,116 C340,126 398,188 396,262 C350,312 170,314 118,262Z" fill="#8A3C17"/>
+  <g transform="translate(206,148) rotate(-27) scale(1 0.84)"><use href="#a" y="13" fill="#6C2D0F"/><use href="#a" fill="url(#meatDark)"/><use href="#f"/></g>
+  <g transform="translate(314,154) rotate(31) scale(1 0.84)"><use href="#b" y="13" fill="#6C2D0F"/><use href="#b" fill="url(#meatDark)"/><use href="#f"/></g>
+  <g transform="translate(260,126) rotate(3) scale(0.95 0.82)"><use href="#b" y="13" fill="#6C2D0F"/><use href="#b" fill="url(#meat)"/><use href="#f"/></g>
+</g>
+
+<g id="meat-middle">
+  <g transform="translate(163,221) rotate(-36) scale(1 0.82)"><use href="#b" y="14" fill="#6C2D0F"/><use href="#b" fill="url(#meat)"/><use href="#f"/></g>
+  <g transform="translate(351,224) rotate(36) scale(1 0.82)"><use href="#a" y="14" fill="#6C2D0F"/><use href="#a" fill="url(#meat)"/><use href="#f"/></g>
+  <g transform="translate(256,194) rotate(-9) scale(1 0.82)"><use href="#a" y="14" fill="#54230B"/><use href="#a" fill="url(#meatDark)"/><use href="#f"/></g>
+</g>
+
+<g id="meat-front">
+  <g transform="translate(194,267) rotate(15) scale(1 0.82)"><use href="#a" y="14" fill="#6C2D0F"/><use href="#a" fill="url(#meat)"/><use href="#f"/></g>
+  <g transform="translate(313,265) rotate(-17) scale(1 0.82)"><use href="#b" y="14" fill="#6C2D0F"/><use href="#b" fill="url(#meat)"/><use href="#f"/></g>
+</g>
+
+<g id="glaze-highlights" fill="none" stroke="#FBC582" stroke-width="12" stroke-linecap="round">
+  <path d="M225,114 Q244,100 266,108"/>
+  <path d="M153,162 Q165,141 189,133"/>
+  <path d="M123,229 Q128,204 148,193"/>
+  <path d="M359,194 Q382,205 393,225"/>
+  <path d="M210,188 Q229,173 254,174"/>
+  <path d="M141,254 Q156,241 177,246"/>
+  <path d="M282,257 Q300,241 326,239"/>
+</g>
+
+<g id="green-onion">
+  <g fill="#CDEB8E" stroke="#5FAE3C" stroke-width="12">
+    <ellipse cx="230" cy="146" rx="18" ry="13" transform="rotate(-18 230 146)"/>
+    <ellipse cx="318" cy="179" rx="19" ry="13" transform="rotate(20 318 179)"/>
+    <ellipse cx="191" cy="220" rx="19" ry="13" transform="rotate(14 191 220)"/>
+    <ellipse cx="256" cy="278" rx="19" ry="13" transform="rotate(-10 256 278)"/>
+  </g>
+  <g fill="none" stroke="#74C24A" stroke-width="18" stroke-linecap="round">
+    <path d="M268,218 L300,207"/>
+    <path d="M353,258 L370,235"/>
+  </g>
+</g>
+
+<g id="sesame-seeds" fill="#FFF0C6">
+  <ellipse cx="277" cy="135" rx="10" ry="6.5" transform="rotate(25 277 135)"/>
+  <ellipse cx="188" cy="170" rx="10" ry="6.5" transform="rotate(-35 188 170)"/>
+  <ellipse cx="263" cy="166" rx="10" ry="6.5" transform="rotate(-10 263 166)"/>
+  <ellipse cx="360" cy="171" rx="10" ry="6.5" transform="rotate(40 360 171)"/>
+  <ellipse cx="236" cy="209" rx="10" ry="6.5" transform="rotate(30 236 209)"/>
+  <ellipse cx="335" cy="221" rx="10" ry="6.5" transform="rotate(-25 335 221)"/>
+  <ellipse cx="149" cy="232" rx="10" ry="6.5" transform="rotate(50 149 232)"/>
+  <ellipse cx="217" cy="260" rx="10" ry="6.5" transform="rotate(-20 217 260)"/>
+  <ellipse cx="179" cy="285" rx="10" ry="6.5" transform="rotate(15 179 285)"/>
+  <ellipse cx="315" cy="287" rx="10" ry="6.5" transform="rotate(-40 315 287)"/>
+</g>
+</svg>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDA63F"/><stop offset="1" stop-color="#A8742A"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFEDB8"/><stop offset=".5" stop-color="#EFC15C"/><stop offset="1" stop-color="#CD9638"/></linearGradient>
+<linearGradient id="floor" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FADA8C"/><stop offset="1" stop-color="#EDBC58"/></linearGradient>
+<radialGradient id="rice" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".65" stop-color="#FAF5E6"/><stop offset="1" stop-color="#D5CBB0"/></radialGradient>
+<radialGradient id="green" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#66A84C"/><stop offset="1" stop-color="#336B29"/></radialGradient>
+<radialGradient id="red" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F4653C"/><stop offset="1" stop-color="#BE3620"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCA647"/><stop offset=".3" stop-color="#B98430"/><stop offset="1" stop-color="#8A5A1A"/></linearGradient>
+<radialGradient id="dal" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFE75C"/><stop offset="1" stop-color="#FFC21C"/></radialGradient>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="291" rx="232" ry="155" fill="#8A5C1E"/></g>
+<g id="plate-base"><ellipse cx="256" cy="279" rx="232" ry="155" fill="url(#base)"/></g>
+<g id="plate-rim">
+<ellipse cx="256" cy="276" rx="232" ry="153" fill="url(#rim)"/>
+<ellipse cx="256" cy="278" rx="211" ry="135" fill="#A8742A"/>
+<ellipse cx="256" cy="284" rx="208" ry="129" fill="url(#floor)"/>
+</g>
+<g id="pickle">
+<ellipse cx="389" cy="195" rx="37" ry="18" fill="#A8742A"/>
+<path d="M354 189C353 176 366 174 373 169C382 160 399 162 403 171C416 172 426 181 421 191C417 203 400 206 385 205C370 205 355 200 354 189Z" fill="url(#red)"/>
+</g>
+<g id="rice-dome">
+<ellipse cx="200" cy="250" rx="108" ry="34" fill="#A8742A" opacity=".65"/>
+<path d="M85 236C86 188 129 137 189 137C249 137 293 188 294 236C294 263 247 277 189 277C131 277 85 263 85 236Z" fill="url(#rice)"/>
+</g>
+<g id="rice-grains" stroke="#CBC0A0" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M97 207l8-11M112 216l2-11M141 160l12-5M154 169l9-9M235 160l11 8M231 176l6 9M118 254l12 5M139 254l12-1"/>
+</g>
+<g id="greens">
+<ellipse cx="170" cy="359" rx="62" ry="18" fill="#B17E2E" opacity=".7"/>
+<path d="M115 351C106 338 119 325 133 327C134 313 154 304 167 313C179 300 203 309 202 323C218 322 231 338 222 351C218 366 195 370 170 370C143 370 121 366 115 351Z" fill="url(#green)"/>
+<path d="M134 340q13-12 26-3M167 326q14-6 23 8M177 352q13 3 26-9" stroke="#24521D" stroke-width="10" stroke-linecap="round" fill="none"/>
+</g>
+<g id="bowl-shadow"><ellipse cx="354" cy="382" rx="84" ry="32" fill="#B17E2E" opacity=".65"/></g>
+<g id="bowl-body">
+<path d="M253 271C253 340 278 406 346 406C414 406 439 340 439 271Z" fill="url(#wall)"/>
+<path d="M270 320C276 350 289 372 308 385" stroke="#FFDD8C" stroke-width="14" stroke-linecap="round" fill="none"/>
+</g>
+<g id="dal-surface">
+<ellipse cx="346" cy="271" rx="91" ry="55" fill="#80531A"/>
+<ellipse cx="346" cy="276" rx="83" ry="47" fill="url(#dal)"/>
+</g>
+<g id="bowl-rim">
+<ellipse cx="346" cy="271" rx="89" ry="54" fill="none" stroke="#FFEFC2" stroke-width="14"/>
+</g>
+<g id="dal-herbs" fill="#2F6B27">
+<path d="M307 294q9-19 31-13q-9 19-31 13Z"/>
+<path d="M361 270q7-17 29-14q-7 18-29 14Z"/>
+</g>
+</svg>

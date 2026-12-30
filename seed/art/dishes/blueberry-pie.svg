@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#E9EEF2"/><stop offset="0.5" stop-color="#C3D2DF"/><stop offset="1" stop-color="#839BB3"/></linearGradient>
+<linearGradient id="lip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6F9FB"/><stop offset="1" stop-color="#9DB1C6"/></linearGradient>
+<radialGradient id="fill" cx="0.3" cy="0.25" r="0.9"><stop offset="0" stop-color="#4C3288"/><stop offset="1" stop-color="#2E1F5C"/></radialGradient>
+<radialGradient id="bump" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#B596EC"/><stop offset="1" stop-color="#7452B8"/></radialGradient>
+<linearGradient id="crust" gradientUnits="userSpaceOnUse" x1="80" y1="70" x2="420" y2="310"><stop offset="0" stop-color="#FFD683"/><stop offset="0.55" stop-color="#EFB45C"/><stop offset="1" stop-color="#CF8C3C"/></linearGradient>
+<radialGradient id="berry" cx="0.34" cy="0.28" r="0.8"><stop offset="0" stop-color="#C9DAFF"/><stop offset="0.5" stop-color="#7497E4"/><stop offset="1" stop-color="#4A66A8"/></radialGradient>
+</defs>
+<g id="dish-side">
+<path fill="url(#side)" d="M20 197L79 357C110 435 402 435 433 357L492 197Z"/>
+</g>
+<g id="dish-rim">
+<ellipse cx="256" cy="199" rx="236" ry="119" fill="url(#lip)"/>
+</g>
+<g id="filling">
+<ellipse cx="256" cy="185" rx="204" ry="94" fill="url(#fill)"/>
+</g>
+<g id="filling-berries" fill="url(#bump)">
+<ellipse cx="247" cy="150" rx="20" ry="13"/><ellipse cx="271" cy="157" rx="15" ry="11"/>
+<ellipse cx="178" cy="182" rx="19" ry="13"/><ellipse cx="200" cy="190" rx="15" ry="11"/>
+<ellipse cx="318" cy="181" rx="18" ry="13"/><ellipse cx="339" cy="190" rx="16" ry="11"/>
+<ellipse cx="249" cy="217" rx="19" ry="13"/><ellipse cx="272" cy="220" rx="15" ry="11"/>
+<ellipse cx="117" cy="155" rx="18" ry="12"/><ellipse cx="397" cy="155" rx="18" ry="12"/>
+<ellipse cx="115" cy="216" rx="18" ry="12"/><ellipse cx="395" cy="217" rx="18" ry="12"/>
+<ellipse cx="185" cy="124" rx="18" ry="11"/><ellipse cx="327" cy="124" rx="18" ry="11"/>
+<ellipse cx="185" cy="248" rx="20" ry="13"/><ellipse cx="327" cy="248" rx="20" ry="13"/>
+</g>
+<g id="lattice-back">
+<g transform="translate(256 185) scale(1 .46) rotate(45)" stroke="#D69447" stroke-width="42" fill="none">
+<path d="M-180-100H180M-208 0H208M-180 100H180"/>
+</g>
+</g>
+<g id="lattice-front">
+<g transform="translate(256 191) scale(1 .46) rotate(-45)" stroke="#1E1245" stroke-opacity=".5" stroke-width="44" fill="none">
+<path d="M-180-100H180M-208 0H208M-180 100H180"/>
+</g>
+<g transform="translate(256 183) scale(1 .46) rotate(-45)" stroke="#FFCB70" stroke-width="42" fill="none">
+<path d="M-180-100H180M-208 0H208M-180 100H180"/>
+</g>
+</g>
+<g id="crust-rim">
+<path fill="url(#crust)" fill-rule="evenodd" d="M478 185Q506 205 467 218Q481 244 436 248Q435 276 387 272Q371 300 325 288Q295 312 256 293Q217 312 187 288Q141 300 125 272Q77 276 76 248Q31 244 45 218Q6 205 34 185Q6 165 45 152Q31 126 76 122Q77 94 125 98Q141 70 187 82Q217 58 256 77Q295 58 325 82Q371 70 387 98Q435 94 436 122Q481 126 467 152Q506 165 478 185ZM60 185A196 87 0 1 0 452 185A196 87 0 1 0 60 185Z"/>
+</g>
+<g id="crust-crimps" stroke="#AD6926" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M470 185L454 186M460 216L444 211M430 244L417 236M383 267L374 256M323 282L319 270M256 287V274M189 282L193 270M129 267L138 256M82 244L95 236M52 216L68 211M42 185L58 186M52 154L68 159M82 126L95 134M129 103L138 113M189 88L193 99M256 83V95M323 88L319 99M383 103L374 113M430 126L417 134M460 154L444 159"/>
+</g>
+<g id="blueberries">
+<circle cx="164" cy="422" r="36" fill="url(#berry)"/>
+<circle cx="348" cy="422" r="36" fill="url(#berry)"/>
+<circle cx="256" cy="442" r="37" fill="url(#berry)"/>
+</g>
+<g id="blueberry-crowns" fill="#26345F">
+<path transform="translate(169 418)" d="M0-21L6-8L20-6L10 3L12 17L0 10L-12 17L-10 3L-20-6L-6-8Z"/>
+<path transform="translate(261 438)" d="M0-21L6-8L20-6L10 3L12 17L0 10L-12 17L-10 3L-20-6L-6-8Z"/>
+<path transform="translate(353 418)" d="M0-21L6-8L20-6L10 3L12 17L0 10L-12 17L-10 3L-20-6L-6-8Z"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFF" stroke-linecap="round">
+<path d="M70 135Q108 101 170 87" stroke="#FFF0C4" stroke-width="12" opacity=".8"/>
+<path d="M48 270L82 358" stroke-width="14" opacity=".75"/>
+<path d="M140 417Q143 400 156 394M232 437Q235 420 248 414M324 417Q327 400 340 394" stroke="#FFFFFF" stroke-width="8"/>
+</g>
+</svg>

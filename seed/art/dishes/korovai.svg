@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="crustG" gradientUnits="userSpaceOnUse" cx="175" cy="160" r="340">
+    <stop offset="0" stop-color="#FFC15C"/><stop offset=".5" stop-color="#EE9E3A"/><stop offset="1" stop-color="#C87626"/>
+  </radialGradient>
+  <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#8F4E1B" stop-opacity="0"/><stop offset="1" stop-color="#8F4E1B" stop-opacity=".55"/>
+  </linearGradient>
+  <radialGradient id="braidG" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFDC8E"/><stop offset=".6" stop-color="#F2B453"/><stop offset="1" stop-color="#C97F2C"/>
+  </radialGradient>
+  <radialGradient id="doughG" cx=".35" cy=".3" r=".8">
+    <stop offset="0" stop-color="#FFF3CF"/><stop offset=".65" stop-color="#F8DE9F"/><stop offset="1" stop-color="#E2B368"/>
+  </radialGradient>
+  <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#86B84E"/><stop offset="1" stop-color="#4C7A2C"/>
+  </linearGradient>
+  <radialGradient id="berryG" cx=".35" cy=".3" r=".75">
+    <stop offset="0" stop-color="#F4606A"/><stop offset=".45" stop-color="#CC2030"/><stop offset="1" stop-color="#8E0F1E"/>
+  </radialGradient>
+  <linearGradient id="clothG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FBF8F0"/><stop offset="1" stop-color="#D5CAB8"/>
+  </linearGradient>
+  <path id="leaf" d="M0,0 C14,-28 46,-30 66,-4 C46,22 14,26 0,0Z"/>
+  <g id="plait">
+    <path d="M-27,21 C-30,0 -4,-30 22,-31 C36,-27 32,-6 18,8 C2,26 -22,36 -27,21Z" fill="url(#braidG)"/>
+  </g>
+  <g id="rose">
+    <circle r="54" fill="#8F4E1B" opacity=".55" cx="3" cy="5"/>
+    <circle r="52" fill="url(#doughG)"/>
+    <path d="M2,2 C10,-6 -4,-15 -12,-6 C-22,8 -5,23 11,18 C32,10 30,-21 8,-29 C-20,-39 -42,-12 -33,15 C-23,42 14,48 37,27" fill="none" stroke="#C58838" stroke-width="11" stroke-linecap="round"/>
+  </g>
+  <g id="dove">
+    <!-- faces right -->
+    <path d="M150,62 C170,62 185,76 198,82 C206,80 208,74 211,66 C216,45 250,43 254,66 L268,75 L253,81 C254,104 236,128 204,128 C178,128 164,112 158,96 L140,78 C138,68 142,62 150,62Z"/>
+  </g>
+</defs>
+
+<g id="cloth">
+  <path d="M20,418 C60,394 150,388 256,388 C362,388 452,394 492,418 L484,478 C420,494 340,490 256,492 C172,490 92,494 28,478Z" fill="url(#clothG)"/>
+  <path d="M20,418 C70,452 160,456 256,456 C352,456 442,452 492,418 L484,478 C420,494 340,490 256,492 C172,490 92,494 28,478Z" fill="#DDD2C0"/>
+</g>
+<g id="cloth-trim" fill="#BE2330">
+  <path d="M47,453 l13,14 -13,14 -13,-14z M89,460 l13,14 -13,14 -13,-14z M131,461 l13,14 -13,14 -13,-14z M173,462 l13,13 -13,13 -13,-13z M215,462 l13,13 -13,13 -13,-13z M256,462 l13,13 -13,13 -13,-13z M297,462 l13,13 -13,13 -13,-13z M339,462 l13,13 -13,13 -13,-13z M381,461 l13,14 -13,14 -13,-14z M423,460 l13,14 -13,14 -13,-14z M465,453 l13,14 -13,14 -13,-14z"/>
+</g>
+<g id="bread-body">
+  <ellipse cx="256" cy="428" rx="214" ry="22" fill="#9C8568" opacity=".55"/>
+  <path id="loaf" d="M55,211 C58,144 146,108 256,108 C366,108 454,144 457,211 C469,262 470,340 458,400 C450,432 376,440 256,440 C136,440 62,432 54,400 C42,340 43,262 55,211Z" fill="url(#crustG)"/>
+</g>
+<g id="crust-shading">
+  <path d="M48,300 C120,330 392,330 464,300 C465,335 463,370 458,400 C450,432 376,440 256,440 C136,440 62,432 54,400 C49,370 47,335 48,300Z" fill="url(#shadeG)"/>
+  <path d="M57,209 C100,246 412,246 455,209 C420,262 92,262 57,209Z" fill="#A25A1E" opacity=".35"/>
+</g>
+<g id="crust-highlight" fill="#FFE0A0">
+  <path d="M80,194 C86,158 122,136 160,128 C170,130 170,142 158,148 C128,158 106,174 96,198 C90,210 78,206 80,194Z" opacity=".85"/>
+  <ellipse cx="366" cy="150" rx="30" ry="10" transform="rotate(18 366 150)" opacity=".55"/>
+</g>
+<g id="braid">
+  <path d="M48,352 C130,378 382,378 464,352 L461,400 C390,434 122,434 51,400Z" fill="#8F4E1B"/>
+  <g fill="url(#braidG)">
+    <!-- upper and lower strands slant opposite ways and interlock -->
+    <ellipse id="s1" rx="34" ry="15" transform="translate(77,370) rotate(42)"/>
+    <ellipse rx="36" ry="15" transform="translate(122,379) rotate(38)"/>
+    <ellipse rx="36" ry="15" transform="translate(171,385) rotate(36)"/>
+    <ellipse rx="36" ry="15" transform="translate(220,388) rotate(34)"/>
+    <ellipse rx="36" ry="15" transform="translate(269,389) rotate(32)"/>
+    <ellipse rx="36" ry="15" transform="translate(318,387) rotate(29)"/>
+    <ellipse rx="36" ry="15" transform="translate(367,383) rotate(27)"/>
+    <ellipse rx="36" ry="15" transform="translate(416,374) rotate(23)"/>
+    <ellipse rx="34" ry="14" transform="translate(79,397) rotate(-23)"/>
+    <ellipse rx="36" ry="14" transform="translate(124,405) rotate(-28)"/>
+    <ellipse rx="36" ry="14" transform="translate(173,411) rotate(-31)"/>
+    <ellipse rx="36" ry="14" transform="translate(222,414) rotate(-33)"/>
+    <ellipse rx="36" ry="14" transform="translate(271,414) rotate(-35)"/>
+    <ellipse rx="36" ry="14" transform="translate(320,412) rotate(-37)"/>
+    <ellipse rx="36" ry="14" transform="translate(369,407) rotate(-39)"/>
+    <ellipse rx="34" ry="14" transform="translate(419,399) rotate(-43)"/>
+  </g>
+</g>
+<g id="leaves" fill="url(#leafG)">
+  <!-- side roses -->
+  <use href="#leaf" transform="translate(120,308) rotate(152)"/>
+  <use href="#leaf" transform="translate(158,314) rotate(38)"/>
+  <use href="#leaf" transform="translate(392,308) rotate(28)"/>
+  <use href="#leaf" transform="translate(354,314) rotate(142)"/>
+  <!-- centre rose -->
+  <use href="#leaf" transform="translate(222,248) rotate(-132) scale(1.12)"/>
+  <use href="#leaf" transform="translate(290,248) rotate(-48) scale(1.12)"/>
+</g>
+<g id="side-roses">
+  <use href="#rose" transform="translate(135,292) scale(.7)"/>
+  <use href="#rose" transform="translate(377,292) scale(.7) scale(-1,1)"/>
+</g>
+<g id="center-rose">
+  <use href="#rose" transform="translate(256,287) scale(1.05)"/>
+</g>
+<g id="berries" fill="url(#berryG)">
+  <circle cx="92" cy="211" r="18"/><circle cx="124" cy="199" r="18"/><circle cx="121" cy="231" r="18"/><circle cx="89" cy="243" r="15"/>
+  <circle cx="420" cy="211" r="18"/><circle cx="388" cy="199" r="18"/><circle cx="391" cy="231" r="18"/><circle cx="423" cy="243" r="15"/>
+</g>
+<g id="dove-left">
+  <ellipse cx="200" cy="128" rx="50" ry="11" fill="#8F4E1B" opacity=".55"/>
+  <use href="#dove" fill="url(#doughG)" stroke="#A8692A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M164,86 C182,82 212,88 226,98 C212,120 180,118 164,86Z" fill="#D9A457"/>
+  <circle cx="237" cy="65" r="6" fill="#6B3A14"/>
+</g>
+<g id="dove-right">
+  <ellipse cx="312" cy="128" rx="50" ry="11" fill="#8F4E1B" opacity=".55"/>
+  <g transform="matrix(-1 0 0 1 512 0)">
+    <use href="#dove" fill="url(#doughG)" stroke="#A8692A" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M164,86 C182,82 212,88 226,98 C212,120 180,118 164,86Z" fill="#D9A457"/>
+    <circle cx="237" cy="65" r="6" fill="#6B3A14"/>
+  </g>
+</g>
+</svg>

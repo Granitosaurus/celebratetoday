@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.3">
+    <stop offset="0" stop-color="#ffb27c"/><stop offset="0.45" stop-color="#f69560"/><stop offset="1" stop-color="#d9713f"/>
+  </linearGradient>
+  <linearGradient id="low" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b85428" stop-opacity="0"/><stop offset="1" stop-color="#b85428" stop-opacity="0.35"/>
+  </linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#c4642f"/><stop offset="1" stop-color="#99451d"/>
+  </linearGradient>
+  <radialGradient id="crustg" cx="0.4" cy="0.45" r="0.58">
+    <stop offset="0" stop-color="#ffd566"/><stop offset="0.7" stop-color="#ffc24a"/><stop offset="1" stop-color="#de8a2a"/>
+  </radialGradient>
+  <linearGradient id="saus" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e65f45"/><stop offset="1" stop-color="#bb3b29"/>
+  </linearGradient>
+  <linearGradient id="duck" x1="0" y1="0" x2="0.5" y2="1">
+    <stop offset="0" stop-color="#f29a32"/><stop offset="1" stop-color="#c4661a"/>
+  </linearGradient>
+  <g id="b">
+    <ellipse cx="2" cy="4" rx="23" ry="16" fill="#b56a1c"/>
+    <ellipse rx="21" ry="14" fill="#fff0c8"/>
+    <ellipse cx="-4" cy="-3" rx="13" ry="7.5" fill="#fffcf2"/>
+  </g>
+</defs>
+<g id="shadow"/>
+<g id="bowl-body">
+  <path d="M24 262 L119.5 387 C135 435 377 435 392.5 387 L488 262 Z" fill="url(#body)"/>
+</g>
+<g id="bowl-shading">
+  <path d="M24 262 L119.5 387 C135 435 377 435 392.5 387 L488 262 Z" fill="url(#low)"/>
+</g>
+<g id="bowl-inner-wall">
+  <ellipse cx="256" cy="262" rx="214" ry="68" fill="#8a3a16"/>
+</g>
+<g id="bowl-rim">
+  <path fill="url(#rim)" d="M24 262a232 79 0 1 0 464 0a232 79 0 1 0 -464 0ZM48 262a208 65 0 1 1 416 0a208 65 0 1 1 -416 0Z"/>
+</g>
+<g id="crust">
+  <ellipse cx="256" cy="266" rx="201" ry="61" fill="url(#crustg)"/>
+</g>
+<g id="beans-back">
+  <use href="#b" transform="translate(150 228) rotate(-20)"/>
+  <use href="#b" transform="translate(197 217) rotate(12)"/>
+  <use href="#b" transform="translate(244 220) rotate(-30)"/>
+  <use href="#b" transform="translate(96 250) rotate(25)"/>
+  <use href="#b" transform="translate(203 251) rotate(-8)"/>
+  <use href="#b" transform="translate(84 281) rotate(-28)"/>
+  <use href="#b" transform="translate(424 244) rotate(22)"/>
+  <use href="#b" transform="translate(245 260) rotate(30)"/>
+</g>
+<g id="duck-leg">
+  <path fill="#ffe591" stroke="#ffe591" stroke-width="18" stroke-linejoin="round" d="M250 244C242 201 277 172 321 174C344 175 356 170 372 160L401 177C397 206 390 237 363 256C326 283 259 283 250 244Z"/>
+  <path fill="#9c4a10" d="M250 244C242 201 277 172 321 174C344 175 356 170 372 160L401 177C397 206 390 237 363 256C326 283 259 283 250 244Z"/>
+  <path fill="url(#duck)" d="M252 237C247 199 279 172 321 173C344 174 358 169 373 159L400 175C394 203 386 228 360 244C325 267 260 268 252 237Z"/>
+  <path fill="#ffd47a" d="M269 213C278 191 302 182 330 185C344 187 346 198 332 200C309 201 293 208 282 224C273 235 264 227 269 213Z"/>
+</g>
+<g id="duck-bone">
+  <path fill="#fff6e2" stroke="#b9783c" stroke-width="7" stroke-linejoin="round" d="M371 167L401 119C389 103 402 87 417 95C428 84 448 96 440 110C448 124 434 138 421 131L398 181C388 188 373 178 371 167Z"/>
+  <path fill="#e6c696" d="M398 181L421 131C427 134 434 134 438 129C434 138 428 137 424 138L402 182Z"/>
+</g>
+<g id="sausages">
+  <g transform="translate(137 267) rotate(-17)">
+    <rect x="-59" y="-23" width="118" height="59" rx="29.5" fill="#8c2c14"/>
+    <rect x="-58" y="-29" width="116" height="57" rx="28.5" fill="url(#saus)"/>
+    <rect x="-40" y="-20" width="66" height="15" rx="7.5" fill="#ff9c72"/>
+  </g>
+  <g transform="translate(260 298) rotate(7)">
+    <rect x="-59" y="-23" width="118" height="59" rx="29.5" fill="#8c2c14"/>
+    <rect x="-58" y="-29" width="116" height="57" rx="28.5" fill="url(#saus)"/>
+    <rect x="-40" y="-20" width="66" height="15" rx="7.5" fill="#ff9c72"/>
+  </g>
+  <g transform="translate(384 275) rotate(-28)">
+    <rect x="-59" y="-23" width="118" height="59" rx="29.5" fill="#8c2c14"/>
+    <rect x="-58" y="-29" width="116" height="57" rx="28.5" fill="url(#saus)"/>
+    <rect x="-40" y="-20" width="66" height="15" rx="7.5" fill="#ff9c72"/>
+  </g>
+</g>
+<g id="beans-front">
+  <use href="#b" transform="translate(125 299) rotate(12)"/>
+  <use href="#b" transform="translate(169 306) rotate(-22)"/>
+  <use href="#b" transform="translate(192 281) rotate(35)"/>
+  <use href="#b" transform="translate(222 320) rotate(8)"/>
+  <use href="#b" transform="translate(300 320) rotate(-10)"/>
+  <use href="#b" transform="translate(337 295) rotate(28)"/>
+  <use href="#b" transform="translate(354 312) rotate(-24)"/>
+  <use href="#b" transform="translate(430 286) rotate(-35)"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+  <path d="M48 289C92 318 154 334 214 339" stroke="#ffcfa4" stroke-width="12"/>
+  <path d="M82 306L128 367" stroke="#ffdcbc" stroke-width="20" opacity="0.85"/>
+</g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6edf3"/><stop offset=".45" stop-color="#cdd5dd"/><stop offset="1" stop-color="#9fabb6"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef2f5"/><stop offset="1" stop-color="#99a2ab"/></linearGradient>
+<radialGradient id="br" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f4622a"/><stop offset="1" stop-color="#c22d12"/></radialGradient>
+<linearGradient id="me" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc4bc"/><stop offset="1" stop-color="#f28f89"/></linearGradient>
+<radialGradient id="sa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffc09a"/><stop offset="1" stop-color="#ee8464"/></radialGradient>
+<linearGradient id="to" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaea"/><stop offset="1" stop-color="#f8e4b8"/></linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffa91f"/><stop offset="1" stop-color="#f57f08"/></linearGradient>
+<g id="sl"><ellipse cy="7" rx="26" ry="20" fill="#7a2a1c"/><ellipse rx="26" ry="20" fill="#b5452f"/><ellipse cy="-1" rx="17" ry="12.5" fill="url(#sa)"/></g>
+<g id="meat"><rect x="-52" y="-19" width="104" height="46" rx="13" fill="#c4605c"/><rect x="-52" y="-23" width="104" height="42" rx="13" fill="url(#me)"/></g>
+<g id="tf"><rect x="-23" y="-15" width="46" height="39" rx="8" fill="#d5a866"/><rect x="-23" y="-19" width="46" height="30" rx="8" fill="url(#to)"/></g>
+<g id="on" fill="none"><ellipse cy="5" rx="14" ry="9" stroke="#2f6d24" stroke-width="12"/><ellipse rx="14" ry="9" stroke="#62b543" stroke-width="12"/><ellipse rx="9" ry="4.5" stroke="#d8f0a0" stroke-width="3"/></g>
+<path id="cheese" d="M224 186 Q228 179 238 181 L298 192 Q309 195 305 204 L289 255 Q285 268 276 261 Q270 256 260 255 L213 247 Q201 244 207 235 Z"/>
+</defs>
+<g id="shadow"><ellipse cx="256" cy="284" rx="194" ry="134" fill="#8a96a2"/></g>
+<g id="handles" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M76 196 H44 Q32 196 32 210 V246 Q32 260 44 260 H76" stroke="#7d858e" stroke-width="24"/>
+<path d="M436 196 H468 Q480 196 480 210 V246 Q480 260 468 260 H436" stroke="#656d76" stroke-width="24"/>
+<path d="M66 193 H44 Q32 193 31 206" stroke="#c9d0d6" stroke-width="10"/>
+<path d="M446 193 H468 Q479 193 480 206" stroke="#a9b0b7" stroke-width="10"/>
+</g>
+<g id="pan-wall"><path d="M60 217 C60 289 148 348 256 348 S452 289 452 217 V268 C452 350 376 426 256 426 S60 350 60 268 Z" fill="url(#wall)"/></g>
+<g id="pan-rim"><ellipse cx="256" cy="217" rx="196" ry="131" fill="url(#rim)"/><ellipse cx="256" cy="219" rx="180" ry="117" fill="#666e77"/></g>
+<g id="broth"><ellipse cx="256" cy="223" rx="176" ry="112" fill="url(#br)"/></g>
+<g id="tofu"><use xlink:href="#tf" transform="translate(207 137) rotate(-12)"/><use xlink:href="#tf" transform="translate(258 130) rotate(5)"/><use xlink:href="#tf" transform="translate(310 141) rotate(16)"/></g>
+<g id="luncheon-meat"><use xlink:href="#meat" transform="translate(136 178) rotate(-28)"/><use xlink:href="#meat" transform="translate(134 217) rotate(-7)"/><use xlink:href="#meat" transform="translate(141 259) rotate(16)"/></g>
+<g id="sausage-slices"><use xlink:href="#sl" x="366" y="174"/><use xlink:href="#sl" x="403" y="208"/><use xlink:href="#sl" x="357" y="215"/><use xlink:href="#sl" x="394" y="250"/><use xlink:href="#sl" x="348" y="257"/></g>
+<g id="noodles"><rect x="175" y="163" width="162" height="124" rx="30" fill="#a9680c"/><rect x="177" y="163" width="158" height="115" rx="28" fill="#cf8f18"/>
+<g fill="none" stroke="#fff09a" stroke-width="12" stroke-linecap="round">
+<path d="M194 180 q10 -15 21 0 t21 0 t21 0 t21 0 t21 0 t21 0"/>
+<path d="M186 202 q10 -15 21 0 t21 0 t21 0 t21 0 t21 0 t21 0 t14 0"/>
+<path d="M186 224 q10 -15 21 0 t21 0 t21 0 t21 0 t21 0 t21 0 t14 0"/>
+<path d="M186 246 q10 -15 21 0 t21 0 t21 0 t21 0 t21 0 t21 0 t14 0"/>
+<path d="M194 268 q10 -15 21 0 t21 0 t21 0 t21 0 t21 0 t21 0"/>
+</g></g>
+<g id="cheese-slice"><use xlink:href="#cheese" y="7" fill="#a85200"/><use xlink:href="#cheese" fill="url(#ch)"/></g>
+<g id="green-onion"><use xlink:href="#on" transform="translate(205 298) rotate(-22)"/><use xlink:href="#on" transform="translate(231 310) rotate(18)"/><use xlink:href="#on" transform="translate(259 299) rotate(-10)"/><use xlink:href="#on" transform="translate(287 310) rotate(-30)"/><use xlink:href="#on" transform="translate(309 297) rotate(24)"/><use xlink:href="#on" transform="translate(353 134) rotate(34)"/><use xlink:href="#on" transform="translate(372 149) rotate(-8)"/></g>
+<g id="highlights" fill="none" stroke-linecap="round"><path d="M75 190 C100 130 170 95 250 92" stroke="#fff" stroke-width="7" opacity=".85"/><path d="M82 312 C100 350 135 378 180 393" stroke="#e8edf1" stroke-width="13" opacity=".7"/><path d="M229 195 L262 200" stroke="#ffe3a0" stroke-width="9"/></g>
+</svg>

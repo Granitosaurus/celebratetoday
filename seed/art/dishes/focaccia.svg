@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE390"/><stop offset=".5" stop-color="#FFD46A"/><stop offset="1" stop-color="#F8C052"/>
+  </linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E39A42"/><stop offset="1" stop-color="#C87C2C"/>
+  </linearGradient>
+  <linearGradient id="hole" x1=".2" y1="0" x2=".6" y2="1">
+    <stop offset="0" stop-color="#925516"/><stop offset=".55" stop-color="#BC7C25"/><stop offset="1" stop-color="#D99B37"/>
+  </linearGradient>
+  <linearGradient id="oil" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C3A51E"/><stop offset="1" stop-color="#EBD943"/>
+  </linearGradient>
+  <radialGradient id="glow">
+    <stop offset="0" stop-color="#FCE5A4"/><stop offset="1" stop-color="#FCE5A4" stop-opacity="0"/>
+  </radialGradient>
+  <path id="slab" d="M96 68 C190 60 322 60 416 68 C449 70 464 84 467 112 L492 330 C495 366 476 385 442 388 C330 398 182 398 70 388 C36 385 17 366 20 330 L45 112 C48 84 63 70 96 68 Z"/>
+  <path id="needle" d="M0 0 C7 -11 27 -11 40 0 C27 9 7 9 0 0 Z"/>
+  <g id="sprig">
+    <path d="M-50 3 Q0 -5 44 0" fill="none" stroke="#56602C" stroke-width="10" stroke-linecap="round"/>
+    <g fill="#4F6B3A">
+      <use href="#needle" transform="translate(-38 1) rotate(-48)"/>
+      <use href="#needle" transform="translate(-34 1) rotate(46)"/>
+      <use href="#needle" transform="translate(-10 -2) rotate(-44)"/>
+      <use href="#needle" transform="translate(-6 -2) rotate(42)"/>
+      <use href="#needle" transform="translate(17 -2) rotate(-40)"/>
+      <use href="#needle" transform="translate(20 -1) rotate(38)"/>
+      <use href="#needle" transform="translate(38 0) rotate(-4)"/>
+    </g>
+    <g fill="#789552">
+      <use href="#needle" transform="translate(-35 -2) rotate(-48) scale(.6)"/>
+      <use href="#needle" transform="translate(-7 -5) rotate(-44) scale(.6)"/>
+      <use href="#needle" transform="translate(20 -5) rotate(-40) scale(.6)"/>
+    </g>
+  </g>
+  <g id="dimple">
+    <ellipse cx="2" cy="5" rx="28" ry="22" fill="#FADB8C"/>
+    <ellipse rx="26" ry="20" fill="url(#hole)"/>
+  </g>
+  <g id="pool">
+    <path d="M-20 4 C-20 -6 -7 -8 4 -7 C17 -7 22 -1 21 6 C18 15 8 18 -2 17 C-13 16 -20 12 -20 4 Z" fill="url(#oil)"/>
+  </g>
+  <g id="flake">
+    <path d="M-11 1 L-3 -9 L9 -6 L12 4 L2 10 L-7 8 Z" fill="#9C5F1E" stroke="#9C5F1E" stroke-width="3" stroke-linejoin="round" transform="translate(2 4)"/>
+    <path d="M-11 1 L-3 -9 L9 -6 L12 4 L2 10 L-7 8 Z" fill="#FFFDF5"/>
+    <path d="M-7 8 L2 1 L12 4 L2 10 Z" fill="#E4DCC8"/>
+  </g>
+</defs>
+
+<g id="shadow">
+  <use href="#slab" y="56" fill="#AD6A24"/>
+</g>
+
+<g id="side-crust" fill="url(#side)">
+  <path d="M20 330 C17 366 36 385 70 388 C182 398 330 398 442 388 C476 385 495 366 492 330 L492 378 C495 416 476 436 442 439 C330 450 182 450 70 439 C36 436 17 416 20 378 Z"/>
+  <path d="M64 413 C90 405 128 411 140 420 C112 426 80 425 64 413 Z M224 422 C254 413 302 415 322 425 C290 433 250 432 224 422 Z M386 415 C408 404 440 402 456 408 C440 422 408 426 386 415 Z" fill="#F4B75C"/>
+</g>
+
+<g id="top-crust">
+  <use href="#slab" fill="url(#top)"/>
+</g>
+
+<g id="rim-browning" fill="none">
+  <clipPath id="clip"><use href="#slab"/></clipPath>
+  <g clip-path="url(#clip)">
+    <use href="#slab" stroke="#EDA83E" stroke-width="54" opacity=".6"/>
+    <use href="#slab" stroke="#CF832F" stroke-width="30"/>
+  </g>
+</g>
+
+<g id="crust-highlights">
+  <ellipse cx="150" cy="125" rx="110" ry="65" fill="url(#glow)"/>
+  <ellipse cx="260" cy="270" rx="120" ry="60" fill="url(#glow)" opacity=".7"/>
+  <path d="M46 318 L66 126 C69 99 80 88 106 86 C170 81 230 80 280 82" fill="none" stroke="#F6D68A" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+  <path d="M40 374 C55 381 66 382 90 384 C190 392 322 392 428 383" fill="none" stroke="#DF9C45" stroke-width="10" stroke-linecap="round"/>
+</g>
+
+<g id="dimples">
+  <use href="#dimple" transform="translate(108 132) rotate(-8)"/>
+  <use href="#dimple" transform="translate(212 118) rotate(5)"/>
+  <use href="#dimple" transform="translate(308 140) rotate(-4)"/>
+  <use href="#dimple" transform="translate(408 121) rotate(9)"/>
+  <use href="#dimple" transform="translate(88 230) rotate(6)"/>
+  <use href="#dimple" transform="translate(194 224) rotate(-7)"/>
+  <use href="#dimple" transform="translate(304 216) rotate(8)"/>
+  <use href="#dimple" transform="translate(416 232) rotate(-6)"/>
+  <use href="#dimple" transform="translate(108 323) rotate(-5)"/>
+  <use href="#dimple" transform="translate(214 334) rotate(7)"/>
+  <use href="#dimple" transform="translate(322 325) rotate(-9)"/>
+  <use href="#dimple" transform="translate(421 318) rotate(4)"/>
+</g>
+
+<g id="oil-pools">
+  <use href="#pool" x="212" y="118"/>
+  <use href="#pool" x="408" y="121"/>
+  <use href="#pool" x="88" y="230"/>
+  <use href="#pool" x="304" y="216"/>
+  <use href="#pool" x="108" y="323"/>
+  <use href="#pool" x="214" y="334"/>
+  <use href="#pool" x="421" y="318"/>
+</g>
+
+<g id="oil-glints" fill="#FFFDF5">
+  <ellipse cx="203" cy="120" rx="8" ry="5.5"/>
+  <ellipse cx="399" cy="123" rx="8" ry="5.5"/>
+  <ellipse cx="79" cy="232" rx="8" ry="5.5"/>
+  <ellipse cx="295" cy="218" rx="8" ry="5.5"/>
+  <ellipse cx="99" cy="325" rx="8" ry="5.5"/>
+  <ellipse cx="205" cy="336" rx="8" ry="5.5"/>
+  <ellipse cx="412" cy="320" rx="8" ry="5.5"/>
+</g>
+
+<g id="rosemary">
+  <use href="#sprig" transform="translate(148 177) rotate(-14)"/>
+  <use href="#sprig" transform="translate(360 176) rotate(17)"/>
+  <use href="#sprig" transform="translate(264 275) rotate(-18)"/>
+</g>
+
+<g id="salt-flakes">
+  <use href="#flake" transform="translate(160 100)"/>
+  <use href="#flake" transform="translate(358 98) rotate(40)"/>
+  <use href="#flake" transform="translate(68 178) rotate(75)"/>
+  <use href="#flake" transform="translate(254 174) rotate(20)"/>
+  <use href="#flake" transform="translate(446 182) rotate(-30)"/>
+  <use href="#flake" transform="translate(146 277) rotate(50)"/>
+  <use href="#flake" transform="translate(368 272) rotate(-15)"/>
+  <use href="#flake" transform="translate(65 280) rotate(10)"/>
+  <use href="#flake" transform="translate(268 360) rotate(65)"/>
+  <use href="#flake" transform="translate(372 367) rotate(25)"/>
+</g>
+</svg>

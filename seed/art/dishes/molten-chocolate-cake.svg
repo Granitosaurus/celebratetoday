@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#DC8A55"/><stop offset=".45" stop-color="#C06D3D"/><stop offset="1" stop-color="#9A4F2A"/>
+ </linearGradient>
+ <linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#EBA674"/><stop offset="1" stop-color="#CC7D4E"/>
+ </linearGradient>
+ <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#FBF8F1"/><stop offset="1" stop-color="#E4DCCD"/>
+ </linearGradient>
+ <linearGradient id="choc" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#4A2112"/><stop offset=".6" stop-color="#2E130A"/>
+ </linearGradient>
+</defs>
+<!-- plate 492 wide, cake base 290 -->
+<g id="plate-shadow">
+ <ellipse cx="256" cy="380" rx="246" ry="112" fill="#B5AA98"/>
+</g>
+<g id="plate">
+ <ellipse cx="256" cy="366" rx="246" ry="110" fill="url(#plate)"/>
+ <ellipse cx="256" cy="366" rx="204" ry="86" fill="#DDD4C4"/>
+ <ellipse cx="256" cy="371" rx="200" ry="81" fill="#F4EFE6"/>
+</g>
+<g id="cake-shadow">
+ <ellipse cx="264" cy="355" rx="161" ry="54" fill="#BFB4A2"/>
+</g>
+<g id="cake-body">
+ <path d="M111 340 L133 178 C133 116 379 116 379 178 L401 340 C401 408 111 408 111 340Z" fill="url(#side)"/>
+</g>
+<g id="cake-top">
+ <ellipse cx="256" cy="176" rx="123" ry="47" fill="url(#top)"/>
+</g>
+<g id="cut-crumb">
+ <!-- notch through top and full height; apex at cake centre -->
+ <path d="M222 221 L266 172 L330 214 L341 388 Q283 398 218 390 Z" fill="#6E3318"/>
+ <path d="M222 221 L266 172 L266 345 L218 390 Z" fill="#F4B675"/>
+ <path d="M266 172 L330 214 L341 388 L266 345 Z" fill="#DB9055"/>
+</g>
+<g id="molten-centre">
+ <path d="M233 274 C238 251 253 259 266 254 C283 248 303 256 310 276 C312 296 298 307 272 307 C249 309 232 298 233 274Z" fill="url(#choc)"/>
+</g>
+<g id="chocolate-flow">
+ <path d="M235 280 C250 292 294 290 309 279 C305 312 297 336 309 364 C318 386 342 388 356 404 L196 410 C210 388 237 394 243 366 C251 336 243 306 235 280Z" fill="url(#choc)"/>
+</g>
+<g id="chocolate-pool">
+ <path d="M178 418 C174 392 214 384 250 384 C270 372 316 374 330 390 C366 390 374 420 346 432 C330 452 280 450 258 446 C222 454 180 444 178 418Z" fill="url(#choc)"/>
+</g>
+<g id="chocolate-highlights" fill="none" stroke="#C4825C" stroke-linecap="round">
+ <path d="M199 418 C200 405 216 400 234 399" stroke-width="13"/>
+ <path d="M319 431 C330 429 340 424 344 418" stroke-width="12"/>
+ <path d="M261 294 C266 314 266 332 261 354" stroke-width="14"/>
+</g>
+</svg>

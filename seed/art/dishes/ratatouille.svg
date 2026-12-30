@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#FFB07A"/><stop offset=".5" stop-color="#F08C55"/><stop offset="1" stop-color="#CF6C3C"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE0BC"/><stop offset=".5" stop-color="#FFC48E"/><stop offset="1" stop-color="#F0A46C"/></linearGradient>
+<linearGradient id="sauce" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#B8321F"/><stop offset=".4" stop-color="#D23C25"/><stop offset="1" stop-color="#E04830"/></linearGradient>
+<radialGradient id="egg" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFF4D6"/><stop offset="1" stop-color="#EDD9A8"/></radialGradient>
+<radialGradient id="cou" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#F3F5B4"/><stop offset="1" stop-color="#CFD673"/></radialGradient>
+<radialGradient id="tom" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#FFB294"/><stop offset="1" stop-color="#FF8766"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9BE066"/><stop offset="1" stop-color="#58A843"/></linearGradient>
+
+<!-- o = own outline, c = everything except the neighbour lying on top -->
+<clipPath id="o0"><ellipse cx="256" cy="164" rx="47" ry="34"/></clipPath>
+<clipPath id="o1"><ellipse cx="320" cy="178" rx="47" ry="34"/></clipPath>
+<clipPath id="o2"><ellipse cx="364" cy="212" rx="47" ry="34"/></clipPath>
+<clipPath id="o3"><ellipse cx="351" cy="251" rx="47" ry="34"/></clipPath>
+<clipPath id="o4"><ellipse cx="289" cy="276" rx="47" ry="34"/></clipPath>
+<clipPath id="o5"><ellipse cx="223" cy="276" rx="47" ry="34"/></clipPath>
+<clipPath id="o6"><ellipse cx="161" cy="251" rx="47" ry="34"/></clipPath>
+<clipPath id="o7"><ellipse cx="148" cy="212" rx="47" ry="34"/></clipPath>
+<clipPath id="o8"><ellipse cx="192" cy="178" rx="47" ry="34"/></clipPath>
+<clipPath id="c0"><path clip-rule="evenodd" d="M0 0H512V512H0ZM273 178a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c1"><path clip-rule="evenodd" d="M0 0H512V512H0ZM317 212a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c2"><path clip-rule="evenodd" d="M0 0H512V512H0ZM304 251a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c3"><path clip-rule="evenodd" d="M0 0H512V512H0ZM242 276a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c4"><path clip-rule="evenodd" d="M0 0H512V512H0ZM176 276a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c5"><path clip-rule="evenodd" d="M0 0H512V512H0ZM114 251a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c6"><path clip-rule="evenodd" d="M0 0H512V512H0ZM101 212a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c7"><path clip-rule="evenodd" d="M0 0H512V512H0ZM145 178a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+<clipPath id="c8"><path clip-rule="evenodd" d="M0 0H512V512H0ZM209 164a47 34 0 1 0 94 0a47 34 0 1 0-94 0Z"/></clipPath>
+</defs>
+
+<g id="dish-handles">
+<path fill="#FFA56E" d="M80 190C40 184 20 198 20 219C20 242 42 254 82 248Z"/>
+<path fill="#DD7A48" d="M432 190C472 184 492 198 492 219C492 242 470 254 430 248Z"/>
+</g>
+<g id="dish-body">
+<path fill="url(#wall)" d="M60 216L66 258C80 352 162 419 256 419C350 419 432 352 446 258L452 216Z"/>
+</g>
+<g id="dish-rim">
+<ellipse cx="256" cy="216" rx="196" ry="122" fill="url(#rim)"/>
+</g>
+<g id="tomato-sauce">
+<ellipse cx="256" cy="220" rx="173" ry="104" fill="url(#sauce)"/>
+</g>
+
+<g id="eggplant-slices">
+<g clip-path="url(#c0)"><ellipse cx="256" cy="164" rx="47" ry="34" fill="#4B2354"/><ellipse cx="256" cy="163" rx="35" ry="23" fill="url(#egg)"/></g>
+<g clip-path="url(#c3)"><ellipse cx="351" cy="251" rx="47" ry="34" fill="#4B2354"/><ellipse cx="351" cy="250" rx="35" ry="23" fill="url(#egg)"/></g>
+<g clip-path="url(#c6)"><ellipse cx="161" cy="251" rx="47" ry="34" fill="#4B2354"/><ellipse cx="161" cy="250" rx="35" ry="23" fill="url(#egg)"/></g>
+</g>
+<g id="courgette-slices">
+<g clip-path="url(#c1)"><ellipse cx="320" cy="178" rx="47" ry="34" fill="#3F7D35"/><ellipse cx="320" cy="177" rx="35" ry="23" fill="url(#cou)"/></g>
+<g clip-path="url(#c4)"><ellipse cx="289" cy="276" rx="47" ry="34" fill="#3F7D35"/><ellipse cx="289" cy="275" rx="35" ry="23" fill="url(#cou)"/></g>
+<g clip-path="url(#c7)"><ellipse cx="148" cy="212" rx="47" ry="34" fill="#3F7D35"/><ellipse cx="148" cy="211" rx="35" ry="23" fill="url(#cou)"/></g>
+</g>
+<g id="tomato-slices">
+<g clip-path="url(#c2)"><ellipse cx="364" cy="212" rx="47" ry="34" fill="#F4573A"/><ellipse cx="364" cy="211" rx="37" ry="25" fill="url(#tom)"/></g>
+<g clip-path="url(#c5)"><ellipse cx="223" cy="276" rx="47" ry="34" fill="#F4573A"/><ellipse cx="223" cy="275" rx="37" ry="25" fill="url(#tom)"/></g>
+<g clip-path="url(#c8)"><ellipse cx="192" cy="178" rx="47" ry="34" fill="#F4573A"/><ellipse cx="192" cy="177" rx="37" ry="25" fill="url(#tom)"/></g>
+</g>
+
+<g id="slice-details">
+<!-- tomato chambers -->
+<g fill="#FFD9A8">
+<g clip-path="url(#c2)"><path d="M359 207Q340 204 345 196Q358 185 371 193Q370 203 359 207ZM372 211Q385 200 392 210Q394 223 382 227Q372 222 372 211ZM361 217Q372 232 357 236Q342 232 341 221Q350 215 361 217Z"/></g>
+<g clip-path="url(#c5)"><path transform="translate(5 0)" d="M213 271Q194 268 199 260Q212 249 225 257Q224 267 213 271ZM226 275Q239 264 246 274Q248 287 236 291Q226 286 226 275ZM215 281Q226 296 211 300Q196 296 195 285Q204 279 215 281Z"/></g>
+<g clip-path="url(#c8)"><path transform="translate(7 0)" d="M180 173Q161 170 166 162Q179 151 192 159Q191 169 180 173ZM193 177Q206 166 213 176Q215 189 203 193Q193 188 193 177ZM182 183Q193 198 178 202Q163 198 162 187Q171 181 182 183Z"/></g>
+</g>
+<!-- soft shade cast by each overlapping neighbour -->
+<g fill="none" stroke="#3A0D08" stroke-opacity=".2" stroke-width="12">
+<g clip-path="url(#o0)"><g clip-path="url(#c0)"><ellipse cx="320" cy="178" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o1)"><g clip-path="url(#c1)"><ellipse cx="364" cy="212" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o2)"><g clip-path="url(#c2)"><ellipse cx="351" cy="251" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o3)"><g clip-path="url(#c3)"><ellipse cx="289" cy="276" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o4)"><g clip-path="url(#c4)"><ellipse cx="223" cy="276" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o5)"><g clip-path="url(#c5)"><ellipse cx="161" cy="251" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o6)"><g clip-path="url(#c6)"><ellipse cx="148" cy="212" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o7)"><g clip-path="url(#c7)"><ellipse cx="192" cy="178" rx="47" ry="34"/></g></g>
+<g clip-path="url(#o8)"><g clip-path="url(#c8)"><ellipse cx="256" cy="164" rx="47" ry="34"/></g></g>
+</g>
+</g>
+
+<g id="basil-sprig">
+<path fill="url(#leaf)" d="M254 224C222 232 188 220 180 196C210 184 247 196 254 224Z"/>
+<path fill="url(#leaf)" d="M258 224C262 192 294 176 330 184C324 214 294 232 258 224Z"/>
+<path fill="url(#leaf)" d="M256 220C280 232 286 258 270 280C244 268 236 242 256 220Z"/>
+<g fill="none" stroke="#A5D77E" stroke-width="5" stroke-linecap="round"><path d="M248 220Q225 205 198 201"/><path d="M264 219Q286 198 312 192"/><path d="M257 229Q266 248 268 264"/></g>
+<circle cx="256" cy="222" r="10" fill="#58A843"/>
+</g>
+</svg>

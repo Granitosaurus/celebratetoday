@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#A6C8F4"/><stop offset="0.55" stop-color="#7DA2D8"/><stop offset="1" stop-color="#5C7DB0"/></linearGradient>
+  <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6F0FD"/><stop offset="1" stop-color="#BDD0EE"/></linearGradient>
+  <linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4D6082"/><stop offset="1" stop-color="#6F87AD"/></linearGradient>
+  <radialGradient id="bean" cx="0.38" cy="0.32" r="0.72"><stop offset="0" stop-color="#FFD27A"/><stop offset="0.6" stop-color="#E49D40"/><stop offset="1" stop-color="#B46C24"/></radialGradient>
+  <linearGradient id="stick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8725A"/><stop offset="1" stop-color="#B23C2C"/></linearGradient>
+  <ellipse id="b" rx="28" ry="23" fill="url(#bean)" stroke="#8A4F18" stroke-width="4"/>
+  <path id="h" d="M-18,-2 C-16,-13 -6,-18 4,-16 C10,-14 8,-8 2,-9 C-5,-9 -9,-6 -11,-1 C-13,4 -19,3 -18,-2Z" fill="#FFEBB8"/>
+</defs>
+<g id="bowl-foot">
+  <path d="M175,458 L337,458 L341,485 Q341,494 326,494 L186,494 Q171,494 171,485 Z" fill="url(#body)"/>
+</g>
+<g id="bowl-body">
+  <path d="M48,294 C52,398 112,472 196,476 Q256,482 316,476 C400,472 460,398 464,294 Z" fill="url(#body)"/>
+  <path d="M76,346 C87,392 112,426 146,447" fill="none" stroke="#C3D7F4" stroke-width="16" stroke-linecap="round" opacity="0.8"/>
+</g>
+<g id="bowl-inside">
+  <ellipse cx="256" cy="294" rx="208" ry="36" fill="url(#in)"/>
+</g>
+<g id="bowl-rim">
+  <path fill-rule="evenodd" fill="url(#rim)" d="M48,294 a208,36 0 1,0 416,0 a208,36 0 1,0 -416,0 Z M66,294 a190,23 0 1,0 380,0 a190,23 0 1,0 -380,0 Z"/>
+</g>
+<g id="bean-heap">
+  <path d="M86,295 C96,268 130,248 164,246 C190,224 232,220 260,226 C300,216 340,228 358,242 C394,244 420,270 428,295 C400,324 112,324 86,295 Z" fill="#96581F"/>
+</g>
+<g id="heap-beans" transform="translate(0,12)">
+  <use href="#b" transform="translate(214,235) rotate(-18)"/>
+  <use href="#b" transform="translate(268,232) rotate(12)"/>
+  <use href="#b" transform="translate(320,238) rotate(28)"/>
+  <use href="#b" transform="translate(165,252) rotate(22)"/>
+  <use href="#b" transform="translate(366,255) rotate(-20)"/>
+  <use href="#b" transform="translate(122,275) rotate(-26)"/>
+  <use href="#b" transform="translate(394,277) rotate(24)"/>
+  <use href="#b" transform="translate(239,260) rotate(30)"/>
+  <use href="#b" transform="translate(295,261) rotate(-24)"/>
+  <use href="#b" transform="translate(185,275) rotate(-8)"/>
+  <use href="#b" transform="translate(347,280) rotate(10)"/>
+  <use href="#b" transform="translate(150,287) rotate(14)"/>
+  <use href="#b" transform="translate(236,290) rotate(-28)"/>
+  <use href="#b" transform="translate(296,292) rotate(18)"/>
+</g>
+<g id="heap-highlights" transform="translate(0,12)">
+  <use href="#h" transform="translate(214,235)"/>
+  <use href="#h" transform="translate(268,232)"/>
+  <use href="#h" transform="translate(320,238) rotate(12)"/>
+  <use href="#h" transform="translate(165,252)"/>
+  <use href="#h" transform="translate(366,255) rotate(10)"/>
+  <use href="#h" transform="translate(122,275) rotate(-12)"/>
+  <use href="#h" transform="translate(394,277) rotate(8)"/>
+  <use href="#h" transform="translate(239,260) rotate(8)"/>
+  <use href="#h" transform="translate(295,261) rotate(-10)"/>
+  <use href="#h" transform="translate(185,275)"/>
+  <use href="#h" transform="translate(347,280)"/>
+  <use href="#h" transform="translate(150,287)"/>
+  <use href="#h" transform="translate(236,290) rotate(-8)"/>
+  <use href="#h" transform="translate(296,292)"/>
+</g>
+<g id="chopstick-back">
+  <path d="M182,66 Q180,57 188,55 L440,19 Q455,18 457,32 Q459,46 446,49 L190,76 Q183,75 182,66 Z" fill="url(#stick)"/>
+</g>
+<g id="sticky-threads" fill="none" stroke-linecap="round">
+  <g stroke="#B8924C" stroke-width="12">
+    <path d="M197,90 C192,160 172,215 135,282"/>
+    <path d="M215,125 C216,175 198,210 190,258"/>
+    <path d="M240,133 C232,180 248,210 239,260"/>
+    <path d="M266,125 C266,175 286,200 294,250"/>
+    <path d="M282,86 C290,165 330,215 372,268"/>
+  </g>
+  <g stroke="#FBF0CF" stroke-width="5">
+    <path d="M197,90 C192,160 172,215 135,282"/>
+    <path d="M215,125 C216,175 198,210 190,258"/>
+    <path d="M240,133 C232,180 248,210 239,260"/>
+    <path d="M266,125 C266,175 286,200 294,250"/>
+    <path d="M282,86 C290,165 330,215 372,268"/>
+  </g>
+</g>
+<g id="lifted-beans">
+  <use href="#b" transform="translate(212,70) rotate(-22)"/>
+  <use href="#b" transform="translate(262,65) rotate(18)"/>
+  <use href="#b" transform="translate(222,115) rotate(28)"/>
+  <use href="#b" transform="translate(266,109) rotate(-20)"/>
+</g>
+<g id="lifted-highlights">
+  <use href="#h" transform="translate(212,70) rotate(-6)"/>
+  <use href="#h" transform="translate(262,65)"/>
+  <use href="#h" transform="translate(222,115) rotate(6)"/>
+  <use href="#h" transform="translate(266,109) rotate(-6)"/>
+</g>
+<g id="chopstick-front">
+  <path d="M184,105 Q182,97 190,95 L474,30 Q490,27 494,42 Q497,57 482,61 L193,113 Q186,113 184,105 Z" fill="url(#stick)"/>
+</g>
+</svg>

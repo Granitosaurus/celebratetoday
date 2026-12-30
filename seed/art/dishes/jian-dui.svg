@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="crust" cx="0.36" cy="0.3" r="0.72">
+<stop offset="0" stop-color="#FFD57A"/><stop offset="0.55" stop-color="#F6AD3C"/><stop offset="1" stop-color="#C77A28"/>
+</radialGradient>
+<radialGradient id="shine"><stop offset="0" stop-color="#FFE0A0" stop-opacity="0.65"/><stop offset="1" stop-color="#FFE0A0" stop-opacity="0"/></radialGradient>
+<linearGradient id="dough" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFF2D0"/><stop offset="1" stop-color="#F1D597"/></linearGradient>
+<linearGradient id="hole" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08C4E"/><stop offset="0.5" stop-color="#E4BA7A"/><stop offset="1" stop-color="#EDC98C"/></linearGradient>
+<linearGradient id="paste" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#6E2A20"/><stop offset="1" stop-color="#43160F"/></linearGradient>
+<path id="s" d="M0-12C2-8 6.5-1 6.5 4.5C6.5 9 3.5 12 0 12C-3.5 12-6.5 9-6.5 4.5C-6.5-1-2-8 0-12Z" fill="#FFF0C9"/>
+<clipPath id="cl"><circle cx="140" cy="178" r="120"/></clipPath>
+<clipPath id="cr"><circle cx="372" cy="178" r="120"/></clipPath>
+</defs>
+<g id="ground-shadow"></g>
+<g id="ball-back-left">
+<circle cx="140" cy="178" r="120" fill="url(#crust)"/>
+<circle cx="256" cy="334" r="132" transform="translate(0 4)" fill="#8F4C14" opacity="0.5" clip-path="url(#cl)"/>
+</g>
+<g id="seeds-back-left">
+<use href="#s" transform="translate(110 80) rotate(75)"/>
+<use href="#s" transform="translate(165 78) rotate(-50)"/>
+<use href="#s" transform="translate(68 108) rotate(30)"/>
+<use href="#s" transform="translate(128 112) rotate(150)"/>
+<use href="#s" transform="translate(186 106) rotate(15)"/>
+<use href="#s" transform="translate(228 126) rotate(-40) scale(.85 1)"/>
+<use href="#s" transform="translate(42 153) rotate(-15) scale(.85 1)"/>
+<use href="#s" transform="translate(90 146) rotate(-110)"/>
+<use href="#s" transform="translate(145 150) rotate(60)"/>
+<use href="#s" transform="translate(198 154) rotate(130)"/>
+<use href="#s" transform="translate(240 173) rotate(5) scale(.8 1)"/>
+<use href="#s" transform="translate(64 192) rotate(100)"/>
+<use href="#s" transform="translate(112 186) rotate(-30)"/>
+<use href="#s" transform="translate(162 194) rotate(200)"/>
+<use href="#s" transform="translate(208 208) rotate(-80)"/>
+<use href="#s" transform="translate(39 213) rotate(10) scale(.8 1)"/>
+<use href="#s" transform="translate(88 230) rotate(-140)"/>
+<use href="#s" transform="translate(136 230) rotate(45)"/>
+<use href="#s" transform="translate(68 260) rotate(-60)"/>
+<use href="#s" transform="translate(115 272) rotate(115)"/>
+</g>
+<g id="ball-back-right">
+<circle cx="372" cy="178" r="120" fill="url(#crust)"/>
+<circle cx="256" cy="334" r="132" transform="translate(0 4)" fill="#8F4C14" opacity="0.5" clip-path="url(#cr)"/>
+</g>
+<g id="seeds-back-right">
+<use href="#s" transform="translate(347 78) rotate(-70)"/>
+<use href="#s" transform="translate(403 80) rotate(40)"/>
+<use href="#s" transform="translate(285 125) rotate(55) scale(.85 1)"/>
+<use href="#s" transform="translate(328 106) rotate(-20)"/>
+<use href="#s" transform="translate(383 114) rotate(105)"/>
+<use href="#s" transform="translate(442 108) rotate(-45)"/>
+<use href="#s" transform="translate(470 154) rotate(20) scale(.85 1)"/>
+<use href="#s" transform="translate(313 153) rotate(-135)"/>
+<use href="#s" transform="translate(364 150) rotate(10)"/>
+<use href="#s" transform="translate(421 148) rotate(-90)"/>
+<use href="#s" transform="translate(273 176) rotate(-10) scale(.8 1)"/>
+<use href="#s" transform="translate(447 196) rotate(60)"/>
+<use href="#s" transform="translate(398 188) rotate(155)"/>
+<use href="#s" transform="translate(346 196) rotate(-55)"/>
+<use href="#s" transform="translate(302 207) rotate(85)"/>
+<use href="#s" transform="translate(473 213) rotate(-25) scale(.8 1)"/>
+<use href="#s" transform="translate(423 232) rotate(-120)"/>
+<use href="#s" transform="translate(375 231) rotate(30)"/>
+<use href="#s" transform="translate(443 261) rotate(70)"/>
+<use href="#s" transform="translate(394 271) rotate(-15)"/>
+</g>
+<g id="ball-front">
+<circle cx="256" cy="338" r="120" fill="url(#crust)"/>
+</g>
+<g id="dough-ring">
+<path transform="translate(0 4)" d="M256 252C272 250 284 260 298 264C316 271 322 287 332 301C341 316 337 328 339 342C343 360 331 372 325 387C314 402 301 404 288 415C273 425 260 420 245 423C227 425 217 414 202 408C187 398 186 384 177 371C169 355 175 343 173 328C174 311 185 302 190 289C200 275 213 273 225 262C236 254 245 255 256 252Z" fill="url(#dough)"/>
+</g>
+<g id="hollow">
+<path transform="translate(0 4)" d="M256 279C273 277 284 286 296 294C310 305 311 320 315 336C317 354 307 367 297 380C284 393 270 395 254 397C237 397 224 390 213 380C201 368 197 354 197 338C198 321 204 307 216 295C228 284 241 280 256 279Z" fill="url(#hole)"/>
+</g>
+<g id="bean-paste" transform="translate(0 4)">
+<path d="M198 355C207 349 216 353 227 347C240 337 259 340 270 348C283 355 299 347 314 353C312 362 306 369 297 380C284 393 270 395 254 397C237 397 224 390 213 380C204 372 200 364 198 355Z" fill="url(#paste)"/>
+<path d="M225 357C231 350 243 347 253 350C247 355 237 354 225 357Z" fill="#A1503C"/>
+</g>
+<g id="seeds-front" transform="translate(0 4)">
+<use href="#s" transform="translate(256 232) rotate(80)"/>
+<use href="#s" transform="translate(299 240) rotate(-35)"/>
+<use href="#s" transform="translate(333 265) rotate(20)"/>
+<use href="#s" transform="translate(355 301) rotate(-75)"/>
+<use href="#s" transform="translate(360 344) rotate(15)"/>
+<use href="#s" transform="translate(349 385) rotate(110)"/>
+<use href="#s" transform="translate(322 418) rotate(10)"/>
+<use href="#s" transform="translate(283 439) rotate(-60)"/>
+<use href="#s" transform="translate(238 440) rotate(45)"/>
+<use href="#s" transform="translate(196 423) rotate(-80)"/>
+<use href="#s" transform="translate(166 392) rotate(20)"/>
+<use href="#s" transform="translate(151 351) rotate(-25)"/>
+<use href="#s" transform="translate(154 307) rotate(65)"/>
+<use href="#s" transform="translate(175 268) rotate(-10)"/>
+<use href="#s" transform="translate(211 241) rotate(-115)"/>
+</g>
+<g id="highlights">
+<ellipse cx="96" cy="124" rx="55" ry="42" transform="rotate(-35 96 124)" fill="url(#shine)"/>
+<ellipse cx="328" cy="124" rx="55" ry="42" transform="rotate(-35 328 124)" fill="url(#shine)"/>
+<ellipse cx="195" cy="262" rx="46" ry="34" transform="rotate(-38 195 262)" fill="url(#shine)"/>
+</g>
+</svg>

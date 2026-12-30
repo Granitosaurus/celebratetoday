@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="mayo" cx="0.38" cy="0.2" r="0.85">
+    <stop offset="0" stop-color="#FFFAE8"/><stop offset="0.6" stop-color="#FBEBC0"/><stop offset="1" stop-color="#E3C888"/>
+  </radialGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D6EFF8"/><stop offset="0.55" stop-color="#A9D6EA"/><stop offset="1" stop-color="#6FAFD0"/>
+  </linearGradient>
+  <linearGradient id="front" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#BFDDEA" stop-opacity="0.08"/><stop offset="0.6" stop-color="#9CCFE6" stop-opacity="0.35"/><stop offset="1" stop-color="#6FB1D3" stop-opacity="0.85"/>
+  </linearGradient>
+  <!-- dice: about 46 units -->
+  <g id="po"><rect x="-23" y="-23" width="46" height="46" rx="8" fill="#D9A92E"/><rect x="-23" y="-23" width="40" height="40" rx="7" fill="#F7D560"/></g>
+  <g id="sa"><rect x="-23" y="-23" width="46" height="46" rx="8" fill="#C95F72"/><rect x="-23" y="-23" width="40" height="40" rx="7" fill="#F28E98"/></g>
+  <g id="pi"><rect x="-23" y="-23" width="46" height="46" rx="8" fill="#426E2C"/><rect x="-23" y="-23" width="40" height="40" rx="7" fill="#64963F"/></g>
+  <g id="ca"><rect x="-23" y="-23" width="46" height="46" rx="7" fill="#B9540F"/><rect x="-23" y="-23" width="40" height="40" rx="5" fill="#F4811C"/></g>
+  <radialGradient id="pg" cx="0.35" cy="0.3" r="0.75">
+    <stop offset="0" stop-color="#E6FAA8"/><stop offset="0.5" stop-color="#96D644"/><stop offset="1" stop-color="#68AE32"/>
+  </radialGradient>
+  <g id="pea"><circle r="22" fill="#FFF8E2"/><circle r="18" fill="url(#pg)"/></g>
+</defs>
+
+<g id="shadow"></g>
+
+<g id="bowl-back">
+  <ellipse cx="256" cy="240" rx="232" ry="40" fill="#86BDD8"/>
+  <path d="M24,240 C30,336 94,424 188,432 L324,432 C418,424 482,336 488,240 C440,292 72,292 24,240Z" fill="url(#glass)"/>
+</g>
+
+<g id="salad-base">
+  <path d="M40,242 C46,206 70,196 90,188 C104,160 136,156 160,150 C186,126 220,132 244,124 C276,116 300,134 334,136 C364,138 378,158 402,166 C434,174 436,194 454,206 C470,216 474,230 472,244 C462,330 396,406 322,412 L190,412 C116,406 50,330 40,242Z" fill="url(#mayo)"/>
+</g>
+
+<g id="potato-cubes">
+  <use href="#po" transform="translate(312,165) rotate(12)"/>
+  <use href="#po" transform="translate(194,209) rotate(-10)"/>
+  <use href="#po" transform="translate(430,224) rotate(14)"/>
+  <use href="#po" transform="translate(116,252) rotate(9)"/>
+  <use href="#po" transform="translate(320,251) rotate(-12)"/>
+  <use href="#po" transform="translate(262,320) rotate(10)"/>
+  <use href="#po" transform="translate(172,366) rotate(-8)"/>
+</g>
+
+<g id="sausage-cubes">
+  <use href="#sa" transform="translate(149,180) rotate(-18)"/>
+  <use href="#sa" transform="translate(251,213) rotate(16)"/>
+  <use href="#sa" transform="translate(385,200) rotate(-8)"/>
+  <use href="#sa" transform="translate(96,312) rotate(-14)"/>
+  <use href="#sa" transform="translate(337,324) rotate(-6)"/>
+</g>
+
+<g id="pickle-cubes">
+  <use href="#pi" transform="translate(301,213) rotate(-14)"/>
+  <use href="#pi" transform="translate(168,256) rotate(18)"/>
+  <use href="#pi" transform="translate(421,265) rotate(-10)"/>
+  <use href="#pi" transform="translate(224,370) rotate(12)"/>
+</g>
+
+<g id="carrot-cubes">
+  <use href="#ca" transform="translate(206,162) rotate(9)"/>
+  <use href="#ca" transform="translate(362,166) rotate(-13)"/>
+  <use href="#ca" transform="translate(94,220) rotate(-9)"/>
+  <use href="#ca" transform="translate(219,263) rotate(-7)"/>
+  <use href="#ca" transform="translate(371,247) rotate(10)"/>
+  <use href="#ca" transform="translate(153,319) rotate(12)"/>
+  <use href="#ca" transform="translate(410,308) rotate(-16)"/>
+  <use href="#ca" transform="translate(289,371) rotate(-10)"/>
+</g>
+
+<g id="peas">
+  <use href="#pea" x="259" y="166"/>
+  <use href="#pea" x="143" y="222"/>
+  <use href="#pea" x="345" y="206"/>
+  <use href="#pea" x="60" y="232"/>
+  <use href="#pea" x="269" y="258"/>
+  <use href="#pea" x="405" y="171"/>
+  <use href="#pea" x="208" y="317"/>
+  <use href="#pea" x="376" y="330"/>
+  <use href="#pea" x="339" y="373"/>
+</g>
+
+<g id="bowl-front">
+  <path d="M24,240 C72,292 440,292 488,240 C482,336 418,424 324,432 L188,432 C94,424 30,336 24,240Z" fill="url(#front)"/>
+  <path d="M24,240 C24,262 128,280 256,280 C384,280 488,262 488,240" fill="none" stroke="#5E9FC2" stroke-width="16" stroke-linecap="round"/>
+  <path d="M26,237 C40,258 132,273 256,273 C380,273 472,258 486,237" fill="none" stroke="#E4F6FC" stroke-width="7" stroke-linecap="round"/>
+</g>
+
+<g id="bowl-cut-pattern" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M56,324 L101,390 L147,344 L201,421 L256,344 L311,421 L365,344 L411,390 L456,324" stroke="#4D8DB3" stroke-width="13"/>
+  <path d="M101,331 L147,398 L201,344 L256,421 L311,344 L365,398 L411,331" stroke="#E6F7FD" stroke-width="12"/>
+</g>
+
+<g id="bowl-foot">
+  <path d="M206,426 L306,426 C308,444 326,450 344,456 C356,462 346,478 326,480 L186,480 C166,478 156,462 168,456 C186,450 204,444 206,426Z" fill="url(#glass)"/>
+  <path d="M170,465 C210,475 302,475 342,465" fill="none" stroke="#4D8DB3" stroke-width="12" stroke-linecap="round"/>
+  <path d="M194,431 C230,440 282,440 318,431" fill="none" stroke="#4D8DB3" stroke-width="12" stroke-linecap="round"/>
+</g>
+
+<g id="bowl-highlight" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+  <path d="M50,284 C56,310 66,328 78,344" stroke-width="13" opacity="0.9"/>
+  <path d="M90,361 L97,369" stroke-width="12" opacity="0.9"/>
+</g>
+
+<g id="dill-sprig" fill="none" stroke="#3B6B29" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M250,142 C254,112 262,86 278,60" stroke-width="12"/>
+  <path d="M253,120 C236,112 224,98 204,96 M229,104 L224,80 M262,94 C248,86 244,72 232,60 M258,108 C280,106 294,92 318,96 M290,98 L300,74 M270,74 L268,48 M272,72 L300,48" stroke-width="10"/>
+</g>
+</svg>

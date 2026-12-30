@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#AAB7C4"/><stop offset="1" stop-color="#E4E5E3"/></linearGradient>
+<linearGradient id="out" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8F6F0"/><stop offset=".5" stop-color="#E9EAE8"/><stop offset="1" stop-color="#B4C3D1"/></linearGradient>
+<radialGradient id="br" cx=".35" cy=".6" r=".8"><stop offset="0" stop-color="#FFDE66"/><stop offset="1" stop-color="#EAAA20"/></radialGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#AFCB55"/><stop offset="1" stop-color="#779A2E"/></linearGradient>
+<linearGradient id="mt" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#CF9A78"/><stop offset=".55" stop-color="#AA7256"/><stop offset="1" stop-color="#80503C"/></linearGradient>
+<g id="wedge">
+ <path fill="url(#leaf)" d="M0 0C14-46 72-66 128-60C178-55 208-30 204 2C208 34 176 56 128 58C70 62 18 40 0 0Z"/>
+ <path fill="#E9F1B8" d="M0 0C14-37 66-52 116-48C160-45 188-25 184 1C187 27 160 45 116 47C64 49 17 31 0 0Z"/>
+ <path fill="#A9C750" d="M0 0C12-28 54-39 94-36C132-33 156-19 153 1C155 21 132 34 94 35C52 37 14 23 0 0Z"/>
+ <path fill="#EEF4C4" d="M0 0C10-19 42-27 72-25C101-23 121-13 119 1C120 15 102 24 72 24C40 25 11 16 0 0Z"/>
+ <path fill="#B4CF62" d="M0 0C8-11 28-15 48-14C68-13 82-7 81 1C82 9 69 13 48 13C28 14 8 9 0 0Z"/>
+ <path fill="#FAF8DE" d="M-4 0C6-15 30-12 58 0C30 12 6 15-4 0Z"/>
+</g>
+<g id="pc"><circle r="13.5" fill="#2B2320"/><circle cx="-4" cy="-5" r="3.5" fill="#8A7C74"/></g>
+</defs>
+<g id="bowl-back">
+ <ellipse cx="256" cy="296" rx="235" ry="77" fill="#8FA1B3"/>
+ <ellipse cx="256" cy="297" rx="223" ry="67" fill="url(#in)"/>
+</g>
+<g id="broth">
+ <ellipse cx="256" cy="302" rx="217" ry="61" fill="url(#br)"/>
+</g>
+<g id="cabbage-back">
+ <use xlink:href="#wedge" transform="translate(244 298) rotate(-86) scale(.98 1.08)"/>
+</g>
+<g id="mutton-back" transform="translate(0 -16)">
+ <path fill="url(#mt)" d="M78 248C70 212 100 184 138 184C160 170 196 182 204 208C224 230 212 262 180 270C140 282 86 276 78 248Z"/>
+ <path fill="url(#mt)" d="M308 232C308 200 332 180 362 185C394 172 434 194 436 226C452 250 436 276 400 276C360 286 306 270 308 232Z"/>
+</g>
+<g id="cabbage-front">
+ <use xlink:href="#wedge" transform="translate(236 315) rotate(194) scale(.94 -.9)"/>
+ <use xlink:href="#wedge" transform="translate(276 315) rotate(-14) scale(.94 .9)"/>
+</g>
+<g id="mutton-front">
+ <path fill="url(#mt)" d="M188 248C182 214 210 192 242 197C264 180 306 186 316 212C344 222 350 258 328 276C306 294 264 284 238 289C206 291 186 276 188 248Z"/>
+ <path fill="none" stroke="#DDAE90" stroke-width="9" stroke-linecap="round" opacity=".7" d="M207 232C211 217 225 210 241 211"/>
+</g>
+<g id="bones">
+ <g transform="translate(130 204) rotate(-25)">
+  <ellipse rx="35" ry="27" fill="#BC9368"/><ellipse cx="-2" cy="-3" rx="31" ry="22" fill="#FAEDD0"/><ellipse cx="-1" cy="-2" rx="11" ry="8" fill="#B9785A"/>
+ </g>
+ <g transform="translate(386 204) rotate(25)">
+  <ellipse rx="35" ry="27" fill="#BC9368"/><ellipse cx="-2" cy="-3" rx="31" ry="22" fill="#FAEDD0"/><ellipse cx="-1" cy="-2" rx="11" ry="8" fill="#B9785A"/>
+ </g>
+ <g transform="translate(270 242) rotate(-30)">
+  <path fill="#BC9368" d="M-32-8C-10-19 16-20 36-19L42 18C18 16-6 16-28 14C-42 10-44-2-32-8Z"/>
+  <path fill="#F3E6CC" d="M-32-7C-10-16 16-17 36-16L39 9C18 7-6 8-28 9C-39 7-41-2-32-7Z"/>
+  <ellipse cx="39" cy="-1" rx="18" ry="23" fill="#BC9368"/><ellipse cx="39" cy="-2" rx="14" ry="19" fill="#FAEDD0"/><ellipse cx="40" cy="-1" rx="5" ry="8" fill="#B9785A"/>
+ </g>
+</g>
+<g id="peppercorns">
+ <use xlink:href="#pc" x="233" y="150"/>
+ <use xlink:href="#pc" x="112" y="262"/>
+ <use xlink:href="#pc" x="182" y="314"/>
+ <use xlink:href="#pc" x="256" y="345"/>
+ <use xlink:href="#pc" x="357" y="297"/>
+ <use xlink:href="#pc" x="415" y="262"/>
+ <use xlink:href="#pc" x="372" y="337"/>
+ <use xlink:href="#pc" x="143" y="291"/>
+</g>
+<g id="bowl-front">
+ <path fill="url(#out)" d="M21 296C21 339 126 373 256 373S491 339 491 296C484 358 420 392 344 404Q300 411 256 411T168 404C92 392 28 358 21 296Z"/>
+ <path fill="#8FA1B3" d="M168 404Q212 411 256 411T344 404Q330 420 256 421T168 404Z"/>
+</g>
+<g id="bowl-rim">
+ <path fill="#F8F6F0" d="M21 296C21 339 126 373 256 373S491 339 491 296L479 297C479 332 379 361 256 361S33 332 33 297Z"/>
+ <path fill="none" stroke="#8FA1B3" stroke-width="10" stroke-linecap="round" d="M23 303C35 344 134 376 256 376S477 344 489 303"/>
+</g>
+</svg>

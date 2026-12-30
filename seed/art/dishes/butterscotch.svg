@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC55A"/><stop offset="1" stop-color="#EDA032"/></linearGradient>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8851F"/><stop offset="1" stop-color="#C57317"/></linearGradient>
+<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A45A12"/><stop offset="1" stop-color="#8C490C"/></linearGradient>
+</defs>
+<g id="ground-shadow"></g>
+<!-- slabs: rounded-square prisms; side body first, then top face -->
+<g id="slab-back-left">
+<path fill="url(#lit)" d="M24 232 L24 278 Q24 288 36 293 L160 355 Q174 361 186 355 L186 300Z"/>
+<path fill="url(#shade)" d="M174 307 L174 359 Q182 360 190 355 L304 291 Q312 286 312 276 L312 232Z"/>
+<path fill="url(#top)" d="M150 162 Q164 155 178 162 L302 222 Q320 232 302 242 L188 304 Q174 312 160 304 L34 242 Q16 232 34 222Z"/>
+</g>
+<g id="slab-front-right">
+<path fill="url(#lit)" d="M200 298 L200 344 Q200 354 212 359 L336 421 Q350 427 362 421 L362 366Z"/>
+<path fill="url(#shade)" d="M350 373 L350 425 Q358 426 366 421 L480 357 Q488 352 488 342 L488 298Z"/>
+<path fill="url(#top)" d="M326 228 Q340 221 354 228 L478 288 Q496 298 478 308 L364 370 Q350 378 336 370 L210 308 Q192 298 210 288Z"/>
+<path fill="none" stroke="#FFD57E" stroke-width="7" stroke-linecap="round" d="M208 290 L326 228"/>
+</g>
+<g id="slab-lower-highlights" fill="#FFE3A1">
+<path d="M48 229 L134 186 Q145 182 148 190 Q150 196 140 201 L72 236 Q54 243 46 237 Q42 233 48 229Z"/>
+<path d="M444 303 L376 342 Q365 348 372 354 Q378 359 389 353 L458 316 Q470 309 462 303 Q454 298 444 303Z"/>
+</g>
+<g id="slab-top">
+<path fill="#8C490C" opacity=".5" d="M124 215 L124 250 L222 334 L254 332 L404 286 L392 240 L230 290Z"/>
+<path fill="url(#lit)" d="M124 182 L124 232 Q124 239 130 244 L213 312 Q220 318 228 316 L228 262Z"/>
+<path fill="url(#shade)" d="M216 260 L216 312 Q222 319 232 315 L385 273 Q392 270 392 262 L392 218Z"/>
+<path fill="url(#top)" d="M282 137 Q293 132 303 140 L383 209 Q398 219 379 224 L235 263 Q222 269 212 259 L133 190 Q116 180 137 175Z"/>
+</g>
+<g id="score-grooves" fill="none" stroke="#B5681A" stroke-width="15" stroke-linecap="round">
+<path d="M213 162 L303 239"/>
+<path d="M337 178 L179 222"/>
+</g>
+<g id="slab-top-highlight">
+<path fill="#FFF0C4" d="M153 179 L245 154 Q258 151 260 159 Q261 167 249 170 L192 186 L187 193 Q177 198 164 190 Q146 182 153 179Z"/>
+</g>
+<g id="broken-piece">
+<path fill="url(#lit)" d="M136 376 L136 398 Q136 403 142 406 L204 439 L204 410Z"/>
+<path fill="url(#shade)" d="M204 410 L204 439 Q208 441 213 439 L256 418 L256 388Z"/>
+<path fill="url(#top)" stroke="#FFE3A1" stroke-width="5" stroke-linejoin="round" d="M136 376 L188 350 L193 384 L228 346 L225 383 L256 388 L204 413Z"/>
+</g>
+<g id="broken-piece-face">
+<path fill="#FFDA8A" d="M188 350 L193 384 L228 346 L225 383 L256 388 L256 418 L225 409 L223 389 L193 412 L188 380Z"/>
+</g>
+</svg>

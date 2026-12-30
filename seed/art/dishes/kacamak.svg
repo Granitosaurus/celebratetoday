@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="36" y1="230" x2="476" y2="320">
+      <stop offset="0" stop-color="#E2A273"/>
+      <stop offset="0.5" stop-color="#CC7E4E"/>
+      <stop offset="1" stop-color="#A85A33"/>
+    </linearGradient>
+    <linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="90" y1="300" x2="400" y2="490">
+      <stop offset="0" stop-color="#C06C3E"/>
+      <stop offset="0.5" stop-color="#A5552F"/>
+      <stop offset="1" stop-color="#6E341B"/>
+    </linearGradient>
+    <radialGradient id="corn" gradientUnits="userSpaceOnUse" cx="190" cy="160" r="270">
+      <stop offset="0" stop-color="#FFDC5E"/>
+      <stop offset="0.5" stop-color="#F8CB3E"/>
+      <stop offset="1" stop-color="#EBB02A"/>
+    </radialGradient>
+    <linearGradient id="butter" gradientUnits="userSpaceOnUse" x1="250" y1="190" x2="330" y2="280">
+      <stop offset="0" stop-color="#FFF3B4"/>
+      <stop offset="1" stop-color="#FFE27A"/>
+    </linearGradient>
+    <linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="420" y1="86" x2="438" y2="102">
+      <stop offset="0" stop-color="#DDA76E"/>
+      <stop offset="0.5" stop-color="#C68B52"/>
+      <stop offset="1" stop-color="#94592B"/>
+    </linearGradient>
+    <linearGradient id="cheese" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#FFF8E7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Kept empty: the style asks for no ground or shadow -->
+  <g id="ground-shadow"></g>
+
+  <g id="bowl-back-rim">
+    <ellipse cx="256" cy="268" rx="220" ry="62" fill="url(#rim)"/>
+    <ellipse cx="256" cy="268" rx="192" ry="44" fill="#6E341B"/>
+  </g>
+
+  <g id="porridge-mound">
+    <path fill="url(#corn)" d="M74 272C68 232 92 202 126 199C134 164 166 148 196 151C220 127 282 126 304 150C344 146 376 168 384 201C420 204 444 234 438 272C420 330 92 330 74 272Z"/>
+  </g>
+
+  <g id="porridge-shading">
+    <path fill="#D99A1F" opacity="0.75" d="M384 201C420 204 444 234 438 272C420 322 300 322 230 316C300 310 352 300 374 276C396 252 396 226 384 201Z"/>
+    <path fill="#D99A1F" opacity="0.6" d="M126 199C118 226 134 246 160 246C148 256 112 250 108 226C108 212 116 202 126 199Z"/>
+    <path fill="#D99A1F" opacity="0.6" d="M156 288C178 296 212 290 222 268C230 292 204 308 180 305C168 303 160 297 156 288Z"/>
+    <path fill="#FFEA94" opacity="0.8" d="M86 252C84 230 94 218 104 214C100 230 102 244 110 254C102 262 90 262 86 252Z"/>
+  </g>
+
+  <g id="melted-butter">
+    <path fill="#C98512" d="M234 232C236 204 290 192 328 200C362 208 366 238 342 252C330 258 325 266 325 282C324 307 289 307 288 282C288 272 286 266 278 264C252 264 232 250 234 232Z"/>
+    <path fill="url(#butter)" d="M243 231C247 211 292 202 325 209C351 216 352 234 336 243C322 249 316 260 316 281C315 295 298 295 297 281C297 268 292 257 281 255C258 255 240 245 243 231Z"/>
+    <path fill="#FFFDF0" d="M270 226C284 216 310 218 326 225C334 230 328 236 319 234C302 229 290 232 279 236C271 238 265 231 270 226Z"/>
+  </g>
+
+  <g id="spoon">
+    <path fill="url(#wood)" d="M470.8 26.2C478 18 490 24 492 32C493 36 492 39 489 42L388 162C379 173 376 188 368 202L332 176C346 166 361 157 370 146Z"/>
+    <path fill="#F6C638" d="M316 196C320 180 338 182 346 189C358 185 374 192 378 206C366 216 326 214 316 196Z"/>
+    <path fill="#D99A1F" d="M322 202C338 211 360 213 378 206C372 220 334 220 322 202Z"/>
+  </g>
+
+  <g id="cheese-crumbles" transform="translate(-8 16)">
+    <path fill="#B87614" opacity="0.8" d="M136 212C150 190 220 170 296 168C312 176 304 190 286 192C274 204 262 226 238 240C214 250 190 244 176 238C150 240 134 230 136 212Z"/>
+    <g fill="#D3BC8C">
+      <path d="M196 140L216 119L246 124L254 147L238 166L206 165Z"/>
+      <path d="M252 150L268 131L296 140L304 164L284 182L258 176Z"/>
+      <path d="M146 173L164 151L192 157L200 180L182 197L154 194Z"/>
+      <path d="M200 185L216 164L246 169L252 190L236 208L208 206Z"/>
+      <path d="M132 214L146 198L170 202L176 220L160 235L138 231Z"/>
+      <path d="M180 222L194 204L222 210L228 228L212 243L188 241Z"/>
+    </g>
+    <g fill="url(#cheese)" stroke="url(#cheese)" stroke-width="6" stroke-linejoin="round">
+      <path d="M200 140L217 122L242 127L247 143L230 153L206 152Z"/>
+      <path d="M256 150L270 134L292 143L296 159L280 168L260 164Z"/>
+      <path d="M150 173L166 154L188 160L193 175L177 184L156 182Z"/>
+      <path d="M204 185L218 167L242 172L245 186L230 195L210 194Z"/>
+      <path d="M136 214L148 201L166 205L169 217L156 224L140 222Z"/>
+      <path d="M184 222L196 207L218 213L221 224L207 231L189 230Z"/>
+    </g>
+  </g>
+
+  <g id="bowl-front">
+    <path fill="url(#wall)" d="M46 284C54 372 98 446 146 478C172 495 340 495 366 478C414 446 458 372 466 284C420 350 92 350 46 284Z"/>
+    <path fill="#6E341B" d="M44 286C60 372 452 372 468 286L464 312C430 388 82 388 48 312Z"/>
+    <path fill="url(#rim)" d="M36 268L64 268A192 44 0 0 0 448 268L476 268C477 280 476 288 472 296C440 370 72 370 40 296C36 288 35 280 36 268Z"/>
+  </g>
+
+  <g id="bowl-highlight">
+    <path fill="#F3C39B" d="M50 280C70 312 130 328 190 334C196 335 196 345 189 345C124 341 64 322 46 292C42 284 46 276 50 280Z"/>
+    <path fill="#E09B6B" opacity="0.8" d="M92 372C108 384 126 388 140 390C144 416 160 440 178 458C184 466 174 470 166 464C132 442 106 408 92 372Z"/>
+  </g>
+</svg>

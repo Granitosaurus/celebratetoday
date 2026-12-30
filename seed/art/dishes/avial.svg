@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.6">
+<stop offset="0" stop-color="#FFDD88"/><stop offset="0.5" stop-color="#EDB64A"/><stop offset="1" stop-color="#B07D2A"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFE29A"/><stop offset="0.5" stop-color="#E0AC48"/><stop offset="1" stop-color="#B07D2A"/>
+</linearGradient>
+<linearGradient id="in" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#8A5F22"/><stop offset="1" stop-color="#B5822E"/>
+</linearGradient>
+<radialGradient id="coco" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFF9DC"/><stop offset="1" stop-color="#E4D59C"/>
+</radialGradient>
+<linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#FFA23E"/><stop offset="1" stop-color="#D9640F"/>
+</linearGradient>
+<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#9CD048"/><stop offset="1" stop-color="#5E9628"/>
+</linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#F6DC78"/><stop offset="1" stop-color="#CBA23E"/>
+</linearGradient>
+<!-- batons: 116 x 30 -->
+<rect id="bo" x="-58" y="-15" width="116" height="30" rx="7" fill="url(#o)"/>
+<rect id="bg" x="-58" y="-15" width="116" height="30" rx="7" fill="url(#g)"/>
+<rect id="by" x="-58" y="-15" width="116" height="30" rx="7" fill="url(#y)"/>
+</defs>
+
+<g id="ground-shadow"></g>
+
+<g id="vessel-handles" fill="none" stroke-width="22" stroke-linecap="round">
+<path d="M70 278 C20 266 12 342 74 340" stroke="#DDA640"/>
+<path d="M442 278 C492 266 500 342 438 340" stroke="#B9842C"/>
+</g>
+
+<g id="vessel-body">
+<path d="M52 310 C62 366 110 410 176 419 Q256 429 336 419 C402 410 450 366 460 310 Z" fill="url(#body)"/>
+</g>
+
+<g id="vessel-inside">
+<ellipse cx="256" cy="304" rx="206" ry="72" fill="url(#in)"/>
+</g>
+
+<g id="coconut-base">
+<path d="M76 312 C74 272 94 250 118 238 C118 196 154 172 188 170 C204 132 250 118 284 138 C322 124 366 150 372 188 C410 194 432 224 424 254 C444 268 442 294 436 314 C408 350 340 366 256 366 C172 366 104 350 76 312Z" fill="url(#coco)"/>
+</g>
+
+<g id="batons-back">
+<use href="#bg" transform="translate(206 186) rotate(-34)"/>
+<use href="#bo" transform="translate(304 182) rotate(30)"/>
+<use href="#by" transform="translate(153 237) rotate(22)"/>
+<use href="#bg" transform="translate(365 237) rotate(-32)"/>
+<use href="#by" transform="translate(260 228) rotate(-8)"/>
+</g>
+
+<g id="batons-front">
+<use href="#bo" transform="translate(134 297) rotate(-24)"/>
+<use href="#bg" transform="translate(224 287) rotate(31)"/>
+<use href="#bo" transform="translate(308 278) rotate(-35)"/>
+<use href="#by" transform="translate(377 303) rotate(19)"/>
+<use href="#by" transform="translate(179 338) rotate(7)"/>
+<use href="#bo" transform="translate(294 337) rotate(8)"/>
+</g>
+
+<g id="coconut-coating" fill="#F8F0CC">
+<path d="M160 264 C176 242 196 262 214 254 C236 250 244 272 222 276 C210 292 190 272 176 282 C160 288 150 278 160 264Z"/>
+<path d="M314 228 C332 212 344 236 362 238 C378 250 360 268 346 258 C330 266 334 248 318 248 C304 244 302 236 314 228Z"/>
+<path d="M230 322 C246 302 258 322 278 318 C298 320 292 340 272 336 C260 352 246 334 232 342 C216 342 218 328 230 322Z"/>
+<path d="M90 322 C116 312 134 342 162 350 C186 336 208 346 228 356 C252 336 274 362 302 354 C330 336 348 358 368 344 C390 324 406 336 424 320 C398 362 336 374 256 374 C176 374 114 362 90 322Z"/>
+</g>
+
+<g id="vessel-rim">
+<path d="M40 304 C40 351 137 388 256 388 C375 388 472 351 472 304 C472 286 458 272 438 264 C424 262 420 276 430 284 C436 290 440 297 440 304 C436 340 356 366 256 366 C156 366 76 340 72 304 C72 297 76 290 82 284 C92 276 88 262 74 264 C54 272 40 286 40 304Z" fill="url(#rim)"/>
+<path d="M46 320 C72 364 160 390 256 390 C352 390 440 364 466 320 C454 374 362 405 256 405 C150 405 58 374 46 320Z" fill="#A87628"/>
+</g>
+
+<g id="vessel-highlight" fill="none" stroke="#FFEDB8" stroke-linecap="round">
+<path d="M84 346 C116 366 162 377 212 378" stroke-width="10"/>
+<path d="M104 388 Q128 404 160 410" stroke-width="14" opacity="0.85"/>
+</g>
+
+<g id="curry-leaves">
+<path d="M202 150 Q250 144 302 114" fill="none" stroke="#4A8C38" stroke-width="12" stroke-linecap="round"/>
+<g fill="#4C9E48">
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(296 118) rotate(-28)"/>
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(274 130) rotate(-92)"/>
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(278 129) rotate(30)"/>
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(234 142) rotate(-110)"/>
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(240 141) rotate(36)"/>
+<path d="M0 0 C10 -20 34 -21 50 0 C34 21 12 20 0 0Z" transform="translate(208 149) rotate(-168)"/>
+</g>
+</g>
+</svg>

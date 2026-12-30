@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset="1" stop-color="#EFE8DA"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#CFC4B2"/><stop offset="1" stop-color="#EEE7DA"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC482A"/><stop offset="1" stop-color="#B5301A"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DC8450"/><stop offset="1" stop-color="#B8582F"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#9C4222"/><stop offset="1" stop-color="#742814"/></linearGradient>
+<radialGradient id="nk" cx="0.38" cy="0.32" r="0.75"><stop offset="0" stop-color="#FFF5C4"/><stop offset="0.65" stop-color="#FCE488"/><stop offset="1" stop-color="#EBC258"/></radialGradient>
+<path id="d1" d="M-19,-4C-18,-14 -7,-17 3,-14C13,-17 21,-8 18,2C20,11 9,16 -1,13C-11,17 -21,8 -19,-4Z"/>
+<path id="d2" d="M-16,-9C-9,-17 6,-12 12,-11C22,-7 18,6 13,10C5,18 -5,11 -12,10C-21,6 -21,-3 -16,-9Z"/>
+<!-- one chunk of beef, about 86 by 76, centred on 0,0 -->
+<g id="cube">
+<ellipse cx="2" cy="28" rx="47" ry="17" fill="#8C2212" opacity="0.6"/>
+<path fill="url(#side)" d="M-42,-18Q-43,-33 -26,-36L14,-39Q28,-40 36,-31Q44,-25 43,-12L40,20Q39,34 23,36L-18,39Q-35,40 -38,25Z"/>
+<path fill="url(#top)" d="M-42,-18Q-43,-33 -26,-36L14,-39Q28,-40 36,-31Q42,-22 31,-15Q20,-9 4,-8L-23,-5Q-40,-4 -42,-18Z"/>
+<path fill="#C4361D" d="M-40,6Q-29,19 -18,13Q-7,6 0,20Q7,31 16,18Q24,6 41,8L40,20Q39,34 23,36L-18,39Q-35,40 -38,25Z"/>
+<path fill="#C4361D" d="M16,-39Q28,-40 36,-31Q44,-25 43,-12L42,2Q33,5 32,-9Q31,-20 21,-22Q10,-30 16,-39Z"/>
+</g>
+</defs>
+<g id="plate-shadow"><ellipse cx="260" cy="325" rx="232" ry="112" fill="#C9BEA8" opacity="0.55"/></g>
+<g id="plate"><ellipse cx="256" cy="308" rx="236" ry="118" fill="url(#pl)" stroke="#CFC4B2" stroke-width="6"/></g>
+<g id="plate-rim"><ellipse cx="256" cy="309" rx="204" ry="96" fill="url(#rim)"/><ellipse cx="256" cy="314" rx="198" ry="90" fill="url(#pl)"/></g>
+<g id="nokedli-back" fill="url(#nk)" stroke="#D5A53E" stroke-width="3">
+<use xlink:href="#d1" x="324" y="200"/>
+<use xlink:href="#d2" x="361" y="189"/>
+<use xlink:href="#d1" x="396" y="212"/>
+<use xlink:href="#d2" x="319" y="233"/>
+<use xlink:href="#d1" x="358" y="223"/>
+<use xlink:href="#d2" x="428" y="243"/>
+<use xlink:href="#d1" x="388" y="247"/>
+</g>
+<g id="nokedli-front" fill="url(#nk)" stroke="#D5A53E" stroke-width="3">
+<use xlink:href="#d2" x="349" y="260"/>
+<use xlink:href="#d1" x="421" y="278"/>
+<use xlink:href="#d2" x="382" y="280"/>
+<use xlink:href="#d1" x="346" y="298"/>
+<use xlink:href="#d2" x="405" y="311"/>
+<use xlink:href="#d1" x="366" y="320"/>
+<use xlink:href="#d2" x="332" y="336"/>
+<use xlink:href="#d1" x="386" y="348"/>
+</g>
+<g id="sauce-pool">
+<path fill="url(#sa)" d="M68,304C64,275 87,250 111,238C118,205 148,194 174,193C187,165 232,151 262,171C292,177 304,202 298,225C326,245 312,271 322,292C356,311 345,353 315,365C295,394 251,385 222,386C193,401 146,390 130,370C91,369 61,336 68,304Z"/>
+</g>
+<g id="meat-back">
+<use xlink:href="#cube" transform="translate(219,185) rotate(-4)"/>
+<use xlink:href="#cube" transform="translate(150,238) rotate(-12)"/>
+<use xlink:href="#cube" transform="translate(251,249) rotate(11)"/>
+</g>
+<g id="meat-front">
+<use xlink:href="#cube" transform="translate(119,313) rotate(7)"/>
+<use xlink:href="#cube" transform="translate(284,316) rotate(14)"/>
+<use xlink:href="#cube" transform="translate(201,330) rotate(-6)"/>
+</g>
+<g id="sauce-highlights" fill="#FF935A">
+<path d="M190,167Q192,154 213,152Q228,150 227,158Q225,165 211,164Q199,164 196,173Q189,176 190,167Z"/>
+<path d="M90,297Q93,283 112,285Q126,287 123,295Q120,301 109,298Q99,296 95,305Q88,307 90,297Z"/>
+<path d="M172,307Q176,296 196,295Q211,294 209,302Q207,309 193,308Q181,308 177,317Q170,318 172,307Z"/>
+<path d="M84,329Q80,315 88,312Q95,321 105,345Q113,360 135,372Q96,365 84,329Z"/>
+</g>
+<g id="parsley" fill="#62B23E">
+<path d="M219,180Q228,165 251,168Q246,178 238,180Q242,185 236,190Q229,185 219,180Z"/>
+<path d="M135,228Q153,222 165,239Q154,241 148,238Q146,247 138,245Q139,235 135,228Z"/>
+<path d="M271,321Q275,304 298,300Q297,311 290,315Q296,320 290,326Q281,321 271,321Z"/>
+</g>
+</svg>

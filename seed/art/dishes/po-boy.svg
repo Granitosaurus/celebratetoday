@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="crust" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#FFD288"/><stop offset="0.55" stop-color="#F2AC55"/><stop offset="1" stop-color="#D4863A"/></linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#FFFAE6"/><stop offset="0.6" stop-color="#FDEFCB"/><stop offset="1" stop-color="#F4DDA6"/></linearGradient>
+<linearGradient id="shr" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#FFDC5E"/><stop offset="0.55" stop-color="#FFB82E"/><stop offset="1" stop-color="#EE8E1C"/></linearGradient>
+<linearGradient id="let" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D8F67A"/><stop offset="0.6" stop-color="#ACDC52"/><stop offset="1" stop-color="#82BC3C"/></linearGradient>
+<linearGradient id="tom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF7A5E"/><stop offset="0.6" stop-color="#F04A38"/><stop offset="1" stop-color="#D0342A"/></linearGradient>
+<linearGradient id="tail" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#FF6A3C"/><stop offset="1" stop-color="#D8361E"/></linearGradient>
+<path id="fan" d="M19 8 L39 9 C45 18 53 30 51 46 L39 37 L32 51 L24 37 L11 43 C12 29 15 18 19 8 Z"/>
+<path id="body" d="M-43 27 C-57 -12 -34 -47 0 -47 C35 -47 52 -18 39 15 L20 10 C26 -6 16 -18 2 -17 C-13 -16 -19 -3 -13 11 C-5 31 -31 47 -43 27 Z"/>
+<g id="bumps">
+<g fill="#FFC238"><circle cx="-45" cy="14" r="7"/><circle cx="-46" cy="-8" r="7"/><circle cx="-34" cy="-30" r="7.5"/><circle cx="-14" cy="-42" r="7"/><circle cx="10" cy="-43" r="7"/><circle cx="31" cy="-30" r="7"/><circle cx="40" cy="-9" r="6.5"/></g>
+<g fill="#FFEA96"><circle cx="-33" cy="-18" r="7"/><circle cx="-16" cy="-32" r="7"/><circle cx="7" cy="-33" r="5.5"/></g>
+<g fill="#DC7412"><circle cx="-33" cy="6" r="5.5"/><circle cx="-27" cy="27" r="6"/><circle cx="27" cy="-17" r="5.5"/><circle cx="29" cy="3" r="4.5"/></g>
+</g>
+<path id="slice" d="M0 298 C12 286 118 286 130 298 C136 314 122 323 108 323 L22 323 C8 323 -6 314 0 298 Z"/>
+</defs>
+
+<g id="shadow"><path d="M34 224 L478 224 L482 320 L30 320 Z" fill="#B46C34"/></g>
+
+<g id="top-bread"><path d="M22 214 C22 184 48 160 96 155 C190 144 330 144 418 155 C466 161 490 184 490 214 C490 234 478 242 460 240 L52 240 C32 242 22 232 22 214 Z" fill="url(#crust)"/></g>
+
+<g id="top-crumb"><path d="M28 220 C80 208 160 214 256 211 C350 208 440 207 484 220 C486 238 472 244 456 244 L56 244 C40 244 26 236 28 220 Z" fill="url(#crumb)"/></g>
+
+<g id="bottom-bread"><path d="M24 314 C40 304 80 310 256 310 C432 310 472 304 488 314 C490 342 466 358 430 361 C320 368 192 368 82 361 C46 358 22 342 24 314 Z" fill="url(#crust)"/></g>
+
+<g id="bottom-crumb"><path d="M26 314 C40 302 90 308 256 308 C422 308 472 302 486 314 C482 328 450 330 256 330 C62 330 30 328 26 314 Z" fill="url(#crumb)"/></g>
+
+<g id="tomato-slices" fill="url(#tom)">
+<use href="#slice" x="42"/><use href="#slice" x="191"/><use href="#slice" x="340"/>
+</g>
+
+<g id="lettuce">
+<path d="M24 280 C60 258 450 258 488 280 L498 292 Q482 308 462 298 Q446 310 424 297 Q404 311 382 297 Q362 309 340 296 Q320 311 298 297 Q278 309 256 296 Q236 311 214 297 Q194 309 172 296 Q152 311 130 297 Q110 309 88 297 Q68 311 48 298 Q30 307 14 292 Z" fill="url(#let)"/>
+</g>
+
+<g id="shrimp-tails" fill="url(#tail)">
+<use href="#fan" x="90" y="246"/><use href="#fan" x="196" y="246"/><use href="#fan" x="302" y="246"/><use href="#fan" x="408" y="246"/>
+</g>
+
+<g id="shrimp-bodies" fill="url(#shr)">
+<use href="#body" x="90" y="246"/><use href="#body" x="196" y="246"/><use href="#body" x="302" y="246"/><use href="#body" x="408" y="246"/>
+</g>
+
+<g id="shrimp-crumbs">
+<use href="#bumps" x="90" y="246"/><use href="#bumps" x="196" y="246"/><use href="#bumps" x="302" y="246"/><use href="#bumps" x="408" y="246"/>
+</g>
+
+<g id="crust-highlights" fill="none" stroke="#FFE7B0" stroke-width="13" stroke-linecap="round">
+<path d="M70 184 q20 -14 50 -12"/><path d="M172 174 q22 -12 50 -8"/><path d="M278 172 q22 -9 50 -4"/><path d="M382 176 q22 -7 48 3"/>
+</g>
+</svg>

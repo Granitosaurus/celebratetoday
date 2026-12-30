@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+<stop offset="0" stop-color="#FFC857"/><stop offset="0.55" stop-color="#F8B23C"/><stop offset="1" stop-color="#EB9E2A"/>
+</linearGradient>
+<radialGradient id="sheen" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFEFC2" stop-opacity="1"/><stop offset="0.6" stop-color="#FFE4A4" stop-opacity="0.8"/><stop offset="1" stop-color="#FFDA8E" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g id="disc-edge">
+<path fill="#A45E14" d="M256 30C321 29 379 55 422 98C464 141 489 198 488 263C489 329 463 387 420 430C377 472 321 495 256 494C190 495 133 470 91 429C48 386 23 329 24 262C23 196 49 138 92 96C135 54 191 29 256 30Z"/>
+</g>
+<g id="disc-face">
+<path fill="url(#face)" d="M256 18C321 17 379 43 422 86C464 128 489 185 488 249C489 315 463 372 420 414C377 456 321 479 256 478C190 479 133 455 91 413C48 371 23 315 24 248C23 183 49 126 92 84C135 42 191 17 256 18Z"/>
+</g>
+<g id="surface-sheen">
+<ellipse cx="134" cy="128" rx="100" ry="52" transform="rotate(-43 134 128)" fill="url(#sheen)"/>
+</g>
+<g id="air-bubbles" fill="#B06814">
+<circle cx="205" cy="66" r="11"/>
+<circle cx="361" cy="92" r="9"/>
+<circle cx="434" cy="210" r="12"/>
+<circle cx="408" cy="360" r="9"/>
+<circle cx="297" cy="432" r="12"/>
+<circle cx="133" cy="392" r="10"/>
+<circle cx="74" cy="283" r="12"/>
+<circle cx="385" cy="142" r="7"/>
+</g>
+<g id="star-groove">
+<path fill="none" stroke="#7A3A06" stroke-width="23" stroke-linejoin="round" stroke-linecap="round" d="M256 130L285 211L370 213L302 265L327 347L256 299L185 347L210 265L142 213L227 211Z"/>
+</g>
+<g id="groove-highlight">
+<!-- lit wall: a shifted copy of the star, masked so it only shows beside the groove -->
+<mask id="beside" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+<rect width="512" height="512" fill="#fff"/>
+<path fill="none" stroke="#000" stroke-width="23" stroke-linejoin="round" d="M256 130L285 211L370 213L302 265L327 347L256 299L185 347L210 265L142 213L227 211Z"/>
+</mask>
+<g mask="url(#beside)">
+<path fill="none" stroke="#FFE3A0" stroke-width="23" stroke-linejoin="round" transform="translate(9 12)" d="M256 130L285 211L370 213L302 265L327 347L256 299L185 347L210 265L142 213L227 211Z"/>
+</g>
+</g>
+</svg>

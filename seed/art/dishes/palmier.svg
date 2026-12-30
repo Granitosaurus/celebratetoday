@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="dough" gradientUnits="userSpaceOnUse" x1="60" y1="70" x2="420" y2="450">
+<stop offset="0" stop-color="#FAD487"/><stop offset=".5" stop-color="#EFBC64"/><stop offset="1" stop-color="#E2A64C"/>
+</linearGradient>
+<path id="half" d="M256 150C236 96 194 64 140 64C74 64 20 118 20 184C20 250 58 290 100 340C142 390 182 456 256 456Z"/>
+<path id="outline" d="M256 150C236 96 194 64 140 64C74 64 20 118 20 184C20 250 58 290 100 340C142 390 182 456 256 456C330 456 370 390 412 340C454 290 492 250 492 184C492 118 438 64 372 64C318 64 276 96 256 150Z"/>
+<clipPath id="clip"><use href="#outline"/></clipPath>
+<path id="gap" fill="none" d="M250 424C190 372 78 296 68 186C68 148 100 118 144 118C180 118 207 150 207 192C207 252 181 294 144 294C118 294 108 262 108 222C108 188 126 166 151 166C170 166 177 188 168 210"/>
+<path id="lines" fill="none" d="M225 431C158 372 49 298 43 186C43 132 87 92 143 92C194 92 232 137 232 192C232 270 195 320 143 320C105 320 87 274 87 222C87 176 112 142 152 142M229 390C216 366 200 350 180 338"/>
+</defs>
+<g id="shadow"><use href="#outline" y="8" fill="#8A4A1C"/></g>
+<g id="pastry-base"><use href="#outline" fill="url(#dough)"/></g>
+<g id="caramel-edge"><use href="#outline" fill="none" stroke="#AD601F" stroke-width="30" clip-path="url(#clip)"/></g>
+<g id="left-spiral"><use href="#lines" stroke="#F8DC9C" stroke-width="12" stroke-linecap="round" opacity=".55"/></g>
+<g id="right-spiral"><use href="#lines" transform="matrix(-1 0 0 1 512 0)" stroke="#F8DC9C" stroke-width="12" stroke-linecap="round" opacity=".4"/></g>
+<g id="spiral-gaps" stroke="#8A4A1C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+<use href="#gap"/>
+<use href="#gap" transform="matrix(-1 0 0 1 512 0)"/>
+<path d="M256 150V446" fill="none"/>
+</g>
+<g id="layer-lines" fill="none" stroke="#CF8E3E" stroke-width="5" stroke-linecap="round">
+<path d="M52 188C53 139 92 103 142 103M178 350C200 362 219 379 232 396M229 310C233 325 234 340 234 356M58 232C76 301 146 355 207 405"/>
+<path d="M460 188C459 139 420 103 370 103M334 350C312 362 293 379 280 396M283 310C279 325 278 340 278 356M454 232C436 301 366 355 305 405"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFE9B5" stroke-linecap="round">
+<path d="M46 162C55 123 90 92 132 88" stroke-width="16"/>
+<path d="M300 112C320 93 344 87 368 88" stroke-width="14"/>
+</g>
+<g id="sugar-crystals" fill="#FFF6E0" stroke="#B86B25" stroke-width="3" stroke-linejoin="round">
+<path d="M94 99l15-6 8 13-13 10z"/>
+<path d="M181 98l13 3 1 15-15 2z"/>
+<path d="M36 208l13-9 9 12-11 12z"/>
+<path d="M135 141l14-5 6 13-15 7z"/>
+<path d="M133 216l15 1-2 15-14-3z"/>
+<path d="M221 246l12 7-5 15-12-7z"/>
+<path d="M112 319l15-4 5 14-14 7z"/>
+<path d="M219 327l13-6 8 13-13 8z"/>
+<path d="M332 92l15 3-3 15-14-4z"/>
+<path d="M444 137l13 8-8 13-12-9z"/>
+<path d="M356 219l15-5 4 15-14 5z"/>
+<path d="M392 309l14 5-7 14-12-7z"/>
+<path d="M272 379l14-6 7 13-13 9z"/>
+</g>
+</svg>

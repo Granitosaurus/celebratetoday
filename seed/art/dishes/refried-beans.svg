@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#EE8A58"/><stop offset=".5" stop-color="#D96F43"/><stop offset="1" stop-color="#B25032"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFC096"/><stop offset="1" stop-color="#E58559"/></linearGradient>
+ <radialGradient id="bean" cx=".35" cy=".25" r=".8"><stop offset="0" stop-color="#DA9C6C"/><stop offset=".6" stop-color="#BC7A50"/><stop offset="1" stop-color="#A0603F"/></radialGradient>
+ <linearGradient id="chip" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDA6E"/><stop offset="1" stop-color="#EDAA36"/></linearGradient>
+</defs>
+<g id="shadow"/>
+<g id="bowl-inside">
+ <ellipse cx="256" cy="290" rx="235" ry="75" fill="url(#rim)"/>
+ <ellipse cx="256" cy="290" rx="213" ry="62" fill="#97432A"/>
+</g>
+<g id="tortilla-chips" stroke-linejoin="round">
+ <path d="M158 45 Q165 32 176 43 L303 172 Q311 183 298 189 L139 235 Q124 238 125 223 Z" fill="url(#chip)" stroke="#C9821F" stroke-width="11"/>
+ <path d="M425 75 Q441 70 438 85 L397 240 Q392 254 381 244 L259 130 Q250 119 265 115 Z" fill="url(#chip)" stroke="#A8661A" stroke-width="12"/>
+ <g fill="#C9821F"><circle cx="169" cy="100" r="7"/><circle cx="212" cy="125" r="6"/><circle cx="170" cy="150" r="6"/><circle cx="385" cy="111" r="7"/><circle cx="332" cy="130" r="6"/><circle cx="381" cy="163" r="5"/></g>
+</g>
+<g id="bean-mound">
+ <path d="M43 290 C46 252 72 228 100 214 C120 190 146 188 170 180 C196 160 224 154 262 156 C300 153 326 168 350 180 C382 183 402 196 418 214 C446 230 466 256 469 290 A213 62 0 0 1 43 290 Z" fill="url(#bean)"/>
+</g>
+<g id="bean-grooves" fill="none" stroke="#83452B" stroke-width="17" stroke-linecap="round">
+ <path d="M75 281 C82 236 136 206 204 205 C222 206 233 213 236 222"/>
+ <path d="M287 185 C350 180 410 208 412 241 C412 256 399 265 383 263"/>
+ <path d="M160 316 C206 345 288 342 327 319 C350 303 374 296 410 302"/>
+</g>
+<g id="bean-highlight" fill="none" stroke="#EDBB8C" stroke-width="12" stroke-linecap="round">
+ <path d="M96 280 C109 244 152 224 204 224"/>
+ <path d="M296 203 C344 201 385 219 391 240"/>
+ <path d="M172 302 C212 325 276 326 315 304"/>
+</g>
+<g id="bean-lumps">
+ <g transform="translate(122 314) rotate(20) scale(1.05)"><path d="M-32 3C-34-20-12-24 2-16C17-23 35-13 32 5C26 22-27 23-32 3Z" fill="#7A3F27"/><path d="M-32 0C-32-22-11-22 2-15C16-21 33-13 31 1C24 13-25 14-32 0Z" fill="#C9875C"/><ellipse cx="-9" cy="-9" rx="13" ry="5" fill="#EDBB8C"/></g>
+ <g transform="translate(421 281) rotate(58) scale(0.9)"><path d="M-32 3C-34-20-12-24 2-16C17-23 35-13 32 5C26 22-27 23-32 3Z" fill="#7A3F27"/><path d="M-32 0C-32-22-11-22 2-15C16-21 33-13 31 1C24 13-25 14-32 0Z" fill="#C9875C"/><ellipse cx="-9" cy="-9" rx="13" ry="5" fill="#EDBB8C"/></g>
+ <g transform="translate(268 180) rotate(-6) scale(0.8)"><path d="M-32 3C-34-20-12-24 2-16C17-23 35-13 32 5C26 22-27 23-32 3Z" fill="#7A3F27"/><path d="M-32 0C-32-22-11-22 2-15C16-21 33-13 31 1C24 13-25 14-32 0Z" fill="#C9875C"/><ellipse cx="-9" cy="-9" rx="13" ry="5" fill="#EDBB8C"/></g>
+</g>
+<g id="cheese-crumbs" fill="#FFF6E0" stroke="#D9BE8C" stroke-width="5" stroke-linejoin="round">
+ <path d="M210 232l14-13 11 6 16 2-7 12 3 9-25 2z"/>
+ <path d="M259 215l13-8 8 7 17 1-5 11 4 9-19-2-11 7z"/>
+ <path d="M308 229l19 5-4 9 10 9-17 3-6 8-10-19z"/>
+ <path d="M183 260l12-14 8 8 15-3-6 17-13-2-10 5z"/>
+ <path d="M243 249l18-6 5 9 17 4-12 9 1 12-18-7-13 3z"/>
+ <path d="M298 265l13-7 16 4-3 10 8 8-21 6-7-10z"/>
+ <path d="M214 278l17-3 2 8 14 8-15 4-6 9-14-14z"/>
+ <path d="M340 248l14-5 3 9 9 8-17 5-11-9z"/>
+ <path d="M264 287l11-7 8 8 14 1-10 13-18-3z"/>
+ <path d="M156 246l13-6 11 9-10 11-15-4z"/>
+</g>
+<g id="bowl-front">
+ <path d="M21 290 A235 75 0 0 0 491 290 C484 362 436 420 374 442 C350 468 162 468 138 442 C76 420 28 362 21 290Z" fill="url(#wall)"/>
+</g>
+<g id="bowl-rim">
+ <path d="M21 290 A235 75 0 0 0 491 290 L469 290 A213 62 0 0 1 43 290Z" fill="url(#rim)"/>
+</g>
+<g id="bowl-shade">
+ <path d="M138 442 C170 458 342 458 374 442 C350 468 162 468 138 442Z" fill="#97432A"/>
+ <path d="M491 290 C484 362 436 420 374 442 C420 402 444 374 450 337 C471 324 488 308 491 290Z" fill="#97432A" opacity=".55"/>
+ <path d="M58 362 C68 387 88 406 114 419" fill="none" stroke="#FFC096" stroke-width="14" stroke-linecap="round"/>
+</g>
+</svg>

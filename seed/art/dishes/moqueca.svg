@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a4640"/><stop offset=".5" stop-color="#3A2E2B"/><stop offset="1" stop-color="#241c1a"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a7066"/><stop offset=".45" stop-color="#5C4A44"/><stop offset="1" stop-color="#3A2E2B"/></linearGradient>
+<radialGradient id="broth" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffcc4d"/><stop offset=".6" stop-color="#ffa72e"/><stop offset="1" stop-color="#F08A24"/></radialGradient>
+<linearGradient id="fish" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f6e6c8"/></linearGradient>
+<linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8d78"/><stop offset=".5" stop-color="#F9705A"/><stop offset="1" stop-color="#ee5744"/></linearGradient>
+</defs>
+<g id="shadow"></g>
+<g id="handles" fill="url(#rim)">
+<rect x="14" y="265" width="84" height="50" rx="25"/>
+<rect x="414" y="265" width="84" height="50" rx="25"/>
+</g>
+<g id="pot-body">
+<path fill="url(#wall)" d="M54 270 C54 340 68 385 112 412 C150 436 200 444 256 444 C312 444 362 436 400 412 C444 385 458 340 458 270 Z"/>
+</g>
+<g id="pot-highlight">
+<path fill="none" stroke="#8a7066" stroke-width="22" stroke-linecap="round" opacity=".8" d="M84 346 C93 375 110 394 140 408"/>
+</g>
+<g id="pot-rim">
+<ellipse cx="256" cy="270" rx="204" ry="92" fill="url(#rim)"/>
+</g>
+<g id="broth">
+<ellipse cx="256" cy="268" rx="177" ry="71" fill="url(#broth)"/>
+</g>
+<g id="fish-chunks">
+<g fill="url(#fish)" stroke="#d9701a" stroke-width="7" stroke-linejoin="round">
+<path d="M213 204 Q251 190 298 201 Q309 220 297 241 Q257 252 218 243 Q204 224 213 204Z"/>
+<path d="M92 257 Q123 237 170 246 Q186 268 172 291 Q135 301 102 287 Q86 274 92 257Z"/>
+<path d="M234 282 Q272 267 322 276 Q336 298 320 322 Q279 335 240 323 Q222 304 234 282Z"/>
+</g>
+<g fill="none" stroke="#e3c798" stroke-width="7" stroke-linecap="round">
+<path d="M241 209 Q255 222 244 237M270 208 Q283 222 273 238"/>
+<path d="M265 286 Q279 301 268 317M293 286 Q306 300 297 316"/>
+</g>
+</g>
+<g id="pepper-rings" fill="none">
+<ellipse cx="197" cy="296" rx="33" ry="20" transform="rotate(14 197 296)" stroke="#D62F2B" stroke-width="17"/>
+<ellipse cx="333" cy="220" rx="32" ry="19" transform="rotate(14 333 220)" stroke="#3f8a30" stroke-width="17"/>
+</g>
+<g id="shrimp">
+<defs><g id="prawn">
+<path fill="#ee5744" stroke="#c4372a" stroke-width="5" stroke-linejoin="round" d="M-8 28 L-44 14 L-68 14 L-55 32 L-72 48 L-48 52 L-55 68 L-30 62 L-6 48Z"/>
+<path fill="url(#shr)" stroke="#c4372a" stroke-width="5" stroke-linejoin="round" d="M-16 25 C10 36 29 17 20 0 C10 -16 -19 -14 -28 2 C-48 -2 -48 -30 -23 -44 C8 -60 55 -38 57 0 C59 40 24 65 -13 49Z"/>
+<path fill="none" stroke="#ffe0d2" stroke-width="8" stroke-linecap="round" d="M-8 -42 L-10 -19M25 -35 L13 -14M47 -9 L25 1M42 29 L19 14M13 49 L5 31"/>
+<circle cx="-30" cy="-14" r="7" fill="#3a1410"/>
+</g></defs>
+<use href="#prawn" transform="translate(367 278)"/>
+<use href="#prawn" transform="translate(154 221) rotate(-12) scale(-.95 .95)"/>
+</g>
+<g id="cilantro" fill="#4C9A3A">
+<defs><path id="leaf" d="M0 16 C-12 18 -24 8 -20 -2 C-28 -12 -14 -22 -6 -15 C-6 -28 10 -28 10 -15 C20 -22 30 -8 20 -1 C24 10 12 19 0 16Z"/></defs>
+<use href="#leaf" transform="translate(250 262) rotate(-20)"/>
+<use href="#leaf" transform="translate(279 256) rotate(55) scale(.85)"/>
+<use href="#leaf" transform="translate(394 232) rotate(30) scale(.75)"/>
+<use href="#leaf" transform="translate(140 307) rotate(-50) scale(.75)"/>
+</g>
+<g id="steam" fill="none" stroke="#b9aca6" stroke-width="18" stroke-linecap="round" opacity=".8">
+<path d="M190 153 C164 128 218 113 194 82"/>
+<path d="M262 145 C236 118 290 103 266 68"/>
+<path d="M334 153 C308 128 362 113 338 82"/>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F1EA"/><stop offset="1" stop-color="#CBCAD4"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EDA943"/><stop offset="1" stop-color="#C97D2A"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE394"/><stop offset="1" stop-color="#F7BD55"/></linearGradient>
+<radialGradient id="ck" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#EE9A3E"/><stop offset="1" stop-color="#B5561A"/></radialGradient>
+<clipPath id="wc"><circle r="172"/></clipPath>
+</defs>
+<g id="plate">
+<ellipse cx="256" cy="344" rx="238" ry="119" fill="#9D9BAA"/>
+<ellipse cx="256" cy="335" rx="238" ry="116" fill="url(#pl)"/>
+<ellipse cx="256" cy="340" rx="208" ry="100" fill="#DCD9DE"/>
+</g>
+<g id="waffle-side">
+<path d="M66 298 L66 340 C66 392 151 434 256 434 C361 434 446 392 446 340 L446 298 Z" fill="url(#side)"/>
+<g fill="#B06A20">
+<rect x="92" y="354" width="22" height="24" rx="8"/><rect x="141" y="379" width="26" height="25" rx="8"/><rect x="208" y="394" width="28" height="25" rx="8"/><rect x="290" y="394" width="28" height="25" rx="8"/><rect x="356" y="378" width="26" height="25" rx="8"/><rect x="408" y="351" width="20" height="25" rx="8"/>
+</g>
+</g>
+<g id="waffle-top">
+<ellipse cx="256" cy="298" rx="190" ry="94" fill="url(#top)"/>
+</g>
+<g id="waffle-pockets">
+<g transform="translate(256 298) scale(1 .495) rotate(14)">
+<g clip-path="url(#wc)" fill="#CD842C">
+<g id="r">
+<rect x="-184" y="-170" width="48" height="48" rx="11"/><rect x="-114" y="-170" width="48" height="48" rx="11"/><rect x="-44" y="-170" width="48" height="48" rx="11"/><rect x="26" y="-170" width="48" height="48" rx="11"/><rect x="96" y="-170" width="48" height="48" rx="11"/>
+</g>
+<use href="#r" y="70"/><use href="#r" y="140"/><use href="#r" y="210"/><use href="#r" y="280"/>
+<g><rect x="166" y="-100" width="48" height="48" rx="11"/><rect x="166" y="-30" width="48" height="48" rx="11"/><rect x="166" y="40" width="48" height="48" rx="11"/></g>
+</g>
+</g>
+</g>
+<g id="syrup">
+<ellipse cx="245" cy="290" rx="120" ry="30" fill="#7A360F"/>
+<path d="M296 308 C312 330 296 356 302 390" fill="none" stroke="#6B2E0E" stroke-width="22" stroke-linecap="round"/>
+<path d="M140 372 Q190 386 256 387 Q312 387 356 377 C372 374 374 385 362 390 L355 393 L355 408 C355 426 331 426 331 408 L331 399 Q314 401 296 402 C284 404 283 412 283 422 L283 436 C283 458 253 458 253 436 L253 418 C253 404 244 402 228 401 L200 398 L200 410 C200 430 174 430 174 410 L174 394 Q154 390 140 384 C130 380 130 370 140 372 Z" fill="#6B2E0E"/>
+<g fill="none" stroke="#D58A45" stroke-width="7" stroke-linecap="round"><path d="M262 420 V434"/><path d="M182 400 V408"/><path d="M339 399 V406"/></g>
+</g>
+<g id="chicken-piece">
+<path d="M128 272 Q116 250 138 242 Q134 220 161 220 Q171 199 196 208 Q216 194 234 209 Q262 203 265 227 Q290 235 278 255 Q292 279 268 287 Q264 309 236 302 Q216 320 194 306 Q166 317 156 298 Q128 299 128 272 Z" fill="url(#ck)"/>
+</g>
+<g id="drumstick-bone">
+<path d="M337 180 L377 136 C365 117 381 99 398 109 C402 89 432 92 429 113 C450 115 449 145 428 147 C420 157 406 159 399 155 L363 202 Z" fill="#FFE9A3" stroke="#C99A45" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="drumstick-meat">
+<path transform="translate(-9 5)" fill="#8A3B0E" d="M232 272 Q215 252 230 234 Q224 208 248 198 Q254 176 281 180 Q298 170 312 172 Q322 160 334 162 Q340 148 355 157 Q372 160 369 176 Q384 188 370 198 Q372 214 358 220 Q362 241 345 248 Q346 273 324 279 Q316 303 290 299 Q271 313 256 298 Q232 298 232 272 Z"/>
+<path d="M232 272 Q215 252 230 234 Q224 208 248 198 Q254 176 281 180 Q298 170 312 172 Q322 160 334 162 Q340 148 355 157 Q372 160 369 176 Q384 188 370 198 Q372 214 358 220 Q362 241 345 248 Q346 273 324 279 Q316 303 290 299 Q271 313 256 298 Q232 298 232 272 Z" fill="url(#ck)"/>
+</g>
+<g id="crust-flecks" fill="#FFC465">
+<ellipse cx="158" cy="246" rx="13" ry="8" transform="rotate(-30 158 246)"/><ellipse cx="197" cy="226" rx="14" ry="8" transform="rotate(10 197 226)"/><ellipse cx="160" cy="281" rx="12" ry="8" transform="rotate(25 160 281)"/><ellipse cx="197" cy="261" rx="10" ry="8"/><ellipse cx="204" cy="294" rx="13" ry="7" transform="rotate(-10 204 294)"/>
+<ellipse cx="260" cy="220" rx="13" ry="8" transform="rotate(-40 260 220)"/><ellipse cx="310" cy="196" rx="14" ry="8" transform="rotate(-30 310 196)"/><ellipse cx="256" cy="264" rx="9" ry="13"/><ellipse cx="300" cy="238" rx="13" ry="8" transform="rotate(30 300 238)"/><ellipse cx="290" cy="278" rx="13" ry="8" transform="rotate(-20 290 278)"/><ellipse cx="346" cy="181" rx="9" ry="7"/><ellipse cx="335" cy="234" rx="8" ry="11"/>
+</g>
+<g id="butter">
+<path d="M357 311 L392 295 L425 311 L425 329 L390 347 L357 329 Z" fill="#F7D35C" stroke="#B0701D" stroke-width="5" stroke-linejoin="round"/>
+<path d="M357 311 L392 295 L425 311 L390 327 Z" fill="#FFF3B8"/>
+</g>
+</svg>

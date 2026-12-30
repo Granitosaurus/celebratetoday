@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDFCF9"/><stop offset="1" stop-color="#E8E3DA"/></linearGradient>
+<linearGradient id="un" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#E0DAD0"/><stop offset="1" stop-color="#BFB7AA"/></linearGradient>
+<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCF4A"/><stop offset="1" stop-color="#F8B835"/></linearGradient>
+<linearGradient id="ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF09A"/><stop offset="1" stop-color="#FFD84C"/></linearGradient>
+<linearGradient id="cut" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFBCA2"/><stop offset="1" stop-color="#F29478"/></linearGradient>
+<g id="fryB"><rect x="-85" y="-17" width="170" height="34" rx="4" fill="url(#fb)"/><path d="M-85 5H85V13Q85 17 81 17H-81Q-85 17 -85 13Z" fill="#D8932A"/><rect x="71" y="-17" width="14" height="34" rx="4" fill="#FFE07C"/></g>
+<g id="fryF"><rect x="-85" y="-17" width="170" height="34" rx="4" fill="url(#ff)"/><path d="M-85 4H85V13Q85 17 81 17H-81Q-85 17 -85 13Z" fill="#E59E2C"/><rect x="71" y="-17" width="14" height="34" rx="4" fill="#FFF8CC"/></g>
+<g id="slice"><ellipse cx="2" cy="7" rx="36" ry="29" fill="#97321F"/><ellipse rx="36" ry="29" fill="#B8442C"/><ellipse cx="-1" cy="-1" rx="25" ry="19" fill="url(#cut)"/></g>
+</defs>
+<g id="plate-shadow">
+<path d="M20 315C24 372 100 418 170 428Q256 438 342 428C412 418 488 372 492 315Z" fill="url(#un)"/>
+</g>
+<g id="plate">
+<ellipse cx="256" cy="315" rx="236" ry="78" fill="url(#pl)"/>
+</g>
+<g id="plate-rim">
+<ellipse cx="256" cy="312" rx="208" ry="61" fill="#CFC8BC"/>
+<ellipse cx="256" cy="317" rx="200" ry="55" fill="#EEE9E0"/>
+</g>
+<g id="fries-back">
+<path d="M94 322C108 275 150 232 200 205Q256 170 316 205C372 232 408 275 420 322C390 360 320 366 256 366S122 360 94 322Z" fill="#E39E2C"/>
+<use href="#fryB" transform="translate(141 222) rotate(-36)"/>
+<use href="#fryB" transform="translate(212 160) rotate(-76)"/>
+<use href="#fryB" transform="translate(313 164) rotate(61)"/>
+<use href="#fryB" transform="translate(373 232) rotate(31)"/>
+<use href="#fryB" transform="translate(256 205) rotate(8)"/>
+</g>
+<g id="sausage-back">
+<use href="#slice" transform="translate(262 112) rotate(18)"/>
+<use href="#slice" transform="translate(166 206) rotate(-25)"/>
+<use href="#slice" transform="translate(359 199) rotate(32)"/>
+</g>
+<g id="fries-front">
+<use href="#fryF" transform="translate(150 265) rotate(-13)"/>
+<use href="#fryF" transform="translate(139 312) rotate(25)"/>
+<use href="#fryF" transform="translate(316 247) rotate(-50)"/>
+<use href="#fryF" transform="translate(218 273) rotate(57)"/>
+<use href="#fryF" transform="translate(369 297) rotate(-21)"/>
+<use href="#fryF" transform="translate(264 339) rotate(-5)"/>
+<use href="#fryF" transform="translate(342 326) rotate(19)"/>
+</g>
+<g id="sausage-front">
+<use href="#slice" transform="translate(113 291) rotate(-18)"/>
+<use href="#slice" transform="translate(268 273) rotate(22)"/>
+<use href="#slice" transform="translate(190 339) rotate(8)"/>
+<use href="#slice" transform="translate(398 303) rotate(-30)"/>
+</g>
+<g id="sauce-pink" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M138 241L182 185L213 224L256 157L289 213L327 185L370 249" stroke="#E0675A" stroke-width="22"/>
+<path d="M138 241L182 185L213 224L256 157L289 213L327 185L370 249" stroke="#FFAC9C" stroke-width="15"/>
+</g>
+<g id="sauce-mustard" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M148 318L184 273L217 311L256 255L297 323L332 282L361 307" stroke="#A86C00" stroke-width="22"/>
+<path d="M148 318L184 273L217 311L256 255L297 323L332 282L361 307" stroke="#FFCB0A" stroke-width="14"/>
+</g>
+<g id="highlights" fill="none" stroke="#FFFFFF" stroke-linecap="round">
+<path d="M40 322C52 350 100 375 160 385" stroke-width="10" opacity="0.8"/>
+</g>
+</svg>

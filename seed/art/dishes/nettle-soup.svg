@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CBC45"/><stop offset="1" stop-color="#479A35"/></linearGradient>
+<linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86CF55"/><stop offset="1" stop-color="#5AAC3E"/></linearGradient>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#FAF1DE"/><stop offset=".5" stop-color="#EEDDB9"/><stop offset="1" stop-color="#C9AC78"/></linearGradient>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FDF8EC"/><stop offset="1" stop-color="#E2CDA2"/></linearGradient>
+<linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#96D049"/><stop offset="1" stop-color="#6CAE33"/></linearGradient>
+<radialGradient id="yg" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#FFCB45"/><stop offset="1" stop-color="#EE9C12"/></radialGradient>
+<path id="leaf" d="M0 0Q14 3 23 -6L44 -17L27 -25L50 -44L29 -48L45 -72L25 -71L36 -95L18 -92L23 -117L10 -111Q7 -128 0 -144Q-7 -128 -10 -111L-23 -117L-18 -92L-36 -95L-25 -71L-45 -72L-29 -48L-50 -44L-27 -25L-44 -17L-23 -6Q-14 3 0 0Z"/>
+<g id="vein" fill="none" stroke="#E2F7AE" stroke-linecap="round">
+<path d="M0 -4L0 -116" stroke-width="13"/>
+<path d="M0 -26Q13 -31 27 -45M0 -26Q-13 -31 -27 -45M0 -62Q10 -67 21 -82M0 -62Q-10 -67 -21 -82" stroke-width="11"/>
+</g>
+</defs>
+<g id="nettle-stem" transform="translate(0 -18)"><path d="M340 300Q362 250 360 190" fill="none" stroke="#9CCB6B" stroke-width="18" stroke-linecap="round"/></g>
+<g id="nettle-leaves" transform="translate(0 -18)">
+<use xlink:href="#leaf" fill="url(#lg)" transform="translate(358 225) rotate(-66) scale(.88)"/>
+<use xlink:href="#leaf" fill="url(#lg)" transform="translate(362 225) rotate(66) scale(.88)"/>
+<use xlink:href="#leaf" fill="url(#tg)" transform="translate(360 198) rotate(3) scale(.83 .9)"/>
+</g>
+<g id="leaf-veins" transform="translate(0 -18)">
+<use xlink:href="#vein" transform="translate(358 225) rotate(-66) scale(.88)"/>
+<use xlink:href="#vein" transform="translate(362 225) rotate(66) scale(.88)"/>
+<use xlink:href="#vein" transform="translate(360 198) rotate(3) scale(.83 .9)"/>
+</g>
+<g id="bowl-foot" transform="translate(0 -18)"><path d="M162 440H350L344 468Q342 477 328 477H184Q170 477 168 468Z" fill="#B59764"/></g>
+<g id="bowl-body" transform="translate(0 -18)"><path d="M20 322C24 398 86 452 170 461Q256 470 342 461C426 452 488 398 492 322Z" fill="url(#bg)"/></g>
+<g id="bowl-shade" transform="translate(0 -18)"><path d="M492 322C488 398 426 452 342 461Q256 470 170 461Q140 458 112 447Q250 468 360 438Q456 406 492 322Z" fill="#B89B68" opacity=".8"/></g>
+<g id="bowl-rim" transform="translate(0 -18)">
+<ellipse cx="256" cy="322" rx="236" ry="82" fill="#B89C6A"/>
+<ellipse cx="256" cy="319" rx="233" ry="77" fill="url(#rg)"/>
+</g>
+<g id="soup-surface" transform="translate(0 -18)"><ellipse cx="256" cy="322" rx="202" ry="66" fill="url(#sg)"/></g>
+<g id="soup-highlight" transform="translate(0 -18)" fill="none" stroke="#C3E870" stroke-linecap="round">
+<path d="M84 318C92 294 130 277 186 270" stroke-width="15"/>
+<path d="M286 362Q356 362 405 340" stroke-width="12"/>
+</g>
+<g id="egg-white" transform="translate(0 -18)">
+<ellipse cx="200" cy="334" rx="58" ry="40" fill="#4E8A25" opacity=".6"/>
+<ellipse cx="196" cy="327" rx="57" ry="39" fill="#FBF8EC"/>
+</g>
+<g id="egg-yolk" transform="translate(0 -18)"><circle cx="196" cy="326" r="28" fill="url(#yg)"/></g>
+</svg>

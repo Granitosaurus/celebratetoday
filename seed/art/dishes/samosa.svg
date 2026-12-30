@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="front" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0" stop-color="#F9BC52"/><stop offset="0.55" stop-color="#ECA73F"/><stop offset="1" stop-color="#D58B30"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFE8AE"/><stop offset="1" stop-color="#FBCB6A"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CC8230"/><stop offset="1" stop-color="#9C591E"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6BE62"/><stop offset="1" stop-color="#D68C34"/></linearGradient>
+<linearGradient id="fill" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#FFF39A"/><stop offset="1" stop-color="#FFDF55"/></linearGradient>
+<radialGradient id="pea" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#ABDB5E"/><stop offset="1" stop-color="#669C33"/></radialGradient>
+</defs>
+<g id="ground-shadow"/>
+<g id="whole-body">
+<path fill="url(#front)" d="M31 368 Q76 227 173 112 Q189.5 90 206 112 Q303 227 348 368 Q361 396 326 399 Q190 412 54 399 Q19 396 31 368Z"/>
+</g>
+<g id="whole-side-face">
+<path fill="url(#side)" d="M31 368 Q76 227 173 112 Q181 101 190 101 Q151 250 136 404.5 Q95 403 54 399 Q19 396 31 368Z"/>
+</g>
+<g id="whole-seam">
+<path fill="none" stroke="#8A4B1A" stroke-width="13" stroke-linecap="round" d="M190 106 Q152 250 136 399"/>
+</g>
+<g id="whole-highlight">
+<path fill="none" stroke="#FFD888" stroke-width="15" stroke-linecap="round" d="M209 139 Q254 195 286 254"/>
+</g>
+<g id="whole-blisters" fill="#99561E">
+<ellipse cx="205" cy="200" rx="10" ry="13" transform="rotate(-25 205 200)"/>
+<ellipse cx="253" cy="268" rx="14" ry="11" transform="rotate(20 253 268)"/>
+<ellipse cx="190" cy="323" rx="11" ry="9"/>
+<ellipse cx="243" cy="368" rx="13" ry="10" transform="rotate(-15 243 368)"/>
+<ellipse cx="82" cy="320" rx="9" ry="13" transform="rotate(30 82 320)" fill="#BC762E"/>
+<ellipse cx="103" cy="371" rx="10" ry="8" fill="#BC762E"/>
+</g>
+<g id="broken-crust">
+<path fill="none" stroke="#99561E" stroke-width="12" stroke-linecap="round" d="M283 408 Q303 322 358 270 Q367 261 376 260"/>
+<path fill="url(#back)" d="M358 270 Q384 236 418 251 Q472 297 490 384 Q497 416 463 424 L420 415Z"/>
+<path fill="url(#rim)" d="M283 408 Q303 322 358 270 Q376 252 394 269 Q441 320 467 403 Q477 427 448 428 Q376 439 302 429 Q277 427 283 408Z"/>
+</g>
+<g id="broken-filling">
+<path fill="url(#fill)" d="M303 407 Q305 394 312 387 Q311 372 323 362 Q326 342 340 332 Q345 313 360 303 Q376 280 390 297 Q401 304 404 318 Q419 329 420 347 Q434 358 434 375 Q448 387 447 406 Q448 413 437 413 Q415 420 394 415 Q372 421 352 415 Q332 419 317 413 Q303 415 303 407Z"/>
+<path fill="#FFFAC4" d="M350 345 q14-13 25-1 q-2 16-20 13z M400 396 q10-13 25-3 q-5 14-22 11z"/>
+<path fill="#E8B238" d="M381 339 q17-3 17 12 q-13 8-20-1z M350 397 q13-9 23 2 q-9 11-21 6z"/>
+</g>
+<g id="broken-peas" fill="url(#pea)">
+<circle cx="372" cy="317" r="16"/>
+<circle cx="336" cy="382" r="17"/>
+<circle cx="392" cy="371" r="17"/>
+<circle cx="425" cy="399" r="13"/>
+</g>
+<g id="broken-highlight">
+<path fill="none" stroke="#EFB055" stroke-width="12" stroke-linecap="round" d="M414 266 Q445 297 462 335"/>
+<ellipse cx="465" cy="382" rx="8" ry="11" fill="#7C4216" transform="rotate(-20 465 382)"/>
+</g>
+</svg>

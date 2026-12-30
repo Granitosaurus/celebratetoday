@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="178" cy="178" r="141">
+    <stop offset=".33" stop-color="#D08A34"/><stop offset=".52" stop-color="#F4BF55"/><stop offset=".72" stop-color="#FBD06C"/><stop offset="1" stop-color="#D08A34"/>
+  </radialGradient>
+  <linearGradient id="front" gradientUnits="userSpaceOnUse" x1="0" y1="-95" x2="0" y2="95">
+    <stop offset="0" stop-color="#FFE79A"/><stop offset=".55" stop-color="#FFD366"/><stop offset="1" stop-color="#E5A23E"/>
+  </linearGradient>
+  <linearGradient id="back" gradientUnits="userSpaceOnUse" x1="0" y1="-95" x2="0" y2="95">
+    <stop offset="0" stop-color="#F8C558"/><stop offset=".55" stop-color="#EDAC42"/><stop offset="1" stop-color="#CC842E"/>
+  </linearGradient>
+  <path id="s" d="M-58 48C-4 46 4-46 58-48"/>
+  <path id="seed" d="M-17 0C-9-5-2-11 6-11C14-11 18-5 18 0C18 5 14 11 6 11C-2 11-9 5-17 0Z"/>
+</defs>
+<g id="ring-base">
+  <path fill="url(#rg)" d="M178 37C256 37 319 100 319 178S256 319 178 319S37 256 37 178S100 37 178 37ZM178 131C152 131 131 152 131 178S152 225 178 225S225 204 225 178S204 131 178 131Z"/>
+</g>
+<g id="ring-creases" fill="none" stroke="#9C5A22" stroke-width="14" stroke-linecap="round">
+  <path id="rc" d="M178 129C208 109 213 74 202 45"/>
+  <use href="#rc" transform="rotate(45 178 178)"/>
+  <use href="#rc" transform="rotate(-45 178 178)"/>
+  <use href="#rc" transform="rotate(-90 178 178)"/>
+  <use href="#rc" transform="rotate(-135 178 178)"/>
+  <use href="#rc" transform="rotate(180 178 178)"/>
+  <use href="#rc" transform="rotate(135 178 178)"/>
+  <use href="#rc" transform="rotate(90 178 178)"/>
+</g>
+<g id="ring-highlights" fill="none" stroke="#FFEBAE" stroke-width="19" stroke-linecap="round">
+  <path d="M75 152Q81 129 96 112"/>
+  <path d="M121 90Q140 79 162 76"/>
+  <path d="M71 205Q75 227 87 242"/>
+  <path d="M215 83Q232 90 244 99"/>
+</g>
+<g id="ring-seeds" fill="#FFF3D3" stroke="#A8662A" stroke-width="4">
+  <use href="#seed" transform="translate(128 68) rotate(-25)"/>
+  <use href="#seed" transform="translate(68 174) rotate(75)"/>
+  <use href="#seed" transform="translate(114 248) rotate(20)"/>
+  <use href="#seed" transform="translate(234 62) rotate(40)"/>
+</g>
+<g id="twist-shadow" transform="translate(295 291) rotate(-45) scale(.95)" fill="none" stroke="#9C5A22" stroke-width="117" stroke-linecap="round">
+  <use href="#s" transform="translate(-149 1) scale(.92)"/>
+  <use href="#s" transform="translate(-51 1)"/>
+  <use href="#s" transform="translate(49 1)"/>
+  <use href="#s" transform="translate(147 1) scale(.92)"/>
+  <path stroke-width="44" d="M-178 34L-227 45M178-34L227-45"/>
+</g>
+<g id="twist-strand-back" transform="translate(295 291) rotate(-45) scale(.95)" fill="none" stroke="url(#back)" stroke-width="98" stroke-linecap="round">
+  <path stroke="#D08A30" stroke-width="34" d="M-178 34L-227 45"/>
+  <use href="#s" transform="translate(-150 0) scale(.92)"/>
+  <use href="#s" transform="translate(50 0)"/>
+</g>
+<g id="twist-strand-front" transform="translate(295 291) rotate(-45) scale(.95)" fill="none" stroke="url(#front)" stroke-width="98" stroke-linecap="round">
+  <path stroke="#F2B94E" stroke-width="34" d="M178-34L227-45"/>
+  <use href="#s" transform="translate(-50 0)"/>
+  <use href="#s" transform="translate(148 0) scale(.92)"/>
+</g>
+<g id="twist-creases" transform="translate(295 291) rotate(-45) scale(.95)" fill="none" stroke="#8F5220" stroke-width="13" stroke-linecap="round">
+  <path d="M-140 65C-91 49-105-40-51-52"/>
+  <path d="M-44 67C9 50-5-39 48-53"/>
+  <path d="M59 66C108 50 95-37 143-50"/>
+</g>
+<g id="twist-highlights" transform="translate(295 291) rotate(-45) scale(.95)" fill="none" stroke="#FFEDAF" stroke-width="21" stroke-linecap="round">
+  <path d="M-191 26C-164 12-166-38-126-57"/>
+  <path d="M-91 26C-62 12-64-42-21-61"/>
+  <path d="M9 26C38 12 36-42 79-61"/>
+  <path d="M109 25C136 11 135-37 174-56"/>
+</g>
+<g id="twist-seeds" transform="translate(295 291) rotate(-45) scale(.95)" fill="#FFF3D3" stroke="#A8662A" stroke-width="4">
+  <use href="#seed" transform="translate(-161 29) rotate(-45)"/>
+  <use href="#seed" transform="translate(-77 44) rotate(-20)"/>
+  <use href="#seed" transform="translate(-40-32) rotate(-75)"/>
+  <use href="#seed" transform="translate(27 41) rotate(10)"/>
+  <use href="#seed" transform="translate(62-25) rotate(-35)"/>
+  <use href="#seed" transform="translate(128 37) rotate(-65)"/>
+  <use href="#seed" transform="translate(172-26) rotate(-15)"/>
+</g>
+</svg>

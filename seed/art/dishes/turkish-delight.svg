@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <path id="shape" d="M-23,-6 Q0,0 20,-13 L58,-35 Q78,-48 78,-72 L78,-138 Q78,-162 55,-168 L-17,-188 Q-40,-194 -60,-182 L-98,-159 Q-118,-146 -118,-122 L-118,-56 Q-118,-32 -95,-26 Z"/>
+  <clipPath id="clip"><use href="#shape"/></clipPath>
+  <linearGradient id="pinkL" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FAA6BE"/><stop offset="1" stop-color="#EE7C9D"/></linearGradient>
+  <linearGradient id="pinkR" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#DA5E85"/><stop offset="1" stop-color="#C4426C"/></linearGradient>
+  <linearGradient id="goldL" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#FFDC8E"/><stop offset="1" stop-color="#F5C466"/></linearGradient>
+  <linearGradient id="goldR" x1="0" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#E2A148"/><stop offset="1" stop-color="#C98730"/></linearGradient>
+  <linearGradient id="sugar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDFB"/><stop offset="0.55" stop-color="#FFF7F2"/><stop offset="1" stop-color="#E3D3DA"/></linearGradient>
+  <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF7F2"/><stop offset="0.5" stop-color="#F1E5E8"/><stop offset="1" stop-color="#CDB7C4"/></linearGradient>
+  <radialGradient id="glowP"><stop offset="0" stop-color="#FFE0E8"/><stop offset="0.45" stop-color="#FFC9D7" stop-opacity="0.8"/><stop offset="1" stop-color="#FFC0D0" stop-opacity="0"/></radialGradient>
+  <radialGradient id="glowG"><stop offset="0" stop-color="#FFF6CC"/><stop offset="0.45" stop-color="#FFEDAE" stop-opacity="0.8"/><stop offset="1" stop-color="#FFE8A0" stop-opacity="0"/></radialGradient>
+  <g id="dust">
+    <path fill="url(#sugar)" d="M-108,-147 Q-106,-153 -92,-159 L-55,-181 Q-40,-188 -23,-182 L52,-163 Q72,-157 68,-148 L72,-139 L62,-137 L63,-126 L52,-128 L47,-135 L39,-126 L33,-132 L28,-117 L19,-121 L13,-108 L6,-113 L2,-98 L-7,-103 L-13,-96 L-17,-112 L-25,-109 L-29,-122 L-38,-116 L-44,-125 L-50,-111 L-59,-116 L-62,-129 L-72,-124 L-77,-137 L-87,-128 L-93,-139 L-103,-132 L-102,-142 L-112,-141 Z"/>
+    <g fill="#FFF7F2">
+      <circle cx="-100" cy="-124" r="5"/><circle cx="-80" cy="-116" r="6"/><circle cx="-55" cy="-99" r="5"/><circle cx="-33" cy="-106" r="6"/>
+      <circle cx="-8" cy="-84" r="6"/><circle cx="14" cy="-94" r="4"/><circle cx="36" cy="-112" r="5"/><circle cx="58" cy="-113" r="4"/><circle cx="70" cy="-124" r="4"/>
+    </g>
+    <g fill="#E3D3DA">
+      <circle cx="-72" cy="-152" r="4"/><circle cx="-38" cy="-169" r="3.5"/><circle cx="-8" cy="-144" r="4.5"/><circle cx="24" cy="-159" r="3.5"/><circle cx="-41" cy="-140" r="3"/><circle cx="36" cy="-145" r="3"/><circle cx="-12" cy="-126" r="3"/>
+    </g>
+  </g>
+</defs>
+
+<g id="sugar-spill">
+  <path d="M24,417 Q30,402 56,400 Q70,380 110,384 Q170,366 250,376 Q340,362 414,376 Q450,372 456,394 Q490,400 488,413 Q482,427 446,426 Q420,441 370,435 Q320,446 262,436 Q200,448 146,434 Q100,442 76,428 Q28,432 24,417 Z" fill="url(#spill)"/>
+</g>
+
+<g id="cube-left">
+  <g transform="translate(182,404)"><g clip-path="url(#clip)">
+    <use href="#shape" fill="url(#pinkL)"/>
+    <path d="M0,-114 L90,-169 L90,20 L0,20 Z" fill="url(#pinkR)"/>
+    <path d="M-130,-149 L-40,-205 L90,-169 L0,-114 Z" fill="#F58DAB"/>
+  </g></g>
+</g>
+<g id="cube-left-sugar">
+  <g transform="translate(182,404)"><use href="#dust"/></g>
+</g>
+
+<g id="cube-right">
+  <g transform="translate(370,404)"><g clip-path="url(#clip)">
+    <use href="#shape" fill="url(#goldL)"/>
+    <path d="M0,-114 L90,-169 L90,20 L0,20 Z" fill="url(#goldR)"/>
+    <path d="M-130,-149 L-40,-205 L90,-169 L0,-114 Z" fill="#F4C36A"/>
+  </g></g>
+</g>
+<g id="cube-right-pistachios" fill="#6F9436">
+  <g transform="translate(370,404)">
+    <path d="M-105,-96 L-91,-108 L-77,-101 L-79,-88 L-96,-84 Z"/>
+    <path d="M-52,-90 L-39,-86 L-32,-71 L-41,-64 L-54,-76 Z"/>
+    <path d="M-94,-62 L-78,-66 L-66,-52 L-73,-42 L-90,-46 Z"/>
+    <path d="M-45,-44 L-34,-52 L-15,-42 L-21,-30 L-40,-30 Z"/>
+    <path d="M-91,-108 L-77,-101 L-88,-95 Z M-39,-86 L-32,-71 L-45,-77 Z M-78,-66 L-66,-52 L-80,-55 Z M-34,-52 L-15,-42 L-31,-41 Z" fill="#A3BF5C"/>
+  </g>
+</g>
+<g id="cube-right-sugar">
+  <g transform="translate(370,404)"><use href="#dust"/></g>
+</g>
+
+<g id="cube-top">
+  <g transform="translate(276,268)"><g clip-path="url(#clip)">
+    <use href="#shape" fill="url(#pinkL)"/>
+    <path d="M0,-114 L90,-169 L90,20 L0,20 Z" fill="url(#pinkR)"/>
+    <path d="M-130,-149 L-40,-205 L90,-169 L0,-114 Z" fill="#F58DAB"/>
+  </g></g>
+</g>
+<g id="cube-top-shadow">
+  <path d="M159,233 Q163,240 181,242 L253,262 Q276,268 296,255 L334,233 Q348,225 352,213 L352,230 Q348,242 336,249 L300,273 Q278,286 252,279 L180,259 Q160,252 159,233 Z" fill="#8E2F55" opacity="0.38"/>
+</g>
+<g id="cube-top-sugar">
+  <g transform="translate(276,268)"><use href="#dust"/></g>
+</g>
+
+<g id="highlights">
+  <ellipse cx="114" cy="335" rx="42" ry="36" fill="url(#glowP)"/>
+  <ellipse cx="408" cy="335" rx="29" ry="36" fill="url(#glowG)"/>
+  <ellipse cx="212" cy="201" rx="42" ry="36" fill="url(#glowP)"/>
+</g>
+
+<g id="sugar-specks" fill="#DCC9D2">
+  <path d="M36,440 l10,-6 9,8 -8,7 z M106,450 l8,-4 5,8 -10,4 z M214,454 l11,-4 7,9 -12,5 z M336,452 l9,-3 4,9 -10,2 z M426,445 l12,-5 7,10 -13,5 z M472,433 l8,-3 3,8 -9,2 z"/>
+</g>
+</svg>

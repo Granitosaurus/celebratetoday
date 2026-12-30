@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="face" gradientUnits="userSpaceOnUse" x1="80" y1="180" x2="330" y2="430">
+      <stop offset="0" stop-color="#F3BD68"/><stop offset="1" stop-color="#DE9A43"/>
+    </linearGradient>
+    <linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="75" y1="175" x2="335" y2="440">
+      <stop offset="0" stop-color="#C98338"/><stop offset="1" stop-color="#B06A25"/>
+    </linearGradient>
+    <linearGradient id="pad" gradientUnits="userSpaceOnUse" x1="-170" y1="0" x2="170" y2="0">
+      <stop offset="0" stop-color="#FBD694"/><stop offset="1" stop-color="#EDB768"/>
+    </linearGradient>
+    <linearGradient id="backface" gradientUnits="userSpaceOnUse" x1="-120" y1="-130" x2="0" y2="150">
+      <stop offset="0" stop-color="#F2BA64"/><stop offset="1" stop-color="#D9953F"/>
+    </linearGradient>
+    <linearGradient id="crumb" gradientUnits="userSpaceOnUse" x1="0" y1="-183" x2="0" y2="183">
+      <stop offset="0" stop-color="#F6D79F"/><stop offset="1" stop-color="#E8BE7C"/>
+    </linearGradient>
+    <linearGradient id="syrup" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="320">
+      <stop offset="0" stop-color="#7A3510"/><stop offset="1" stop-color="#8A3F14"/>
+    </linearGradient>
+  </defs>
+
+  <!-- baked underside of the back half: a dark lip, not a cast shadow -->
+  <g id="shadow">
+    <path transform="translate(387 207) rotate(20) translate(42 0)" fill="#A8611F" d="M0,183 A168,183 0 0 1 0,-183 c4,12 -4,22 -1,38 c3,12 -3,24 2,40 c4,10 -4,26 -2,44 c5,14 -2,26 1,42 c3,14 -4,26 0,40 c3,12 -3,26 -1,42 c4,12 -3,24 1,40 c2,14 -2,26 0,44 c1,10 0,24 0,36 Z"/>
+  </g>
+  <g id="back-half-bottom-wafer">
+    <path transform="translate(387 207) rotate(20) translate(38 0)" fill="url(#crumb)" d="M0,183 A168,183 0 0 1 0,-183 c4,12 -4,22 -1,38 c3,12 -3,24 2,40 c4,10 -4,26 -2,44 c5,14 -2,26 1,42 c3,14 -4,26 0,40 c3,12 -3,26 -1,42 c4,12 -3,24 1,40 c2,14 -2,26 0,44 c1,10 0,24 0,36 Z"/>
+  </g>
+  <g id="back-half-syrup">
+    <path transform="translate(387 207) rotate(20) translate(27 0)" fill="#7A3510" d="M0,183 A168,183 0 0 1 0,-183 c4,12 -4,22 -1,38 c3,12 -3,24 2,40 c4,10 -4,26 -2,44 c5,14 -2,26 1,42 c3,14 -4,26 0,40 c3,12 -3,26 -1,42 c4,12 -3,24 1,40 c2,14 -2,26 0,44 c1,10 0,24 0,36 Z"/>
+  </g>
+  <g id="back-half-top-wafer" transform="translate(387 207) rotate(20)">
+    <path transform="translate(13 0)" fill="url(#crumb)" d="M0,183 A168,183 0 0 1 0,-183 c4,12 -4,22 -1,38 c3,12 -3,24 2,40 c4,10 -4,26 -2,44 c5,14 -2,26 1,42 c3,14 -4,26 0,40 c3,12 -3,26 -1,42 c4,12 -3,24 1,40 c2,14 -2,26 0,44 c1,10 0,24 0,36 Z"/>
+    <path fill="#B06A25" d="M0,183 A168,183 0 0 1 0,-183 c4,12 -4,22 -1,38 c3,12 -3,24 2,40 c4,10 -4,26 -2,44 c5,14 -2,26 1,42 c3,14 -4,26 0,40 c3,12 -3,26 -1,42 c4,12 -3,24 1,40 c2,14 -2,26 0,44 c1,10 0,24 0,36 Z"/>
+    <path fill="url(#backface)" d="M-4,176 A158,176 0 0 1 -4,-176 Z"/>
+  </g>
+  <g id="back-half-grid" transform="translate(387 207) rotate(20)" fill="none" stroke="#A8611F" stroke-width="8.5">
+    <path d="M-39,-170V170 M-76,-155V155 M-113,-126V126 M-3,-140H-98 M-3,-100H-132 M-3,-60H-151 M-3,-20H-160 M-3,20H-160 M-3,60H-151 M-3,100H-132 M-3,140H-98"/>
+  </g>
+  <g id="syrup-drip">
+    <path fill="url(#syrup)" d="M443,99 C440,112 439,124 439,140 L439,190 C436,197 435,201 435,206 A12.5,12.5 0 0 0 460,206 C460,201 457,197 454,190 L454,135 C454,122 455,112 457,104 Z"/>
+    <path fill="url(#syrup)" d="M418,166 C415,180 411,192 411,210 L411,282 C408,290 406,296 406,303 A14.5,14.5 0 0 0 435,303 C435,296 431,290 428,282 L428,205 C428,192 430,180 432,171 Z"/>
+    <path fill="none" stroke="#C8702A" stroke-width="5" stroke-linecap="round" d="M445,140V186 M417.500,212V280 M465,50L457,72 M401,228L390,258"/>
+  </g>
+
+  <g id="front-wafer-edge">
+    <circle cx="205" cy="307" r="185" fill="url(#edge)"/>
+  </g>
+  <g id="front-syrup-rim">
+    <circle cx="203" cy="305" r="180" fill="#7A3510"/>
+  </g>
+  <g id="front-wafer-face">
+    <circle cx="202" cy="304" r="175" fill="url(#face)"/>
+  </g>
+  <g id="front-grid" transform="translate(202 304) rotate(45)" fill="none" stroke="#A8611F" stroke-width="8.500">
+    <path d="M-20,-173V173 M20,-173V173 M-60,-163V163 M60,-163V163 M-100,-142V142 M100,-142V142 M-140,-103V103 M140,-103V103"/>
+    <path d="M-173,-20H173 M-173,20H173 M-163,-60H163 M-163,60H163 M-142,-100H142 M-142,100H142 M-103,-140H103 M-103,140H103"/>
+  </g>
+  <g id="front-highlights" transform="translate(202 304) rotate(45)" fill="none" stroke="url(#pad)" stroke-width="23" stroke-dasharray="24 16">
+    <path d="M-172,0H172"/>
+    <path d="M-132,-40H132"/><path d="M-132,40H132"/>
+    <path d="M-132,-80H132"/><path d="M-132,80H132"/>
+    <path d="M-92,-120H92"/><path d="M-92,120H92"/>
+    <path d="M-12,-160H12"/><path d="M-12,160H12"/>
+  </g>
+</svg>

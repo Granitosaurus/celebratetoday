@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0D0"/><stop offset="1" stop-color="#F7DEAC"/></linearGradient>
+<linearGradient id="top" gradientUnits="userSpaceOnUse" x1="0" y1="-42" x2="0" y2="8"><stop offset="0" stop-color="#F8A956"/><stop offset="1" stop-color="#E68A3A"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="0" y1="-12" x2="0" y2="22"><stop offset="0" stop-color="#A94E1C"/><stop offset="1" stop-color="#8C3D14"/></linearGradient>
+<radialGradient id="must" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFD936"/><stop offset="1" stop-color="#EDB000"/></radialGradient>
+<path id="body" d="M-172,-28Q-8,-48 156,-28C175,-25 185,-15 185,-1C185,14 176,23 159,21Q-8,1 -175,21C-191,23 -200,13 -200,-2C-200,-17 -190,-26 -172,-28Z"/>
+<path id="flank" d="M-199,3C-192,9 -183,8 -172,5Q-8,-16 156,5C170,9 181,7 185,-1C185,14 176,23 159,21Q-8,1 -175,21C-189,23 -198,15 -199,3Z"/>
+</defs>
+<g id="board-shadow"><rect x="-232" y="-104" width="464" height="210" rx="36" transform="translate(258,275) rotate(-43)" fill="#8a6a3a" opacity=".18"/></g>
+<g id="board"><rect x="-232" y="-104" width="464" height="210" rx="36" transform="translate(256,269) rotate(-43)" fill="#C49A62"/><rect x="-232" y="-104" width="464" height="210" rx="36" transform="translate(253,255) rotate(-43)" fill="url(#wood)"/></g>
+<g id="board-grain" transform="translate(253,255) rotate(-43)" fill="none" stroke="#E2BF86" stroke-width="7" stroke-linecap="round"><path d="M-200,58Q-140,48 -70,62M-190,84Q-110,76 -40,88M110,80Q154,70 204,72"/></g>
+<g id="mustard" transform="translate(253,255) rotate(-43)"><path d="M-2,61C-3,42 14,28 36,28C58,27 75,41 73,59C73,78 55,92 32,92C13,92 -1,80 -2,61Z" fill="#96640A" transform="translate(4,6)"/><path d="M-2,61C-3,42 14,28 36,28C58,27 75,41 73,59C73,78 55,92 32,92C13,92 -1,80 -2,61Z" fill="url(#must)"/><path d="M19,58C20,45 39,40 49,49C55,58 47,67 38,63" fill="none" stroke="#FFF3AE" stroke-width="12" stroke-linecap="round"/></g>
+<g id="sausage-shadow" transform="translate(253,255) rotate(-43)" fill="#b08040" opacity=".28"><use href="#body" x="3" y="-49"/><use href="#body" x="3" y="11"/></g>
+<g id="casing-link" transform="translate(253,255) rotate(-43)" fill="#7E3F1E"><path d="M178,-59C207,-58 217,-43 214,-28C217,-13 207,2 178,1" fill="none" stroke="#7E3F1E" stroke-width="15" stroke-linecap="round"/><ellipse cx="214" cy="-28" rx="14" ry="11"/><path d="M206,-33L222,-23" stroke="#E68A3A" stroke-width="5" stroke-linecap="round"/><circle cx="-197" cy="-60" r="9"/><circle cx="-197" cy="0" r="9"/></g>
+<g id="sausage-back" transform="translate(253,255) rotate(-43) translate(0,-58)"><use href="#body" fill="url(#top)"/></g>
+<g id="sausage-back-side" transform="translate(253,255) rotate(-43) translate(0,-58)"><use href="#flank" fill="url(#side)"/></g>
+<g id="sausage-back-highlight" transform="translate(253,255) rotate(-43) translate(0,-58)"><path d="M-160,-15Q-20,-35 112,-22" fill="none" stroke="#FFDDAE" stroke-width="13" stroke-linecap="round"/></g>
+<g id="sausage-front" transform="translate(253,255) rotate(-43) translate(0,2)"><use href="#body" fill="url(#top)"/></g>
+<g id="sausage-front-side" transform="translate(253,255) rotate(-43) translate(0,2)"><use href="#flank" fill="url(#side)"/></g>
+<g id="sausage-front-highlight" transform="translate(253,255) rotate(-43) translate(0,2)"><path d="M-160,-15Q-20,-35 112,-22" fill="none" stroke="#FFDDAE" stroke-width="13" stroke-linecap="round"/></g>
+</svg>

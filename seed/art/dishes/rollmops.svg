@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="skin" gradientUnits="userSpaceOnUse" x1="300" y1="130" x2="420" y2="400"><stop offset="0" stop-color="#d8eaf5"/><stop offset=".55" stop-color="#b2d3e8"/><stop offset="1" stop-color="#90b8d4"/></linearGradient>
+<linearGradient id="flesh" gradientUnits="userSpaceOnUse" x1="90" y1="140" x2="310" y2="400"><stop offset="0" stop-color="#ffe6d8"/><stop offset="1" stop-color="#f4c6b0"/></linearGradient>
+<linearGradient id="edge" gradientUnits="userSpaceOnUse" x1="90" y1="140" x2="310" y2="400"><stop offset="0" stop-color="#94bdd9"/><stop offset="1" stop-color="#628dad"/></linearGradient>
+<radialGradient id="gher" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#def47e"/><stop offset="1" stop-color="#a6c83e"/></radialGradient>
+</defs>
+<g id="shadow"></g>
+<g id="skewer-back">
+<path d="M392 335 L488 412" stroke="#b5752f" stroke-width="12" stroke-linecap="round" fill="none"/>
+</g>
+<g id="roll-side-skin">
+<path d="M200 129 H336 C416 129 471 186 471 265 C471 344 416 401 336 401 H200 Z" fill="url(#skin)"/>
+<ellipse cx="401" cy="342" rx="10" ry="7" transform="rotate(39 401 342)" fill="#3f5a70"/>
+<path d="M401 342 L434 369" stroke="#b5752f" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="skin-stripe">
+<path d="M270 172 C360 168 435 191 465 228 Q471 245 470 264 C438 226 370 209 300 214 Z" fill="#3f5a70"/>
+</g>
+<g id="skin-highlight">
+<path d="M325 262 C375 254 425 268 448 296" stroke="#f3f9fc" stroke-width="22" stroke-linecap="round" fill="none"/>
+</g>
+<g id="spiral-flesh">
+<path d="M200 129 C275 129 336 190 336 265 C336 340 275 401 200 401 C160 401 135 390 112 368 C82 342 66 310 66 265 C66 190 125 129 200 129Z" fill="#b48070"/>
+<path d="M200 193 C240 193 272 225 272 265 C272 305 240 337 200 337 C145 337 88 325 88 265 C88 202 137 151 200 151 C263 151 314 202 314 265 C314 328 263 379 200 379" fill="none" stroke="url(#flesh)" stroke-width="44" stroke-linecap="round"/>
+</g>
+<g id="spiral-skin-edge">
+<path d="M200 178 C248 178 287 217 287 265 C287 313 248 352 200 352 C137 352 73 335 73 265 C73 194 130 136 200 136 C271 136 329 194 329 265 C329 336 271 394 200 394" fill="none" stroke="url(#edge)" stroke-width="14" stroke-linecap="round"/>
+</g>
+<g id="onion-strips" fill="none" stroke-linecap="round">
+<path d="M164 314 C130 290 128 236 172 208" stroke="#c9b58c" stroke-width="18"/>
+<path d="M164 314 C130 290 128 236 172 208" stroke="#fffbee" stroke-width="13"/>
+<path d="M128 302 C109 278 108 244 124 220" stroke="#c9b58c" stroke-width="18"/>
+<path d="M128 302 C109 278 108 244 124 220" stroke="#fffbee" stroke-width="13"/>
+</g>
+<g id="gherkin-core">
+<circle cx="200" cy="265" r="46" fill="#618624"/>
+<circle cx="200" cy="265" r="36" fill="url(#gher)"/>
+<g fill="#f6f9c8">
+<ellipse cx="200" cy="245" rx="5" ry="8"/><ellipse cx="200" cy="285" rx="5" ry="8"/>
+<ellipse cx="183" cy="255" rx="5" ry="8" transform="rotate(-60 183 255)"/><ellipse cx="217" cy="275" rx="5" ry="8" transform="rotate(-60 217 275)"/>
+<ellipse cx="217" cy="255" rx="5" ry="8" transform="rotate(60 217 255)"/><ellipse cx="183" cy="275" rx="5" ry="8" transform="rotate(60 183 275)"/>
+</g>
+</g>
+<g id="fillet-loose-end">
+<path d="M202 357 C170 357 140 360 112 374 Q95 388 108 404 C140 412 170 401 202 401 Z" fill="#628dad"/>
+<path d="M203 357 C170 357 140 360 114 374 Q103 386 111 391 C140 394 170 387 203 387 Z" fill="url(#flesh)"/>
+</g>
+<g id="skewer-front">
+<path d="M56 74 L326 290" stroke="#8a5a3a" stroke-opacity=".3" stroke-width="12" stroke-linecap="round"/>
+<ellipse cx="321" cy="278" rx="11" ry="8" transform="rotate(39 321 278)" fill="#8d5f55"/>
+<path d="M50 61 L320 278" stroke="#b5752f" stroke-width="12" stroke-linecap="round"/>
+<path d="M54 60 L316 270" stroke="#e3b06c" stroke-width="3" stroke-linecap="round"/>
+</g>
+</svg>

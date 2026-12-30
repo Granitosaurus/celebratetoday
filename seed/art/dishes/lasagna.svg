@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F2F7F9"/><stop offset="1" stop-color="#D0DEE6"/></linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD965"/><stop offset="1" stop-color="#FBB534"/></linearGradient>
+<linearGradient id="pa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFEDAC"/><stop offset="1" stop-color="#FCDF8A"/></linearGradient>
+<linearGradient id="sa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E6502D"/><stop offset="1" stop-color="#D14024"/></linearGradient>
+<path id="bf" d="M0 0q32-7 64 0t64 0t64 0t62 0v15q-31 7-62 0t-64 0t-64 0t-64 0z"/>
+<path id="bs" d="M0 0q21-6 42 0t42 0v15q-21 6-42 0t-42 0z"/>
+<path id="wf" d="M4 0q16 6 32 0t32 0t32 0t32 0t32 0t32 0t32 0t26 0" fill="none" stroke="#FFF6E2" stroke-width="12" stroke-linecap="round"/>
+<path id="ws" d="M5 0q13 6 26 0t26 0t24 0" fill="none" stroke="#F6E6C6" stroke-width="12" stroke-linecap="round"/>
+</defs>
+<g id="plate">
+<ellipse cx="256" cy="386" rx="237" ry="27" fill="#ADC2D0"/>
+<ellipse cx="256" cy="380" rx="237" ry="27" fill="url(#pl)"/>
+<ellipse cx="256" cy="380" rx="200" ry="20" fill="#DCE5EA"/>
+</g>
+<g id="slice-side">
+<path transform="matrix(1 -.45 0 1 341 232)" d="M0 0H84V158Q84 162 78 161L0 160z" fill="#C13F27"/>
+</g>
+<g id="slice-front">
+<path transform="matrix(1 .0709 0 1 87 214)" d="M0 0H254V160H7Q0 160 0 153z" fill="url(#sa)"/>
+</g>
+<g id="meat-sauce-layers" fill="#B5381F">
+<g transform="matrix(1 .0709 0 1 87 214)"><circle cx="30" cy="39" r="6"/><circle cx="145" cy="38" r="7"/><circle cx="218" cy="50" r="6"/><circle cx="62" cy="93" r="7"/><circle cx="130" cy="81" r="6"/><circle cx="230" cy="92" r="7"/><circle cx="34" cy="125" r="6"/><circle cx="105" cy="136" r="7"/><circle cx="192" cy="125" r="6"/></g>
+</g>
+<g id="white-sauce-layers">
+<g transform="matrix(1 .0709 0 1 87 214)"><use href="#wf" y="43"/><use href="#wf" y="86"/><use href="#wf" y="129"/></g>
+<g transform="matrix(1 -.45 0 1 341 232)"><use href="#ws" y="43"/><use href="#ws" y="86"/><use href="#ws" y="129"/></g>
+</g>
+<g id="pasta-sheets">
+<g transform="matrix(1 .0709 0 1 87 214)" fill="url(#pa)"><use href="#bf" y="15"/><use href="#bf" y="58"/><use href="#bf" y="101"/><use href="#bf" y="144"/></g>
+<g transform="matrix(1 -.45 0 1 341 232)" fill="#F2CA6C"><use href="#bs" y="15"/><use href="#bs" y="58"/><use href="#bs" y="101"/><use href="#bs" y="144"/></g>
+</g>
+<g id="cheese-top">
+<path d="M84 213Q82 207 92 204L163 178Q171 174 184 176L417 192Q431 195 427 204L425 210Q405 214 385 224L346 245Q340 249 330 246L92 230Q84 229 84 222z" fill="url(#ch)"/>
+<path d="M341 236Q375 223 427 198L425 210Q405 214 385 224L346 245L340 247z" fill="#EFA52F"/>
+</g>
+<g id="cheese-drips" fill="url(#ch)">
+<g transform="matrix(1 .0709 0 1 87 214)">
+<path d="M0 6H254V13C244 13 240 17 240 27V40C240 55 217 55 217 40V28C217 18 210 14 198 14C184 14 178 20 178 32V66C178 84 150 84 150 66V30C150 18 142 13 130 13C118 13 110 16 110 24C110 40 88 40 88 26C88 17 82 14 70 14C58 14 52 20 52 32V50C52 68 25 68 25 50V28C25 17 14 13 0 13z"/>
+</g>
+</g>
+<g id="browned-spots" fill="#B4661F">
+<ellipse cx="138" cy="208" rx="22" ry="10"/>
+<ellipse cx="200" cy="189" rx="17" ry="8"/>
+<ellipse cx="212" cy="224" rx="20" ry="9"/>
+<ellipse cx="323" cy="229" rx="21" ry="9"/>
+<ellipse cx="385" cy="201" rx="18" ry="8"/>
+</g>
+<g id="basil">
+<path d="M278 212Q228 209 213 170Q262 155 282 207z" fill="#62AE48"/>
+<path d="M278 210Q283 150 338 139Q344 193 283 213z" fill="#86CB5C"/>
+<path d="M279 208Q314 189 355 209Q325 238 279 214z" fill="#4C8C3A"/>
+<path d="M282 208Q298 178 322 157M275 207Q252 188 231 178" fill="none" stroke="#3C7A2E" stroke-width="5" stroke-linecap="round"/>
+</g>
+</svg>

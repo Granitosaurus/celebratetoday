@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0AE"/><stop offset="1" stop-color="#FAD269"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5BA47"/><stop offset="1" stop-color="#E49E34"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C98227"/><stop offset="1" stop-color="#AC671D"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="1" y2="0.5"><stop offset="0" stop-color="#F5A674"/><stop offset="0.5" stop-color="#E08252"/><stop offset="1" stop-color="#BA6038"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFCBA0"/><stop offset="1" stop-color="#DD845A"/></linearGradient>
+<linearGradient id="s" gradientUnits="userSpaceOnUse" x1="180" y1="130" x2="340" y2="300"><stop offset="0" stop-color="#F25A2A"/><stop offset="1" stop-color="#C83517"/></linearGradient>
+<g id="c" stroke-width="10" stroke-linejoin="round">
+<path d="M-42,-21 L-2,1 L-2,47 L-41,25Z" fill="url(#l)" stroke="#EBAA3F"/>
+<path d="M-2,1 L43,-20 L41,26 L-2,47Z" fill="url(#r)" stroke="#BA7723"/>
+<path d="M-42,-22 L3,-40 L43,-21 L-2,0Z" fill="url(#t)" stroke="#FDE084"/>
+</g>
+</defs>
+<g id="dish-back-rim"><ellipse cx="256" cy="308" rx="220" ry="68" fill="url(#rim)"/></g>
+<g id="dish-inside"><ellipse cx="256" cy="310" rx="201" ry="54" fill="#8A4529"/></g>
+<g id="potatoes-back">
+<use xlink:href="#c" transform="translate(128 278) rotate(-10)"/>
+<use xlink:href="#c" transform="translate(386 276) rotate(11)"/>
+<use xlink:href="#c" transform="translate(203 227) rotate(-11)"/>
+<use xlink:href="#c" transform="translate(317 229) rotate(12)"/>
+</g>
+<g id="potatoes-middle">
+<use xlink:href="#c" transform="translate(259 173) rotate(3)"/>
+<use xlink:href="#c" transform="translate(255 263) rotate(-3)"/>
+<use xlink:href="#c" transform="translate(174 296) rotate(9)"/>
+<use xlink:href="#c" transform="translate(340 297) rotate(-10)"/>
+</g>
+<g id="potatoes-front">
+<use xlink:href="#c" transform="translate(100 326) rotate(8)"/>
+<use xlink:href="#c" transform="translate(413 323) rotate(-9)"/>
+<use xlink:href="#c" transform="translate(214 341) rotate(-6)"/>
+<use xlink:href="#c" transform="translate(304 343) rotate(7)"/>
+</g>
+<g id="sauce">
+<path fill="url(#s)" d="M213,160 C214,142 244,131 265,132 C288,134 310,146 310,164 C311,180 328,181 345,190 C371,198 388,215 378,232 C372,244 359,238 354,249 C350,258 355,270 352,282 C348,298 326,295 327,278 C327,264 329,253 316,251 C304,250 297,259 292,263 C284,270 285,284 284,305 C283,329 253,329 253,305 C253,290 256,268 242,263 C230,259 220,267 208,263 C198,260 194,264 193,274 L192,283 C190,301 166,299 167,281 C168,267 172,257 160,253 C142,250 132,237 139,224 C147,208 172,213 184,201 C193,190 191,181 204,178 C213,175 213,170 213,160Z"/>
+</g>
+<g id="sauce-highlights" fill="none" stroke="#FFA57A" stroke-linecap="round">
+<path d="M229,150 Q238,143 251,142" stroke-width="10"/>
+<path d="M157,230 Q167,222 184,220" stroke-width="10"/>
+<path d="M264,282 L264,303" stroke-width="9"/>
+<path d="M330,200 Q353,205 364,217" stroke-width="10"/>
+</g>
+<g id="toothpick">
+<ellipse cx="271" cy="159" rx="15" ry="7" fill="#8E2410"/>
+<path d="M271,158 L322,25" stroke="#C0904F" stroke-width="13" stroke-linecap="round" fill="none"/>
+<path d="M269,156 L319,26" stroke="#F3DCAC" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="dish-front">
+<path fill="url(#d)" d="M36,308 C36,345 134,376 256,376 C378,376 476,345 476,308 C476,380 440,444 385,480 Q352,499 256,499 Q160,499 127,480 C72,444 36,380 36,308Z"/>
+<path fill="url(#rim)" d="M36,308 C36,345 134,376 256,376 C378,376 476,345 476,308 C476,304 473,300 466,300 C460,300 457,304 456,309 C450,337 366,359 256,359 C146,359 62,337 56,309 C55,304 52,300 46,300 C39,300 36,304 36,308Z"/>
+</g>
+</svg>

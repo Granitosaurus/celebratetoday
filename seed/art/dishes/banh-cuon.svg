@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B5E0F0"/><stop offset="1" stop-color="#69A6C4"/></linearGradient>
+<linearGradient id="pi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#86C2DC"/><stop offset="1" stop-color="#B0DCEC"/></linearGradient>
+<linearGradient id="bw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#83B9D3"/><stop offset="1" stop-color="#2F607C"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D67F1E"/><stop offset="1" stop-color="#F5B444"/></linearGradient>
+<linearGradient id="rl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset=".55" stop-color="#F6F1E4"/><stop offset="1" stop-color="#BFAE8E"/></linearGradient>
+<radialGradient id="fl"><stop offset="0" stop-color="#A06C4C" stop-opacity=".9"/><stop offset=".55" stop-color="#B08568" stop-opacity=".75"/><stop offset="1" stop-color="#B08568" stop-opacity="0"/></radialGradient>
+<path id="roll" d="M-94-37C-50-41 40-35 92-37C118-38 132-20 132 0C132 23 116 38 90 37C40 35-40 41-92 37C-118 36-132 21-132 1C-132-21-118-35-94-37Z"/>
+<path id="sh" d="M-14-2C-12-9-3-7 2-10C9-12 16-5 13 0C11 6 5 3 0 6C-5 11-16 6-14-2Z"/>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="316" rx="232" ry="144" fill="#6B5A45" opacity=".22"/></g>
+<g id="plate"><ellipse cx="252" cy="304" rx="232" ry="145" fill="url(#pl)"/></g>
+<g id="plate-inner"><ellipse cx="250" cy="300" rx="204" ry="123" fill="url(#pi)"/></g>
+<g id="sauce-bowl">
+<path d="M324 122C324 175 358 205 402 205S480 175 480 122Z" fill="url(#bw)"/>
+<ellipse cx="402" cy="122" rx="78" ry="55" fill="#9CCBE0"/>
+</g>
+<g id="sauce"><ellipse cx="402" cy="125" rx="63" ry="41" fill="url(#sc)"/></g>
+<g id="chilli-slices" fill="#F7B64C" stroke="#C9261C" stroke-width="13">
+<ellipse cx="386" cy="117" rx="17" ry="11" transform="rotate(-20 386 117)"/>
+<ellipse cx="420" cy="138" rx="14" ry="9" transform="rotate(30 420 138)"/>
+</g>
+<g id="roll-back" transform="translate(227 252) rotate(-14)"><use href="#roll" y="7" fill="#345F78" opacity=".35"/><use href="#roll" fill="url(#rl)"/></g>
+<g id="roll-middle" transform="translate(240 305) rotate(-14)"><use href="#roll" y="-6" fill="#8D7A5C" opacity=".45"/><use href="#roll" fill="url(#rl)"/></g>
+<g id="roll-front" transform="translate(253 358) rotate(-14)"><use href="#roll" y="9" fill="#345F78" opacity=".4"/><use href="#roll" y="-6" fill="#8D7A5C" opacity=".45"/><use href="#roll" fill="url(#rl)"/></g>
+<g id="filling-patches" fill="url(#fl)">
+<g transform="translate(227 252) rotate(-14)"><ellipse cx="-80" cy="-4" rx="43" ry="23"/><ellipse cx="78" cy="-6" rx="42" ry="22"/></g>
+<g transform="translate(240 305) rotate(-14)"><ellipse cx="-76" cy="-3" rx="44" ry="23"/><ellipse cx="83" cy="-5" rx="40" ry="22"/></g>
+<g transform="translate(253 358) rotate(-14)"><ellipse cx="-81" cy="-1" rx="43" ry="25"/><ellipse cx="77" cy="-3" rx="44" ry="24"/></g>
+</g>
+<g id="roll-folds" fill="none" stroke="#CDBF A4" stroke-linecap="round" stroke-width="8">
+<g transform="translate(227 252) rotate(-14)" stroke="#D0C2A6"><path d="M-112 9C-60 18 30 7 110 12"/></g>
+<g transform="translate(240 305) rotate(-14)" stroke="#D0C2A6"><path d="M-112 11C-50 19 40 6 111 13"/></g>
+<g transform="translate(253 358) rotate(-14)" stroke="#D0C2A6"><path d="M-112 14C-50 24 40 9 110 16"/><path d="M-100-18C-80-14-60-16-40-19"/></g>
+</g>
+<g id="roll-highlights" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round">
+<g transform="translate(227 252) rotate(-14)"><path d="M-108-22Q-90-29-62-28M56-26H92"/></g>
+<g transform="translate(240 305) rotate(-14)"><path d="M-108-22Q-90-29-62-28M56-26H92"/></g>
+<g transform="translate(253 358) rotate(-14)"><path d="M-110-20Q-92-29-64-28M54-26H94"/></g>
+</g>
+<g id="fried-shallots">
+<g transform="translate(227 252) rotate(-14)">
+<use href="#sh" transform="translate(-27 -15) rotate(20) scale(1.15)" fill="#B8651B"/>
+<use href="#sh" transform="translate(2 -22) rotate(-35)" fill="#DC8C22"/>
+<use href="#sh" transform="translate(27 -10) rotate(70) scale(1.1)" fill="#A65412"/>
+<use href="#sh" transform="translate(-5 0) rotate(160) scale(1.1)" fill="#CF7B1D"/>
+<use href="#sh" transform="translate(-33 9) rotate(-70) scale(.9)" fill="#DC8C22"/>
+<use href="#sh" transform="translate(24 12) rotate(10)" fill="#B8651B"/>
+</g>
+<g transform="translate(240 305) rotate(-14)">
+<use href="#sh" transform="translate(-22 -13) rotate(-25) scale(1.15)" fill="#DC8C22"/>
+<use href="#sh" transform="translate(10 -16) rotate(120) scale(1.1)" fill="#B8651B"/>
+<use href="#sh" transform="translate(32 -4) rotate(-10)" fill="#CF7B1D"/>
+<use href="#sh" transform="translate(-31 8) rotate(65)" fill="#A65412"/>
+<use href="#sh" transform="translate(0 6) rotate(15) scale(1.2)" fill="#B8651B"/>
+<use href="#sh" transform="translate(27 16) rotate(200) scale(.9)" fill="#DC8C22"/>
+</g>
+<g transform="translate(253 358) rotate(-14)">
+<use href="#sh" transform="translate(-26 -14) rotate(45) scale(1.15)" fill="#A65412"/>
+<use href="#sh" transform="translate(5 -18) rotate(-15) scale(1.1)" fill="#DC8C22"/>
+<use href="#sh" transform="translate(30 -9) rotate(150) scale(1.1)" fill="#B8651B"/>
+<use href="#sh" transform="translate(-8 0) rotate(-100) scale(1.1)" fill="#CF7B1D"/>
+<use href="#sh" transform="translate(-30 11) rotate(5)" fill="#DC8C22"/>
+<use href="#sh" transform="translate(20 9) rotate(-50)" fill="#A65412"/>
+</g>
+</g>
+<g id="herbs" fill="#3F8E2E">
+<path id="lf" d="M0 0C6-18 27-22 38-13C30 2 13 8 0 0Z" transform="translate(228 235) rotate(-35)"/>
+<path d="M0 0C6-18 27-22 38-13C30 2 13 8 0 0Z" transform="translate(255 301) rotate(5)" fill="#4E9A3B"/>
+<path d="M0 0C6-18 27-22 38-13C30 2 13 8 0 0Z" transform="translate(250 307) rotate(130) scale(.85)"/>
+<path d="M0 0C6-18 27-22 38-13C30 2 13 8 0 0Z" transform="translate(238 360) rotate(165) scale(.95)" fill="#4E9A3B"/>
+</g>
+</svg>

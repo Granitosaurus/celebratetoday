@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBC265"/><stop offset="1" stop-color="#DF9238"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F7B455"/><stop offset="0.65" stop-color="#E89B3E"/><stop offset="1" stop-color="#C27528"/></linearGradient>
+<linearGradient id="sug" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.6" stop-color="#FFFDF7"/><stop offset="1" stop-color="#E6DDD0"/></linearGradient>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EAF2F6"/><stop offset="1" stop-color="#CBDBE4"/></linearGradient>
+<path id="body" d="M62 238C66 223 76 219 94 217Q158 204 222 213C248 216 259 225 257 241Q267 265 257 289Q272 322 256 353C251 371 238 378 218 380Q155 397 92 381C68 378 54 368 56 350Q42 317 60 284Q51 261 62 238Z"/>
+<path id="face" d="M94 217Q158 204 222 213C248 216 259 225 257 241Q267 265 255 289C251 306 239 312 218 313Q155 325 92 313C70 311 58 302 60 284Q51 261 62 238C66 223 76 219 94 217Z"/>
+<path id="seam" d="M70 342Q84 337 108 344Q132 353 160 349Q192 352 216 343Q238 334 248 339Q250 353 222 359Q192 370 160 366Q124 372 98 361Q72 357 70 342Z"/>
+<path id="sugar" d="M82 240C86 228 108 235 124 229C144 217 168 232 188 227C208 220 236 228 233 243C230 253 244 263 233 275C223 284 225 294 206 293C188 290 184 305 164 299C148 292 138 303 120 296C106 291 112 281 96 280C78 278 84 266 87 259C90 251 79 249 82 240Z" stroke-width="5" stroke-linejoin="round"/>
+</defs>
+<g id="plate-shadow" transform="translate(0 -34)"><ellipse cx="256" cy="380" rx="236" ry="79" fill="#A9BBC6"/></g>
+<g id="plate" transform="translate(0 -34)"><ellipse cx="256" cy="368" rx="236" ry="79" fill="#C3D4DE"/><ellipse cx="256" cy="364" rx="221" ry="68" fill="url(#pl)"/></g>
+<g id="plate-sugar" transform="translate(0 -34)"><path d="M70 374Q110 355 150 385Q230 405 330 392Q410 360 445 374Q420 414 330 420Q240 432 160 420Q90 408 70 374Z" fill="#B7C9D4" opacity="0.6"/></g>
+<g id="beignet-left" transform="translate(0 -34)">
+<use href="#body" fill="url(#side)"/><use href="#seam" fill="#FFDC9C"/><use href="#face" fill="url(#top)"/>
+</g>
+<g id="sugar-left" transform="translate(0 -34)">
+<use href="#sugar" y="6" fill="#E6DDD0" stroke="#E6DDD0"/><use href="#sugar" fill="url(#sug)" stroke="#FFFDF7"/>
+</g>
+<g id="beignet-right" transform="translate(0 -34)"><g transform="translate(514 0) scale(-1 1)">
+<use href="#body" fill="#DD8F37"/><use href="#seam" fill="#F6CF88"/><use href="#face" fill="url(#top)"/>
+</g></g>
+<g id="sugar-right" transform="translate(0 -34)"><g transform="translate(514 0) scale(-1 1)">
+<use href="#sugar" y="6" fill="#E6DDD0" stroke="#E6DDD0"/><use href="#sugar" fill="#FFFDF7" stroke="#FFFDF7"/>
+</g></g>
+<g id="stack-shadow" transform="translate(0 -34)"><path d="M149 270Q160 250 192 268L325 250Q362 240 366 266Q362 297 325 303Q260 320 192 312Q152 304 149 270Z" fill="#B66D24" opacity="0.7"/></g>
+<g id="beignet-top" transform="translate(0 -34)"><g transform="rotate(-8 256 175) translate(99 -90)">
+<use href="#body" fill="url(#side)"/><use href="#seam" fill="#FFDC9C"/><use href="#face" fill="url(#top)"/>
+</g></g>
+<g id="sugar-top" transform="translate(0 -34)"><g transform="rotate(-8 256 175) translate(99 -90)">
+<use href="#sugar" y="6" fill="#E6DDD0" stroke="#E6DDD0"/><use href="#sugar" fill="url(#sug)" stroke="#FFFDF7"/>
+</g></g>
+<g id="sugar-specks" transform="translate(0 -34)">
+<g fill="#98AFBE"><ellipse cx="55" cy="368" rx="15" ry="9"/><ellipse cx="100" cy="404" rx="22" ry="11"/><ellipse cx="172" cy="421" rx="14" ry="8"/><ellipse cx="262" cy="416" rx="28" ry="13"/><ellipse cx="352" cy="423" rx="15" ry="9"/><ellipse cx="418" cy="401" rx="23" ry="11"/><ellipse cx="461" cy="366" rx="14" ry="8"/></g>
+<path fill="#FFFDF7" d="M40 362Q48 346 57 353Q68 351 70 362Q56 374 40 362ZM78 399Q90 374 102 383Q117 384 122 399Q101 414 78 399ZM158 416Q165 401 174 408Q184 406 186 416Q173 427 158 416ZM235 410Q248 383 265 394Q282 393 289 410Q263 428 235 410ZM337 418Q345 402 354 409Q365 407 367 418Q353 430 337 418ZM395 396Q408 371 420 380Q436 381 441 396Q419 411 395 396ZM447 360Q454 345 463 352Q473 350 475 360Q462 371 447 360Z"/>
+</g>
+</svg>

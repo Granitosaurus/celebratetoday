@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD470"/><stop offset="1" stop-color="#F7AE43"/></linearGradient>
+<linearGradient id="rimg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0A23A"/><stop offset="1" stop-color="#D47F26"/></linearGradient>
+<linearGradient id="side" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="490" y2="0"><stop offset="0" stop-color="#CF7A27"/><stop offset="1" stop-color="#A85A1E"/></linearGradient>
+<clipPath id="body"><path d="M228 220L427 258A206 147 0 1 0 331 347.3Z"/></clipPath>
+<clipPath id="wedge"><path d="M290 254L489 292A206 147 0 0 1 393 381.3Z"/></clipPath>
+</defs>
+<g id="shadow"/>
+<g id="bread-side" fill="url(#side)">
+<path d="M331 347.3A206 147 0 0 1 22 220V278A206 147 0 0 0 331 405.3Z"/>
+<path d="M434 220A206 147 0 0 1 427 258V316A206 147 0 0 0 434 278Z"/>
+</g>
+<g id="bread-top"><path fill="url(#top)" d="M228 220L427 258A206 147 0 1 0 331 347.3Z"/></g>
+<g id="rim" clip-path="url(#body)" fill="none">
+<ellipse cx="228" cy="220" rx="188" ry="131" stroke="url(#rimg)" stroke-width="34"/>
+</g>
+<g id="score-lines" clip-path="url(#body)" stroke="#7A3E14" stroke-width="12" stroke-linecap="round" fill="none">
+<path d="M366 153L134 318M322 122L90 287M392 197L195 337M261 103L64 243M90 153L322 318M134 122L366 287M64 197L261 337M195 103L392 243"/>
+</g>
+<g id="glaze-highlight" fill="none" stroke="#FFF0B8" stroke-linecap="round">
+<path d="M49 193C66 140 122 101 197 89" stroke-width="18"/>
+</g>
+<g id="gap-cut-faces">
+<path fill="#B87428" d="M228 220L427 258V316L228 278Z"/>
+<path fill="#E6C27C" d="M228 233L427 271V303L228 265Z"/>
+</g>
+<g id="wedge-side">
+<path fill="url(#side)" d="M489 292A206 147 0 0 1 393 381.3V439.3A206 147 0 0 0 489 350Z"/>
+<path fill="#E9A84A" d="M290 254L393 381.3V439.3L290 312Z"/>
+</g>
+<g id="wedge-filling">
+<path fill="#FFF0C9" d="M290 266L393 393.3V427.3L290 300Z"/>
+<g fill="#E5BC70"><circle cx="303" cy="298" r="6"/><circle cx="315" cy="307" r="4"/><circle cx="379" cy="392" r="6"/><circle cx="381" cy="408" r="4"/></g>
+</g>
+<g id="coin">
+<path fill="#FFD21F" stroke="#7A4600" stroke-width="10" stroke-linejoin="round" d="M322 329.5A38 38 0 0 0 370 389Z"/>
+<path fill="none" stroke="#FFF6B0" stroke-width="9" stroke-linecap="round" d="M314 345Q307 367 327 382"/>
+<g fill="#FFF0C9"><circle cx="324" cy="332" r="6"/><circle cx="335" cy="346" r="6"/><circle cx="346" cy="359" r="7"/><circle cx="357" cy="373" r="6"/><circle cx="368" cy="387" r="6"/></g>
+</g>
+<g id="wedge-top">
+<path fill="url(#top)" d="M290 254L489 292A206 147 0 0 1 393 381.3Z"/>
+<g clip-path="url(#wedge)"><ellipse cx="290" cy="254" rx="188" ry="131" fill="none" stroke="url(#rimg)" stroke-width="34"/></g>
+</g>
+<g id="wedge-score-lines" clip-path="url(#wedge)">
+<path transform="translate(62 34)" stroke="#7A3E14" stroke-width="12" stroke-linecap="round" fill="none" d="M366 153L134 318M392 197L195 337M90 153L322 318M134 122L366 287M64 197L261 337M195 103L392 243"/>
+</g>
+</svg>

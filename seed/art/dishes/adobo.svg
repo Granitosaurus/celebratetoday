@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF4E6"/><stop offset="1" stop-color="#CDB99B"/></linearGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0" stop-color="#FBF3E4"/><stop offset="0.55" stop-color="#F0E2C8"/><stop offset="1" stop-color="#C2A882"/></linearGradient>
+<linearGradient id="sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66301A"/><stop offset="1" stop-color="#47200F"/></linearGradient>
+<radialGradient id="ch" cx="0.38" cy="0.3" r="0.75"><stop offset="0" stop-color="#F6A854"/><stop offset="0.6" stop-color="#D47530"/><stop offset="1" stop-color="#9C4A1C"/></radialGradient>
+<radialGradient id="ch2" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FFC272"/><stop offset="0.6" stop-color="#E88E3C"/><stop offset="1" stop-color="#AC5620"/></radialGradient>
+<radialGradient id="ga" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#FFF3CF"/><stop offset="1" stop-color="#E3C388"/></radialGradient>
+<linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94A84A"/><stop offset="1" stop-color="#5F7030"/></linearGradient>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-back-rim">
+<ellipse cx="256" cy="225" rx="225" ry="112" fill="url(#rim)"/>
+<path d="M31 225C31 163 132 113 256 113S481 163 481 225C470 171 374 130 256 130S42 171 31 225Z" fill="#C2AA86"/>
+</g>
+<g id="sauce">
+<ellipse cx="256" cy="227" rx="207" ry="97" fill="url(#sc)"/>
+<path d="M75 250C92 282 140 304 196 312" fill="none" stroke="#A4592A" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="chicken-back">
+<path d="M138 168C128 112 160 76 194 56C232 25 292 14 330 39C372 58 396 100 386 147C380 196 330 224 262 222C196 222 146 208 138 168Z" fill="url(#ch)"/>
+</g>
+<g id="chicken-side">
+<path d="M80 224C76 188 100 158 134 148C170 128 222 138 240 172C262 200 258 250 226 272C196 298 132 296 104 274C88 262 82 244 80 224Z" fill="#35150A" opacity=".55" transform="translate(5 9)"/>
+<path d="M80 224C76 188 100 158 134 148C170 128 222 138 240 172C262 200 258 250 226 272C196 298 132 296 104 274C88 262 82 244 80 224Z" fill="url(#ch)"/>
+</g>
+<g id="drumstick" transform="translate(230 270) scale(.88) translate(-230 -270)">
+<path d="M186 262C180 220 214 186 260 184C292 182 318 172 345 160C366 152 386 170 376 190C360 214 340 226 328 246C306 292 258 310 222 300C200 294 188 282 186 262Z" fill="#35150A" opacity=".65" transform="translate(3 12)"/>
+<path d="M186 262C180 220 214 186 260 184C292 182 318 172 345 160C366 152 386 170 376 190C360 214 340 226 328 246C306 292 258 310 222 300C200 294 188 282 186 262Z" fill="url(#ch2)"/>
+</g>
+<g id="drumstick-bone" transform="translate(230 270) scale(.88) translate(-230 -270) translate(360 175) scale(.85) translate(-360 -175)">
+<path d="M353 162L392 138C386 118 408 102 423 114C430 119 432 126 430 132C446 130 456 148 446 161C436 173 418 171 410 162L373 188C358 193 345 174 353 162Z" fill="url(#ga)" stroke="#5A2A10" stroke-width="9" stroke-linejoin="round"/>
+</g>
+<g id="glaze-highlights" fill="none" stroke="#FFC579" stroke-linecap="round">
+<path d="M184 90C200 66 228 50 258 46" stroke-width="16"/>
+<path d="M106 198C112 182 124 172 138 166" stroke-width="14"/>
+<path d="M212 236C220 218 238 207 258 205" stroke-width="17"/>
+<path d="M354 90C362 102 366 112 367 124" stroke-width="11"/>
+</g>
+<g id="garlic" fill="url(#ga)" stroke="#8F5A28" stroke-width="5" stroke-linejoin="round">
+<path d="M190 112C204 118 224 130 221 149C217 169 183 172 172 155C163 139 178 128 190 112Z"/>
+<path d="M95 278C108 265 118 251 140 257C161 265 159 295 139 303C120 310 108 292 95 278Z"/>
+<path d="M416 234C410 248 420 276 394 283C372 289 355 272 360 256C367 239 394 249 416 234Z"/>
+</g>
+<g id="bay-leaves">
+<g transform="translate(305 112) rotate(27) scale(.88 .92)">
+<path d="M-66 0C-38 -29 24 -28 66 0C24 28 -38 29 -66 0Z" fill="url(#bl)" stroke="#43501F" stroke-width="5"/>
+<path d="M-70 0Q0 -5 54 0" fill="none" stroke="#D5DE92" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g transform="translate(143 222) rotate(-30) scale(.88 .92)">
+<path d="M-65 0C-37 -29 24 -28 65 0C24 28 -37 29 -65 0Z" fill="url(#bl)" stroke="#43501F" stroke-width="5"/>
+<path d="M-69 0Q0 -5 53 0" fill="none" stroke="#D5DE92" stroke-width="9" stroke-linecap="round"/>
+</g>
+</g>
+<g id="peppercorns">
+<g fill="#24140C" stroke="#120904" stroke-width="2">
+<circle cx="264" cy="94" r="12"/><circle cx="252" cy="160" r="12"/><circle cx="286" cy="254" r="12"/><circle cx="183" cy="264" r="11"/><circle cx="345" cy="128" r="11"/><circle cx="317" cy="297" r="12"/>
+</g>
+<g fill="#A98B72"><circle cx="260" cy="90" r="4"/><circle cx="248" cy="156" r="4"/><circle cx="282" cy="250" r="4"/><circle cx="179" cy="260" r="4"/><circle cx="341" cy="124" r="4"/><circle cx="313" cy="293" r="4"/></g>
+</g>
+<g id="bowl-front">
+<path d="M31 225H49C49 279 142 324 256 324S463 279 463 225H481C481 372 388 486 256 486S31 372 31 225Z" fill="url(#wall)"/>
+<path d="M31 225C31 287 132 337 256 337S481 287 481 225" fill="none" stroke="#B59A73" stroke-width="7"/>
+</g>
+<g id="bowl-rim-highlight" fill="none" stroke="#FFFAEE" stroke-linecap="round">
+<path d="M58 269C96 308 170 330 256 330" stroke-width="8"/>
+<path d="M64 325C82 379 112 418 150 442" stroke-width="13" opacity=".8"/>
+</g>
+</svg>

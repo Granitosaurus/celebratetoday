@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="ball" gradientUnits="userSpaceOnUse" cx="285" cy="140" r="230"><stop offset="0" stop-color="#94593A"/><stop offset=".5" stop-color="#673620"/><stop offset="1" stop-color="#3F1F12"/></radialGradient>
+<linearGradient id="shell" gradientUnits="userSpaceOnUse" x1="70" y1="190" x2="300" y2="430"><stop offset="0" stop-color="#60331F"/><stop offset="1" stop-color="#341A0F"/></linearGradient>
+<radialGradient id="nougat" gradientUnits="userSpaceOnUse" cx="130" cy="240" r="230"><stop offset="0" stop-color="#D8995C"/><stop offset="1" stop-color="#BA7A45"/></radialGradient>
+<radialGradient id="core" gradientUnits="userSpaceOnUse" cx="155" cy="275" r="130"><stop offset="0" stop-color="#CBEA6E"/><stop offset="1" stop-color="#A3CB45"/></radialGradient>
+<radialGradient id="gloss"><stop offset="0" stop-color="#EEC6A2"/><stop offset=".45" stop-color="#CC946E" stop-opacity=".85"/><stop offset="1" stop-color="#8A5438" stop-opacity="0"/></radialGradient>
+<clipPath id="inball"><circle cx="331" cy="204" r="162"/></clipPath>
+</defs>
+<g id="ground-shadow"/>
+<g id="whole-ball"><circle cx="331" cy="204" r="162" fill="url(#ball)"/></g>
+<g id="whole-ball-shade"><circle cx="191" cy="302" r="178" fill="#2F160D" opacity=".6" clip-path="url(#inball)"/></g>
+<g id="whole-ball-highlight"><ellipse cx="285" cy="111" rx="76" ry="49" transform="rotate(-35 285 111)" fill="url(#gloss)"/></g>
+<g id="half-shell"><circle cx="182" cy="308" r="162" fill="url(#shell)"/>
+<path d="M165 153C248 144 326 207 337 291" fill="none" stroke="#B5774F" stroke-width="11" stroke-linecap="round"/></g>
+<g id="nougat-ring"><circle cx="182" cy="308" r="146" fill="url(#nougat)"/></g>
+<g id="marzipan-core"><circle cx="182" cy="308" r="83" fill="url(#core)"/></g>
+<g id="marzipan-flecks" fill="#718C35">
+<ellipse cx="205" cy="265" rx="11" ry="7" transform="rotate(25 205 265)"/>
+<ellipse cx="139" cy="298" rx="7" ry="10" transform="rotate(30 139 298)"/>
+<ellipse cx="217" cy="327" rx="9" ry="7"/>
+<ellipse cx="164" cy="357" rx="11" ry="6" transform="rotate(-20 164 357)"/>
+</g>
+<g id="cut-face-highlight"><path d="M67 281C76 241 103 211 140 196" fill="none" stroke="#F5D2A4" stroke-width="18" stroke-linecap="round" opacity=".75"/></g>
+</svg>

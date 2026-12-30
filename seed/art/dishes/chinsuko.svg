@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="bar" d="M-204,-62q34,-28 68,0q34,-28 68,0q34,-28 68,0q34,-28 68,0q34,-28 68,0q34,-28 68,0Q217,-60 217,-44L217,44Q217,60 204,62q-34,28 -68,0q-34,28 -68,0q-34,28 -68,0q-34,28 -68,0q-34,28 -68,0q-34,28 -68,0Q-217,60 -217,44L-217,-44Q-217,-60 -204,-62Z"/>
+<clipPath id="clip"><use href="#bar"/></clipPath>
+<clipPath id="backclip"><use href="#bar" transform="translate(256 262) rotate(22)"/></clipPath>
+<linearGradient id="ft" gradientUnits="userSpaceOnUse" x1="0" y1="-76" x2="0" y2="76"><stop offset="0" stop-color="#FCE5B4"/><stop offset="1" stop-color="#F3CF8E"/></linearGradient>
+<linearGradient id="bt" gradientUnits="userSpaceOnUse" x1="-150" y1="-80" x2="150" y2="80"><stop offset="0" stop-color="#FCDC9E"/><stop offset="1" stop-color="#F6CD84"/></linearGradient>
+<linearGradient id="sd" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512"><stop offset="0" stop-color="#C98A3F"/><stop offset="1" stop-color="#B87830"/></linearGradient>
+</defs>
+<g id="shadow"></g>
+<g id="back-biscuit-side" fill="url(#sd)">
+<use href="#bar" transform="translate(256 300) rotate(22)"/>
+<use href="#bar" transform="translate(256 287) rotate(22)"/>
+<use href="#bar" transform="translate(256 275) rotate(22)"/>
+</g>
+<g id="back-biscuit-top">
+<g transform="translate(256 262) rotate(22)">
+<use href="#bar" fill="url(#bt)"/>
+<g clip-path="url(#clip)"><use href="#bar" fill="none" stroke="#E0A455" stroke-width="26"/></g>
+</g>
+</g>
+<g id="back-biscuit-grooves">
+<g transform="translate(256 262) rotate(22)" fill="none" stroke-linecap="round">
+<path d="M-176,-25H176M-176,25H176" stroke="#BF8443" stroke-width="16"/>
+<path d="M-174,-13H174M-174,37H174" stroke="#FBE3B4" stroke-width="6"/>
+</g>
+<g clip-path="url(#backclip)" fill="#8F5520">
+<g opacity=".25"><use href="#bar" transform="translate(286 292) rotate(-44)"/></g>
+<g opacity=".25"><use href="#bar" transform="translate(276 284) rotate(-44)"/></g>
+</g>
+</g>
+<g id="front-biscuit-side" fill="url(#sd)">
+<use href="#bar" transform="translate(266 280) rotate(-44)"/>
+<use href="#bar" transform="translate(266 265) rotate(-44)"/>
+<use href="#bar" transform="translate(266 250) rotate(-44)"/>
+</g>
+<g id="front-biscuit-top">
+<use href="#bar" transform="translate(266 234) rotate(-44)" fill="url(#ft)"/>
+</g>
+<g id="front-biscuit-rim">
+<g transform="translate(266 234) rotate(-44)"><g clip-path="url(#clip)"><use href="#bar" fill="none" stroke="#D29246" stroke-width="28"/></g></g>
+</g>
+<g id="front-biscuit-grooves">
+<g transform="translate(266 234) rotate(-44)" fill="none" stroke-linecap="round">
+<path d="M-176,-25H176M-176,25H176" stroke="#C98D48" stroke-width="16"/>
+<path d="M-174,-13H174M-174,37H174" stroke="#FFF0CC" stroke-width="7"/>
+</g>
+</g>
+<g id="front-biscuit-highlight">
+<g transform="translate(266 234) rotate(-44)" fill="none" stroke="#FFF3D4" stroke-linecap="round">
+<path d="M-168,-49H90" stroke-width="10" opacity=".8"/>
+<path d="M-150,0H130" stroke-width="12" opacity=".55"/>
+</g>
+</g>
+<g id="crumbs">
+<g fill="#E0AC66">
+<circle cx="165" cy="429" r="7"/><circle cx="240" cy="382" r="5"/><circle cx="286" cy="340" r="7"/><circle cx="365" cy="263" r="6"/><circle cx="421" cy="199" r="5"/>
+</g>
+<g fill="#A8692A">
+<circle cx="196" cy="420" r="5"/><circle cx="321" cy="311" r="5"/><circle cx="397" cy="236" r="5"/>
+</g>
+</g>
+</svg>

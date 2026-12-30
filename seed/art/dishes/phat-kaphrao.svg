@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6daf2"/><stop offset="1" stop-color="#62a9d2"/></linearGradient>
+  <linearGradient id="pi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#82c2e4"/><stop offset="1" stop-color="#b9e2f4"/></linearGradient>
+  <radialGradient id="ri" cx=".35" cy=".25" r=".85"><stop offset="0" stop-color="#fffdf6"/><stop offset=".65" stop-color="#f3ebda"/><stop offset="1" stop-color="#d9c9a4"/></radialGradient>
+  <radialGradient id="mb" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b4642f"/><stop offset="1" stop-color="#8a4822"/></radialGradient>
+  <linearGradient id="c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0ab6a"/><stop offset="1" stop-color="#bd6e36"/></linearGradient>
+  <linearGradient id="c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a85a2b"/><stop offset="1" stop-color="#7a4224"/></linearGradient>
+  <linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c2f07a"/><stop offset="1" stop-color="#6cc44a"/></linearGradient>
+  <radialGradient id="ew" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e6ea"/></radialGradient>
+  <radialGradient id="yk" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd84a"/><stop offset=".6" stop-color="#ffb01f"/><stop offset="1" stop-color="#ee7d08"/></radialGradient>
+  <path id="a" d="M-17-3C-16-12-7-11-2-14C6-17 9-8 15-7C21-3 15 4 14 9C8 15 2 9-5 13C-13 14-12 6-17-3Z"/>
+  <path id="b" d="M-13-8C-6-15 1-7 9-11C17-9 12-1 16 4C13 13 4 8-2 13C-11 14-10 5-15 2Z"/>
+  <!-- basil leaf, 88 x 44, toothed -->
+  <g id="leaf">
+    <path fill="url(#lf)" stroke="#2f7a35" stroke-width="4" stroke-linejoin="round" d="M-44 0L-31-10L-30-14L-17-18L-15-21L0-21L4-23L17-18L21-18L31-10L35-10L47 0L35 10L31 10L21 18L17 18L4 23L0 21L-15 21L-17 18L-30 14L-31 10Z"/>
+    <path fill="none" stroke="#c4ec8e" stroke-width="5" stroke-linecap="round" d="M-36 0Q0-4 32 0"/>
+  </g>
+  <g id="chili">
+    <path fill="#f42a1c" d="M-21 3C-19-11-3-16 12-12C22-9 24 3 16 9C5 17-19 15-21 3Z"/>
+    <ellipse cx="9" cy="-1" rx="7" ry="6" fill="#ffc08a"/>
+    <path fill="none" stroke="#ff8a70" stroke-width="5" stroke-linecap="round" d="M-13-2Q-8-7 0-7"/>
+  </g>
+</defs>
+
+<g id="plate-shadow">
+  <ellipse cx="256" cy="275" rx="236" ry="155" fill="#2d5f80"/>
+</g>
+<g id="plate">
+  <ellipse cx="256" cy="262" rx="236" ry="156" fill="url(#pl)"/>
+</g>
+<g id="plate-inner">
+  <ellipse cx="256" cy="262" rx="210" ry="136" fill="url(#pi)"/>
+</g>
+<g id="rice">
+  <path fill="url(#ri)" d="M64 260C60 225 80 208 88 188C98 160 122 156 138 142C160 120 200 118 222 134C246 136 268 152 276 176C296 196 306 228 300 270C308 310 290 346 256 362C236 380 202 384 178 376C146 384 112 368 100 348C74 332 60 298 64 260Z"/>
+  <g fill="#cdbb93">
+    <ellipse cx="142" cy="153" rx="9" ry="4" transform="rotate(-28 142 153)"/>
+    <ellipse cx="206" cy="140" rx="9" ry="4" transform="rotate(18 206 140)"/>
+    <ellipse cx="246" cy="163" rx="9" ry="4" transform="rotate(35 246 163)"/>
+    <ellipse cx="88" cy="222" rx="9" ry="4" transform="rotate(-60 88 222)"/>
+    <ellipse cx="102" cy="335" rx="9" ry="4" transform="rotate(30 102 335)"/>
+    <ellipse cx="144" cy="354" rx="9" ry="4" transform="rotate(-15 144 354)"/>
+    <ellipse cx="190" cy="363" rx="9" ry="4" transform="rotate(20 190 363)"/>
+    <ellipse cx="234" cy="350" rx="9" ry="4" transform="rotate(-30 234 350)"/>
+    <ellipse cx="174" cy="145" rx="9" ry="4" transform="rotate(-8 174 145)"/>
+  </g>
+</g>
+<g id="stir-fry-base">
+  <path fill="url(#mb)" d="M284 172C298 154 326 162 340 150C364 144 376 164 398 170C422 174 420 200 438 214C456 232 440 254 448 276C454 302 428 310 422 332C412 354 386 350 368 366C344 382 324 362 302 366C278 364 278 342 264 326C250 308 270 290 268 266C264 242 284 228 278 208C274 192 276 180 284 172Z"/>
+</g>
+<g id="meat-crumbles">
+  <g fill="url(#c1)">
+    <use href="#a" x="300" y="176"/><use href="#b" x="352" y="164"/><use href="#a" x="392" y="188"/><use href="#b" x="323" y="204"/>
+    <use href="#a" x="420" y="229"/><use href="#b" x="291" y="244"/><use href="#a" x="359" y="237"/><use href="#b" x="431" y="276"/>
+    <use href="#a" x="318" y="280"/><use href="#b" x="382" y="291"/><use href="#a" x="283" y="315"/><use href="#b" x="344" y="328"/>
+    <use href="#a" x="407" y="320"/><use href="#b" x="303" y="351"/><use href="#a" x="367" y="355"/>
+  </g>
+  <g fill="url(#c2)">
+    <use href="#b" x="327" y="171"/><use href="#a" x="370" y="207"/><use href="#b" x="297" y="212"/><use href="#a" x="329" y="244"/>
+    <use href="#b" x="398" y="253"/><use href="#a" x="291" y="281"/><use href="#b" x="352" y="277"/><use href="#a" x="414" y="300"/>
+    <use href="#b" x="317" y="317"/><use href="#a" x="377" y="326"/><use href="#b" x="338" y="355"/>
+  </g>
+</g>
+<g id="chilli-pieces">
+  <use href="#chili" transform="translate(372 180) rotate(20) scale(1.1)"/>
+  <use href="#chili" transform="translate(313 243) rotate(-35) scale(1.1)"/>
+  <use href="#chili" transform="translate(413 268) rotate(65) scale(1.1)"/>
+  <use href="#chili" transform="translate(350 341) rotate(-10) scale(1.1)"/>
+</g>
+<g id="basil-leaves">
+  <use href="#leaf" transform="translate(317 184) rotate(-42) scale(.92)"/>
+  <use href="#leaf" transform="translate(402 215) rotate(36) scale(.92)"/>
+  <use href="#leaf" transform="translate(360 274) rotate(-12) scale(.92)"/>
+  <use href="#leaf" transform="translate(403 326) rotate(-42) scale(.92)"/>
+  <use href="#leaf" transform="translate(300 312) rotate(48) scale(.92)"/>
+</g>
+<g id="egg-white">
+  <path fill="url(#ew)" d="M76 249C72 222 94 214 101 198C112 174 140 180 158 168C182 158 204 176 226 177C252 180 254 204 272 218C292 236 278 254 281 272C280 298 252 296 236 312C218 330 192 316 170 323C144 332 130 310 108 305C82 298 92 272 76 249Z"/>
+</g>
+<g id="egg-crispy-edge">
+  <path fill="none" stroke="#c9822f" stroke-width="14" stroke-linejoin="round" d="M76 249C66 236 80 230 82 221C84 209 98 212 101 198C102 184 118 184 126 181C136 184 146 170 158 168C170 156 184 170 195 168C206 176 214 172 226 177C240 174 246 186 248 195C262 196 260 212 272 218C286 222 280 236 286 243C290 256 276 260 281 272C290 286 270 288 268 293C262 304 246 295 236 312C232 326 214 316 206 320C196 332 182 316 170 323C158 336 144 320 136 320C122 322 122 306 108 305C92 308 92 294 93 286C80 280 90 270 84 265C82 258 72 258 76 249Z"/>
+  <g fill="#a95f1c">
+    <circle cx="103" cy="201" r="7"/><circle cx="160" cy="170" r="6"/><circle cx="247" cy="196" r="7"/><circle cx="281" cy="268" r="7"/>
+    <circle cx="232" cy="311" r="8"/><circle cx="170" cy="322" r="6"/><circle cx="106" cy="302" r="8"/><circle cx="78" cy="247" r="6"/>
+  </g>
+  <g fill="#e6ac55"><circle cx="126" cy="313" r="7"/><circle cx="262" cy="291" r="6"/><circle cx="89" cy="227" r="5"/></g>
+</g>
+<g id="egg-yolk">
+  <ellipse cx="179" cy="245" rx="45" ry="39" fill="#d9ccb8" opacity=".55"/>
+  <ellipse cx="175" cy="238" rx="43" ry="38" fill="url(#yk)"/>
+</g>
+<g id="highlights">
+  <ellipse cx="160" cy="223" rx="13" ry="8" transform="rotate(-32 160 223)" fill="#fff6cc"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#fff" stroke-width="8" opacity=".55" d="M55 224C75 172 128 137 190 122"/>
+    <path stroke="#f0b585" stroke-width="6" d="M333 210l9-4M404 283l9 3M325 298l9-3M373 182l8 3M303 232l7-4"/>
+  </g>
+</g>
+</svg>

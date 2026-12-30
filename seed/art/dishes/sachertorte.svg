@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EEF2F6"/><stop offset="1" stop-color="#C3CDD9"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A2416"/><stop offset="1" stop-color="#2E150D"/></linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E3A24"/><stop offset=".7" stop-color="#442214"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D08C5C"/><stop offset="1" stop-color="#BC7748"/></linearGradient>
+<radialGradient id="cr" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFBF2"/><stop offset=".6" stop-color="#FFF1D8"/><stop offset="1" stop-color="#D9C6AC"/></radialGradient>
+</defs>
+<g id="plate">
+<ellipse cx="256" cy="356" rx="236" ry="140" fill="#A9B5C4"/>
+<ellipse cx="256" cy="346" rx="236" ry="138" fill="url(#pl)"/>
+</g>
+<g id="plate-rim">
+<ellipse cx="256" cy="346" rx="200" ry="110" fill="none" stroke="#B4C0CF" stroke-width="10"/>
+</g>
+<!-- tip (40,300); wide end front (350,370), back (440,240); height 156 -->
+<g id="glaze-rim" transform="translate(26 -6)">
+<path d="M350 214 Q430 190 458 108 L458 264 Q430 346 350 370 Z" fill="url(#rim)"/>
+</g>
+<g id="sponge-bottom" transform="translate(26 -6)">
+<path d="M40 280 L350 370 L350 302 L40 212 Z" fill="url(#sp)"/>
+</g>
+<g id="jam-line" transform="translate(26 -6)">
+<path d="M40 212 L350 302 L350 282 L40 192 Z" fill="#FFB41F"/>
+</g>
+<g id="sponge-top" transform="translate(26 -6)">
+<path d="M40 192 L350 282 L350 214 L40 124 Z" fill="url(#sp)"/>
+</g>
+<g id="glaze-top" transform="translate(26 -6)">
+<path d="M40 124 Q34 118 46 114 L340 40 Q430 46 458 108 Q434 190 350 214 L350 232 L40 142 Z" fill="url(#top)"/>
+<path d="M336 210 L350 214 Q365 210 372 207 L372 363 Q362 368 350 370 L336 366 Z" fill="#3B1D12"/>
+</g>
+<g id="glaze-highlight" transform="translate(26 -6)">
+<path d="M82 116 L330 54 Q370 56 398 72 Q360 66 332 72 L130 122 Q90 130 82 116 Z" fill="#B87A58"/>
+<path d="M442 144 Q426 194 390 214 L390 320 Q398 316 402 312 L402 222 Q432 194 442 144 Z" fill="#9A5C40"/>
+</g>
+<g id="chocolate-seal" transform="translate(26 -6)">
+<ellipse cx="340" cy="131" rx="45" ry="28" fill="#2A1209"/>
+<ellipse cx="339" cy="125" rx="44" ry="26" fill="#B06C45"/>
+<ellipse cx="339" cy="125" rx="30" ry="17" fill="#9A5735"/>
+</g>
+<g id="whipped-cream" transform="translate(93 203) scale(.74 .57)">
+<path d="M306 418 C300 388 326 376 348 374 C340 348 366 332 394 328 C410 324 418 312 414 298 C442 310 450 334 440 350 C468 358 476 378 468 392 C494 404 486 438 450 450 C408 466 318 456 306 418 Z" fill="url(#cr)" stroke="#96795A" stroke-width="11" stroke-linejoin="round"/>
+</g>
+<g id="cream-shading" transform="translate(93 203) scale(.74 .57)">
+<path d="M348 376 Q390 392 440 352 Q424 398 348 376 Z" fill="#CDB08A"/>
+<path d="M322 420 Q390 448 470 394 Q462 448 390 450 Q340 448 322 420 Z" fill="#D9BF9B"/>
+</g>
+</svg>

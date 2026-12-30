@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#FFF8E9"/><stop offset=".55" stop-color="#F1E6D0"/><stop offset="1" stop-color="#CFB890"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF9EC"/><stop offset="1" stop-color="#DECBA6"/></linearGradient>
+<radialGradient id="broth" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#90501F"/><stop offset="1" stop-color="#6B3516"/></radialGradient>
+<radialGradient id="rice" cx=".38" cy=".3" r=".75"><stop offset="0" stop-color="#FFFEF8"/><stop offset=".65" stop-color="#FBF3DF"/><stop offset="1" stop-color="#D8C8A4"/></radialGradient>
+<radialGradient id="sau" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF9A7C"/><stop offset="1" stop-color="#D9503A"/></radialGradient>
+<linearGradient id="shr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD0AC"/><stop offset=".6" stop-color="#FF9C6C"/><stop offset="1" stop-color="#F57C4E"/></linearGradient>
+<g id="sl"><ellipse cy="7" rx="43" ry="32" fill="#4E120C"/><ellipse rx="43" ry="32" fill="#8E281B"/><ellipse rx="33" ry="23" fill="url(#sau)"/><g fill="#FFE0CC"><ellipse cx="-13" cy="-6" rx="8" ry="6"/><ellipse cx="12" cy="-3" rx="7" ry="5"/><ellipse cx="-1" cy="10" rx="7" ry="5"/></g></g>
+<g id="ok"><path d="M0 -30L29 -9L18 25L-18 25L-29 -9Z" fill="#E4F2A8" stroke="#86BC42" stroke-width="15" stroke-linejoin="round"/><g fill="#FFFDE8" stroke="#6FA03A" stroke-width="3"><circle cy="-13" r="6.5"/><circle cx="12" cy="-3" r="6.5"/><circle cx="8" cy="12" r="6.5"/><circle cx="-8" cy="12" r="6.5"/><circle cx="-12" cy="-3" r="6.5"/></g></g>
+<g id="pr"><g stroke="#FFE3C4" stroke-width="9" stroke-linejoin="round" fill="#FFE3C4"><path d="M12 29Q32 24 55 7Q60 25 45 37Q64 46 54 66Q32 50 12 49Z"/><path d="M28 -52C-20 -72 -64 -36 -62 8C-60 48 -20 64 19 50Q30 39 20 27C0 32 -19 22 -20 3C-21 -17 -3 -27 22 -17C46 -15 52 -44 28 -52Z"/></g><path d="M12 29Q32 24 55 7Q60 25 45 37Q64 46 54 66Q32 50 12 49Z" fill="#F4683C"/><path d="M28 -52C-20 -72 -64 -36 -62 8C-60 48 -20 64 19 50Q30 39 20 27C0 32 -19 22 -20 3C-21 -17 -3 -27 22 -17C46 -15 52 -44 28 -52Z" fill="url(#shr)"/><g fill="none" stroke="#FFF0DE" stroke-width="8" stroke-linecap="round"><path d="M-8 -53L-3 -29M-45 -30L-21 -12M-53 13L-24 9M-32 46L-12 26"/></g><circle cx="29" cy="-37" r="5.5" fill="#5A1C10"/></g>
+</defs>
+<g id="shadow"><ellipse cx="256" cy="460" rx="100" ry="16" fill="#8A7356" opacity=".2"/></g>
+<g id="bowl-body"><path d="M20 236C24 340 90 420 168 440Q256 456 344 440C422 420 488 340 492 236Z" fill="url(#wall)"/></g>
+<g id="bowl-foot"><path d="M164 439Q256 456 348 439L342 462Q256 482 170 462Z" fill="#C9AE80"/></g>
+<g id="bowl-rim"><ellipse cx="256" cy="236" rx="236" ry="118" fill="url(#rim)"/><ellipse cx="256" cy="237" rx="215" ry="102" fill="#BFA274"/></g>
+<g id="broth"><ellipse cx="256" cy="241" rx="212" ry="97" fill="url(#broth)"/></g>
+<g id="broth-highlight" fill="none" stroke="#C4823F" stroke-width="12" stroke-linecap="round"><path d="M70 264Q88 290 121 307"/><path d="M194 331Q205 333 216 334"/><path d="M296 332Q306 331 316 330"/><path d="M190 156Q205 152 215 151"/></g>
+<g id="rice-mound">
+<ellipse cx="256" cy="260" rx="96" ry="27" fill="#3F1D0A" opacity=".45"/>
+<path d="M172 250C170 228 182 214 188 204C188 170 207 154 218 148C224 112 244 100 258 100C280 100 292 122 298 143C318 152 326 176 325 198C340 214 345 232 340 250C326 282 190 284 172 250Z" fill="url(#rice)"/>
+<g stroke="#D5C39C" stroke-width="7" stroke-linecap="round"><path d="M228 140l12-7M286 171l10 8M207 205l13-5M298 224l12-6M250 252l13 2M205 242l9 7M262 195l10-7"/></g>
+</g>
+<g id="sausage-slices"><use href="#sl" x="149" y="170"/><use href="#sl" x="174" y="301"/><use href="#sl" x="340" y="301"/></g>
+<g id="okra-slices">
+<use href="#ok" transform="translate(360 165) scale(1 .84) rotate(-8)"/>
+<use href="#ok" transform="translate(257 313) scale(1 .84)"/>
+<use href="#ok" transform="translate(421 280) scale(1 .84) rotate(14)"/>
+</g>
+<g id="shrimp-left"><use href="#pr" transform="translate(109 224)"/></g>
+<g id="shrimp-right"><use href="#pr" transform="translate(399 213) scale(-1 1)"/></g>
+<g id="green-onion" stroke="#5C9130" stroke-width="10" stroke-linecap="round"><path d="M247 124l9 5M276 148l-3 9M225 178l10-3M294 198l7 7M243 224l8-6"/></g>
+</svg>

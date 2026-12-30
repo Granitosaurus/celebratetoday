@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0.2" y1="0" x2="0.5" y2="1"><stop offset="0" stop-color="#FFCF7E"/><stop offset=".55" stop-color="#EFAA52"/><stop offset="1" stop-color="#D5883A"/></linearGradient>
+<linearGradient id="bot" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#F0AC55"/><stop offset="1" stop-color="#C47A32"/></linearGradient>
+<radialGradient id="bat" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFD862"/><stop offset=".65" stop-color="#F5B535"/><stop offset="1" stop-color="#DD9322"/></radialGradient>
+<path id="ring" d="M0-58C9-60 15-53 24-53C35-51 38-43 45-36C54-30 53-20 57-11C62-2 56 6 57 16C54 26 47 29 42 39C34 48 25 46 17 54C7 60 -1 55-11 57C-22 57-26 49-36 45C-46 41-46 31-52 23C-60 15-55 7-58-3C-59-14-51-19-49-29C-43-39-35-39-28-48C-19-56-10-54 0-58Z"/>
+</defs>
+<g id="bread-bottom">
+<path d="M24 318C30 300 60 298 100 298H412C452 298 486 302 489 320C490 350 462 375 420 377C320 383 190 383 94 377C50 374 22 350 24 318Z" fill="url(#bot)"/>
+</g>
+<g id="crumb-bottom">
+<path d="M31 316C34 298 62 292 100 292H414C452 292 478 300 481 316C470 334 440 334 405 332C310 338 200 338 108 332C70 334 40 332 31 316Z" fill="#F8E6BF"/>
+</g>
+<g id="rings-back">
+<path d="M40 220H472L466 312H46Z" fill="#8A4C1C"/>
+<g fill="url(#bat)" stroke="#B86C16" stroke-width="7">
+<use href="#ring" transform="translate(94 260) rotate(-12)"/>
+<use href="#ring" transform="translate(226 255) rotate(40)"/>
+<use href="#ring" transform="translate(358 258) rotate(100)"/>
+</g>
+<g fill="#7A4318" stroke="#FFF0D4" stroke-width="7">
+<ellipse cx="92" cy="258" rx="23" ry="22"/>
+<ellipse cx="226" cy="253" rx="23" ry="21"/>
+<ellipse cx="357" cy="255" rx="23" ry="21"/>
+</g>
+</g>
+<g id="crumb-top">
+<path d="M30 208H482C482 226 466 236 444 234C420 244 390 232 360 237C330 243 300 231 260 237C220 244 190 231 150 237C120 243 95 232 68 236C46 236 30 226 30 208Z" fill="#F8E6BF"/>
+</g>
+<g id="bread-top">
+<path d="M22 204C22 172 62 149 124 140C200 130 312 130 388 140C450 149 490 174 490 204C490 218 478 223 456 222H56C34 223 22 218 22 204Z" fill="url(#top)"/>
+</g>
+<g id="crust-slashes" stroke-linecap="round" fill="none">
+<g stroke="#A8642A" stroke-width="30"><path d="M128 197Q142 169 183 154M229 193Q243 165 284 150M330 195Q344 167 385 154"/></g>
+<g stroke="#FBDD9E" stroke-width="18"><path d="M131 193Q146 170 180 156M232 189Q247 166 281 152M333 191Q348 168 382 156"/></g>
+</g>
+<g id="rings-front">
+<g fill="#7A3F14" opacity=".6">
+<use href="#ring" transform="translate(163 306) rotate(20) scale(1.04)"/>
+<use href="#ring" transform="translate(296 310) rotate(-50) scale(1.04)"/>
+<use href="#ring" transform="translate(423 301) rotate(75) scale(1.01)"/>
+</g>
+<g fill="url(#bat)" stroke="#B86C16" stroke-width="7">
+<use href="#ring" transform="translate(158 298) rotate(20)"/>
+<use href="#ring" transform="translate(291 301) rotate(-50)"/>
+<use href="#ring" transform="translate(419 293) rotate(75) scale(.97)"/>
+</g>
+</g>
+<g id="ring-holes" fill="#7A4318" stroke="#FFF0D4" stroke-width="8">
+<ellipse cx="158" cy="299" rx="24" ry="22"/>
+<ellipse cx="291" cy="302" rx="24" ry="22"/>
+<ellipse cx="419" cy="294" rx="23" ry="21"/>
+</g>
+<g id="batter-highlights" fill="none" stroke="#FFE68F" stroke-width="10" stroke-linecap="round">
+<path d="M119 289Q123 267 144 259M252 292Q256 270 277 262M381 285Q385 264 405 255"/>
+</g>
+</svg>

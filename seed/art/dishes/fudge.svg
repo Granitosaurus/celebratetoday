@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D99560"/><stop offset="1" stop-color="#BE7944"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#B86C3A"/><stop offset="1" stop-color="#9C572C"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#683419"/><stop offset="1" stop-color="#542914"/></linearGradient>
+<g id="cube">
+<path fill="url(#s)" d="M0 109V16Q0 0 11-8.500L51-39Q66-50 85-50H239Q258-50 258-31V64Q258 78 247 86L207 117Q192 128 173 128H19Q0 128 0 109Z"/>
+<path fill="url(#t)" d="M0 16Q0 0 11-8.500L51-39Q66-50 85-50H239Q262-50 247-38L207-8Q196 0 178 0H19Q0 0 0 16Z"/>
+<path fill="url(#f)" d="M0 17Q0 0 19 0H175Q192 0 192 17V109Q192 128 173 128H19Q0 128 0 109Z"/>
+</g>
+<path id="nut" d="M-21 1C-23-9-13-17-4-12C1-19 16-17 17-8C25-4 23 9 14 11C11 18-1 18-5 12C-14 17-23 11-21 1Z"/>
+<g id="walnut">
+<use href="#nut" fill="#5E2D12" opacity=".75" transform="translate(2 3) scale(1.1)"/>
+<use href="#nut" fill="#A9743F"/>
+<use href="#nut" fill="#F4D3A0" transform="translate(-1.500 -3) scale(.86)"/>
+<path d="M-4-10Q4-4-2 1T1 10" fill="none" stroke="#A9743F" stroke-width="5" stroke-linecap="round"/>
+</g>
+</defs>
+<g id="ground-shadow"></g>
+<g id="block-left"><use href="#cube" x="25" y="286"/></g>
+<g id="block-right"><use href="#cube" x="229" y="286"/></g>
+<g id="walnuts-lower">
+<use href="#walnut" transform="translate(84 362) rotate(-15)"/>
+<use href="#walnut" transform="translate(360 342) rotate(30)"/>
+</g>
+<g id="contact-shadow"><path fill="#4A2010" opacity=".6" d="M138 272Q140 286 156 286H334Q346 286 356 279L410 239Q408 234 396 236L332 262Z"/></g>
+<g id="block-top"><use href="#cube" x="140" y="148"/></g>
+<g id="edge-highlights" fill="none" stroke-linecap="round" stroke-width="14">
+<path stroke="#F6CB98" d="M43 289H203"/>
+<path stroke="#F6CB98" d="M247 289H407"/>
+<path stroke="#FAD6A6" d="M158 151H318"/>
+</g>
+<g id="walnuts-top">
+<use href="#walnut" transform="translate(208 124) rotate(12)"/>
+<use href="#walnut" transform="translate(324 117) rotate(-35) scale(.96)"/>
+<use href="#walnut" transform="translate(272 224) rotate(55)"/>
+</g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <path id="o" stroke-linejoin="round" d="M158,-20Q164,-8 182,-3Q167,4 163,18Q162,29 170,39Q150,40 135,50Q122,57 118,71Q100,65 77,70Q60,74 46,90Q30,80 4,82Q-20,80 -39,89Q-50,75 -71,73Q-90,68 -114,73Q-116,59 -132,50Q-145,40 -167,39Q-160,28 -163,17Q-166,7 -182,0Q-166,-7 -162,-19Q-160,-29 -168,-41Q-148,-41 -133,-51Q-122,-58 -119,-72Q-100,-66 -75,-72Q-58,-75 -42,-89Q-27,-80 -2,-82Q22,-81 43,-92Q53,-77 73,-73Q92,-68 115,-72Q117,-59 134,-50Q147,-42 168,-41Q158,-32 158,-20Z"/>
+ <linearGradient id="plate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#BBDDEC"/><stop offset="1" stop-color="#7FB0CC"/></linearGradient>
+ <linearGradient id="side" gradientUnits="userSpaceOnUse" x1="-170" y1="0" x2="190" y2="80"><stop offset="0" stop-color="#EA9C32"/><stop offset="1" stop-color="#C0721E"/></linearGradient>
+ <radialGradient id="face" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFDC6E"/><stop offset="1" stop-color="#F5B23C"/></radialGradient>
+ <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFDF8"/><stop offset=".55" stop-color="#FFFAF0"/><stop offset="1" stop-color="#D8CDBA"/></linearGradient>
+</defs>
+<g id="plate-shadow"><ellipse cx="256" cy="346" rx="236" ry="124" fill="#4C7894"/></g>
+<g id="plate"><ellipse cx="256" cy="330" rx="236" ry="124" fill="url(#plate)"/></g>
+<g id="plate-rim">
+ <ellipse cx="256" cy="330" rx="220" ry="111" fill="none" stroke="#E4F3F9" stroke-width="13"/>
+ <ellipse cx="260" cy="343" rx="180" ry="89" fill="#5F8EA9" opacity=".6"/>
+</g>
+<g id="pancake-bottom">
+ <g transform="translate(250 327)" fill="url(#side)"><use href="#o"/><path d="M-168,-39H168V0H-168Z"/></g>
+ <g transform="translate(250 290)"><use href="#o" fill="#C0741F"/><ellipse rx="155" ry="74" fill="#FFD666"/></g>
+</g>
+<g id="pancake-middle">
+ <g transform="translate(280 269)" fill="url(#side)"><use href="#o"/><path d="M-168,-39H168V0H-168Z"/></g>
+ <g transform="translate(280 232)"><use href="#o" fill="#C0741F"/><ellipse rx="155" ry="74" fill="#FFD666"/></g>
+</g>
+<g id="pancake-top">
+ <g transform="translate(246 211)" fill="url(#side)"><use href="#o"/><path d="M-168,-39H168V0H-168Z"/></g>
+ <g transform="translate(246 174)"><use href="#o" fill="#FFD96C"/></g>
+</g>
+<g id="crisp-rim">
+ <ellipse cx="246" cy="174" rx="150" ry="72" fill="url(#face)" stroke="#BC701F" stroke-width="14"/>
+</g>
+<g id="potato-shreds" fill="none" stroke-linecap="round" stroke-width="13">
+ <g stroke="#FFF0B4">
+  <path d="M119,163Q142,168 169,191"/>
+  <path d="M127,197Q151,178 182,176"/>
+  <path d="M183,219Q205,214 234,227"/>
+  <path d="M270,229Q291,209 322,207"/>
+  <path d="M320,165Q342,179 371,181"/>
+  <path d="M308,135Q328,130 349,145"/>
+  <path d="M146,143Q165,126 190,123"/>
+ </g>
+ <g stroke="#B96D1C">
+  <path d="M153,212Q168,203 179,193"/>
+  <path d="M214,202Q229,218 251,224"/>
+  <path d="M309,186Q324,200 346,203"/>
+  <path d="M339,167Q353,154 372,157"/>
+  <path d="M126,178Q134,160 153,150"/>
+  <path d="M275,119Q292,118 307,124"/>
+ </g>
+</g>
+<g id="sour-cream-shadow"><ellipse cx="254" cy="178" rx="70" ry="30" fill="#C4832C" opacity=".8"/></g>
+<g id="sour-cream">
+ <path d="M183,164C181,145 197,134 211,131C211,116 227,106 243,105C257,104 265,95 263,83C284,92 290,108 282,121C300,123 308,136 302,145C315,153 313,173 297,183C276,200 218,201 197,188C188,182 183,174 183,164Z" fill="url(#cream)"/>
+ <path d="M212,133Q240,149 282,122M193,164Q238,190 302,147" fill="none" stroke="#DDD0BB" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="dill" fill="none" stroke="#448530" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M219,137L235,126M227,132L224,119"/>
+ <path d="M266,158L284,163M274,160L283,150"/>
+ <path d="M218,172L223,187M221,179L208,182"/>
+ <path d="M249,120L262,129"/>
+</g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="cake" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#FFEDA6"/><stop offset=".55" stop-color="#FCDD7C"/><stop offset="1" stop-color="#E6B44E"/>
+  </linearGradient>
+  <linearGradient id="gap" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#CF9A45"/><stop offset="1" stop-color="#A06A25"/>
+  </linearGradient>
+  <linearGradient id="plateG" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#A9CBDD"/><stop offset="1" stop-color="#779FB6"/>
+  </linearGradient>
+  <path id="r" d="M-95-15C-80-27-64-12-46-18S-14-27 4-18S38-12 54-20S84-24 96-15C111-9 111 9 96 15C82 24 66 11 48 17S16 26-2 17S-36 11-52 19S-83 24-96 15C-111 9-111-9-95-15Z"/>
+  <path id="s" d="M95-15C80-27 64-12 46-18S14-27-4-18S-38-12-54-20S-84-24-96-15C-111-9-111 9-96 15C-82 24-66 11-48 17S-16 26 2 17S36 11 52 19S83 24 96 15C111 9 111-9 95-15Z"/>
+  <mask id="cut" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+    <path fill="#fff" d="M0 0H512V512H0Z"/>
+    <path fill="#000" d="M278 90H420V150H278Z"/>
+  </mask>
+</defs>
+<g id="plate-shadow">
+  <ellipse cx="256" cy="469" rx="188" ry="19" fill="#5F879E"/>
+</g>
+<g id="plate">
+  <ellipse cx="256" cy="461" rx="188" ry="18" fill="url(#plateG)"/>
+</g>
+<g id="hollow-inside">
+  <ellipse cx="256" cy="58" rx="44" ry="11" fill="#8F5F2A"/>
+</g>
+<g id="tower-base" mask="url(#cut)">
+  <path d="M169 60C180 82 332 82 343 60L380 448C360 472 152 472 132 448Z" fill="url(#gap)"/>
+</g>
+<g id="strand-gaps" fill="#A06A25">
+  <ellipse cx="225" cy="117" rx="13" ry="5"/><ellipse cx="285" cy="202" rx="15" ry="5"/>
+  <ellipse cx="208" cy="245" rx="14" ry="5"/><ellipse cx="300" cy="330" rx="16" ry="5"/>
+  <ellipse cx="212" cy="374" rx="15" ry="5"/><ellipse cx="278" cy="417" rx="14" ry="5"/>
+</g>
+<g id="strands" fill="url(#cake)" mask="url(#cut)">
+  <use href="#r" transform="translate(256 94) scale(.91 .93)"/>
+  <use href="#r" transform="translate(256 137) scale(.96 .93)"/>
+  <use href="#r" transform="translate(256 180) scale(1 .93)"/>
+  <use href="#s" transform="translate(256 223) scale(1.05 .93)"/>
+  <use href="#r" transform="translate(256 266) scale(1.09 .93)"/>
+  <use href="#s" transform="translate(256 309) scale(1.14 .93)"/>
+  <use href="#r" transform="translate(256 352) scale(1.18 .93)"/>
+  <use href="#s" transform="translate(256 395) scale(1.23 .93)"/>
+  <use href="#r" transform="translate(256 438) scale(1.27 .93)"/>
+</g>
+<g id="strand-highlights" mask="url(#cut)" fill="none" stroke="#FFF2BD" stroke-width="9" stroke-linecap="round">
+  <path d="M178 89q13-10 27-3t27-3"/>
+  <path d="M172 132q14-10 29-3t29-3"/>
+  <path d="M167 175q15-10 30-3t30-3"/>
+  <path d="M162 218q16-10 31-3t31-3"/>
+  <path d="M158 261q16-10 33-3t33-3"/>
+  <path d="M153 304q17-10 34-3t34-3"/>
+  <path d="M149 347q18-10 35-3t35-3"/>
+  <path d="M143 390q18-10 37-3t37-3"/>
+  <path d="M139 433q19-10 38-3t38-3"/>
+</g>
+<g id="sawn-notch">
+  <!-- inner far wall seen through the opening, then the two cut faces -->
+  <path d="M278 90H322V150H278Z" fill="#8F5F2A"/>
+  <path d="M268 90H282V150H268Z" fill="#D9A447"/>
+  <path d="M268 137H355V150H268Z" fill="#FFF2BD"/>
+</g>
+<g id="icing-zigzag" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <g stroke="#D9A950" stroke-width="12" transform="translate(2 5)">
+    <path id="z1" d="M180 126L204 167L232 130L260 174L290 166L314 190L336 166"/>
+    <path id="z2" d="M162 213L191 251L220 214L252 255L284 217L316 255L350 218"/>
+    <path id="z3" d="M152 298L183 339L216 300L250 342L285 302L320 342L360 301"/>
+    <path id="z4" d="M141 383L175 427L211 386L249 430L287 387L325 429L370 385"/>
+  </g>
+  <g stroke="#FFFDF5" stroke-width="12">
+    <use href="#z1"/><use href="#z2"/><use href="#z3"/><use href="#z4"/>
+  </g>
+</g>
+<g id="top-rim">
+  <path fill="#FFF0B4" fill-rule="evenodd" d="M167 59C167 49 182 52 190 45C202 37 216 43 229 39C243 36 252 41 266 39C281 37 291 43 305 43C318 44 323 49 334 50C343 53 345 56 345 59C345 68 332 68 323 74C310 81 298 75 284 79C270 83 258 77 244 79C229 82 216 76 202 76C189 74 185 69 176 68C170 66 167 63 167 59ZM212 58a44 11 0 1 0 88 0a44 11 0 1 0-88 0Z"/>
+  <ellipse cx="256" cy="58" rx="44" ry="11" fill="#8F5F2A"/>
+</g>
+</svg>

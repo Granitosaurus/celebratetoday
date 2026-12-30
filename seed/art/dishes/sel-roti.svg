@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<path id="o" d="M221 100C272 99 320 120 354 156C390 192 413 240 412 292C413 346 392 396 357 432C320 470 268 488 215 487C162 490 113 470 77 434C42 399 22 350 23 297C21 244 46 194 83 158C118 121 168 101 221 100ZM220 165C254 163 286 180 309 204C333 228 348 258 346 291C347 325 332 359 307 383C283 408 251 420 217 419C183 421 150 408 127 385C103 361 92 330 93 296C92 262 105 229 129 205C153 179 186 166 220 165Z"/>
+<clipPath id="cf"><use href="#o" clip-rule="evenodd"/></clipPath>
+<clipPath id="cb"><use href="#o" clip-rule="evenodd" transform="translate(76 -74)"/></clipPath>
+<linearGradient id="f" gradientUnits="userSpaceOnUse" x1="80" y1="130" x2="360" y2="470"><stop offset="0" stop-color="#FFC55C"/><stop offset=".5" stop-color="#F5A63E"/><stop offset="1" stop-color="#E0862A"/></linearGradient>
+<linearGradient id="b" gradientUnits="userSpaceOnUse" x1="140" y1="50" x2="440" y2="380"><stop offset="0" stop-color="#CC7830"/><stop offset="1" stop-color="#AC5A20"/></linearGradient>
+</defs>
+<g id="back-ring"><use href="#o" transform="translate(76 -74)" fill="url(#b)" fill-rule="evenodd"/></g>
+<g id="back-ring-edge" clip-path="url(#cb)"><use href="#o" transform="translate(76 -74)" fill="none" stroke="#914418" stroke-width="18" opacity=".75"/></g>
+<g id="back-ring-highlight" fill="none" stroke="#EDA654" stroke-width="20" stroke-linecap="round"><path d="M201 77C226 58 259 50 292 51"/><path d="M360 62C399 77 431 108 447 146"/></g>
+<g id="contact-shadow" clip-path="url(#cb)"><use href="#o" transform="translate(15 -12)" fill="#5A2808" fill-rule="evenodd" opacity=".45"/></g>
+<g id="front-ring"><use href="#o" fill="url(#f)" fill-rule="evenodd"/></g>
+<g id="front-ring-edge" clip-path="url(#cf)"><use href="#o" fill="none" stroke="#C06C20" stroke-width="18" opacity=".85"/></g>
+<g id="front-ring-join">
+<path d="M45 364C30 392 31 428 52 450C73 472 105 474 135 461C108 447 70 408 45 364Z" fill="url(#f)"/>
+<path d="M56 384C71 408 93 431 117 446" fill="none" stroke="#A85818" stroke-width="12" stroke-linecap="round"/>
+<path d="M49 411C52 432 66 448 88 454" fill="none" stroke="#FFD277" stroke-width="13" stroke-linecap="round"/>
+</g>
+<g id="front-ring-speckles" fill="#84420F">
+<ellipse cx="60" cy="286" rx="11" ry="15" transform="rotate(10 60 286)"/>
+<ellipse cx="160" cy="141" rx="14" ry="10" transform="rotate(-22 160 141)"/>
+<circle cx="265" cy="131" r="10"/>
+<circle cx="301" cy="152" r="7"/>
+<ellipse cx="343" cy="191" rx="10" ry="14" transform="rotate(-38 343 191)"/>
+<circle cx="378" cy="264" r="12"/>
+<circle cx="372" cy="304" r="7"/>
+<ellipse cx="356" cy="378" rx="10" ry="14" transform="rotate(38 356 378)"/>
+<ellipse cx="279" cy="452" rx="14" ry="10" transform="rotate(-18 279 452)"/>
+<circle cx="190" cy="453" r="10"/>
+<circle cx="70" cy="343" r="7"/>
+</g>
+<g id="front-ring-highlight" fill="none" stroke="#FFE299" stroke-width="20" stroke-linecap="round"><path d="M62 241C73 205 97 173 129 152"/><path d="M180 126C198 122 215 121 232 123"/></g>
+</svg>

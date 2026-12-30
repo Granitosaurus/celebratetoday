@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="0.3">
+<stop offset="0" stop-color="#EC9E48"/><stop offset=".5" stop-color="#DE8A35"/><stop offset="1" stop-color="#B96A26"/>
+</linearGradient>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#F8C478"/><stop offset="1" stop-color="#E2943F"/>
+</linearGradient>
+<linearGradient id="spoon" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#E4E8EC"/><stop offset=".5" stop-color="#C3C9D0"/><stop offset="1" stop-color="#78818C"/>
+</linearGradient>
+<linearGradient id="drip" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#FFC675"/><stop offset="1" stop-color="#E08C38"/>
+</linearGradient>
+</defs>
+<!-- jar: x 80..400 (w 320), y 140..492 (h 352); mouth w 272 -->
+<g id="shadow"></g>
+<g id="jar-back">
+<path d="M104 160 V200 C104 214 80 218 80 244 V440 Q80 492 132 492 H348 Q400 492 400 440 V244 C400 218 376 214 376 200 V160 Z" fill="#DCEBF0"/>
+<ellipse cx="240" cy="160" rx="136" ry="34" fill="#9DB8C2"/>
+</g>
+<g id="spread-body">
+<path d="M116 172 V204 C116 224 96 228 96 250 V436 Q96 474 136 474 H344 Q384 474 384 436 V250 C384 228 364 224 364 204 V172 Z" fill="url(#body)"/>
+</g>
+<g id="spread-surface">
+<ellipse cx="240" cy="166" rx="124" ry="27" fill="url(#top)"/>
+</g>
+<g id="spoon">
+<g transform="translate(284 166) rotate(27)">
+<path d="M-14 14 L-14 -120 C-15 -145 -23 -157 -23 -173 C-23 -189 -13 -198 0 -198 C13 -198 23 -189 23 -173 C23 -157 15 -145 14 -120 L14 14 Z" fill="url(#spoon)"/>
+<rect x="-5" y="-184" width="10" height="48" rx="5" fill="#8A929C" opacity=".6"/>
+</g>
+</g>
+<g id="spread-swirl">
+<path d="M136 172 C136 148 166 146 174 136 C182 126 172 112 190 96 C192 118 226 120 236 138 C244 150 270 150 270 168 C270 192 136 196 136 172 Z" fill="url(#top)"/>
+<path d="M150 174 C176 188 236 186 260 168 C254 184 228 192 200 192 C176 192 156 186 150 174 Z" fill="#8A4A1C"/>
+<path d="M168 162 C186 170 220 166 226 150 C232 172 190 182 168 162 Z" fill="#A85F25"/>
+<path d="M262 170 C276 158 306 160 318 172 C300 182 276 182 262 170 Z" fill="#8A4A1C"/>
+</g>
+<g id="jar-glass">
+<path d="M80 244 C80 224 92 216 100 210 V440 Q102 470 132 474 H348 Q380 470 380 440 V210 C390 218 400 224 400 244 V440 Q400 492 348 492 H132 Q80 492 80 440 Z" fill="#DCEBF0" opacity=".85"/>
+<path d="M384 236 C394 244 400 252 400 262 V440 Q400 492 348 492 H132 Q96 492 84 466 Q102 480 136 480 H348 Q388 478 388 438 Z" fill="#9DB8C2"/>
+</g>
+<g id="jar-rim">
+<!-- front half of mouth and neck, height ~44 -->
+<path d="M104 160 C104 179 165 194 240 194 C315 194 376 179 376 160 V200 C376 219 315 234 240 234 C165 234 104 219 104 200 Z" fill="#DCEBF0"/>
+<path d="M104 160 C104 179 165 194 240 194 C315 194 376 179 376 160" fill="none" stroke="#9DB8C2" stroke-width="14" stroke-linecap="round"/>
+<path d="M104 200 C104 219 165 234 240 234 C315 234 376 219 376 200" fill="none" stroke="#9DB8C2" stroke-width="12" stroke-linecap="round"/>
+</g>
+<g id="drip">
+<path d="M130 176 C146 176 168 184 180 192 C184 202 172 208 171 222 L171 264 C171 280 162 288 150 288 C138 288 129 280 129 264 L130 214 C128 202 120 196 118 184 C118 178 122 176 130 176 Z" transform="translate(10 9)" fill="#8A4A1C"/>
+<path d="M130 176 C146 176 168 184 180 192 C184 202 172 208 171 222 L171 264 C171 280 162 288 150 288 C138 288 129 280 129 264 L130 214 C128 202 120 196 118 184 C118 178 122 176 130 176 Z" fill="url(#drip)"/>
+<ellipse cx="143" cy="263" rx="7" ry="13" fill="#F4CC92"/>
+</g>
+<g id="highlights">
+<path d="M187 112 C182 128 188 136 176 148 C168 156 154 158 150 168 C146 152 168 146 176 134 C182 126 180 118 187 112 Z" fill="#FBE0B4"/>
+<rect x="108" y="322" width="22" height="118" rx="11" fill="#FFF1D8" opacity=".7"/>
+<rect x="341" y="270" width="14" height="80" rx="7" fill="#DDA05C" opacity=".8"/>
+</g>
+</svg>

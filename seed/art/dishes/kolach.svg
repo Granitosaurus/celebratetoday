@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<path id="ring" clip-rule="evenodd" d="M-55.4-206.7Q0-258 55.4-206.7Q129-223.4 151.3-151.3Q223.4-129 206.7-55.4Q258 0 206.7 55.4Q223.4 129 151.3 151.3Q129 223.4 55.4 206.7Q0 258-55.4 206.7Q-129 223.4-151.3 151.3Q-223.4 129-206.7 55.4Q-258 0-206.7-55.4Q-223.4-129-151.3-151.3Q-129-223.4-55.4-206.7ZM0-70A70 70 0 1 0 0 70A70 70 0 1 0 0-70Z"/>
+<clipPath id="in"><use xlink:href="#ring"/></clipPath>
+<radialGradient id="g" gradientUnits="userSpaceOnUse" cx="-8" cy="-190" r="90">
+<stop offset="0" stop-color="#FAB84A"/><stop offset=".55" stop-color="#EA9730"/><stop offset="1" stop-color="#AE5916"/>
+</radialGradient>
+<radialGradient id="g2" gradientUnits="userSpaceOnUse" cx="0" cy="-100" r="68">
+<stop offset="0" stop-color="#EFA23A"/><stop offset=".6" stop-color="#D27A22"/><stop offset="1" stop-color="#9C4F15"/>
+</radialGradient>
+<linearGradient id="light" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="440" y2="430">
+<stop offset="0" stop-color="#FBE3B0" stop-opacity=".3"/><stop offset=".5" stop-color="#FBE3B0" stop-opacity="0"/><stop offset="1" stop-color="#8F4A17" stop-opacity=".3"/>
+</linearGradient>
+<path id="seg" d="M42-124C-8-126-80-158-55-207C-30-240 30-240 55-207C76-176 68-146 42-124Z" fill="url(#g)"/>
+<path id="cr" d="M-55-205C-77-160-8-126 42-124" fill="none" stroke="#FBDFA0" stroke-width="13" stroke-linecap="round"/>
+<g id="under" transform="rotate(14)">
+<path d="M40-148C58-108 30-66-6-66C-36-66-52-88-40-106C-16-132 10-148 40-148Z" fill="url(#g2)"/>
+</g>
+<path id="ucr" transform="rotate(14)" d="M38-146C54-108 30-70-6-68" fill="none" stroke="#FBDFA0" stroke-width="12" stroke-linecap="round"/>
+</defs>
+<g id="shadow"><use xlink:href="#ring" fill="#743A10" fill-rule="evenodd" transform="translate(256 267) scale(1 .82)"/></g>
+<g id="ring-side"><use xlink:href="#ring" fill="#9A501A" fill-rule="evenodd" transform="translate(256 258) scale(1 .82)"/></g>
+<g id="ring-base"><use xlink:href="#ring" fill="#CC7826" fill-rule="evenodd" transform="translate(256 245) scale(1 .82)"/></g>
+<g id="braid-back" transform="translate(256 245) scale(1 .82)"><g clip-path="url(#in)">
+<use xlink:href="#under"/><use xlink:href="#under" transform="rotate(30)"/><use xlink:href="#under" transform="rotate(60)"/><use xlink:href="#under" transform="rotate(90)"/><use xlink:href="#under" transform="rotate(120)"/><use xlink:href="#under" transform="rotate(150)"/><use xlink:href="#under" transform="rotate(180)"/><use xlink:href="#under" transform="rotate(210)"/><use xlink:href="#under" transform="rotate(240)"/><use xlink:href="#under" transform="rotate(270)"/><use xlink:href="#under" transform="rotate(300)"/><use xlink:href="#under" transform="rotate(330)"/>
+<use xlink:href="#ucr"/><use xlink:href="#ucr" transform="rotate(30)"/><use xlink:href="#ucr" transform="rotate(60)"/><use xlink:href="#ucr" transform="rotate(90)"/><use xlink:href="#ucr" transform="rotate(120)"/><use xlink:href="#ucr" transform="rotate(150)"/><use xlink:href="#ucr" transform="rotate(180)"/><use xlink:href="#ucr" transform="rotate(210)"/><use xlink:href="#ucr" transform="rotate(240)"/><use xlink:href="#ucr" transform="rotate(270)"/><use xlink:href="#ucr" transform="rotate(300)"/><use xlink:href="#ucr" transform="rotate(330)"/>
+</g></g>
+<g id="braid-front" transform="translate(256 245) scale(1 .82)">
+<use xlink:href="#seg"/><use xlink:href="#seg" transform="rotate(30)"/><use xlink:href="#seg" transform="rotate(60)"/><use xlink:href="#seg" transform="rotate(90)"/><use xlink:href="#seg" transform="rotate(120)"/><use xlink:href="#seg" transform="rotate(150)"/><use xlink:href="#seg" transform="rotate(180)"/><use xlink:href="#seg" transform="rotate(210)"/><use xlink:href="#seg" transform="rotate(240)"/><use xlink:href="#seg" transform="rotate(270)"/><use xlink:href="#seg" transform="rotate(300)"/><use xlink:href="#seg" transform="rotate(330)"/>
+</g>
+<g id="creases" transform="translate(256 245) scale(1 .82)">
+<use xlink:href="#cr"/><use xlink:href="#cr" transform="rotate(30)"/><use xlink:href="#cr" transform="rotate(60)"/><use xlink:href="#cr" transform="rotate(90)"/><use xlink:href="#cr" transform="rotate(120)"/><use xlink:href="#cr" transform="rotate(150)"/><use xlink:href="#cr" transform="rotate(180)"/><use xlink:href="#cr" transform="rotate(210)"/><use xlink:href="#cr" transform="rotate(240)"/><use xlink:href="#cr" transform="rotate(270)"/><use xlink:href="#cr" transform="rotate(300)"/><use xlink:href="#cr" transform="rotate(330)"/>
+</g>
+<g id="crust-shading"><use xlink:href="#ring" fill="url(#light)" fill-rule="evenodd" transform="translate(256 245) scale(1 .82)"/></g>
+<g id="glaze-highlights" fill="#FFF0C8">
+<g transform="translate(240 87) rotate(-25)"><ellipse rx="23" ry="12"/></g>
+<g transform="translate(327 102) rotate(5)"><ellipse rx="22" ry="11"/></g>
+<g transform="translate(396 153) rotate(30)"><ellipse rx="21" ry="11"/></g>
+<g transform="translate(424 227) rotate(75)"><ellipse rx="19" ry="11"/></g>
+<g transform="translate(398 302) rotate(-55)"><ellipse rx="20" ry="10"/></g>
+<g transform="translate(332 357) rotate(-25)"><ellipse rx="20" ry="10"/></g>
+<g transform="translate(243 377)"><ellipse rx="21" ry="11"/></g>
+<g transform="translate(153 355) rotate(20)"><ellipse rx="21" ry="11"/></g>
+<g transform="translate(91 300) rotate(50)"><ellipse rx="21" ry="11"/></g>
+<g transform="translate(68 224) rotate(-75)"><ellipse rx="22" ry="12"/></g>
+<g transform="translate(91 154) rotate(-50)"><ellipse rx="23" ry="12"/></g>
+<g transform="translate(153 104) rotate(-35)"><ellipse rx="23" ry="12"/></g>
+</g>
+<g id="poppy-seeds" fill="#3A2F35">
+<circle cx="277" cy="95" r="5"/><circle cx="361" cy="141" r="5"/><circle cx="119" cy="139" r="5"/><circle cx="422" cy="272" r="5"/><circle cx="191" cy="370" r="5"/><circle cx="72" cy="259" r="5"/>
+</g>
+</svg>

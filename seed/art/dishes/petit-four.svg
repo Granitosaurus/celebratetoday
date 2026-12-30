@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<clipPath id="cube"><path d="M238 112Q256 105 274 112L448 178Q466 185 466 203V390Q466 402 452 408L274 478Q256 487 238 478L60 408Q46 402 46 390V203Q46 185 64 178Z"/></clipPath>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9C0CF"/><stop offset="1" stop-color="#EE9BB3"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F296B0"/><stop offset="1" stop-color="#E37391"/></linearGradient>
+<linearGradient id="sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#F0CB76"/></linearGradient>
+<linearGradient id="rose" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFAF0"/><stop offset="1" stop-color="#F3DFC6"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7DB864"/><stop offset="1" stop-color="#477A38"/></linearGradient>
+</defs>
+<g transform="translate(256 256) scale(1.1) translate(-256 -295)">
+<g id="shadow"/>
+<g id="glaze-side" clip-path="url(#cube)">
+<path d="M256 265L480 180V420L256 500Z" fill="url(#side)"/>
+</g>
+<g id="sponge-layers" clip-path="url(#cube)">
+<path d="M36 181L256 265V495L36 411Z" fill="url(#sp)"/>
+</g>
+<g id="jam-layers" clip-path="url(#cube)" fill="#BC2740">
+<path d="M36 259L256 343V358L36 274Z"/>
+<path d="M36 330L256 414V429L36 345Z"/>
+</g>
+<g id="glaze-cut-edge" clip-path="url(#cube)">
+<path d="M36 181L256 265V287L36 203Z" fill="#E7819F"/>
+</g>
+<g id="glaze-top" clip-path="url(#cube)">
+<path d="M36 185L256 101L476 185Q480 196 466 201L270 275Q256 281 244 263Z" fill="url(#top)"/>
+</g>
+<g id="glaze-highlight" fill="none" stroke="#FFF0F4" stroke-linecap="round">
+<path d="M82 187L150 161" stroke-width="15"/>
+<path d="M272 280L448 213" stroke-width="12" opacity=".8"/>
+<path d="M444 236V310" stroke-width="13" opacity=".55"/>
+</g>
+<g id="leaves">
+<ellipse cx="262" cy="207" rx="94" ry="30" fill="#BC4A6C" opacity=".7"/>
+<path d="M205 197Q166 154 112 186Q154 232 205 197Z" fill="url(#leaf)"/>
+<path d="M307 199Q352 171 398 207Q348 244 307 199Z" fill="url(#leaf)"/>
+</g>
+<g id="rosebud">
+<path d="M182 164Q180 147 204 150Q214 132 256 132T308 150Q332 147 330 164C330 198 299 218 256 218S182 198 182 164Z" fill="url(#rose)"/>
+</g>
+<g id="rosebud-shading">
+<ellipse cx="256" cy="158" rx="51" ry="22" fill="#CB9C74"/>
+<path d="M226 161C222 140 256 133 279 144C296 155 283 172 261 171C243 170 237 156 252 151Q264 149 268 156" fill="none" stroke="#FFF6EA" stroke-width="12" stroke-linecap="round"/>
+<path d="M182 164C186 184 214 196 256 195Q226 217 205 206Q183 192 182 164Z" fill="#E3C9AE"/>
+<path d="M330 164C326 188 295 205 243 200Q275 224 304 209Q329 194 330 164Z" fill="#D5AC86"/>
+<path d="M183 164C190 198 253 207 283 185" fill="none" stroke="#C4976F" stroke-width="12" stroke-linecap="round"/>
+<path d="M329 164C325 180 314 188 298 193" fill="none" stroke="#C4976F" stroke-width="12" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

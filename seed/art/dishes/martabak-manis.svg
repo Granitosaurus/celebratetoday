@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8B45C"/><stop offset="1" stop-color="#D4833A"/></linearGradient>
+<linearGradient id="crumb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDF7C"/><stop offset="1" stop-color="#F5C552"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D89A35"/><stop offset="1" stop-color="#B87A22"/></linearGradient>
+<g id="base">
+ <path d="M132 0L150-88V8Q150 14 147 20L132 100Z" fill="url(#side)"/>
+ <path d="M132 41L150-47V-27L132 61Z" fill="#4A2716"/>
+ <path d="M0 6Q0 0 6 0H126Q132 0 132 6V94Q132 102 124 102H8Q0 102 0 94Z" fill="#8A4A1C"/>
+</g>
+<g id="crust">
+ <path d="M0 5L16-81Q18-90 29-90H142Q152-90 150-81L133 2Q132 7 124 6H7Q0 7 0 5Z" fill="url(#top)"/>
+ <path d="M132 3L150-86" stroke="#8A4A1C" stroke-width="5" stroke-linecap="round" fill="none"/>
+</g>
+<g id="layers" fill="url(#crumb)">
+ <path d="M0 6Q0 4 5 4H127Q132 4 132 6V41H0Z"/>
+ <path d="M0 61H132V94Q132 98 126 98H6Q0 98 0 94Z"/>
+</g>
+<g id="pores" fill="#C9861F">
+ <path d="M13 11q7 1 6 13t-6 13q-6-1-5-13t5-13ZM33 20q6 1 5 9t-6 10q-5-2-4-10t5-9ZM55 9q7 2 5 15t-7 13q-5-2-4-14t6-14ZM76 19q6 0 5 9t-5 11q-6-1-5-10t5-10ZM96 10q7 1 6 14t-7 14q-5-2-4-14t5-14ZM118 17q6 1 5 10t-6 11q-5-1-4-11t5-10Z"/>
+ <path d="M14 66q6 1 5 11t-6 12q-5-2-4-12t5-11ZM35 70q7 1 6 13t-6 12q-6-1-5-12t5-13ZM56 65q6 1 5 9t-5 11q-6-1-5-10t5-10ZM78 68q7 2 5 14t-6 13q-6-1-5-13t6-14ZM99 65q6 1 5 10t-6 11q-5-2-4-11t5-10ZM118 70q7 1 6 12t-7 12q-5-2-4-12t5-12Z"/>
+</g>
+<g id="choc">
+ <path d="M0 41Q12 36 24 41T50 40T78 41T106 39T132 41V61Q120 65 106 61T78 62T50 61T24 63T0 61Z" fill="#4A2716"/>
+ <g stroke="#8C5434" stroke-width="5" stroke-linecap="round"><path d="M6 46l9 4M28 56l9-5M55 45l8 6M80 56l10-2M104 45l8 6M120 57l7-5"/></g>
+</g>
+<g id="nuts" fill="#EDBE80">
+ <path d="M15 53l6-8 9 3-2 10-10 1Z"/><path d="M38 44l9-3 5 7-6 7-9-4Z"/><path d="M92 46l7-6 8 5-3 9-10-2Z"/><path d="M116 47l8-5 6 7-4 7-9-2Z"/>
+</g>
+<path id="drip" d="M58 48C63 43 70 48 76 46C85 44 90 51 85 56C82 59 80 59 80 66C80 71 83 82 75 83C67 83 71 70 68 63C66 59 64 61 63 64C61 69 55 68 56 62C57 58 57 57 55 55C53 52 55 50 58 48Z"/>
+<g id="shine" fill="none" stroke="#F6C078" stroke-linecap="round">
+ <path d="M20-30L27-66Q29-74 40-76L78-77" stroke-width="10" opacity=".85"/><path d="M98-77h8" stroke-width="9" opacity=".7"/>
+</g>
+</defs>
+<g id="shadow"></g>
+<g id="piece-back"><use href="#base" transform="translate(19 234)"/></g>
+<g id="piece-middle"><use href="#base" transform="translate(181 250)"/></g>
+<g id="piece-front"><use href="#base" transform="translate(343 266)"/></g>
+<g id="top-crust"><use href="#crust" transform="translate(19 234)"/><use href="#crust" transform="translate(181 250)"/><use href="#crust" transform="translate(343 266)"/></g>
+<g id="crumb-layers"><use href="#layers" transform="translate(19 234)"/><use href="#layers" transform="translate(181 250)"/><use href="#layers" transform="translate(343 266)"/></g>
+<g id="crumb-pores"><use href="#pores" transform="translate(19 234)"/><use href="#pores" transform="translate(181 250)"/><use href="#pores" transform="translate(343 266)"/></g>
+<g id="chocolate-filling"><use href="#choc" transform="translate(19 234)"/><use href="#choc" transform="translate(181 250)"/><use href="#choc" transform="translate(343 266)"/></g>
+<g id="peanut-bits"><use href="#nuts" transform="translate(19 234)"/><use href="#nuts" transform="translate(181 250)"/><use href="#nuts" transform="translate(343 266)"/></g>
+<g id="cheese-drips">
+<g transform="translate(19 234)"><use href="#drip" x="3" y="4" fill="#A8671A"/><use href="#drip" fill="#FFF0AE"/></g>
+<g transform="translate(181 250)"><use href="#drip" x="-19" y="4" fill="#A8671A"/><use href="#drip" x="-22" fill="#FFF0AE"/></g>
+<g transform="translate(343 266)"><use href="#drip" x="13" y="4" fill="#A8671A"/><use href="#drip" x="10" fill="#FFF0AE"/></g>
+</g>
+<g id="highlights"><use href="#shine" transform="translate(19 234)"/><use href="#shine" transform="translate(181 250)"/><use href="#shine" transform="translate(343 266)"/></g>
+</svg>

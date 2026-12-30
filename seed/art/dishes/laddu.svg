@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="ball" cx="0.34" cy="0.28" r="0.78">
+<stop offset="0" stop-color="#FFE38F"/><stop offset="0.55" stop-color="#FFB93A"/><stop offset="1" stop-color="#F29A1F"/>
+</radialGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FFF6CC"/><stop offset="0.5" stop-color="#FCE391"/><stop offset="1" stop-color="#EBC457"/>
+</linearGradient>
+<linearGradient id="under" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#C9982F"/><stop offset="1" stop-color="#8F6420"/>
+</linearGradient>
+<!-- scalloped edge -->
+<g id="edge">
+<circle r="64"/>
+<g id="q"><circle cx="60.5" cy="0" r="7"/><circle cx="58.4" cy="15.7" r="7"/><circle cx="52.4" cy="30.3" r="7"/><circle cx="42.8" cy="42.8" r="7"/><circle cx="30.3" cy="52.4" r="7"/><circle cx="15.7" cy="58.4" r="7"/></g>
+<use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(270)"/>
+</g>
+<g id="b"><circle cx="2" cy="2.5" r="6.7" fill="#E58A17"/><circle r="6.4" fill="#FFC857"/><circle cx="-1.5" cy="-1.8" r="3.6" fill="#FFEBB0"/></g>
+<g id="beads">
+<use href="#b" x="-28" y="-46"/><use href="#b" x="-9" y="-49"/><use href="#b" x="10" y="-48"/><use href="#b" x="29" y="-44"/>
+<use href="#b" x="-42" y="-31"/><use href="#b" x="-19" y="-30"/><use href="#b" x="1" y="-32"/><use href="#b" x="21" y="-29"/><use href="#b" x="43" y="-28"/>
+<use href="#b" x="-49" y="-13"/><use href="#b" x="-29" y="-14"/><use href="#b" x="-9" y="-13"/><use href="#b" x="11" y="-15"/><use href="#b" x="31" y="-12"/><use href="#b" x="50" y="-10"/>
+<use href="#b" x="-40" y="3"/><use href="#b" x="-19" y="2"/><use href="#b" x="2" y="3"/><use href="#b" x="22" y="2"/><use href="#b" x="41" y="6"/>
+<use href="#b" x="-50" y="19"/><use href="#b" x="-30" y="19"/><use href="#b" x="-9" y="18"/><use href="#b" x="12" y="19"/><use href="#b" x="31" y="21"/><use href="#b" x="49" y="21"/>
+<use href="#b" x="-39" y="35"/><use href="#b" x="-19" y="34"/><use href="#b" x="1" y="35"/><use href="#b" x="21" y="36"/><use href="#b" x="39" y="37"/>
+<use href="#b" x="-26" y="49"/><use href="#b" x="-8" y="50"/><use href="#b" x="11" y="51"/><use href="#b" x="26" y="49"/>
+</g>
+<mask id="mSide" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="256" cy="290" r="72"/><circle cx="256" cy="183" r="72"/></mask>
+<mask id="mMid" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="#fff"/><circle cx="256" cy="186" r="74"/></mask>
+<path id="s" d="M-18 2Q-9-10 6-9Q18-7 19-1Q8 9-6 9Q-17 9-18 2Z"/>
+<g id="p"><use href="#s" x="2" y="3" fill="#8DB04A"/><use href="#s" fill="#CBEA72"/><path d="M-9 0Q0-4 10-2" fill="none" stroke="#F1FCC4" stroke-width="5" stroke-linecap="round"/></g>
+</defs>
+<g id="plate-shadow"><path d="M21 350V364A235 40 0 0 0 491 364V350Z" fill="url(#under)"/></g>
+<g id="plate"><ellipse cx="256" cy="350" rx="235" ry="40" fill="url(#brass)"/></g>
+<g id="plate-rim">
+<ellipse cx="256" cy="350" rx="229" ry="35" fill="none" stroke="#FFF6CC" stroke-width="8"/>
+<ellipse cx="260" cy="352" rx="194" ry="21" fill="#D4A537" opacity="0.6"/>
+</g>
+<g id="laddu-left" fill="url(#ball)"><g transform="translate(135.4 290)" fill="#F7A62A"><use href="#edge"/></g><circle cx="135.4" cy="290" r="63"/></g>
+<g id="laddu-right" fill="url(#ball)"><g transform="translate(376.6 290)" fill="#F29A1F"><use href="#edge"/></g><circle cx="376.6" cy="290" r="63"/></g>
+<g id="laddu-middle" fill="url(#ball)"><g transform="translate(256 290)"><ellipse rx="75" ry="65" fill="#D5761A" opacity="0.9"/><use href="#edge" fill="#F29A1F"/></g><circle cx="256" cy="290" r="63"/></g>
+<g id="laddu-top" fill="url(#ball)"><g transform="translate(256 183)"><circle cy="9" r="68" fill="#C96A12"/><use href="#edge" fill="#FFB02E"/></g><circle cx="256" cy="183" r="63"/></g>
+<g id="bead-texture">
+<g mask="url(#mSide)"><use href="#beads" x="135.4" y="290"/><use href="#beads" x="376.6" y="290"/></g>
+<g mask="url(#mMid)"><use href="#beads" x="256" y="290"/></g>
+<use href="#beads" x="256" y="183"/>
+</g>
+<g id="pistachio-slivers">
+<use href="#p" transform="translate(112 250) rotate(-30)"/><use href="#p" transform="translate(154 261) rotate(28)"/>
+<use href="#p" transform="translate(358 260) rotate(-28)"/><use href="#p" transform="translate(400 250) rotate(30)"/>
+<use href="#p" transform="translate(223 261) rotate(-22)"/><use href="#p" transform="translate(290 262) rotate(24)"/>
+<use href="#p" transform="translate(231 147) rotate(-35)"/><use href="#p" transform="translate(278 140) rotate(22)"/>
+</g>
+<g id="highlights" fill="#FFF5CC" opacity="0.8">
+<path d="M201 170A57 57 0 0 1 252 126Q215 137 201 170Z"/>
+<path d="M80 277A57 57 0 0 1 131 233Q94 244 80 277Z"/>
+<path d="M321 277A57 57 0 0 1 372 233Q335 244 321 277Z"/>
+</g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <radialGradient id="puff" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#FFEBB4"/><stop offset=".6" stop-color="#FFD077"/><stop offset="1" stop-color="#E8A64C"/></radialGradient>
+  <radialGradient id="cap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E07A1C"/><stop offset=".65" stop-color="#BF5C0E"/><stop offset="1" stop-color="#984308"/></radialGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9AC5C"/><stop offset="1" stop-color="#D29048"/></linearGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98A45"/><stop offset="1" stop-color="#9C6128"/></linearGradient>
+  <linearGradient id="cream" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFBEF"/><stop offset=".55" stop-color="#FFF2D8"/><stop offset="1" stop-color="#E6CB9C"/></linearGradient>
+  <path id="ball" d="M-48 4C-48-24-27-43 0-43S48-24 48 4C48 29 28 42 0 42S-48 29-48 4Z"/>
+  <path id="lid" d="M-46-9C-42-31-23-45 0-45S42-31 46-9C47-2 40 2 34-2C29-5 25-3 23 3C20 11 10 10 9 2C8-4 1-5-7-2C-13 0-17 3-19 7C-23 13-32 10-32 3C-32-2-36-2-40-1C-45 0-47-4-46-9Z"/>
+  <ellipse id="glint" cx="-17" cy="-25" rx="18" ry="11" transform="rotate(-28 -17 -25)"/>
+</defs>
+<g id="shadow"></g>
+<g id="pastry-base">
+  <path fill="url(#side)" d="M21 290V310C21 347 126 377 256 377S491 347 491 310V290Z"/>
+  <ellipse cx="256" cy="290" rx="235" ry="67" fill="url(#top)"/>
+</g>
+<g id="base-edge">
+  <path fill="none" stroke="#F0C078" stroke-width="7" stroke-linecap="round" d="M27 295C43 331 140 357 256 357S469 331 485 295"/>
+</g>
+<g id="back-puffs" fill="url(#puff)">
+  <use href="#ball" transform="translate(106 228) scale(.8)"/>
+  <use href="#ball" transform="translate(406 228) scale(.8)"/>
+  <use href="#ball" transform="translate(178 204) scale(.76)"/>
+  <use href="#ball" transform="translate(334 204) scale(.76)"/>
+</g>
+<g id="back-caramel" fill="url(#cap)">
+  <use href="#lid" transform="translate(106 228) scale(.8)"/>
+  <use href="#lid" transform="translate(406 228) scale(.8)"/>
+  <use href="#lid" transform="translate(178 204) scale(.76)"/>
+  <use href="#lid" transform="translate(334 204) scale(.76)"/>
+</g>
+<g id="cream-mound">
+  <path fill="#E6CB9C" d="M108 290C108 254 133 232 165 228C170 198 196 183 219 186C225 161 244 153 262 133C263 152 290 160 295 186C320 182 342 200 347 228C380 232 404 254 404 290C404 322 338 340 256 340S108 322 108 290Z"/>
+</g>
+<g id="cream-ridges" fill="url(#cream)" stroke="#DDBF8C" stroke-width="5" stroke-linejoin="round">
+  <!-- side strokes, tails drawn in toward the peak -->
+  <path d="M230 214C213 184 173 186 167 215C163 237 189 250 210 240C224 234 226 224 230 214Z"/>
+  <path d="M282 214C299 184 339 186 345 215C349 237 323 250 302 240C288 234 286 224 282 214Z"/>
+  <path d="M212 241C185 222 129 232 119 265C112 292 142 308 169 296C195 285 191 253 212 241Z"/>
+  <path d="M300 241C327 222 383 232 393 265C400 292 370 308 343 296C317 285 321 253 300 241Z"/>
+  <!-- central peak -->
+  <path d="M262 133C263 156 302 171 303 205C304 232 282 247 256 247S208 232 209 205C210 172 250 164 262 133Z"/>
+  <!-- front strokes -->
+  <path d="M243 232C213 222 168 244 167 278C167 307 205 316 227 298C245 283 230 251 243 232Z"/>
+  <path d="M269 232C299 222 344 244 345 278C345 307 307 316 285 298C267 283 282 251 269 232Z"/>
+  <path d="M256 228C262 250 292 259 292 286C292 307 276 318 256 318S220 307 220 286C220 259 250 250 256 228Z"/>
+  <g fill="none" stroke="#DDBF8C" stroke-width="7" stroke-linecap="round">
+    <path d="M258 162C248 180 224 190 226 219"/>
+    <path d="M270 170C270 188 292 196 285 226"/>
+    <path d="M182 232C180 218 190 204 206 204"/>
+    <path d="M330 232C332 218 322 204 306 204"/>
+    <path d="M139 281C133 262 153 246 182 244"/>
+    <path d="M373 281C379 262 359 246 330 244"/>
+    <path d="M253 251C249 262 235 270 238 290"/>
+    <path d="M267 257C272 268 280 275 275 294"/>
+  </g>
+</g>
+<g id="front-puffs">
+  <g fill="#8F5A24" opacity=".4">
+    <ellipse cx="85" cy="298" rx="45" ry="13"/><ellipse cx="146" cy="335" rx="47" ry="13"/><ellipse cx="260" cy="343" rx="49" ry="13"/><ellipse cx="374" cy="335" rx="47" ry="13"/><ellipse cx="435" cy="298" rx="45" ry="13"/>
+  </g>
+  <g fill="url(#puff)">
+    <use href="#ball" transform="translate(81 260) scale(.95)"/>
+    <use href="#ball" transform="translate(431 260) scale(.95)"/>
+    <use href="#ball" transform="translate(143 297)"/>
+    <use href="#ball" transform="translate(369 297)"/>
+    <use href="#ball" transform="translate(256 303) scale(1.02)"/>
+  </g>
+</g>
+<g id="front-caramel" fill="url(#cap)">
+  <use href="#lid" transform="translate(81 260) scale(.95)"/>
+  <use href="#lid" transform="translate(431 260) scale(.95)"/>
+  <use href="#lid" transform="translate(143 297)"/>
+  <use href="#lid" transform="translate(369 297)"/>
+  <use href="#lid" transform="translate(256 303) scale(1.02)"/>
+</g>
+<g id="caramel-highlights" fill="#FFD98A">
+  <use href="#glint" transform="translate(106 228) scale(.8)"/>
+  <use href="#glint" transform="translate(406 228) scale(.8)"/>
+  <use href="#glint" transform="translate(178 204) scale(.76)"/>
+  <use href="#glint" transform="translate(334 204) scale(.76)"/>
+  <use href="#glint" transform="translate(81 260) scale(.95)"/>
+  <use href="#glint" transform="translate(431 260) scale(.95)"/>
+  <use href="#glint" transform="translate(143 297)"/>
+  <use href="#glint" transform="translate(369 297)"/>
+  <use href="#glint" transform="translate(256 303) scale(1.02)"/>
+</g>
+</svg>

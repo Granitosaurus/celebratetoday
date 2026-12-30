@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="face" x1="0.2" y1="0" x2="0.75" y2="1">
+      <stop offset="0" stop-color="#FBE0CB"/><stop offset="0.6" stop-color="#FBE2CE"/><stop offset="1" stop-color="#EDB898"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0.2" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#F5D2BC"/><stop offset="0.45" stop-color="#F1C3A8"/><stop offset="0.9" stop-color="#E0A284"/>
+    </linearGradient>
+    <linearGradient id="lipA" x1="0.1" y1="0" x2="0.6" y2="1">
+      <stop offset="0" stop-color="#FFF6EC"/><stop offset="0.65" stop-color="#FFF4E9"/><stop offset="1" stop-color="#F8D9C2"/>
+    </linearGradient>
+    <linearGradient id="lipB" x1="0.2" y1="0.2" x2="0.85" y2="0.8">
+      <stop offset="0" stop-color="#FFF8F0"/><stop offset="0.5" stop-color="#FFF1E4"/><stop offset="1" stop-color="#E9B092"/>
+    </linearGradient>
+    <linearGradient id="lipBack" x1="0.2" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#FDEBDD"/><stop offset="1" stop-color="#F9DDC9"/>
+    </linearGradient>
+    <radialGradient id="hollow" cx="0.4" cy="0.38" r="0.68">
+      <stop offset="0" stop-color="#CC8566"/><stop offset="0.4" stop-color="#DA9C7E"/><stop offset="0.72" stop-color="#EDBDA2"/><stop offset="0.95" stop-color="#FAE0CC"/>
+    </radialGradient>
+    <radialGradient id="bub" cx="0.3" cy="0.27" r="0.78">
+      <stop offset="0" stop-color="#FFF6EC"/><stop offset="0.55" stop-color="#FDE9D8"/><stop offset="0.76" stop-color="#EFC0A5"/><stop offset="1" stop-color="#C97F60"/>
+    </radialGradient>
+    <radialGradient id="bubBack" cx="0.3" cy="0.27" r="0.78">
+      <stop offset="0" stop-color="#FDE8D9"/><stop offset="0.55" stop-color="#F8D6C1"/><stop offset="0.78" stop-color="#E0A286"/><stop offset="1" stop-color="#BC7354"/>
+    </radialGradient>
+    <path id="front" d="M236,214 C268,216 296,192 335,201 C372,210 372,242 388,262 C402,280 426,294 424,332 C422,362 396,366 382,386 C372,402 372,428 336,440 C306,450 294,436 268,440 C244,444 228,462 192,452 C160,444 162,418 142,402 C116,384 90,382 88,350 C87,320 108,312 112,288 C116,262 112,232 152,214 C184,200 206,212 236,214 Z"/>
+    <path id="bl" d="M140,84 C164,84 186,60 222,80 C258,98 248,128 258,150 C272,184 256,234 226,262 C190,300 150,330 112,316 C84,308 84,292 62,278 C34,264 22,244 30,214 C34,194 18,182 21,156 C24,122 52,126 68,104 C82,78 112,84 140,84 Z"/>
+    <path id="br" d="M352,126 C376,130 396,108 426,122 C458,134 446,156 468,174 C490,192 496,212 488,234 C480,256 494,272 482,296 C468,324 434,322 410,320 C370,318 300,290 278,248 C242,234 250,204 258,182 C246,150 284,148 302,134 C320,118 336,122 352,126 Z"/>
+    <path id="cl" d="M30,214 C34,194 18,182 21,156 C24,122 52,126 68,104 C82,78 112,84 140,84 C158,85 160,110 140,114 C116,118 102,112 90,130 C76,148 52,148 50,172 C49,190 60,204 54,218 C48,230 26,230 30,214 Z"/>
+    <path id="cr" d="M258,182 C246,150 284,148 302,134 C320,118 336,122 352,126 C376,130 396,108 426,122 C446,132 440,156 418,152 C394,146 378,164 350,158 C330,152 322,158 312,168 C300,178 292,180 290,194 C286,210 264,202 258,182 Z"/>
+    <path id="ca" d="M88,350 C87,320 108,312 112,288 C116,262 112,232 152,214 C184,200 206,212 236,214 C247,215 258,212 269,209 C292,202 300,226 282,238 C264,252 246,258 226,256 C204,254 184,248 172,264 C160,282 164,304 146,322 C134,334 138,352 122,366 C106,378 89,372 88,350 Z"/>
+    <path id="cb" d="M388,262 C402,280 426,294 424,332 C422,362 396,366 382,386 C372,402 372,428 336,440 C316,446 300,428 312,412 C324,398 334,396 340,376 C346,352 378,346 382,326 C386,306 366,296 360,280 C354,258 376,246 388,262 Z"/>
+    <clipPath id="inFront"><use xlink:href="#front"/></clipPath>
+    <clipPath id="inBl"><use xlink:href="#bl"/></clipPath>
+    <clipPath id="inBr"><use xlink:href="#br"/></clipPath>
+  </defs>
+  <g transform="translate(0,-8)">
+    <g id="back-cracker-left">
+      <use xlink:href="#bl" fill="url(#back)"/>
+      <g clip-path="url(#inBl)">
+        <use xlink:href="#cl" transform="translate(6,9)" fill="#CF8A6C" opacity="0.75"/>
+        <use xlink:href="#br" fill="none" stroke="#B87052" stroke-width="24" opacity="0.75"/>
+        <use xlink:href="#front" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)" fill="none" stroke="#A8654A" stroke-width="24" opacity="0.65"/>
+      </g>
+      <use xlink:href="#cl" fill="url(#lipBack)"/>
+    </g>
+    <g id="back-cracker-right">
+      <use xlink:href="#br" fill="url(#back)"/>
+      <g clip-path="url(#inBr)">
+        <use xlink:href="#cr" transform="translate(5,10)" fill="#CF8A6C" opacity="0.75"/>
+        <use xlink:href="#front" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)" fill="none" stroke="#A8654A" stroke-width="24" opacity="0.65"/>
+      </g>
+      <use xlink:href="#cr" fill="url(#lipBack)"/>
+    </g>
+    <g id="back-bubbles" fill="url(#bubBack)">
+      <circle cx="118" cy="152" r="15"/><circle cx="172" cy="126" r="19"/><circle cx="218" cy="108" r="13"/><circle cx="86" cy="200" r="17"/><circle cx="208" cy="168" r="14"/><circle cx="68" cy="248" r="13"/><circle cx="148" cy="182" r="11"/>
+      <circle cx="396" cy="182" r="13"/><circle cx="440" cy="196" r="18"/><circle cx="414" cy="222" r="10"/><circle cx="462" cy="250" r="14"/><circle cx="450" cy="290" r="11"/>
+    </g>
+    <g id="front-cracker-base" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)">
+      <use xlink:href="#front" fill="url(#face)"/>
+    </g>
+    <g id="front-hollow" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)">
+      <path d="M178,322 C176,286 216,280 240,276 C272,262 298,282 318,292 C346,304 340,336 328,352 C316,374 292,366 270,372 C244,384 226,364 206,360 C184,356 178,342 178,322 Z" fill="url(#hollow)"/>
+    </g>
+    <g id="front-rim-curls" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)">
+      <g clip-path="url(#inFront)" fill="#CB8364" opacity="0.8">
+        <use xlink:href="#ca" transform="translate(8,10)"/>
+        <use xlink:href="#cb" transform="translate(-10,-4)"/>
+      </g>
+      <use xlink:href="#ca" fill="url(#lipA)"/>
+      <use xlink:href="#cb" fill="url(#lipB)"/>
+    </g>
+    <g id="front-bubbles" fill="url(#bub)" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)">
+      <circle cx="324" cy="238" r="20"/><circle cx="342" cy="278" r="12"/><circle cx="204" cy="290" r="15"/><circle cx="276" cy="280" r="12"/><circle cx="306" cy="334" r="18"/><circle cx="168" cy="352" r="14"/><circle cx="208" cy="386" r="21"/><circle cx="158" cy="390" r="13"/><circle cx="244" cy="422" r="14"/><circle cx="282" cy="394" r="16"/>
+    </g>
+    <g id="highlights" fill="none" stroke="#FFFDF9" stroke-width="13" stroke-linecap="round" opacity="0.9" transform="translate(256,327) rotate(-5) scale(1.03,1) translate(-256,-327)">
+      <path d="M133,272 C134,248 146,236 166,230"/>
+      <path d="M400,312 C404,334 388,346 372,360"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDF0F6"/><stop offset="1" stop-color="#7FB0C4"/></linearGradient>
+  <linearGradient id="pud" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0BC6C"/><stop offset="1" stop-color="#CE8E42"/></linearGradient>
+  <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFDFA0"/><stop offset="1" stop-color="#F0BC70"/></linearGradient>
+  <radialGradient id="pom" cx="0.35" cy="0.3" r="0.75"><stop offset="0" stop-color="#FF6478"/><stop offset="0.55" stop-color="#D5173A"/><stop offset="1" stop-color="#A30D2A"/></radialGradient>
+  <linearGradient id="apr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFAE3C"/><stop offset="1" stop-color="#E06C0C"/></linearGradient>
+  <linearGradient id="wal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D2965A"/><stop offset="1" stop-color="#A56A38"/></linearGradient>
+  <!-- walnut half, about 100 x 74 -->
+  <g id="nut">
+    <path fill="url(#wal)" d="M-49,-2 C-52,-18 -38,-24 -30,-25 C-28,-38 -10,-40 0,-32 C10,-42 30,-38 32,-26 C46,-24 52,-10 46,0 C54,12 44,28 30,26 C26,38 8,40 0,31 C-10,40 -28,36 -31,25 C-44,26 -54,12 -49,-2 Z"/>
+    <path fill="#EFC184" d="M-39,-5 C-40,-17 -24,-19 -22,-14 C-20,-30 -4,-29 -5,-17 C-4,-10 -12,-8 -18,-8 C-24,-6 -30,2 -39,-5 Z M6,-19 C6,-33 25,-31 24,-18 C36,-18 42,-7 33,-5 C25,-3 22,-11 16,-10 C10,-9 5,-12 6,-19 Z M-39,10 C-32,3 -24,13 -18,9 C-10,4 -3,11 -6,19 C-6,31 -22,29 -22,18 C-28,21 -40,19 -39,10 Z M6,12 C12,5 20,12 27,9 C36,5 43,15 33,19 C28,21 25,17 23,18 C24,30 7,31 6,21 Z"/>
+    <path fill="none" stroke="#80491F" stroke-width="7" stroke-linecap="round" d="M-40,2 C-24,-6 -16,6 0,0 C14,-6 26,6 41,0"/>
+  </g>
+  <!-- seed, about 33 long -->
+  <g id="seed">
+    <path fill="url(#pom)" d="M-16,3 C-17,-9 -5,-13 5,-11 C13,-9 18,-3 17,2 C15,10 4,13 -4,12 C-11,11 -15,8 -16,3 Z"/>
+    <ellipse cx="-5" cy="-4" rx="5" ry="3.5" fill="#FFC4CB"/>
+  </g>
+  <g id="grain">
+    <ellipse rx="15" ry="11" fill="#FFF0C4"/>
+    <path fill="#DFAE66" d="M-14,3 C-6,12 9,11 14,2 C8,7 -6,8 -14,3 Z"/>
+  </g>
+</defs>
+
+<g id="shadow"><ellipse cx="256" cy="398" rx="98" ry="10" fill="#8FB4C2" opacity="0.35"/></g>
+
+<g id="bowl-foot">
+  <path fill="url(#glass)" d="M222,354 L290,354 C292,378 320,382 346,388 C356,402 320,410 256,410 C192,410 156,402 166,388 C192,382 220,378 222,354 Z"/>
+  <path fill="#5F93A8" d="M166,388 C176,400 216,401 256,401 C296,401 336,400 346,388 C356,402 320,410 256,410 C192,410 156,402 166,388 Z"/>
+</g>
+
+<g id="bowl-back">
+  <path fill="url(#glass)" d="M22,204 C22,152 127,110 256,110 C385,110 490,152 490,204 C484,300 392,366 256,366 C120,366 28,300 22,204 Z"/>
+</g>
+
+<g id="pudding-body">
+  <path fill="url(#pud)" d="M40,214 C40,166 137,130 256,130 C375,130 472,166 472,214 C464,294 378,349 256,349 C134,349 48,294 40,214 Z"/>
+</g>
+
+<g id="grains-in-glass">
+  <use href="#grain" transform="translate(70,271) rotate(35)"/>
+  <use href="#grain" transform="translate(108,302) rotate(-20)"/>
+  <use href="#grain" transform="translate(148,321) rotate(25)"/>
+  <use href="#grain" transform="translate(194,318) rotate(-35)"/>
+  <use href="#grain" transform="translate(230,335) rotate(10)"/>
+  <use href="#grain" transform="translate(278,318) rotate(30)"/>
+  <use href="#grain" transform="translate(320,334) rotate(-15)"/>
+  <use href="#grain" transform="translate(362,314) rotate(20)"/>
+  <use href="#grain" transform="translate(407,302) rotate(-30)"/>
+  <use href="#grain" transform="translate(445,268) rotate(-50)"/>
+</g>
+
+<g id="pudding-surface">
+  <ellipse cx="256" cy="212" rx="216" ry="85" fill="url(#top)"/>
+</g>
+
+<g id="surface-grains">
+  <use href="#grain" transform="translate(108,177) rotate(-25)"/>
+  <use href="#grain" transform="translate(95,252) rotate(20)"/>
+  <use href="#grain" transform="translate(203,214) rotate(40)"/>
+  <use href="#grain" transform="translate(312,186) rotate(-30)"/>
+  <use href="#grain" transform="translate(398,169) rotate(25)"/>
+  <use href="#grain" transform="translate(428,238) rotate(-20)"/>
+  <use href="#grain" transform="translate(262,281) rotate(10)"/>
+</g>
+
+<g id="apricot-pieces" fill="url(#apr)">
+  <path d="M52,212 C58,190 90,186 114,196 C128,206 118,230 96,234 C72,238 48,230 52,212 Z"/>
+  <path d="M230,140 C248,128 286,132 294,148 C300,166 274,176 252,172 C232,170 220,152 230,140 Z"/>
+  <path d="M396,197 C414,183 448,193 454,211 C456,229 430,237 410,231 C392,225 384,209 396,197 Z"/>
+  <path d="M190,270 C198,252 232,248 250,260 C260,274 244,292 222,292 C200,294 184,284 190,270 Z"/>
+  <g fill="#FFD083">
+    <ellipse cx="80" cy="204" rx="17" ry="7" transform="rotate(-12 80 204)"/>
+    <ellipse cx="253" cy="143" rx="17" ry="7" transform="rotate(-8 253 143)"/>
+    <ellipse cx="417" cy="202" rx="17" ry="7" transform="rotate(14 417 202)"/>
+    <ellipse cx="214" cy="264" rx="18" ry="7" transform="rotate(-8 214 264)"/>
+  </g>
+</g>
+
+<g id="walnut-halves">
+  <use href="#nut" transform="translate(176,176) rotate(-18)"/>
+  <use href="#nut" transform="translate(335,247) rotate(20)"/>
+</g>
+
+<g id="pistachio-sprinkle">
+  <g fill="#86AE32">
+    <path d="M230,205 l16,-8 9,12 -15,8z M260,194 l17,3 -4,14 -15,-4z M279,207 l15,4 -7,13 -13,-6z M248,218 l17,-2 4,13 -17,4z M222,224 l14,0 2,13 -15,2z M264,233 l13,-3 6,11 -14,5z"/>
+  </g>
+  <g fill="#B4D455">
+    <circle cx="258" cy="208" r="6"/><circle cx="240" cy="191" r="5"/><circle cx="290" cy="197" r="5"/><circle cx="244" cy="238" r="5"/><circle cx="268" cy="220" r="5"/><circle cx="219" cy="209" r="5"/>
+  </g>
+</g>
+
+<g id="pomegranate-seeds">
+  <use href="#seed" transform="translate(129,226) rotate(20)"/>
+  <use href="#seed" transform="translate(159,242) rotate(-30)"/>
+  <use href="#seed" transform="translate(124,254) rotate(50)"/>
+  <use href="#seed" transform="translate(157,269) rotate(5)"/>
+  <use href="#seed" transform="translate(184,233) rotate(-55)"/>
+  <use href="#seed" transform="translate(338,158) rotate(-20)"/>
+  <use href="#seed" transform="translate(367,172) rotate(35)"/>
+  <use href="#seed" transform="translate(344,188) rotate(10)"/>
+  <use href="#seed" transform="translate(312,142) rotate(30)"/>
+  <use href="#seed" transform="translate(294,170) rotate(-40)"/>
+  <use href="#seed" transform="translate(410,248) rotate(-25)"/>
+  <use href="#seed" transform="translate(394,268) rotate(-40)"/>
+  <use href="#seed" transform="translate(290,285) rotate(20)"/>
+</g>
+
+<g id="bowl-front-rim">
+  <path fill="#B5DAE6" d="M22,204 C22,256 127,298 256,298 C385,298 490,256 490,204 L489,220 C478,274 378,316 256,316 C134,316 34,274 23,220 Z"/>
+  <path fill="none" stroke="#5F98AF" stroke-width="7" d="M22,204 C22,152 127,110 256,110 C385,110 490,152 490,204 C490,256 385,298 256,298 C127,298 22,256 22,204 Z"/>
+  <path fill="none" stroke="#5F98AF" stroke-width="7" d="M23,220 C34,300 134,362 256,362 C378,362 478,300 489,220"/>
+</g>
+
+<g id="glass-highlights" fill="none" stroke="#F4FCFF" stroke-linecap="round">
+  <path stroke-width="14" d="M52,268 C68,296 94,317 124,331"/>
+  <path stroke-width="8" d="M54,240 C92,276 140,295 190,303" opacity="0.9"/>
+  <path stroke-width="8" d="M200,392 C212,388 224,386 232,376"/>
+</g>
+</svg>

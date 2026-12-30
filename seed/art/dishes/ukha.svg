@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="wall" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#F4EFE6"/><stop offset=".45" stop-color="#EDE6DA"/><stop offset="1" stop-color="#C2B59F"/></linearGradient>
+ <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FCFAF5"/><stop offset="1" stop-color="#D8CEBC"/></linearGradient>
+ <radialGradient id="soup" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#FCDF74"/><stop offset=".65" stop-color="#F5C644"/><stop offset="1" stop-color="#E6AA2A"/></radialGradient>
+ <linearGradient id="fish" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#FAA47C"/><stop offset="1" stop-color="#E9704A"/></linearGradient>
+ <linearGradient id="pot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8D2"/><stop offset="1" stop-color="#F9E394"/></linearGradient>
+ <linearGradient id="car" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FA8A28"/><stop offset="1" stop-color="#DD5F12"/></linearGradient>
+ <clipPath id="open"><ellipse cx="256" cy="201" rx="212" ry="99"/></clipPath>
+</defs>
+<g id="shadow"></g>
+<g id="bowl-foot">
+ <path d="M162 385 L167 414 C185 430 327 430 345 414 L350 385 Z" fill="#B5A790"/>
+</g>
+<g id="bowl-outside">
+ <path d="M21 201 C24 300 90 385 164 405 C210 420 302 420 348 405 C422 385 488 300 491 201 Z" fill="url(#wall)"/>
+</g>
+<g id="bowl-rim">
+ <ellipse cx="256" cy="201" rx="235" ry="115" fill="url(#rim)"/>
+ <path d="M21 201 C21 265 126 316 256 316 S491 265 491 201 C483 260 380 303 256 303 S29 260 21 201Z" fill="#C4B7A1"/>
+ <ellipse cx="256" cy="201" rx="212" ry="99" fill="#BDAE93"/>
+</g>
+<g id="broth">
+ <g clip-path="url(#open)"><ellipse cx="256" cy="217" rx="218" ry="99" fill="url(#soup)"/></g>
+</g>
+<g id="submerged-edges" clip-path="url(#open)">
+ <path d="M168 210 C170 258 204 278 256 276 C310 276 346 256 348 210Z" fill="#EC7C45" opacity=".55"/>
+ <path d="M74 206 L80 243 L126 259 L153 238 L151 205Z" fill="#FFF3B0" opacity=".65"/>
+ <path d="M358 190 L363 228 L404 238 L433 216 L433 184Z" fill="#FFF3B0" opacity=".65"/>
+ <ellipse cx="156" cy="267" rx="34" ry="21" fill="#E46A10" opacity=".55"/>
+</g>
+<g id="potatoes">
+ <g>
+  <path d="M72 188 L104 166 L150 176 L151 209 L122 226 L77 215Z" fill="#D9A53E"/>
+  <path d="M72 188 L104 166 L150 176 L120 197Z" fill="url(#pot)"/>
+  <path d="M72 188 L120 197 L122 226 L77 215Z" fill="#F7DC85"/>
+ </g>
+ <g>
+  <path d="M358 169 L394 153 L433 168 L430 197 L398 213 L362 199Z" fill="#D29C36"/>
+  <path d="M358 169 L394 153 L433 168 L398 184Z" fill="url(#pot)"/>
+  <path d="M358 169 L398 184 L398 213 L362 199Z" fill="#F7DC85"/>
+ </g>
+ <g>
+  <path d="M286 262 L318 245 L361 254 L359 279 L329 295 L289 286Z" fill="#C98F2C"/>
+  <path d="M286 262 L318 245 L361 254 L330 271Z" fill="url(#pot)"/>
+  <path d="M286 262 L330 271 L329 295 L289 286Z" fill="#F7DC85"/>
+ </g>
+</g>
+<g id="carrots">
+ <g fill="#B4480C"><ellipse cx="156" cy="256" rx="35" ry="22"/><ellipse cx="385" cy="245" rx="35" ry="22"/><ellipse cx="197" cy="137" rx="32" ry="20"/></g>
+ <g fill="url(#car)"><ellipse cx="156" cy="247" rx="35" ry="22"/><ellipse cx="385" cy="236" rx="35" ry="22"/><ellipse cx="197" cy="129" rx="32" ry="20"/></g>
+ <g fill="#FFA84A"><ellipse cx="154" cy="246" rx="15" ry="9"/><ellipse cx="383" cy="235" rx="15" ry="9"/><ellipse cx="195" cy="128" rx="13" ry="8"/></g>
+</g>
+<g id="fish-chunk">
+ <path d="M170 190 C172 150 212 131 260 132 C314 133 348 158 346 194 L344 218 C336 240 300 248 272 238 Q258 228 244 239 C214 251 176 240 171 214Z" fill="#CC5A35"/>
+ <path d="M170 190 C172 150 212 131 260 132 C314 133 348 158 346 194 C343 218 300 228 272 217 Q258 205 244 218 C214 231 172 220 170 190Z" fill="url(#fish)"/>
+</g>
+<g id="fish-skin">
+ <path d="M170 192 C169 151 210 129 260 130 C315 131 350 157 347 196 L345 218 Q340 226 332 230 L332 196 C329 169 301 151 259 150 C218 149 188 164 172 196Z" fill="#A3ADB2"/>
+ <path d="M190 154 C208 141 232 137 260 138 C298 139 326 152 337 174" fill="none" stroke="#E3E9EA" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g id="fish-flakes" fill="none" stroke="#FFE6D2" stroke-width="12" stroke-linecap="round">
+ <path d="M196 191 Q214 163 254 164"/>
+ <path d="M216 209 Q233 185 273 184"/>
+ <path d="M278 164 Q307 170 319 192"/>
+</g>
+<g id="dill" fill="none" stroke="#4E8B3A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M268 126 Q298 115 342 120 M283 122 L287 104 M283 122 L297 137 M303 118 L312 101 M304 118 L320 135 M323 118 L338 106 M323 119 L340 133"/>
+ <path d="M84 262 Q106 248 130 218 M96 249 L76 245 M96 249 L103 270 M109 235 L89 227 M110 235 L130 243 M120 224 L109 208"/>
+ <path d="M208 281 Q235 264 280 265 M222 273 L208 260 M223 273 L232 292 M242 266 L237 248 M243 266 L257 285 M262 265 L272 250 M262 265 L278 279"/>
+</g>
+<g id="broth-highlights" fill="none" stroke="#FFF6CC" stroke-linecap="round">
+ <path d="M75 238 Q90 262 118 275" stroke-width="10" opacity=".8"/>
+ <path d="M370 275 Q403 264 424 247" stroke-width="10" opacity=".7"/>
+ <path d="M268 112 Q330 113 372 130" stroke-width="8" opacity=".6"/>
+</g>
+</svg>

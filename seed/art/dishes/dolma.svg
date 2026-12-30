@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#F1F5F8"/><stop offset="1" stop-color="#CBD7E2"/></linearGradient>
+<linearGradient id="rb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C2D255"/><stop offset="0.6" stop-color="#A2B23A"/><stop offset="1" stop-color="#6F7C2C"/></linearGradient>
+<linearGradient id="rt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6F290"/><stop offset="0.6" stop-color="#C2D255"/><stop offset="1" stop-color="#8A9A34"/></linearGradient>
+<radialGradient id="pg" cx="0.3" cy="0.3" r="0.85"><stop offset="0" stop-color="#D2F896"/><stop offset="0.55" stop-color="#98E25A"/><stop offset="1" stop-color="#62B23C"/></radialGradient>
+<radialGradient id="rc" cx="0.35" cy="0.25" r="0.85"><stop offset="0" stop-color="#FFF6D8"/><stop offset="1" stop-color="#EBD498"/></radialGradient>
+<path id="roll" d="M-54,-27 C-24,-30 24,-30 54,-27 C66,-25 72,-13 72,0 C72,13 66,25 54,27 C24,30 -24,30 -54,27 C-66,25 -72,13 -72,0 C-72,-13 -66,-25 -54,-27Z"/>
+</defs>
+<g id="plate" transform="translate(0,-28)">
+<ellipse cx="256" cy="425" rx="237" ry="51" fill="#A6B7C7"/>
+<ellipse cx="256" cy="418" rx="237" ry="46" fill="url(#pl)"/>
+<ellipse cx="256" cy="418" rx="206" ry="33" fill="#DAE4EC"/>
+</g>
+<g id="roll-back" transform="translate(0,-28)"><use xlink:href="#roll" transform="translate(293,397) rotate(8)" fill="url(#rb)"/></g>
+<g id="roll-front" transform="translate(0,-28)"><use xlink:href="#roll" transform="translate(422,397) rotate(-8)" fill="url(#rb)"/></g>
+<g id="roll-top" transform="translate(0,-28)">
+<use xlink:href="#roll" transform="translate(358,350) rotate(-4)" fill="#56621F"/>
+<use xlink:href="#roll" transform="translate(358,341) rotate(-4)" fill="url(#rt)"/>
+</g>
+<g id="leaf-veins" transform="translate(0,-28)" fill="none" stroke="#586424" stroke-width="8" stroke-linecap="round">
+<g transform="translate(293,397) rotate(8)">
+<path d="M-12,-3 Q18,-10 52,-6M-12,13 Q18,8 46,13"/>
+<path d="M-46,-24 Q-42,5 -16,24" stroke-width="11"/>
+</g>
+<g transform="translate(422,397) rotate(-8)">
+<path d="M12,-3 Q-18,-10 -52,-6M12,13 Q-18,8 -46,13"/>
+<path d="M46,-24 Q42,5 16,24" stroke-width="11"/>
+</g>
+<g transform="translate(358,341) rotate(-4)">
+<path d="M-58,-4 Q-25,-13 8,-8M-55,13 Q-20,8 16,13"/>
+<path d="M29,-25 Q31,3 56,18" stroke="#F4FBB8" stroke-width="9"/>
+<path d="M17,-26 Q19,7 46,25" stroke-width="11"/>
+</g>
+</g>
+<g id="pepper-body" transform="translate(-9,10) scale(0.86)">
+<path fill="url(#pg)" d="M70,217 C92,196 232,196 254,217 C286,232 292,272 280,320 C268,370 265,400 251,428 C240,450 205,452 190,438 C178,456 144,456 132,438 C116,454 82,448 72,426 C58,398 54,370 43,320 C32,268 40,232 70,217Z"/>
+</g>
+<g id="pepper-lobes" transform="translate(-9,10) scale(0.86)" fill="#56A436">
+<path d="M104,252 C90,300 102,390 132,440 C120,385 110,310 104,252Z" stroke="#56A436" stroke-width="5" stroke-linejoin="round"/>
+<path d="M220,252 C234,300 220,390 190,440 C204,385 214,310 220,252Z" stroke="#56A436" stroke-width="5" stroke-linejoin="round"/>
+</g>
+<g id="pepper-opening" transform="translate(-9,10) scale(0.86)">
+<ellipse cx="162" cy="222" rx="98" ry="34" fill="#D0F49A"/>
+<ellipse cx="162" cy="222" rx="84" ry="25" fill="#3C7A2A"/>
+</g>
+<g id="rice-filling" transform="translate(-9,10) scale(0.86)">
+<path fill="url(#rc)" d="M80,223 C80,207 92,198 104,196 C106,176 126,167 141,170 C152,153 184,153 195,169 C214,165 230,180 228,196 C241,201 247,212 244,223 C230,240 200,247 162,247 C122,247 92,240 80,223Z"/>
+<path d="M103,214l10,-5M128,190l9,6M164,171l11,3M197,189l8,8M217,216l11,3M150,213l10,-4M122,232l11,2M186,232l10,-5M177,200l2,10" stroke="#CDAE66" stroke-width="7" stroke-linecap="round" fill="none"/>
+</g>
+<g id="filling-flecks" transform="translate(-9,10) scale(0.86)" fill="#B5532F">
+<ellipse cx="119" cy="211" rx="10" ry="8"/>
+<ellipse cx="153" cy="188" rx="11" ry="8"/>
+<ellipse cx="196" cy="211" rx="11" ry="8"/>
+<ellipse cx="160" cy="232" rx="10" ry="8"/>
+<ellipse cx="219" cy="229" rx="9" ry="7"/>
+</g>
+<g id="pepper-cap" transform="translate(-9,10) scale(0.86) translate(73,190) rotate(-52)">
+<ellipse cx="0" cy="9" rx="55" ry="29" fill="#3C7A2A"/>
+<path fill="url(#pg)" d="M-55,4 C-55,-14 -36,-27 -17,-23 C-8,-33 12,-33 20,-23 C40,-27 56,-12 55,4 C52,22 28,29 0,29 C-30,29 -53,21 -55,4Z"/>
+</g>
+<g id="pepper-stem" transform="translate(-9,10) scale(0.86) translate(73,190) rotate(-52)">
+<ellipse cx="0" cy="-2" rx="20" ry="10" fill="#4E9A30"/>
+<path d="M0,-4 Q-2,-30 13,-47" fill="none" stroke="#4E9A30" stroke-width="19" stroke-linecap="round"/>
+</g>
+<g id="highlights" transform="translate(-9,10) scale(0.86)" fill="none" stroke="#F4FFE2" stroke-linecap="round" opacity="0.9">
+<path d="M65,272 Q58,308 72,358" stroke-width="19"/>
+<path d="M142,272 Q134,315 145,365" stroke-width="22"/>
+</g>
+</svg>

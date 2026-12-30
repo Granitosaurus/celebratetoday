@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF9F3"/><stop offset="1" stop-color="#E6E0D3"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9D2C4"/><stop offset="1" stop-color="#B4AA99"/></linearGradient>
+<linearGradient id="meat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E49C62"/><stop offset=".55" stop-color="#C87840"/><stop offset="1" stop-color="#955029"/></linearGradient>
+<radialGradient id="mu" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#F8D04A"/><stop offset=".65" stop-color="#E2AE2B"/><stop offset="1" stop-color="#B98310"/></radialGradient>
+<path id="roll" d="M-95-45C-72-49-50-42-22-45S30-48 55-44S92-49 110-42C128-36 137-20 135-2C138 18 128 37 108 43C88 49 70 42 45 45S0 48-28 44S-70 49-98 44C-122 41-136 24-135 3C-138-18-122-42-95-45Z"/>
+</defs>
+<g id="plate-shadow"><ellipse cx="259" cy="264" rx="235" ry="222" fill="#A79D8C" opacity=".5"/></g>
+<g id="plate"><ellipse cx="254" cy="254" rx="234" ry="222" fill="url(#rim)"/></g>
+<g id="plate-rim"><ellipse cx="253" cy="252" rx="212" ry="201" fill="url(#pl)"/></g>
+<g id="roll-shadows" fill="#8F8373" opacity=".65">
+<use href="#roll" transform="translate(154 162) rotate(-45)"/>
+<use href="#roll" transform="translate(228 236) rotate(-45)"/>
+<use href="#roll" transform="translate(302 310) rotate(-45)"/>
+</g>
+<g id="roll-back"><use href="#roll" fill="url(#meat)" transform="translate(146 150) rotate(-45)"/></g>
+<g id="roll-middle"><use href="#roll" fill="url(#meat)" transform="translate(220 224) rotate(-45)"/></g>
+<g id="roll-front"><use href="#roll" fill="url(#meat)" transform="translate(294 298) rotate(-45)"/></g>
+<g id="meat-flecks" fill="#73361C">
+<g transform="translate(146 150) rotate(-45)"><circle cx="-108" cy="10" r="7"/><circle cx="-38" cy="-22" r="6"/><circle cx="33" cy="24" r="7"/><circle cx="104" cy="-14" r="6"/></g>
+<g transform="translate(220 224) rotate(-45)"><circle cx="-106" cy="-15" r="6"/><circle cx="-30" cy="25" r="7"/><circle cx="40" cy="-23" r="6"/><circle cx="111" cy="12" r="7"/></g>
+<g transform="translate(294 298) rotate(-45)"><circle cx="-111" cy="4" r="6"/><circle cx="-37" cy="-18" r="7"/><circle cx="32" cy="27" r="6"/><circle cx="103" cy="-19" r="7"/></g>
+</g>
+<g id="roll-highlights" fill="none" stroke="#F6BC82" stroke-width="13" stroke-linecap="round" opacity=".85">
+<path transform="translate(146 150) rotate(-45)" d="M-104-24Q0-31 102-25"/>
+<path transform="translate(220 224) rotate(-45)" d="M-104-24Q0-31 102-25"/>
+<path transform="translate(294 298) rotate(-45)" d="M-104-24Q0-31 102-25"/>
+</g>
+<g id="grill-marks" fill="none" stroke="#3F1D10" stroke-width="15" stroke-linecap="round">
+<path transform="translate(146 150) rotate(-45)" d="M-81-33Q-61 0-63 33M-11-33Q9 0 7 33M59-33Q79 0 77 33"/>
+<path transform="translate(220 224) rotate(-45)" d="M-76-33Q-56 0-58 33M-6-33Q14 0 12 33M64-33Q84 0 82 33"/>
+<path transform="translate(294 298) rotate(-45)" d="M-81-33Q-61 0-63 33M-11-33Q9 0 7 33M59-33Q79 0 77 33"/>
+</g>
+<g id="mustard">
+<path d="M376 326C398 322 409 339 417 353C431 374 425 403 402 415C384 425 369 417 352 416C327 414 313 394 320 374C325 357 340 355 349 343C356 333 364 328 376 326Z" fill="url(#mu)"/>
+</g>
+<g id="mustard-highlight"><path d="M343 378Q346 357 370 347" fill="none" stroke="#FFE68A" stroke-width="14" stroke-linecap="round"/></g>
+</svg>

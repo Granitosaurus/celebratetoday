@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="wall" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#F4F1EA"/><stop offset="0.5" stop-color="#E8E3DA"/><stop offset="1" stop-color="#CFC8BC"/>
+</linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#FCFAF6"/><stop offset="0.6" stop-color="#F4F1EA"/><stop offset="1" stop-color="#E2DDD3"/>
+</linearGradient>
+<linearGradient id="crust" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#EBA23C"/><stop offset="1" stop-color="#CC7A22"/>
+</linearGradient>
+<radialGradient id="batter" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#FFEC9E"/><stop offset="0.65" stop-color="#FFE07A"/><stop offset="1" stop-color="#F9C956"/>
+</radialGradient>
+<radialGradient id="cherry" cx="0.35" cy="0.3" r="0.8">
+<stop offset="0" stop-color="#A51D42"/><stop offset="0.55" stop-color="#7A1230"/><stop offset="1" stop-color="#4C081C"/>
+</radialGradient>
+<radialGradient id="stain">
+<stop offset="0.6" stop-color="#C9534A" stop-opacity="0.8"/><stop offset="1" stop-color="#C9534A" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="sugar">
+<stop offset="0" stop-color="#FFFBEA" stop-opacity="0.95"/><stop offset="0.5" stop-color="#FFF8E2" stop-opacity="0.7"/><stop offset="1" stop-color="#FFF6DC" stop-opacity="0"/>
+</radialGradient>
+<path id="dome" fill="url(#cherry)" d="M-31 5C-31 -17 -18 -30 0 -30C18 -30 31 -17 31 5C31 10 26 12 20 11C12 9 7 15 -1 14C-9 13 -13 9 -21 11C-27 13 -31 10 -31 5Z"/>
+<g id="glint">
+<ellipse cx="-11" cy="-15" rx="10" ry="7" fill="#E9728F" transform="rotate(-30 -11 -15)"/>
+<circle cx="-13" cy="-17" r="3.5" fill="#FFD3DD"/>
+</g>
+</defs>
+<g id="shadow">
+<path fill="#B4AB9D" d="M20 217L28 278A228 158 0 0 0 484 278L492 217Z"/>
+</g>
+<g id="dish-wall">
+<path fill="url(#wall)" d="M20 217L28 268A228 158 0 0 0 484 268L492 217Z"/>
+</g>
+<g id="dish-rim">
+<ellipse cx="256" cy="217" rx="236" ry="148" fill="#BDB4A6"/>
+<ellipse cx="256" cy="215" rx="233" ry="143" fill="url(#rim)"/>
+<ellipse cx="256" cy="217" rx="213" ry="129" fill="#C4BBAD"/>
+</g>
+<g id="browned-edge">
+<path fill="url(#crust)" d="M465 217C467 238 456 251 446 264C436 285 408 295 386 311C362 325 340 325 312 336C290 345 258 341 232 343C200 343 180 331 150 324C124 313 106 303 82 279C68 267 52 250 50 226C44 205 54 187 68 172C77 152 100 142 126 130C145 112 176 110 206 100C236 94 258 98 286 93C318 93 338 105 370 108C394 121 424 132 436 154C456 169 463 193 465 217Z"/>
+<g fill="none" stroke="#F7BC58" stroke-width="7" stroke-linecap="round">
+<path d="M66 193Q68 180 80 172"/><path d="M98 148Q108 136 126 133"/><path d="M162 114Q175 109 190 111"/><path d="M232 101Q245 98 260 101"/>
+</g>
+</g>
+<g id="batter">
+<path fill="url(#batter)" d="M434 217C438 236 423 246 416 260C404 280 378 280 360 296C338 310 312 303 288 312C262 321 240 310 214 312C186 312 174 298 148 294C122 288 114 272 98 260C80 248 80 232 78 216C76 198 92 188 98 172C110 154 134 154 154 138C176 126 200 130 224 119C250 112 270 122 296 120C324 118 340 134 366 138C390 146 396 162 414 174C430 186 432 202 434 217Z"/>
+</g>
+<g id="juice-stains" fill="url(#stain)">
+<ellipse cx="180" cy="164" rx="43" ry="26"/><ellipse cx="264" cy="155" rx="42" ry="26"/><ellipse cx="342" cy="167" rx="43" ry="26"/>
+<ellipse cx="128" cy="219" rx="42" ry="26"/><ellipse cx="216" cy="216" rx="44" ry="28"/><ellipse cx="300" cy="221" rx="42" ry="26"/><ellipse cx="386" cy="219" rx="42" ry="27"/>
+<ellipse cx="172" cy="274" rx="44" ry="26"/><ellipse cx="260" cy="282" rx="42" ry="27"/><ellipse cx="342" cy="271" rx="43" ry="26"/>
+</g>
+<g id="cherries">
+<use xlink:href="#dome" x="180" y="160"/><use xlink:href="#dome" x="264" y="151"/><use xlink:href="#dome" x="342" y="163"/>
+<use xlink:href="#dome" x="128" y="215"/><use xlink:href="#dome" x="216" y="211"/><use xlink:href="#dome" x="300" y="217"/><use xlink:href="#dome" x="386" y="214"/>
+<use xlink:href="#dome" x="172" y="270"/><use xlink:href="#dome" x="260" y="278"/><use xlink:href="#dome" x="342" y="267"/>
+</g>
+<g id="cherry-highlights">
+<use xlink:href="#glint" x="180" y="160"/><use xlink:href="#glint" x="264" y="151"/><use xlink:href="#glint" x="342" y="163"/>
+<use xlink:href="#glint" x="128" y="215"/><use xlink:href="#glint" x="216" y="211"/><use xlink:href="#glint" x="300" y="217"/><use xlink:href="#glint" x="386" y="214"/>
+<use xlink:href="#glint" x="172" y="270"/><use xlink:href="#glint" x="260" y="278"/><use xlink:href="#glint" x="342" y="267"/>
+</g>
+<g id="sugar-dusting" fill="url(#sugar)">
+<ellipse cx="221" cy="171" rx="30" ry="18"/><ellipse cx="341" cy="193" rx="28" ry="14"/><ellipse cx="169" cy="242" rx="34" ry="17"/>
+<ellipse cx="278" cy="248" rx="38" ry="17"/><ellipse cx="389" cy="256" rx="26" ry="15"/><ellipse cx="302" cy="128" rx="28" ry="12"/><ellipse cx="218" cy="303" rx="30" ry="13"/><ellipse cx="111" cy="179" rx="22" ry="13"/>
+</g>
+</svg>

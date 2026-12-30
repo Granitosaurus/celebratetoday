@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0AE"/><stop offset=".5" stop-color="#FCDC68"/><stop offset="1" stop-color="#F2C24A"/></linearGradient>
+<linearGradient id="back" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBD85F"/><stop offset="1" stop-color="#E9B23E"/></linearGradient>
+<linearGradient id="fold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5A93A"/><stop offset="1" stop-color="#C98828"/></linearGradient>
+<linearGradient id="bowl" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#8FD0E8"/><stop offset=".5" stop-color="#58A8CA"/><stop offset="1" stop-color="#3F86A8"/></linearGradient>
+<path id="c" stroke="#B26F23" stroke-width="10" stroke-linejoin="round" d="M-100,4C-102,-18 -86,-34 -66,-44C-48,-62 -30,-56 -10,-66C12,-76 30,-60 50,-62C74,-64 88,-48 90,-30C102,-14 104,8 92,24C86,46 68,48 50,56C32,72 10,64 -10,68C-32,74 -48,62 -64,54C-88,46 -99,28 -100,4Z"/>
+<g id="k">
+<path fill="url(#fold)" stroke="#B26F23" stroke-width="10" stroke-linejoin="round" d="M20,-66C32,-68 40,-61 52,-63C80,-64 86,-44 96,-30C114,-10 100,8 100,24C92,50 72,44 56,58C42,70 28,66 12,68C48,36 62,-18 20,-66Z"/>
+<path fill="none" stroke="#FFF0B0" stroke-width="10" stroke-linecap="round" d="M33,-49C53,-12 46,27 18,56"/>
+</g>
+</defs>
+<g id="bowl-inside"><ellipse cx="256" cy="291" rx="236" ry="44" fill="#2B5B74"/></g>
+<g id="chips-back">
+<g transform="translate(274,142) rotate(-52) scale(.88,.68)"><use href="#c" fill="url(#back)"/><use href="#k"/></g>
+<g transform="translate(134,184) rotate(-146) scale(.86,.7)"><use href="#c" fill="url(#back)"/><use href="#k"/></g>
+<g transform="translate(386,177) rotate(-28) scale(.88,.66)"><use href="#c" fill="url(#back)"/><use href="#k"/></g>
+</g>
+<g id="chips-middle">
+<g transform="translate(206,210) rotate(-112) scale(.84,.76)"><use href="#c" fill="url(#face)"/><use href="#k"/></g>
+<g transform="translate(311,214) rotate(22) scale(.86,.68)"><use href="#c" fill="url(#face)"/><use href="#k"/></g>
+</g>
+<g id="chips-side">
+<g transform="translate(106,262) rotate(152) scale(.86,.68)"><use href="#c" fill="url(#face)"/><use href="#k"/></g>
+<g transform="translate(408,255) rotate(-12) scale(.82,.72)"><use href="#c" fill="url(#face)"/><use href="#k"/></g>
+</g>
+<g id="bowl-outside"><path fill="url(#bowl)" d="M20 291C40 320 135 337 256 337C377 337 472 320 492 291C486 396 422 464 374 481C350 496 162 496 138 481C90 464 26 396 20 291Z"/></g>
+<g id="bowl-rim"><path fill="none" stroke="#BDE6F4" stroke-width="16" stroke-linecap="round" d="M23 292C45 320 137 337 256 337C375 337 467 320 489 292"/></g>
+<g id="chip-front"><use href="#c" transform="translate(252,294) rotate(-7)" fill="url(#face)"/></g>
+<g id="chip-front-curl"><use href="#k" transform="translate(252,294) rotate(-7)"/></g>
+<g id="chip-spots" fill="#B26F23">
+<path d="M204 300C214 290 232 297 229 309C227 320 213 323 204 317C197 312 198 306 204 300Z"/>
+<ellipse cx="236" cy="333" rx="10" ry="8" transform="rotate(25 236 333)"/>
+<ellipse cx="263" cy="265" rx="11" ry="7" transform="rotate(-30 263 265)"/>
+</g>
+<g id="highlights" fill="none" stroke-linecap="round">
+<path stroke="#FFF8D2" stroke-width="14" d="M174 292C177 268 195 251 220 246"/>
+<path stroke="#C5E9F6" stroke-width="18" d="M58 354C72 397 98 431 135 453"/>
+</g>
+</svg>

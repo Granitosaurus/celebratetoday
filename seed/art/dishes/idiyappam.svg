@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FD45E"/><stop offset="1" stop-color="#58AC40"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F6EFDA"/><stop offset="1" stop-color="#CFC098"/></linearGradient>
+<linearGradient id="face" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DDD1B2"/><stop offset="1" stop-color="#BBAA85"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9D2DA"/><stop offset="1" stop-color="#65717D"/></linearGradient>
+<path id="d" d="M-150 0C-150-36-83-66 0-66S150-36 150 0V28C148 42 136 39 131 50C117 54 119 67 100 71C85 70 76 87 54 83C37 81 24 98 0 93C-19 87-38 99-56 88C-74 79-95 86-106 72C-124 70-124 56-138 51C-138 38-151 36-150 26Z"/>
+<path id="t" d="M-150 0C-150-16-134-20-128-29C-120-44-100-40-88-52C-70-59-52-53-36-63C-16-70 0-60 22-65C44-66 54-53 78-54C94-51 102-41 118-35C128-24 146-20 150 0C148 15 136 16 132 28C118 34 118 47 96 49C80 60 62 55 46 64C26 69 10 60-10 67C-32 69-44 58-66 60C-82 52-104 52-112 38C-130 32-132 21-144 15Z"/>
+<path id="lace" d="M-134 24q14 28 34 18t30 24q20 18 34-2t32 12q18 14 30-8t34 2q14 0 22-20t34-20q14-4 20-18"/>
+</defs>
+<g id="banana-leaf">
+<path fill="url(#leaf)" d="M20 342C50 232 128 140 252 112C350 90 436 120 492 150C488 190 478 210 462 224L490 236C480 342 402 432 282 448C180 462 82 420 20 342Z"/>
+</g>
+<g id="leaf-veins" fill="none" stroke="#E0F3AE" stroke-linecap="round">
+<path stroke-width="28" d="M26 341C130 300 360 220 486 156"/>
+<path stroke-width="10" d="M72 322Q76 270 106 218M118 306Q128 224 184 152M224 270Q242 176 304 124M356 222Q382 170 440 134M80 324Q110 370 160 406M392 204Q450 232 468 270M330 234Q430 300 440 350"/>
+</g>
+<g id="stack-shadow">
+<ellipse cx="240" cy="352" rx="160" ry="66" fill="#37802C" opacity=".8"/>
+</g>
+<g id="disc-bottom">
+<use href="#d" x="220" y="302" fill="url(#side)"/>
+<use href="#lace" x="220" y="302" fill="none" stroke="#FFFBF0" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="disc-middle">
+<use href="#d" x="260" y="283" fill="#85724A"/>
+<use href="#d" x="260" y="270" fill="url(#side)"/>
+<use href="#lace" x="260" y="270" fill="none" stroke="#FFFBF0" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="disc-top">
+<use href="#d" x="226" y="251" fill="#85724A"/>
+<use href="#d" x="226" y="238" fill="url(#side)"/>
+<use href="#lace" x="226" y="238" fill="none" stroke="#FFFBF0" stroke-width="10" stroke-linecap="round"/>
+<use href="#t" x="226" y="238" fill="url(#face)"/>
+</g>
+<g id="strings-top" fill="none" stroke="#FFFBF0" stroke-width="12" stroke-linecap="round" transform="translate(226 238)">
+<path d="M-132 0C-136-34-80-50-64-28S-88 24-112 6S-84-36-40-32"/>
+<path d="M-90-40C-46-64 6-48-10-22S-78 4-58-24S14-62 52-48"/>
+<path d="M22-46C74-62 136-30 120-4S58 0 66-24S108-40 132-10"/>
+<path d="M-118 26C-94-6-44-8-32 20S-62 56-80 36S-48-2 2 6"/>
+<path d="M-46 46C-24 62 30 56 34 28S-6-10-18 14S20 52 72 40"/>
+<path d="M-6-24C20-44 70-24 58 2S4 20 10-8"/>
+<path d="M44 28C42 0 96-8 108 14S90 54 68 38S80 4 130 10"/>
+</g>
+<g id="edge-loops" fill="none" stroke="#FFFBF0" stroke-width="12" stroke-linecap="round">
+<path d="M88 224C52 208 44 250 84 256"/>
+<path d="M120 194C96 158 152 146 162 180"/>
+<path d="M266 174C286 138 334 162 310 192"/>
+<path d="M366 220C410 204 420 254 374 258"/>
+<path d="M122 290C86 310 118 336 148 304"/>
+<path d="M396 282C434 280 428 322 390 314"/>
+<path d="M94 342C60 362 90 392 118 362"/>
+</g>
+<g id="bowl">
+<ellipse cx="420" cy="398" rx="54" ry="21" fill="#37802C" opacity=".8"/>
+<path fill="url(#steel)" d="M362 354H470C468 390 448 408 416 408S364 390 362 354Z"/>
+<ellipse cx="416" cy="354" rx="54" ry="30" fill="#E1E7EC"/>
+<ellipse cx="416" cy="355" rx="44" ry="23" fill="#7D8994"/>
+</g>
+<g id="chutney">
+<ellipse cx="416" cy="358" rx="40" ry="19" fill="#F3E6C0"/>
+</g>
+<g id="garnish" fill="#2F5D2B">
+<path d="M398 362C402 345 420 343 436 350C427 364 412 369 398 362Z"/>
+<circle cx="436" cy="366" r="6"/><circle cx="397" cy="348" r="5"/>
+</g>
+</svg>

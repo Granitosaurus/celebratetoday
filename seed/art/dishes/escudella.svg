@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="bo" x1="0" y1="0" x2="1" y2=".5"><stop offset="0" stop-color="#ff9a66"/><stop offset=".5" stop-color="#ec7843"/><stop offset="1" stop-color="#c85a2e"/></linearGradient>
+<linearGradient id="ri" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc293"/><stop offset="1" stop-color="#f4935c"/></linearGradient>
+<radialGradient id="br" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#ffdf6e"/><stop offset="1" stop-color="#f7ba3c"/></radialGradient>
+<radialGradient id="mb" cx=".35" cy=".28" r=".8"><stop offset="0" stop-color="#e7aa78"/><stop offset=".55" stop-color="#bd7a4a"/><stop offset="1" stop-color="#945530"/></radialGradient>
+<radialGradient id="pa" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffae0"/><stop offset="1" stop-color="#fbe6a6"/></radialGradient>
+<radialGradient id="cp" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffeab0"/><stop offset="1" stop-color="#e3aa4c"/></radialGradient>
+<g id="shell">
+<path d="M-47 24C-51-16-24-37 6-37C37-37 56-12 50 20C40 40 12 40 4 24C1 12-9 8-16 16C-23 27-30 36-39 35C-45 34-47 30-47 24Z" fill="#b9701f" opacity=".75" transform="translate(2 6)"/>
+<path d="M-47 24C-51-16-24-37 6-37C37-37 56-12 50 20C40 40 12 40 4 24C1 12-9 8-16 16C-23 27-30 36-39 35C-45 34-47 30-47 24Z" fill="url(#pa)"/>
+<g fill="none" stroke="#dda744" stroke-width="9" stroke-linecap="round">
+<path d="M-34 20C-34-8-16-23 4-23C13-23 21-20 27-15"/>
+<path d="M-19 1C-12-8-1-10 8-5"/>
+</g>
+<ellipse cx="27" cy="15" rx="21" ry="18" transform="rotate(-25 27 15)" fill="#fff3c4"/>
+<ellipse cx="27" cy="16" rx="14.5" ry="12" transform="rotate(-25 27 16)" fill="#6e3a0c"/>
+</g>
+<g id="pea">
+<ellipse cy="4" rx="19" ry="17" fill="#b9701f" opacity=".75"/>
+<circle r="16.5" fill="url(#cp)"/>
+</g>
+</defs>
+<g id="bowl-body" transform="translate(0 9)"><path d="M20 220C22 308 122 374 256 374S490 308 492 220Z" fill="url(#bo)"/></g>
+<g id="bowl-rim" transform="translate(0 9)"><ellipse cx="256" cy="220" rx="236" ry="98" fill="url(#ri)"/></g>
+<g id="broth" transform="translate(0 9)"><ellipse cx="256" cy="220" rx="203" ry="81" fill="#c2662a"/><ellipse cx="256" cy="223" rx="200" ry="78" fill="url(#br)"/></g>
+<g id="carrot" transform="translate(0 9)">
+<path d="M306 266L346 254Q357 253 360 263L364 278Q364 287 355 290L319 299Q310 300 307 291L301 275Q300 268 306 266Z" fill="#dd5f16"/>
+<path d="M306 266L346 254Q356 253 357 260Q358 267 349 270L315 280Q304 281 302 274Q301 268 306 266Z" fill="#ff9a3c"/>
+</g>
+<g id="chickpeas" transform="translate(0 9)">
+<use href="#pea" x="183" y="281"/><use href="#pea" x="148" y="211"/><use href="#pea" x="370" y="215"/><use href="#pea" x="430" y="222"/>
+</g>
+<g id="pasta-back" transform="translate(0 9)">
+<use href="#shell" transform="translate(132 178) rotate(-14) scale(.95)"/>
+<use href="#shell" transform="translate(382 174) rotate(14) scale(-.95 .95)"/>
+</g>
+<g id="meatball" transform="translate(0 9)">
+<ellipse cx="256" cy="242" rx="115" ry="24" fill="#c67a22"/>
+<path d="M149 193C149 150 196 116 256 116S363 150 363 193C363 218 355 235 341 244Q256 270 171 244C157 235 149 218 149 193Z" fill="url(#mb)"/>
+<path d="M156 240Q176 254 214 259Q256 264 298 259Q336 254 356 240" fill="none" stroke="#ffe487" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g id="parsley-flecks" fill="#8ad63e" transform="translate(0 9)">
+<ellipse cx="208" cy="157" rx="13" ry="8.5" transform="rotate(-30 208 157)"/>
+<ellipse cx="262" cy="139" rx="13" ry="8.5" transform="rotate(15 262 139)"/>
+<ellipse cx="311" cy="169" rx="13" ry="8.5" transform="rotate(40 311 169)"/>
+<ellipse cx="250" cy="192" rx="12" ry="8" transform="rotate(-15 250 192)"/>
+<ellipse cx="192" cy="208" rx="12" ry="8" transform="rotate(25 192 208)"/>
+</g>
+<g id="pasta-front" transform="translate(0 9)">
+<use href="#shell" transform="translate(110 244) rotate(6) scale(.95)"/>
+<use href="#shell" transform="translate(402 254) rotate(-8) scale(-.95 .95)"/>
+<use href="#shell" transform="translate(250 274) rotate(4) scale(-.93 .93)"/>
+</g>
+<g id="broth-highlights" fill="none" stroke="#fff2b8" stroke-width="9" stroke-linecap="round" transform="translate(0 9)">
+<path d="M73 217Q76 206 83 199"/>
+<path d="M138 277Q146 282 155 285"/></g>
+</svg>

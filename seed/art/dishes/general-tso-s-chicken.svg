@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+  <linearGradient id="pl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF9F4"/><stop offset="1" stop-color="#DDD9D0"/></linearGradient>
+  <linearGradient id="in" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6E2DA"/><stop offset="1" stop-color="#FBF9F4"/></linearGradient>
+  <radialGradient id="ch" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#F8923C"/><stop offset=".55" stop-color="#CC4F1E"/><stop offset="1" stop-color="#7A2410"/></radialGradient>
+  <radialGradient id="bk" cx=".34" cy=".28" r=".8"><stop offset="0" stop-color="#C4511F"/><stop offset=".55" stop-color="#9E3616"/><stop offset="1" stop-color="#651C0B"/></radialGradient>
+  <radialGradient id="br" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#C4F27A"/><stop offset=".6" stop-color="#7CC948"/><stop offset="1" stop-color="#46963A"/></radialGradient>
+  <linearGradient id="cl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0252A"/><stop offset="1" stop-color="#B80C18"/></linearGradient>
+  <path id="a" d="M-60,-10 C-64,-30 -48,-34 -42,-44 C-32,-58 -14,-46 0,-52 C18,-60 30,-44 42,-40 C60,-34 52,-18 62,-4 C70,12 54,22 50,36 C44,52 24,44 10,52 C-8,60 -20,46 -36,46 C-56,44 -50,26 -60,16 C-66,6 -58,0 -60,-10 Z"/>
+  <path id="b" d="M-58,-18 C-52,-36 -36,-30 -26,-46 C-14,-60 4,-46 20,-50 C40,-52 40,-32 56,-24 C68,-14 54,0 60,14 C66,32 46,34 36,46 C24,58 8,44 -8,50 C-28,58 -34,40 -48,34 C-66,24 -52,10 -60,-2 C-62,-8 -62,-12 -58,-18 Z"/>
+</defs>
+<g id="plate">
+  <ellipse cx="256" cy="366" rx="236" ry="94" fill="#BDB7AD"/>
+  <ellipse cx="256" cy="354" rx="236" ry="94" fill="url(#pl)"/>
+</g>
+<g id="plate-inner">
+  <ellipse cx="256" cy="354" rx="198" ry="72" fill="url(#in)"/>
+</g>
+<g id="sauce-pool">
+  <path d="M108,366 C100,336 160,322 220,320 C300,308 420,322 432,356 C446,384 404,388 382,404 C350,430 300,414 260,422 C200,434 170,410 140,400 C116,392 112,382 108,366 Z" fill="#8E2C12"/>
+</g>
+<g id="broccoli">
+  <g fill="#C3E08C">
+    <path d="M76,300 L110,296 L132,350 L108,362 Z"/>
+    <path d="M62,362 L86,344 L144,378 L130,402 Z"/>
+  </g>
+  <g fill="url(#br)">
+    <path d="M52,300 C32,294 36,262 60,262 C56,236 92,224 104,246 C124,232 150,254 136,274 C156,290 138,318 116,308 C108,326 78,326 74,308 C68,312 56,310 52,300 Z"/>
+    <path d="M40,372 C20,366 22,336 46,334 C46,310 78,302 90,322 C112,312 132,336 116,354 C130,372 110,394 92,384 C84,402 54,400 52,384 C46,386 40,380 40,372 Z"/>
+    <path d="M100,402 C86,388 100,368 118,374 C124,354 156,356 158,376 C180,374 188,402 170,410 C176,430 148,440 136,426 C122,440 96,424 100,402 Z"/>
+  </g>
+</g>
+<g id="chicken-back">
+  <use href="#b" fill="url(#bk)" transform="translate(190,272) rotate(-12) scale(1.04)"/>
+  <use href="#a" fill="url(#bk)" transform="translate(368,266) rotate(14) scale(1.04)"/>
+  <use href="#a" fill="url(#ch)" transform="translate(310,166) rotate(12) scale(1.04)"/>
+  <use href="#b" fill="url(#ch)" transform="translate(220,184) rotate(-14) scale(1.04)"/>
+</g>
+<g id="chicken-front">
+  <use href="#b" fill="url(#ch)" transform="translate(277,268) rotate(8) scale(1.04)"/>
+  <use href="#a" fill="url(#ch)" transform="translate(184,350) rotate(6) scale(1.04)"/>
+  <use href="#b" fill="url(#ch)" transform="translate(377,344) rotate(-8) scale(1.04)"/>
+  <use href="#a" fill="url(#ch)" transform="translate(282,366) rotate(-4) scale(1.06)"/>
+</g>
+<g id="glaze-highlights" fill="none" stroke="#FFD08A" stroke-width="18" stroke-linecap="round">
+  <path d="M184,188 Q183,163 208,153"/>
+  <path d="M238,268 Q240,244 268,236"/>
+  <path d="M146,346 Q147,321 174,312"/>
+  <path d="M242,364 Q244,338 274,330"/>
+  <path d="M346,334 Q351,312 376,308"/>
+</g>
+<g id="chilies">
+  <g transform="translate(360,124) rotate(28)">
+    <path d="M-60,-2 C-40,-26 20,-24 48,-11 C60,-3 58,14 44,16 C10,10 -28,14 -60,-2 Z" fill="url(#cl)"/>
+    <path d="M48,-4 Q64,-6 70,-18" fill="none" stroke="#E8C45A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-28,-9 Q0,-16 28,-9" fill="none" stroke="#FF9283" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(160,220) rotate(-40)">
+    <path d="M-62,4 C-30,-22 24,-26 48,-13 C62,-5 58,13 44,15 C12,8 -24,10 -62,4 Z" fill="url(#cl)"/>
+    <path d="M48,-2 Q64,-2 70,-14" fill="none" stroke="#E8C45A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-26,-7 Q2,-15 28,-10" fill="none" stroke="#FF9283" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(404,284) rotate(16)">
+    <path d="M-60,11 C-40,-16 14,-25 48,-15 C62,-10 60,11 46,14 C14,9 -22,17 -60,11 Z" fill="url(#cl)"/>
+    <path d="M49,-2 Q66,0 72,-12" fill="none" stroke="#E8C45A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M-28,0 Q-2,-13 28,-10" fill="none" stroke="#FF9283" stroke-width="7" stroke-linecap="round"/>
+  </g>
+</g>
+<g id="sesame-seeds" fill="#FFF3D2">
+  <ellipse cx="232" cy="198" rx="11" ry="7" transform="rotate(25 232 198)"/>
+  <ellipse cx="300" cy="186" rx="11" ry="7" transform="rotate(-30 300 186)"/>
+  <ellipse cx="166" cy="280" rx="11" ry="7" transform="rotate(20 166 280)"/>
+  <ellipse cx="296" cy="260" rx="11" ry="7" transform="rotate(40 296 260)"/>
+  <ellipse cx="268" cy="294" rx="11" ry="7" transform="rotate(-20 268 294)"/>
+  <ellipse cx="392" cy="250" rx="11" ry="7" transform="rotate(-35 392 250)"/>
+  <ellipse cx="204" cy="370" rx="11" ry="7" transform="rotate(-25 204 370)"/>
+  <ellipse cx="304" cy="380" rx="11" ry="7" transform="rotate(30 304 380)"/>
+  <ellipse cx="272" cy="402" rx="11" ry="7" transform="rotate(-10 272 402)"/>
+  <ellipse cx="396" cy="366" rx="11" ry="7" transform="rotate(20 396 366)"/>
+</g>
+</svg>
