@@ -1,0 +1,33 @@
+{% extends "base.html.jinja" %}
+{% block title %}{{ t('Access tokens') }} · {{ site_name }}{% endblock %}
+{% block content %}
+<header class="flex items-center gap-3 mb-2"><h1 class="font-display text-3xl flex-1">{{ t('Access tokens') }}</h1><a class="link text-sm" href="/my">{{ t('Mine') }}</a></header>
+{% set api %}<code>{{ api_url }}</code>{% endset %}{% set mcp %}<code>{{ mcp_url }}</code>{% endset %}
+<p class="text-sm text-base-content/70 mb-5 max-w-2xl">{{ th('A token lets a script or an AI agent read what you can see here, private calendars too, and propose translations and new events, through the API at {api} or the MCP server at {mcp}. It never gets admin powers, and what it proposes waits for review. Each token allows {rate} requests a minute. Revoke a token to cut it off.', api=api, mcp=mcp, rate=default_rate) }}</p>
+
+{% if new_token %}<div class="panel p-4 mb-6 max-w-2xl border-2 border-success space-y-2">
+  <p class="font-semibold">{{ t("Your new token. Copy it now: it won't be shown again.") }}</p>
+  <input class="input w-full font-mono text-sm" readonly value="{{ new_token }}" aria-label="{{ t('New access token') }}" />
+  {% set header %}<code>Authorization: Bearer {{ new_token[:12] }}…</code>{% endset %}
+  <p class="text-xs text-base-content/70">{{ th('Send it as {header}. The README has examples for MCP clients.', header=header) }}</p>
+</div>{% endif %}
+
+<ul class="space-y-2 max-w-2xl mb-8">
+  {% for tok in tokens %}<li class="panel p-3 flex items-center gap-3">
+    <span class="flex-1 text-sm"><span class="font-semibold" translate="no">{{ tok.name }}</span> <code class="text-xs">{{ tok.prefix }}…</code>{% if tok.trust == 'trusted' %} <span class="badge badge-sm badge-warning">{{ t('trusted') }}</span>{% endif %}
+      <span class="block text-xs text-base-content/60">{{ t('Made {date}', date=tok.created_at[:10]) }} · {{ t('{rate}/minute', rate=tok.rate_limit) }} · {{ t('Last used {date}', date=tok.last_used_at[:10]) if tok.last_used_at else t('Not used yet') }}</span></span>
+    <form method="post" action="/my/tokens/{{ tok.id }}/revoke">{{ csrf_input | safe }}<button class="btn btn-sm">{{ t('Revoke') }}</button></form>
+  </li>{% else %}<li class="panel p-4 text-base-content/70">{{ t('No tokens yet.') }}</li>{% endfor %}
+</ul>
+
+<form method="post" action="/my/tokens" class="panel p-5 max-w-xl space-y-4">
+  {{ csrf_input | safe }}
+  <h2 class="font-display text-2xl">{{ t('New token') }}</h2>
+  <label class="floating-label"><span>{{ t('Name') }}</span><input name="name" class="input w-full" required maxlength="60" placeholder="{{ t('My translation agent') }}" /></label>
+  {% if is_admin %}<fieldset class="space-y-2"><legend class="text-sm font-semibold mb-1">{{ t('Admin options') }}</legend>
+    <label class="text-sm flex items-center gap-2"><input type="checkbox" name="trusted" value="1" class="checkbox checkbox-sm" /> {{ t('Trusted: what it proposes is approved without review') }}</label>
+    <label class="floating-label"><span>{{ t('Requests a minute (1 to {max})', max=max_rate) }}</span><input name="rate_limit" type="number" min="1" max="{{ max_rate }}" class="input w-full" placeholder="{{ default_rate }}" /></label>
+  </fieldset>{% endif %}
+  <button class="btn btn-primary btn-pop">{{ t('Create token') }}</button>
+</form>
+{% endblock %}

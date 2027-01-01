@@ -113,6 +113,57 @@ for non-admins).
 
 See `NOTES.md` for decisions, the export format and follow-ups.
 
+## API and MCP for agents
+
+Scripts and AI agents read the site and propose content with a **personal access token**:
+log in, open `/my/tokens` (linked from Mine, `/my`), name a token and copy it (it is shown
+once). A token reads what its owner sees logged in, the public library plus their own events
+and calendars, but never with admin powers. Each one allows 60 requests a minute; admins can set up to 600
+and make **trusted** tokens: what a trusted token proposes is approved on the spot, everyone
+else's proposals wait in the same review queues as the site's (`/my/translations` for owners,
+`/admin` for the library).
+
+Plain HTTP and JSON:
+
+```sh
+curl -H "Authorization: Bearer ctp_..." "https://celebratetoday.app/api/v1/events?q=chess"
+```
+
+| Route (`GET` unless noted) | MCP tool | What |
+|---|---|---|
+| `/api/v1/me` | `whoami` | The token's owner, trust level and rate limit |
+| `/api/v1/events?q=&month=&day=&tag=&country=&limit=&offset=` | `search_events` | Search the library plus your own events |
+| `/api/v1/events/<id>` | `get_event` | One event with all its fields and its translations |
+| `/api/v1/calendars?q=` or `?mine=true` | `list_calendars` | Official + listed calendars, or your own |
+| `/api/v1/calendars/<id>/events?month=&missing=&limit=&offset=` | `list_calendar_events` | A calendar's events, in pages; `missing=lt` keeps the ones without an approved Lithuanian name |
+| `POST /api/v1/translations` | `propose_translation` | `{"kind": "event", "id": 12, "lang": "lt", "name": "...", "description": "..."}` (calendars: `title`, `blurb`) |
+| `POST /api/v1/events` | `propose_event` | A new library event: `name`, `emoji`, `month`, `day`, optional `year`, `country`, `tags`, `description`, `url`, `source_lang` |
+| `/api/v1/translations/mine` | `list_my_proposals` | Your proposals and how they were decided |
+
+The same routes are MCP tools at `https://celebratetoday.app/mcp` (Streamable HTTP; the
+endpoint needs the token too). In Claude Code:
+
+```sh
+claude mcp add --transport http celebratetoday https://celebratetoday.app/mcp \
+  --header "Authorization: Bearer ctp_..."
+```
+
+Clients that take a JSON config (Claude Code's `.mcp.json`, Cursor and others):
+
+```json
+{
+  "mcpServers": {
+    "celebratetoday": {
+      "type": "http",
+      "url": "https://celebratetoday.app/mcp",
+      "headers": { "Authorization": "Bearer ctp_..." }
+    }
+  }
+}
+```
+
+Locally use `http://127.0.0.1:8000/mcp` with a token made on your dev server.
+
 ## License
 
 The code is licensed under the [GNU AGPL-3.0](LICENSE.md). The event data comes from public
