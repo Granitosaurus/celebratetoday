@@ -541,6 +541,8 @@ Step 2 of the plan, in Lithuanian first, then Thai (2026-12-24).
 - Same CSP as giveaway.quest (`script-src 'self'`, no inline anything) plus
   `blob:` in img-src for local upload previews. Everything interactive is in
   `static/app.js` (data-attributes) and `static/editor.js`.
+- Only cloudhiker.net (random-site explorer) may frame the site, through
+  `frame-ancestors`. There is no `X-Frame-Options`, since any value blocks Cloudhiker.
 - Litestar gotchas hit here: a query param named `scope` collides with the
   reserved ASGI `scope` kwarg (the library uses `?tab=mine`). Path params need
   `FromPath[...]` and JSON bodies `Annotated[..., Body()]`, or Litestar emits a
