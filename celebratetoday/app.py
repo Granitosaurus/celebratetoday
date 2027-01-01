@@ -146,6 +146,9 @@ session_config = CookieBackendConfig(
 # blob: is for the local previews of files picked for upload.
 # form-action needs https: because browsers apply it to the redirect after
 # the login POSTs, which go to the user's Mastodon or Bluesky server.
+# frame-ancestors lets cloudhiker.net show the site in its frame. Don't add
+# X-Frame-Options: it can't allow a single site, and Cloudhiker treats any
+# value as a block. Our cookies are SameSite=Lax, so a framed page is logged out.
 CONTENT_SECURITY_POLICY = "; ".join(
     [
         "default-src 'self'",
@@ -157,7 +160,7 @@ CONTENT_SECURITY_POLICY = "; ".join(
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self' https:",
-        "frame-ancestors 'none'",
+        "frame-ancestors 'self' https://cloudhiker.net",
     ]
 )
 
@@ -166,7 +169,6 @@ def security_headers() -> dict[str, str]:
     headers = {
         "content-security-policy": CONTENT_SECURITY_POLICY,
         "x-content-type-options": "nosniff",
-        "x-frame-options": "DENY",
         "referrer-policy": "strict-origin-when-cross-origin",
         "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()",
     }
